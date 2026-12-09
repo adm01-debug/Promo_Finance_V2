@@ -1996,7 +1996,7 @@
    "nome": "executar-regua-cobranca",
    "entrada": "supabase/functions/executar-regua-cobranca/index.ts",
    "arquivos": 2,
-   "linhas": 433,
+   "linhas": 535,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

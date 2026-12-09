@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6dda8a554da4f9d6b49bc31b9a80a90e232ebd15",
+  "commit": "9a849b327e652be333cb63aab5936b6810301fae",
   "branch": "main",
-  "data_commit": "2026-12-09T02:20:57-03:00",
+  "data_commit": "2026-12-09T07:52:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a849b3",
+    "data": "2026-12-09",
+    "assunto": "feat: editor de etapas da régua de cobrança com histórico (#857)"
+   },
+   {
+    "sha": "28868a2",
+    "data": "2026-12-09",
+    "assunto": "fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)"
+   },
    {
     "sha": "6dda8a5",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "a5d41d9",
     "data": "2026-12-07",
     "assunto": "fix: sso-callback grava group_name em sso_user_groups (#833)"
-   },
-   {
-    "sha": "7abb6f4",
-    "data": "2026-12-07",
-    "assunto": "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)"
-   },
-   {
-    "sha": "b30e09e",
-    "data": "2026-12-07",
-    "assunto": "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)"
    }
   ],
-  "arquivos_mudados_7d": 1441,
+  "arquivos_mudados_7d": 1453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "pasta": "src/components/tributario",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/pages/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4882,
-  "arquivos_codigo": 3118,
-  "linhas_codigo": 541665,
+  "arquivos_total": 4891,
+  "arquivos_codigo": 3126,
+  "linhas_codigo": 543930,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 134,
-  "componentes": 1055,
-  "hooks": 324,
+  "modulos": 135,
+  "componentes": 1059,
+  "hooks": 325,
   "edge_functions": 118,
   "tabelas": 338,
-  "migrations": 1212,
+  "migrations": 1213,
   "cron_jobs": 35,
-  "testes": 864,
+  "testes": 866,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1175,
-   "linhas": 193439
+   "arquivos": 1180,
+   "linhas": 194464
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 441,
-   "linhas": 63864
+   "arquivos": 442,
+   "linhas": 64097
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 538,
-   "linhas": 74614
+   "arquivos": 540,
+   "linhas": 75327
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 314,
-   "linhas": 52214
+   "linhas": 52222
   },
   "src/routes": {
    "arquivos": 19,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 364,
-   "linhas": 71673
+   "linhas": 71959
   },
   "supabase/tests": {
    "arquivos": 2,

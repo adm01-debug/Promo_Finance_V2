@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2264,
- "arestas": 9878,
+ "nos": 2270,
+ "arestas": 9919,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 577
+   "importado_por": 581
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 516
+   "importado_por": 518
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 490
+   "importado_por": 493
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 358
+   "importado_por": 359
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,27 +30,27 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 250
+   "importado_por": 252
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 193
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 188
+   "importado_por": 191
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 160
+   "importado_por": 162
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 155
+   "importado_por": 157
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -74,19 +74,19 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 92
+   "importado_por": 94
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
    "importado_por": 89
   },
   {
-   "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 85
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 86
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 84
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
+   "importado_por": 85
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -285,7 +285,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 26,
+   "depende_de": 27,
    "importado_por": 73
   },
   {

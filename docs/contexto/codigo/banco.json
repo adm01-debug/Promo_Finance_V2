@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1212,
+ "migrations": 1213,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -17775,7 +17775,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 29,
+   "usada_no_front": 30,
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
@@ -28174,7 +28174,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "whatsapp-webhook"
    ],
@@ -41975,11 +41975,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "regua_cobranca_status": {
    "colunas": {
@@ -53117,6 +53117,11 @@
   },
   {
    "nome": "registrar_auditoria_config",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_evento_cobranca",
    "definida": true,
    "usada_em": 1
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6dda8a554da4f9d6b49bc31b9a80a90e232ebd15",
+  "sha": "9a849b327e652be333cb63aab5936b6810301fae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 05:25 UTC",
-  "files_total": 4916,
-  "code_files": 4417,
-  "code_lines": 629884
+  "generated_at": "2026-12-09 08:18 UTC",
+  "files_total": 4925,
+  "code_files": 4426,
+  "code_lines": 632220
  },
  "version": "1.3.2",
- "facts_hash": "5bbe7cf76356c97b",
+ "facts_hash": "71b2302f475ba956",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1601,
-   ".tsx": 1373,
-   ".sql": 1298,
+   ".ts": 1604,
+   ".tsx": 1378,
+   ".sql": 1299,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -45302,14 +45302,16 @@
     ]
    },
    "registrar_evento_cobranca": {
-    "args": "p_conta_id uuid, p_evento text, p_mensagem text DEFAULT NULL::text, p_canal text DEFAULT NULL::text, p_destinatario text DEFAULT NULL::text, p_metadata jsonb DEFAULT '{}'::jsonb",
+    "args": "p_conta_id uuid, p_evento text, p_mensagem text DEFAULT NULL, p_canal text DEFAULT NULL, p_destinatario text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'::jsonb",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_id uuid; v_empresa uuid; BEGIN SELECT empresa_id INTO v_empresa FROM public.contas_receber WHERE id = p_conta_id; INSERT INTO public.historico_cobranca ( conta_receber_id, empresa_id, evento, mensagem, canal, destinatario, metadata, created_at ) VALUES ( p_conta_id, v_empresa, p_evento, p_mensagem, p_canal, p_destinatario, COALESCE(p_metadata, '{}'::jsonb), now() ) RETURNING id INTO v_id; RETURN v_id; END;",
-    "raises": [],
+    "body": "DECLARE v_id uuid; v_empresa uuid; BEGIN SELECT empresa_id INTO v_empresa FROM public.contas_receber WHERE id = p_conta_id; IF auth.uid() IS NOT NULL AND (v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa)) THEN RAISE EXCEPTION 'Sem permissão para esta empresa' USING ERRCODE = '42501'; END IF; INSERT INTO public.historico_cobranca ( conta_receber_id, empresa_id, evento, mensagem, canal, destinatario, metadata, created_at ) VALUES ( p_conta_id, v_empresa, p_evento, p_mensagem, p_canal, p_destinatario, COALESCE(p_metadata, '{}'::jsonb), now() ) RETURNING id INTO v_id; RETURN v_id; END;",
+    "raises": [
+     "Sem permissão para esta empresa"
+    ],
     "tables": [
      "contas_receber",
      "historico_cobranca",
@@ -57099,6 +57101,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -66632,6 +66635,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_evento_cobranca",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_evento_cobranca",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -68070,6 +68089,11 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "function": "registrar_evento_cobranca",
+    "msg": "Sem permissão para esta empresa",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -69367,11 +69391,13 @@
      "fila_cobrancas",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "historico_cobranca",
      "historico_cobranca_whatsapp",
      "negativacoes",
      "parcelas_acordo",
      "protestos",
      "regua_cobranca",
+     "regua_cobranca_etapas",
      "regua_cobranca_status",
      "templates_cobranca",
      "user_empresas",
@@ -69393,9 +69419,10 @@
     "rpc_transitive": [
      "confirmar_envio_cobranca",
      "processar_regua_cobranca",
-     "registrar_auditoria_config"
+     "registrar_auditoria_config",
+     "registrar_evento_cobranca"
     ],
-    "deps_count": 92
+    "deps_count": 99
    },
    {
     "path": "/compras",
@@ -69477,12 +69504,14 @@
      "centros_custo",
      "configuracoes_duplicidade",
      "contas_bancarias",
+     "contas_receber",
      "contratos",
      "empresas",
      "execucoes_cobranca",
      "fila_cobrancas",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "historico_cobranca",
      "login_attempts",
      "open_finance_consents",
      "profiles",
@@ -69490,6 +69519,7 @@
      "regras_conciliacao",
      "regras_roteamento_financeiro",
      "regua_cobranca",
+     "regua_cobranca_etapas",
      "risk_rules",
      "security_settings",
      "templates_cobranca",
@@ -69512,9 +69542,10 @@
      "get_cron_run_history",
      "processar_regua_cobranca",
      "registrar_auditoria_config",
+     "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 89
+    "deps_count": 95
    },
    {
     "path": "/configuracoes/privacidade",
@@ -75516,7 +75547,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1178,
+  "components_count": 1183,
   "hooks": [
    {
     "name": "useContacts",
@@ -77387,6 +77418,38 @@
     "file": "src/hooks/useReguaCobranca.ts"
    },
    {
+    "name": "useEtapasRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useCriarEtapaRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useAtualizarEtapaRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useExcluirEtapaRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useReordenarEtapasRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useContasParaSimulacao",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useHistoricoReguaEtapas",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
+    "name": "useSimularEtapaRegua",
+    "file": "src/hooks/useReguaEtapas.ts"
+   },
+   {
     "name": "useRelatorioAnual",
     "file": "src/hooks/useRelatorioAnual.ts"
    },
@@ -78644,7 +78707,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 54506,
+   "lines": 54507,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -78953,8 +79016,8 @@
   },
   {
    "module": "src/components",
-   "files": 1175,
-   "lines": 194614,
+   "files": 1180,
+   "lines": 195644,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79245,8 +79308,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 441,
-   "lines": 64305,
+   "files": 442,
+   "lines": 64539,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79381,6 +79444,7 @@
     "regras_conciliacao",
     "regras_roteamento_financeiro",
     "regua_cobranca",
+    "regua_cobranca_etapas",
     "regua_cobranca_status",
     "relatorios_agendados",
     "resumos_executivos_semanais",
@@ -79619,8 +79683,8 @@
   },
   {
    "module": "src/lib",
-   "files": 538,
-   "lines": 75152,
+   "files": 540,
+   "lines": 75867,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -79828,7 +79892,7 @@
   {
    "module": "src/pages",
    "files": 314,
-   "lines": 52528,
+   "lines": 52536,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80213,7 +80277,7 @@
   {
    "module": "supabase/functions",
    "files": 364,
-   "lines": 72037,
+   "lines": 72323,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -80489,8 +80553,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1212,
-   "lines": 96474,
+   "files": 1213,
+   "lines": 96536,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81460,6 +81524,7 @@
      "src/hooks/useExpertContext.ts",
      "src/hooks/useFluxoCaixa.ts",
      "src/hooks/useInadimplenciaSegmentada.ts",
+     "src/hooks/useReguaEtapas.ts",
      "src/hooks/useRelatoriosData.ts",
      "src/hooks/useScoringClientes.ts",
      "src/lib/contabilidade/fontes-contabeis.ts",
@@ -82017,6 +82082,7 @@
    "historico_cobranca": {
     "select": [
      "src/hooks/useConciliacao.ts",
+     "src/hooks/useReguaEtapas.ts",
      "supabase/functions/whatsapp-webhook/index.ts"
     ],
     "insert": [
@@ -82744,11 +82810,27 @@
    },
    "regua_cobranca": {
     "select": [
-     "src/hooks/useReguaCobranca.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts"
+     "src/hooks/useReguaCobranca.ts"
     ],
     "update": [
      "src/hooks/useReguaCobranca.ts"
+    ],
+    "ref": [
+     "supabase/functions/executar-regua-cobranca/index.ts"
+    ]
+   },
+   "regua_cobranca_etapas": {
+    "select": [
+     "src/hooks/useReguaEtapas.ts"
+    ],
+    "insert": [
+     "src/hooks/useReguaEtapas.ts"
+    ],
+    "update": [
+     "src/hooks/useReguaEtapas.ts"
+    ],
+    "delete": [
+     "src/hooks/useReguaEtapas.ts"
     ]
    },
    "regua_cobranca_status": {
@@ -84240,9 +84322,15 @@
     "score_total"
    ],
    "historico_cobranca": [
+    "canal",
     "conta_receber_id",
+    "created_at",
+    "destinatario",
     "empresa_id",
+    "evento",
     "id",
+    "mensagem",
+    "metadata",
     "provider_message_id"
    ],
    "historico_cobranca_whatsapp": [
@@ -84649,16 +84737,15 @@
     "id"
    ],
    "regua_cobranca": [
+    "id"
+   ],
+   "regua_cobranca_etapas": [
     "ativo",
-    "auto_executar",
-    "canais",
-    "descricao",
-    "dias_gatilho",
-    "empresa_id",
-    "etapa",
+    "dias_offset",
     "id",
-    "nome",
-    "ordem"
+    "ordem",
+    "regua_id",
+    "template_id"
    ],
    "relatorios_agendados": [
     "id"
@@ -85706,6 +85793,9 @@
    "registrar_auditoria_config": [
     "src/hooks/useUserEmpresas.ts"
    ],
+   "registrar_evento_cobranca": [
+    "src/hooks/useReguaEtapas.ts"
+   ],
    "registrar_nfe_com_creditos": [
     "src/hooks/useImportacaoXMLNFe.ts"
    ],
@@ -86405,7 +86495,6 @@
    "protocolos_st",
    "regras_duplicidade",
    "regras_tarefa",
-   "regua_cobranca_etapas",
    "retencao_politicas",
    "rpc_observability_metrics",
    "sessoes_conciliacao",
@@ -88071,6 +88160,16 @@
     "rules": "type=number, step=0.01, min=0, readOnly, disabled"
    },
    {
+    "file": "src/components/cobranca/ReguaEtapaFormDialog.tsx",
+    "field": "etapa-offset",
+    "rules": "type=number, step=1"
+   },
+   {
+    "file": "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "field": "vencimento-exemplo",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
     "field": "dr-inicio",
     "rules": "type=date"
@@ -89176,6 +89275,11 @@
     "file": "src/lib/arquitetura/modulos.ts",
     "name": "ModuloId",
     "values": "M01 | M02 | M03 | M04 | M05 | M06 | M07 | M08 | M09 | M10 | M11 | M12"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "name": "CodigoProblema",
+    "values": "template_obrigatorio | template_inexistente | template_inativo | offset_invalido | offset_fora_da_faixa | offset_duplicado | ordem_duplicada | ordem_fora_da_cronologia"
    },
    {
     "file": "src/lib/contabil/indices.types.ts",
@@ -90938,6 +91042,10 @@
    {
     "file": "src/components/cobranca/PrevisaoInadimplencia.tsx",
     "msg": "\n          className="
+   },
+   {
+    "file": "src/components/cobranca/ReguaEtapasSimulacao.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/cobranca/WhatsAppProativoPanel.tsx",
@@ -93125,6 +93233,30 @@
    },
    {
     "file": "src/hooks/useReguaCobranca.ts",
+    "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "msg": "Erro ao atualizar etapa: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "msg": "Erro ao criar etapa: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "msg": "Erro ao excluir etapa: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "msg": "Erro ao registrar simulação: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "msg": "Erro ao reordenar: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
     "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
    },
    {
@@ -95432,6 +95564,14 @@
     "text": "-- passa do limite de URI do gateway e derruba a previsao inteira"
    },
    {
+    "file": "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "text": "* Editor das etapas da régua de cobrança (dias antes/depois do vencimento + template),"
+   },
+   {
+    "file": "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "text": "Validação do formulário: o rascunho entra no conjunto das demais etapas da régua."
+   },
+   {
     "file": "src/components/cobranca/previsao/risco.ts",
     "text": "(o arquivo bateu no limite de 400 linhas do eslint), e util separado porque"
    },
@@ -96750,6 +96890,54 @@
    {
     "file": "src/lib/arquitetura/modulos.ts",
     "text": "(número menor). Ex.: domínio (3) não pode depender de apresentação (1)."
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Regras de negócio das etapas da régua de cobrança (`regua_cobranca_etapas`)."
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Convenção do deslocamento (`dias_offset`): é o número de dias DESDE o vencimento,"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "- negativo → antes do vencimento (-3 = três dias antes);"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "- 0        → no dia do vencimento;"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "- positivo → depois do vencimento (7 = sete dias de atraso)."
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Texto humano do deslocamento: \"3 dias antes\", \"No dia do vencimento\", \"1 dia depois\". */"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "Duplicidades: offset+canal (somente etapas ativas) e ordem."
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "A ordem deve acompanhar o tempo: etapa de ordem maior não pode disparar antes."
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Data em que a etapa dispara para um título com o vencimento informado. */"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Linha do tempo da régua para um vencimento de exemplo: uma entrada por etapa, em"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* Vencimento que um título precisa ter HOJE para a etapa disparar hoje. */"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "text": "* O título (pelo vencimento) está na janela de disparo de hoje da etapa? */"
    },
    {
     "file": "src/lib/compras/conferencia-pedido.ts",
@@ -98774,6 +98962,10 @@
    {
     "file": "supabase/functions/executar-fechamento-tributario/index.ts",
     "text": "Apenas registra status em_revisao"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/domain.ts",
+    "text": "* Um disparo a executar: em `dia` (desde o vencimento), por `canal`, com a `etapa` como rótulo. */"
    },
    {
     "file": "supabase/functions/executar-relatorios/index.ts",
@@ -114595,6 +114787,16 @@
     "value": "200"
    },
    {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "name": "CHAVE_ETAPAS",
+    "value": "'regua-cobranca-etapas'"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "name": "CHAVE_HISTORICO",
+    "value": "'regua-cobranca-historico'"
+   },
+   {
     "file": "src/hooks/useRiscoCreditoCliente.ts",
     "name": "LIMITE_HISTORICO",
     "value": "10"
@@ -114803,6 +115005,21 @@
     "file": "src/lib/unsaved-guard.ts",
     "name": "OPEN_DIALOG_SELECTOR",
     "value": "'[role=\""
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "name": "DIAS_OFFSET_MIN",
+    "value": "-365"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "name": "DIAS_OFFSET_MAX",
+    "value": "365"
+   },
+   {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "name": "EVENTO_ETAPA_SIMULADA",
+    "value": "'regua_etapa_simulada'"
    },
    {
     "file": "src/lib/compras/conferencia-recebimento.ts",
@@ -125579,6 +125796,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useRelatoriosData.ts",
     "field": "tipo",
     "value": "Receita",
@@ -133963,6 +134186,12 @@
     "body": "const cleanKey = key.trim(); if (!type) { const cleanDigits = cleanKey.replace(/\\D/g, ''); if (cleanDigits.length === 11 && validateCPF(cleanDigits)) return true; if (cleanDigits.length === 14 && validateCNPJ(cleanDigits)) return true; if ((cleanDigits.length === 10 || cleanDigits.length === 11) && validatePhone(cleanDigits)) { return true; } if (cleanKey.includes('@') && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanKey)) return true; if (/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ …"
    },
    {
+    "file": "src/lib/cobranca/reguaEtapas.ts",
+    "name": "validarEtapasRegua",
+    "params": "etapas: readonly EtapaRascunho[], templates: readonly TemplateRegua[]",
+    "body": "const problemas: ProblemaEtapa[] = []; const porTemplate = new Map(templates.map((t) => [t.id, t])); const add = ( indice: number, codigo: CodigoProblema, severidade: 'erro' | 'aviso', mensagem: string ) => problemas.push({ indice, codigo, severidade, mensagem }); etapas.forEach((etapa, i) => { const template = etapa.template_id ? porTemplate.get(etapa.template_id) : undefined; if (!etapa.template_id) { add(i, 'template_obrigatorio', 'erro', 'Escolha o template de mensagem da etapa.'); } else if …"
+   },
+   {
     "file": "src/lib/contabil/balancete-utils.ts",
     "name": "round2",
     "params": "value: number",
@@ -140003,6 +140232,46 @@
    {
     "file": "src/components/cobranca/__tests__/ReguaCobrancaConfig.test.tsx",
     "name": "não exclui quando o usuário cancela"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "ReguaEtapasEditor"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "lista as etapas com deslocamento, template e canal"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "mostra a linha do tempo e o histórico"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "ativa/desativa a etapa pelo switch"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "reordena com os botões e desabilita as pontas"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "não deixa salvar sem template nem com deslocamento repetido no mesmo canal"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "cria a etapa válida com a próxima ordem"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "para quem não é admin esconde edição e mantém a simulação"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "sem empresa selecionada pede a seleção"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+    "name": "estado vazio quando a régua não tem etapas"
    },
    {
     "file": "src/components/cobranca/previsao/__tests__/risco.test.ts",
@@ -153609,6 +153878,134 @@
     "name": "banco desconhecido não vira "
    },
    {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "descreverOffset"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "descreve antes, no dia e depois"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "somarDias / vencimentoAlvoHoje"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "soma dias atravessando mês e ano sem depender do fuso"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "o vencimento alvo é hoje menos o deslocamento (mesmo contrato do executor)"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "validarEtapasRegua"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "aceita um conjunto coerente"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "exige template"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "recusa template que não é da empresa (fora da lista)"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "avisa (sem bloquear) quando o template está inativo"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "não avisa de template inativo em etapa desativada"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "recusa deslocamento vazio, fracionário ou fora da faixa"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "recusa o mesmo deslocamento no mesmo canal entre etapas ativas"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "permite o mesmo deslocamento em canais diferentes e quando uma das etapas está inativa"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "recusa ordem repetida"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "avisa quando a ordem contradiz a cronologia"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "os offsets 1, 3 e 7 dos registros existentes em produção são válidos"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "proximaOrdem / reordenarEtapa"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "próxima ordem é max + 1 (1 para lista vazia)"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "troca a etapa com a vizinha"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "não muda nada nas pontas nem para id desconhecido"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "renormaliza ordens com buracos ou repetidas"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "montarLinhaDoTempo"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "ordena cronologicamente e calcula as datas a partir do vencimento"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "marca etapa ativa com template inativo ou ausente como sem envio"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "desempata datas iguais pela ordem"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "renderizarMensagem"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "é idêntica ao aplicarVariaveis do executor"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "montarEventoSimulacao"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "renderiza a mensagem do template e direciona ao e-mail"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "usa telefone no WhatsApp, nulo em canal sem provedor e marca fora da janela"
+   },
+   {
+    "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+    "name": "tolera cliente ausente"
+   },
+   {
     "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
     "name": "conferirPedido"
    },
@@ -163425,6 +163822,26 @@
     "name": "calcula datas antes, no dia e depois do vencimento em UTC"
    },
    {
+    "file": "supabase/functions/executar-regua-cobranca/domain.test.ts",
+    "name": "plano legado: sem etapas, dias_gatilho x canais com template por etapa/canal"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/domain.test.ts",
+    "name": "plano por etapas: usa dias_offset e o template/canal da etapa, ignorando dias_gatilho"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/domain.test.ts",
+    "name": "plano por etapas: etapa inativa, template inativo ou canal sem provedor não disparam"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/domain.test.ts",
+    "name": "plano por etapas: régua com todas as etapas desligadas não envia (não cai no legado)"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/domain.test.ts",
+    "name": "plano por etapas: mesmo dia e canal repetido fica só com a primeira (chave de idempotência)"
+   },
+   {
     "file": "supabase/functions/executar-regua-cobranca/enviar-whatsapp.test.ts",
     "name": "E-103: resposta só com link wa.me não conta como envio"
    },
@@ -163443,6 +163860,10 @@
    {
     "file": "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
     "name": "etapa 173: a busca de contas é paginada e cobre o conjunto inteiro"
+   },
+   {
+    "file": "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
+    "name": "etapas da régua: o plano vem de regua_cobranca_etapas (dias_offset + template da etapa)"
    },
    {
     "file": "supabase/functions/executar-regua-cobranca/segredo-tempo-constante.test.ts",
@@ -178937,14 +179358,16 @@
     ]
    },
    "registrar_evento_cobranca": {
-    "args": "p_conta_id uuid, p_evento text, p_mensagem text DEFAULT NULL::text, p_canal text DEFAULT NULL::text, p_destinatario text DEFAULT NULL::text, p_metadata jsonb DEFAULT '{}'::jsonb",
+    "args": "p_conta_id uuid, p_evento text, p_mensagem text DEFAULT NULL, p_canal text DEFAULT NULL, p_destinatario text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'::jsonb",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_id uuid; v_empresa uuid; BEGIN SELECT empresa_id INTO v_empresa FROM public.contas_receber WHERE id = p_conta_id; INSERT INTO public.historico_cobranca ( conta_receber_id, empresa_id, evento, mensagem, canal, destinatario, metadata, created_at ) VALUES ( p_conta_id, v_empresa, p_evento, p_mensagem, p_canal, p_destinatario, COALESCE(p_metadata, '{}'::jsonb), now() ) RETURNING id INTO v_id; RETURN v_id; END;",
-    "raises": [],
+    "body": "DECLARE v_id uuid; v_empresa uuid; BEGIN SELECT empresa_id INTO v_empresa FROM public.contas_receber WHERE id = p_conta_id; IF auth.uid() IS NOT NULL AND (v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa)) THEN RAISE EXCEPTION 'Sem permissão para esta empresa' USING ERRCODE = '42501'; END IF; INSERT INTO public.historico_cobranca ( conta_receber_id, empresa_id, evento, mensagem, canal, destinatario, metadata, created_at ) VALUES ( p_conta_id, v_empresa, p_evento, p_mensagem, p_canal, p_destinatario, COALESCE(p_metadata, '{}'::jsonb), now() ) RETURNING id INTO v_id; RETURN v_id; END;",
+    "raises": [
+     "Sem permissão para esta empresa"
+    ],
     "tables": [
      "contas_receber",
      "historico_cobranca",
@@ -183784,6 +184207,11 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "function": "registrar_evento_cobranca",
+    "msg": "Sem permissão para esta empresa",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -184153,6 +184581,14 @@
    {
     "file": "src/hooks/useReguaCobranca.ts",
     "limit": "200"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "limit": "100"
+   },
+   {
+    "file": "src/hooks/useReguaEtapas.ts",
+    "limit": "50"
    },
    {
     "file": "src/hooks/useRelatoriosAgendados.ts",
@@ -186561,6 +186997,7 @@
       "filtra:src/hooks/useConciliacaoAudit.ts",
       "filtra:src/hooks/useExpertContext.ts",
       "filtra:src/hooks/useInadimplenciaSegmentada.ts",
+      "filtra:src/hooks/useReguaEtapas.ts",
       "filtra:supabase/functions/copilot-global/index.ts",
       "filtra:supabase/functions/enviar-digest-conformidade/index.ts",
       "filtra:supabase/functions/executar-regua-cobranca/index.ts",
@@ -193878,6 +194315,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -203425,6 +203863,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_evento_cobranca",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_evento_cobranca",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
    },
    {
     "kind": "revoke",
@@ -214717,7 +215171,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 877,
+   "lines": 878,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -220397,6 +220851,55 @@
     "transition={{ delay: index * 0.1 }}"
    ]
   },
+  "src/components/cobranca/ReguaEtapaFormDialog.tsx": {
+   "path": "src/components/cobranca/ReguaEtapaFormDialog.tsx",
+   "lines": 140,
+   "exports": [
+    "interface FormEtapa",
+    "function ReguaEtapaFormDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "etapa-offset",
+     "rules": "type=number, step=1"
+    }
+   ]
+  },
+  "src/components/cobranca/ReguaEtapaLinha.tsx": {
+   "path": "src/components/cobranca/ReguaEtapaLinha.tsx",
+   "lines": 103,
+   "exports": [
+    "function ReguaEtapaLinha"
+   ]
+  },
+  "src/components/cobranca/ReguaEtapasEditor.tsx": {
+   "path": "src/components/cobranca/ReguaEtapasEditor.tsx",
+   "lines": 402,
+   "exports": [
+    "function ReguaEtapasEditor"
+   ],
+   "html_constraints": [
+    {
+     "field": "vencimento-exemplo",
+     "rules": "type=date"
+    }
+   ],
+   "rule_comments": [
+    "* Editor das etapas da régua de cobrança (dias antes/depois do vencimento + template),",
+    "Validação do formulário: o rascunho entra no conjunto das demais etapas da régua."
+   ]
+  },
+  "src/components/cobranca/ReguaEtapasSimulacao.tsx": {
+   "path": "src/components/cobranca/ReguaEtapasSimulacao.tsx",
+   "lines": 215,
+   "exports": [
+    "function SimularEtapaDialog",
+    "function HistoricoReguaEtapas"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ]
+  },
   "src/components/cobranca/WhatsAppHistoryPanel.tsx": {
    "path": "src/components/cobranca/WhatsAppHistoryPanel.tsx",
    "lines": 161,
@@ -220586,6 +221089,26 @@
     "Templates: exclusão",
     "exclui o template depois da confirmação",
     "não exclui quando o usuário cancela"
+   ]
+  },
+  "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx": {
+   "path": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+   "lines": 170,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "ReguaEtapasEditor",
+    "lista as etapas com deslocamento, template e canal",
+    "mostra a linha do tempo e o histórico",
+    "ativa/desativa a etapa pelo switch",
+    "reordena com os botões e desabilita as pontas",
+    "não deixa salvar sem template nem com deslocamento repetido no mesmo canal",
+    "cria a etapa válida com a próxima ordem",
+    "para quem não é admin esconde edição e mantém a simulação",
+    "sem empresa selecionada pede a seleção",
+    "estado vazio quando a régua não tem etapas"
    ]
   },
   "src/components/cobranca/previsao/PrevisaoClienteCard.tsx": {
@@ -247358,6 +247881,124 @@
     "200"
    ]
   },
+  "src/hooks/useReguaEtapas.ts": {
+   "path": "src/hooks/useReguaEtapas.ts",
+   "lines": 234,
+   "exports": [
+    "function useEtapasRegua",
+    "interface DadosEtapa",
+    "function useCriarEtapaRegua",
+    "function useAtualizarEtapaRegua",
+    "function useExcluirEtapaRegua",
+    "function useReordenarEtapasRegua",
+    "interface ContaSimulacao",
+    "function useContasParaSimulacao",
+    "interface EventoHistoricoRegua",
+    "function useHistoricoReguaEtapas",
+    "function useSimularEtapaRegua"
+   ],
+   "tables": [
+    {
+     "table": "regua_cobranca_etapas",
+     "op": "select"
+    },
+    {
+     "table": "regua_cobranca_etapas",
+     "op": "insert,select"
+    },
+    {
+     "table": "regua_cobranca_etapas",
+     "op": "select,update"
+    },
+    {
+     "table": "regua_cobranca_etapas",
+     "op": "delete,select"
+    },
+    {
+     "table": "regua_cobranca_etapas",
+     "op": "select,update"
+    },
+    {
+     "table": "contas_receber",
+     "op": "select"
+    },
+    {
+     "table": "historico_cobranca",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "regua_cobranca_etapas": [
+     "ativo",
+     "dias_offset",
+     "id",
+     "ordem",
+     "regua_id",
+     "template_id"
+    ],
+    "contas_receber": [
+     "cliente_nome",
+     "data_vencimento",
+     "empresa_id",
+     "id",
+     "status",
+     "valor"
+    ],
+    "historico_cobranca": [
+     "canal",
+     "conta_receber_id",
+     "created_at",
+     "destinatario",
+     "empresa_id",
+     "evento",
+     "id",
+     "mensagem",
+     "metadata"
+    ]
+   },
+   "rpc": [
+    "registrar_evento_cobranca"
+   ],
+   "errors": [
+    "Erro ao atualizar etapa: ${e.message}",
+    "Erro ao criar etapa: ${e.message}",
+    "Erro ao excluir etapa: ${e.message}",
+    "Erro ao registrar simulação: ${e.message}",
+    "Erro ao reordenar: ${e.message}",
+    "Sem permissão para ${acao}: nenhum registro foi alterado."
+   ],
+   "params": [
+    {
+     "name": "CHAVE_ETAPAS",
+     "value": "'regua-cobranca-etapas'"
+    },
+    {
+     "name": "CHAVE_HISTORICO",
+     "value": "'regua-cobranca-historico'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "useEtapasRegua",
+    "useCriarEtapaRegua",
+    "useAtualizarEtapaRegua",
+    "useExcluirEtapaRegua",
+    "useReordenarEtapasRegua",
+    "useContasParaSimulacao",
+    "useHistoricoReguaEtapas",
+    "useSimularEtapaRegua"
+   ],
+   "pagination": [
+    "100",
+    "50"
+   ]
+  },
   "src/hooks/useRelatorioAnual.ts": {
    "path": "src/hooks/useRelatorioAnual.ts",
    "lines": 44,
@@ -257631,7 +258272,7 @@
   },
   "src/lib/__tests__/regua-cobranca-template.contract.test.ts": {
    "path": "src/lib/__tests__/regua-cobranca-template.contract.test.ts",
-   "lines": 127,
+   "lines": 129,
    "is_test": true,
    "tables": [
     {
@@ -258517,6 +259158,120 @@
      "params": "key: string, type?: 'cpf' | 'cnpj' | 'phone' | 'email' | 'random'",
      "body": "const cleanKey = key.trim(); if (!type) { const cleanDigits = cleanKey.replace(/\\D/g, ''); if (cleanDigits.length === 11 && validateCPF(cleanDigits)) return true; if (cleanDigits.length === 14 && validateCNPJ(cleanDigits)) return true; if ((cleanDigits.length === 10 || cleanDigits.length === 11) && validatePhone(cleanDigits)) { return true; } if (cleanKey.includes('@') && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanKey)) return true; if (/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ …"
     }
+   ]
+  },
+  "src/lib/cobranca/reguaEtapas.ts": {
+   "path": "src/lib/cobranca/reguaEtapas.ts",
+   "lines": 368,
+   "exports": [
+    "const DIAS_OFFSET_MIN",
+    "const DIAS_OFFSET_MAX",
+    "interface EtapaRegua",
+    "interface EtapaRascunho",
+    "interface TemplateRegua",
+    "type CodigoProblema",
+    "interface ProblemaEtapa",
+    "interface ResultadoValidacao",
+    "const offsetDoTexto",
+    "function descreverOffset",
+    "function somarDias",
+    "function hojeUtcIso",
+    "function validarEtapasRegua",
+    "function proximaOrdem",
+    "interface MudancaOrdem",
+    "function reordenarEtapa",
+    "interface ItemLinhaDoTempo",
+    "function montarLinhaDoTempo",
+    "function vencimentoAlvoHoje",
+    "function contaNaJanelaHoje",
+    "interface DadosMensagemRegua",
+    "function renderizarMensagem",
+    "const EVENTO_ETAPA_SIMULADA",
+    "interface EntradaSimulacao",
+    "interface EventoSimulacao",
+    "const formatarDataBr",
+    "function montarEventoSimulacao"
+   ],
+   "enums": [
+    {
+     "name": "CodigoProblema",
+     "values": "template_obrigatorio | template_inexistente | template_inativo | offset_invalido | offset_fora_da_faixa | offset_duplicado | ordem_duplicada | ordem_fora_da_cronologia"
+    }
+   ],
+   "params": [
+    {
+     "name": "DIAS_OFFSET_MIN",
+     "value": "-365"
+    },
+    {
+     "name": "DIAS_OFFSET_MAX",
+     "value": "365"
+    },
+    {
+     "name": "EVENTO_ETAPA_SIMULADA",
+     "value": "'regua_etapa_simulada'"
+    }
+   ],
+   "rule_comments": [
+    "* Regras de negócio das etapas da régua de cobrança (`regua_cobranca_etapas`).",
+    "* Convenção do deslocamento (`dias_offset`): é o número de dias DESDE o vencimento,",
+    "- negativo → antes do vencimento (-3 = três dias antes);",
+    "- 0        → no dia do vencimento;",
+    "- positivo → depois do vencimento (7 = sete dias de atraso).",
+    "* Texto humano do deslocamento: \"3 dias antes\", \"No dia do vencimento\", \"1 dia depois\". */",
+    "Duplicidades: offset+canal (somente etapas ativas) e ordem.",
+    "A ordem deve acompanhar o tempo: etapa de ordem maior não pode disparar antes.",
+    "* Data em que a etapa dispara para um título com o vencimento informado. */",
+    "* Linha do tempo da régua para um vencimento de exemplo: uma entrada por etapa, em",
+    "* Vencimento que um título precisa ter HOJE para a etapa disparar hoje. */",
+    "* O título (pelo vencimento) está na janela de disparo de hoje da etapa? */"
+   ],
+   "doc": "Regras de negócio das etapas da régua de cobrança (`regua_cobranca_etapas`). Convenção do deslocamento (`dias_offset`): é o número de dias DESDE o vencimento, o mesmo contrato do executor (`dataAlvoUtc` em `executar-regua-cobranca/domain.ts`): - negativo → antes do vencimento (-3 = três dias antes); …",
+   "calc_fns": [
+    {
+     "name": "validarEtapasRegua",
+     "params": "etapas: readonly EtapaRascunho[], templates: readonly TemplateRegua[]",
+     "body": "const problemas: ProblemaEtapa[] = []; const porTemplate = new Map(templates.map((t) => [t.id, t])); const add = ( indice: number, codigo: CodigoProblema, severidade: 'erro' | 'aviso', mensagem: string ) => problemas.push({ indice, codigo, severidade, mensagem }); etapas.forEach((etapa, i) => { const template = etapa.template_id ? porTemplate.get(etapa.template_id) : undefined; if (!etapa.template_id) { add(i, 'template_obrigatorio', 'erro', 'Escolha o template de mensagem da etapa.'); } else if …"
+    }
+   ]
+  },
+  "src/lib/cobranca/__tests__/reguaEtapas.test.ts": {
+   "path": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+   "lines": 345,
+   "is_test": true,
+   "tests": [
+    "descreverOffset",
+    "descreve antes, no dia e depois",
+    "somarDias / vencimentoAlvoHoje",
+    "soma dias atravessando mês e ano sem depender do fuso",
+    "o vencimento alvo é hoje menos o deslocamento (mesmo contrato do executor)",
+    "validarEtapasRegua",
+    "aceita um conjunto coerente",
+    "exige template",
+    "recusa template que não é da empresa (fora da lista)",
+    "avisa (sem bloquear) quando o template está inativo",
+    "não avisa de template inativo em etapa desativada",
+    "recusa deslocamento vazio, fracionário ou fora da faixa",
+    "recusa o mesmo deslocamento no mesmo canal entre etapas ativas",
+    "permite o mesmo deslocamento em canais diferentes e quando uma das etapas está inativa",
+    "recusa ordem repetida",
+    "avisa quando a ordem contradiz a cronologia",
+    "os offsets 1, 3 e 7 dos registros existentes em produção são válidos",
+    "proximaOrdem / reordenarEtapa",
+    "próxima ordem é max + 1 (1 para lista vazia)",
+    "troca a etapa com a vizinha",
+    "não muda nada nas pontas nem para id desconhecido",
+    "renormaliza ordens com buracos ou repetidas",
+    "montarLinhaDoTempo",
+    "ordena cronologicamente e calcula as datas a partir do vencimento",
+    "marca etapa ativa com template inativo ou ausente como sem envio",
+    "desempata datas iguais pela ordem",
+    "renderizarMensagem",
+    "é idêntica ao aplicarVariaveis do executor",
+    "montarEventoSimulacao",
+    "renderiza a mensagem do template e direciona ao e-mail",
+    "usa telefone no WhatsApp, nulo em canal sem provedor e marca fora da janela",
+    "tolera cliente ausente"
    ]
   },
   "src/lib/compras/conferencia-pedido.ts": {
@@ -269359,7 +270114,7 @@
   },
   "src/pages/Cobrancas.tsx": {
    "path": "src/pages/Cobrancas.tsx",
-   "lines": 415,
+   "lines": 419,
    "exports": [
     "function Cobrancas"
    ],
@@ -269525,7 +270280,7 @@
   },
   "src/pages/Configuracoes.tsx": {
    "path": "src/pages/Configuracoes.tsx",
-   "lines": 405,
+   "lines": 409,
    "exports": [
     "function Configuracoes"
    ],
@@ -283814,17 +284569,22 @@
   },
   "supabase/functions/executar-regua-cobranca/domain.test.ts": {
    "path": "supabase/functions/executar-regua-cobranca/domain.test.ts",
-   "lines": 22,
+   "lines": 159,
    "is_test": true,
    "tests": [
     "normaliza dias, remove duplicados e rejeita valores inválidos",
     "normaliza e limita canais ao contrato conhecido",
-    "calcula datas antes, no dia e depois do vencimento em UTC"
+    "calcula datas antes, no dia e depois do vencimento em UTC",
+    "plano legado: sem etapas, dias_gatilho x canais com template por etapa/canal",
+    "plano por etapas: usa dias_offset e o template/canal da etapa, ignorando dias_gatilho",
+    "plano por etapas: etapa inativa, template inativo ou canal sem provedor não disparam",
+    "plano por etapas: régua com todas as etapas desligadas não envia (não cai no legado)",
+    "plano por etapas: mesmo dia e canal repetido fica só com a primeira (chave de idempotência)"
    ]
   },
   "supabase/functions/executar-regua-cobranca/domain.ts": {
    "path": "supabase/functions/executar-regua-cobranca/domain.ts",
-   "lines": 55,
+   "lines": 153,
    "exports": [
     "const CANAIS_REGUA",
     "type CanalRegua",
@@ -283833,13 +284593,21 @@
     "function aplicarVariaveis",
     "function normalizarDiasGatilho",
     "function normalizarCanais",
-    "function dataAlvoUtc"
+    "function dataAlvoUtc",
+    "interface DisparoPlanejado",
+    "interface ReguaPlanejavel",
+    "const rotuloDia",
+    "function planejarDisparos",
+    "function diasDoPlano"
    ],
    "enums": [
     {
      "name": "CANAIS_REGUA",
      "values": "'email', 'whatsapp', 'sms', 'telefone'"
     }
+   ],
+   "rule_comments": [
+    "* Um disparo a executar: em `dia` (desde o vencimento), por `canal`, com a `etapa` como rótulo. */"
    ],
    "calc_fns": [
     {
@@ -283861,7 +284629,7 @@
   },
   "supabase/functions/executar-regua-cobranca/index.ts": {
    "path": "supabase/functions/executar-regua-cobranca/index.ts",
-   "lines": 380,
+   "lines": 384,
    "exports": [
     "const handler",
     "function enviarCobranca"
@@ -283869,7 +284637,7 @@
    "tables": [
     {
      "table": "regua_cobranca",
-     "op": "select"
+     "op": "ref"
     },
     {
      "table": "contas_receber",
@@ -283889,18 +284657,6 @@
     }
    ],
    "table_cols": {
-    "regua_cobranca": [
-     "ativo",
-     "auto_executar",
-     "canais",
-     "descricao",
-     "dias_gatilho",
-     "empresa_id",
-     "etapa",
-     "id",
-     "nome",
-     "ordem"
-    ],
     "contas_receber": [
      "data_vencimento",
      "empresa_id",
@@ -283975,7 +284731,7 @@
   },
   "supabase/functions/executar-regua-cobranca/resiliencia.test.ts": {
    "path": "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
-   "lines": 136,
+   "lines": 183,
    "is_test": true,
    "params": [
     {
@@ -283988,7 +284744,8 @@
    ],
    "tests": [
     "etapa 172: falha na reserva de uma conta não aborta o lote",
-    "etapa 173: a busca de contas é paginada e cobre o conjunto inteiro"
+    "etapa 173: a busca de contas é paginada e cobre o conjunto inteiro",
+    "etapas da régua: o plano vem de regua_cobranca_etapas (dias_offset + template da etapa)"
    ],
    "uses_service_role": true
   },
@@ -297348,6 +298105,11 @@
    "lines": 26,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql": {
+   "path": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
+   "lines": 62,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -297519,10 +298281,45 @@
   }
  },
  "git": {
-  "sha": "6dda8a554da4f9d6b49bc31b9a80a90e232ebd15",
+  "sha": "9a849b327e652be333cb63aab5936b6810301fae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9a849b3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: editor de etapas da régua de cobrança com histórico (#857)",
+    "files": [
+     "scripts/integrity/baseline/allowed-secdef-exec.json",
+     "scripts/security/test-privilege-baseline.sql",
+     "src/components/cobranca/ReguaEtapaFormDialog.tsx",
+     "src/components/cobranca/ReguaEtapaLinha.tsx",
+     "src/components/cobranca/ReguaEtapasEditor.tsx",
+     "src/components/cobranca/ReguaEtapasSimulacao.tsx",
+     "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
+     "src/hooks/useReguaEtapas.ts",
+     "src/lib/__tests__/regua-cobranca-template.contract.test.ts",
+     "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
+     "src/lib/cobranca/reguaEtapas.ts",
+     "src/pages/Cobrancas.tsx",
+     "src/pages/Configuracoes.tsx",
+     "supabase/functions/executar-regua-cobranca/domain.test.ts",
+     "supabase/functions/executar-regua-cobranca/domain.ts",
+     "supabase/functions/executar-regua-cobranca/index.ts",
+     "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
+     "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+    ]
+   },
+   {
+    "sha": "28868a2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "6dda8a5",
     "date": "2026-12-09",
@@ -298375,52 +299172,19 @@
      "src/pages/tributario/ProjecaoReforma.tsx",
      "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx"
     ]
-   },
-   {
-    "sha": "1111c75",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)",
-    "files": [
-     "src/components/security/IpWhitelistDialog.tsx",
-     "src/components/security/IpWhitelistPanel.tsx",
-     "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
-     "src/hooks/useIpWhitelist.ts",
-     "src/lib/__tests__/ip-whitelist-schema.test.ts",
-     "src/lib/ip-whitelist-schema.ts",
-     "src/pages/Seguranca.tsx"
-    ]
-   },
-   {
-    "sha": "66058b2",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: painel Regras de alertas e histórico de envios em /admin/telemetria (#817)",
-    "files": [
-     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
-     "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
-     "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
-     "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
-     "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
-     "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
-     "src/hooks/useRegrasAlerta.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    4
+   ],
    [
     "env.manifest.json",
     4
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    3
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
     3
    ],
    [
@@ -298434,6 +299198,22 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    2
+   ],
+   [
+    "src/pages/Cobrancas.tsx",
+    2
+   ],
+   [
+    "supabase/functions/executar-regua-cobranca/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
+    2
    ],
    [
     "src/hooks/useBoletos.ts",
@@ -298473,22 +299253,6 @@
    ],
    [
     "scripts/security/index-drift.mjs",
-    2
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "deno.lock",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 324,
+ "total": 325,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2050,7 +2050,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2069,6 +2069,7 @@
     "src/components/clientes/RiscoCreditoCard.tsx",
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
+    "src/components/cobranca/ReguaEtapasEditor.tsx",
     "src/components/command-palette/CommandPalette.tsx",
     "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
@@ -2080,8 +2081,7 @@
     "src/components/configuracoes/RetencaoDadosPanel.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
     "src/components/configuracoes/SecurityStatusBanner.tsx",
-    "src/components/contabilidade/DreBalancoTab.tsx",
-    "src/components/contabilidade/FilterPresetsManager.tsx"
+    "src/components/contabilidade/DreBalancoTab.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -6778,12 +6778,49 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/cobranca/FilaCobrancasPanel.tsx",
-    "src/components/cobranca/ReguaCobrancaConfig.tsx"
+    "src/components/cobranca/ReguaCobrancaConfig.tsx",
+    "src/components/cobranca/ReguaEtapasEditor.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useReguaEtapas.ts",
+   "hooks_exportados": [
+    "useAtualizarEtapaRegua",
+    "useContasParaSimulacao",
+    "useCriarEtapaRegua",
+    "useEtapasRegua",
+    "useExcluirEtapaRegua",
+    "useHistoricoReguaEtapas",
+    "useReordenarEtapasRegua",
+    "useSimularEtapaRegua"
+   ],
+   "linhas": 233,
+   "dominio": "hooks",
+   "tabelas": [
+    "contas_receber",
+    "historico_cobranca",
+    "regua_cobranca_etapas"
+   ],
+   "rpcs": [
+    "registrar_evento_cobranca"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "src/components/cobranca/ReguaEtapasSimulacao.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useRelatorioAnual.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1055,
+ "total": 1059,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -3516,6 +3516,77 @@
    "linhas": 80,
    "dominio": "components/cobranca",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ReguaEtapaFormDialog.tsx",
+   "exports": [
+    "FormEtapa",
+    "ReguaEtapaFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 139,
+   "dominio": "components/cobranca",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ReguaEtapaLinha.tsx",
+   "exports": [
+    "ReguaEtapaLinha"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/cobranca",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ReguaEtapasEditor.tsx",
+   "exports": [
+    "ReguaEtapasEditor"
+   ],
+   "export_default": null,
+   "linhas": 401,
+   "dominio": "components/cobranca",
+   "hooks_locais": [
+    "useAtualizarEtapaRegua",
+    "useAuth",
+    "useCriarEtapaRegua",
+    "useEtapasRegua",
+    "useExcluirEtapaRegua",
+    "useReguaCobranca",
+    "useReordenarEtapasRegua",
+    "useTemplatesCobranca"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ReguaEtapasSimulacao.tsx",
+   "exports": [
+    "HistoricoReguaEtapas",
+    "SimularEtapaDialog"
+   ],
+   "export_default": null,
+   "linhas": 214,
+   "dominio": "components/cobranca",
+   "hooks_locais": [
+    "useContasParaSimulacao",
+    "useHistoricoReguaEtapas",
+    "useSimularEtapaRegua"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12030,7 +12101,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -12046,7 +12117,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -12084,7 +12155,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 489,
+   "usado_por": 492,
    "orfao": false
   },
   {
@@ -12133,7 +12204,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 575,
+   "usado_por": 579,
    "orfao": false
   },
   {
@@ -12174,7 +12245,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 515,
+   "usado_por": 517,
    "orfao": false
   },
   {
@@ -12370,7 +12441,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 159,
    "orfao": false
   },
   {
@@ -12567,7 +12638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 246,
+   "usado_por": 248,
    "orfao": false
   },
   {
@@ -12581,7 +12652,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 187,
+   "usado_por": 190,
    "orfao": false
   },
   {
@@ -12913,7 +12984,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -13012,7 +13083,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -13070,7 +13141,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 84,
+   "usado_por": 86,
    "orfao": false
   },
   {
@@ -14459,7 +14530,7 @@
     "Cobrancas"
    ],
    "export_default": "Cobrancas",
-   "linhas": 414,
+   "linhas": 418,
    "dominio": "pages",
    "hooks_locais": [
     "useAgingData",
@@ -14642,7 +14713,7 @@
     "Configuracoes"
    ],
    "export_default": "Configuracoes",
-   "linhas": 404,
+   "linhas": 408,
    "dominio": "pages",
    "hooks_locais": [
     "usePreferenciasSistema",
