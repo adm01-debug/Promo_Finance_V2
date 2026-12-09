@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb",
+  "sha": "62c829fb2fa68ca165989f60d1bdadeeb5af845e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 11:25 UTC",
+  "generated_at": "2026-12-09 12:42 UTC",
   "files_total": 4999,
   "code_files": 4500,
   "code_lines": 643779
@@ -303631,10 +303631,28 @@
   }
  },
  "git": {
-  "sha": "74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb",
+  "sha": "62c829fb2fa68ca165989f60d1bdadeeb5af845e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "62c829f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)",
+    "files": [
+     ".github/workflows/functions-deploy.yml"
+    ]
+   },
+   {
+    "sha": "cfaef69",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "74fdca0",
     "date": "2026-12-09",
@@ -304568,35 +304586,13 @@
     "files": [
      "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql"
     ]
-   },
-   {
-    "sha": "b236fa0",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore: traz para o repo as 7 migrations que só existiam em produção (#768)",
-    "files": [
-     ".gitleaks.toml",
-     "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
-     "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
-     "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
-     "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
-     "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
-     "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
-     "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql"
-    ]
-   },
-   {
-    "sha": "f60512e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    5
+   ],
    [
     "supabase/config.toml",
     5
@@ -304604,10 +304600,6 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     5
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    4
    ],
    [
     "env.manifest.json",
@@ -304623,10 +304615,6 @@
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    3
-   ],
-   [
-    ".gitleaks.toml",
     3
    ],
    [
@@ -304675,6 +304663,10 @@
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
+    2
+   ],
+   [
+    "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
     2
    ]
   ]

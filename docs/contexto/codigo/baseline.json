@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb",
+  "commit": "62c829fb2fa68ca165989f60d1bdadeeb5af845e",
   "branch": "main",
-  "data_commit": "2026-12-09T11:06:35Z",
+  "data_commit": "2026-12-09T09:20:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "62c829f",
+    "data": "2026-12-09",
+    "assunto": "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)"
+   },
+   {
+    "sha": "cfaef69",
+    "data": "2026-12-09",
+    "assunto": "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)"
+   },
    {
     "sha": "74fdca0",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "b245d18",
     "data": "2026-12-08",
     "assunto": "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi"
-   },
-   {
-    "sha": "cfe3e38",
-    "data": "2026-12-08",
-    "assunto": "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)"
-   },
-   {
-    "sha": "7acf11e",
-    "data": "2026-12-08",
-    "assunto": "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)"
    }
   ],
-  "arquivos_mudados_7d": 1534,
+  "arquivos_mudados_7d": 940,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -184,12 +184,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "src/components/nfe",
+    "pasta": "scripts/integrity/baseline",
     "mudancas": 62
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 61
+    "pasta": "src/components/nfe",
+    "mudancas": 62
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -246,16 +246,8 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
@@ -274,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 7
    },
@@ -288,6 +284,10 @@
    {
     "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
+    "mudancas": 6
    },
    {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",

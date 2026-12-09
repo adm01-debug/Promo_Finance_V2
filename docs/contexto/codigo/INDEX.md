@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb` (2026-12-09T11:06:35Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62c829fb2fa68ca165989f60d1bdadeeb5af845e` (2026-12-09T09:20:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -492,7 +492,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (25)
+- scripts/integrity/baseline/schema-counts.json (26)
 - docs/qa/05-PROGRESSO.md (24)
 - scripts/integrity/baseline/expected-policies.json (20)
 - bun.lock (19)
@@ -504,9 +504,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/asaas-webhook/index.ts (9)
 - env.manifest.json (8)
 - src/App.tsx (8)
-- src/integrations/supabase/types.ts (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (7)
+- docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (7)
+- scripts/integrity/baseline/expected-crons.json (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -669,6 +669,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
+- 2026-12-09 `cfaef69` fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)
 - 2026-12-09 `74fdca0` feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)
 - 2026-12-09 `a0511fd` feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)
 - 2026-12-09 `43fb88d` feat: painel de gates de segurança e manutenção segura do banco (#856)
@@ -682,8 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `3d8bdf2` fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)
 - 2026-12-09 `d890ed3` chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)
 - 2026-12-08 `6e7c84d` fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)
-- 2026-12-08 `f8f0130` chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)
-- 2026-12-08 `3779da5` feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

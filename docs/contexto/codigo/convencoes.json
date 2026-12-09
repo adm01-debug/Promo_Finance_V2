@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)",
+   "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)",
    "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)",
    "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)",
-   "feat: painel de gates de segurança e manutenção segura do banco (#856)",
-   "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
-   "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)"
+   "feat: painel de gates de segurança e manutenção segura do banco (#856)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
