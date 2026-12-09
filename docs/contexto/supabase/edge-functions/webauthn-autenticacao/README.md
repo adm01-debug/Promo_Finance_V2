@@ -1,0 +1,12 @@
+# Edge Function `webauthn-autenticacao`
+
+| campo | valor |
+|---|---|
+| nome | webauthn-autenticacao |
+| status | ACTIVE |
+| versão | 1 |
+| verify_jwt | sim |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-autenticacao/index.ts |
+| import_map |  |
+| URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/webauthn-autenticacao |
+| fonte no repo | `supabase/functions/webauthn-autenticacao/` |

@@ -336,7 +336,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.logs_conciliacao_retroativa | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.metas_financeiras | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.metas_financeiras | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mfa_sessions | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mfa_sessions | authenticated | DELETE, SELECT |
 | public.mfa_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.movimentacoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.movimentacoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -552,7 +552,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_filter_presets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_onboarding_progress | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_onboarding_progress | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_passkeys | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.user_passkeys | authenticated | DELETE, SELECT |
 | public.user_passkeys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_preferences | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_preferences | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -600,7 +600,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_tributario_dashboard | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_webhooks_recentes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_webhooks_recentes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.webauthn_challenges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.webauthn_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.webauthn_credentials | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.webauthn_credentials | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -659,6 +658,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.empresas_certificados.updated_at | authenticated | SELECT |
 | public.empresas_certificados.valido_ate | authenticated | SELECT |
 | public.empresas_certificados.valido_de | authenticated | SELECT |
+| public.user_passkeys.friendly_name | authenticated | UPDATE |
 
 
 ## Sequences (roles da API)

@@ -1,6 +1,6 @@
 # public.bitrix24_tokens
 
-> Dicionário estrutural de public.bitrix24_tokens (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: PRIMARY KEY (id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum
+> LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui.
 
 | propriedade | valor |
 |---|---|

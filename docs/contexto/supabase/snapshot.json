@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_FAILED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -411,9 +411,9 @@
         "name": "bitrix24-sync",
         "slug": "bitrix24-sync",
         "status": "ACTIVE",
-        "updated_at": 1796105358255,
+        "updated_at": 1796823991968,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -795,9 +795,9 @@
         "name": "executar-regua-cobranca",
         "slug": "executar-regua-cobranca",
         "status": "ACTIVE",
-        "updated_at": 1796105443443,
+        "updated_at": 1796815527149,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1100,6 +1100,18 @@
         "version": 166
       },
       {
+        "created_at": 1796815515081,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/mfa-sessoes/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "mfa-sessoes",
+        "slug": "mfa-sessoes",
+        "status": "ACTIVE",
+        "updated_at": 1796815515081,
+        "verify_jwt": true,
+        "version": 1
+      },
+      {
         "created_at": 1794586833536,
         "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/monitor-health/index.ts",
         "import_map": null,
@@ -1194,6 +1206,18 @@
         "updated_at": 1796105526412,
         "verify_jwt": true,
         "version": 165
+      },
+      {
+        "created_at": 1796813552857,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/observabilidade-banco/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "observabilidade-banco",
+        "slug": "observabilidade-banco",
+        "status": "ACTIVE",
+        "updated_at": 1796815524233,
+        "verify_jwt": true,
+        "version": 2
       },
       {
         "created_at": 1785410693262,
@@ -1587,9 +1611,9 @@
         "name": "validate-ip-geo",
         "slug": "validate-ip-geo",
         "status": "ACTIVE",
-        "updated_at": 1796105606503,
+        "updated_at": 1796815529448,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1602,6 +1626,30 @@
         "updated_at": 1796105609180,
         "verify_jwt": true,
         "version": 162
+      },
+      {
+        "created_at": 1796815519089,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-autenticacao/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "webauthn-autenticacao",
+        "slug": "webauthn-autenticacao",
+        "status": "ACTIVE",
+        "updated_at": 1796815519089,
+        "verify_jwt": true,
+        "version": 1
+      },
+      {
+        "created_at": 1796815521734,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-registro/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "webauthn-registro",
+        "slug": "webauthn-registro",
+        "status": "ACTIVE",
+        "updated_at": 1796815521734,
+        "verify_jwt": true,
+        "version": 1
       },
       {
         "created_at": 1787655368587,
@@ -9815,7 +9863,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": "Dicionário estrutural da coluna lalamove_status em public.bitrix24_stage_mappings. Papel funcional indicado pelo identificador: lalamove_status; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
+        "comment": "LEGADO: nome herdado de integração anterior. Use status_interno.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -9823,6 +9871,19 @@
         "name": "lalamove_status",
         "nullable": false,
         "position": 6,
+        "schema": "public",
+        "table": "bitrix24_stage_mappings",
+        "type": "text"
+      },
+      {
+        "comment": "Status interno do título (pendente, pago, vencido...) para a etapa do Bitrix24. Substitui lalamove_status (legado, mantido em espelho).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status_interno",
+        "nullable": true,
+        "position": 7,
         "schema": "public",
         "table": "bitrix24_stage_mappings",
         "type": "text"
@@ -11633,6 +11694,45 @@
         "schema": "public",
         "table": "bloqueios_duplicidade",
         "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_por",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "bloqueios_duplicidade",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_em",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "bloqueios_duplicidade",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao_resolucao",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "bloqueios_duplicidade",
+        "type": "text"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.boletos. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -74117,6 +74217,15 @@
           "jobname": "sincronizar-espelho-fontes",
           "schedule": "0 */4 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.gerar_alertas_pendencias_conciliacao(7);",
+          "database": "postgres",
+          "jobid": 67,
+          "jobname": "gerar-alertas-pendencia-conciliacao-diario",
+          "schedule": "20 8 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -74802,6 +74911,7 @@
           "cron": [],
           "db": [
             "private.evento_inbox_ao_receber",
+            "public.eventos_reprocessar_entrada",
             "public.reprocessar_evento_recebido"
           ],
           "triggers": [],
@@ -74937,6 +75047,201 @@
         "returns": "uuid",
         "schema": "private",
         "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_dry_run boolean, p_confirmacao text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "af55c8bf20a4d1a8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_backfill_empresa_id",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, estrategia text, registros_ajustados bigint, pendentes bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_table text, p_retention_months integer, p_confirmacao text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "a18f5a9a3b4b9e83",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_drop_old_partitions",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_table text, p_retention_months integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "f28ffd5ace6b3f22",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_preview_drop_old_partitions",
+        "owner": "postgres",
+        "returns": "TABLE(particao text, limite_superior date, tamanho_bytes bigint, sera_removida boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "ad0a4596d4a0de12",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_run_daily_cleanup",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "4d6715c0d87c2483",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_tabelas_particionadas",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, particoes integer)",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -75148,12 +75453,56 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_novo contas_pagar",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.validar_duplicidade_financeira"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "cde364ed5dbd516a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "avaliar_regras_duplicidade_pagar",
+        "owner": "postgres",
+        "returns": "TABLE(o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_dry_run boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.admin_backfill_empresa_id"
+          ],
           "triggers": [],
           "views": []
         },
@@ -75383,6 +75732,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/observabilidade-banco/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260712185129_20f89e52-aae5-49ec-98e1-8da9da162328.sql",
               "hits": 1
             },
@@ -75395,7 +75748,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76467,11 +76820,19 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useObservabilidadeBanco.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260825130000_fixes_phd_validation.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [
             "29:pgss-weekly-baseline"
           ],
@@ -76485,7 +76846,7 @@
         ],
         "definition": null,
         "definition_sha": "e4482d16a64f4e8f",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -76494,6 +76855,36 @@
         "name": "compare_pg_stat_baseline",
         "owner": "postgres",
         "returns": "TABLE(queryid bigint, query text, baseline_calls bigint, current_calls bigint, calls_delta bigint, baseline_mean_ms double precision, current_mean_ms double precision, mean_delta_pct numeric, baseline_total_ms double precision, current_total_ms double precision)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "c3e9e0af71d1944e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "concluir_verificacao_email",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -76813,6 +77204,36 @@
         "name": "confirmar_envio_cobranca",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "ec0c9c4d6838e20f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "consumir_token_reset_senha",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -77312,11 +77733,17 @@
             {
               "file": "supabase/migrations/20261113114643_drop_old_partitions_alinha_repo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.admin_drop_old_partitions"
+          ],
           "triggers": [],
           "views": []
         },
@@ -77376,6 +77803,66 @@
         "returns": "uuid",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_email text, p_ttl_minutos integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "38294df6b3cf0a92",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "emitir_token_reset_senha",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "089abef200b961c0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "emitir_verificacao_email",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -77504,7 +77991,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 105,
+          "code_total_files": 108,
           "cron": [],
           "db": [
             "public.cadastrar_chave_pix_fornecedor",
@@ -77526,9 +78013,11 @@
             "public.nfe_unlink_conta_pagar",
             "public.processar_regua_cobranca",
             "public.registrar_auditoria_config",
+            "public.registrar_evento_cobranca",
             "public.registrar_evento_pagar",
             "public.registrar_evento_receber",
             "public.registrar_nfe_com_creditos",
+            "public.resolver_bloqueio_duplicidade",
             "public.salvar_nfe_autorizada",
             "public.solicitacao_aprovacao_visivel",
             "public.validar_chave_pix_fornecedor"
@@ -77962,6 +78451,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_nome text, p_ativo boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: liga/desliga uma rota. Rota não se apaga (FK de outbox_entregas).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "afdde574a904875a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_destino_ativar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: cadastra/altera uma rota. Exige https e segredo_env PROMO_EVENTOS_*.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "fb76b93670154fbc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_destino_salvar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
           "code": [
@@ -77995,6 +78544,126 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: rotas e a fila de cada uma. Mostra o NOME do env do segredo, nunca o segredo.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "960d2e547f4296f9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_painel_destinos",
+        "owner": "postgres",
+        "returns": "TABLE(nome text, url text, tipos text[], segredo_env text, ativo boolean, max_tentativas integer, criado_em timestamp with time zone, pendentes bigint, entregues bigint, mortos bigint, ultima_entrega_em timestamp with time zone, ultimo_erro text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_resolvidos boolean, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: o que chegou e o Finance não conseguiu tratar.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "02e13a3711f58f85",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_painel_entrada_erros",
+        "owner": "postgres",
+        "returns": "TABLE(evento_id uuid, tipo text, erro text, tentativas integer, primeiro_em timestamp with time zone, ultimo_em timestamp with time zone, resolvido_em timestamp with time zone, origem text, recebido_em timestamp with time zone, processado_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_status text, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: fila de saída sem dados/ids do envelope (diagnóstico sem vazar carga).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "08c235e9122b815d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_painel_fila",
+        "owner": "postgres",
+        "returns": "TABLE(evento_id uuid, destino text, status text, tentativas integer, proxima_tentativa_em timestamp with time zone, reservado_em timestamp with time zone, entregue_em timestamp with time zone, ultimo_erro text, tipo text, origem text, ocorrido_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: um número por estado da fila. Só admin (is_user_admin).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "33fa3be475eb391e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_painel_resumo",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text",
@@ -78062,6 +78731,66 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "eventos_receber",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_destino text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: devolve à fila uma entrega morta, zerando as tentativas. Ato humano.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "251e47243f792077",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reenfileirar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel do barramento: reprocessa um evento recebido pelo mesmo trilho do gatilho.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d3482982a58b3cf3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_entrada",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -78156,6 +78885,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useAsaasEstatisticas.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711182522_70a54a27-3f2e-42ea-8ff2-71bd1b76dc2b.sql",
               "hits": 1
             },
@@ -78166,9 +78899,13 @@
             {
               "file": "supabase/migrations/20260903000900_fix_export_asaas_audit_csv_idor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78180,7 +78917,7 @@
         ],
         "definition": null,
         "definition_sha": "e5e6080fff64fdb4",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -78402,6 +79139,43 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.bitrix24_stage_mappings.trg_bitrix_stage_mappings_sync_status"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "053cc87a8cd6cfbc",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_bitrix_stage_mappings_sync_status",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_empresa_id uuid, p_competencia text",
@@ -78958,11 +79732,16 @@
             {
               "file": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
+            "public.get_db_gate_findings",
             "public.get_isolamento_tenant_findings"
           ],
           "triggers": [],
@@ -78991,10 +79770,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79029,11 +79815,16 @@
             {
               "file": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.get_db_gate_findings",
             "public.get_isolamento_tenant_findings"
           ],
           "triggers": [],
@@ -79066,11 +79857,17 @@
             {
               "file": "scripts/integrity/09_views.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79105,11 +79902,16 @@
             {
               "file": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.get_db_gate_findings",
             "public.get_isolamento_tenant_findings"
           ],
           "triggers": [],
@@ -79142,11 +79944,17 @@
             {
               "file": "scripts/integrity/11_pii_mask.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79177,11 +79985,17 @@
             {
               "file": "scripts/integrity/12_index_bloat.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79212,11 +80026,21 @@
             {
               "file": "scripts/integrity/13_unused_indexes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/observabilidade-banco/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79247,11 +80071,17 @@
             {
               "file": "scripts/integrity/14_retencao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_db_gate_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79321,6 +80151,38 @@
         "name": "generate_reconciliation_suggestions",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_dias_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "67:gerar-alertas-pendencia-conciliacao-diario"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cria alertas tipo pendencia_conciliacao para transacoes bancarias nao conciliadas ha mais de p_dias_limite dias, um por usuario com vinculo ativo na empresa da conta, deduplicado em 7 dias. Prioridade media ate 15 dias e alta acima; nunca critica, para nao disparar o push de fn_notificar_alerta_critico_push. Chamada pelo cron gerar-alertas-pendencia-conciliacao-diario e pelo botao do painel de conciliacao (admin, manager ou financeiro).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3c04750e5050ef23",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "gerar_alertas_pendencias_conciliacao",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -79656,8 +80518,17 @@
       {
         "args": "p_empresa_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAsaasEstatisticas.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -79669,7 +80540,7 @@
         ],
         "definition": null,
         "definition_sha": "bd09569bf7cc8ac5",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -80002,6 +80873,45 @@
         "name": "get_cron_run_history",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_gate text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "68186e66c6eea281",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_db_gate_findings",
+        "owner": "postgres",
+        "returns": "TABLE(gate text, objeto text, detalhe text, extra text, motivo text)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -80987,7 +81897,8 @@
           "code_total_files": 58,
           "cron": [],
           "db": [
-            "public.cadastrar_chave_pix_fornecedor"
+            "public.cadastrar_chave_pix_fornecedor",
+            "public.gerar_alertas_pendencias_conciliacao"
           ],
           "triggers": [],
           "views": []
@@ -81172,9 +82083,14 @@
               "hits": 4
             }
           ],
-          "code_total_files": 219,
+          "code_total_files": 222,
           "cron": [],
           "db": [
+            "public.admin_backfill_empresa_id",
+            "public.admin_drop_old_partitions",
+            "public.admin_preview_drop_old_partitions",
+            "public.admin_run_daily_cleanup",
+            "public.admin_tabelas_particionadas",
             "public.auditar_acessos_cross_tenant",
             "public.backfill_empresa_id",
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -81185,6 +82101,7 @@
             "public.compare_pg_stat_baseline",
             "public.definir_empresa_padrao",
             "public.delete_cron_job",
+            "public.emitir_token_reset_senha",
             "public.export_asaas_audit_csv",
             "public.fn_transferencia_movimentacao",
             "public.get_acessos_suspeitos",
@@ -81196,6 +82113,7 @@
             "public.get_cobertura_fiscal_uf",
             "public.get_cron_jobs",
             "public.get_cron_run_history",
+            "public.get_db_gate_findings",
             "public.get_frontend_error_groups",
             "public.get_frontend_error_occurrences",
             "public.get_integrity_alerts",
@@ -81211,12 +82129,14 @@
             "public.get_user_roles",
             "public.is_org_membro",
             "public.is_org_responsavel",
+            "public.listar_auditoria_reset_senha",
             "public.monitor_table_bloat",
             "public.prevent_profile_privilege_escalation",
             "public.refresh_performance_alerts_weekly",
             "public.registrar_auditoria_config",
             "public.reprocess_dlq",
             "public.resolve_integrity_alert",
+            "public.resolver_bloqueio_duplicidade",
             "public.run_observability_rpc",
             "public.sefaz_run_observability_checks",
             "public.silenciar_alerta_erro_frontend",
@@ -81344,9 +82264,13 @@
             {
               "file": "supabase/migrations/20261112134324_cron_monitorar_erros_segredo_internal_jobs.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -81637,6 +82561,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/validate-ip-geo/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711182305_235d2c5d-ac26-468a-88df-339dbccf4c61.sql",
               "hits": 1
             },
@@ -81649,7 +82577,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -81940,7 +82868,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.status_token_reset_senha"
+          ],
           "triggers": [],
           "views": []
         },
@@ -81975,7 +82905,16 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.eventos_destino_ativar",
+            "public.eventos_destino_salvar",
+            "public.eventos_painel_destinos",
+            "public.eventos_painel_entrada_erros",
+            "public.eventos_painel_fila",
+            "public.eventos_painel_resumo",
+            "public.eventos_reenfileirar",
+            "public.eventos_reprocessar_entrada"
+          ],
           "triggers": [],
           "views": []
         },
@@ -82125,6 +83064,36 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "09d1e056257b07b4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "listar_auditoria_reset_senha",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, user_email text, token_final text, emitido_em timestamp with time zone, expira_em timestamp with time zone, usado_em timestamp with time zone, ip_origem text)",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -83804,6 +84773,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_empresa_id uuid, p_dados jsonb, p_motivo text, p_campos jsonb, p_valor numeric, p_documento text, p_fornecedor_id uuid, p_vencimento date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.validar_duplicidade_financeira"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "96584794fc8382fe",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_bloqueio_duplicidade_regra_remoto",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -83845,8 +84851,17 @@
       {
         "args": "p_conta_id uuid, p_evento text, p_mensagem text, p_canal text, p_destinatario text, p_metadata jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/hooks/useReguaEtapas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -83857,8 +84872,8 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "23b2208f4aeeb575",
-        "execute_api_roles": "service_role",
+        "definition_sha": "fed6a01855845d71",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -84588,6 +85603,49 @@
         "volatility": "stable"
       },
       {
+        "args": "p_bloqueio_id uuid, p_acao text, p_observacao text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "467d62276cd31dca",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "resolver_bloqueio_duplicidade",
+        "owner": "postgres",
+        "returns": "bloqueios_duplicidade",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -84606,9 +85664,13 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "9:daily-log-cleanup"
           ],
@@ -84657,11 +85719,17 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.admin_run_daily_cleanup"
+          ],
           "triggers": [],
           "views": []
         },
@@ -84670,7 +85738,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "5517aa299a907178",
+        "definition_sha": "42aed381db372548",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -84735,11 +85803,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/observabilidade-banco/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260723123927_a8400102-ff92-427c-acd8-458bf4149ff6.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -85227,12 +86299,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Resolve alertas.empresa_id / solicitacoes_lgpd.empresa_id na insercao: profiles.id, depois profiles.user_id (legado), depois o vinculo ativo em user_empresas. Antes so olhava profiles.user_id e deixava 1.792 alertas invisiveis para a UI.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a26117b6671d449a",
+        "definition_sha": "ff775816508fdd01",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -85545,6 +86617,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "6bac47dc61cefbea",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "status_token_reset_senha",
+        "owner": "postgres",
+        "returns": "TABLE(valido boolean, usado_em timestamp with time zone, expira_em timestamp with time zone, emitido_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -86191,7 +87293,9 @@
           "code": [],
           "code_total_files": 0,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.consumir_token_reset_senha"
+          ],
           "triggers": [],
           "views": []
         },
@@ -86369,9 +87473,13 @@
             {
               "file": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -86384,7 +87492,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "e611b741a4b0bc19",
+        "definition_sha": "c847a2e0b2fc8df8",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": true,
@@ -87011,6 +88119,13 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "empresas_certificados"
+        },
+        {
+          "column": "friendly_name",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "user_passkeys"
         }
       ],
       "default_privileges": [
@@ -89295,7 +90410,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, SELECT",
           "schema": "public",
           "table": "mfa_sessions"
         },
@@ -90591,7 +91706,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, SELECT",
           "schema": "public",
           "table": "user_passkeys"
         },
@@ -90876,12 +91991,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "vw_webhooks_recentes"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
-          "schema": "public",
-          "table": "webauthn_challenges"
         },
         {
           "grantee": "service_role",
@@ -92804,6 +93913,18 @@
         "is_valid": true,
         "method": "btree",
         "name": "bitrix24_stage_mappings_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "bitrix24_stage_mappings"
+      },
+      {
+        "columns": [],
+        "definition": "CREATE UNIQUE INDEX uq_bitrix24_stage_mappings_stage ON public.bitrix24_stage_mappings USING btree (upper(btrim(bitrix_stage_id)))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_bitrix24_stage_mappings_stage",
         "predicate": null,
         "schema": "public",
         "table": "bitrix24_stage_mappings"
@@ -111315,6 +112436,66 @@
         "name": "revoga_execute_confirmar_conciliacao",
         "statements": [],
         "version": "20261214100200"
+      },
+      {
+        "name": "tokens_reset_senha_verificacao_email",
+        "statements": null,
+        "version": "20261214100300"
+      },
+      {
+        "name": "compare_pg_stat_baseline_admin_painel",
+        "statements": null,
+        "version": "20261214100400"
+      },
+      {
+        "name": "registrar_evento_cobranca_escopo_empresa",
+        "statements": null,
+        "version": "20261214100500"
+      },
+      {
+        "name": "bitrix_stage_mappings_status_interno",
+        "statements": null,
+        "version": "20261214100600"
+      },
+      {
+        "name": "grant_execute_asaas_stats_auditoria",
+        "statements": null,
+        "version": "20261214100700"
+      },
+      {
+        "name": "copia_dispositivos_conhecidos_para_user_devices",
+        "statements": null,
+        "version": "20261214110000"
+      },
+      {
+        "name": "regras_duplicidade_motor_e_resolucao",
+        "statements": null,
+        "version": "20261214110100"
+      },
+      {
+        "name": "passkeys_mfa_so_servidor_escreve",
+        "statements": null,
+        "version": "20261214120700"
+      },
+      {
+        "name": "admin_gates_banco_e_manutencao",
+        "statements": null,
+        "version": "20261214143000"
+      },
+      {
+        "name": "barramento_painel_rpc",
+        "statements": null,
+        "version": "20261214150000"
+      },
+      {
+        "name": "alertas_empresa_id_fallback_user_empresas",
+        "statements": null,
+        "version": "20261214160000"
+      },
+      {
+        "name": "alertas_pendencia_conciliacao",
+        "statements": null,
+        "version": "20261214170000"
       }
     ],
     "policies": [
@@ -119966,7 +121147,7 @@
         "schema": "public"
       },
       {
-        "comment": "Dicionário estrutural de public.bitrix24_tokens (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: PRIMARY KEY (id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
+        "comment": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -124041,6 +125222,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "beneficios_fiscais",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_bitrix_stage_mappings_sync_status BEFORE INSERT OR UPDATE ON bitrix24_stage_mappings FOR EACH ROW EXECUTE FUNCTION fn_bitrix_stage_mappings_sync_status()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_bitrix_stage_mappings_sync_status",
+        "level": "ROW",
+        "name": "trg_bitrix_stage_mappings_sync_status",
+        "schema": "public",
+        "status": "enabled",
+        "table": "bitrix24_stage_mappings",
         "timing": "BEFORE"
       },
       {

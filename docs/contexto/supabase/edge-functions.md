@@ -12,7 +12,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | asaas-proxy | asaas-proxy | ACTIVE | 167 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/asaas-proxy/index.ts |
 | asaas-webhook | asaas-webhook | ACTIVE | 170 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/asaas-webhook/index.ts |
 | benchmarking-setorial | benchmarking-setorial | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/benchmarking-setorial/index.ts |
-| bitrix24-sync | bitrix24-sync | ACTIVE | 169 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bitrix24-sync/index.ts |
+| bitrix24-sync | bitrix24-sync | ACTIVE | 170 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bitrix24-sync/index.ts |
 | bitrix24-webhook | bitrix24-webhook | ACTIVE | 171 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bitrix24-webhook/index.ts |
 | bling-proxy | bling-proxy | ACTIVE | 164 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bling-proxy/index.ts |
 | bling-webhook | bling-webhook | ACTIVE | 165 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bling-webhook/index.ts |
@@ -44,7 +44,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | enviar-relatorios-tributarios-agendados | enviar-relatorios-tributarios-agendados | ACTIVE | 164 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-relatorios-tributarios-agendados/index.ts |
 | executar-analise-preditiva | executar-analise-preditiva | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-analise-preditiva/index.ts |
 | executar-fechamento-tributario | executar-fechamento-tributario | ACTIVE | 162 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-fechamento-tributario/index.ts |
-| executar-regua-cobranca | executar-regua-cobranca | ACTIVE | 168 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-regua-cobranca/index.ts |
+| executar-regua-cobranca | executar-regua-cobranca | ACTIVE | 169 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-regua-cobranca/index.ts |
 | executar-relatorios | executar-relatorios | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-relatorios/index.ts |
 | expert-agent | expert-agent | ACTIVE | 165 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/expert-agent/index.ts |
 | exportar-sped-contribuicoes | exportar-sped-contribuicoes | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/exportar-sped-contribuicoes/index.ts |
@@ -70,6 +70,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | insights-relatorio | insights-relatorio | ACTIVE | 168 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/insights-relatorio/index.ts |
 | log-sped-bitrix24 | log-sped-bitrix24 | ACTIVE | 166 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/log-sped-bitrix24/index.ts |
 | mcp-query | mcp-query | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/mcp-query/index.ts |
+| mfa-sessoes | mfa-sessoes | ACTIVE | 1 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/mfa-sessoes/index.ts |
 | monitor-health | monitor-health | ACTIVE | 148 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/monitor-health/index.ts |
 | monitorar-erros-frontend | monitorar-erros-frontend | ACTIVE | 168 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/monitorar-erros-frontend/index.ts |
 | n8n-callback | n8n-callback | ACTIVE | 164 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/n8n-callback/index.ts |
@@ -78,6 +79,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | nfe-vinculo-proxy | nfe-vinculo-proxy | ACTIVE | 163 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/nfe-vinculo-proxy/index.ts |
 | notify-performance-alert | notify-performance-alert | ACTIVE | 165 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/notify-performance-alert/index.ts |
 | notify-saved-filter | notify-saved-filter | ACTIVE | 165 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/notify-saved-filter/index.ts |
+| observabilidade-banco | observabilidade-banco | ACTIVE | 2 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/observabilidade-banco/index.ts |
 | open-finance | open-finance | ACTIVE | 163 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/open-finance/index.ts |
 | overlay-rejeicoes-auditoria | overlay-rejeicoes-auditoria | ACTIVE | 165 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/overlay-rejeicoes-auditoria/index.ts |
 | prever-carga-tributaria | prever-carga-tributaria | ACTIVE | 167 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/prever-carga-tributaria/index.ts |
@@ -110,8 +112,10 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | sync-profile-to-bitrix | sync-profile-to-bitrix | ACTIVE | 169 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-profile-to-bitrix/index.ts |
 | upload-anexo | upload-anexo | ACTIVE | 151 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/upload-anexo/index.ts |
 | validar-token-contador | validar-token-contador | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validar-token-contador/index.ts |
-| validate-ip-geo | validate-ip-geo | ACTIVE | 167 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validate-ip-geo/index.ts |
+| validate-ip-geo | validate-ip-geo | ACTIVE | 168 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validate-ip-geo/index.ts |
 | verificar-conformidade-fiscal | verificar-conformidade-fiscal | ACTIVE | 162 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/verificar-conformidade-fiscal/index.ts |
+| webauthn-autenticacao | webauthn-autenticacao | ACTIVE | 1 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-autenticacao/index.ts |
+| webauthn-registro | webauthn-registro | ACTIVE | 1 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-registro/index.ts |
 | webhook-replay | webhook-replay | ACTIVE | 168 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webhook-replay/index.ts |
 | webhook-retry-worker | webhook-retry-worker | ACTIVE | 164 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webhook-retry-worker/index.ts |
 | webhook-simulator | webhook-simulator | ACTIVE | 165 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webhook-simulator/index.ts |

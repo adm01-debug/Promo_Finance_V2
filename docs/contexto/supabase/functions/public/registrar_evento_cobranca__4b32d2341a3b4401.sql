@@ -10,6 +10,11 @@ DECLARE
 BEGIN
   SELECT empresa_id INTO v_empresa FROM public.contas_receber WHERE id = p_conta_id;
 
+  IF auth.uid() IS NOT NULL
+     AND (v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa)) THEN
+    RAISE EXCEPTION 'Sem permissão para esta empresa' USING ERRCODE = '42501';
+  END IF;
+
   INSERT INTO public.historico_cobranca (
     conta_receber_id, empresa_id, evento, mensagem, canal, destinatario, metadata, created_at
   ) VALUES (

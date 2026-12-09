@@ -123,6 +123,7 @@ Uso e tamanho em `stats.md`.
 | public.beneficios_fiscais | beneficios_fiscais_pkey | btree | id | sim | sim |  |
 | public.bitrix24_activities | bitrix24_activities_pkey | btree | id | sim | sim |  |
 | public.bitrix24_stage_mappings | bitrix24_stage_mappings_pkey | btree | id | sim | sim |  |
+| public.bitrix24_stage_mappings | uq_bitrix24_stage_mappings_stage | btree |  | sim | sim |  |
 | public.bitrix24_tokens | bitrix24_tokens_pkey | btree | id | sim | sim |  |
 | public.bitrix_field_mappings | bitrix_field_mappings_pkey | btree | id | sim | sim |  |
 | public.bitrix_field_mappings | idx_bitrix_field_mappings_empresa_id | btree | empresa_id | não | sim |  |

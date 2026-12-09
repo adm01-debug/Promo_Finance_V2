@@ -1216,3 +1216,15 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214100000 | [promo_eventos](migrations/20261214100000_promo_eventos.sql) | 27 |
 | 20261214100100 | [recebe_pagamento_solicitado](migrations/20261214100100_recebe_pagamento_solicitado.sql) | 53 |
 | 20261214100200 | [revoga_execute_confirmar_conciliacao](migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql) | 0 |
+| 20261214100300 | [tokens_reset_senha_verificacao_email](migrations/20261214100300_tokens_reset_senha_verificacao_email.sql) | 0 |
+| 20261214100400 | [compare_pg_stat_baseline_admin_painel](migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql) | 0 |
+| 20261214100500 | [registrar_evento_cobranca_escopo_empresa](migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql) | 0 |
+| 20261214100600 | [bitrix_stage_mappings_status_interno](migrations/20261214100600_bitrix_stage_mappings_status_interno.sql) | 0 |
+| 20261214100700 | [grant_execute_asaas_stats_auditoria](migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql) | 0 |
+| 20261214110000 | [copia_dispositivos_conhecidos_para_user_devices](migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql) | 0 |
+| 20261214110100 | [regras_duplicidade_motor_e_resolucao](migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql) | 0 |
+| 20261214120700 | [passkeys_mfa_so_servidor_escreve](migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql) | 0 |
+| 20261214143000 | [admin_gates_banco_e_manutencao](migrations/20261214143000_admin_gates_banco_e_manutencao.sql) | 0 |
+| 20261214150000 | [barramento_painel_rpc](migrations/20261214150000_barramento_painel_rpc.sql) | 0 |
+| 20261214160000 | [alertas_empresa_id_fallback_user_empresas](migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql) | 0 |
+| 20261214170000 | [alertas_pendencia_conciliacao](migrations/20261214170000_alertas_pendencia_conciliacao.sql) | 0 |

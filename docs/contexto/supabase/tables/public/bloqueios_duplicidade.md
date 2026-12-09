@@ -38,6 +38,9 @@
 | 18 | `motivo_bloqueio` | `text` | sim |  |  | Dicionário estrutural da coluna motivo_bloqueio em public.bloqueios_duplicidade. Papel funcional indicado pelo identificador: motivo_bloqueio; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 19 | `match_type` | `text` | sim |  |  | Dicionário estrutural da coluna match_type em public.bloqueios_duplicidade. Papel funcional indicado pelo identificador: match_type; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 20 | `campos_conflitantes` | `jsonb` | sim |  |  | Dicionário estrutural da coluna campos_conflitantes em public.bloqueios_duplicidade. Papel funcional indicado pelo identificador: campos_conflitantes; o catálogo não especifica significado adicional. Tipo: jsonb. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. JSONB; as chaves e o contrato do documento não são definidos pelo tipo, salvo restrições listadas. Comentário anterior no catálogo: nenhum |
+| 21 | `resolvido_por` | `uuid` | sim |  |  |  |
+| 22 | `resolvido_em` | `timestamp with time zone` | sim |  |  |  |
+| 23 | `observacao_resolucao` | `text` | sim |  |  |  |
 
 
 ## Constraints
