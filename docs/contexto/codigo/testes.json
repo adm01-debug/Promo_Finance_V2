@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 861,
+ "total": 863,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 767
+  "unit": 769
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 572
+   "arquivos": 573
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 100
+   "arquivos": 101
   },
   {
    "padrao": "e2e/",
@@ -2901,6 +2901,15 @@
     "src/hooks/useBeneficiosFiscais.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useBoletos.cancelamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/hooks/useBoletos.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useBoletos.invalidacao.test.tsx",
@@ -7134,6 +7143,15 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/asaas-proxy/split.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "supabase/functions/asaas-proxy/split.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/asaas-webhook/compat_test.ts",
    "tipo": "unit",
    "linhas": 11,
@@ -8247,7 +8265,7 @@
   "src/hooks/useBeneficiosFiscais.ts": 1,
   "src/hooks/useBloatSnapshots.ts": 1,
   "src/hooks/useBoletos.helpers.ts": 1,
-  "src/hooks/useBoletos.ts": 1,
+  "src/hooks/useBoletos.ts": 2,
   "src/hooks/useBulkActions.ts": 1,
   "src/hooks/useCalculadoraDadosReais.ts": 1,
   "src/hooks/useCancelamentoNFe.ts": 1,
@@ -8655,6 +8673,7 @@
   "supabase/functions/api-keys-manage/index.ts": 1,
   "supabase/functions/asaas-proxy/credit-risk.ts": 1,
   "supabase/functions/asaas-proxy/index.ts": 1,
+  "supabase/functions/asaas-proxy/split.ts": 1,
   "supabase/functions/asaas-webhook/index.ts": 3,
   "supabase/functions/benchmarking-setorial/index.ts": 1,
   "supabase/functions/bitrix24-webhook/index.ts": 2,

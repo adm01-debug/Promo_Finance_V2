@@ -291,7 +291,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 165
   },
   {
    "protegida": false,
@@ -3069,7 +3069,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -5957,7 +5957,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 165
   },
   {
    "protegida": true,
@@ -6657,7 +6657,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,

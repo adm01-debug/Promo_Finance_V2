@@ -7662,6 +7662,7 @@
   ],
   "src/hooks/useBoletos.ts": [
    "src/components/contas-receber/invalidarContaReceber.ts",
+   "src/hooks/useAsaas.helpers.ts",
    "src/hooks/useBoletos.helpers.ts",
    "src/hooks/useBoletos.types.ts",
    "src/integrations/supabase/client.ts",
@@ -12489,7 +12490,8 @@
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts",
-   "supabase/functions/asaas-proxy/credit-risk.ts"
+   "supabase/functions/asaas-proxy/credit-risk.ts",
+   "supabase/functions/asaas-proxy/split.ts"
   ],
   "supabase/functions/asaas-webhook/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

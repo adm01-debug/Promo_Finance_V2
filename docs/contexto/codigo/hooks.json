@@ -1800,10 +1800,11 @@
    ],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/hooks/useAsaas.ts",
     "src/hooks/useAsaasFilaAuditoria.ts",
+    "src/hooks/useBoletos.ts",
     "src/hooks/useRiscoCreditoCliente.ts"
    ],
    "coberto_por_testes": 0
@@ -2368,7 +2369,7 @@
    "hooks_exportados": [
     "useBoletos"
    ],
-   "linhas": 385,
+   "linhas": 398,
    "dominio": "hooks",
    "tabelas": [
     "asaas_customers",
@@ -2395,7 +2396,7 @@
     "src/pages/Boletos.tsx",
     "src/pages/Financeiro.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useBoletos.types.ts",

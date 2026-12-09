@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d8bdf22db3f4d2411ce4b09d1881f5dcfdc853d",
+  "commit": "15044e507f0a14ce15b4a6853f81d3681897822f",
   "branch": "main",
-  "data_commit": "2026-12-09T01:17:51-03:00",
+  "data_commit": "2026-12-09T01:54:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "15044e5",
+    "data": "2026-12-09",
+    "assunto": "fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)"
+   },
    {
     "sha": "3d8bdf2",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "69a7340",
     "data": "2026-12-07",
     "assunto": "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)"
-   },
-   {
-    "sha": "4e89bb0",
-    "data": "2026-12-07",
-    "assunto": "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empr"
    }
   ],
-  "arquivos_mudados_7d": 1436,
+  "arquivos_mudados_7d": 1439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4878,
-  "arquivos_codigo": 3114,
-  "linhas_codigo": 541480,
+  "arquivos_total": 4881,
+  "arquivos_codigo": 3117,
+  "linhas_codigo": 541642,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 338,
   "migrations": 1212,
   "cron_jobs": 35,
-  "testes": 861,
+  "testes": 863,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 440,
-   "linhas": 63785
+   "arquivos": 441,
+   "linhas": 63864
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 362,
-   "linhas": 71590
+   "arquivos": 364,
+   "linhas": 71673
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -778,7 +778,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1500
+   "linhas": 1506
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
