@@ -1,5 +1,7 @@
 # PENDÊNCIAS — Promo Finance V2
 
+> ⚠️ **Histórico de 2026-10-30 — NÃO descreve o estado atual.** O CI da `main` varia a cada merge; consulte o GitHub Actions. O estado de trabalho em curso está em `docs/qa/05-PROGRESSO.md` e `docs/auditoria/`. (Aviso de 2026-12-09, item 58 da auditoria de pendências.)
+
 > Atualizado em: 2026-10-30T22:00 UTC  
 > **`prod-migrate` CORRIGIDO** — PR #217 (SHA `6546df96`); run [#41048078008](https://github.com/adm01-debug/Promo_Finance_V2/actions/runs/41048078008) = `success` ✅.  
 > **`deno.lock` sincronizado** — PR #218 (SHA `68daaf07`).  
