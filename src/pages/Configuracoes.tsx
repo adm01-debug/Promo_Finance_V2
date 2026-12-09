@@ -43,6 +43,7 @@ import { useToast } from '@/hooks/use-toast';
 import { usePreferenciasSistema } from '@/hooks/usePreferenciasSistema';
 import { SistemaTab } from '@/components/configuracoes/SistemaTab';
 import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { RegrasDuplicidadeTab } from '@/components/configuracoes/RegrasDuplicidadeTab';
 import { NotificacoesPreferencias } from '@/components/configuracoes/NotificacoesPreferencias';
 import { ShieldAlert } from 'lucide-react';
@@ -304,7 +305,10 @@ export default function Configuracoes() {
 
         {/* Régua de Cobrança */}
         <TabsContent value="regua">
-          <ReguaCobrancaConfig secao="regua" />
+          <div className="space-y-6">
+            <ReguaCobrancaConfig secao="regua" />
+            <ReguaEtapasEditor />
+          </div>
         </TabsContent>
 
         {/* Templates de Mensagem */}
