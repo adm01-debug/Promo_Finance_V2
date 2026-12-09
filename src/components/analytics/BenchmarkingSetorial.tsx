@@ -6,6 +6,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 import { subMonths, format } from 'date-fns';
 
 interface IndicadorBenchmark {
@@ -33,15 +34,18 @@ const BENCHMARKS_SETOR = {
 
 export function BenchmarkingSetorial() {
   const hoje = new Date();
+  const { currentEmpresaId } = useAuth();
 
   // Buscar dados da empresa
   const { data: dadosEmpresa } = useQuery({
-    queryKey: ['benchmarking-empresa'],
+    queryKey: ['benchmarking-empresa', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       // Contas a receber
       const { data: receber, error: erroReceber } = await supabase
         .from('contas_receber')
         .select('valor, data_vencimento, status, data_recebimento')
+        .eq('empresa_id', currentEmpresaId!)
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
       if (erroReceber) throw erroReceber;
 
@@ -49,6 +53,7 @@ export function BenchmarkingSetorial() {
       const { data: pagar, error: erroPagar } = await supabase
         .from('contas_pagar')
         .select('valor, data_vencimento, status, data_pagamento')
+        .eq('empresa_id', currentEmpresaId!)
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
       if (erroPagar) throw erroPagar;
 
