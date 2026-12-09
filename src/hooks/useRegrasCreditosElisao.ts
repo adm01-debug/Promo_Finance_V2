@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/hooks/useAuth';
 import type {
   RegraCreditoInsert,
   RegraCreditoRow,
@@ -90,11 +89,18 @@ export function useRegrasCreditosElisao() {
 /** Grava na auditoria a regra do catálogo aplicada ao crédito (regra, metodologia e valor). */
 export function useAplicarRegraCreditoElisao() {
   const queryClient = useQueryClient();
-  const { currentEmpresaId } = useAuth();
 
+  // empresaId é o do próprio crédito (a Auditoria usa o seletor da página, não a empresa do auth).
   return useMutation({
-    mutationFn: async ({ id, aplicacao }: { id: string; aplicacao: AplicacaoRegraCredito }) => {
-      if (!currentEmpresaId) throw new Error('Selecione uma empresa.');
+    mutationFn: async ({
+      id,
+      empresaId,
+      aplicacao,
+    }: {
+      id: string;
+      empresaId: string;
+      aplicacao: AplicacaoRegraCredito;
+    }) => {
       const { data, error } = await supabase
         .from('elisao_creditos_auditoria')
         .update({
@@ -105,16 +111,16 @@ export function useAplicarRegraCreditoElisao() {
           }),
         })
         .eq('id', id)
-        .eq('empresa_id', currentEmpresaId)
+        .eq('empresa_id', empresaId)
         // Decisão tomada (aprovado/rejeitado) não é reescrita por mudança no catálogo.
         .in('status_aprovacao', ['pendente', 'em_revisao'])
         .select('id');
       if (error) throw error;
       if (!data || data.length === 0) throw new Error('Crédito já decidido ou não encontrado.');
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['elisao-creditos-auditoria', currentEmpresaId] });
-      queryClient.invalidateQueries({ queryKey: ['elisao_auditoria', currentEmpresaId] });
+    onSuccess: (_data, { empresaId }) => {
+      queryClient.invalidateQueries({ queryKey: ['elisao-creditos-auditoria', empresaId] });
+      queryClient.invalidateQueries({ queryKey: ['elisao_auditoria', empresaId] });
       toast.success('Regra aplicada e registrada na auditoria');
     },
     onError: (e: Error) => toast.error(`Erro ao aplicar regra: ${e.message}`),

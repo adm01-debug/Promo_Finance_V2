@@ -8,6 +8,7 @@ import { aplicarRegraAoCredito, selecionarRegra } from '@/lib/tributario/elisao/
 
 export interface CreditoComRegra {
   id: string;
+  empresa_id: string;
   ncm: string | null;
   cst_csosn: string | null;
   valor_base: number;
@@ -32,7 +33,7 @@ export function RegraAplicadaCredito({ credito }: { credito: CreditoComRegra }) 
 
   const aplicarSugerida = () => {
     const aplicacao = aplicarRegraAoCredito(credito, ativas);
-    if (aplicacao) aplicar.mutate({ id: credito.id, aplicacao });
+    if (aplicacao) aplicar.mutate({ id: credito.id, empresaId: credito.empresa_id, aplicacao });
   };
 
   return (

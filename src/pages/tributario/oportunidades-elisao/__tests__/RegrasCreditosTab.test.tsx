@@ -158,6 +158,7 @@ describe('RegrasCreditosTab', () => {
 describe('RegraAplicadaCredito', () => {
   const credito = {
     id: 'c1',
+    empresa_id: 'emp-do-credito',
     ncm: '3923.50.00',
     cst_csosn: '50',
     valor_base: 2000,
@@ -172,6 +173,7 @@ describe('RegraAplicadaCredito', () => {
     await userEvent.click(screen.getByText('Aplicar regra'));
     expect(mocks.aplicar.mutate).toHaveBeenCalledWith({
       id: 'c1',
+      empresaId: 'emp-do-credito',
       aplicacao: {
         regra_id: 'r1',
         metodologia_aplicada: 'Regime não-cumulativo',
