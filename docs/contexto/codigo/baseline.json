@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ceabd8fc8a9c60446631e2f973c89faae19ae4a4",
+  "commit": "2200f3dc08db486a08b6b4e9b78f58b4d40d4ce1",
   "branch": "main",
-  "data_commit": "2026-12-10T10:19:47-03:00",
+  "data_commit": "2026-12-10T11:06:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2200f3d",
+    "data": "2026-12-10",
+    "assunto": "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)"
+   },
+   {
+    "sha": "2ab10cc",
+    "data": "2026-12-10",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)"
+   },
    {
     "sha": "ceabd8f",
     "data": "2026-12-10",
@@ -121,19 +131,9 @@
     "sha": "9a849b3",
     "data": "2026-12-09",
     "assunto": "feat: editor de etapas da régua de cobrança com histórico (#857)"
-   },
-   {
-    "sha": "28868a2",
-    "data": "2026-12-09",
-    "assunto": "fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)"
-   },
-   {
-    "sha": "6dda8a5",
-    "data": "2026-12-09",
-    "assunto": "fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)"
    }
   ],
-  "arquivos_mudados_7d": 1013,
+  "arquivos_mudados_7d": 1017,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -226,6 +226,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "env.manifest.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 9
    },
@@ -238,16 +242,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "env.manifest.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
@@ -268,10 +272,6 @@
    {
     "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5025,
+  "arquivos_total": 5027,
   "arquivos_codigo": 3251,
   "linhas_codigo": 562969,
   "rotas": 133,
@@ -326,9 +326,9 @@
   "hooks": 341,
   "edge_functions": 122,
   "tabelas": 338,
-  "migrations": 1222,
+  "migrations": 1223,
   "cron_jobs": 36,
-  "testes": 916,
+  "testes": 917,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245

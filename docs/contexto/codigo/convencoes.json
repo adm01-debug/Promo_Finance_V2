@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)",
+   "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)",
    "infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)",
    "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)",
-   "chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)",
-   "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)",
-   "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)"
+   "chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

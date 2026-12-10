@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ceabd8fc8a9c60446631e2f973c89faae19ae4a4` (2026-12-10T10:19:47-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2200f3dc08db486a08b6b4e9b78f58b4d40d4ce1` (2026-12-10T11:06:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3108), SQL (1308), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3108), SQL (1310), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5025 |
+| arquivos_total | 5027 |
 | arquivos_codigo | 3251 |
 | linhas_codigo | 562969 |
 | rotas | 133 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 341 |
 | edge_functions | 122 |
 | tabelas | 338 |
-| migrations | 1222 |
+| migrations | 1223 |
 | cron_jobs | 36 |
-| testes | 916 |
+| testes | 917 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
@@ -500,14 +500,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (14)
 - supabase/config.toml (12)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
+- env.manifest.json (9)
 - src/pages/AdminTelemetria.tsx (9)
 - supabase/functions/_shared/testing/contracts.registry.ts (9)
 - supabase/functions/asaas-webhook/index.ts (9)
-- env.manifest.json (8)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
+- .github/workflows/ci.yml (7)
 - scripts/security/test-privilege-baseline.sql (7)
-- src/components/layout/sidebar/SidebarNavGroups.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -670,6 +670,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `2200f3d` fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)
+- 2026-12-10 `2ab10cc` docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)
 - 2026-12-10 `ceabd8f` infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)
 - 2026-12-09 `793e7aa` chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)
 - 2026-12-09 `27e4cf5` chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)
@@ -683,8 +685,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `c12dfbc` feat: cadastro das regras de crédito de elisão fiscal (#860)
 - 2026-12-09 `b001faa` feat: histórico de sessões de conciliação com detalhe e desfazer (#859)
 - 2026-12-09 `9541d9f` feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)
-- 2026-12-09 `78b74e2` fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)
-- 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

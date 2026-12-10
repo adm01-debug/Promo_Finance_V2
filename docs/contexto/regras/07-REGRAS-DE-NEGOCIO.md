@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ceabd8fc8a` · branch `main` · 2026-12-10 13:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2200f3dc08` · branch `main` · 2026-12-10 14:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5557,6 +5557,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `now() + interval '24 hours'` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
+| `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql` |
+| `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -6725,7 +6727,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728214657_9ced93f8-4a12-458a-9a86-fc4359b6c16c.sql` |
 | `asaas` | `supabase/migrations/20260728214750_22fdf05d-a28b-40eb-bd2f-ea165020d0ed.sql` |
 | `asaas` | `supabase/migrations/20260729153021_7c97554e-e2e4-4c6e-9904-cb755883452a.sql` |
-| … +44 linhas — lista completa em `context.json` | |
+| … +45 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

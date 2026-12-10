@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 916,
+ "total": 917,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
@@ -8465,6 +8465,7 @@
   "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
   "supabase/tests/sql/overloads.test.sql",
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+  "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
