@@ -18899,6 +18899,81 @@ export type Database = {
       }
     }
     Functions: {
+      eventos_destino_ativar: {
+        Args: { p_nome: string; p_ativo: boolean }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_nome: string
+          p_url: string
+          p_tipos: string[]
+          p_segredo_env: string
+          p_ativo?: boolean
+          p_max_tentativas?: number
+        }
+        Returns: string
+      }
+      eventos_painel_destinos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          nome: string
+          url: string
+          tipos: string[]
+          segredo_env: string
+          ativo: boolean
+          max_tentativas: number
+          criado_em: string
+          pendentes: number
+          entregues: number
+          mortos: number
+          ultima_entrega_em: string | null
+          ultimo_erro: string | null
+        }[]
+      }
+      eventos_painel_entrada_erros: {
+        Args: { p_resolvidos?: boolean; p_limite?: number }
+        Returns: {
+          evento_id: string
+          tipo: string
+          erro: string
+          tentativas: number
+          primeiro_em: string
+          ultimo_em: string
+          resolvido_em: string | null
+          origem: string | null
+          recebido_em: string | null
+          processado_em: string | null
+        }[]
+      }
+      eventos_painel_fila: {
+        Args: { p_status?: string | null; p_limite?: number }
+        Returns: {
+          evento_id: string
+          destino: string
+          status: string
+          tentativas: number
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          entregue_em: string | null
+          ultimo_erro: string | null
+          tipo: string
+          origem: string | null
+          ocorrido_em: string
+        }[]
+      }
+      eventos_painel_resumo: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      eventos_reenfileirar: {
+        Args: { p_evento_id: string; p_destino: string }
+        Returns: string
+      }
+      eventos_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
       aprovar_solicitacao_pagamento: {
         Args: { p_solicitacao_id: string }
         Returns: Json
