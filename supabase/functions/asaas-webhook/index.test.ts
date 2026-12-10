@@ -106,3 +106,101 @@ Deno.test('Asaas Webhook: E-169 chave extra do payload real não vira 422', asyn
   assertEquals(r.corpo, { success: true });
   assertEquals(banco.tabelas.asaas_payments[0].status, 'RECEIVED');
 });
+
+// RB-012: TRANSFER_DONE → comprovante oficial + `pagamento.efetuado` (via RPC).
+const PDF_TESTE = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a]);
+
+function cenarioTransferencia() {
+  return cenarioAsaas({
+    banco: {
+      tabelas: {
+        asaas_transfers: [
+          {
+            id: 'local-t1',
+            asaas_id: 'tra_1',
+            status: 'PENDING',
+            empresa_id: 'emp1',
+            conta_pagar_id: 'cp1',
+            comprovante_storage_path: null,
+            pagamento_efetuado_evento_id: null,
+          },
+        ],
+        pagamento_solicitado_parcelas: [{ id: 'p1', conta_pagar_id: 'cp1' }],
+      },
+      rpc: {
+        ...rpcsWebhook(),
+        registrar_comprovante_pagamento_pix: () => ({ emitido: true, evento_id: 'ev1' }),
+      },
+    },
+  });
+}
+
+const eventoDone = {
+  id: 'evt_t1',
+  event: 'TRANSFER_DONE',
+  transfer: {
+    id: 'tra_1',
+    status: 'DONE',
+    transactionReceiptUrl: 'https://www.asaas.com/comprovantes/abc',
+  },
+};
+
+async function comFetch(fn: typeof fetch, corpo: () => Promise<void>) {
+  const original = globalThis.fetch;
+  globalThis.fetch = fn;
+  try {
+    await corpo();
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+Deno.test(
+  'Asaas Webhook: TRANSFER_DONE baixa o comprovante e publica pagamento.efetuado',
+  async () => {
+    const { handler, banco } = cenarioTransferencia();
+    await comFetch((() => Promise.resolve(new Response(PDF_TESTE))) as typeof fetch, async () => {
+      const r = await invoke(handler, { body: eventoDone, headers: headersAsaas() });
+      assertEquals(r.status, 200);
+      assertEquals(r.corpo, { success: true });
+    });
+    assertEquals(banco.tabelas.asaas_transfers[0].status, 'DONE');
+    assertEquals(banco.de('comprovantes-financeiro', 'upload').length, 1);
+    assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 1);
+  }
+);
+
+Deno.test(
+  'Asaas Webhook: comprovante indisponível reagenda o webhook e o reenvio conclui',
+  async () => {
+    const { handler, banco } = cenarioTransferencia();
+    await comFetch(
+      (() => Promise.resolve(new Response('x', { status: 503 }))) as typeof fetch,
+      async () => {
+        const r = await invoke(handler, { body: eventoDone, headers: headersAsaas() });
+        assertEquals(r.status, 200);
+        assertEquals((r.corpo as { success: boolean; will_retry: boolean }).success, false);
+        assertEquals((r.corpo as { will_retry: boolean }).will_retry, true);
+      }
+    );
+    // O status já era DONE: o reenvio ainda tem de concluir o comprovante.
+    assertEquals(banco.tabelas.asaas_transfers[0].status, 'DONE');
+    assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 0);
+    await comFetch((() => Promise.resolve(new Response(PDF_TESTE))) as typeof fetch, async () => {
+      const r = await invoke(handler, { body: eventoDone, headers: headersAsaas() });
+      assertEquals(r.corpo, { success: true });
+    });
+    assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 1);
+  }
+);
+
+Deno.test('Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento', async () => {
+  const { handler, banco } = cenarioTransferencia();
+  const r = await invoke(handler, {
+    body: { id: 'evt_t2', event: 'TRANSFER_FAILED', transfer: { id: 'tra_1', status: 'FAILED' } },
+    headers: headersAsaas(),
+  });
+  assertEquals(r.corpo, { success: true });
+  assertEquals(banco.tabelas.asaas_transfers[0].status, 'FAILED');
+  assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 0);
+});

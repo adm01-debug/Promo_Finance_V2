@@ -429,6 +429,26 @@ export function fakeSupabase(opts: OpcoesFakeSupabase = {}): FakeSupabase {
             forcado ? { data: null, error: forcado } : { data: { path: caminho }, error: null }
           );
         },
+        createSignedUrl: (caminho: string, segundos: number) => {
+          chamadas.push({
+            tipo: 'storage',
+            alvo: bucket,
+            operacao: 'createSignedUrl',
+            args: { caminho, segundos },
+            filtros: [],
+          });
+          const forcado = opts.erros?.[`storage.${bucket}.createSignedUrl`];
+          return Promise.resolve(
+            forcado
+              ? { data: null, error: forcado }
+              : {
+                  data: {
+                    signedUrl: `https://storage.exemplo.invalido/${bucket}/${caminho}?token=t`,
+                  },
+                  error: null,
+                }
+          );
+        },
         remove: (caminhos: string[]) => {
           chamadas.push({
             tipo: 'storage',
