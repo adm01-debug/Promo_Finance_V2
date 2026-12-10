@@ -2,9 +2,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { handleEdgeError } from '@/lib/edge-function-error';
-import type { AsaasCustomer, AsaasPayment } from './useAsaas.types';
+import type { AsaasCustomer, AsaasPayment, AsaasSyncQueueItem } from './useAsaas.types';
 import { invokeAsaas } from './useAsaas.helpers';
-import { useAsaasFila } from './useAsaasFilaAuditoria';
 import { exigirRegistroLocalDaCobranca } from './useBoletos.helpers';
 
 export function useAsaas(empresaId?: string) {
@@ -293,8 +292,6 @@ export function useAsaas(empresaId?: string) {
     onError: (e) => handleEdgeError(e, 'Erro ao salvar'),
   });
 
-  const fila = useAsaasFila(empresaId, config?.retry_limit);
-
   const { data: suggestions = [] } = useQuery({
     queryKey: ['asaas-reconciliation-suggestions', empresaId],
     queryFn: async () => {
@@ -391,8 +388,20 @@ export function useAsaas(empresaId?: string) {
       mutateAsync: async (_asaasId: string) => ({ url: null }),
       isPending: false,
     },
+    auditTrail: [],
+    loadingAudit: false,
     loadingSuggestions: false,
     detailStats: [],
-    ...fila,
+    syncQueue: [] as AsaasSyncQueueItem[],
+    loadingQueue: false,
+    reprocessarManual: {
+      mutateAsync: async (_payload: Record<string, unknown>) => {},
+      mutate: (_payload: Record<string, unknown>) => {},
+      isPending: false,
+    },
+    exportarAuditoria: { mutate: (_payload?: Record<string, unknown>) => {}, isPending: false },
+    exportarAuditoriaPDF: () => {},
+    queueStats: { pendentes: 0, falhas: 0, sucesso: 0, total: 0 },
+    simularBackoff: { mutate: () => {}, isPending: false },
   };
 }

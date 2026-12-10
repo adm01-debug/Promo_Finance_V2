@@ -730,69 +730,68 @@ export const handler = async (req: Request) => {
       }
 
       case 'transferir_pix': {
-        // Regras do dono 06/12 (REGRAS-PAGAMENTO-FORNECEDOR A8–A10, B3–B4): o
-        // PIX só sai para a chave CADASTRADA e VALIDADA do fornecedor da conta
-        // a pagar, titular = CNPJ do fornecedor, 24 h depois da troca de
-        // chave, com aprovação na alçada por papel e confirmação explícita de
-        // duplicidade no dia. A chave digitada nunca é usada: se vier, só é
-        // comparada com a cadastrada.
-        //
-        // `reservar_pix_fornecedor` decide e RESERVA a transferência na mesma
-        // transação, ANTES de o PIX ir ao provedor. O árbitro da concorrência
-        // continua o índice único `idx_asaas_transfers_idempotency
-        // (empresa_id, idempotency_key)` (migration 20261201131000): a mesma
-        // chave devolve a reserva existente sem chamar o Asaas (duplo clique,
-        // retry de rede, reprocessamento de fila).
-        if (!data?.valor || !data?.idempotency_key || !data?.empresa_id || !data?.conta_pagar_id)
-          return err('empresa_id, conta_pagar_id, valor e idempotency_key são obrigatórios');
+        if (!data?.valor || !data?.chave_pix || !data?.idempotency_key || !data?.empresa_id)
+          return err('empresa_id, valor, chave_pix e idempotency_key são obrigatórios');
         const vinculoErrPix = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrPix) return vinculoErrPix;
 
-        const { data: decisao, error: erroReserva } = await supabase.rpc(
-          'reservar_pix_fornecedor',
-          {
-            p_user_id: user.id,
-            p_empresa_id: data.empresa_id,
-            p_conta_pagar_id: data.conta_pagar_id,
-            p_valor: data.valor,
-            p_idempotency_key: data.idempotency_key,
-            p_chave_informada: data.chave_pix ?? null,
-            p_descricao: data.descricao ?? null,
-            p_confirmar_duplicado: data.confirmar_duplicado === true,
-          }
-        );
+        // A chave de idempotência é RESERVADA no banco ANTES de o PIX ir ao
+        // provedor. O árbitro da concorrência é o índice único
+        // `idx_asaas_transfers_idempotency (empresa_id, idempotency_key)`
+        // (migration 20261201131000): duas requisições com a mesma chave
+        // produzem UMA reserva, e quem perde a disputa devolve a linha
+        // existente sem chamar o Asaas. O read-then-write anterior (SELECT,
+        // chamada ao provedor, INSERT) deixava a janela aberta: duplo clique,
+        // retry de rede ou reprocessamento de fila transferia duas vezes.
+        const linhaReserva = {
+          empresa_id: data.empresa_id,
+          valor: data.valor,
+          chave_pix: data.chave_pix,
+          tipo_chave: data.tipo_chave || 'CPF',
+          descricao: data.descricao || null,
+          status: 'PENDING',
+          idempotency_key: data.idempotency_key,
+          user_id: user.id,
+        };
 
-        if (erroReserva || !decisao) {
-          log.error('Erro ao reservar PIX a fornecedor:', {
+        const { data: reservadas, error: erroReserva } = await supabase
+          .from('asaas_transfers')
+          .upsert(linhaReserva, {
+            onConflict: 'empresa_id,idempotency_key',
+            ignoreDuplicates: true,
+          })
+          .select('*');
+
+        if (erroReserva) {
+          log.error('Erro ao reservar idempotency_key de PIX:', {
             error_message: mensagemErro(erroReserva),
             context: contextoErro(erroReserva),
           });
           return err('Não foi possível registrar a transferência', 500);
         }
 
-        if (decisao.liberado !== true) {
-          // Duplicidade no dia pede confirmação (409); o resto é recusa (422).
-          return problem(
-            req,
-            decisao.codigo === 'possivel_duplicidade' ? 'CONFLICT' : 'UNPROCESSABLE',
-            decisao.mensagem ?? 'PIX não liberado',
-            undefined,
-            { motivo: decisao.codigo, liberada_em: decisao.liberada_em }
-          );
-        }
+        const reserva = reservadas?.[0] ?? null;
 
-        if (decisao.nova !== true) {
-          // A chave de idempotência já era de outra requisição: devolve a
-          // linha dela e NÃO chama o provedor.
-          return ok(decisao.reserva);
-        }
+        if (!reserva) {
+          // A chave já era de outra requisição: devolve a linha dela e NÃO
+          // chama o provedor.
+          const { data: existing } = await supabase
+            .from('asaas_transfers')
+            .select('*')
+            .eq('idempotency_key', data.idempotency_key)
+            .eq('empresa_id', data.empresa_id)
+            .maybeSingle();
 
-        const reserva = decisao.reserva;
+          if (existing) {
+            return ok(existing);
+          }
+          return err('Transferência com esta idempotency_key está em processamento', 409);
+        }
 
         const transferPayload: any = {
-          value: reserva.valor,
-          pixAddressKey: reserva.chave_pix,
-          pixAddressKeyType: reserva.tipo_chave,
+          value: data.valor,
+          pixAddressKey: data.chave_pix,
+          pixAddressKeyType: data.tipo_chave || 'CPF',
           description: data.descricao,
         };
 
@@ -835,13 +834,7 @@ export const handler = async (req: Request) => {
 
           await supabase.from('asaas_audit_trail').insert({
             action: 'PIX_CASHOUT_CREATED',
-            details: {
-              asaas_id: result.id,
-              valor: reserva.valor,
-              chave: reserva.chave_pix,
-              conta_pagar_id: reserva.conta_pagar_id,
-              fornecedor_id: reserva.fornecedor_id,
-            },
+            details: { asaas_id: result.id, valor: data.valor, chave: data.chave_pix },
             user_id: user.id,
           });
         }

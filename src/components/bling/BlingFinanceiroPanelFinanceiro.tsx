@@ -40,7 +40,7 @@ interface BlingFinanceiroPanelFinanceiroProps {
     options?: import('@tanstack/react-query').RefetchOptions
   ) => Promise<import('@tanstack/react-query').QueryObserverResult<any, Error>>;
   isFetching: boolean;
-  contas: BlingContaFinanceira[];
+  contas: any;
   setBaixaForm: import('react').Dispatch<
     import('react').SetStateAction<{
       valorRecebido: string;
@@ -134,7 +134,7 @@ export function BlingFinanceiroPanelFinanceiro({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {contas.map((c) => {
+                  {contas.map((c: BlingContaFinanceira) => {
                     const sitLabel =
                       c.situacao === 1
                         ? 'Em aberto'

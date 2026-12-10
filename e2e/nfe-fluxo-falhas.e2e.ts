@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import {
   CHAVES_ACESSO,
   fakePfxFile,
-  makeCertificado,
   makeManifestFail,
   makeNfe,
   mockEdgeFunctions,
@@ -79,9 +78,7 @@ test.describe('Fluxo NF-e — cenários de falha', () => {
       razao_emitente: 'Fornecedor Falha LTDA',
       chave_acesso: CHAVES_ACESSO.PADRAO,
     });
-    // Com certificado ativo: a rejeição a testar é a da SEFAZ, não a trava
-    // local de "sem certificado digital ativo".
-    await mockPostgrest(page, { nfes: [nfe], certificados: [makeCertificado()] });
+    await mockPostgrest(page, { nfes: [nfe] });
 
     const counts = await mockEdgeFunctions(page, {
       'sefaz-manifestar': { body: makeManifestFail() },
@@ -111,7 +108,7 @@ test.describe('Fluxo NF-e — cenários de falha', () => {
   });
 
   test('manifestação 210240 sem justificativa bloqueia envio no client', async ({ page }) => {
-    await mockPostgrest(page, { nfes: [makeNfe()], certificados: [makeCertificado()] });
+    await mockPostgrest(page, { nfes: [makeNfe()] });
     const counts = await mockEdgeFunctions(page, {
       'sefaz-manifestar': { body: { ok: true } },
     });

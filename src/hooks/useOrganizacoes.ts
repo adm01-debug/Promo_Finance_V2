@@ -7,7 +7,6 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import {
   calcularExpiracao,
@@ -302,7 +301,8 @@ export function useAtualizarMembro(organizacaoId: string | null) {
         throw new Error('A organização precisa manter ao menos um gestor ativo.');
       }
 
-      const patch: Database['public']['Tables']['organizacao_membros']['Update'] = {
+      // TODO(2026-08-14): patch tipado com colunas canônicas de organizacao_membros (types.ts)
+      const patch = {
         ...(input.papel ? { papel_na_org: input.papel } : {}),
         ...(typeof input.ativo === 'boolean' ? { ativo: input.ativo } : {}),
       };

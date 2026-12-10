@@ -3,19 +3,18 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Activity, Database, Gauge, Server, ShieldCheck } from 'lucide-react';
+import { Activity, Database, Gauge, Server } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
 import { SLOPanel } from '@/components/admin/SLOPanel';
-import { IsolamentoTenantPanel } from '@/components/admin/IsolamentoTenantPanel';
 
 // Consolida em uma única visão SRE (SLO, Edge, Telemetria) — item #17 do plano.
 const AdminSystemHealth = lazy(() => import('@/pages/AdminSystemHealth'));
 const AdminEdgeHealth = lazy(() => import('@/pages/AdminEdgeHealth'));
 const AdminTelemetria = lazy(() => import('@/pages/AdminTelemetria'));
 
-type TabKey = 'slo' | 'system' | 'edge' | 'telemetry' | 'isolamento';
+type TabKey = 'slo' | 'system' | 'edge' | 'telemetry';
 
 const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; description: string }> = {
   slo: {
@@ -33,11 +32,6 @@ const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; descripti
     label: 'Telemetria DB',
     icon: Database,
     description: 'Queries lentas, alertas de performance e trends',
-  },
-  isolamento: {
-    label: 'Isolamento',
-    icon: ShieldCheck,
-    description: 'Furos de isolamento entre empresas apontados pelo banco',
   },
 };
 
@@ -109,7 +103,7 @@ export default function SRECommandCenter() {
       </header>
 
       <Tabs value={tab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full">
+        <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full">
           {(Object.keys(TAB_META) as TabKey[]).map((key) => {
             const Icon = TAB_META[key].icon;
             return (
@@ -148,10 +142,6 @@ export default function SRECommandCenter() {
           <Suspense fallback={<FallbackPanel />}>
             <AdminTelemetria />
           </Suspense>
-        </TabsContent>
-
-        <TabsContent value="isolamento">
-          <IsolamentoTenantPanel />
         </TabsContent>
       </Tabs>
     </div>

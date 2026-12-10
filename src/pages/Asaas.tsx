@@ -9,8 +9,6 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { CreditCard, Plus } from 'lucide-react';
 import { useAsaas } from '@/hooks/useAsaas';
-import { useAsaasAuditTrail } from '@/hooks/useAsaasFilaAuditoria';
-import { useAuth } from '@/hooks/useAuth';
 import { type AsaasPayment } from '@/hooks/useAsaas.types';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
@@ -58,7 +56,6 @@ export default function Asaas() {
   const [tab, setTab] = useUrlTab('cobrancas', ASAAS_TABS);
   const { data: empresas, isLoading: loadingEmpresas } = useAllEmpresas();
   const empresaId = empresas?.[0]?.id;
-  const { isAdmin } = useAuth();
   const {
     payments,
     loadingPayments,
@@ -66,12 +63,15 @@ export default function Asaas() {
     cancelarCobranca,
     consultarSaldo,
     obterComprovante,
+    auditTrail,
     detailStats,
     config,
     salvarConfig,
     syncQueue,
     loadingQueue,
     reprocessarManual,
+    exportarAuditoria,
+    exportarAuditoriaPDF,
     queueStats,
     simularBackoff,
   } = useAsaas(empresaId);
@@ -102,10 +102,6 @@ export default function Asaas() {
   );
   const [segundaViaDialog, setSegundaViaDialog] = useState<string | null>(null);
   const [selectedPaymentAudit, setSelectedPaymentAudit] = useState<string | null>(null);
-  const { logs: auditTrail, isLoading: loadingAudit } = useAsaasAuditTrail(
-    empresaId,
-    selectedPaymentAudit
-  );
   const [selectedBoletoPreview, setSelectedBoletoPreview] = useState<AsaasPayment | null>(null);
   const [selectedAnticipationId, setSelectedAnticipationId] = useState<string | null>(null);
   const [selectedQueueHistory, setSelectedQueueHistory] = useState<
@@ -233,23 +229,17 @@ export default function Asaas() {
           </TabsContent>
 
           <TabsContent value="fila">
-            {isAdmin ? (
-              <FilaTab
-                syncQueue={syncQueue}
-                loadingQueue={loadingQueue}
-                queueStats={queueStats}
-                simularBackoff={simularBackoff}
-                reprocessarManualPending={reprocessarManual.isPending}
-                onReprocess={setReprocessDialog}
-                onViewHistory={setSelectedQueueHistory}
-              />
-            ) : (
-              <EmptyState
-                icon={CreditCard}
-                title="Fila de retentativas restrita"
-                description="Somente administradores acompanham e reprocessam a fila de sincronização do Asaas."
-              />
-            )}
+            <FilaTab
+              syncQueue={syncQueue}
+              loadingQueue={loadingQueue}
+              queueStats={queueStats}
+              simularBackoff={simularBackoff}
+              exportarAuditoria={exportarAuditoria}
+              exportarAuditoriaPDF={exportarAuditoriaPDF}
+              reprocessarManualPending={reprocessarManual.isPending}
+              onReprocess={setReprocessDialog}
+              onViewHistory={setSelectedQueueHistory}
+            />
           </TabsContent>
 
           <TabsContent value="config">
@@ -332,7 +322,6 @@ export default function Asaas() {
           onClose={() => setSelectedPaymentAudit(null)}
           paymentId={selectedPaymentAudit}
           logs={auditTrail}
-          isLoading={loadingAudit}
         />
         {pixQrDialog && (
           <PixQrCodeDialog

@@ -10,18 +10,14 @@ import { TelemetriaFilters } from '@/components/admin/telemetry/TelemetriaFilter
 import { TelemetriaTopOffenders } from '@/components/admin/telemetry/TelemetriaTopOffenders';
 import { PerformanceMetrics } from '@/components/admin/telemetry/PerformanceMetrics';
 import { PerformanceAlertsPanel } from '@/components/admin/telemetry/PerformanceAlertsPanel';
-import { SlowQueryAlertsPanel } from '@/components/admin/telemetry/SlowQueryAlertsPanel';
 import { PerformanceAlertsWeeklyTrend } from '@/components/admin/telemetry/PerformanceAlertsWeeklyTrend';
 import { IntegrityAlertsPanel } from '@/components/admin/telemetry/IntegrityAlertsPanel';
 import { RetentionHistoryPanel } from '@/components/admin/telemetry/RetentionHistoryPanel';
 import { RetentionPoliciesPanel } from '@/components/admin/telemetry/RetentionPoliciesPanel';
 import { AcessosSuspeitosPanel } from '@/components/admin/telemetry/AcessosSuspeitosPanel';
-import { ValidacoesIpGeoPanel } from '@/components/admin/telemetry/ValidacoesIpGeoPanel';
 import { CatalogosTributariosHealthPanel } from '@/components/admin/telemetry/CatalogosTributariosHealthPanel';
 import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/CatalogosTributariosHistoryPanel';
 import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
-import { CronJobLogsPanel } from '@/components/admin/telemetry/CronJobLogsPanel';
-import { RuntimeErrorsPanel } from '@/components/admin/telemetry/RuntimeErrorsPanel';
 
 import { toast } from 'sonner';
 import { useConfirm } from '@/hooks/useConfirm';
@@ -345,17 +341,11 @@ export default function AdminTelemetriaPage() {
       {/* Alertas de Regressão */}
       <PerformanceAlertsPanel />
 
-      {/* Consultas lentas do banco (public.slow_query_alerts) */}
-      <SlowQueryAlertsPanel />
-
       {/* Invariantes de Integridade de Dados */}
       <IntegrityAlertsPanel />
 
       {/* Auditoria de acessos entre empresas (public.get_acessos_suspeitos) */}
       <AcessosSuspeitosPanel />
-
-      {/* Validacoes de IP/pais do login (public.auth_logs) */}
-      <ValidacoesIpGeoPanel />
 
       {/* Saude dos catalogos tributarios (public.get_catalogos_tributarios_health) */}
       <CatalogosTributariosHealthPanel />
@@ -371,12 +361,6 @@ export default function AdminTelemetriaPage() {
 
       {/* Histórico da retenção diária */}
       <RetentionHistoryPanel />
-
-      {/* Execuções dos jobs agendados (public.cron_job_logs) */}
-      <CronJobLogsPanel />
-
-      {/* Erros de runtime agrupados por fingerprint (public.runtime_error_logs) */}
-      <RuntimeErrorsPanel />
 
       {/* Tendência Semanal */}
       <PerformanceAlertsWeeklyTrend />

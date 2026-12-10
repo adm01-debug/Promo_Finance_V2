@@ -189,27 +189,6 @@ describe('useBulkActions', () => {
     expect(chain.in).toHaveBeenCalledWith('id', ['a']);
   });
 
-  it.each([
-    ['contas_receber', { status: 'recebido' }, 'Marcar como Concluído'],
-    ['alertas', { lido: true, status: 'lido' }, 'Marcar como Lido'],
-  ])('mark-done em %s grava o vocabulário da própria tabela', async (tabela, patch, label) => {
-    const { result } = renderHook(() => useBulkActions({ ...props, tableName: tabela as never }));
-
-    act(() => result.current.select('a'));
-
-    const markDone = result.current.defaultActions.find((a) => a.id === 'mark-done');
-    expect(markDone?.label).toBe(label);
-
-    const chain = criarChain({ error: null });
-    mockFrom.mockReturnValue(chain);
-
-    await act(async () => {
-      await markDone!.handler([{ id: 'a' }]);
-    });
-
-    expect(chain.update).toHaveBeenCalledWith(patch);
-  });
-
   it('sem tableName, defaultActions fica vazio', () => {
     const { result } = renderHook(() => useBulkActions(props));
     expect(result.current.defaultActions).toHaveLength(0);

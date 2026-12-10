@@ -60,18 +60,6 @@ export const queryKeys = {
     select: () => ['contas-bancarias', 'select'] as const,
   },
 
-  regrasRoteamento: {
-    all: () => ['regras-roteamento'] as const,
-    /** Regras de `regras_roteamento_financeiro` ordenadas por prioridade (aba Roteamento). */
-    list: (empresaId?: EscopoChave) => ['regras-roteamento', 'list', escopo(empresaId)] as const,
-  },
-
-  riskRules: {
-    all: () => ['risk-rules'] as const,
-    /** Regras de risco da empresa (`risk_rules`, aba Risco em Configurações). */
-    list: (empresaId?: EscopoChave) => ['risk-rules', 'list', escopo(empresaId)] as const,
-  },
-
   contasPagar: {
     all: () => ['contas-pagar'] as const,
     agregado: (empresaId?: EscopoChave) => ['contas-pagar', escopo(empresaId)] as const,

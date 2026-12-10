@@ -25,8 +25,6 @@ import {
   Legend,
 } from 'recharts';
 import { toISOLocal } from '@/lib/formatters';
-import { IndexUsagePanel } from '@/components/admin/IndexUsagePanel';
-import { BloatTrendCard } from '@/components/admin/BloatTrendCard';
 
 interface BloatRow {
   schemaname: string;
@@ -282,8 +280,6 @@ export default function AdminBloatMonitor() {
         </CardContent>
       </Card>
 
-      <BloatTrendCard linhas={rows} dias={Number(days)} />
-
       {/* Tabela estado atual */}
       <Card>
         <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0 gap-2 flex-wrap">
@@ -404,8 +400,6 @@ export default function AdminBloatMonitor() {
           )}
         </CardContent>
       </Card>
-
-      <IndexUsagePanel />
     </div>
   );
 }
