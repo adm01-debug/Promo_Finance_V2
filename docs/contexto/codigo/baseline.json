@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
+  "commit": "62daf8441ad6053481da24dd900093982dbbf67d",
   "branch": "main",
-  "data_commit": "2026-12-10T16:34:50Z",
+  "data_commit": "2026-12-10T17:17:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "62daf84",
+    "data": "2026-12-10",
+    "assunto": "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)"
+   },
    {
     "sha": "7cc3522",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "a0511fd",
     "data": "2026-12-09",
     "assunto": "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)"
-   },
-   {
-    "sha": "43fb88d",
-    "data": "2026-12-09",
-    "assunto": "feat: painel de gates de segurança e manutenção segura do banco (#856)"
    }
   ],
-  "arquivos_mudados_7d": 1037,
+  "arquivos_mudados_7d": 1033,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 171
+    "mudancas": 170
    },
    {
     "pasta": "src/components/ui",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5042,
-  "arquivos_codigo": 3264,
-  "linhas_codigo": 566676,
+  "arquivos_total": 5041,
+  "arquivos_codigo": 3263,
+  "linhas_codigo": 566587,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1091,
+  "componentes": 1090,
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 338,
@@ -644,7 +644,7 @@
   },
   "scripts/security": {
    "arquivos": 19,
-   "linhas": 6163
+   "linhas": 6204
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1223,
-   "linhas": 202421
+   "arquivos": 1222,
+   "linhas": 202291
   },
   "src/config": {
    "arquivos": 3,
@@ -1153,7 +1153,6 @@
    "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/layout/EmpresaSwitcher.tsx",
-   "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",
    "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
    "src/components/ui/chart.tsx",

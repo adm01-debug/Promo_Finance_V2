@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cc3522f7b` · branch `main` · 2026-12-10 16:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62daf8441a` · branch `main` · 2026-12-10 17:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6133,7 +6133,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7197 testes em 716 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7198 testes em 716 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6154,8 +6154,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/produtos/__tests__/cclasstrib-padrao.test.ts` | 41 | normalizarNcm · aceita NCM com mascara e devolve so digitos · recusa NCM incompleto, vazio ou ausente · normalizarCodigo … |
 | `src/lib/tributario/obrigacoes/__tests__/preferencias-digest.test.ts` | 38 | normalizarPreferencia · aplica todos os defaults numa linha vazia · trata ativo ausente e nulo como ativo, e só true como ativo explícito · aceita as frequências e severidades do domínio e descarta o resto … |
 | `src/lib/__tests__/error-tracking.test.ts` | 37 | redactPath · mascara o token de /convite/ e /contador/, em qualquer caixa · remove query string e fragmento por completo · decodifica URL-encoding antes de mascarar … |
+| `scripts/security/test-canonical-db-gates.test.mjs` | 36 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
 | `src/lib/contabilidade/__tests__/simulacao-regimes.test.ts` | 36 | montarDadosSimulacao · distribui vendas e serviços conforme o percentual informado · trava o percentual de vendas no intervalo 0..100 · só envia alíquota CBS livre quando o cenário é livre … |
-| `scripts/security/test-canonical-db-gates.test.mjs` | 35 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
 | `src/components/ui/__tests__/file-upload.test.tsx` | 35 | FileUpload — área de soltar · mostra o texto padrão, o limite de tamanho e os formatos aceitos · aceita texto de placeholder próprio · o clique na área abre o seletor de arquivos … |
 | `src/lib/__tests__/webauthn-regras.test.ts` | 35 | challenge WebAuthn: expiração e uso único · expira em minutos (5) a partir da emissão · aceita desafio do tipo e do dono corretos dentro da validade · recusa desafio vencido (inclusive no instante exato do vencimento) … |
 | `src/lib/financeiro/__tests__/divergencias-pendentes.test.ts` | 35 | origemDoExtrato · usa banco, agência e conta do arquivo como identidade · devolve null quando o arquivo não traz o número da conta · origemDaTransacao … |

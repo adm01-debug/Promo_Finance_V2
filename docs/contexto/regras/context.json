@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
+  "sha": "62daf8441ad6053481da24dd900093982dbbf67d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 16:36 UTC",
-  "files_total": 5076,
-  "code_files": 4577,
-  "code_lines": 655872
+  "generated_at": "2026-12-10 17:18 UTC",
+  "files_total": 5075,
+  "code_files": 4576,
+  "code_lines": 655782
  },
  "version": "1.3.2",
- "facts_hash": "20f04874ea5999f7",
+ "facts_hash": "2944db72b0a841c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1685,
-   ".tsx": 1435,
+   ".tsx": 1434,
    ".sql": 1312,
    ".mjs": 83,
    ".py": 46,
@@ -76895,7 +76895,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1226,
+  "components_count": 1225,
   "hooks": [
    {
     "name": "useContacts",
@@ -80275,7 +80275,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 54517,
+   "lines": 54558,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -80584,8 +80584,8 @@
   },
   {
    "module": "src/components",
-   "files": 1223,
-   "lines": 203644,
+   "files": 1222,
+   "lines": 203513,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -142320,6 +142320,10 @@
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
     "name": "queryReadOnlyCatalog falha fechado em resposta malformada e só consulta o endpoint read-only"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "evaluateNullEmpresaPolicies reprova o escape empresa_id IS NULL e aprova user_id IS NULL"
    },
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
@@ -222427,7 +222431,7 @@
   },
   "scripts/security/test-canonical-db-gates.test.mjs": {
    "path": "scripts/security/test-canonical-db-gates.test.mjs",
-   "lines": 724,
+   "lines": 765,
    "is_test": true,
    "env": [
     "PATH"
@@ -222474,6 +222478,7 @@
     "pendingPrMigrations é estrito quando o git falha ou devolve lixo",
     "readEnv recusa variável ausente e projeto que não é o canônico",
     "queryReadOnlyCatalog falha fechado em resposta malformada e só consulta o endpoint read-only",
+    "evaluateNullEmpresaPolicies reprova o escape empresa_id IS NULL e aprova user_id IS NULL",
     "runCanonicalDbGates reprova cada consulta adulterada do snapshot",
     "execução direta roda o gate mesmo quando o script é chamado por symlink"
    ],
@@ -239160,13 +239165,6 @@
    ],
    "percents": [
     "// `null` enquanto nenhuma verificação real aconteceu: 100% seria uptime"
-   ]
-  },
-  "src/components/nfe/SefazStatusPanel.tsx": {
-   "path": "src/components/nfe/SefazStatusPanel.tsx",
-   "lines": 131,
-   "exports": [
-    "function SefazStatusPanel"
    ]
   },
   "src/components/nfe/nfe-types.ts": {
@@ -309899,10 +309897,21 @@
   }
  },
  "git": {
-  "sha": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
+  "sha": "62daf8441ad6053481da24dd900093982dbbf67d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "62daf84",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/security/test-canonical-db-gates.test.mjs",
+     "src/components/nfe/SefazStatusPanel.tsx"
+    ]
+   },
    {
     "sha": "7cc3522",
     "date": "2026-12-10",
@@ -310468,15 +310477,6 @@
      "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
      "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
     ]
-   },
-   {
-    "sha": "28868a2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)",
-    "files": [
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -310486,10 +310486,6 @@
    ],
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
-    3
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
     3
    ],
    [
@@ -310549,6 +310545,10 @@
     2
    ],
    [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
+   ],
+   [
     "src/pages/Configuracoes.tsx",
     2
    ],
@@ -310557,7 +310557,7 @@
     2
    ],
    [
-    "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "docs/qa/05-PROGRESSO.md",
     1
    ]
   ]

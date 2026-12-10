@@ -756,11 +756,11 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.test.mjs",
    "tipo": "unit",
-   "linhas": 723,
+   "linhas": 764,
    "testa": [
     "scripts/security/test-canonical-db-gates.mjs"
    ],
-   "casos": 35
+   "casos": 36
   },
   {
    "arquivo": "scripts/security/test-index-drift.test.mjs",

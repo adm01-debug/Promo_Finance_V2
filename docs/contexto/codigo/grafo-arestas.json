@@ -5491,11 +5491,6 @@
    "src/components/ui/card.tsx",
    "src/lib/sefaz-contingency.ts"
   ],
-  "src/components/nfe/SefazStatusPanel.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/progress.tsx",
-   "src/lib/sefaz-simulator.ts"
-  ],
   "src/components/nfe/auto-contingencia/ContingenciaGlobalSettings.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

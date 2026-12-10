@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cc3522f7b6d5d3a1670386ac4622f33e5f7a763` (2026-12-10T16:34:50Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62daf8441ad6053481da24dd900093982dbbf67d` (2026-12-10T17:17:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3121), SQL (1312), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3120), SQL (1312), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5042 |
-| arquivos_codigo | 3264 |
-| linhas_codigo | 566676 |
+| arquivos_total | 5041 |
+| arquivos_codigo | 3263 |
+| linhas_codigo | 566587 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 142 |
-| componentes | 1091 |
+| componentes | 1090 |
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 338 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (862), src/pages (222), src/hooks (3)
+- componentes: src/components (861), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
 - servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
 - testes: co-localizado (__tests__) (624), outro (142), co-localizado (*.test) (105)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/integracoes | 0 | 0 | 10 | 3 | 5 | 8 |
 | components/layout | 0 | 0 | 29 | 36 | 1 | 14 |
 | components/navigation | 0 | 0 | 6 | 8 | 0 | 4 |
-| components/nfe | 0 | 0 | 33 | 31 | 4 | 31 |
+| components/nfe | 0 | 0 | 32 | 31 | 4 | 31 |
 | components/reforma-tributaria | 0 | 0 | 70 | 36 | 1 | 33 |
 | components/relatorios | 0 | 0 | 22 | 31 | 3 | 17 |
 | components/security | 0 | 0 | 11 | 17 | 2 | 13 |
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
-- componentes_orfaos: 28 — ex.: src/components/admin/GateSegurancaCiPanel.tsx, src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx
+- componentes_orfaos: 27 — ex.: src/components/admin/GateSegurancaCiPanel.tsx, src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, MODE, NODE_ENV
@@ -496,7 +496,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (26)
-- docs/qa/05-PROGRESSO.md (24)
+- docs/qa/05-PROGRESSO.md (25)
 - scripts/integrity/baseline/expected-policies.json (19)
 - bun.lock (15)
 - package.json (14)
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
 - 2026-12-10 `7cc3522` feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)
 - 2026-12-10 `396e4e1` fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)
 - 2026-12-10 `5f739ca` fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `bef7f3b` feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)
 - 2026-12-09 `181cdbf` fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)
 - 2026-12-09 `9797dbf` fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)
-- 2026-12-09 `b989365` feat: Livro Razão, empresa padrão e sigla (#864)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

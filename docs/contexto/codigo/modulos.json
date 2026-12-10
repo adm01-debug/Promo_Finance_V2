@@ -4947,13 +4947,13 @@
   },
   {
    "modulo": "components/nfe",
-   "arquivos": 33,
+   "arquivos": 32,
    "testes": 5,
-   "linhas": 6572,
+   "linhas": 6442,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 27,
+   "componentes": 26,
    "hooks_locais": [
     "useAuth",
     "useBlingNFe",
