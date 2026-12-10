@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 06:51 UTC
+
+- **functions** alterado (14): `public.concluir_verificacao_email()`, `public.consumir_token_reset_senha()`, `public.definir_empresa_padrao(_empresa_id uuid)`, `public.emitir_token_reset_senha(p_user_email text, p_ttl_minutos integer)`, `public.emitir_verificacao_email()`, `public.fn_livro_razao(p_empresa_id uuid, p_conta_id uuid, p_data_inicio date, p_data_fim date)`, `public.gerar_alertas_pendencias_conciliacao(p_dias_limite integer)`, `public.gerar_sigla_empresa(_nome text)`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_token_valid(p_token_hash text)`, `public.listar_auditoria_reset_senha(p_limite integer)`, `public.status_token_reset_senha()`, `public.use_reset_token(p_token_hash text, p_ip_address inet)`
+
 ## 2026-12-09 17:00 UTC
 
 - **colunas** adicionado (4): `public.bitrix24_stage_mappings.status_interno`, `public.bloqueios_duplicidade.observacao_resolucao`, `public.bloqueios_duplicidade.resolvido_em`, `public.bloqueios_duplicidade.resolvido_por`
