@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `793e7aaeebf6f3aeea5c70380d55e0a8d48b61fa` (2026-12-09T22:48:50Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ceabd8fc8a9c60446631e2f973c89faae19ae4a4` (2026-12-10T10:19:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -670,6 +670,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `ceabd8f` infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)
 - 2026-12-09 `793e7aa` chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)
 - 2026-12-09 `27e4cf5` chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)
 - 2026-12-09 `b840784` feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)
@@ -684,7 +685,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9541d9f` feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)
 - 2026-12-09 `78b74e2` fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)
 - 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
-- 2026-12-09 `cfaef69` fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

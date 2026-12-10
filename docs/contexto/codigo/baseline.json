@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "793e7aaeebf6f3aeea5c70380d55e0a8d48b61fa",
+  "commit": "ceabd8fc8a9c60446631e2f973c89faae19ae4a4",
   "branch": "main",
-  "data_commit": "2026-12-09T22:48:50Z",
+  "data_commit": "2026-12-10T10:19:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ceabd8f",
+    "data": "2026-12-10",
+    "assunto": "infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)"
+   },
    {
     "sha": "793e7aa",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "6dda8a5",
     "data": "2026-12-09",
     "assunto": "fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)"
-   },
-   {
-    "sha": "15044e5",
-    "data": "2026-12-09",
-    "assunto": "fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)"
    }
   ],
   "arquivos_mudados_7d": 1013,
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/hooks/useAcordosParcelamento.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 226
+    "commits": 227
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },
