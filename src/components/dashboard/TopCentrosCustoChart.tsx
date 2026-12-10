@@ -3,7 +3,7 @@ import { Layers } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/formatters';
 import { XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -21,7 +21,7 @@ interface CentroCustoData {
   saldo: number;
 }
 
-function CustomTooltip({ active, payload, label }: TooltipProps<number, string>) {
+function CustomTooltip({ active, payload, label }: Partial<TooltipContentProps<number, string>>) {
   if (!active || !payload) return null;
   return (
     <div className="bg-popover/95 backdrop-blur-md border border-border/60 rounded-xl p-3.5 shadow-xl text-xs space-y-2 min-w-[180px]">
@@ -38,7 +38,7 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
             <span className="text-muted-foreground">{entry.name}</span>
           </div>
           <span className="font-bold text-foreground tabular-nums">
-            {formatCurrency(entry.value)}
+            {formatCurrency(Number(entry.value))}
           </span>
         </div>
       ))}

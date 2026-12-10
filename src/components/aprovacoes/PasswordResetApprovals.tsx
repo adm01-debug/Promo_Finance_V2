@@ -18,6 +18,8 @@ import { logger } from '@/lib/logger';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { KeyRound, Check, X, Clock, Mail, Loader2, AlertCircle } from 'lucide-react';
+import { registrarEmissaoResetSenha } from '@/lib/seguranca/tokens-conta-api';
+import { RESET_TTL_MINUTOS } from '@/lib/seguranca/tokens-conta';
 
 interface PasswordResetRequest {
   id: string;
@@ -70,10 +72,14 @@ export function PasswordResetApprovals() {
       });
 
       if (resetError) throw resetError;
+
+      // 3. Trilha de auditoria (hash gerado no banco; invalida o token anterior)
+      await registrarEmissaoResetSenha(request.user_email, RESET_TTL_MINUTOS);
     },
     onSuccess: () => {
       toast.success('Reset de senha aprovado! Email enviado ao usuário.');
       queryClient.invalidateQueries({ queryKey: ['password-reset-requests'] });
+      queryClient.invalidateQueries({ queryKey: ['auditoria-reset-senha'] });
     },
     onError: (error: unknown) => {
       logger.error('Erro ao aprovar reset de senha:', error);

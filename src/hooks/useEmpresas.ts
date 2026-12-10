@@ -109,3 +109,23 @@ export function useReativarEmpresa() {
     },
   });
 }
+
+/** Define a empresa padrão (`definir_empresa_padrao`, restrita a administradores no banco). */
+export function useDefinirEmpresaPadrao() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc('definir_empresa_padrao', { _empresa_id: id });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.empresas.all() });
+      toast.success('Empresa padrão definida com sucesso!');
+    },
+    onError: (error: Error) => {
+      logger.error('Erro ao definir empresa padrão:', error);
+      toast.error('Erro ao definir empresa padrão: ' + error.message);
+    },
+  });
+}

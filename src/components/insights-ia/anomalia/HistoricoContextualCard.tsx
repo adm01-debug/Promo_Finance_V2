@@ -37,8 +37,8 @@ export function HistoricoContextualCard({ pontos }: { pontos: PontoHistorico[] }
                     border: '1px solid hsl(var(--border))',
                     borderRadius: 8,
                   }}
-                  formatter={(v: number) =>
-                    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                  formatter={(v) =>
+                    Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
                   }
                 />
                 <Line

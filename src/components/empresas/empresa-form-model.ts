@@ -56,6 +56,7 @@ export const empresaSchema = z.object({
   cnpj: z.string().min(14, 'CNPJ é obrigatório').max(18, 'CNPJ inválido'),
   razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'),
   nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(),
+  sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(),
   inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(),
   telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(),
   email: z
@@ -85,3 +86,11 @@ export const empresaSchema = z.object({
 });
 
 export type EmpresaFormData = z.infer<typeof empresaSchema>;
+
+/** Sigla da empresa: maiúsculas, só letras e dígitos, até 10 caracteres. */
+export function normalizarSigla(valor: string | null | undefined): string {
+  return (valor ?? '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 10);
+}

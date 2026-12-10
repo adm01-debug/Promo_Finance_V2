@@ -42,7 +42,7 @@ export function CentroCustosArvoreOrcadoVsRealizado({
                 <XAxis type="number" tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
                 <YAxis type="category" dataKey="nome" width={50} />
                 <Tooltip
-                  formatter={(v: number) => formatCurrency(v)}
+                  formatter={(v) => formatCurrency(Number(v))}
                   labelFormatter={(l) => `Centro: ${l}`}
                 />
                 <Legend />
@@ -78,7 +78,7 @@ export function CentroCustosArvoreOrcadoVsRealizado({
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v: number) => formatCurrency(v)} />
+                <Tooltip formatter={(v) => formatCurrency(Number(v))} />
               </RePieChart>
             </ResponsiveContainer>
             <div className="flex flex-wrap gap-2 justify-center">
