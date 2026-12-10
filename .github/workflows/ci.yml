@@ -747,15 +747,10 @@ jobs:
         # gerador, este gate reprova o CI. Execute: node scripts/generate-env-manifest.mjs
         run: |
           set -euo pipefail
-          # Regenera primeiro: o diff abaixo reprova o manifesto desatualizado.
-          node scripts/generate-env-manifest.mjs
-          if ! git diff --exit-code env.manifest.json > /dev/null 2>&1; then
-            echo "::error::env.manifest.json está desatualizado. Execute 'node scripts/generate-env-manifest.mjs' e commite o resultado."
-            git diff env.manifest.json
-            exit 1
-          fi
-          # `--check` depois da regeneração só pode falhar por .env.example
-          # divergente; antes ele era engolido pelo `||` e o step saía verde.
+          # `--check` compara só `vars` contra o que está commitado e ignora
+          # `generated` (que muda com a data de execução — regenerar e diffar
+          # o arquivo inteiro antes disto reprovava todo dia, sem nenhuma var
+          # realmente diferente).
           node scripts/generate-env-manifest.mjs --check
           echo "✅ env.manifest.json atualizado e .env.example alinhado."
 
