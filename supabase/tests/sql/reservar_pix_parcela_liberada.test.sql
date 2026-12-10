@@ -30,22 +30,22 @@ SELECT ok(
 );
 
 SELECT ok(
-  position('pagamento_solicitado_parcelas' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regprocedure)) > 0,
+  position('pagamento_solicitado_parcelas' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regproc)) > 0,
   'reservar_pix_fornecedor deve consultar pagamento_solicitado_parcelas (gate DD-48/RN-34)'
 );
 
 SELECT ok(
-  position('parcela_aguardando_gatilho' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regprocedure)) > 0,
+  position('parcela_aguardando_gatilho' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regproc)) > 0,
   'reservar_pix_fornecedor deve poder retornar o código parcela_aguardando_gatilho'
 );
 
 SELECT ok(
-  position('asaas_transfers' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regprocedure)) > 0,
+  position('asaas_transfers' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regproc)) > 0,
   'regressão: INSERT em asaas_transfers (disparo real do PIX) deve permanecer na função'
 );
 
 SELECT ok(
-  position('pg_advisory_xact_lock' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regprocedure)) > 0,
+  position('pg_advisory_xact_lock' IN pg_get_functiondef('public.reservar_pix_fornecedor'::regproc)) > 0,
   'regressão: lock por fornecedor (concorrência) deve permanecer na função'
 );
 
