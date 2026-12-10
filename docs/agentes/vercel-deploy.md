@@ -5,7 +5,7 @@
 | O que | Valor |
 |---|---|
 | Projeto | `promo-finance-v2` (ID `prj_gUNGhJYrVY2mfQb6hWDffow04v2p` — `mcp__Vercel__get_project`) |
-| Team | `juca1` (ID `team_QyN41X0q8hrqhW80AwokbFLv` — `mcp__Vercel__list_teams`) |
+| Team | `tipromos-projects` (ID `team_RYtxTa2SnebW6ylLtaurvM2K` — `mcp__Vercel__list_teams`) |
 | Framework / Node | Vite · Node `24.x` |
 | Build/install (vercel.json) | `npm run build` → `dist/`; `installCommand: bun install --frozen-lockfile` |
 | Região | `gru1` |
