@@ -3,11 +3,12 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database } from '@/integrations/supabase/types';
 
-/** Linha de `notas_fiscais_ocr` sem o `xml_raw` (não carregado na listagem). */
-export type NotaFiscalOCR = Omit<
-  Database['public']['Tables']['notas_fiscais_ocr']['Row'],
-  'xml_raw'
->;
+/**
+ * Linha de `notas_fiscais_ocr`. A migration 20261209160000_a7_colunas_inexistentes
+ * dropou `xml_raw` e as 15 colunas do esquema antigo da NF; o conteúdo da nota
+ * vive em `dados_extraidos` (ver `nfOcr.utils.ts`).
+ */
+export type NotaFiscalOCR = Database['public']['Tables']['notas_fiscais_ocr']['Row'];
 
 export interface DadosExtraidosNF {
   cnpj_emissor?: string;
@@ -75,7 +76,7 @@ export function useProcessarNFOCR(empresaId?: string) {
 /**
  * Lista as NFs processadas por OCR da empresa ativa (tabela `notas_fiscais_ocr`,
  * RLS por `empresa_acessivel`). Sem `empresaId` a query fica desligada, para não
- * listar nada de outra empresa. `xml_raw` fica de fora por ser pesado e não usado na tela.
+ * listar nada de outra empresa.
  */
 export function useListaNotasFiscaisOCR(empresaId?: string) {
   return useQuery({
@@ -83,11 +84,12 @@ export function useListaNotasFiscaisOCR(empresaId?: string) {
     enabled: !!empresaId,
     staleTime: 30_000,
     queryFn: async (): Promise<NotaFiscalOCR[]> => {
+      // `select('*')`: a lista nomeava 16 colunas que a migration A7 dropou, e
+      // o PostgREST respondia 42703 — a tela de NF-OCR não abria. Sem o
+      // `xml_raw` (que também saiu) não há mais coluna pesada a evitar.
       const { data, error } = await supabase
         .from('notas_fiscais_ocr')
-        .select(
-          'id, empresa_id, chave_acesso, numero, serie, cnpj_emitente, nome_emitente, emitente_cnpj, emitente_nome, cnpj_destinatario, nome_destinatario, valor_total, valor_icms, valor_pis, valor_cofins, valor_ipi, data_emissao, itens, status, arquivo_nome, arquivo_url, dados_extraidos, erro_mensagem, created_at, updated_at'
-        )
+        .select('*')
         .eq('empresa_id', empresaId as string)
         .order('created_at', { ascending: false })
         .limit(100);
