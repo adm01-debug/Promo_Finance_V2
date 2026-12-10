@@ -130,6 +130,11 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     parent: '/configuracoes',
     requiredRoles: ['admin', 'financeiro'],
   },
+  '/admin/barramento': {
+    label: 'Barramento de Eventos',
+    parent: '/configuracoes',
+    requiredRoles: ['admin'],
+  },
   '/admin/bloat-monitor': {
     label: 'Monitor de Bundle',
     parent: '/configuracoes',
