@@ -4,14 +4,14 @@
 
 | O que | Valor |
 |---|---|
-| Projeto | `promo-finance-v2` (ID `prj_gUNGhJYrVY2mfQb6hWDffow04v2p` — `mcp__Vercel__get_project`) |
-| Team | `tipromos-projects` (ID `team_RYtxTa2SnebW6ylLtaurvM2K` — `mcp__Vercel__list_teams`) |
+| Projeto | `promo-finance-v2-pro` (ID `prj_mKdwc5rgZyxq4cOdCV0uBD5QN7NR` — `mcp__Vercel__get_project`) |
+| Team | `promo-brindes-2027` (ID `team_MhzzrRgj5WOTw9VgJ1lmV9HD` — `mcp__Vercel__list_teams`; a equipe `juca1` foi desativada em 09/12/2026) |
 | Framework / Node | Vite · Node `24.x` |
 | Build/install (vercel.json) | `npm run build` → `dist/`; `installCommand: bun install --frozen-lockfile` |
 | Região | `gru1` |
-| Domínio verificado no projeto | **só** `promo-finance-v2.vercel.app` (`mcp__Vercel__list_project_domains`, `verified: true`) |
-| Alias adicionais (não custom domain) | `promo-finance-v2-juca1.vercel.app`, `promo-finance-v2-git-main-juca1.vercel.app` |
-| Preview URL pattern | `https://promo-finance-v2-{hash}-juca1.vercel.app` |
+| Domínio do projeto | `promo-finance-v2-pro.vercel.app` (`mcp__Vercel__get_project`, 09/12/2026) |
+| Alias adicionais (não custom domain) | `promo-finance-v2-pro-promo-brindes-2027.vercel.app`, `promo-finance-v2-pro-git-main-promo-brindes-2027.vercel.app` |
+| Preview URL pattern | `https://promo-finance-v2-{hash}-promo-brindes-2027.vercel.app` |
 | SSO Protection | `enabled: true` (`deploymentType: all_except_custom_domains`) |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita = ação de produção |
 
