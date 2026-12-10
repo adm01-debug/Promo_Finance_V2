@@ -1545,6 +1545,21 @@
       "reason": "Legado mantido no fluxo existente; referÃªncias literais: .github/workflows/ci.yml, .github/workflows/functions-deploy.yml. O dispatcher nÃ£o executa esta operaÃ§Ã£o."
     },
     {
+      "id": "legacy-c89583395064bd1c",
+      "kind": "legacy",
+      "files": [
+        "scripts/security/test-functions-deploy-opcoes.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/security/test-functions-deploy-opcoes.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate do dropdown de deploy: o CI executa em .github/workflows/ci.yml (Quality Gate & Tests). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-f4b26261b49207bd",
       "kind": "legacy",
       "files": [
