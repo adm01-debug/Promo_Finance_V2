@@ -25,8 +25,8 @@ export const TrendBarChart = forwardRef<HTMLDivElement, Props>(
         <BarChart
           data={data}
           margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-          onClick={(e: { activePayload?: Array<{ payload?: ChartDatum }> }) => {
-            const payload = e?.activePayload?.[0]?.payload;
+          onClick={(e) => {
+            const payload = data[Number(e?.activeTooltipIndex)];
             if (payload?.weekKey) onSelectWeek(payload.weekKey);
           }}
           style={{ cursor: 'pointer' }}

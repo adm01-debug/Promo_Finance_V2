@@ -233,7 +233,7 @@ export function DashboardMetricasTributarias() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="competencia" />
                     <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                    <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                    <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                     <Legend />
                     <Area
                       type="monotone"
@@ -268,7 +268,7 @@ export function DashboardMetricasTributarias() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="competencia" />
                     <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                    <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                    <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                     <Legend />
                     <Bar dataKey="novos" name="Débitos" fill="hsl(var(--destructive))" />
                     <Bar dataKey="creditos" name="Créditos" fill="hsl(var(--primary))" />

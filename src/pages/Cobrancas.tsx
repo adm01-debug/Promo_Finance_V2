@@ -258,8 +258,8 @@ export default function Cobrancas() {
                             fontSize={12}
                           />
                           <Tooltip
-                            formatter={(v: number, name) => [
-                              formatCurrency(v),
+                            formatter={(v, name) => [
+                              formatCurrency(Number(v)),
                               name === 'valor' ? 'Valor' : 'Qtd',
                             ]}
                             contentStyle={{
