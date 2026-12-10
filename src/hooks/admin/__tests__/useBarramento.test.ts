@@ -94,10 +94,10 @@ describe('useBarramento — nunca toca a tabela direto', () => {
 });
 
 describe('useBarramentoFila — argumentos que a RPC aceita', () => {
-  it("'todos' vira null, porque a RPC recusa status fora do CHECK", async () => {
+  it("'todos' não envia p_status, porque a RPC recusa status fora do CHECK", async () => {
     await (useBarramentoFila('todos') as unknown as { queryFn: () => Promise<unknown> }).queryFn();
     expect(mockRpc).toHaveBeenCalledWith('eventos_painel_fila', {
-      p_status: null,
+      p_status: undefined,
       p_limite: 100,
     });
   });
@@ -118,7 +118,7 @@ describe('useBarramentoFila — argumentos que a RPC aceita', () => {
       useBarramentoFila('todos', 10_000) as unknown as { queryFn: () => Promise<unknown> }
     ).queryFn();
     expect(mockRpc).toHaveBeenCalledWith('eventos_painel_fila', {
-      p_status: null,
+      p_status: undefined,
       p_limite: TETO_LINHAS,
     });
     mockRpc.mockClear();

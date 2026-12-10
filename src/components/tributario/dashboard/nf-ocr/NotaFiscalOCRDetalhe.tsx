@@ -17,7 +17,8 @@ import {
   fmtBRL,
   fmtData,
   impostosNota,
-  normalizarItens,
+  itensDaNota,
+  mensagemDeErro,
   resumoNota,
   statusLabel,
   statusVariant,
@@ -85,9 +86,10 @@ interface VisProps {
 
 function Visualizacao({ nf, podeEditar, podeExcluir, onEditar, onExcluir }: VisProps) {
   const r = resumoNota(nf);
-  const itens = normalizarItens(nf.itens);
+  const itens = itensDaNota(nf);
   const impostos = impostosNota(nf);
   const link = arquivoLink(nf);
+  const erro = mensagemDeErro(nf);
 
   return (
     <div className="space-y-4 text-sm">
@@ -95,27 +97,27 @@ function Visualizacao({ nf, podeEditar, podeExcluir, onEditar, onExcluir }: VisP
         <Badge variant={statusVariant(nf.status)}>{statusLabel(nf.status)}</Badge>
         <span className="font-semibold">{fmtBRL(r.valorTotal)}</span>
       </div>
-      {nf.erro_mensagem && (
+      {erro && (
         <p
           role="alert"
           className="rounded border border-destructive/40 bg-destructive/10 p-2 text-xs"
         >
-          {nf.erro_mensagem}
+          {erro}
         </p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
         <Campo label="Número / série">
-          {r.numero ?? '—'} / {nf.serie ?? '—'}
+          {r.numero ?? '—'} / {r.serie ?? '—'}
         </Campo>
         <Campo label="Emissão">{fmtData(r.dataEmissao)}</Campo>
         <Campo label="Emitente">{r.emitenteNome ?? '—'}</Campo>
         <Campo label="CNPJ emitente">{r.emitenteCnpj ? formatCpfCnpj(r.emitenteCnpj) : '—'}</Campo>
-        <Campo label="Destinatário">{nf.nome_destinatario ?? '—'}</Campo>
+        <Campo label="Destinatário">{r.destinatarioNome ?? '—'}</Campo>
         <Campo label="CNPJ destinatário">
-          {nf.cnpj_destinatario ? formatCpfCnpj(nf.cnpj_destinatario) : '—'}
+          {r.destinatarioCnpj ? formatCpfCnpj(r.destinatarioCnpj) : '—'}
         </Campo>
         <div className="sm:col-span-2 break-all">
-          <span className="text-muted-foreground">Chave de acesso:</span> {nf.chave_acesso ?? '—'}
+          <span className="text-muted-foreground">Chave de acesso:</span> {r.chaveAcesso ?? '—'}
         </div>
       </div>
 
