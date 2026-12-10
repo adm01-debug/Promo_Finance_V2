@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62daf8441ad6053481da24dd900093982dbbf67d` (2026-12-10T17:17:22Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfd39e61fe914f3b02b1a59b894cc4eb28313ef9` (2026-12-10T14:53:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3120), SQL (1312), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3120), SQL (1312), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5041 |
-| arquivos_codigo | 3263 |
-| linhas_codigo | 566587 |
+| arquivos_total | 5042 |
+| arquivos_codigo | 3264 |
+| linhas_codigo | 566677 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 36 |
 | testes | 920 |
 | workflows | 20 |
-| scripts | 134 |
+| scripts | 135 |
 | docs_md | 245 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (624), outro (142), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
+- scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
 - docs: docs (59), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (51%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (80%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
@@ -506,9 +506,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - src/pages/AdminTelemetria.tsx (9)
 - supabase/functions/asaas-webhook/index.ts (9)
+- .github/workflows/ci.yml (8)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- .github/workflows/ci.yml (7)
 - scripts/security/test-privilege-baseline.sql (7)
 
 ## Workflows
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `cfd39e6` fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)
 - 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
 - 2026-12-10 `7cc3522` feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)
 - 2026-12-10 `396e4e1` fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `399830a` chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)
 - 2026-12-09 `bef7f3b` feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)
 - 2026-12-09 `181cdbf` fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)
-- 2026-12-09 `9797dbf` fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

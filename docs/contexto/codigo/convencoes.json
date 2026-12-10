@@ -29,7 +29,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/integrity (23)",
-   "scripts/security (20)",
+   "scripts/security (21)",
    "scripts/ci (19)"
   ],
   "docs": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)",
    "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)",
    "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)",
    "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
-   "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)",
-   "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)"
+   "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

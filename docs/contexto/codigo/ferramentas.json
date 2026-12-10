@@ -7,7 +7,7 @@
    "SQL (1312)",
    "Markdown (245)",
    "JSON (102)",
-   "JavaScript (100)",
+   "JavaScript (101)",
    "Python (46)",
    "Shell (29)",
    "YAML (26)"
@@ -293,6 +293,7 @@
     "scripts/security/export-function-privileges.sh",
     "scripts/security/migration-ddl-silenciado.mjs",
     "scripts/security/test-canonical-db-gates.test.mjs",
+    "scripts/security/test-functions-deploy-opcoes.mjs",
     "scripts/security/test-functions-deploy.sh",
     "scripts/security/test-index-drift.mjs",
     "scripts/security/test-index-drift.test.mjs",

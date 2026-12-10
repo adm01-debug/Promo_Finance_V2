@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62daf8441ad6053481da24dd900093982dbbf67d",
+  "commit": "cfd39e61fe914f3b02b1a59b894cc4eb28313ef9",
   "branch": "main",
-  "data_commit": "2026-12-10T17:17:22Z",
+  "data_commit": "2026-12-10T14:53:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfd39e6",
+    "data": "2026-12-10",
+    "assunto": "fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)"
+   },
    {
     "sha": "62daf84",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "74fdca0",
     "data": "2026-12-09",
     "assunto": "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)"
-   },
-   {
-    "sha": "a0511fd",
-    "data": "2026-12-09",
-    "assunto": "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)"
    }
   ],
-  "arquivos_mudados_7d": 1033,
+  "arquivos_mudados_7d": 1034,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -242,16 +242,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5041,
-  "arquivos_codigo": 3263,
-  "linhas_codigo": 566587,
+  "arquivos_total": 5042,
+  "arquivos_codigo": 3264,
+  "linhas_codigo": 566677,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 36,
   "testes": 920,
   "workflows": 20,
-  "scripts": 134,
+  "scripts": 135,
   "docs_md": 245
  },
  "por_pasta": {
@@ -643,8 +643,8 @@
    "linhas": 327
   },
   "scripts/security": {
-   "arquivos": 19,
-   "linhas": 6204
+   "arquivos": 20,
+   "linhas": 6294
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -867,7 +867,7 @@
  ],
  "qualidade": {
   "any": 414,
-  "console_log": 249,
+  "console_log": 250,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 134,
+ "total": 135,
  "scripts": [
   {
    "arquivo": "scripts/a11y/contrast.mjs",
@@ -1233,6 +1233,17 @@
    "npm_scripts": [],
    "workflows": [
     "supabase-linter.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/security/test-functions-deploy-opcoes.mjs",
+   "descricao": "Uso: node scripts/security/test-functions-deploy-opcoes.mjs Exit 0 = o dropdown de \"Deploy controlado de Edge Function\" cobre exatamente",
+   "linhas": 90,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },
