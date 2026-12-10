@@ -15,7 +15,6 @@ import { Info, Truck } from 'lucide-react';
 import { ALIQUOTAS_UF, UFS } from '@/lib/tributario/icms';
 import { SubstituicaoTributaria } from './SubstituicaoTributaria';
 import { DiferencialAliquotas } from './DiferencialAliquotas';
-import { OperacoesIcmsHistorico } from './OperacoesIcmsHistorico';
 import { pct } from './IcmsStDifal.helpers';
 
 export default function IcmsStDifalPage() {
@@ -46,7 +45,6 @@ export default function IcmsStDifalPage() {
             <TabsTrigger value="st">Substituição Tributária</TabsTrigger>
             <TabsTrigger value="difal">DIFAL</TabsTrigger>
             <TabsTrigger value="tabela">Tabela por UF</TabsTrigger>
-            <TabsTrigger value="historico">Histórico de operações</TabsTrigger>
           </TabsList>
           <TabsContent value="st" className="mt-6">
             <SubstituicaoTributaria />
@@ -93,9 +91,6 @@ export default function IcmsStDifalPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-          <TabsContent value="historico" className="mt-6">
-            <OperacoesIcmsHistorico />
           </TabsContent>
         </Tabs>
       </div>

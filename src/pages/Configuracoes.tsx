@@ -15,10 +15,8 @@ import {
   FileText,
   Brain,
   Route,
-  Gauge,
 } from 'lucide-react';
 import { RegrasRoteamentoTab } from '@/components/configuracoes/RegrasRoteamentoTab';
-import { RegrasRiscoTab } from '@/components/configuracoes/RegrasRiscoTab';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
 import { CronJobsPanel } from '@/components/configuracoes/CronJobsPanel';
@@ -64,7 +62,6 @@ const CONFIG_TABS = [
   'sistema',
   'automacao-compras',
   'roteamento',
-  'risco',
 ] as const;
 
 export default function Configuracoes() {
@@ -179,10 +176,6 @@ export default function Configuracoes() {
           <TabsTrigger value="roteamento" className="gap-2 text-primary font-bold">
             <Route className="h-4 w-4" />
             <span className="hidden sm:inline">Roteamento</span>
-          </TabsTrigger>
-          <TabsTrigger value="risco" className="gap-2">
-            <Gauge className="h-4 w-4" />
-            <span className="hidden sm:inline">Risco</span>
           </TabsTrigger>
         </TabsList>
 
@@ -393,10 +386,6 @@ export default function Configuracoes() {
         {/* Roteamento Multi-CNPJ */}
         <TabsContent value="roteamento">
           <RegrasRoteamentoTab />
-        </TabsContent>
-        {/* Regras de risco (risk_rules) */}
-        <TabsContent value="risco">
-          <RegrasRiscoTab />
         </TabsContent>
       </Tabs>
     </div>

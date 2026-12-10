@@ -45,7 +45,6 @@ import type { NotaFiscal } from '@/components/nfe/nfe-types';
 import { abrirArquivoFiscal as abrirArquivoFiscalSeguro } from '@/hooks/useNotasFiscaisLocais';
 import { NFePreview } from '@/components/nfe/NFePreview';
 import { EventosHistorico } from '@/components/nfe/EventosHistorico';
-import { ManifestacoesHistorico } from '@/components/nfe/ManifestacoesHistorico';
 import { AlertasRejeicao } from '@/components/nfe/AlertasRejeicao';
 import { SefazAnalytics } from '@/components/nfe/SefazAnalytics';
 import { InutilizacaoNFe } from '@/components/nfe/InutilizacaoNFe';
@@ -375,8 +374,7 @@ export function NotasFiscaisAbas({
       </TabsContent>
       <TabsContent value="historico">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
-            <ManifestacoesHistorico />
+          <div className="lg:col-span-2">
             <EventosHistorico />
           </div>
           <div>

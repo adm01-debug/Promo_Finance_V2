@@ -25,7 +25,6 @@ import { toast } from 'sonner';
 import { Globe, Plus, Trash2, Loader2, Shield, AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useConfirm } from '@/hooks/useConfirm';
-import { GeoBlocksSection } from './GeoBlocksSection';
 
 interface AllowedCountry {
   id: string;
@@ -292,8 +291,6 @@ export function GeoRestrictionPanel() {
             </div>
           )}
         </div>
-
-        <GeoBlocksSection />
 
         {/* Dialog para adicionar país */}
         <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>

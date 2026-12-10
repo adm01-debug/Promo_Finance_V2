@@ -42,9 +42,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-// Os logs têm teste próprio (N8nDispatchLogsPanel.test.tsx); aqui só o CRUD.
-vi.mock('../N8nDispatchLogsPanel', () => ({ N8nDispatchLogsPanel: () => null }));
-
 import { N8nWorkflowConfigsPanel } from '../N8nWorkflowConfigsPanel';
 
 const CONFIG = {
