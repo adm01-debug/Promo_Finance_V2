@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
+   "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)",
    "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)",
    "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)",
-   "infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)",
-   "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)"
+   "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

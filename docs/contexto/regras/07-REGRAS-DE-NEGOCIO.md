@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4bdc9f45e` · branch `main` · 2026-12-10 14:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `396e4e1dbe` · branch `main` · 2026-12-10 16:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5575,6 +5575,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261214100000_promo_eventos.sql` |
 | `WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds'` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `now() + interval '24 hours'` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
+| `lido = case when a.created_at < now() - interval '7 days' then true else a.lido end` | `supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql` |

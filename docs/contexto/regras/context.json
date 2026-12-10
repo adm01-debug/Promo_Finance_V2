@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
+  "sha": "396e4e1dbeb17157e362d05422fffe704ede8853",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 14:48 UTC",
-  "files_total": 5070,
-  "code_files": 4571,
-  "code_lines": 654372
+  "generated_at": "2026-12-10 16:18 UTC",
+  "files_total": 5071,
+  "code_files": 4572,
+  "code_lines": 654478
  },
  "version": "1.3.2",
- "facts_hash": "4a1271c2cb57bf15",
+ "facts_hash": "951e2cd6c466e6c9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1684,
    ".tsx": 1431,
-   ".sql": 1311,
+   ".sql": 1312,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -47083,14 +47083,15 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.user_id = NEW.user_id LIMIT 1; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.id = NEW.user_id AND p.empresa_id IS NOT NULL LIMIT 1; END IF; IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.user_id = NEW.user_id AND p.empresa_id IS NOT NULL LIMIT 1; END IF; IF NEW.empresa_id IS NULL THEN SELECT ue.empresa_id INTO NEW.empresa_id FROM public.user_empresas ue WHERE ue.user_id = NEW.user_id AND ue.ativo = true ORDER BY ue.is_default DESC NULLS LAST, ue.created_at NULLS LAST LIMIT 1; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW",
-     "profiles"
+     "profiles",
+     "user_empresas"
     ]
    },
    "sync_regime_tributario_empresa": {
@@ -57625,6 +57626,7 @@
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+   "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -82202,8 +82204,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1224,
-   "lines": 98390,
+   "files": 1225,
+   "lines": 98496,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -140013,6 +140015,10 @@
     "line": "now() + interval '24 hours'"
    },
    {
+    "file": "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
+    "line": "lido = case when a.created_at < now() - interval '7 days' then true else a.lido end"
+   },
+   {
     "file": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
     "line": "AND a.created_at > now() - interval '7 days'"
    },
@@ -186877,14 +186883,15 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.user_id = NEW.user_id LIMIT 1; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.id = NEW.user_id AND p.empresa_id IS NOT NULL LIMIT 1; END IF; IF NEW.empresa_id IS NULL THEN SELECT p.empresa_id INTO NEW.empresa_id FROM public.profiles p WHERE p.user_id = NEW.user_id AND p.empresa_id IS NOT NULL LIMIT 1; END IF; IF NEW.empresa_id IS NULL THEN SELECT ue.empresa_id INTO NEW.empresa_id FROM public.user_empresas ue WHERE ue.user_id = NEW.user_id AND ue.ativo = true ORDER BY ue.is_default DESC NULLS LAST, ue.created_at NULLS LAST LIMIT 1; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW",
-     "profiles"
+     "profiles",
+     "user_empresas"
     ]
    },
    "sync_regime_tributario_empresa": {
@@ -309249,6 +309256,13 @@
    "lines": 395,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql": {
+   "path": "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
+   "lines": 106,
+   "temporal": [
+    "lido = case when a.created_at < now() - interval '7 days' then true else a.lido end"
+   ]
+  },
   "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql": {
    "path": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "lines": 99,
@@ -309449,10 +309463,32 @@
   }
  },
  "git": {
-  "sha": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
+  "sha": "396e4e1dbeb17157e362d05422fffe704ede8853",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "396e4e1",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
+    "files": [
+     "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql"
+    ]
+   },
+   {
+    "sha": "5f739ca",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)",
+    "files": [
+     "AGENTS.md",
+     "deno.lock",
+     "docs/agentes/sistema.md",
+     "docs/agentes/vercel-deploy.md",
+     "scripts/ci/audit-env.ts"
+    ]
+   },
    {
     "sha": "a4bdc9f",
     "date": "2026-12-10",
@@ -309988,35 +310024,6 @@
      "src/components/effects/BlurText.tsx",
      "src/components/effects/__tests__/BlurText.test.tsx"
     ]
-   },
-   {
-    "sha": "15044e5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)",
-    "files": [
-     "src/hooks/__tests__/useBoletos.cancelamento.test.tsx",
-     "src/hooks/useBoletos.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/functions/asaas-proxy/split.test.ts",
-     "supabase/functions/asaas-proxy/split.ts"
-    ]
-   },
-   {
-    "sha": "3d8bdf2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)",
-    "files": [
-     "src/components/analytics/BenchmarkingSetorial.tsx",
-     "src/components/contas-bancarias/NovaContaDialog.tsx",
-     "src/components/reforma-tributaria/CronogramaTransicao.tsx",
-     "src/components/simuladores/SimuladorAntecipacao.tsx",
-     "src/lib/__tests__/barcode-parser.test.ts",
-     "src/lib/bancos/__tests__/codigo-compe.test.ts",
-     "src/lib/bancos/codigo-compe.ts",
-     "src/lib/barcode-parser.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -310035,6 +310042,18 @@
    [
     "scripts/security/test-privilege-baseline.sql",
     3
+   ],
+   [
+    "AGENTS.md",
+    2
+   ],
+   [
+    "docs/agentes/sistema.md",
+    2
+   ],
+   [
+    "docs/agentes/vercel-deploy.md",
+    2
    ],
    [
     "env.manifest.json",
@@ -310073,31 +310092,19 @@
     2
    ],
    [
+    "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
+    1
+   ],
+   [
+    "deno.lock",
+    1
+   ],
+   [
+    "scripts/ci/audit-env.ts",
+    1
+   ],
+   [
     ".env.example",
-    1
-   ],
-   [
-    ".prettierignore",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "docs/MATRIZ_PAPEIS.md",
-    1
-   ],
-   [
-    "src/components/admin/barramento/EntradaErrosBarramento.tsx",
-    1
-   ],
-   [
-    "src/components/admin/barramento/FilaSaidaBarramento.tsx",
-    1
-   ],
-   [
-    "src/components/admin/barramento/RotasBarramento.tsx",
     1
    ]
   ]

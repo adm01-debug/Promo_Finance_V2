@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
+  "commit": "396e4e1dbeb17157e362d05422fffe704ede8853",
   "branch": "main",
-  "data_commit": "2026-12-10T11:36:45-03:00",
+  "data_commit": "2026-12-10T13:03:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "396e4e1",
+    "data": "2026-12-10",
+    "assunto": "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)"
+   },
+   {
+    "sha": "5f739ca",
+    "data": "2026-12-10",
+    "assunto": "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)"
+   },
    {
     "sha": "a4bdc9f",
     "data": "2026-12-10",
@@ -121,23 +131,13 @@
     "sha": "afbd7c6",
     "data": "2026-12-09",
     "assunto": "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)"
-   },
-   {
-    "sha": "6baad9f",
-    "data": "2026-12-09",
-    "assunto": "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)"
-   },
-   {
-    "sha": "6a237e2",
-    "data": "2026-12-09",
-    "assunto": "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)"
    }
   ],
-  "arquivos_mudados_7d": 1029,
+  "arquivos_mudados_7d": 1031,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 264
+    "mudancas": 263
    },
    {
     "pasta": "src/components/contabilidade",
@@ -156,11 +156,11 @@
     "mudancas": 179
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 170
+    "pasta": "src/components/ui",
+    "mudancas": 168
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 168
    },
    {
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 124
+    "mudancas": 123
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "env.manifest.json",
@@ -274,6 +274,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
     "mudancas": 6
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useAcordosParcelamento.ts",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5036,
+  "arquivos_total": 5037,
   "arquivos_codigo": 3259,
   "linhas_codigo": 564108,
   "rotas": 134,
@@ -326,7 +326,7 @@
   "hooks": 342,
   "edge_functions": 123,
   "tabelas": 338,
-  "migrations": 1224,
+  "migrations": 1225,
   "cron_jobs": 36,
   "testes": 918,
   "workflows": 20,
