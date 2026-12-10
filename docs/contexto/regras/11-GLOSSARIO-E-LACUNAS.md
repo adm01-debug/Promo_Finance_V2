@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `396e4e1dbe` · branch `main` · 2026-12-10 16:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cc3522f7b` · branch `main` · 2026-12-10 16:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -83,7 +83,7 @@
 | `configuracoes_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conformidade_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `contas_bancarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
+| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 43 colunas | migration |
 | `contas_receber` | _(sem COMMENT ON TABLE — significado não documentado)_ | 49 colunas | migration |
 | `contratos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `convites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -189,7 +189,7 @@
 | `nfe_recebidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `notas_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `notas_fiscais_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
-| `notas_fiscais_ocr` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
+| `notas_fiscais_ocr` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notification_history` | Histórico unificado de notificações enviadas ao usuário (in-app/push/e-mail), com status e metadata para auditoria e UI de "central de notificações" | 12 colunas | migration |
 | `open_finance_consents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `operacoes_icms` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
@@ -307,7 +307,7 @@
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +349 linhas — lista completa em `context.json` | | | |
+| … +352 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -6974,9 +6974,11 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCadastrarChavePix",
     "useCallback",
     "useCentrosCusto",
     "useCentrosCustoSelect",
+    "useChavesPixFornecedor",
     "useClientes",
     "useClientesPaginated",
     "useConfetti",
@@ -7026,6 +7028,7 @@
     "useStepBackHandler",
     "useSyncExternalStore",
     "useTemVinculoAtivo",
+    "useTenhoPapelDeAlcada",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -7033,12 +7036,15 @@
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas",
+    "useValidarChavePix",
     "useWindowSize"
    ],
    "hooks_locais": [
     "useAuth",
+    "useCadastrarChavePix",
     "useCentrosCusto",
     "useCentrosCustoSelect",
+    "useChavesPixFornecedor",
     "useClientes",
     "useClientesPaginated",
     "useConfetti",
@@ -7072,12 +7078,14 @@
     "useSoundFeedback",
     "useStepBackHandler",
     "useTemVinculoAtivo",
+    "useTenhoPapelDeAlcada",
     "useThrottledCallback",
     "useToast",
     "useTypingDetection",
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas",
+    "useValidarChavePix",
     "useWindowSize"
    ],
    "tabelas": [
@@ -7091,9 +7099,11 @@
     "custom_field_values",
     "divergencias_conciliacao",
     "empresas",
+    "fornecedor_chaves_pix",
     "fornecedores",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "papeis_alcada_pagamento",
     "regras_roteamento_financeiro",
     "user_active_filters",
     "user_empresas",
@@ -7101,7 +7111,9 @@
     "vw_contas_receber_painel"
    ],
    "rpcs": [
-    "registrar_auditoria_config"
+    "cadastrar_chave_pix_fornecedor",
+    "registrar_auditoria_config",
+    "validar_chave_pix_fornecedor"
    ],
    "edges": [
     "external-data"
@@ -7109,12 +7121,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,

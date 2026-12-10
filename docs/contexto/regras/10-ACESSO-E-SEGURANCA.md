@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `396e4e1dbe` · branch `main` · 2026-12-10 16:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cc3522f7b` · branch `main` · 2026-12-10 16:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1584,11 +1584,6 @@ Middleware matcher (Next.js): nenhum
 | `benchmarks_setoriais` | `valor` | `number` |
 | `verificacoes_conformidade` | `total_checks` | `INTEGER` |
 | `fechamentos_tributarios` | `total_apurado` | `NUMERIC(16,2)` |
-| `notas_fiscais_ocr` | `valor_cofins` | `number` |
-| `notas_fiscais_ocr` | `valor_icms` | `number` |
-| `notas_fiscais_ocr` | `valor_ipi` | `number` |
-| `notas_fiscais_ocr` | `valor_pis` | `number` |
-| `notas_fiscais_ocr` | `valor_total` | `number` |
 | `anomalias_detectadas` | `valor_envolvido` | `numeric` |
 | `slo_metrics_diarias` | `total_requisicoes` | `bigint` |
 | `slo_metrics_diarias` | `taxa_erro_pct` | `numeric` |

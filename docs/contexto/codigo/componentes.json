@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1089,
+ "total": 1091,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -8161,6 +8161,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+   "exports": [
+    "ChavePixFornecedorCard"
+   ],
+   "export_default": null,
+   "linhas": 250,
+   "dominio": "components/fornecedores",
+   "hooks_locais": [
+    "useAuth",
+    "useChavesPixFornecedor",
+    "useTenhoPapelDeAlcada"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+   "exports": [
+    "CadastrarChavePixDialog",
+    "ValidarChavePixDialog"
+   ],
+   "export_default": null,
+   "linhas": 248,
+   "dominio": "components/fornecedores",
+   "hooks_locais": [
+    "useCadastrarChavePix",
+    "useValidarChavePix"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/fornecedores/form/FornecedorContatoEndereco.tsx",
    "exports": [
     "FornecedorContatoEndereco"
@@ -8208,7 +8244,7 @@
     "FornecedorDetailDialog"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 226,
    "dominio": "components/fornecedores",
    "hooks_locais": [],
    "tabelas": [
@@ -11901,7 +11937,7 @@
     "NotaFiscalOCRDetalhe"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 191,
    "dominio": "components/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -11915,7 +11951,7 @@
     "NotaFiscalOCRForm"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 99,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useAtualizarNotaFiscalOCR"
@@ -11931,7 +11967,7 @@
     "NotasFiscaisOCRLista"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 123,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useAuth",
@@ -12537,7 +12573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 96,
+   "usado_por": 98,
    "orfao": false
   },
   {
@@ -12575,7 +12611,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 511,
+   "usado_por": 512,
    "orfao": false
   },
   {
@@ -12624,7 +12660,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 605,
+   "usado_por": 607,
    "orfao": false
   },
   {
@@ -12665,7 +12701,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 538,
+   "usado_por": 539,
    "orfao": false
   },
   {
@@ -12861,7 +12897,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {
@@ -13058,7 +13094,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -13072,7 +13108,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 200,
    "orfao": false
   },
   {
@@ -13404,7 +13440,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 204,
+   "usado_por": 205,
    "orfao": false
   },
   {
@@ -13503,7 +13539,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -13596,7 +13632,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {

@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 373,
+   "usado_por": 374,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -867,7 +867,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 20823,
+   "linhas": 22002,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3289,7 +3289,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 391,
+   "usado_por": 392,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3535,7 +3535,7 @@
     "components/contabilidade",
     "hooks"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3930,7 +3930,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/navigation",
     "hooks",
@@ -6349,7 +6349,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/financeiro",
     "hooks",

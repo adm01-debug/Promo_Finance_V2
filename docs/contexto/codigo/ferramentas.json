@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3116)",
+   "TypeScript (3121)",
    "SQL (1312)",
    "Markdown (245)",
    "JSON (102)",
@@ -2248,7 +2248,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 48
+    "ocorrencias": 49
    },
    {
     "papel": "alert",

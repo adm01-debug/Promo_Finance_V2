@@ -6,12 +6,12 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (860)",
+   "src/components (862)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (304)",
+   "src/hooks (305)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (622)",
+   "co-localizado (__tests__) (624)",
    "outro (142)",
    "co-localizado (*.test) (105)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1089)"
+  ".tsx (1091)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)",
    "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
    "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)",
    "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)",
-   "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)",
-   "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)"
+   "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 342,
+ "total": 343,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2206,7 +2206,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 166,
+   "usado_por": 168,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2967,6 +2967,39 @@
     "src/hooks/useCertificadoAtivo.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useChavesPixFornecedor.ts",
+   "hooks_exportados": [
+    "useCadastrarChavePix",
+    "useChavesPixFornecedor",
+    "useTenhoPapelDeAlcada",
+    "useValidarChavePix"
+   ],
+   "linhas": 197,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedor_chaves_pix",
+    "papeis_alcada_pagamento"
+   ],
+   "rpcs": [
+    "cadastrar_chave_pix_fornecedor",
+    "validar_chave_pix_fornecedor"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "src/components/fornecedores/ChavePixFornecedorDialogs.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCnaes.ts",
@@ -5342,7 +5375,7 @@
     "useImportLancamentosLote",
     "useLancamentosContabeis"
    ],
-   "linhas": 349,
+   "linhas": 357,
    "dominio": "hooks",
    "tabelas": [
     "lancamentos_contabeis",
@@ -5368,7 +5401,7 @@
     "src/components/demonstrativos/BalancoDesequilibrioIndicator.tsx",
     "src/hooks/usePreValidacaoSped.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useLastSsoProfileSync.ts",
@@ -5905,7 +5938,7 @@
     "useAtualizarNotaFiscalOCR",
     "useExcluirNotaFiscalOCR"
    ],
-   "linhas": 59,
+   "linhas": 66,
    "dominio": "hooks",
    "tabelas": [
     "notas_fiscais_ocr"
@@ -6598,7 +6631,7 @@
     "useProcessarNFMutation",
     "useProcessarNFOCR"
    ],
-   "linhas": 98,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [
     "notas_fiscais_ocr"

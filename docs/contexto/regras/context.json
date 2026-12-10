@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "396e4e1dbeb17157e362d05422fffe704ede8853",
+  "sha": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 16:18 UTC",
-  "files_total": 5071,
-  "code_files": 4572,
-  "code_lines": 654478
+  "generated_at": "2026-12-10 16:36 UTC",
+  "files_total": 5076,
+  "code_files": 4577,
+  "code_lines": 655872
  },
  "version": "1.3.2",
- "facts_hash": "951e2cd6c466e6c9",
+ "facts_hash": "20f04874ea5999f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1684,
-   ".tsx": 1431,
+   ".ts": 1685,
+   ".tsx": 1435,
    ".sql": 1312,
    ".mjs": 83,
    ".py": 46,
@@ -1043,6 +1043,41 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+     },
+     {
+      "name": "avaliar_regras_duplicidade_pagar",
+      "type": "{ not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "o_campos",
+      "type": "string[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "o_conflito_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "o_origem",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "o_tempo_minutos",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -13061,126 +13096,7 @@
       "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
      },
      {
-      "name": "chave_acesso",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "cnpj_destinatario",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "cnpj_emitente",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "data_emissao",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "emitente_cnpj",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "emitente_nome",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "erro_mensagem",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "itens",
-      "type": "Json | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "nome_destinatario",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "nome_emitente",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "numero",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "serie",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_cofins",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_icms",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_ipi",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_pis",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_total",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "xml_raw",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -71264,8 +71180,10 @@
      "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
+     "fornecedor_chaves_pix",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "papeis_alcada_pagamento",
      "user_active_filters",
      "user_empresas",
      "vw_contas_pagar_painel",
@@ -71273,9 +71191,11 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "registrar_auditoria_config"
+     "cadastrar_chave_pix_fornecedor",
+     "registrar_auditoria_config",
+     "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 98
+    "deps_count": 102
    },
    {
     "path": "/integracoes",
@@ -76975,7 +76895,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1224,
+  "components_count": 1226,
   "hooks": [
    {
     "name": "useContacts",
@@ -77848,6 +77768,22 @@
    {
     "name": "useToggleCertificado",
     "file": "src/hooks/useCertificadosDigitais.ts"
+   },
+   {
+    "name": "useChavesPixFornecedor",
+    "file": "src/hooks/useChavesPixFornecedor.ts"
+   },
+   {
+    "name": "useTenhoPapelDeAlcada",
+    "file": "src/hooks/useChavesPixFornecedor.ts"
+   },
+   {
+    "name": "useCadastrarChavePix",
+    "file": "src/hooks/useChavesPixFornecedor.ts"
+   },
+   {
+    "name": "useValidarChavePix",
+    "file": "src/hooks/useChavesPixFornecedor.ts"
    },
    {
     "name": "useCnaes",
@@ -80648,8 +80584,8 @@
   },
   {
    "module": "src/components",
-   "files": 1221,
-   "lines": 202811,
+   "files": 1223,
+   "lines": 203644,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -80942,8 +80878,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 466,
-   "lines": 67677,
+   "files": 469,
+   "lines": 68238,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -81020,6 +80956,7 @@
     "fila_cobrancas",
     "fluxos_aprovacao_niveis",
     "folha_pagamento",
+    "fornecedor_chaves_pix",
     "fornecedores",
     "frontend_error_alert_state",
     "geo_blocks",
@@ -81058,6 +80995,7 @@
     "organizacoes",
     "overlay_rejeicoes_auditoria",
     "pagamentos_recorrentes",
+    "papeis_alcada_pagamento",
     "parcelas_acordo",
     "partidas_contabeis",
     "per_dcomp",
@@ -81291,12 +81229,12 @@
     "src/hooks/useCentrosCusto.ts",
     "src/hooks/useCertificadoAtivo.ts",
     "src/hooks/useCertificadosDigitais.ts",
+    "src/hooks/useChavesPixFornecedor.ts",
     "src/hooks/useCnaes.ts",
     "src/hooks/useCnpjaLookup.ts",
     "src/hooks/useCobrancas.ts",
     "src/hooks/useComparativoConformidade.ts",
-    "src/hooks/useComparativoRegimes.ts",
-    "src/hooks/useComplianceKpis.ts"
+    "src/hooks/useComparativoRegimes.ts"
    ]
   },
   {
@@ -83687,6 +83625,11 @@
      "src/hooks/useHistoricoFinanceiro.ts"
     ]
    },
+   "fornecedor_chaves_pix": {
+    "select": [
+     "src/hooks/useChavesPixFornecedor.ts"
+    ]
+   },
    "fornecedores": {
     "select": [
      "src/components/compras/PedidoCompraForm.tsx",
@@ -84152,6 +84095,11 @@
     ],
     "delete": [
      "src/hooks/usePagamentosRecorrentes.ts"
+    ]
+   },
+   "papeis_alcada_pagamento": {
+    "select": [
+     "src/hooks/useChavesPixFornecedor.ts"
     ]
    },
    "parcelas_acordo": {
@@ -86115,6 +86063,9 @@
     "total_folha",
     "valor_total"
    ],
+   "fornecedor_chaves_pix": [
+    "fornecedor_id"
+   ],
    "fornecedores": [
     "empresa_id",
     "id",
@@ -86330,31 +86281,8 @@
     "valor_total"
    ],
    "notas_fiscais_ocr": [
-    "arquivo_nome",
-    "arquivo_url",
-    "chave_acesso",
-    "cnpj_destinatario",
-    "cnpj_emitente",
-    "created_at",
-    "dados_extraidos",
-    "data_emissao",
-    "emitente_cnpj",
-    "emitente_nome",
     "empresa_id",
-    "erro_mensagem",
-    "id",
-    "itens",
-    "nome_destinatario",
-    "nome_emitente",
-    "numero",
-    "serie",
-    "status",
-    "updated_at",
-    "valor_cofins",
-    "valor_icms",
-    "valor_ipi",
-    "valor_pis",
-    "valor_total"
+    "id"
    ],
    "notification_history": [
     "id",
@@ -86423,6 +86351,11 @@
    ],
    "pagamentos_recorrentes": [
     "id"
+   ],
+   "papeis_alcada_pagamento": [
+    "ativo",
+    "id",
+    "user_id"
    ],
    "parcelas_acordo": [
     "acordo_id",
@@ -87533,6 +87466,9 @@
     "src/hooks/expert-actions/financial-actions.ts",
     "src/hooks/useAprovacoes.ts"
    ],
+   "cadastrar_chave_pix_fornecedor": [
+    "src/hooks/useChavesPixFornecedor.ts"
+   ],
    "cancelar_nfe_estornar_xml_destacado": [
     "src/hooks/useBlingNFe.ts",
     "src/hooks/useCancelamentoNFe.ts"
@@ -87816,6 +87752,9 @@
    ],
    "totais_contas_receber": [
     "src/hooks/financial/useTotaisFinanceiros.ts"
+   ],
+   "validar_chave_pix_fornecedor": [
+    "src/hooks/useChavesPixFornecedor.ts"
    ],
    "webhook_claim": [
     "supabase/functions/_shared/testing/contract-harness_test.ts",
@@ -88432,7 +88371,6 @@
    "evento_inbox",
    "evento_inbox_erros",
    "formas_pagamento",
-   "fornecedor_chaves_pix",
    "fornecedor_credito_usos",
    "fornecedor_creditos",
    "frontend_error_logs_2026_01",
@@ -88453,7 +88391,6 @@
    "outbox",
    "outbox_entregas",
    "pagamento_solicitado_parcelas",
-   "papeis_alcada_pagamento",
    "password_reset_tokens",
    "protocolos_st",
    "regras_tarefa",
@@ -90407,6 +90344,11 @@
     "rules": "disabled=uploading"
    },
    {
+    "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+    "field": "pix-titular",
+    "rules": "readOnly, disabled"
+   },
+   {
     "file": "src/components/nfe/InutilizacaoNFe.tsx",
     "field": "numeroInicial",
     "rules": "type=number"
@@ -90895,6 +90837,11 @@
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "IMPOSTOS_PRINCIPAIS",
+    "values": "'ICMS', 'PIS', 'COFINS', 'IPI'"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     "name": "CAMPOS_TEXTO",
     "values": "'numero', 'serie', 'chave_acesso', 'nome_emitente', 'cnpj_emitente', 'nome_destinatario', 'cnpj_destinatario', 'data_emissao',"
    },
@@ -91047,6 +90994,16 @@
     "file": "src/hooks/useCashbackSimulador.ts",
     "name": "CategoriaCashback",
     "values": "cesta_basica | energia_eletrica | gas_cozinha | agua_saneamento | telecomunicacoes | medicamentos | transporte_publico | demais"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "name": "TIPOS_CHAVE_PIX",
+    "values": "'CNPJ', 'CPF', 'EMAIL', 'PHONE', 'EVP'"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "name": "STATUS_CHAVE_PIX",
+    "values": "'pendente', 'validada', 'revogada'"
    },
    {
     "file": "src/hooks/useCustomFields.ts",
@@ -93992,6 +93949,14 @@
    {
     "file": "src/components/fluxo-caixa/InsightsFluxoIA.tsx",
     "msg": "Erro ao gerar análise de IA"
+   },
+   {
+    "file": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "msg": ";\nimport { Skeleton } from "
+   },
+   {
+    "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+    "msg": ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
    },
    {
     "file": "src/components/fornecedores/FornecedorForm.tsx",
@@ -97464,6 +97429,10 @@
     "value": "user"
    },
    {
+    "file": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "value": "financeiro"
+   },
+   {
     "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
     "value": "admin"
    },
@@ -98206,6 +98175,10 @@
     "text": "Saldo Mínimo */}"
    },
    {
+    "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+    "text": "Reabrir o diálogo não deve mostrar o que foi digitado na tentativa anterior."
+   },
+   {
     "file": "src/components/fornecedores/FornecedorForm.tsx",
     "text": "* N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`"
    },
@@ -98304,6 +98277,10 @@
    {
     "file": "src/components/tributario/dashboard/SaudeCatalogosBadge.tsx",
     "text": "Falha de leitura não deve alarmar como se fosse divergência fiscal:"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "text": "Function; as variantes antigas sao aceitas SOMENTE na leitura, para nao"
    },
    {
     "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
@@ -98580,6 +98557,18 @@
    {
     "file": "src/hooks/useCentrosCusto.ts",
     "text": "Soft delete - apenas desativa"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "text": "* As regras de negócio moram no banco e NÃO são reimplementadas aqui — a UI só"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "text": "* Mínimo que o banco aceita em `video_validacao_ref`. */"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "text": "* Mensagem de negócio para cada `ERRCODE`/mensagem que as duas funções levantam."
    },
    {
     "file": "src/hooks/useCnaes.ts",
@@ -102344,6 +102333,31 @@
     "table": "contas_pagar",
     "column": "tags",
     "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "contas_pagar",
+    "column": "avaliar_regras_duplicidade_pagar",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contas_pagar",
+    "column": "o_campos",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contas_pagar",
+    "column": "o_conflito_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contas_pagar",
+    "column": "o_origem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "contas_pagar",
+    "column": "o_tempo_minutos",
+    "rule": "obrigatório"
    },
    {
     "table": "contas_pagar",
@@ -117258,6 +117272,11 @@
     "value": "2"
    },
    {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "name": "MIN_REF_VIDEO",
+    "value": "8"
+   },
+   {
     "file": "src/hooks/useCronJobLogs.ts",
     "name": "LIMITE_LINHAS",
     "value": "600"
@@ -124495,6 +124514,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "field": "status",
+    "value": "revogada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+    "field": "tipo",
+    "value": "EVP",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/fornecedores/FornecedorDetailDialog.tsx",
     "field": "status",
     "value": "pago",
@@ -127258,6 +127301,12 @@
     "file": "src/hooks/useCategorias.ts",
     "field": "tipo",
     "value": "receita",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "field": "status",
+    "value": "revogada",
     "kind": "compara"
    },
    {
@@ -136611,6 +136660,12 @@
     "body": "if (saldoAtual === 0) return 0; return ((saldoFinal - saldoAtual) / saldoAtual) * 100;"
    },
    {
+    "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+    "name": "ValidarChavePixDialog",
+    "params": "{ chave, onOpenChange }: ValidarChavePixDialogProps",
+    "body": "const [ref, setRef] = useState(''); const validar = useValidarChavePix(); useEffect(() => { if (chave) setRef(''); }, [chave]); const refLimpa = ref.trim(); const refCurta = refLimpa.length > 0 && refLimpa.length < MIN_REF_VIDEO; const podeEnviar = refLimpa.length >= MIN_REF_VIDEO && !validar.isPending; const enviar = () => { if (!chave) return; validar.mutate( { chaveId: chave.id, fornecedorId: chave.fornecedor_id, videoValidacaoRef: refLimpa }, { onSuccess: () => onOpenChange(false) } ); }; re …"
+   },
+   {
     "file": "src/components/nfe/DANFEGenerator.tsx",
     "name": "generatePDF",
     "params": "",
@@ -136686,7 +136741,7 @@
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     "name": "impostosNota",
     "params": "nf: NotaFiscalOCR",
-    "body": "const base: Array<[string, number | null]> = [ ['ICMS', nf.valor_icms], ['PIS', nf.valor_pis], ['COFINS', nf.valor_cofins], ['IPI', nf.valor_ipi], ]; const lista: ImpostoNF[] = base.flatMap(([nome, valor]) => valor != null ? [{ nome, valor }] : [] ); const extra = asRecord(asRecord(nf.dados_extraidos).impostos); for (const [k, v] of Object.entries(extra)) { const nome = k.toUpperCase(); if (typeof v === 'number' && !lista.some((i) => i.nome === nome)) { lista.push({ nome, valor: v }); } } return …"
+    "body": "const bruto = asRecord(asRecord(nf.dados_extraidos).impostos); const porNome = new Map<string, number>(); for (const [k, v] of Object.entries(bruto)) { const valor = num(v); const nome = k.toUpperCase(); if (valor != null && !porNome.has(nome)) porNome.set(nome, valor); } const lista: ImpostoNF[] = []; for (const nome of IMPOSTOS_PRINCIPAIS) { const valor = porNome.get(nome); if (valor != null) { lista.push({ nome, valor }); porNome.delete(nome); } } for (const [nome, valor] of porNome) lista.pu …"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
@@ -147628,11 +147683,35 @@
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-    "name": "usa as colunas e cai para o JSON extraído pela IA"
+    "name": "lê todos os campos das chaves canônicas da Edge Function"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "aceita as variantes antigas das colunas dropadas, para não perder o gravado"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "a chave canônica vence a variante antiga"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "tolera número vindo como number e valor vindo como string"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
     "name": "ignora data fora do formato ISO"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "nota sem dados extraídos não explode"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "mensagemDeErro"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "prefere mensagem_erro e cai para erro_mensagem (as duas colunas coexistem)"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
@@ -147644,7 +147723,7 @@
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-    "name": "normalizarItens / impostosNota / arquivoLink"
+    "name": "itens, impostos e arquivo"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
@@ -147652,11 +147731,27 @@
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-    "name": "une colunas de imposto com o JSON extraído sem duplicar"
+    "name": "itensDaNota lê do jsonb, não da coluna dropada"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "põe os quatro principais na ordem fixa e os extras depois, sem duplicar grafia"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "ignora imposto não numérico"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
     "name": "só expõe link http(s)"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "formDaNota"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "preenche o formulário a partir do jsonb, impostos incluídos"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
@@ -147673,6 +147768,38 @@
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
     "name": "rejeita valor negativo"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "atualizacaoDaNota"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "grava tudo em dados_extraidos e nada em coluna por campo"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "preserva o que o formulário não edita"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "apaga a chave quando o campo é esvaziado"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "remove a variante antiga, senão ela voltaria a vencer a correção"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "impostos: grava minúsculo, apaga a grafia antiga e preserva os extras"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "zerar os quatro impostos não ressuscita o valor antigo"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "imposto zero é valor, não ausência"
    },
    {
     "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
@@ -150071,6 +150198,86 @@
     "name": "no sucesso, anuncia CNPJ e validade e invalida a lista"
    },
    {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "somenteDigitos"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "tira pontuação do CNPJ — é o formato que o banco compara"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "chaveVigente"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "ignora as revogadas e devolve a que vale"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "devolve null quando todas estão revogadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "mensagemDoErroPix"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "traduz cada ERRCODE das duas funções"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "não esconde erro desconhecido atrás de texto genérico"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "useChavesPixFornecedor"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "não consulta sem fornecedor"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "lê a tabela do fornecedor ordenada da mais nova para a mais velha"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "propaga o erro do PostgREST em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "useCadastrarChavePix"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "chama a RPC (nunca insert direto) com o titular só em dígitos"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "falha quando o banco recusa o titular divergente"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "useValidarChavePix"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "chama a RPC de validação com a referência da videochamada sem espaço"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "contrato com o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "os tipos de chave são exatamente os do CHECK da tabela"
+   },
+   {
+    "file": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+    "name": "a chave de cache é a mesma que as mutations invalidam"
+   },
+   {
     "file": "src/hooks/__tests__/useClassificacaoTributaria.remontagem.test.tsx",
     "name": "useClassificacaoTributaria"
    },
@@ -151571,6 +151778,22 @@
     "name": "Shift+? mostra ajuda de atalhos"
    },
    {
+    "file": "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+    "name": "useCriarLancamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+    "name": "envia empresa_id em cada partida"
+   },
+   {
+    "file": "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+    "name": "useImportLancamentosLote"
+   },
+   {
+    "file": "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+    "name": "envia empresa_id em cada partida importada"
+   },
+   {
     "file": "src/hooks/__tests__/useLancamentosContabeis.rollback.test.tsx",
     "name": "useImportLancamentosLote — rollback do cabeçalho órfão"
    },
@@ -151941,6 +152164,10 @@
    {
     "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
     "name": "lê notas_fiscais_ocr filtrando por empresa_id, mais recentes primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "não nomeia colunas no select: a lista pedia 16 que a migration A7 dropou (42703)"
    },
    {
     "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
@@ -171177,6 +171404,10 @@
    {
     "file": "src/hooks/useCategorizacaoIA.ts",
     "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "call": "notify"
    },
    {
     "file": "src/hooks/useCnpjaLookup.ts",
@@ -190957,6 +191188,10 @@
     "limit": "1"
    },
    {
+    "file": "src/hooks/useChavesPixFornecedor.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useComplianceKpis.ts",
     "limit": "20"
    },
@@ -193471,6 +193706,7 @@
       "compara:src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
       "compara:src/components/documentos/AssinaturaDigital.tsx",
       "compara:src/components/expert/ProactiveSuggestions.tsx",
+      "compara:src/components/fornecedores/ChavePixFornecedorCard.tsx",
       "compara:src/components/fornecedores/FornecedorDetailDialog.tsx",
       "compara:src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
       "compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
@@ -193964,6 +194200,10 @@
      "realizado": [
       "escreve:src/components/financeiro/TransferenciaDialog.tsx",
       "escreve:src/hooks/useFinancialOperations.ts"
+     ],
+     "revogada": [
+      "compara:src/components/fornecedores/ChavePixFornecedorCard.tsx",
+      "compara:src/hooks/useChavesPixFornecedor.ts"
      ],
      "todos": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
@@ -194887,6 +195127,9 @@
       "compara:src/components/fluxo-caixa/InsightsFluxoIA.tsx",
       "escreve:supabase/functions/analise-fluxo-ia/index.ts",
       "escreve:supabase/functions/insights-relatorio/index.ts"
+     ],
+     "EVP": [
+      "compara:src/components/fornecedores/ChavePixFornecedorDialogs.tsx"
      ],
      "selecao": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
@@ -215039,31 +215282,6 @@
     "fechamentos_tributarios",
     "total_apurado",
     "NUMERIC(16,2)"
-   ],
-   [
-    "notas_fiscais_ocr",
-    "valor_cofins",
-    "number"
-   ],
-   [
-    "notas_fiscais_ocr",
-    "valor_icms",
-    "number"
-   ],
-   [
-    "notas_fiscais_ocr",
-    "valor_ipi",
-    "number"
-   ],
-   [
-    "notas_fiscais_ocr",
-    "valor_pis",
-    "number"
-   ],
-   [
-    "notas_fiscais_ocr",
-    "valor_total",
-    "number"
    ],
    [
     "anomalias_detectadas",
@@ -236891,9 +237109,75 @@
     "percentil90.push(saldosDia[Math.floor(numSimulacoes * 0.9)]);"
    ]
   },
+  "src/components/fornecedores/ChavePixFornecedorCard.tsx": {
+   "path": "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+   "lines": 251,
+   "exports": [
+    "function ChavePixFornecedorCard"
+   ],
+   "errors": [
+    ";\nimport { Skeleton } from "
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "revogada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "financeiro"
+   ],
+   "doc": "Chave PIX do fornecedor — porta de entrada da trava antifraude da #772. As regras valem no banco (ver `src/hooks/useChavesPixFornecedor.ts`); esta tela existe para que elas sejam alcançáveis: antes dela as duas funções e a tabela não tinham nenhum chamador em `src/`."
+  },
+  "src/components/fornecedores/ChavePixFornecedorDialogs.tsx": {
+   "path": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+   "lines": 249,
+   "exports": [
+    "function CadastrarChavePixDialog",
+    "function ValidarChavePixDialog"
+   ],
+   "errors": [
+    ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
+   ],
+   "html_constraints": [
+    {
+     "field": "pix-titular",
+     "rules": "readOnly, disabled"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "EVP",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Reabrir o diálogo não deve mostrar o que foi digitado na tentativa anterior."
+   ],
+   "doc": "Diálogos da chave PIX do fornecedor. Separados do card só por tamanho; as regras continuam no banco (ver `src/hooks/useChavesPixFornecedor.ts`).",
+   "calc_fns": [
+    {
+     "name": "ValidarChavePixDialog",
+     "params": "{ chave, onOpenChange }: ValidarChavePixDialogProps",
+     "body": "const [ref, setRef] = useState(''); const validar = useValidarChavePix(); useEffect(() => { if (chave) setRef(''); }, [chave]); const refLimpa = ref.trim(); const refCurta = refLimpa.length > 0 && refLimpa.length < MIN_REF_VIDEO; const podeEnviar = refLimpa.length >= MIN_REF_VIDEO && !validar.isPending; const enviar = () => { if (!chave) return; validar.mutate( { chaveId: chave.id, fornecedorId: chave.fornecedor_id, videoValidacaoRef: refLimpa }, { onSuccess: () => onOpenChange(false) } ); }; re …"
+    }
+   ]
+  },
   "src/components/fornecedores/FornecedorDetailDialog.tsx": {
    "path": "src/components/fornecedores/FornecedorDetailDialog.tsx",
-   "lines": 220,
+   "lines": 227,
    "exports": [
     "function FornecedorDetailDialog"
    ],
@@ -242625,7 +242909,7 @@
   },
   "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx": {
    "path": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
-   "lines": 190,
+   "lines": 192,
    "exports": [
     "function NotaFiscalOCRDetalhe"
    ],
@@ -242635,7 +242919,7 @@
   },
   "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx": {
    "path": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
-   "lines": 94,
+   "lines": 100,
    "exports": [
     "function NotaFiscalOCRForm"
    ],
@@ -242652,7 +242936,7 @@
   },
   "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx": {
    "path": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
-   "lines": 117,
+   "lines": 124,
    "exports": [
     "function NotasFiscaisOCRLista"
    ],
@@ -242677,16 +242961,19 @@
   },
   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": {
    "path": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
-   "lines": 215,
+   "lines": 368,
    "exports": [
     "type StatusNFOCR",
     "const STATUS_LABEL",
     "function statusLabel",
     "function statusVariant",
+    "const IMPOSTOS_PRINCIPAIS",
     "interface ResumoNF",
     "function resumoNota",
+    "function mensagemDeErro",
     "interface ItemNF",
     "function normalizarItens",
+    "function itensDaNota",
     "interface ImpostoNF",
     "function impostosNota",
     "function arquivoLink",
@@ -242695,7 +242982,9 @@
     "type CampoNF",
     "type FormNF",
     "const notaFiscalOCRSchema",
-    "type AtualizacaoNF",
+    "type ValoresNF",
+    "interface AtualizacaoNF",
+    "function atualizacaoDaNota",
     "function formDaNota",
     "type ResultadoForm",
     "function validarForm",
@@ -242731,6 +243020,10 @@
      "values": "pendente | processando | processada | erro"
     },
     {
+     "name": "IMPOSTOS_PRINCIPAIS",
+     "values": "'ICMS', 'PIS', 'COFINS', 'IPI'"
+    },
+    {
      "name": "CAMPOS_TEXTO",
      "values": "'numero', 'serie', 'chave_acesso', 'nome_emitente', 'cnpj_emitente', 'nome_destinatario', 'cnpj_destinatario', 'data_emissao',"
     },
@@ -242756,11 +243049,14 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "Function; as variantes antigas sao aceitas SOMENTE na leitura, para nao"
+   ],
    "calc_fns": [
     {
      "name": "impostosNota",
      "params": "nf: NotaFiscalOCR",
-     "body": "const base: Array<[string, number | null]> = [ ['ICMS', nf.valor_icms], ['PIS', nf.valor_pis], ['COFINS', nf.valor_cofins], ['IPI', nf.valor_ipi], ]; const lista: ImpostoNF[] = base.flatMap(([nome, valor]) => valor != null ? [{ nome, valor }] : [] ); const extra = asRecord(asRecord(nf.dados_extraidos).impostos); for (const [k, v] of Object.entries(extra)) { const nome = k.toUpperCase(); if (typeof v === 'number' && !lista.some((i) => i.nome === nome)) { lista.push({ nome, valor: v }); } } return …"
+     "body": "const bruto = asRecord(asRecord(nf.dados_extraidos).impostos); const porNome = new Map<string, number>(); for (const [k, v] of Object.entries(bruto)) { const valor = num(v); const nome = k.toUpperCase(); if (valor != null && !porNome.has(nome)) porNome.set(nome, valor); } const lista: ImpostoNF[] = []; for (const nome of IMPOSTOS_PRINCIPAIS) { const valor = porNome.get(nome); if (valor != null) { lista.push({ nome, valor }); porNome.delete(nome); } } for (const [nome, valor] of porNome) lista.pu …"
     },
     {
      "name": "fmtValor",
@@ -242776,7 +243072,7 @@
   },
   "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx": {
    "path": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
-   "lines": 218,
+   "lines": 230,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -242802,7 +243098,7 @@
   },
   "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx": {
    "path": "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
-   "lines": 48,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "UploadNotaFiscalOCR",
@@ -242811,22 +243107,51 @@
   },
   "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts": {
    "path": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-   "lines": 145,
+   "lines": 290,
    "is_test": true,
+   "errors": [
+    "formulário inválido no teste: ${JSON.stringify(r.erros)}"
+   ],
+   "doc": "Testes — nfOcr.utils depois da migration A7 `20261209160000_a7_colunas_inexistentes` (PR #843) dropou as 16 colunas do esquema antigo da NF dizendo que nenhum codigo as lia. Liam: esta tela e o formulario de correcao. Estes testes fixam o contrato novo — tudo vem de `dados_extraidos` — e guardam o q …",
+   "calc_fns": [
+    {
+     "name": "valores",
+     "params": "over: Record<string, unknown> = {}",
+     "body": "const r = validarForm({ ...formDaNota(base), ...over } as never); if (!r.ok) throw new Error(`formulário inválido no teste: ${JSON.stringify(r.erros)}`); return r.dados;"
+    }
+   ],
    "tests": [
     "resumoNota",
-    "usa as colunas e cai para o JSON extraído pela IA",
+    "lê todos os campos das chaves canônicas da Edge Function",
+    "aceita as variantes antigas das colunas dropadas, para não perder o gravado",
+    "a chave canônica vence a variante antiga",
+    "tolera número vindo como number e valor vindo como string",
     "ignora data fora do formato ISO",
+    "nota sem dados extraídos não explode",
+    "mensagemDeErro",
+    "prefere mensagem_erro e cai para erro_mensagem (as duas colunas coexistem)",
     "statusLabel",
     "traduz status e aceita o legado ",
-    "normalizarItens / impostosNota / arquivoLink",
+    "itens, impostos e arquivo",
     "normaliza itens heterogêneos e tolera jsonb inválido",
-    "une colunas de imposto com o JSON extraído sem duplicar",
+    "itensDaNota lê do jsonb, não da coluna dropada",
+    "põe os quatro principais na ordem fixa e os extras depois, sem duplicar grafia",
+    "ignora imposto não numérico",
     "só expõe link http(s)",
+    "formDaNota",
+    "preenche o formulário a partir do jsonb, impostos incluídos",
     "validarForm",
     "normaliza vazio para null, vírgula decimal e dígitos",
     "rejeita CNPJ, chave, data e valor inválidos",
-    "rejeita valor negativo"
+    "rejeita valor negativo",
+    "atualizacaoDaNota",
+    "grava tudo em dados_extraidos e nada em coluna por campo",
+    "preserva o que o formulário não edita",
+    "apaga a chave quando o campo é esvaziado",
+    "remove a variante antiga, senão ela voltaria a vencer a correção",
+    "impostos: grava minúsculo, apaga a grafia antiga e preserva os extras",
+    "zerar os quatro impostos não ressuscita o valor antigo",
+    "imposto zero é valor, não ausência"
    ]
   },
   "src/components/tributario/historico/DreMensalTab.tsx": {
@@ -248829,6 +249154,93 @@
     "useToggleCertificado"
    ]
   },
+  "src/hooks/useChavesPixFornecedor.ts": {
+   "path": "src/hooks/useChavesPixFornecedor.ts",
+   "lines": 198,
+   "exports": [
+    "const TIPOS_CHAVE_PIX",
+    "type TipoChavePix",
+    "const STATUS_CHAVE_PIX",
+    "type StatusChavePix",
+    "const MIN_REF_VIDEO",
+    "interface ChavePixFornecedor",
+    "const CHAVES_PIX_QUERY_KEY",
+    "const PAPEL_ALCADA_QUERY_KEY",
+    "function somenteDigitos",
+    "function mensagemDoErroPix",
+    "function useChavesPixFornecedor",
+    "function chaveVigente",
+    "function useTenhoPapelDeAlcada",
+    "interface ChaveParaCadastrar",
+    "function useCadastrarChavePix",
+    "interface ChaveParaValidar",
+    "function useValidarChavePix"
+   ],
+   "tables": [
+    {
+     "table": "fornecedor_chaves_pix",
+     "op": "select"
+    },
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "fornecedor_chaves_pix": [
+     "fornecedor_id"
+    ],
+    "papeis_alcada_pagamento": [
+     "ativo",
+     "id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "cadastrar_chave_pix_fornecedor",
+    "validar_chave_pix_fornecedor"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_CHAVE_PIX",
+     "values": "'CNPJ', 'CPF', 'EMAIL', 'PHONE', 'EVP'"
+    },
+    {
+     "name": "STATUS_CHAVE_PIX",
+     "values": "'pendente', 'validada', 'revogada'"
+    }
+   ],
+   "params": [
+    {
+     "name": "MIN_REF_VIDEO",
+     "value": "8"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "revogada",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* As regras de negócio moram no banco e NÃO são reimplementadas aqui — a UI só",
+    "* Mínimo que o banco aceita em `video_validacao_ref`. */",
+    "* Mensagem de negócio para cada `ERRCODE`/mensagem que as duas funções levantam."
+   ],
+   "hooks": [
+    "useChavesPixFornecedor",
+    "useTenhoPapelDeAlcada",
+    "useCadastrarChavePix",
+    "useValidarChavePix"
+   ],
+   "side_effects": [
+    "notify"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useCnaes.ts": {
    "path": "src/hooks/useCnaes.ts",
    "lines": 52,
@@ -253133,7 +253545,7 @@
   },
   "src/hooks/useLancamentosContabeis.ts": {
    "path": "src/hooks/useLancamentosContabeis.ts",
-   "lines": 350,
+   "lines": 358,
    "exports": [
     "interface LancamentoContabilInput",
     "function useLancamentosContabeis",
@@ -254065,7 +254477,7 @@
   },
   "src/hooks/useNotasFiscaisOCRGestao.ts": {
    "path": "src/hooks/useNotasFiscaisOCRGestao.ts",
-   "lines": 60,
+   "lines": 67,
    "exports": [
     "function useAtualizarNotaFiscalOCR",
     "function useExcluirNotaFiscalOCR"
@@ -255337,7 +255749,7 @@
   },
   "src/hooks/useProcessarNFOCR.ts": {
    "path": "src/hooks/useProcessarNFOCR.ts",
-   "lines": 99,
+   "lines": 101,
    "exports": [
     "type NotaFiscalOCR",
     "interface DadosExtraidosNF",
@@ -255353,31 +255765,7 @@
    ],
    "table_cols": {
     "notas_fiscais_ocr": [
-     "arquivo_nome",
-     "arquivo_url",
-     "chave_acesso",
-     "cnpj_destinatario",
-     "cnpj_emitente",
-     "created_at",
-     "dados_extraidos",
-     "data_emissao",
-     "emitente_cnpj",
-     "emitente_nome",
-     "empresa_id",
-     "erro_mensagem",
-     "id",
-     "itens",
-     "nome_destinatario",
-     "nome_emitente",
-     "numero",
-     "serie",
-     "status",
-     "updated_at",
-     "valor_cofins",
-     "valor_icms",
-     "valor_ipi",
-     "valor_pis",
-     "valor_total"
+     "empresa_id"
     ]
    },
    "invokes": [
@@ -260073,6 +260461,41 @@
     "no sucesso, anuncia CNPJ e validade e invalida a lista"
    ]
   },
+  "src/hooks/__tests__/useChavesPixFornecedor.test.tsx": {
+   "path": "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+   "lines": 203,
+   "is_test": true,
+   "rule_comments": [
+    "tabela direto, o que furaria a regra de titular e a revogação da chave",
+    "ERRCODE das duas funções vira uma mensagem de negócio — não um texto genérico."
+   ],
+   "doc": "Testes — useChavesPixFornecedor (trava antifraude da chave PIX, #772). O que estes testes travam: que a UI chama as RPCs do banco (nunca escreve na tabela direto, o que furaria a regra de titular e a revogação da chave anterior), que o titular enviado é sempre o CNPJ só com dígitos, e que cada ERRCO …",
+   "tests": [
+    "somenteDigitos",
+    "tira pontuação do CNPJ — é o formato que o banco compara",
+    "chaveVigente",
+    "ignora as revogadas e devolve a que vale",
+    "devolve null quando todas estão revogadas",
+    "mensagemDoErroPix",
+    "traduz cada ERRCODE das duas funções",
+    "não esconde erro desconhecido atrás de texto genérico",
+    "useChavesPixFornecedor",
+    "não consulta sem fornecedor",
+    "lê a tabela do fornecedor ordenada da mais nova para a mais velha",
+    "propaga o erro do PostgREST em vez de devolver lista vazia",
+    "useCadastrarChavePix",
+    "chama a RPC (nunca insert direto) com o titular só em dígitos",
+    "falha quando o banco recusa o titular divergente",
+    "useValidarChavePix",
+    "chama a RPC de validação com a referência da videochamada sem espaço",
+    "contrato com o banco",
+    "os tipos de chave são exatamente os do CHECK da tabela",
+    "a chave de cache é a mesma que as mutations invalidam"
+   ],
+   "side_effects": [
+    "notify"
+   ]
+  },
   "src/hooks/__tests__/useClassificacaoTributaria.remontagem.test.tsx": {
    "path": "src/hooks/__tests__/useClassificacaoTributaria.remontagem.test.tsx",
    "lines": 65,
@@ -260828,6 +261251,18 @@
     "Shift+? mostra ajuda de atalhos"
    ]
   },
+  "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx": {
+   "path": "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "doc": "Testes — empresa_id nas partidas contábeis `20261205061000_travas_integridade_caixa_contabil` tornou `partidas_contabeis.empresa_id` NOT NULL. A coluna não tem default nem trigger que a preencha, e os dois caminhos de gravação (lançamento manual e importação em lote) nunca a enviavam: desde 05/dez t …",
+   "tests": [
+    "useCriarLancamento",
+    "envia empresa_id em cada partida",
+    "useImportLancamentosLote",
+    "envia empresa_id em cada partida importada"
+   ]
+  },
   "src/hooks/__tests__/useLancamentosContabeis.rollback.test.tsx": {
    "path": "src/hooks/__tests__/useLancamentosContabeis.rollback.test.tsx",
    "lines": 160,
@@ -261041,12 +261476,13 @@
   },
   "src/hooks/__tests__/useProcessarNFOCR.test.tsx": {
    "path": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
-   "lines": 73,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "useListaNotasFiscaisOCR",
     "fica desligado sem empresa e não toca no banco",
     "lê notas_fiscais_ocr filtrando por empresa_id, mais recentes primeiro",
+    "não nomeia colunas no select: a lista pedia 16 que a migration A7 dropou (42703)",
     "propaga erro do Supabase",
     "useProcessarNFMutation (usado também pelo ContaPagarForm)",
     "continua só disparando a Edge Function, sem consultar a lista"
@@ -309463,10 +309899,38 @@
   }
  },
  "git": {
-  "sha": "396e4e1dbeb17157e362d05422fffe704ede8853",
+  "sha": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7cc3522",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)",
+    "files": [
+     "src/components/fornecedores/ChavePixFornecedorCard.tsx",
+     "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
+     "src/components/fornecedores/FornecedorDetailDialog.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+     "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+     "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
+     "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
+     "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+     "src/hooks/admin/__tests__/useBarramento.test.ts",
+     "src/hooks/admin/useBarramento.ts",
+     "src/hooks/useChavesPixFornecedor.ts",
+     "src/hooks/useLancamentosContabeis.ts",
+     "src/hooks/useNotasFiscaisOCRGestao.ts",
+     "src/hooks/useProcessarNFOCR.ts",
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "396e4e1",
     "date": "2026-12-10",
@@ -310013,17 +310477,6 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "6dda8a5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)",
-    "files": [
-     "public/sw.js",
-     "src/components/effects/BlurText.tsx",
-     "src/components/effects/__tests__/BlurText.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -310042,6 +310495,18 @@
    [
     "scripts/security/test-privilege-baseline.sql",
     3
+   ],
+   [
+    "src/hooks/admin/__tests__/useBarramento.test.ts",
+    2
+   ],
+   [
+    "src/hooks/admin/useBarramento.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "AGENTS.md",
@@ -310092,19 +310557,7 @@
     2
    ],
    [
-    "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "scripts/ci/audit-env.ts",
-    1
-   ],
-   [
-    ".env.example",
+    "src/components/fornecedores/ChavePixFornecedorCard.tsx",
     1
    ]
   ]

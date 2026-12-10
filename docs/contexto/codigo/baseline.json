@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "396e4e1dbeb17157e362d05422fffe704ede8853",
+  "commit": "7cc3522f7b6d5d3a1670386ac4622f33e5f7a763",
   "branch": "main",
-  "data_commit": "2026-12-10T13:03:20-03:00",
+  "data_commit": "2026-12-10T16:34:50Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7cc3522",
+    "data": "2026-12-10",
+    "assunto": "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)"
+   },
    {
     "sha": "396e4e1",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "43fb88d",
     "data": "2026-12-09",
     "assunto": "feat: painel de gates de segurança e manutenção segura do banco (#856)"
-   },
-   {
-    "sha": "afbd7c6",
-    "data": "2026-12-09",
-    "assunto": "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)"
    }
   ],
-  "arquivos_mudados_7d": 1031,
+  "arquivos_mudados_7d": 1037,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -156,16 +156,16 @@
     "mudancas": 179
    },
    {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 171
+   },
+   {
     "pasta": "src/components/ui",
     "mudancas": 168
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 168
-   },
-   {
     "pasta": "src/components/tributario",
-    "mudancas": 127
+    "mudancas": 134
    },
    {
     "pasta": "src/lib/__tests__",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/auth/ProtectedRoute.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5037,
-  "arquivos_codigo": 3259,
-  "linhas_codigo": 564108,
+  "arquivos_total": 5042,
+  "arquivos_codigo": 3264,
+  "linhas_codigo": 566676,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1089,
-  "hooks": 342,
+  "componentes": 1091,
+  "hooks": 343,
   "edge_functions": 123,
   "tabelas": 338,
   "migrations": 1225,
   "cron_jobs": 36,
-  "testes": 918,
+  "testes": 920,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1221,
-   "linhas": 201590
+   "arquivos": 1223,
+   "linhas": 202421
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 466,
-   "linhas": 67211
+   "arquivos": 469,
+   "linhas": 67769
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 20959
+   "linhas": 22138
   },
   "src/lib": {
    "arquivos": 582,
@@ -766,7 +766,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 20823
+   "linhas": 22002
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1067,7 +1067,6 @@
    "frontend_error_logs_2026_10",
    "frontend_error_logs_default",
    "frontend_error_silence_digest_log",
-   "health_scores_operacionais",
    "historico_analises_preditivas",
    "historico_cobranca",
    "historico_cobranca_whatsapp",
@@ -1076,7 +1075,6 @@
    "index_usage_snapshots",
    "indices_uso_excecoes",
    "kpis_operacionais",
-   "login_attempts",
    "logs_baixa_automatica",
    "logs_conciliacao_retroativa",
    "metas_financeiras",
