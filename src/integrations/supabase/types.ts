@@ -19219,9 +19219,12 @@ export type Database = {
           juros: number | null;
           metadata: Json | null;
           multa: number | null;
+          nao_realizado_motivo: string | null;
           numero_documento: string | null;
           observacoes: string | null;
+          ordem_fila: number | null;
           parcela_atual: number | null;
+          prioridade_pagamento: string | null;
           recorrente: boolean | null;
           status: string | null;
           tipo_cobranca: string | null;

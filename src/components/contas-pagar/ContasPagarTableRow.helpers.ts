@@ -51,3 +51,18 @@ export const tipoCobrancaIcons: Record<TipoCobranca, typeof CreditCard> = {
   transferencia: Building2,
   dinheiro: DollarSign,
 };
+
+/** RB-011: motivos padronizados de pagamento não realizado (catálogo do banco). */
+export const ROTULO_NAO_REALIZADO: Record<string, string> = {
+  pix_erro: 'PIX com erro',
+  boleto_erro: 'boleto com erro',
+  risco_duplicidade: 'risco de duplicidade',
+  inconsistencia: 'inconsistência',
+  ja_pago: 'já pago',
+};
+
+/** Campos da fila do Supply que a view `vw_contas_pagar_painel` acrescenta (RB-011). */
+export function filaDaConta(conta: object): { ordem: number; naoRealizado: string | null } {
+  const c = conta as { ordem_fila?: number | null; nao_realizado_motivo?: string | null };
+  return { ordem: c.ordem_fila ?? 2, naoRealizado: c.nao_realizado_motivo ?? null };
+}

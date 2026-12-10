@@ -80,12 +80,19 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
       arquivo: form.get('arquivo'),
       entidade_tipo: String(form.get('entidade_tipo') ?? ''),
       entidade_id: String(form.get('entidade_id') ?? ''),
+      // Ausente = 'documento' (comportamento de sempre).
+      finalidade: form.get('finalidade') ?? undefined,
     });
     if (!validacao.success) {
       const falha = erroDoUpload(validacao.error.issues);
       return erro(req, falha.status, falha.codigo, falha.mensagem);
     }
-    const { arquivo, entidade_tipo: entidadeTipo, entidade_id: entidadeId } = validacao.data;
+    const {
+      arquivo,
+      entidade_tipo: entidadeTipo,
+      entidade_id: entidadeId,
+      finalidade,
+    } = validacao.data;
 
     // 32 KiB: mesma janela do validador do front — precisa cobrir as
     // primeiras entradas do zip para identificar pacotes de escritório.
@@ -93,6 +100,13 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
     const erroConteudo = validarMagicBytesServidor(arquivo.name, head);
     if (erroConteudo) {
       return erro(req, 415, 'conteudo_invalido', erroConteudo);
+    }
+    // RB-011: comprovante de pagamento é PDF ou imagem — nada de zip, texto ou XML.
+    if (
+      finalidade === 'comprovante_pagamento' &&
+      !['pdf', 'png', 'jpeg'].includes(detectarTipo(head))
+    ) {
+      return erro(req, 415, 'conteudo_invalido', 'Comprovante precisa ser PDF, PNG ou JPEG.');
     }
 
     // Zip: a janela de 32 KiB cobre só as ~40 primeiras entradas — um JAR
@@ -197,6 +211,9 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
       url_publica: null,
       storage_path: caminho,
       user_id: userId,
+      // Só o comprovante manda a coluna nova (migration RB-011): o upload de
+      // documento segue idêntico mesmo se a edge subir antes da migration.
+      ...(finalidade === 'comprovante_pagamento' ? { finalidade } : {}),
     });
 
     if (erroInsert) {

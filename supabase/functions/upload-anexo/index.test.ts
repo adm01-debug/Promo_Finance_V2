@@ -35,7 +35,12 @@ function cenario(opts: { autenticado?: boolean; papel?: string } = {}) {
 const pdf = (conteudo = '%PDF-1.4\n%fim\n', tipo = 'application/pdf') =>
   new File([conteudo], 'nota.pdf', { type: tipo });
 
-function form(campos: { arquivo?: File | string; entidade_tipo?: string; entidade_id?: string }) {
+function form(campos: {
+  arquivo?: File | string;
+  entidade_tipo?: string;
+  entidade_id?: string;
+  finalidade?: string;
+}) {
   const f = new FormData();
   for (const [k, v] of Object.entries(campos)) if (v !== undefined) f.set(k, v);
   return f;
@@ -117,4 +122,53 @@ Deno.test('upload-anexo: PDF válido grava no storage e registra o anexo', async
   assertEquals(registro.entidade_id, ENTIDADE);
   assertEquals(registro.empresa_id, 'empresa-1');
   assertEquals(registro.mime_type, 'application/pdf');
+});
+
+// RB-011: comprovante de pagamento (o banco exige um por pagamento manual).
+Deno.test('upload-anexo: sem finalidade grava como documento (sem a coluna nova)', async () => {
+  const { handler, banco } = cenario();
+  const r = await invoke(handler, { rawBody: form(valido()) });
+  assertEquals(r.status, 200, r.texto);
+  assertEquals('finalidade' in banco.tabelas.anexos_financeiros[0], false);
+});
+
+Deno.test(
+  'upload-anexo: comprovante_pagamento de conta a pagar grava com a finalidade',
+  async () => {
+    const { handler, banco } = cenario();
+    const r = await invoke(handler, {
+      rawBody: form({ ...valido(), finalidade: 'comprovante_pagamento' }),
+    });
+    assertEquals(r.status, 200, r.texto);
+    assertEquals(banco.tabelas.anexos_financeiros[0].finalidade, 'comprovante_pagamento');
+  }
+);
+
+Deno.test('upload-anexo: comprovante em conta a receber → 422 finalidade_invalida', async () => {
+  const { handler, banco } = cenario();
+  const r = await invoke(handler, {
+    rawBody: form({
+      ...valido(),
+      entidade_tipo: 'contas_receber',
+      finalidade: 'comprovante_pagamento',
+    }),
+  });
+  assertEquals([r.status, r.corpo.reason], [422, 'finalidade_invalida']);
+  assertEquals(banco.de('financeiro', 'upload').length, 0);
+});
+
+Deno.test('upload-anexo: finalidade fora da lista → 422 finalidade_invalida', async () => {
+  const { handler } = cenario();
+  const r = await invoke(handler, { rawBody: form({ ...valido(), finalidade: 'qualquer' }) });
+  assertEquals([r.status, r.corpo.reason], [422, 'finalidade_invalida']);
+});
+
+Deno.test('upload-anexo: comprovante que não é PDF/imagem → 415', async () => {
+  const { handler, banco } = cenario();
+  const txt = new File(['só texto'], 'comprovante.txt', { type: 'text/plain' });
+  const r = await invoke(handler, {
+    rawBody: form({ ...valido(), arquivo: txt, finalidade: 'comprovante_pagamento' }),
+  });
+  assertEquals([r.status, r.corpo.reason], [415, 'conteudo_invalido']);
+  assertEquals(banco.de('financeiro', 'upload').length, 0);
 });

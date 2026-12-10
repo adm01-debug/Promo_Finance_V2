@@ -239,3 +239,38 @@ describe('agruparHistoricoAprovacao', () => {
     expect(agruparHistoricoAprovacao([]).size).toBe(0);
   });
 });
+
+describe('RB-011 — fila urgente × diária', () => {
+  const comFila = (id: string, ordem_fila: number | undefined, venc: number) =>
+    conta({
+      id,
+      data_vencimento: dia(venc),
+      ...(ordem_fila === undefined ? {} : { ordem_fila }),
+    } as never);
+
+  it('ordenação por vencimento (padrão) põe urgente, depois diária, depois o resto', () => {
+    const lista = [
+      comFila('comum-cedo', 2, 1),
+      comFila('diaria', 1, 20),
+      comFila('urgente-tarde', 0, 30),
+      comFila('sem-campo', undefined, 2),
+    ];
+    const r = ordenarContasPagar(lista, 'vencimento', semAprovacao, nadaPrecisa);
+    expect(r.map((c) => c.id)).toEqual(['urgente-tarde', 'diaria', 'comum-cedo', 'sem-campo']);
+  });
+
+  it('sem o campo da view (antes da migration) a ordem é só por vencimento', () => {
+    const lista = [comFila('b', undefined, 9), comFila('a', undefined, 1)];
+    const r = ordenarContasPagar(lista, 'vencimento', semAprovacao, nadaPrecisa);
+    expect(r.map((c) => c.id)).toEqual(['a', 'b']);
+  });
+
+  it('ordenação explícita por valor não é reordenada pela fila', () => {
+    const lista = [
+      conta({ id: 'caro', valor: 900, ordem_fila: 2 } as never),
+      conta({ id: 'urgente-barato', valor: 10, ordem_fila: 0 } as never),
+    ];
+    const r = ordenarContasPagar(lista, 'valor', semAprovacao, nadaPrecisa);
+    expect(r.map((c) => c.id)).toEqual(['caro', 'urgente-barato']);
+  });
+});
