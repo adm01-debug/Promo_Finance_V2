@@ -332,6 +332,7 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.sincronizar-espelho-fontes]
+# verify_jwt=false: job interno de espelho das fontes externas - guard exigirChamadaInterna compara x-internal-secret com o segredo gravado em integration_secrets.sincronizar_espelho, falhando fechado quando a chave nao existe
 verify_jwt = false
 
 [functions.sso-generate-metadata]

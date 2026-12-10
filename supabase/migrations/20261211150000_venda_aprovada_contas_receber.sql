@@ -46,6 +46,9 @@ CREATE TABLE IF NOT EXISTS public.vendas_recebidas (
 CREATE INDEX IF NOT EXISTS idx_vendas_recebidas_pedido
   ON public.vendas_recebidas (pedido_id);
 
+CREATE INDEX IF NOT EXISTS idx_vendas_recebidas_conta_receber
+  ON public.vendas_recebidas (conta_receber_id);
+
 ALTER TABLE public.vendas_recebidas ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Financeiro le vendas recebidas" ON public.vendas_recebidas;
