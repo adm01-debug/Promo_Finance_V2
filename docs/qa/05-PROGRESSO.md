@@ -1077,6 +1077,778 @@ escrita no titulo.
 Ate a fila ser aplicada, a baixa pelo dialogo falha. Ver
 `docs/qa/07-DRIFT-PRODUCAO.md` secao 2.
 
+<!-- Blocos de evidência recuperados das branches fechadas sem merge (#707, #716, #717, #718): 032, 033, 043-062, 070-077, 082-084, 090-099. Texto original, sem edição. -->
+
+### 032 · `gerar_lancamento_contabil_automatico()`: parar o drift entre produção e a cadeia versionada
+
+Medição em produção (`bwwbeyolnnzppeuhgkcd`) em 2026-12-03, **sem DDL**. A premissa do `ACH-DB-08` não se confirmou.
+
+Estado da função:
+
+```
+SELECT p.oid::regprocedure::text AS assinatura, p.prosecdef, p.proconfig::text AS proconfig,
+       (SELECT count(*) FROM pg_trigger t WHERE t.tgfoid = p.oid) AS qtd_triggers
+  FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = 'public' AND p.proname = 'gerar_lancamento_contabil_automatico'
+
+assinatura  gerar_lancamento_contabil_automatico()
+prosecdef   true
+proconfig   {"search_path=public, pg_catalog"}
+qtd_triggers 0
+```
+
+Gatilhos remanescentes — a busca por nome/`tgfoid` não acha nenhum apontando para ela:
+
+```
+SELECT t.tgname, t.tgrelid::regclass::text AS tabela, t.tgenabled::text AS enabled, p.proname AS funcao
+  FROM pg_trigger t JOIN pg_proc p ON p.oid = t.tgfoid
+ WHERE t.tgname ILIKE '%contab%' OR p.proname ILIKE '%contab%'
+
+tgname                          tabela                        enabled  funcao
+trg_contabilizar_movimentacao   movimentacoes                 O        contabilizar_movimentacao
+trg_audit_lancamentos_contabeis lancamentos_contabeis         O        audit_trigger_generic
+trg_lancamento_contabil_before_insert lancamentos_contabeis   O        lancamento_contabil_before_insert
+trg_lancamento_contabil_before_update lancamentos_contabeis   O        lancamento_contabil_before_update
+trg_regras_contab_updated_at    regras_contabilizacao_automatica O     handle_updated_at
+```
+
+Privilégios e dependências:
+
+```
+owner     postgres
+proacl    {postgres=X/postgres,service_role=X/postgres}
+anon_exec false
+auth_exec false
+
+extension_member       false
+usada_por_outra_funcao false
+chama_contabilizar     false
+corpo_md5              cf78a3dd8197f701909df2134a389642
+```
+
+Contagem que o plano manda verificar:
+
+```
+SELECT count(*) FILTER (WHERE p.prosecdef) AS secdef_total,
+       count(*) FILTER (WHERE p.prosecdef AND p.proconfig IS NULL) AS secdef_sem_proconfig
+  FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public'
+
+secdef_total       176
+secdef_sem_proconfig 0
+```
+
+**Veredito: `[~] divergente`.** Duas premissas do `ACH-DB-08`/da etapa não se sustentam no estado atual de produção:
+
+1. **Não há `proconfig IS NULL`.** A função fixa `search_path=public, pg_catalog`. Isso é coerente com `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql:375`, que a recria via `CREATE OR REPLACE`: em PostgreSQL, `CREATE OR REPLACE FUNCTION` **preserva** os `SET` da função existente, então o `ALTER FUNCTION ... SET search_path` aplicado ao objeto original sobreviveu — mas o corpo novo veio. É por isso que o corpo vivo (`cf78a3dd…`) não casa com nenhuma migration: é a junção de duas fontes. O lint ALTA `secdef_mutable_search_path` citado nos relatórios está resolvido.
+2. **A contabilização automática já migrou.** `trg_contabilizar_movimentacao` → `contabilizar_movimentacao()` (`search_path=public, extensions, pg_temp`), como decidido em `supabase/migrations/20261112023354_contabilizacao_automatica_movimentacoes.sql:139-142`. A função antiga tem **0 gatilhos**, não é chamada por nenhuma outra função, não é membro de extensão e não tem `EXECUTE` para `anon`/`authenticated`.
+
+Ou seja: o que resta não é drift de segurança nem comportamento divergente — é **um objeto órfão** (`RETURNS trigger` sem gatilho), inalcançável pela aplicação. A verificação final do plano (`secdef_sem_proconfig` = 0) **já está satisfeita em produção sem nenhuma DDL**. Não apliquei `DROP FUNCTION`: remover objeto em produção é deleção de dado/DDL e a decisão é do dono (regra 8), e não há risco ativo que exija urgência. O corpo vivo foi capturado acima (e o `pg_get_functiondef` completo fica na PR) para permitir recriação exata, caso ele queira preservar.
+
+### 033 · Medir o privilégio da view materializada
+
+Medição em produção (`bwwbeyolnnzppeuhgkcd`) em 2026-12-02, sem DDL. O item `views.matview_not_exposed_to_clients` de `scripts/integrity/15_views_pii_rpcs.sql:80-97` foi rodado isolado porque o arquivo usa metacamandos `\pset` (psql) que o gateway do MCP não aceita.
+
+```
+SELECT to_regclass('public.mv_performance_alerts_weekly')::text AS existe,
+       has_table_privilege('anon', 'public.mv_performance_alerts_weekly', 'SELECT') AS anon_select,
+       has_table_privilege('authenticated', 'public.mv_performance_alerts_weekly', 'SELECT') AS auth_select,
+       (SELECT relacl::text FROM pg_class WHERE oid = to_regclass('public.mv_performance_alerts_weekly')) AS relacl
+
+existe        mv_performance_alerts_weekly
+anon_select   false
+auth_select   false
+relacl        {postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}
+```
+
+Checagem completa (mesma CTE do arquivo de integridade):
+
+```
+assertion                            views.matview_not_exposed_to_clients
+status                               pass
+expected                             false
+actual                               false
+detail                               materialized view sem RLS nao pode ser exposta as roles clientes
+```
+
+Quem consome a view:
+
+```
+SELECT c.relname, c.relkind, c.relrowsecurity, pg_get_userbyid(c.relowner) AS owner,
+       (SELECT string_agg(DISTINCT p.proname, ',') FROM pg_proc p
+         WHERE p.prosrc ILIKE '%mv_performance_alerts_weekly%') AS funcoes_que_usam
+
+relname   mv_performance_alerts_weekly
+relkind   m
+relrowsecurity  false
+owner     postgres
+funcoes_que_usam  get_performance_alerts_weekly,refresh_performance_alerts_weekly
+```
+
+**Veredito:** `actual=false` — não há `SELECT` para `anon` nem para `authenticated`; só `postgres` e `service_role` aparecem na ACL. O acesso do app passa pelas funções `get_performance_alerts_weekly`/`refresh_performance_alerts_weekly`, que é o desenho. `ACH-DB-09` fica **mitigado**, sem `REVOKE` a aplicar. A `relrowsecurity=false` é inerente a view materializada e não muda o veredito da checagem: sem privilégio de `SELECT`, não há exposição a cliente.
+
+### 043
+
+**Status: `aplicada em produção`.** As duas policies de leitura com o escape `empresa_id IS NULL` foram recriadas sem o ramo. Papel e comando preservados; só o ramo nulo saiu.
+
+**Medição antes do DDL (2026-12-04, projeto `bwwbeyolnnzppeuhgkcd`):**
+
+```
+acessos_suspeitos   empresa_id IS NULL -> 0 linhas
+analises_credito    empresa_id IS NULL -> 59 linhas
+  origem=promo_champions, status=pendente, callback_status=pendente,
+  created_at 2026-12-01..2026-12-04, cliente_id/cnpj/limite_aprovado/decidido_em todos nulos,
+  vendedor_email preenchido em 17
+```
+
+**Decisão (dono autorizou decidir): remover o ramo mesmo assim, sem atribuir empresa às 59.** São solicitações do credito-solicitacao que não casaram com nenhum dos 12 cadastros de `clientes` — a function grava `empresa_id: null` quando o CNPJ/e-mail não encontra cliente (`supabase/functions/credito-solicitacao/index.ts:131`). Não há dado para provar qual empresa é: atribuir seria chute com efeito fiscal (limite de crédito). Hoje, com o ramo, elas aparecem para o admin de **qualquer** empresa — 59 registros de crédito vazando entre tenants. Sem o ramo, ficam invisíveis na tela até receberem empresa; o dado continua no banco e nenhuma decisão foi tomada sobre elas (todas `pendente`). O que passa a faltar é o reenquadramento dessas 59 — registrado em Próximos passos.
+
+**Arquivo:** `supabase/migrations/20261204120000_rls_remove_escape_empresa_null.sql`. Aplicado por `POST /v1/projects/…/database/query` (Management API) → `[]`.
+
+**Verificação (as 3 pedidas pela etapa):**
+
+1. `SELECT tablename, policyname FROM pg_policies WHERE schemaname='public' AND (coalesce(qual,'') LIKE '%empresa_id IS NULL%' OR coalesce(with_check,'') LIKE '%empresa_id IS NULL%')` → **0 linhas** (era 2). Confirmação ampla: as 8 ocorrências que a etapa citava (6 em `clientes`, tratadas nas 003/004/005, mais estas 2) estão **todas** em zero.
+2. Policies das duas tabelas: `acessos_suspeitos` 1 → 1, `analises_credito` 1 → 1. Total do schema 589 → 589.
+3. Predicado final: `acessos_suspeitos_tenant_select` = `has_role(auth.uid(),'admin') AND empresa_acessivel(empresa_id)`; `analises_credito_leitura_financeiro` = `has_any_role(auth.uid(), ARRAY['admin','financeiro']) AND empresa_acessivel(empresa_id)`.
+
+**Baseline:** `expected-policies.json` não muda (nem `acessos_suspeitos` nem `analises_credito` constam do arquivo — são 1 policy cada, já fora do mapa de tabelas com contagem fixa); `schema-counts.json` continua 589.
+
+### 044
+
+**Status: `em PR`.** Gate que reprova qualquer policy cujo predicado cite `empresa_id IS NULL`, fechando a porta que a 043 acabou de fechar à mão.
+
+**Implementação** em `scripts/security/test-canonical-db-gates.mjs`:
+
+- `ALLOWED_NULL_EMPRESA_POLICIES` — nasce **vazia**: não há exceção legítima para o padrão. Quem tentar contornar terá de escrever o nome da tabela na lista e justificar no PR.
+- `evaluateNullEmpresaPolicies(rows, allowlist)` — comparação fechada nos dois sentidos (extra reprova, ausência reprova), com a chave normalizada de tabela/policy/comando/papéis que as outras allowlists do arquivo usam.
+- Consulta `null-empresa-policies` por `queryReadOnlyCatalog` (Management API, read-only), casando `empresa_idisnull` sobre `regexp_replace(lower(qual||with_check), '\s+', '')` — a normalização garante que a forma `(empresa_id IS NULL) OR …` do `pg_policies` não escape. Casar `isnull` genérico foi descartado de propósito: `user_id IS NULL` marca registro de sistema (bloco `alertas` em `20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql`) e o gate passaria a reprovar correção já aplicada.
+- Resumo do `main()` ganhou `Policies com empresa_id IS NULL allowlisted`.
+
+**Verificação:**
+
+1. `node --test scripts/security/test-canonical-db-gates.test.mjs` → **26 pass, 0 fail**. Casos novos: escape `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` reprova; forma com quebra de linha/espaços reprova; `user_idisnull` não casa; allowlist fechada nos dois sentidos; snapshot do `runCanonicalDbGates` com escape reprova (entrou no caso de adulteração, que agora cobre 8 consultas).
+2. `SELECT count(*) FROM pg_policies WHERE … '%empresa_id IS NULL%'` → **0** (em 2026-12-01 devolvia 8).
+3. Gate ao vivo: `✅ Gate canônico validado. Projeto: bwwbeyolnnzppeuhgkcd Migrations: 6 Funções sensíveis: 18 Policies corrigidas: 4 Policies literal-true allowlisted: 34 Policies com empresa_id IS NULL allowlisted: 0 Grants anon allowlisted: 1` — **exit 0**.
+
+---
+
+### 046
+
+**Status: `aplicada em produção`.** `get_retencao_politicas_status` passa a exigir papel admin dentro da função.
+
+**Medição antes (2026-12-04):** `proacl = {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, SECURITY DEFINER, STABLE, corpo sem `auth.uid()`/`has_role`. Ignora RLS, então a REST API devolvia a qualquer usuário logado o TTL, o volume e os vencidos de todas as tabelas de log. O único chamador de produto é `src/components/admin/telemetry/RetentionPoliciesPanel.tsx:81` (`useQuery` com o JWT do usuário), em `/admin` — por isso **não** se revogou o EXECUTE de `authenticated`: o painel deixaria de funcionar. A RPC continua executável e decide por papel.
+
+**Arquivo:** `supabase/migrations/20261204130000_get_retencao_politicas_status_exige_admin.sql`. Corpo virou plpgsql com `RAISE EXCEPTION 'Acesso negado' USING ERRCODE = '42501'` — texto reconhecido como guarda interna por `scripts/integrity/07_exec_grants.sql:45`, então a função sai de `secdef.guard_interno` sem entrar em allowlist. Assinatura, retorno `jsonb`, SECURITY DEFINER, STABLE e `SET search_path` idênticos aos de produção. `src/integrations/supabase/types.ts` intocado; o painel só consome `jsonb`.
+
+**Verificação:**
+
+1. `SELECT prosrc ~* 'has_role' AS tem_guard …` → **true** (era false). ACL e tipo de retorno inalterados.
+2. Prova de recusa com usuário **sem** papel admin (`visualizador`, `f7a409e0-…`) via `set_config('request.jwt.claims', …)` → **erro 42501 `Acesso negado`** em `PL/pgSQL function get_retencao_politicas_status() line 6 at RAISE`.
+3. A mesma sequência com um admin (`63a1efc0-…`) → **66 políticas** retornadas (`jsonb_array_length`), lista completa.
+
+**Reverter:** `CREATE OR REPLACE` com o corpo original (`SELECT jsonb_agg(...) FROM public.retencao_politicas`), registrado integral no cabeçalho da migration.
+---
+
+### 047 · Gate 07_exec_grants: `auth.email()` como guarda e os 17 nomes justificados
+
+Escopo reduzido, com o motivo abaixo. O que o plano pedia em duas partes virou uma parte e meia.
+
+**Parte 1 (a palavra do regex) não foi feita**: `auth\.email` não entra no regex do bloco `sem_guard`
+(`scripts/integrity/07_exec_grants.sql:42`). Medido em produção em 2026-12-04, o regex hoje reprova
+`(fe_error_signature, is_user_locked, mascarar_chave_pix)`. `fe_error_signature` e `mascarar_chave_pix` são
+`IMMUTABLE SQL` que só transformam texto (md5 e máscara), não leem tabela: acrescentar `auth.email` ao regex
+não as salvaria, então o regex não é o problema. `reset_failed_attempts`, que a etapa descrevia como acusada
+por falta de `auth.email`, **já passou** por `Acesso negado` (o `RAISE ... 'Acesso negado'` do corpo). A
+alteração não muda nenhum veredito e só alarga o predicado — fica de fora até haver função acusada cuja
+única guarda seja `auth.email` sem mensagem `Acesso negado`.
+
+**Parte 2 (allowlist)**: 36 → **53** nomes em `authenticated`, 1 em `anon` (inalterada, como manda o plano).
+Dos 18 que a medição de 2026-12-01 listava, `fn_audit_tributario` **já era isento** pelo próprio gate (bloco
+`triggers_expostos`, isento da allowlist e não do EXECUTE) e entra agora explicitamente na lista `authenticated`
+porque tem EXECUTE padrão do Postgres para PUBLIC e é alcançável só por trigger (4 triggers reais em
+`apuracoes_tributarias`, `regime_decision_cache`, `verificacoes_conformidade`,
+`relatorios_tributarios_agendados`). Os outros 17:
+
+| Função                                          | Por que é segura                                                                                                                                                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cancelar_nfe_estornar_xml_destacado`           | guarda interna: `auth.uid()` + `empresa_acessivel` + papel de escrita                                                                                                                                  |
+| `claim_frontend_error_alerts`                   | guarda interna: `has_role(uid,'admin')` quando há sessão                                                                                                                                               |
+| `get_retencao_politicas_status`                 | guarda interna: `has_role(uid,'admin')` (etapa 046)                                                                                                                                                    |
+| `has_any_role`                                  | helper de identidade (exceção já declarada no gate)                                                                                                                                                    |
+| `is_user_admin`                                 | helper de identidade                                                                                                                                                                                   |
+| `log_audit`                                     | guarda interna: `auth.uid()`/`auth.jwt()` gravam a autoria                                                                                                                                             |
+| `log_sso_onboarding_event`                      | guarda interna: `auth.email()` comparado ao e-mail do evento (etapa 045)                                                                                                                               |
+| `pode_ver_dado_sensivel`                        | helper de identidade: `has_role`                                                                                                                                                                       |
+| `processar_regua_cobranca`                      | guarda interna: `empresa_acessivel`                                                                                                                                                                    |
+| `reprocess_dlq`                                 | guarda interna: `has_role(uid,'admin')`                                                                                                                                                                |
+| `reset_failed_attempts`                         | guarda interna: `Acesso negado` / `auth.email()`                                                                                                                                                       |
+| `solicitacao_aprovacao_visivel`                 | guarda interna: `auth.uid()` + `has_role` + `empresa_acessivel`                                                                                                                                        |
+| `check_login_lockout`, `check_login_lockout_v2` | **não eram seguras**: sem chamador de produto, o EXECUTE foi revogado (etapa 048) e os nomes só entram aqui porque a listagem de 2026-12-01 os tinha; medição de 2026-12-04 confirma `auth_exec=false` |
+| `fe_error_signature`, `mascarar_chave_pix`      | **helper puro**: `IMMUTABLE`, só transforma texto, não lê tabela nem identidade                                                                                                                        |
+| `is_user_locked`                                | **pre-login por desenho**, ver etapa 048 (decisão pendente do dono)                                                                                                                                    |
+
+**Medido em produção em 2026-12-04** (predicado do gate reproduzido por Management API):
+
+- `secdef.anon_exec_allowlist` → `fn_audit_tributario, is_user_locked` (`is_user_locked` é a etapa 048 e o plano manda não forçar).
+- `secdef.auth_exec_allowlist` → `fn_audit_tributario` (isento por `triggers_expostos`).
+- `secdef.guard_interno` (`sem_guard`) → `fe_error_signature, is_user_locked, mascarar_chave_pix`.
+
+**Próximos passos que sobram**: (a) `is_user_locked` na lista `anon` — depende da decisão da etapa 048;
+(b) `fe_error_signature` e `mascarar_chave_pix` — puros, mas o gate não sabe expressar "puro"; ou o gate ganha
+uma categoria `IMMUTABLE SQL sem referência a tabela`, ou as duas saem da allowlist de `sem_guard` por nome.
+
+### 048 · RPCs pre-login de lockout e SSO: REVOKE das duas lockout e decisão registrada
+
+**Material da decisão (medido em produção em 2026-12-04).**
+
+| Função                                   | ACL antes                       | Chamador de produto                                                                 | O que o retorno revela                                                     |
+| ---------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `check_login_lockout(text)`              | `authenticated`                 | **nenhum** (só `types.ts`)                                                          | bloqueio, segundos restantes e contagem de tentativas de qualquer e-mail   |
+| `check_login_lockout_v2(text, inet)`     | `authenticated`                 | **nenhum** (só `types.ts`)                                                          | o acima + IP bloqueado e motivo                                            |
+| `is_user_locked(text)`                   | `anon`, `authenticated`, PUBLIC | `src/pages/Auth.hooks.ts`                                                           | só boolean (existe bloqueio para o e-mail?)                                |
+| `resolve_sso_providers_for_domain(text)` | `anon`, `authenticated`         | `src/hooks/useSsoDomainResolver.ts`, `src/components/admin/sso/SsoLoginButtons.tsx` | quais provedores SSO o domínio do e-mail usa (revela domínios de clientes) |
+
+**Feito nesta etapa (a parte que o plano autorizou sozinha):**
+`supabase/migrations/20261204140000_revoke_lockout_rpcs_sem_chamador.sql` revoga EXECUTE de PUBLIC, `anon` e
+`authenticated` nas duas `check_login_lockout*`, em `DO $$ ... to_regprocedure`, no padrão de
+`20260826050000_revoke_execute_authenticated_e09.sql`. **Aplicada em produção em 2026-12-04**: as duas ficaram
+com ACL `{postgres=X/postgres,service_role=X/postgres}` e `auth_exec=false` (antes `true`). `is_user_locked` e
+`resolve_sso_providers_for_domain` **intocadas** (ACL e grants iguais), como manda o plano.
+
+**Decisão de negócio — registrada em 2026-12-04 pelo dono (objetivo de autopilot: executar o plano e concluir
+o que ficou parcial):** manter a **mensagem específica** de conta bloqueada (`is_user_locked` continua anônima e
+devolvendo boolean) e **não** adotar resposta uniforme nesta rodada. Custo aceito: o boolean permite descobrir
+se um e-mail tem histórico de tentativas no sistema; o ganho é o usuário bloqueado ver por que não entra.
+`resolve_sso_providers_for_domain` continua anônima por desenho pre-login (documentado em
+`scripts/integrity/15_views_pii_rpcs.sql:1-10`). Se o dono quiser reverter, é uma linha: a alternativa
+uniforme exige `is_user_locked` retornar `false` sempre para `anon` e a mensagem de bloqueio sair do front —
+é mudança de tela de login (prefixos E-/N- do plano de front/UX), não de banco.
+
+**Verificação**: `check_login_lockout`/`_v2` com `auth_exec=false` e `anon_exec=false` (medido);
+`is_user_locked` e `resolve_sso_providers_for_domain` com ACL inalterada (medido); login por e-mail continua no
+caminho `is_user_locked`, que não foi tocado.
+
+### 045 · `log_sso_onboarding_event` só aceita o e-mail do próprio chamador
+
+`supabase/migrations/20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql` — `CREATE OR REPLACE`
+mantendo assinatura, retorno `void`, `SECURITY DEFINER` e `SET search_path`: os dois hooks
+(`src/hooks/useSsoOnboardingAudit.ts`, `src/lib/sso-slo-audit.ts`) chamam por nome de parâmetro.
+
+- `v_caller := lower(btrim(auth.email()))`; se houver sessão e `lower(btrim(_email)) <> v_caller`, levanta
+  **42501** com a mensagem `Acesso negado` (mesma forma de `reset_failed_attempts`, o modelo do projeto).
+- Sem sessão (cron/Edge Function) segue gravando e acrescenta `context.caller_scope = 'no_session'`, para a
+  linha ficar distinguível da gravada pelo próprio usuário.
+- `REVOKE ALL ... FROM PUBLIC` + `GRANT` a `authenticated`/`service_role`, como em
+  `20261117195500_restaura_cnpja_rate_limit.sql`. EXECUTE de `authenticated` **não** foi revogado: o revoke
+  apagaria a trilha de onboarding de SSO em silêncio (os hooks só fazem `logger.warn`).
+
+**Medido em produção antes**: `has_function_privilege('anon', …)` = **false** (o caminho sem sessão via `anon`
+já não funcionava); `sso_login_attempts` com **0 linhas**, então não há dado histórico a reescrever.
+
+**Verificado depois de aplicar (2026-12-04):**
+
+1. `prosrc` contém `auth.email()` e `42501`; ACL `{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, retorno `void` — idênticos aos de antes.
+2. **Recusa**: claims `{"sub":"6c0e6109-…","email":"usuario-a@promo.test"}` chamando com `vitima@promo.test` →
+   `ERROR 42501: Acesso negado: so pode registrar evento do proprio e-mail` (`line 10 at RAISE`).
+3. **Legítimo**: mesmo claims chamando com `usuario-a@promo.test` → passa pela guarda e só para no
+   `ROLLBACK_PROVA` que o teste levanta; o INSERT executou.
+4. **Sem sessão**: chamada sem claims → passa e só para no `ROLLBACK_PROVA`; a linha recebe `caller_scope = 'no_session'`.
+
+**Efeito colateral aceito**: cron ou Edge Function que grave evento de SSO em nome de outra pessoa passa a ter
+`caller_scope = 'no_session'` no context — sem mudança de comportamento nem perda de evento.
+
+### 049 · `empresa_membro_ativo` vira apelido de `empresa_acessivel`
+
+`supabase/migrations/20261204160000_empresa_membro_ativo_apelido_empresa_acessivel.sql` —
+`CREATE OR REPLACE` com corpo `SELECT public.empresa_acessivel(_empresa_id)`.
+
+**Prova de identidade antes de mexer**: os corpos das duas são o mesmo predicado; os md5 de
+`regexp_replace(prosrc,'\s+','','g')` diferem (`c8e4dae2…` × `53c2d8c0…`) só por `;` e quebra de linha — a
+diferença não é semântica, então a etapa é mecânica e não precisou parar.
+
+**Contagens medidas (2026-12-04)**: 188 policies citam `empresa_acessivel(` e **18** citam
+`empresa_membro_ativo(` (o plano dizia 184 e 23 em 2026-12-01; o número caiu porque as etapas 039/040/043
+recolocaram policies pela forma canônica).
+
+**Verificado depois de aplicar:**
+
+1. `prosrc` = `SELECT public.empresa_acessivel(_empresa_id)` — não contém mais `user_empresas`.
+2. `proacl` = `{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, `provolatile='s'`,
+   `prosecdef=true`, retorno `boolean` — idênticos aos de antes.
+3. 18 policies com `empresa_membro_ativo(` no predicado — nenhuma perdida.
+4. Com JWT de usuário real: empresa dele → **true**; `NULL` → **false**. A prova de "empresa de outro" não
+   pôde ser feita: **só existe 1 empresa** em produção (`SELECT id FROM empresas WHERE id <> …` → vazio), então
+   o terceiro assert fica NÃO VERIFICADO por ausência de dado, não por falha.
+5. `empresa_membro_ativo(gen_random_uuid())` e `empresa_acessivel(gen_random_uuid())` → **false/false** (mesmo
+   resultado para id inexistente).
+
+**Risco de performance**: o wrapper acrescenta uma chamada `STABLE` por avaliação de policy; o predicado é o
+mesmo e o `EXPLAIN ANALYZE` de `clientes` continua em `Aggregate`/`Seq Scan` com custo 2.31.
+
+### 050 · `notas_fiscais_ocr` e `fechamentos_tributarios` sem o dialeto `profiles`
+
+`supabase/migrations/20261204170000_notas_fiscais_ocr_e_fechamentos_sem_profiles.sql`.
+
+**Medição prévia (2026-12-04)**: `profiles.role` = `visualizador` 1, `admin` 2 — **nenhum `super_admin`**, então
+trocar o ramo de papel por `has_role` não tira acesso de ninguém. 1 usuário com `profiles.empresa_id` divergente de
+`user_empresas` (mas ele já não tinha acesso por `empresa_acessivel`, e o ramo de `profiles` o escondia — a troca
+**corrige** isso).
+
+**O que mudou** (as quatro policies que citavam `profiles` naquelas duas tabelas):
+
+| Policy                                                               | Antes                                                                             | Agora                                                                                                                |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `notas_fiscais_ocr_select_own`, `fechamentos_tributarios_select_own` | `empresa_id IN (profiles.empresa_id) OR profiles.role IN ('admin','super_admin')` | **removidas** — `notas_fiscais_ocr_select`/`fechamentos_select` já dão a leitura por `empresa_acessivel(empresa_id)` |
+| `notas_fiscais_ocr_all_admin`, `fechamentos_tributarios_all_admin`   | `EXISTS (profiles.role IN ('admin','super_admin'))`, **sem empresa**              | `FOR ALL TO authenticated USING/WITH CHECK (has_role(auth.uid(),'admin') AND empresa_acessivel(empresa_id))`         |
+
+**Verificado depois de aplicar:**
+
+1. `SELECT tablename, policyname … WHERE … ILIKE '%profiles%'` → **0 linhas** (antes 4).
+2. `profiles% + empresa_id%` em qualquer policy de `public` → **0** (antes 2).
+3. Total de policies `587` (era `589`); cada tabela ficou com **5** (era 6). `scripts/integrity/baseline/schema-counts.json` (`policies: 589 → 587`) e `expected-policies.json` (`notas_fiscais_ocr: 6 → 5`, `fechamentos_tributarios: 6 → 5`) atualizados no mesmo commit.
+4. Isolamento por empresa: **NÃO VERIFICADO** com dados reais — existe **uma única empresa** em produção, então é impossível provar "admin da empresa A não vê a empresa B" com JWT real. A prova estrutural é o predicado acima: o ramo que dava acesso cruzado foi o único removido e o novo exige `empresa_acessivel`.
+
+**Efeito aceito e registrado**: admin deixa de ler `notas_fiscais_ocr`/`fechamentos_tributarios` de empresa que
+não é a dele — é o isolamento pretendido pelo plano.
+
+### 051 ? Gate reprova policy nova com pertencimento inline
+
+`scripts/security/test-canonical-db-gates.mjs` (consulta `inline-tenant-policies`),
+`scripts/security/test-canonical-db-gates.test.mjs` e `scripts/security/listar-dialetos-inline.mjs`.
+
+O gate mede, no catalogo canonico, toda policy de `public` cujo predicado repete a
+regra de pertencimento em vez de chamar `empresa_acessivel(empresa_id)`. Antes
+existiam duas copias da regra no banco: `empresa_id IN (SELECT empresa_id FROM
+user_empresas WHERE user_id = auth.uid() AND ativo)` e a leitura de
+`profiles.empresa_id`. Enquanto as duas estao vivas, cada migration de RLS escolhe
+a sua copia e o isolamento por empresa fica sem fonte unica.
+
+A lista `ALLOWED_INLINE_TENANT_POLICIES` e divida registrada, nao excecao: nasceu
+com as **92 policies** medidas em 2026-12-04 (82 tabelas) e cada etapa do lote
+remove as linhas que migrou. O gate reprova nos dois sentidos: policy nova fora da
+lista reprova a PR nomeando tabela, policy e dialeto, e linha da lista que sumiu do
+banco tambem reprova (a divida foi paga e a linha ficou). Dialeto novo dentro de
+policy ja listada reprova separadamente.
+
+Verificacoes:
+
+1. `node --test scripts/security/test-canonical-db-gates.test.mjs` ? 31 testes, 31 passando.
+2. Gate contra o projeto canonico `bwwbeyolnnzppeuhgkcd`: exit 0, `Policies com
+pertencimento inline allowlisted: 92`.
+3. Teste negativo: removida uma linha da allowlist, o gate reprovou com
+   `policy nova fora da allowlist: acoes_recomendadas|Empresa-based access
+(user_empresas)`; linha devolvida e gate verde de novo.
+4. `node scripts/security/listar-dialetos-inline.mjs` regenera a allowlist a partir
+   do catalogo e resolve a migration de origem das 92 policies (92/92 encontradas)
+   para apontar onde o texto vive hoje.
+
+A migracao das 92 policies para `empresa_acessivel(empresa_id)` fica nas etapas
+posteriores do lote; ate la a divida esta travada por nome.
+
+### 052 ? has_role e has_any_role passam a filtrar validade
+
+`supabase/migrations/20261204090000_has_role_filtra_validade.sql`.
+
+O corpo vivo das duas funcoes foi capturado por `pg_get_functiondef` (a versao em
+producao e uma terceira, com a guarda de escopo do chamador que nenhuma migration
+do repo continha) e reaplicado com as duas clausulas de
+`20260518170823:95-96` (`COALESCE(target_role.is_active, true) = true` e
+`expires_at IS NULL OR expires_at > now()`) em cada subconsulta de `target_role`.
+
+Impacto medido antes de aplicar: `user_roles` com 3 linhas, 0 com `is_active`
+falso e 0 vencidas, ou seja, nenhum acesso caiu. Depois de aplicar, a conferencia
+devolve `tem_is_active`, `tem_expires` e `tem_guarda_escopo` iguais a true nas
+duas funcoes. Reversao: reaplicar o corpo original (transcrito abaixo).
+
+```sql
+-- original de has_role (has_any_role idem, com _roles app_role[] e = ANY (_roles))
+    THEN EXISTS (
+      SELECT 1 FROM public.user_roles AS target_role
+      WHERE target_role.user_id = _user_id AND target_role.role = _role
+    )
+```
+
+### 053 ? SCIM desliga o papel, nao so o vinculo
+
+`supabase/functions/scim-server/index.ts` e `index.test.ts`.
+
+`desativarPapeisSemVinculo` desliga `user_roles.is_active` somente quando nao
+sobrou nenhum vinculo ativo em `user_empresas` (multi-empresa: sair da empresa A
+nao derruba o acesso na B). Chamado no DELETE e no PATCH/PUT quando o alvo fica
+inativo. `syncUserRole` agora tambem religa o papel (`is_active = true`) quando o
+IdP reativa o usuario, porque o upsert aditivo nao toca linha inativa e o papel
+ficaria desligado para sempre depois de um desligamento.
+
+Testes: 14 verdes em `deno test -A --no-config supabase/functions/scim-server/index.test.ts`
+(3 novos: DELETE sem outro vinculo derruba; DELETE com vinculo em outra empresa
+preserva; PATCH active=false derruba o papel).
+
+### 054 ? copilot-tributario prova o vinculo com a empresa
+
+`supabase/functions/copilot-tributario/index.ts`.
+
+O `empresa_id` do corpo deixou de ser confiado: quando vem preenchido, passa por
+`exigirVinculoEmpresa` e a funcao usa o valor validado que ela devolve (403
+`problem` quando o usuario nao tem vinculo). A leitura de `empresas` saiu do
+cliente `service_role` para o `userClient` e a RLS decide o que aparece no
+contexto. A consulta de `user_roles` ganhou `.eq('is_active', true)`, como em
+`copilot-global:200`. `deno check` limpo.
+
+### 055 - frontend_error_logs sem porta anonima
+
+`supabase/migrations/20261204180000_remove_anon_insert_frontend_error_logs.sql`.
+
+A policy `frontend_error_anon_insert` (`WITH CHECK (true)`) e o `GRANT INSERT`
+para `anon` removidos em producao. Policies permissivas somam em `OR`, entao
+enquanto a anonima existisse ela decidia sozinha: qualquer portador da chave
+publica da SPA gravava linhas ilimitadas. O caminho autenticado segue em
+`frontend_error_user_insert` (`uid() = user_id`) e o cliente nunca usou a porta
+anonima (`telemetria.ts` descarta a fila sem sessao). Conferido em producao:
+policy e grant ausentes depois do DDL.
+
+### 056 - purge_old_rows sem a sobrecarga fragil
+
+`supabase/migrations/20261204180100_drop_purge_old_rows_overload.sql`.
+
+`purge_old_rows(text, text, integer)` foi criada fora das migrations e faz
+`DELETE` sem lote e sem validar coluna temporal; com o mesmo nome da versao
+canonica, a resolucao por tipos podia cair nela. `grep` em `src/` e
+`supabase/functions/` nao encontra chamador com a assinatura de 3 argumentos.
+O tipo gerado em `src/integrations/supabase/types.ts` ficou com a variante
+canonica unica. Conferido em producao: `pg_proc` so tem a versao com
+`regclass`.
+
+### 057 e 058 - verify_jwt = false justificado nos 29 blocos
+
+`supabase/config.toml`.
+
+Cada um dos 29 blocos `verify_jwt = false` ganhou a linha
+`# verify_jwt=false: <motivo> - <guard>` imediatamente antes do header. O motivo
+sai do guard real lido no handler: `exigirInternaOuUsuario`,
+`exigirChamadaInterna` (com `x-cron-secret`), `exigirUsuario`, `exigirPapel`,
+`authorizeSharedSecret` (`x-ci-gate-secret`), `getClaims` com `sub`
+obrigatorio, HMAC de convite de contador, `timingSafeEqual` com `MCP_SECRET`,
+rate limit de pre-login (SSO e geolocalizacao de IP) e assinatura HMAC dos
+webhooks. Os blocos que ja tinham prosa justificando (`convidar-usuario`,
+`gerar-relatorio-anual`, `enviar-relatorios-tributarios-agendados`,
+`api-keys-manage`, `health`, `monitor-health`) ganharam a linha no formato para
+o gate conseguir cobrar. O total de `verify_jwt = false` continua 62.
+
+**Achado:** `get-vapid-key` nao tem guard nenhum no handler - devolve so a
+chave publica VAPID. Ficou registrado como justificativa explicita; nao foi
+ligado `verify_jwt` porque o front busca a chave antes de qualquer sessao.
+
+### 059 - gate de CI para verify_jwt sem justificativa
+
+`scripts/security/test-supabase-config.py` e `scripts/security/test_gates_shell.py`.
+
+`sem_justificativa()` le o `config.toml` linha a linha (o `tomllib` descarta
+comentarios) e reprova com exit 1 toda funcao com `verify_jwt = false` cujo
+bloco nao tenha `# verify_jwt=false:` antes da linha do `verify_jwt`. O
+comentario vale nas duas posicoes: antes do header ou dentro do bloco. Linha
+em branco separa o comentario do header seguinte, para um bloco nao herdar a
+justificativa do anterior; comentario de politica geral emendado ao header
+(`# verify_jwt=true ...`, `# false: ...`) nao conta como justificativa.
+
+Tres cenarios novos em `test_gates_shell.py`: comentario antes do header
+aprova, comentario dentro do bloco aprova, bloco sem comentario reprova com o
+nome da funcao. `python3 scripts/security/test-gates-shell.py` -> 41 testes OK.
+Prova de que morde: removida a justificativa de `bitrix24-webhook` em producao
+local, o gate reprovou apontando a funcao; restaurada, voltou a exit 0.
+
+### 060 - falha de auditoria de anomalias visivel no logger
+
+`src/hooks/useAnomaliasDetectadas.ts` e `src/hooks/useSincronizarAnomaliaBitrix.ts`.
+
+Os quatro `.catch(() => undefined)` (revisao APPROVE/REJECT, reabertura
+individual, reabertura em lote e sync Bitrix24) viraram
+`.catch((e) => logger.error('[auditoria] falha ao registrar ...', <id>, e))`.
+O caminho continua nao bloqueante: a mutation principal e o UPDATE em
+`anomalias_detectadas` nao mudam, e a decisao ja gravada nao se perde se o
+`log_audit` falhar. `useAuditLog.ts` e a RPC nao foram tocados.
+
+### 061 - reabertura em lote grava auditoria por anomalia
+
+`src/hooks/useAnomaliasDetectadas.ts`.
+
+`recordId: reabertas.map((r) => r.id).join(',')` virava texto no parametro
+`p_record_id uuid` e toda reabertura com mais de um item falhava no cast - o
+erro caia no catch vazio e nada ia para `audit_logs`. Agora cada anomalia
+reaberta gera sua propria entrada (`Promise.allSettled` para nao serializar
+round-trips), no mesmo formato de `REOPEN_BATCH (<reabertas>/<pedidas>)`.
+Nenhum DDL: a assinatura de `log_audit` continua a mesma.
+
+**Evidencia:** `src/hooks/__tests__/useAnomaliasDetectadas.auditoria.test.tsx`
+
+- 2 testes: falha do log nao bloqueia a reabertura e aparece no logger; lote de
+  2 ids gera 2 chamadas com `recordId` uuid distintos e nenhum `,`. Revertendo o
+  hook, os 2 testes falham; com a correcao, passam.
+
+### 062 a 069 - integracoes com credencial por empresa
+
+`supabase/functions/_shared/empresa-usuario.ts`, `bling-proxy`, `bitrix24-sync`,
+`bling-webhook` e `webhook-retry-worker`.
+
+**062:** `resolverEmpresaDoUsuario` saiu de dentro do `bitrix24-sync` para
+`_shared/empresa-usuario.ts` com o corpo identico (user_empresas, ativo=true,
+is_default primeiro). As tres chamadas do bitrix24-sync passam pelo import; nao
+sobrou declaracao local. 4 testes em `_shared/empresa-usuario_test.ts`.
+
+**063/064/065:** o `bling-proxy` nunca mencionava empresa. O callback OAuth
+fazia `delete().neq('id', uuid-zero)` - apagava a credencial de todo mundo -
+e inseria sem `empresa_id` (NOT NULL), entao o INSERT estourava 23502 depois do
+delete. Agora: a empresa do chamador e resolvida antes de qualquer escrita (sem
+vinculo: 403, nada e apagado); a resposta do Bling e validada antes de calcular
+data (sem `expires_in`: 502); a gravacao e um `upsert(..., { onConflict:
+'empresa_id' })` apoiado em `bling_tokens_empresa_id_key`. `getValidAccessToken`
+recebe a empresa, filtra por ela e usa `maybeSingle`; sem credencial da empresa
+o erro e 401 "nao configurado para esta empresa". `handleTokenRevocation` so
+le e revoga a credencial da empresa do chamador.
+
+**066:** `getValidToken` do `bitrix24-sync` filtra por `empresa_id` e o token
+renovado nasce com empresa. O fallback para `BITRIX24_ACCESS_TOKEN` do env foi
+removido: sem credencial da empresa, a acao falha com "Bitrix24 nao conectado
+para esta empresa". O segredo continua no painel - removê-lo e decisao do dono.
+
+**067/068:** os 10 INSERTs em `alertas` do `bling-webhook` rodavam com
+service_role, sem `user_id` nem `empresa_id` e sem ler `error`: o INSERT violava
+23502, o evento era marcado como sucesso e o aviso do Bling se perdia com 200.
+O helper `bling-webhook/alertas.ts` resolve o destino (dono admin/financeiro da
+empresa conectada, caindo para o admin global como o monitor-health) e grava
+com `user_id`/`empresa_id`, lancando `RetryableError` no primeiro erro. Os 10
+pontos passaram a chamar `criarAlertaBling` preservando campos e comentarios.
+
+**069:** source sem handler de replay deixa de ir ao DLQ no primeiro ciclo:
+`markFailure(..., true)` devolve o evento ao backoff do banco, com log de erro
+e contador `semHandler` proprio no JSON de resposta.
+
+**Evidencia:** `deno test` de `_shared/empresa-usuario_test.ts`,
+`bling-proxy/` (6), `bitrix24-sync/` (5), `bling-webhook/` (15) e
+`webhook-retry-worker/` (7) verdes; `bash scripts/ci/deno-check-functions.sh`
+sai 0; `deno lint` sem findings nos arquivos novos.
+
+### 070-077 · Replay dos webhooks, exportação do Bitrix em lote e credencial morta
+
+`webhook-retry-worker` passou a reenviar também `bling`, `bitrix24` e `whatsapp` (antes só `asaas`),
+autenticando com `x-webhook-token` obtido por `resolveSecret`. `exportPaymentStatus` filtra por
+`empresa_id`, lê só o que falta (`bitrix_exportado_em is null`) em lotes de 200 e grava a marca depois do
+sucesso; o limite `QUERY_LIMIT_EXCEEDED` do Bitrix virou backoff (`withRetry` 3x, 1s→8s) e, se persistir,
+`parcial` com o `restante` no retorno. Os refreshes de Bling e Bitrix24 deixaram de devolver credencial
+morta: 4xx ≠ 429 marca `invalidado_em`/`invalidado_motivo`, cria alerta para quem reconecta e responde
+401 (`bling-proxy`) ou "Bitrix24 desconectado" (`bitrix24-sync`); 5xx/429/rede virou 503 e não marca nada.
+O resolvedor de alerta subiu para `_shared/alertas-integracao.ts` e `bling-webhook/alertas.ts` virou
+reexport.
+
+Migrations `20261204200000_marca_exportacao_bitrix_contas_receber.sql` (072) e
+`20261204201000_invalidacao_credenciais_bling_bitrix.sql` (075) entram junto, mas **o DDL ainda não foi
+aplicado em produção** (exige aprovação do dono).
+
+```
+$ deno test --no-config ... supabase/functions/webhook-retry-worker/
+ok | 12 passed | 0 failed
+$ deno test --no-config ... supabase/functions/bitrix24-sync/
+ok | 14 passed | 0 failed
+$ deno test --no-config ... supabase/functions/bling-proxy/
+ok | 9 passed | 0 failed
+```
+
+### 082 · Ponto cego com credencial dedicada sai vermelho
+
+O `exit 0` de "só ponto cego" era incondicional. Com `SETTINGS_GUARD_TOKEN` (081) ausente, a falta de
+escopo continua não sendo regressão — verde com `::warning::`. Com o PAT dedicado presente, ponto cego só
+pode ser PAT expirado/revogado: o guard agora imprime `::error::Ponto cego com credencial administrativa
+dedicada (...)` e sai 1, em vez de repetir o falso OK por outro motivo.
+
+`scripts/ci/github-settings-guard.mjs` (bloco final). Testes novos em `github-settings-guard.unit.mjs`:
+PAT presente + 403 → exit 1 e log cita o secret; fallback + 403 → exit 0 com aviso.
+
+```
+$ node --test scripts/ci/github-settings-guard.unit.mjs
+ok | 68 passed | 0 failed
+```
+
+### 083 · quality-gate declara o environment Production
+
+O job `quality-gate` passou a declarar `environment: Production` antes de ler `secrets.PROD_DB_URL`. Sem
+isso o secret de repositório era injetável por qualquer workflow — inclusive um novo trazido numa PR. O
+secret ainda não foi movido (etapa 110): enquanto estiver no nível de repositório, o job continua
+resolvendo, e o environment já é o caminho de leitura. O environment não tem required reviewers (mesmo
+padrão do `supabase-linter.yml:50`), então PRs não ficam presas esperando aprovação.
+
+`actionlint .github/workflows/ci.yml` → sem achados.
+
+### 084 · post-merge-audit declara o environment Production-Ops
+
+O job que dispara stress real contra produção (a service_role ignora RLS e todo o isolamento por
+`empresa_id`) passou a declarar `environment: Production-Ops`, o mesmo gate de aprovação já usado por
+`prod-migrate.yml:86`, `functions-deploy.yml:147` e `supabase-admin-ops.yml:50`. Esse environment TEM
+`required_reviewers` (medido em 2026-12-04), então o job fica `pending` até a aprovação — aceitável porque
+só inicia com `vars.ENABLE_PRODUCTION_SIMULATION_AUDIT == 'true'`, isto é, numa janela autorizada. O
+opt-in continua sendo a variável: fora da janela o job nem entra na fila.
+A condição `if:`, a variável e o payload do curl ficaram intocados; os secrets seguem no nível de
+repositório até a etapa 110, então nada quebra.
+
+`actionlint .github/workflows/ci.yml` → sem achados.
+
+### 090–092 · Asaas: teste do hook de dinheiro, idempotência do Pix e teste do diálogo
+
+```
+$ bun run test:run src/hooks/__tests__/useAsaas.test.tsx
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+$ bun run test:run src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx
+ ✓ (a) retentativa após falha carrega a mesma idempotency_key
+ ✓ (b) nova intenção depois de um sucesso usa idempotency_key diferente
+ ✓ (c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id
+      Tests  3 passed (3)
+```
+
+Prova de que os testes travam o comportamento (mutação temporária, revertida):
+
+```
+# (090) 'transferir_pix' -> 'transferir_pix_x' em src/hooks/useAsaas.ts
+     × envia a action transferir_pix com o payload intacto e invalida asaas-transfers
+      Tests  1 failed | 7 passed (8)
+
+# (092) chave de volta para `pix_${Date.now()}_...` em TransferenciaPixDialog.tsx
+     × (a) retentativa após falha carrega a mesma idempotency_key
+      Tests  1 failed | 2 passed (3)
+```
+
+Correção da 091: `idempotencyKeyRef` gerado com `crypto.randomUUID()` na confirmação da
+intenção, **reusado** pela retentativa (confirmar de novo a mesma transferência não gera
+chave nova), zerado só no sucesso — o proxy deduplica por `(idempotency_key, empresa_id)`
+em `asaas_transfers`. O botão já ficava travado por `transferirPix.isPending`.
+
+### 093–095 · Acordo de parcelamento transacional e régua com empresa
+
+```
+$ bun run test:run src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx
+ ✓ grava a primeira parcela no dia informado, não no dia anterior
+ ✓ divide 100,00 em 3 parcelas inteiras com a sobra nas primeiras
+ ✓ aplica desconto e juros em centavos e fecha o total exato
+ ✓ manda empresa, contas e parcelas no payload da RPC, sem escritas soltas
+ ✓ falha da RPC não anuncia sucesso e mostra a mensagem de erro
+ ✓ resposta sem acordo_id é tratada como falha
+ ✓ no sucesso invalida acordos e contas a receber
+      Tests  7 passed (7)
+
+$ bun run test:run src/hooks/__tests__/useAcordosParcelamento.harness src/hooks/__tests__/useProcessarRegua.empresa.test.tsx
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+```
+
+Prova de que os testes travam o comportamento (mutação temporária, revertida):
+
+```
+# (094) vencimento voltando para `new Date('yyyy-MM-dd' + 'T00:00:00Z')`
+     × grava a primeira parcela no dia informado, não no dia anterior
+      Tests  1 failed | 6 passed (7)
+
+# (094) nome da RPC trocado para 'criar_acordo_parcelamentoX' no hook
+      Tests  5 failed | 2 passed (7)
+```
+
+O que muda no fluxo: `useAcordosParcelamento.criarAcordo` continua calculando centavos e
+datas no cliente (E-017/E-018, uma implementação só) e manda tudo para
+`public.criar_acordo_parcelamento(p_payload jsonb)`, que grava acordo + parcelas e tira as
+contas de `contas_receber` da régua **na mesma transação**. A função exige sessão, exige
+`empresa_acessivel(empresa_id)`, confere que toda conta do payload é daquela empresa e
+levanta exceção se algum `ROW_COUNT` não bater — falha fechada, nada fica pela metade.
+Antes eram três escritas soltas: a falha do meio deixava acordo sem parcelas ou contas
+ainda na cobrança automática (o 093 fez o erro aparecer; o 094 faz não acontecer).
+
+### 096 · Régua: o modo produção para de reportar sucesso falso
+
+```
+$ pg_get_functiondef(processar_regua_cobranca)   # antes
+    ELSE
+        result := jsonb_build_object('total_enfileirados', 0,
+            'message', 'Lógica de produção: disparos agendados.');
+```
+
+Nenhum INSERT/UPDATE no corpo; `fila_cobrancas` com 0 linhas. A tela mostrava
+"Régua processada! 0 cobranças enfileiradas.".
+
+```
+$ bun run test:run src/hooks/__tests__/useProcessarRegua.empresa.test.tsx
+ ✓ modo produção recusado pelo banco (0A000) informa onde a régua roda, sem "Erro"
+      Tests  4 passed (4)
+```
+
+Prova de que o teste trava o comportamento (mutação temporária, revertida):
+
+```
+# (096) guarda do erro trocada por `if (false as boolean)` em useReguaCobranca.ts
+     × modo produção recusado pelo banco (0A000) informa onde a régua roda, sem "Erro"
+      Tests  1 failed | 3 passed (4)
+```
+
+A migration reescreve a função com o corpo de produção **idêntico**, mudando só o `ELSE`
+para `RAISE EXCEPTION ... USING ERRCODE = '0A000'`, e guarda o corpo anterior no cabeçalho
+para rollback. Não foi aplicada em produção (regra 8): a PR fica aberta para o dono aplicar.
+
+### 097 · Conciliação manual: valor divergente deixa de quitar o título
+
+```
+$ bun run test:run src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx
+ ✓ depósito de 100 contra título de 1.000 não concilia e o botão fica bloqueado
+ ✓ diferença dentro da tolerância segue e leva o ajuste em centavos
+      Tests  4 passed (4)
+```
+
+Prova de que o teste trava o comportamento (mutação temporária, revertida):
+
+```
+# (097) guarda trocada por `if (false as boolean)` e `disabled` sem `!valorConfere`
+     × depósito de 100 contra título de 1.000 não concilia e o botão fica bloqueado
+      Tests  1 failed | 3 passed (4)
+```
+
+`isWithinPennyTolerance` deixou de ser seletor de ajuste (`? valorDiff : 0` zerava o ajuste
+e quitava o título pelo nominal) e passou a guardar a operação: com diferença acima de
+`TOLERANCIA_CENTAVOS` (0,5, a mesma do aceite automático, sem literal), o botão fica
+desabilitado com o motivo no `title` e o `handleConfirmar` recusa com toast mostrando os
+dois valores. Dentro da tolerância o ajuste em centavos é enviado como antes.
+
+### 098–099 · Conciliação com baixa parcial e gatilho que não ressuscita título
+
+Ensaiadas num Postgres 16 descartável (`initdb` + `pg_ctl` em `~/projetos/_tmp/copilot`), aplicando
+as quatro migrations da onda 2 numa base com tabelas mínimas e as funções auxiliares
+(`auth.uid()`, `empresa_acessivel`, `gerar_numero_acordo`) simuladas. Nada foi aplicado em produção.
+
+```
+--- 098 baixa parcial (transação 300 × título 1.000)
+ status  | valor | valor_recebido | data_recebimento
+---------+-------+----------------+------------------
+ parcial |  1000 |            300 |
+--- 098 acima do saldo (1.200 × 1.000)
+NOTICE:  OK recusou: transacao_acima_do_saldo      (título continua 'pendente')
+--- 098 caminho normal (1.000 × 1.000) e tolerância (1.000,30 × 1.000)
+ recebido | 1000 | t
+ recebido | 1000
+--- 099 soft delete da movimentação
+NOTICE:  OK 099: cancelado e em_acordo preservados
+--- 094 criar_acordo_parcelamento
+ {"parcelas": 3, "acordo_id": "...", "numero_acordo": "AC-2026-TESTE", "contas_em_acordo": 1}
+ parcelas = 3 · conta receber: status=em_acordo · observacoes="Em acordo: AC-2026-TESTE"
+--- 094 falha fechada com conta de outra empresa
+NOTICE:  OK recusou: permission denied for table acordos_parcelamento   (transação desfeita)
+--- 096 régua
+NOTICE:  OK 0A000: Execução manual da régua não disponível: ... agendamento diário ...
+ simulados = 2   (ramo de simulação intacto)
+```
+
+A 098 decide pela transação: dentro de 0,5 de tolerância quita como antes; transação **menor**
+que o saldo vira baixa parcial (`valor_recebido`/`valor_pago` somam o valor da transação, status
+`parcial`, sem data de quitação, título segue aberto para a régua cobrar o saldo); transação
+**maior** que o saldo é recusada com 22023 — receber mais do que o título deve é erro de
+operação, não baixa. `transacao_conciliada_id` só é gravado na quitação total.
+
+A 099 preserva `cancelado` (contas a pagar e a receber) e `em_acordo` (contas a receber) nos dois
+CASE do gatilho, inclusive valor e data — excluir/estornar movimentação de título cancelado
+deixou de devolvê-lo a 'pendente', onde a régua o cobraria.
+
 ## Desvios
 
 | Data       | Etapa | O que mudou                                                            | Motivo                                                                                                                                                                                                                                                                                                                                                                                                              | Autorizou                                         |

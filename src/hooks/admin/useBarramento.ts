@@ -127,7 +127,7 @@ export function useBarramentoFila(status: StatusEntrega | 'todos', limite = 100)
     queryKey: CHAVES_BARRAMENTO.fila(status),
     queryFn: async () => {
       const { data, error } = await supabase.rpc('eventos_painel_fila', {
-        p_status: status === 'todos' ? null : status,
+        p_status: status === 'todos' ? undefined : status,
         p_limite: Math.min(limite, TETO_LINHAS),
       });
       if (error) throw error;
