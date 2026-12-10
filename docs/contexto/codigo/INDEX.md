@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfd39e61fe914f3b02b1a59b894cc4eb28313ef9` (2026-12-10T14:53:14-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34ecd6b96bc875dbd869aa719009cbdb66460212` (2026-12-10T18:22:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3120), SQL (1312), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3120), SQL (1314), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5042 |
+| arquivos_total | 5044 |
 | arquivos_codigo | 3264 |
 | linhas_codigo | 566677 |
 | rotas | 134 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 338 |
-| migrations | 1225 |
+| migrations | 1226 |
 | cron_jobs | 36 |
-| testes | 920 |
+| testes | 921 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 245 |
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `34ecd6b` fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)
 - 2026-12-10 `cfd39e6` fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)
 - 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
 - 2026-12-10 `7cc3522` feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `b840784` feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)
 - 2026-12-09 `399830a` chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)
 - 2026-12-09 `bef7f3b` feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)
-- 2026-12-09 `181cdbf` fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

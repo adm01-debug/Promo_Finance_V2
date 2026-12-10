@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfd39e61fe914f3b02b1a59b894cc4eb28313ef9",
+  "commit": "34ecd6b96bc875dbd869aa719009cbdb66460212",
   "branch": "main",
-  "data_commit": "2026-12-10T14:53:14-03:00",
+  "data_commit": "2026-12-10T18:22:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "34ecd6b",
+    "data": "2026-12-10",
+    "assunto": "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)"
+   },
    {
     "sha": "cfd39e6",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "cfaef69",
     "data": "2026-12-09",
     "assunto": "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)"
-   },
-   {
-    "sha": "74fdca0",
-    "data": "2026-12-09",
-    "assunto": "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)"
    }
   ],
-  "arquivos_mudados_7d": 1034,
+  "arquivos_mudados_7d": 1035,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5042,
+  "arquivos_total": 5044,
   "arquivos_codigo": 3264,
   "linhas_codigo": 566677,
   "rotas": 134,
@@ -326,9 +326,9 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 338,
-  "migrations": 1225,
+  "migrations": 1226,
   "cron_jobs": 36,
-  "testes": 920,
+  "testes": 921,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 245

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)",
    "fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)",
    "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)",
    "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)",
-   "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
-   "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)"
+   "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

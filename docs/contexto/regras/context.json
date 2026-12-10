@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cfd39e61fe914f3b02b1a59b894cc4eb28313ef9",
+  "sha": "34ecd6b96bc875dbd869aa719009cbdb66460212",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 17:53 UTC",
-  "files_total": 5076,
-  "code_files": 4577,
-  "code_lines": 655873
+  "generated_at": "2026-12-10 21:24 UTC",
+  "files_total": 5078,
+  "code_files": 4579,
+  "code_lines": 656027
  },
  "version": "1.3.2",
- "facts_hash": "7282dc1f4931fbd6",
+ "facts_hash": "f67152246b24e7b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1685,
    ".tsx": 1434,
-   ".sql": 1312,
+   ".sql": 1314,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -48975,6 +48975,20 @@
     "raises": [],
     "tables": []
    },
+   "existe": {
+    "args": "p_nome text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT EXISTS ( SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prokind = 'f' AND p.proname = p_nome );",
+    "raises": [],
+    "tables": [
+     "pg_namespace",
+     "pg_proc"
+    ]
+   },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
     "returns": "jsonb",
@@ -57544,11 +57558,13 @@
    "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+   "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
    "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
+   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -82142,8 +82158,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1225,
-   "lines": 98496,
+   "files": 1226,
+   "lines": 98586,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82263,8 +82279,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 13,
-   "lines": 4360,
+   "files": 14,
+   "lines": 4424,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82280,6 +82296,7 @@
     "supabase/tests/test_harness_v2.js",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
+    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
     "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -189093,6 +189110,20 @@
     "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true);",
     "raises": [],
     "tables": []
+   },
+   "existe": {
+    "args": "p_nome text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT EXISTS ( SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prokind = 'f' AND p.proname = p_nome );",
+    "raises": [],
+    "tables": [
+     "pg_namespace",
+     "pg_proc"
+    ]
    },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
@@ -309711,6 +309742,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql": {
+   "path": "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
+   "lines": 90
+  },
   "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql": {
    "path": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
    "lines": 183,
@@ -309821,6 +309856,11 @@
     "Rejeição efetiva de dados inválidos (INSERT deve falhar)"
    ]
   },
+  "supabase/tests/sql/funcoes_superadas_removidas.test.sql": {
+   "path": "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+   "lines": 64,
+   "is_test": true
+  },
   "supabase/tests/sql/infra.test.sql": {
    "path": "supabase/tests/sql/infra.test.sql",
    "lines": 218,
@@ -309902,10 +309942,20 @@
   }
  },
  "git": {
-  "sha": "cfd39e61fe914f3b02b1a59b894cc4eb28313ef9",
+  "sha": "34ecd6b96bc875dbd869aa719009cbdb66460212",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "34ecd6b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)",
+    "files": [
+     "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
+     "supabase/tests/sql/funcoes_superadas_removidas.test.sql"
+    ]
+   },
    {
     "sha": "cfd39e6",
     "date": "2026-12-10",
@@ -310442,32 +310492,6 @@
      "src/routes/tributarioPages.ts",
      "src/routes/tributarioRoutes.tsx"
     ]
-   },
-   {
-    "sha": "6a237e2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)",
-    "files": [
-     "scripts/security/test-privilege-baseline.sql",
-     "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
-     "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-     "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
-     "src/hooks/financial/useRegrasDuplicidade.ts",
-     "src/lib/duplicidade/__tests__/bloqueios.test.ts",
-     "src/lib/duplicidade/__tests__/regras.test.ts",
-     "src/lib/duplicidade/bloqueios.ts",
-     "src/lib/duplicidade/regras.ts",
-     "src/lib/query-keys.ts",
-     "src/pages/bloqueios-duplicidade/BloqueiosTable.tsx",
-     "src/pages/bloqueios-duplicidade/DetailsDialog.tsx",
-     "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
-     "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
-     "src/pages/bloqueios-duplicidade/types.ts",
-     "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
-     "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -310536,8 +310560,12 @@
     2
    ],
    [
-    "scripts/security/test-privilege-baseline.sql",
-    2
+    "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+    1
    ],
    [
     "scripts/automation.config.json",
@@ -310545,10 +310573,6 @@
    ],
    [
     "scripts/security/test-functions-deploy-opcoes.mjs",
-    1
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     1
    ]
   ]
