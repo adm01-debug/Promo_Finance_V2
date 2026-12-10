@@ -194,7 +194,7 @@ export function ConformidadeTendenciaWidget({
                       fontSize: 12,
                       color: 'hsl(var(--popover-foreground))',
                     }}
-                    formatter={(v: number) => [`${Number(v).toFixed(1)}`, 'Score']}
+                    formatter={(v) => [`${Number(v).toFixed(1)}`, 'Score']}
                   />
                   <Area
                     type="monotone"

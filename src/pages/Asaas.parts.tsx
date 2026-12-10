@@ -175,8 +175,8 @@ export function PerformanceChart({
                   borderRadius: '8px',
                   color: 'var(--t0)',
                 }}
-                formatter={(v: number) => [formatCurrency(v), 'Volume']}
-                labelFormatter={(label) => `Status: ${statusConfig[label]?.label || label}`}
+                formatter={(v) => [formatCurrency(Number(v)), 'Volume']}
+                labelFormatter={(label) => `Status: ${statusConfig[String(label)]?.label || label}`}
               />
               <Bar dataKey="total_value" radius={[4, 4, 0, 0]} barSize={40}>
                 {(detailStats || []).map((entry: DetailStatEntry, index: number) => (

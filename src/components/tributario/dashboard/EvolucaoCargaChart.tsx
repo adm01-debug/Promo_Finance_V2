@@ -56,7 +56,7 @@ export function EvolucaoCargaChart({ serie, mediaIdeal }: Props) {
                 borderRadius: '8px',
                 fontSize: '12px',
               }}
-              formatter={(v: number) => formatCurrency(v)}
+              formatter={(v) => formatCurrency(Number(v))}
             />
             <Area
               type="monotone"

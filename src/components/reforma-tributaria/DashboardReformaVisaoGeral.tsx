@@ -54,7 +54,7 @@ export function DashboardReformaVisaoGeral({
                     tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                     tick={{ fontSize: 10 }}
                   />
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                   <Legend wrapperStyle={{ fontSize: '10px' }} />
                   <Area
                     type="monotone"
@@ -94,7 +94,7 @@ export function DashboardReformaVisaoGeral({
                     cx="50%"
                     cy="50%"
                     labelLine={false}
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                     outerRadius="70%"
                     dataKey="value"
                   >
@@ -102,7 +102,7 @@ export function DashboardReformaVisaoGeral({
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
