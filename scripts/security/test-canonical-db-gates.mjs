@@ -117,10 +117,7 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("estrategias_elisao", "estrategias_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("estrategias_elisao_catalogo", "estrategias_elisao_catalogo_select", "SELECT", "authenticated"),
   allowPolicy("faixas_simples_nacional", "faixas_simples_select_authenticated", "SELECT", "authenticated"),
-  // frontend_error_anon_insert nao existe mais: a migration
-  // 20260825230000_initplan_rls_e67.sql:401 reescreveu a policy como
-  // frontend_error_user_insert TO authenticated. A entrada antiga virava
-  // "ausentes" no gate e derrubava todo CI.
+  allowPolicy("frontend_error_logs", "frontend_error_anon_insert", "INSERT", "anon"),
   allowPolicy("integrity_alerts", "integrity_alerts_service_all", "ALL", "service_role"),
   allowPolicy("itens_lista_iss", "itens_iss_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("ncms", "ncms_select_authenticated", "SELECT", "authenticated"),
@@ -142,10 +139,9 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("catalogo_fundamentacao", "catalogo_fundamentacao_service_role_all", "ALL", "service_role"),
 ]);
 
-// Vazio de proposito: o ultimo grant anonimo de escrita era frontend_error_logs:INSERT,
-// revogado em producao (o grantee anon nao consta mais em role_table_grants). Manter a
-// entrada fazia o gate acusar "ausentes" e derrubar o CI inteiro.
-export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([]);
+export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([
+  Object.freeze({ tableName: "frontend_error_logs", grantee: "anon", privilegeType: "INSERT" }),
+]);
 
 const READ_ONLY_ENDPOINT = "https://api.supabase.com/v1/projects";
 
