@@ -18,9 +18,16 @@ async function mountWithRows(rows: ReturnType<typeof linha>[]) {
   return hook;
 }
 
+/** Simula a releitura pós-invalidação: o servidor é a fonte, o cliente não reescreve o cache. */
+function servidorResponde(rows: ReturnType<typeof linha>[]) {
+  mocks.supabase.selectResp.transacoes_bancarias = { data: rows, error: null };
+}
+
 describe('useConciliacaoPage — confirmação e conciliação manual', () => {
-  it('persiste conta a pagar e só então altera o estado local', async () => {
-    vi.mocked(mocks.mutations.confirmarConciliacao.mutateAsync).mockResolvedValue(undefined);
+  it('persiste conta a pagar e só então exibe o estado que o servidor gravou', async () => {
+    vi.mocked(mocks.mutations.confirmarConciliacao.mutateAsync).mockImplementation(async () => {
+      servidorResponde([linha('tx-a', 'despesa', true)]);
+    });
     const { result } = await mountWithRows([linha('tx-a', 'despesa')]);
     await act(async () => result.current.handleConfirmarMatch('tx-a', 'lanc-99', 'pagar'));
     expect(mocks.mutations.confirmarConciliacao.mutateAsync).toHaveBeenCalledWith({
@@ -28,14 +35,28 @@ describe('useConciliacaoPage — confirmação e conciliação manual', () => {
       contaPagarId: 'lanc-99',
       contaReceberId: undefined,
     });
-    expect(result.current.transacoes[0].conciliada).toBe(true);
+    // Etapa 163: a lista é relida do servidor (a invalidação de ['conciliacao'] da
+    // etapa 162 dispara o refetch); o cliente não reescreve o cache.
+    await waitFor(() => expect(result.current.transacoesQuery.isFetching).toBe(false));
+    const { data } = await result.current.transacoesQuery.refetch();
+    expect(data?.[0].conciliada).toBe(true);
+  });
+
+  it('etapa 163: o cliente NÃO reescreve a lista quando o servidor não confirmou na releitura', async () => {
+    // Servidor "grava" mas a releitura já traz o valor autoritativo (desconciliado por
+    // conciliação revertida em outra sessão). O cliente não pode maquiar com o que achou.
+    vi.mocked(mocks.mutations.confirmarConciliacao.mutateAsync).mockResolvedValue(undefined);
+    const { result } = await mountWithRows([linha('tx-a2', 'despesa')]);
+    await act(async () => result.current.handleConfirmarMatch('tx-a2', 'lanc-99', 'pagar'));
+    expect(result.current.transacoes[0].conciliada).toBe(false);
   });
 
   it('fluxo manual: o diálogo já persistiu — handleManualSuccess NÃO confirma de novo, só atualiza o estado', async () => {
     const { result } = await mountWithRows([linha('tx-b', 'receita')]);
     await act(async () => result.current.handleManualSuccess('tx-b', 'lanc-r', 'receber'));
     expect(mocks.mutations.confirmarConciliacao.mutateAsync).not.toHaveBeenCalled();
-    expect(result.current.transacoes[0].conciliada).toBe(true);
+    // Etapa 163: sem reescrita de cache — a lista exibida continua a do servidor.
+    expect(result.current.transacoes[0].conciliada).toBe(false);
   });
 
   it('preserva estado não conciliado após rejeição da mutation', async () => {
@@ -50,10 +71,15 @@ describe('useConciliacaoPage — confirmação e conciliação manual', () => {
 
 describe('useConciliacaoPage — desfazer e ignorar', () => {
   it('desfaz a conciliação somente depois da mutation bem-sucedida', async () => {
-    vi.mocked(mocks.mutations.desfazerConciliacao.mutateAsync).mockResolvedValue(undefined);
+    vi.mocked(mocks.mutations.desfazerConciliacao.mutateAsync).mockImplementation(async () => {
+      servidorResponde([linha('tx-c', 'receita', false, 40)]);
+    });
     const { result } = await mountWithRows([linha('tx-c', 'receita', true, 40)]);
     await act(async () => result.current.handleDesfazerConciliacao('tx-c'));
-    await waitFor(() => expect(result.current.transacoes[0].conciliada).toBe(false));
+    expect(mocks.mutations.desfazerConciliacao.mutateAsync).toHaveBeenCalledWith('tx-c');
+    // Etapa 163: o cliente não reescreve o cache; a releitura (etapa 162) traz o estado.
+    const { data } = await result.current.transacoesQuery.refetch();
+    expect(data?.[0].conciliada).toBe(false);
   });
 
   it('preserva conciliação se o desfazer falhar', async () => {

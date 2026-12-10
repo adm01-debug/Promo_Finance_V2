@@ -1,3 +1,4 @@
+Deno.env.set('RATE_LIMIT_DESLIGADO', '1'); // contador injetado como fake nos testes de contrato
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { create } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import {
@@ -44,11 +45,20 @@ async function cenario(
           revoked_at: null,
         },
       ],
-      empresas: [{ id: EMPRESA, razao_social: 'Empresa Teste Ltda', cnpj: '00000000000191' }],
+      empresas: [
+        {
+          id: EMPRESA,
+          razao_social: 'Empresa Teste Ltda',
+          cnpj: '00000000000191',
+        },
+      ],
     },
   });
   return {
-    handler: createHandler({ supabase: () => banco.client, env: fakeEnv(env).get }),
+    handler: createHandler({
+      supabase: () => banco.client,
+      env: fakeEnv(env).get,
+    }),
     banco,
   };
 }
@@ -104,7 +114,11 @@ Deno.test('validar-token-contador: com a chave dedicada, a service role não val
 
 Deno.test('validar-token-contador: papel diferente de contador_readonly é 403', async () => {
   const { handler } = await cenario();
-  const outro = await jwt({ role: 'admin', sub: TOKEN_CRU, empresa_id: EMPRESA });
+  const outro = await jwt({
+    role: 'admin',
+    sub: TOKEN_CRU,
+    empresa_id: EMPRESA,
+  });
   assertEquals((await invoke(handler, { body: { token: outro } })).status, 403);
 });
 
@@ -121,3 +135,26 @@ Deno.test('validar-token-contador: convite revogado é 403', async () => {
   banco.tabelas.convites_contador[0].revoked_at = '2026-01-01T00:00:00Z';
   assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 403);
 });
+
+Deno.test(
+  'validar-token-contador: sem a chave dedicada só resta SUPABASE_JWT_SECRET (etapa 175)',
+  async () => {
+    const { handler } = await cenario({
+      SUPABASE_JWT_SECRET: SEGREDO,
+      SUPABASE_SERVICE_ROLE_KEY: 'sr',
+    });
+    // legado datado continua válido até o último convite pendente expirar
+    assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 200);
+  }
+);
+
+Deno.test(
+  'validar-token-contador: SERVICE_ROLE_KEY sozinha não valida convite (etapa 175)',
+  async () => {
+    const { handler, banco } = await cenario({
+      SUPABASE_SERVICE_ROLE_KEY: SEGREDO,
+    });
+    assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 401);
+    assertEquals(banco.chamadas, []);
+  }
+);

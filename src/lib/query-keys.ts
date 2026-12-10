@@ -66,6 +66,33 @@ export const queryKeys = {
     list: (empresaId?: EscopoChave) => ['regras-roteamento', 'list', escopo(empresaId)] as const,
   },
 
+  riskRules: {
+    all: () => ['risk-rules'] as const,
+    /** Regras de risco da empresa (`risk_rules`, aba Risco em Configurações). */
+    list: (empresaId?: EscopoChave) => ['risk-rules', 'list', escopo(empresaId)] as const,
+  },
+
+  regrasDuplicidade: {
+    all: () => ['regras-duplicidade'] as const,
+    /** Regras de bloqueio de duplicidade da empresa (`regras_duplicidade`, aba Anti-Duplicidade). */
+    list: (empresaId?: EscopoChave) => ['regras-duplicidade', 'list', escopo(empresaId)] as const,
+    /** Configuração antiga ativa (`configuracoes_duplicidade`), fallback do banco. */
+    configuracao: (empresaId?: EscopoChave) =>
+      ['regras-duplicidade', 'configuracao', escopo(empresaId)] as const,
+  },
+
+  benchmarksSetoriais: {
+    all: () => ['benchmarks-setoriais'] as const,
+    /** Catálogo global `benchmarks_setoriais` (aba em Catálogos Fiscais). */
+    list: () => ['benchmarks-setoriais', 'list'] as const,
+  },
+
+  beneficiosFiscais: {
+    all: () => ['beneficios-fiscais'] as const,
+    /** Catálogo global `beneficios_fiscais` (aba em Catálogos Fiscais). */
+    list: () => ['beneficios-fiscais', 'list'] as const,
+  },
+
   contasPagar: {
     all: () => ['contas-pagar'] as const,
     agregado: (empresaId?: EscopoChave) => ['contas-pagar', escopo(empresaId)] as const,

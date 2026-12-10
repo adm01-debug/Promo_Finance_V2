@@ -1,7 +1,7 @@
 {
   "version": 1,
   "manager": "bun",
-  "tsconfigs": ["tsconfig.app.json", "tsconfig.node.json"],
+  "tsconfigs": ["tsconfig.json"],
   "gates": [
     {
       "name": "lint",
@@ -9,12 +9,7 @@
     },
     {
       "name": "types",
-      "command": [
-        "node",
-        "scripts/maintenance/typecheck.mjs",
-        "tsconfig.app.json",
-        "tsconfig.node.json"
-      ]
+      "command": ["node", "scripts/maintenance/typecheck.mjs", "tsconfig.json"]
     },
     {
       "name": "test",

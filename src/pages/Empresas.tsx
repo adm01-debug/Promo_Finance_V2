@@ -17,7 +17,13 @@ import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useContasBancarias, useContasReceber, useContasPagar } from '@/hooks/useFinancialData';
-import { useAllEmpresas, useExcluirEmpresa, useReativarEmpresa } from '@/hooks/useEmpresas';
+import {
+  useAllEmpresas,
+  useDefinirEmpresaPadrao,
+  useExcluirEmpresa,
+  useReativarEmpresa,
+} from '@/hooks/useEmpresas';
+import { useAuth } from '@/hooks/useAuth';
 import type { Empresa } from '@/hooks/useEmpresas';
 import { EmpresaForm } from '@/components/empresas/EmpresaForm';
 import { EmpresaCardView } from '@/components/empresas/EmpresaCardView';
@@ -43,6 +49,12 @@ export default function Empresas() {
   const contasPagar = contasPagarAgregado?.rows ?? [];
   const excluirEmpresa = useExcluirEmpresa();
   const reativarEmpresa = useReativarEmpresa();
+  const definirPadrao = useDefinirEmpresaPadrao();
+  // definir_empresa_padrao exige administrador global no banco; o front só oferece a ação a ele.
+  const { isAdminGlobal } = useAuth();
+  const onDefinirPadrao = isAdminGlobal
+    ? (empresa: Empresa) => definirPadrao.mutate(empresa.id)
+    : undefined;
 
   const [searchTerm, setSearchTerm] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -401,6 +413,7 @@ export default function Empresas() {
             setSelectedEmpresa={setSelectedEmpresa}
             onEdit={(e) => handleOpenDialog(e)}
             onToggleAtivo={handleToggleAtivo}
+            onDefinirPadrao={onDefinirPadrao}
             onAdd={() => handleOpenDialog()}
             copyToClipboard={copyToClipboard}
             formatCNPJ={formatCNPJ}
@@ -419,6 +432,7 @@ export default function Empresas() {
           setSelectedEmpresa={setSelectedEmpresa}
           handleOpenDialog={handleOpenDialog}
           handleToggleAtivo={handleToggleAtivo}
+          onDefinirPadrao={onDefinirPadrao}
         />
       )}
 

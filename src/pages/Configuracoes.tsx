@@ -15,8 +15,10 @@ import {
   FileText,
   Brain,
   Route,
+  Gauge,
 } from 'lucide-react';
 import { RegrasRoteamentoTab } from '@/components/configuracoes/RegrasRoteamentoTab';
+import { RegrasRiscoTab } from '@/components/configuracoes/RegrasRiscoTab';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
 import { CronJobsPanel } from '@/components/configuracoes/CronJobsPanel';
@@ -27,7 +29,7 @@ import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { GestaoContratos } from '@/components/contratos/GestaoContratos';
 import { AssinaturaDigital } from '@/components/documentos/AssinaturaDigital';
 import { ComprovanteOCR } from '@/components/comprovantes/ComprovanteOCR';
-import { BiometricSettings } from '@/components/configuracoes/BiometricSettings';
+import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { ConfiguracaoConciliacaoPanel } from '@/components/conciliacao/ConfiguracaoConciliacaoPanel';
 import { RegrasConciliacaoPanel } from '@/components/conciliacao/RegrasConciliacaoPanel';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -41,6 +43,7 @@ import { useToast } from '@/hooks/use-toast';
 import { usePreferenciasSistema } from '@/hooks/usePreferenciasSistema';
 import { SistemaTab } from '@/components/configuracoes/SistemaTab';
 import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { RegrasDuplicidadeTab } from '@/components/configuracoes/RegrasDuplicidadeTab';
 import { NotificacoesPreferencias } from '@/components/configuracoes/NotificacoesPreferencias';
 import { ShieldAlert } from 'lucide-react';
@@ -62,6 +65,7 @@ const CONFIG_TABS = [
   'sistema',
   'automacao-compras',
   'roteamento',
+  'risco',
 ] as const;
 
 export default function Configuracoes() {
@@ -176,6 +180,10 @@ export default function Configuracoes() {
           <TabsTrigger value="roteamento" className="gap-2 text-primary font-bold">
             <Route className="h-4 w-4" />
             <span className="hidden sm:inline">Roteamento</span>
+          </TabsTrigger>
+          <TabsTrigger value="risco" className="gap-2">
+            <Gauge className="h-4 w-4" />
+            <span className="hidden sm:inline">Risco</span>
           </TabsTrigger>
         </TabsList>
 
@@ -297,7 +305,10 @@ export default function Configuracoes() {
 
         {/* Régua de Cobrança */}
         <TabsContent value="regua">
-          <ReguaCobrancaConfig secao="regua" />
+          <div className="space-y-6">
+            <ReguaCobrancaConfig secao="regua" />
+            <ReguaEtapasEditor />
+          </div>
         </TabsContent>
 
         {/* Templates de Mensagem */}
@@ -358,7 +369,7 @@ export default function Configuracoes() {
         <TabsContent value="seguranca">
           <div className="space-y-6">
             <SecurityStatusBanner />
-            <BiometricSettings />
+            <WebAuthnManager />
             <SecuritySettings />
           </div>
         </TabsContent>
@@ -386,6 +397,10 @@ export default function Configuracoes() {
         {/* Roteamento Multi-CNPJ */}
         <TabsContent value="roteamento">
           <RegrasRoteamentoTab />
+        </TabsContent>
+        {/* Regras de risco (risk_rules) */}
+        <TabsContent value="risco">
+          <RegrasRiscoTab />
         </TabsContent>
       </Tabs>
     </div>

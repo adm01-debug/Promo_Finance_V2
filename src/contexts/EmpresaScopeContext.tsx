@@ -188,7 +188,7 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
       const atual = vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa;
       navigateWithUnsavedGuard(
         aplicar,
-        textoTrocaEmpresa(atual?.nome_fantasia || atual?.razao_social)
+        textoTrocaEmpresa(atual?.nome_fantasia || atual?.razao_social || undefined)
       );
     },
     [currentEmpresaId, vinculos]

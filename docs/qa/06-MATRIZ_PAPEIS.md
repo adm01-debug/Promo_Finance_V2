@@ -443,15 +443,54 @@ Colunas: tabela, comando da policy e os papeis que ela aceita. Ordenada por tabe
 | `webhooks_log` | INSERT | admin | `webhooks_log_admin_insert` |
 | `whatsapp_conversas` | ALL | admin | `Empresa-based access` |
 
-## O que ainda nao esta decidido (etapa 016)
+## Decisao (etapa 016) - o vocabulario em portugues vence
 
-Esta matriz nao escolhe o vocabulario canonico. Tres perguntas ficam abertas para o dono do negocio:
+**Decidido e registrado em 2026-12-13.** O mapeamento e 1:1 de **pessoas**: as
+duas grafias descrevem o mesmo cargo, entao ninguem ganha nem perde acesso; o
+que muda e o nome que as policies passam a usar.
 
-1. **`manager` e `financeiro` sao a mesma pessoa?** Hoje `manager` apaga nota fiscal e ve telemetria; `financeiro` gerencia cliente e nota, mas nao apaga nem ve telemetria.
-2. **`operator` e `operacional` sao a mesma pessoa?** As policies de `alert_configurations`, `alerts` e `risk_rules` tratam os dois como diferentes; as de `clientes`, `fornecedores` e `notas_fiscais` so usam `operacional`.
-3. **`viewer` e `visualizador` sao a mesma pessoa?** Cada um enxerga um conjunto diferente de tabelas (ver tabela completa).
+| Rotulo aposentado | Rotulo canonico | Por que |
+| ----------------- | --------------- | ------- |
+| `manager` | `financeiro` | 41 mencoes em 20 tabelas x 103 mencoes em 57 tabelas: o nome em portugues e o que o resto do sistema ja usa, e nenhuma linha de `user_empresas`/`user_roles` carrega `manager` |
+| `operator` | `operacional` | mesma logica (13 x 15 mencoes); `operacional` ja e o rotulo das policies de `clientes`, `fornecedores` e `notas_fiscais` |
+| `viewer` | `visualizador` | 3 x 2 mencoes; `visualizador` e o `DEFAULT` literal de `user_roles.role` |
+| `admin` | fica | unico com 360 mencoes; nao tem sinonimo |
+| `contador` | fica | **nao e duplicata**: e o papel do escritorio de contabilidade (terceiro), so aparece em `asaas_config` e `regras_contabilizacao_automatica` |
 
-`admin` e `contador` nao tem par: `admin` e o unico com 360 mencoes; `contador` so aparece em `asaas_config` e `regras_contabilizacao_automatica`, que e o papel do escritorio de contabilidade (terceiro).
+### O que a decisao NAO muda
+
+- **Quem acessa o que.** O mapa e 1:1 de pessoas; as tres perguntas desta secao
+  ("manager e financeiro sao a mesma pessoa?") ficam respondidas **sim**, e por
+  isso `manager` apaga nota fiscal exatamente como antes - so passa a se chamar
+  `financeiro` na policy.
+- **Nada de `empresa_id`.** Os predicados de tenant (`empresa_acessivel`,
+  `empresa_membro_ativo`, `private.empresa_da_entidade_financeira`) ficam byte a
+  byte iguais; o isolamento por empresa e das etapas 003-013.
+
+### Como a decisao ja esta aplicada em codigo
+
+- **Policies (etapas 017-021)**: `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`
+  troca o literal do papel em 17 tabelas com `ALTER POLICY` (preserva nome,
+  `PERMISSIVE`/`RESTRICTIVE`, `roles` e ordem) e aborta se sobrar rotulo antigo;
+  `supabase/migrations/20261213140000_policies_vocabulario_unico_lote2.sql`
+  fecha as 10 policies restantes em `alert_configurations`, `alerts`,
+  `risk_rules` e `notas_fiscais`.
+- **Codigo novo (etapa 024)**: `scripts/ci/check-papel-vocabulario.mjs` reprova
+  PR que introduza rotulo aposentado em `src/**` ou em migration nova
+  (`APOSENTADOS` no topo do arquivo), e roda no `ci.yml`.
+- **Medicao em producao (2026-12-13)**: 42 policies em 20 tabelas ainda citavam
+  os rotulos antigos - a lista completa, com o texto de cada uma, esta na
+  captura pre-migration (ledger 243). Depois das duas migrations acima, a
+  conferencia da etapa 021 devolve zero.
+
+### O que fica para a etapa 022 (DDL destrutiva)
+
+`user_empresas.role` e `user_roles.role` sao do tipo `app_role`. Medido em
+producao: **`admin` 2 + 2 e `visualizador` 1 + 1** - nenhuma linha usa
+`manager`, `operator` ou `viewer`, entao a conversao de dados e no-op e a
+aposentadoria do enum nao move ninguem. Ainda assim e `ALTER TYPE` (recriar tipo,
+recriar `has_role`/`has_any_role`, travar as tabelas), por isso tem janela
+propria e aprovacao do dono (regra 8).
 
 ## Evidencia da medicao
 

@@ -7,6 +7,12 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+import {
+  montarAtualizacaoErro,
+  montarAtualizacaoSucesso,
+  montarRegistroInicial,
+} from './payload.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -79,7 +85,7 @@ serve(
             arquivo_base64: z.string().optional(),
             arquivo_tipo: z.string().optional(),
             arquivo_nome: z.string().optional(),
-            empresa_id: z.string().uuid().optional(),
+            empresa_id: z.string().uuid(),
           })
           .refine((d) => !!(d.arquivo_base64 || d.arquivo_url), {
             message: 'arquivo_base64 ou arquivo_url é obrigatório',
@@ -91,14 +97,7 @@ serve(
         // Cria registro inicial em status processando
         const { data: registro, error: errReg } = await supabase
           .from('notas_fiscais_ocr')
-          .insert({
-            empresa_id: empresa_id ?? null,
-            arquivo_url: arquivo_url ?? `inline:${arquivo_nome ?? 'nf'}`,
-            arquivo_nome,
-            arquivo_tipo,
-            status: 'processando',
-            criado_por: user.id,
-          })
+          .insert(montarRegistroInicial({ empresa_id, arquivo_url, arquivo_nome }))
           .select('id')
           .single();
         if (errReg) throw errReg;
@@ -107,35 +106,40 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
-        const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
-              },
-              {
-                role: 'user',
-                content: [
-                  { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                  { type: 'image_url', image_url: { url: imageUrl } },
-                ],
-              },
-            ],
-            tools: [TOOL_DEF],
-            tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
-          }),
-        });
+        // O timeout evita que um upstream travado segure o worker da edge até
+        // o limite da plataforma — o registro fica preso em 'processando'.
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout(
+          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-2.5-flash',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
+                },
+                {
+                  role: 'user',
+                  content: [
+                    { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
+                    { type: 'image_url', image_url: { url: imageUrl } },
+                  ],
+                },
+              ],
+              tools: [TOOL_DEF],
+              tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
-          const errTxt = await aiResp.text();
+          const errTxt = aiRespText;
           const status = aiResp.status === 429 ? 429 : aiResp.status === 402 ? 402 : 500;
           const msg =
             aiResp.status === 429
@@ -145,7 +149,7 @@ serve(
                 : 'Erro AI';
           await supabase
             .from('notas_fiscais_ocr')
-            .update({ status: 'erro', mensagem_erro: `${msg}: ${errTxt}` })
+            .update(montarAtualizacaoErro(`${msg}: ${errTxt}`))
             .eq('id', registro.id);
           return problem(
             req,
@@ -157,7 +161,7 @@ serve(
           );
         }
 
-        const aiData = await aiResp.json();
+        const aiData = JSON.parse(aiRespText);
         const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
         if (!toolCall) throw new Error('IA não retornou tool call');
 
@@ -165,10 +169,7 @@ serve(
 
         await supabase
           .from('notas_fiscais_ocr')
-          .update({
-            status: 'sucesso',
-            dados_extraidos: dadosExtraidos,
-          })
+          .update(montarAtualizacaoSucesso(dadosExtraidos))
           .eq('id', registro.id);
 
         return new Response(

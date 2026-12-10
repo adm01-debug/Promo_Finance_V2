@@ -109,6 +109,8 @@ Deno.serve(
       try {
         const decRes = await fetch(`${supabaseUrl}/functions/v1/decidir-regime`, {
           method: 'POST',
+          // Etapa 183: decidir-regime mudo prendia o relatorio ate o limite da edge.
+          signal: AbortSignal.timeout(15_000),
           headers: {
             Authorization: authHeader,
             'Content-Type': 'application/json',

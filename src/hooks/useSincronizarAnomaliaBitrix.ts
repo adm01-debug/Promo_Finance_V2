@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 import { useLogAudit } from './useAuditLog';
 
 export type EventoBitrix = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
@@ -49,7 +50,9 @@ export function useSincronizarAnomaliaBitrix() {
             recordId: anomaliaId,
             details: `BITRIX24_SYNC: evento=${evento} task=${result.taskId} action=${result.action}`,
           })
-          .catch(() => undefined);
+          .catch((e) =>
+            logger.error('[auditoria] falha ao registrar sincronização Bitrix24', anomaliaId, e)
+          );
       }
 
       return result;

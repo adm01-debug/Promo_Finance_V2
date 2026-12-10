@@ -222,10 +222,22 @@ export function BenchmarkingConcorrentes() {
                       {item.descricao}
                     </p>
                     <div className="flex items-center gap-3 pt-2">
-                      <Button variant="ghost" size="sm" className="h-8 text-xs gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 text-xs gap-2"
+                        disabled
+                        title="A ficha técnica detalhada deste concorrente ainda não foi cadastrada."
+                      >
                         <Lightbulb className="h-3.5 w-3.5" /> Ver specs técnicas
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-8 text-xs gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 text-xs gap-2"
+                        disabled
+                        title="A referência pública deste concorrente ainda não foi cadastrada."
+                      >
                         <ExternalLink className="h-3.5 w-3.5" /> Referência Concorrente
                       </Button>
                     </div>

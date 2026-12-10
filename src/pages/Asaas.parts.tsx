@@ -175,8 +175,8 @@ export function PerformanceChart({
                   borderRadius: '8px',
                   color: 'var(--t0)',
                 }}
-                formatter={(v: number) => [formatCurrency(v), 'Volume']}
-                labelFormatter={(label) => `Status: ${statusConfig[label]?.label || label}`}
+                formatter={(v) => [formatCurrency(Number(v)), 'Volume']}
+                labelFormatter={(label) => `Status: ${statusConfig[String(label)]?.label || label}`}
               />
               <Bar dataKey="total_value" radius={[4, 4, 0, 0]} barSize={40}>
                 {(detailStats || []).map((entry: DetailStatEntry, index: number) => (
@@ -265,11 +265,13 @@ export function AuditTrailDialog({
   onClose,
   paymentId,
   logs,
+  isLoading = false,
 }: {
   isOpen: boolean;
   onClose: () => void;
   paymentId: string | null;
   logs: AuditTrailLog[];
+  isLoading?: boolean;
 }) {
   const filtered = logs.filter((a) => a.payment_id === paymentId);
   return (
@@ -299,7 +301,7 @@ export function AuditTrailDialog({
           ))}
           {filtered.length === 0 && (
             <p className="text-sm text-center text-muted-foreground py-4">
-              Nenhum evento registrado ainda.
+              {isLoading ? 'Carregando...' : 'Nenhum evento registrado ainda.'}
             </p>
           )}
         </div>

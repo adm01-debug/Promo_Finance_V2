@@ -71,6 +71,9 @@ export const EXCECOES = new Set([
   'anomalia_detection_runs.finished_at',
   'anomalia_detection_runs.current_step',
   'anomalia_detection_runs.step_index',
+  // 20261204201000_invalidacao_credenciais_bling_bitrix.sql
+  'bitrix_oauth_tokens.invalidado_em',
+  'bitrix_oauth_tokens.invalidado_motivo',
 ]);
 
 /** Agregados do PostgREST: não são coluna. */

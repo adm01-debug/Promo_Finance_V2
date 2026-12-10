@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { Metric } from 'web-vitals';
 
-const insert = vi.fn(async () => ({ error: null }));
+const insert = vi.fn(async (_rows: Record<string, unknown>[]) => ({ error: null }));
 const from = vi.fn(() => ({ insert }));
 const getUser = vi.fn(async () => ({ data: { user: { id: 'user-1' } } }));
 const onAuthStateChange = vi.fn();
@@ -320,7 +320,7 @@ describe('initTelemetry', () => {
   it('envia as métricas de Web Vitals na tabela de performance', async () => {
     const mod = await carregar();
     mod.initTelemetry();
-    const reportMetric = vitals.onLCP.mock.calls[0][0] as (m: Metric) => void;
+    const reportMetric = vitals.onLCP.mock.calls[0]?.[0] as (m: Metric) => void;
     reportMetric(metrica({ name: 'LCP', value: 2500, rating: 'needs-improvement' }));
     reportMetric(metrica({ name: 'CLS', value: 0.05, navigationType: undefined }));
     await vi.advanceTimersByTimeAsync(2000);
@@ -339,7 +339,7 @@ describe('initTelemetry', () => {
   it('limita a fila de métricas a 50', async () => {
     const mod = await carregar();
     mod.initTelemetry();
-    const reportMetric = vitals.onLCP.mock.calls[0][0] as (m: Metric) => void;
+    const reportMetric = vitals.onLCP.mock.calls[0]?.[0] as (m: Metric) => void;
     for (let i = 0; i < 55; i++) reportMetric(metrica({ id: `v1-${i}`, value: i }));
     await vi.advanceTimersByTimeAsync(2000);
     const rows = insert.mock.calls[0][0] as { value: number }[];
@@ -356,7 +356,7 @@ describe('flush no beforeunload (keepalive)', () => {
   }
 
   function autenticar(token: string | null, userId = 'user-9') {
-    const handler = onAuthStateChange.mock.calls[0][0] as (e: string, s: unknown) => void;
+    const handler = onAuthStateChange.mock.calls[0]?.[0] as (e: string, s: unknown) => void;
     handler('SIGNED_IN', token ? { access_token: token, user: { id: userId } } : null);
   }
 
@@ -398,7 +398,7 @@ describe('flush no beforeunload (keepalive)', () => {
   it('posta também as métricas quando sobra orçamento', async () => {
     const mod = await iniciado();
     autenticar('tok');
-    const reportMetric = vitals.onLCP.mock.calls[0][0] as (m: Metric) => void;
+    const reportMetric = vitals.onLCP.mock.calls[0]?.[0] as (m: Metric) => void;
     reportMetric(metrica());
     mod.reportError({ message: 'curto' });
     window.dispatchEvent(new Event('beforeunload'));

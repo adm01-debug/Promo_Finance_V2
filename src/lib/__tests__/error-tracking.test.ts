@@ -180,7 +180,7 @@ describe('withErrorTracking e reportErrorToTracker', () => {
   it('captura o erro com os argumentos e o repropaga', async () => {
     const { withErrorTracking } = await carregar();
     const erro = new Error('falhou');
-    const envolvida = withErrorTracking(
+    const envolvida = withErrorTracking<[string], void>(
       async () => {
         throw erro;
       },

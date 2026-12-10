@@ -22,3 +22,10 @@ docs/contract-conformance-summary.md
 # Gerado por 'supabase gen types' (schema-drift.yml); a CLI nao passa pelo Prettier,
 # formatar criaria diff de milhares de linhas sem efeito semantico
 src/integrations/supabase/types.ts
+
+# Cópia versionada do promo-tarefas (DEC-01): o hash em .promo-tarefas.lock reprova
+# qualquer edição local, inclusive formatação. Mudança só por PR no promo-tarefas.
+supabase/functions/_shared/promo-tarefas/
+supabase/functions/eventos-inbox/
+supabase/functions/eventos-despachante/
+supabase/promo-tarefas/

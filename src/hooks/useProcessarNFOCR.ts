@@ -1,6 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import type { Database } from '@/integrations/supabase/types';
+
+/**
+ * Linha de `notas_fiscais_ocr`. A migration 20261209160000_a7_colunas_inexistentes
+ * dropou `xml_raw` e as 15 colunas do esquema antigo da NF; o conteúdo da nota
+ * vive em `dados_extraidos` (ver `nfOcr.utils.ts`).
+ */
+export type NotaFiscalOCR = Database['public']['Tables']['notas_fiscais_ocr']['Row'];
 
 export interface DadosExtraidosNF {
   cnpj_emissor?: string;
@@ -66,15 +74,27 @@ export function useProcessarNFOCR(empresaId?: string) {
 }
 
 /**
- * Lista as últimas NFs processadas. Disabled until a real table/view is wired
- * up — the original `notas_fiscais_ocr` table no longer exists, so the OCR
- * results are returned inline from the mutation only.
+ * Lista as NFs processadas por OCR da empresa ativa (tabela `notas_fiscais_ocr`,
+ * RLS por `empresa_acessivel`). Sem `empresaId` a query fica desligada, para não
+ * listar nada de outra empresa.
  */
-export function useListaNotasFiscaisOCR(_empresaId?: string) {
+export function useListaNotasFiscaisOCR(empresaId?: string) {
   return useQuery({
-    queryKey: ['notas-fiscais-ocr', _empresaId],
-    queryFn: async () => [] as Array<Record<string, unknown>>,
-    enabled: false,
+    queryKey: ['notas-fiscais-ocr', empresaId],
+    enabled: !!empresaId,
     staleTime: 30_000,
+    queryFn: async (): Promise<NotaFiscalOCR[]> => {
+      // `select('*')`: a lista nomeava 16 colunas que a migration A7 dropou, e
+      // o PostgREST respondia 42703 — a tela de NF-OCR não abria. Sem o
+      // `xml_raw` (que também saiu) não há mais coluna pesada a evitar.
+      const { data, error } = await supabase
+        .from('notas_fiscais_ocr')
+        .select('*')
+        .eq('empresa_id', empresaId as string)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return data ?? [];
+    },
   });
 }

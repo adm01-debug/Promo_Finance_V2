@@ -25,6 +25,8 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { ExternalCliente } from '@/hooks/useFinancialData';
+import { RiscoCreditoCard } from './RiscoCreditoCard';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 
 interface ClienteDetailDialogProps {
   cliente: ExternalCliente | null;
@@ -91,7 +93,7 @@ export function ClienteDetailDialog({ cliente, open, onOpenChange }: ClienteDeta
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-6 overflow-y-auto max-h-[calc(90vh-6rem)]">
           {/* Info Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Card className="bg-card/50">
@@ -160,6 +162,8 @@ export function ClienteDetailDialog({ cliente, open, onOpenChange }: ClienteDeta
             </CardContent>
           </Card>
 
+          <RiscoCreditoCard clienteId={cliente.id} open={open} />
+
           {/* Contas a Receber */}
           <Card className="bg-card/50">
             <CardHeader className="pb-3">
@@ -215,6 +219,8 @@ export function ClienteDetailDialog({ cliente, open, onOpenChange }: ClienteDeta
               </ScrollArea>
             </CardContent>
           </Card>
+
+          <CustomFieldsPanel entityType="clientes" entityId={cliente.id} />
         </div>
       </DialogContent>
     </Dialog>

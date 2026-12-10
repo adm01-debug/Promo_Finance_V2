@@ -128,7 +128,7 @@ export function InadimplenciaSegmentada() {
                         paddingAngle={2}
                         dataKey="value"
                         label={({ name, percent }) =>
-                          `${name.substring(0, 10)}... ${(percent * 100).toFixed(0)}%`
+                          `${String(name).substring(0, 10)}... ${((percent ?? 0) * 100).toFixed(0)}%`
                         }
                       >
                         {pieDataRamo.map((entry, index) => (
@@ -136,7 +136,7 @@ export function InadimplenciaSegmentada() {
                         ))}
                       </Pie>
                       <Tooltip
-                        formatter={(value: number) => formatCurrency(value)}
+                        formatter={(value) => formatCurrency(Number(value))}
                         contentStyle={{
                           backgroundColor: 'hsl(var(--background))',
                           border: '1px solid hsl(var(--border))',
@@ -177,9 +177,7 @@ export function InadimplenciaSegmentada() {
                       <Badge
                         variant={
                           getRiskColor(ramo.taxa_inadimplencia) as
-                            | 'destructive'
-                            | 'warning'
-                            | 'success'
+                            'destructive' | 'warning' | 'success'
                         }
                       >
                         {formatPercentage(ramo.taxa_inadimplencia)}
@@ -223,8 +221,8 @@ export function InadimplenciaSegmentada() {
                       <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
                       <YAxis dataKey="nome" type="category" width={80} />
                       <Tooltip
-                        formatter={(value: number, name: string) => [
-                          `${value.toFixed(1)}%`,
+                        formatter={(value, name) => [
+                          `${Number(value).toFixed(1)}%`,
                           name === 'taxa' ? 'Inadimplência' : 'Meta Atingida',
                         ]}
                         contentStyle={{
@@ -280,9 +278,7 @@ export function InadimplenciaSegmentada() {
                       <Badge
                         variant={
                           getRiskColor(vendedor.taxa_inadimplencia) as
-                            | 'destructive'
-                            | 'warning'
-                            | 'success'
+                            'destructive' | 'warning' | 'success'
                         }
                       >
                         {formatPercentage(vendedor.taxa_inadimplencia)}

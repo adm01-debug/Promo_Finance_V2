@@ -72,7 +72,15 @@ interface PayloadInsert {
 }
 
 const insertMock = vi.fn((_payload: PayloadInsert) =>
-  Promise.resolve({ error: erroInsert ? { ...erroInsert } : null })
+  Promise.resolve({
+    data: erroInsert ? null : { id: 'sim-novo' },
+    error: erroInsert ? { ...erroInsert } : null,
+  })
+);
+
+let erroDetalhe: { message: string } | null = null;
+const insertDetalheMock = vi.fn((_linhas: Array<Record<string, unknown>>) =>
+  Promise.resolve({ error: erroDetalhe ? { ...erroDetalhe } : null })
 );
 
 interface ConsultaFake {
@@ -111,7 +119,14 @@ function consulta(tabela: string): ConsultaFake {
 
 const fromMock = vi.fn((tabela: string) => {
   if (tabela === 'elisao_simulacoes_regime') {
-    return { insert: (p: PayloadInsert) => insertMock(p) };
+    return {
+      insert: (p: PayloadInsert) => ({
+        select: () => ({ single: () => insertMock(p) }),
+      }),
+    };
+  }
+  if (tabela === 'simulacao_tributos_detalhados') {
+    return { insert: (l: Array<Record<string, unknown>>) => insertDetalheMock(l) };
   }
   return consulta(tabela);
 });
@@ -139,6 +154,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   intervalos.length = 0;
   erroInsert = null;
+  erroDetalhe = null;
   notas = [
     { valor_total: 60_000, status: 'autorizada', cliente_nome: 'Cliente A' },
     { valor_total: 40_000, status: 'autorizada', cliente_nome: 'Cliente B' },
@@ -268,5 +284,43 @@ describe('NovaSimulacaoElisaoDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Criar Cenário' }));
     await waitFor(() => expect(toastError).toHaveBeenCalled());
     expect(String(toastError.mock.calls[0]?.[0])).toContain('permission denied');
+  });
+
+  it('grava as linhas por tributo ligadas ao cenario criado', async () => {
+    renderDialog();
+    await waitFor(() => expect(screen.getByLabelText('Faturamento 12m (R$)')).toHaveValue(100000));
+    fireEvent.change(screen.getByLabelText('Nome do Cenário'), {
+      target: { value: 'Com detalhe' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Criar Cenário' }));
+
+    await waitFor(() => expect(insertDetalheMock).toHaveBeenCalledTimes(1));
+    const linhas = insertDetalheMock.mock.calls[0][0];
+    expect(linhas.length).toBeGreaterThan(0);
+    for (const linha of linhas) {
+      expect(linha.simulacao_id).toBe('sim-novo');
+      expect(linha.empresa_id).toBe(empresaId);
+      expect(linha.regime).toBe('SIMPLES');
+    }
+    expect(linhas.map((l) => l.tributo)).toEqual(expect.arrayContaining(['DAS', 'CBS', 'IBS']));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+    expect(toastWarning).not.toHaveBeenCalled();
+  });
+
+  it('mantem o cenario e avisa quando a gravacao do detalhe falha', async () => {
+    erroDetalhe = { message: 'new row violates row-level security policy' };
+    renderDialog();
+    await waitFor(() => expect(screen.getByLabelText('Faturamento 12m (R$)')).toHaveValue(100000));
+    fireEvent.change(screen.getByLabelText('Nome do Cenário'), {
+      target: { value: 'Detalhe falha' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Criar Cenário' }));
+
+    await waitFor(() => expect(toastWarning).toHaveBeenCalled());
+    expect(String(toastWarning.mock.calls[0]?.[0])).toContain('row-level security');
+    expect(String(toastWarning.mock.calls[0]?.[0])).toContain('cenário principal foi mantido');
+    expect(insertMock).toHaveBeenCalledTimes(1);
+    expect(toastError).not.toHaveBeenCalled();
+    expect(toastSuccess).not.toHaveBeenCalled();
   });
 });

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, CheckCircle2, Loader2, AlertTriangle, Info, Landmark } from 'lucide-react';
+import { CheckCircle2, Loader2, AlertTriangle, Info, Landmark } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -10,7 +10,6 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -31,6 +30,7 @@ import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-co
 import { createImportCheckpoint, peekImportCheckpoint, quickHash } from '@/lib/import-checkpoint';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
 import { conciliarCreditos, ehMesmoPagador } from '@/lib/financeiro/conciliacao-extrato';
 import type { Json } from '@/integrations/supabase/types';
@@ -51,37 +51,15 @@ import {
   origemDoExtrato,
   type DivergenciaPendente,
 } from '@/lib/financeiro/divergencias-pendentes';
-import { clickable } from '@/lib/clickable';
+import { refCredito, refsDoArquivo } from './BaixaAutomaticaDialog.refs';
+import {
+  BaixaAutomaticaDialogUpload,
+  BaixaAutomaticaDialogProcessing,
+} from './BaixaAutomaticaDialogUpload';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
 const SEM_CONTA = 'sem-conta';
-
-/**
- * Identidade estável do crédito para o checkpoint (N-131): o id do parser
- * muda a cada leitura. Crédito já liquidado numa execução anterior do mesmo
- * arquivo não pode voltar ao lote — o título dele já saiu das candidatas e
- * o crédito viraria divergência ou quitaria outro título.
- */
-const refCredito = (t: TransacaoOFX) =>
-  `${t.numeroReferencia ?? ''}|${toISOLocal(t.data)}|${t.valor}|${t.descricao.slice(0, 30)}`;
-
-/**
- * Refs únicas dentro do arquivo: sem FITID (CSV), dois créditos do mesmo
- * dia, valor e descrição teriam a mesma ref e o segundo seria pulado como
- * "já baixado". A n-ésima ocorrência no arquivo desempata — reler o mesmo
- * arquivo dá a mesma ordem.
- */
-const refsDoArquivo = (transacoes: TransacaoOFX[]) => {
-  const vistas = new Map<string, number>();
-  const refs = new Map<TransacaoOFX, string>();
-  for (const t of transacoes) {
-    const base = refCredito(t);
-    const n = (vistas.get(base) ?? 0) + 1;
-    vistas.set(base, n);
-    refs.set(t, `${base}#${n}`);
-  }
-  return refs;
-};
 
 export function BaixaAutomaticaDialog({
   open,
@@ -379,32 +357,46 @@ export function BaixaAutomaticaDialog({
           pulados++;
           continue;
         }
-        const { data: liquidadas, error } = await supabase
+        // Revalidação no ato da escrita: o título pode ter sido liquidado
+        // (pago/recebido) ou cancelado depois da leitura das candidatas, ou o
+        // valor pode ter sido editado — nos dois casos o crédito não quita mais
+        // o saldo e vira divergência para reprocesso em vez de lançar valor errado.
+        const { data: estadoAtual, error: erroEstado } = await supabase
           .from('contas_receber')
-          .update({
-            status: 'pago',
-            data_recebimento: toISOLocal(m.transacao.data),
-            // O valor liquidado é o que entrou na conta bancária, não o valor
-            // nominal do título — a baixa manual só é oferecida para títulos
-            // de valor idêntico ao crédito.
-            valor_recebido: m.transacao.valor,
-            // Mesmo padrão do RegistrarRecebimentoDialog: grava a conta
-            // escolhida também no título, para o filtro de contas a receber
-            // por banco (useContasReceberPaginated) continuar encontrando o
-            // título liquidado. Só quando há conta selecionada — sem seleção
-            // preserva o vínculo anterior (nunca grava '' em coluna uuid).
-            ...(contaBancariaId ? { conta_bancaria_id: contaBancariaId } : {}),
-          })
+          .select('valor, status')
           .eq('id', m.contaId)
           .eq('empresa_id', empresaAlvo)
-          // Revalidação no ato da escrita: o título pode ter sido liquidado
-          // (pago/recebido) ou cancelado depois da leitura das candidatas.
-          .not('status', 'in', '(pago,recebido,cancelado)')
-          // Revalidação do valor: se o título foi editado (aumentado/reduzido)
-          // depois da leitura, o crédito selecionado não quita mais o saldo e
-          // não pode ser marcado como pago — vira divergência para reprocesso.
-          .eq('valor', m.valor)
-          .select('id');
+          .maybeSingle();
+
+        const liquidado =
+          estadoAtual != null &&
+          Number(estadoAtual.valor) === Number(m.valor) &&
+          !['pago', 'recebido', 'cancelado'].includes(estadoAtual.status ?? '');
+        if (erroEstado || !liquidado) {
+          failCount++;
+          naoConfirmadas.push(m.transacao);
+          toast.error(
+            erroEstado
+              ? `Falha ao liquidar ${m.cliente}: ${erroEstado.message}`
+              : `${m.cliente} não foi liquidado: o título já estava pago, recebido ou cancelado, ou o valor foi alterado após a vinculação.`
+          );
+          continue;
+        }
+
+        // Liquida pelo caixa: a RPC lança a movimentação vinculada (valor do
+        // crédito, data no fuso local) e o banco deriva valor_recebido e status.
+        // O ref do crédito torna a baixa idempotente: reconfirmar o mesmo
+        // extrato não lança de novo. Etapa 122.
+        const refCreditoAtual = refDe(m.transacao);
+        const { data: registrou, error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
+          p_conta_receber_id: m.contaId,
+          p_valor: m.transacao.valor,
+          p_data: toISOLocal(m.transacao.data),
+          // Sem conta selecionada o lançamento vai sem banco (nunca grava '' em uuid).
+          p_conta_bancaria_id: contaBancariaId || undefined,
+          p_observacoes: `Baixa automática: ${m.transacao.descricao}`,
+          p_ref_origem: refCreditoAtual,
+        });
 
         if (error) {
           failCount++;
@@ -413,15 +405,15 @@ export function BaixaAutomaticaDialog({
           continue;
         }
 
-        if (!liquidadas || liquidadas.length === 0) {
+        // false = este crédito já tinha liquidado o título (reprocessamento).
+        if (registrou === false) {
           failCount++;
           naoConfirmadas.push(m.transacao);
           toast.error(
-            `${m.cliente} não foi liquidado: o título já estava pago, recebido ou cancelado, ou o valor foi alterado após a vinculação.`
+            `${m.cliente} não foi liquidado: este crédito do extrato já foi lançado neste título.`
           );
           continue;
         }
-
         successCount++;
         totalValue += m.transacao.valor;
         checkpoint?.confirm(refDe(m.transacao));
@@ -499,19 +491,21 @@ export function BaixaAutomaticaDialog({
         }
 
         // Registra log global da importação
+        // arquivo_nome/total_registros/sucesso_count/falha_count são NOT NULL na
+        // tabela: iam todos dentro de `detalhes`, o insert falhava em produção
+        // e o alerta realtime (useFinancialAlerts, filtra por empresa_id) nunca
+        // recebia o evento.
         const { error: logError } = await supabase.from('logs_baixa_automatica').insert([
           {
             user_id: user.id,
+            empresa_id: empresaId,
+            arquivo_nome: resultado?.extrato?.nomeArquivo ?? 'extrato',
+            total_registros: resultado?.extrato?.transacoes.length || 0,
+            sucesso_count: successCount,
+            falha_count: failCount,
             resultado: `Arquivo ${resultado?.extrato?.nomeArquivo || 'unknown'}: ${successCount}/${matches.length} sucesso`,
             mensagem: `Importação concluída`,
-            detalhes: {
-              arquivo_nome: resultado?.extrato?.nomeArquivo ?? null,
-              total_registros: resultado?.extrato?.transacoes.length || 0,
-              sucesso_count: successCount,
-              falha_count: failCount,
-              falhas_auxiliares: auxFailCount,
-              alertas_falhos: alertasFalhos,
-            },
+            detalhes: { falhas_auxiliares: auxFailCount, alertas_falhos: alertasFalhos },
           },
         ]);
         if (logError) {
@@ -535,7 +529,7 @@ export function BaixaAutomaticaDialog({
       if (pulados > 0) {
         toast.info(`${pulados} crédito(s) já baixado(s) na execução anterior foram pulados.`);
       }
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       setStep('success');
     } catch (err: unknown) {
       toast.error('Erro ao processar baixa: ' + (err instanceof Error ? err.message : String(err)));
@@ -651,59 +645,15 @@ export function BaixaAutomaticaDialog({
 
         <AnimatePresence mode="wait">
           {step === 'upload' && (
-            <motion.div
-              key="upload"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="py-4"
-            >
-              <div
-                className={cn(
-                  'border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer',
-                  dragActive
-                    ? 'border-primary bg-primary/5 scale-[1.02]'
-                    : 'border-line-2 hover:border-primary/50 hover:bg-card/5'
-                )}
-                onDragEnter={handleDrag}
-                onDragLeave={handleDrag}
-                onDragOver={handleDrag}
-                onDrop={handleDrop}
-                {...clickable(() => document.getElementById('retorno-upload')?.click())}
-              >
-                <input
-                  id="retorno-upload"
-                  type="file"
-                  accept=".ofx,.csv"
-                  className="hidden"
-                  onChange={(e) => e.target.files?.[0] && processFile(e.target.files[0])}
-                />
-                <div
-                  className={cn(
-                    'h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-primary/10 text-primary'
-                  )}
-                >
-                  <Upload className="h-8 w-8" />
-                </div>
-                <p className="font-bold">Arraste o arquivo de retorno aqui</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Suporta OFX (padrão bancário) e CSV
-                </p>
-              </div>
-            </motion.div>
+            <BaixaAutomaticaDialogUpload
+              dragActive={dragActive}
+              onDrag={handleDrag}
+              onDrop={handleDrop}
+              onFile={processFile}
+            />
           )}
 
-          {step === 'processing' && (
-            <motion.div key="processing" className="py-12 flex flex-col items-center gap-6">
-              <Loader2 className="h-12 w-12 text-primary animate-spin" />
-              <div className="text-center">
-                <p className="font-bold">Analisando Arquivo...</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Cruzando dados com títulos em aberto
-                </p>
-              </div>
-              <Progress value={progress} className="h-1.5 w-full max-w-[200px]" />
-            </motion.div>
-          )}
+          {step === 'processing' && <BaixaAutomaticaDialogProcessing progress={progress} />}
 
           {step === 'preview' && (
             <motion.div key="preview" className="py-4 space-y-4">

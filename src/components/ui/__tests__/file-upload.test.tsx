@@ -246,7 +246,7 @@ describe('FileUpload — lista e remoção', () => {
 
 describe('FileUpload — upload com callback', () => {
   it('marca sucesso quando o onUpload resolve', async () => {
-    const onUpload = vi.fn(async () => {});
+    const onUpload = vi.fn(async (_arquivos: File[]) => {});
     const { container } = render(<FileUpload onUpload={onUpload} />);
     selecionar(container, [arquivo('envia.pdf')]);
     await waitFor(() => expect(onUpload).toHaveBeenCalledTimes(1));
@@ -255,7 +255,7 @@ describe('FileUpload — upload com callback', () => {
   });
 
   it('marca erro e mostra a mensagem quando o onUpload rejeita', async () => {
-    const onUpload = vi.fn(async () => {
+    const onUpload = vi.fn(async (_arquivos: File[]) => {
       throw new Error('500');
     });
     const { container } = render(<FileUpload onUpload={onUpload} />);
@@ -265,7 +265,7 @@ describe('FileUpload — upload com callback', () => {
   });
 
   it('envia um arquivo por vez quando há vários', async () => {
-    const onUpload = vi.fn(async () => {});
+    const onUpload = vi.fn(async (_arquivos: File[]) => {});
     const { container } = render(<FileUpload multiple onUpload={onUpload} />);
     selecionar(container, [arquivo('a.pdf'), arquivo('b.pdf')]);
     await waitFor(() => expect(onUpload).toHaveBeenCalledTimes(2));

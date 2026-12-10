@@ -15,12 +15,17 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useQueryClient } from '@tanstack/react-query';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import type { ContaReceberWithRelations } from '@/components/contas-receber/ContasReceberTableRow';
 import { calculateCollectionStage } from '@/lib/collection-engine';
-import { calcularKpisContasReceber } from './useContasReceberLogic.calculos';
+import {
+  calcularKpisContasReceber,
+  statusAceitaBaixa,
+  statusAceitaCancelamento,
+} from './useContasReceberLogic.calculos';
 import { useUrlPage } from '@/hooks/useUrlPage';
 
 export function useContasReceberLogic() {
@@ -181,11 +186,22 @@ export function useContasReceberLogic() {
       item: contaBackup,
       itemName: `Conta "${contaBackup.descricao}"`,
       onDelete: async () => {
-        const { error } = await supabase.from('contas_receber').delete().eq('id', contaBackup.id);
+        // D1-CR-14: exclusão FÍSICA apagava o histórico de recebimento.
+        // Soft delete: o título sai da tela (as views de painel filtram
+        // deleted_at) mas continua auditável e restaurável.
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: new Date().toISOString() })
+          .eq('id', contaBackup.id);
         if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
-      onRestore: async () => {
+      onRestore: async (item) => {
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
     });
@@ -317,25 +333,66 @@ export function useContasReceberLogic() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['contas-receber'] }),
   });
 
+  // Etapa 101: separa da seleção os ids que a matriz de transição aceita, para
+  // a ação em massa não enviar ao banco o que o gatilho recusaria.
+  const selectedIdsParaBulk = useCallback(
+    (aceita: (status: string | null | undefined) => boolean) =>
+      Array.from(bulkActionsHook.selectedIds)
+        .filter((id): id is string => typeof id === 'string')
+        .filter((id) => {
+          const c = allContas.find((x) => x.id === id);
+          return !!c && aceita(c.status);
+        }),
+    [allContas, bulkActionsHook.selectedIds]
+  );
+
   const handleBulkMarkAsReceived = useCallback(() => {
+    // Etapa 101: só título em aberto pode ser baixado; recebido/pago e
+    // cancelado ficam de fora (o gatilho recusaria item por item).
+    const elegiveis = selectedIdsParaBulk(statusAceitaBaixa);
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser recebido', {
+        description:
+          'Só títulos em aberto (pendente, vencido, atrasado ou parcial) podem ser baixados.',
+      });
+      return;
+    }
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = sortedContas.find((c) => c.id === id);
-        const { error } = await supabase
-          .from('contas_receber')
-          .update({
-            status: 'pago',
-            data_recebimento: todayISOLocal(),
-            valor_recebido: conta?.valor || 0,
-          })
-          .eq('id', id);
+        // Mesmo caminho de escrita da baixa individual (etapa 121): o valor
+        // nominal entra como recebimento no caixa e o banco deriva valor e
+        // status. Gravar valor_recebido à mão seria apagado pelo gatilho.
+        const { error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
+          p_conta_receber_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+        });
         if (error) throw error;
       },
-      { showProgress: true }
+      {
+        showProgress: true,
+        ids: elegiveis,
+        resumoExtra:
+          elegiveis.length < bulkActionsHook.selectedIds.size
+            ? `${bulkActionsHook.selectedIds.size - elegiveis.length} pulado(s): já recebido ou cancelado`
+            : undefined,
+      }
     );
-  }, [bulkActionsHook, sortedContas]);
+  }, [bulkActionsHook, sortedContas, selectedIdsParaBulk]);
 
   const handleBulkCancel = useCallback(() => {
+    // Etapa 101: o gatilho trg_contas_receber_transicao_status recusa sair de
+    // recebido/pago (só estorno para parcial) e 'cancelado' é terminal. Pular
+    // as não elegíveis evita o lote virar pilha de erros por item.
+    const elegiveis = selectedIdsParaBulk(statusAceitaCancelamento);
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser cancelado', {
+        description: 'Só títulos em aberto ou em acordo podem ser cancelados.',
+      });
+      return;
+    }
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const { error } = await supabase
@@ -344,9 +401,16 @@ export function useContasReceberLogic() {
           .eq('id', id);
         if (error) throw error;
       },
-      { showProgress: true }
+      {
+        showProgress: true,
+        ids: elegiveis,
+        resumoExtra:
+          elegiveis.length < bulkActionsHook.selectedIds.size
+            ? `${bulkActionsHook.selectedIds.size - elegiveis.length} pulado(s): já recebido ou cancelado`
+            : undefined,
+      }
     );
-  }, [bulkActionsHook]);
+  }, [bulkActionsHook, selectedIdsParaBulk]);
 
   return {
     searchTerm,

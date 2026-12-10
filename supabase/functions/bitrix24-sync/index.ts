@@ -10,9 +10,17 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import {
+  respostaIntegracaoDesativada,
+  withRetry,
+  createCircuitBreaker,
+  withTimeout,
+} from '../_shared/resilience.ts';
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
+import { criarAlerta } from '../_shared/alertas-integracao.ts';
+import { resolverEstagioParaStatus } from '../_shared/bitrix-estagios.ts';
 const log = createLogger('bitrix24-sync');
+const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 
 interface BitrixResponse {
   result?: any;
@@ -29,6 +37,7 @@ interface SyncRequest {
     | 'sync_companies'
     | 'export_payment_status'
     | 'test_connection'
+    | 'connection_status'
     | 'refresh_token'
     | 'sync_elisao_task'
     | 'sync_boleto';
@@ -39,82 +48,206 @@ const BITRIX_DOMAIN = Deno.env.get('BITRIX24_DOMAIN');
 const CLIENT_ID = Deno.env.get('BITRIX24_CLIENT_ID');
 const CLIENT_SECRET = Deno.env.get('BITRIX24_CLIENT_SECRET');
 
-async function getValidToken(supabase: any): Promise<string> {
-  // First try to get token from database
+/**
+ * Metadados da conexão da empresa para a tela. `bitrix_oauth_tokens` só é
+ * legível por service_role, então a tela pergunta aqui; os tokens em si nunca
+ * saem: só booleanos de presença e datas.
+ */
+async function statusConexao(supabase: any, empresaId: string) {
+  const { data, error } = await supabase
+    .from('bitrix_oauth_tokens')
+    .select(
+      'access_token, refresh_token, expires_at, invalidado_em, invalidado_motivo, domain, scope, updated_at'
+    )
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
+  if (error) throw new Error(`Falha ao ler a conexão do Bitrix24: ${error.message}`);
+  return {
+    existe: !!data,
+    tem_access_token: !!data?.access_token,
+    tem_refresh_token: !!data?.refresh_token,
+    expires_at: data?.expires_at ?? null,
+    invalidado_em: data?.invalidado_em ?? null,
+    invalidado_motivo: data?.invalidado_motivo ?? null,
+    domain: data?.domain ?? null,
+    scope: data?.scope ?? null,
+    atualizado_em: data?.updated_at ?? null,
+  };
+}
+
+async function getValidToken(supabase: any, empresaId: string): Promise<string> {
+  // Credencial da empresa do chamador: service_role ignora RLS, então o filtro
+  // tem que estar aqui — nunca cai no token de outra empresa nem no env.
   const { data: tokenData } = await supabase
     .from('bitrix_oauth_tokens')
     .select('*')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .single();
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
 
-  if (tokenData) {
-    const expiresAt = new Date(tokenData.expires_at);
-    const now = new Date();
-
-    // If token is still valid (with 5 min buffer), use it
-    if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {
-      return tokenData.access_token;
-    }
-
-    // Token expired, try to refresh
-    log.info('[bitrix24-sync] Token expired, refreshing...');
-    const refreshed = await refreshOAuthToken(supabase, tokenData.refresh_token);
-    if (refreshed) {
-      return refreshed;
-    }
+  if (!tokenData) {
+    throw new Error('Bitrix24 não conectado para esta empresa — conecte a integração');
   }
 
-  // Fall back to environment variable token
-  const envToken = Deno.env.get('BITRIX24_ACCESS_TOKEN');
-  if (!envToken) {
-    throw new Error('No valid Bitrix24 access token available');
+  const expiresAt = new Date(tokenData.expires_at);
+  const now = new Date();
+
+  // If token is still valid (with 5 min buffer), use it
+  if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {
+    return tokenData.access_token;
   }
 
-  return envToken;
+  // Token expired, try to refresh
+  log.info('[bitrix24-sync] Token expired, refreshing...');
+  const refreshed = await refreshOAuthToken(
+    supabase,
+    tokenData.refresh_token,
+    empresaId,
+    tokenData.id
+  );
+  if (refreshed) {
+    return refreshed;
+  }
+
+  throw new Error('Bitrix24 não conectado para esta empresa — conecte a integração');
 }
 
-async function refreshOAuthToken(supabase: any, refreshToken: string): Promise<string | null> {
+async function refreshOAuthToken(
+  supabase: any,
+  refreshToken: string,
+  empresaId: string,
+  tokenId?: string
+): Promise<string | null> {
+  let response: Response;
   try {
-    const response = await fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        grant_type: 'refresh_token',
-        client_id: CLIENT_ID || '',
-        client_secret: CLIENT_SECRET || '',
-        refresh_token: refreshToken,
-      }),
-    });
-
-    if (!response.ok) {
-      log.error('[bitrix24-sync] Failed to refresh token:', {
-        error_message: mensagemErro(await response.text()),
-      });
-      return null;
-    }
-
-    const data = await response.json();
-
-    // Calculate expiration (Bitrix tokens typically last 1 hour)
-    const expiresAt = new Date(Date.now() + (data.expires_in || 3600) * 1000);
-
-    // Save new tokens to database
-    await supabase.from('bitrix_oauth_tokens').insert({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: expiresAt.toISOString(),
-    });
-
-    log.info('[bitrix24-sync] Token refreshed successfully');
-    return data.access_token;
+    // Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
+    response = await withTimeout(
+      (signal) =>
+        fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            client_id: CLIENT_ID || '',
+            client_secret: CLIENT_SECRET || '',
+            refresh_token: refreshToken,
+          }),
+          signal,
+        }),
+      OAUTH_TOKEN_TIMEOUT_MS
+    );
   } catch (error) {
+    // Indisponibilidade: nada é marcado, a próxima execução tenta de novo.
     log.error('[bitrix24-sync] Error refreshing token:', {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return null;
+    throw new Error('Bitrix24 indisponível para renovar o token — tente novamente em instantes');
   }
+
+  if (!response.ok) {
+    const corpo = await response.text().catch(() => '');
+    const definitivo = response.status >= 400 && response.status < 500 && response.status !== 429;
+    log.error('[bitrix24-sync] Failed to refresh token:', {
+      error_message: `status ${response.status}`,
+    });
+    if (!definitivo) {
+      throw new Error(
+        `Bitrix24 indisponível para renovar o token (${response.status}) — tente novamente em instantes`
+      );
+    }
+    // Etapa 077: credencial morta não pode ser devolvida como se funcionasse.
+    const motivo = /invalid_grant/i.test(corpo) ? 'invalid_grant' : `http_${response.status}`;
+    const alvo = tokenId
+      ? supabase
+          .from('bitrix_oauth_tokens')
+          .update({
+            invalidado_em: new Date().toISOString(),
+            invalidado_motivo: motivo,
+          })
+          .eq('id', tokenId)
+      : supabase
+          .from('bitrix_oauth_tokens')
+          .update({
+            invalidado_em: new Date().toISOString(),
+            invalidado_motivo: motivo,
+          })
+          .eq('empresa_id', empresaId);
+    const { error: erroMarca } = await alvo;
+    if (erroMarca) {
+      log.error('[bitrix24-sync] Falha ao marcar credencial como inválida:', {
+        error_message: erroMarca.message,
+      });
+    }
+    try {
+      await criarAlerta(
+        supabase,
+        {
+          tipo: 'integracao',
+          titulo: 'Reconecte o Bitrix24',
+          mensagem:
+            'O acesso ao Bitrix24 desta empresa expirou ou foi revogado. Reconecte a integração ' +
+            'para voltar a sincronizar negócios, contatos e pagamentos.',
+          prioridade: 'alta',
+          entidade_tipo: 'bitrix_oauth_tokens',
+          entidade_id: empresaId,
+          acao_url: '/configuracoes/integracoes?integracao=bitrix24',
+        },
+        'bitrix_oauth_tokens'
+      );
+    } catch (e) {
+      log.error('[bitrix24-sync] Falha ao criar alerta de reconexão:', {
+        error_message: mensagemErro(e),
+      });
+    }
+    throw new Error('Bitrix24 desconectado — reconecte a integração');
+  }
+
+  const data = await response.json();
+
+  // Calculate expiration (Bitrix tokens typically last 1 hour)
+  const expiresAt = new Date(Date.now() + (data.expires_in || 3600) * 1000);
+
+  // Save new tokens to database (a empresa é obrigatória: sem ela a leitura
+  // filtrada da etapa 066 nunca acharia o token novo)
+  await supabase.from('bitrix_oauth_tokens').insert({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: expiresAt.toISOString(),
+    empresa_id: empresaId,
+    invalidado_em: null,
+    invalidado_motivo: null,
+  });
+
+  log.info('[bitrix24-sync] Token refreshed successfully');
+  return data.access_token;
+}
+
+const bitrix24CB = createCircuitBreaker('bitrix24');
+const BITRIX_FETCH_TIMEOUT_MS = 15000;
+
+/**
+ * Timeout + checagem de `response.ok` antes de qualquer `.json()`.
+ * O retry NÃO fica aqui: já existe um em uma camada acima (o `withRetry` de
+ * `exportarPagamentosBitrix`, :730) e empilhar outro multiplicaria as chamadas
+ * ao Bitrix, que limita a 2 req/s.
+ */
+async function callBitrixComGuarda(url: string, init: RequestInit): Promise<Response> {
+  return await bitrix24CB.run(async () => {
+    const response = await withTimeout(
+      (signal) => fetch(url, { ...init, signal }),
+      BITRIX_FETCH_TIMEOUT_MS
+    );
+    // 4xx do Bitrix (token inválido, parâmetro errado) não se repete: devolve.
+    // 429/5xx viram throw para o chamador decidir (retry ou lote abortado).
+    if (!response.ok && response.status !== 429 && response.status < 500) return response;
+    if (!response.ok) {
+      const text = await response.text().catch(() => '');
+      throw new Error(
+        `Bitrix API status ${response.status}: ${text.substring(0, 500) || 'sem corpo'}`
+      );
+    }
+    return response;
+  });
 }
 
 async function callBitrixAPI(
@@ -137,11 +270,20 @@ async function callBitrixAPI(
     }
   }
 
-  const response = await fetch(url.toString(), {
+  const response = await callBitrixComGuarda(url.toString(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body,
   });
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    const text = await response.text();
+    log.error(`[bitrix24-sync] Bitrix retornou resposta não-JSON (${response.status}):`, {
+      error_message: mensagemErro(text.substring(0, 500)),
+    });
+    return { error: 'HTTP_ERROR', error_description: `Bitrix retornou HTTP ${response.status}` };
+  }
 
   const data = await response.json();
 
@@ -613,8 +755,16 @@ async function syncCompanies(
 async function exportPaymentStatus(
   supabase: any,
   accessToken: string,
-  userId: string
-): Promise<{ success: boolean; processed: number; errors: number; message: string }> {
+  userId: string,
+  empresaId: string
+): Promise<{
+  success: boolean;
+  processed: number;
+  errors: number;
+  restante: boolean;
+  message: string;
+}> {
+  const LOTE_EXPORTACAO = 200;
   log.info('[bitrix24-sync] Starting payment status export...');
 
   const { data: logData } = await supabase
@@ -633,37 +783,79 @@ async function exportPaymentStatus(
   let errors = 0;
 
   try {
-    // Get contas_receber with bitrix_deal_id that are paid
+    // Get contas_receber with bitrix_deal_id that are paid. O filtro e pelo
+    // valor pago e nao pelo status: 'pago', 'recebido' (grafia legada, ainda em
+    // linhas antigas) e 'parcial' todas avisam o Bitrix do pagamento recebido.
+    // service_role ignora RLS: sem o eq('empresa_id') a varredura levaria ao
+    // Bitrix o recebimento pago das outras empresas. Só o que ainda não foi
+    // exportado entra no lote: sem bitrix_exportado_em o título pago seria
+    // reenviado a cada execução (etapa 073).
     const { data: contasPagas } = await supabase
       .from('contas_receber')
       .select('*')
       .not('bitrix_deal_id', 'is', null)
-      .eq('status', 'pago');
+      .gt('valor_pago', 0)
+      .eq('empresa_id', empresaId)
+      .is('bitrix_exportado_em', null)
+      .order('data_recebimento', { ascending: true })
+      .limit(LOTE_EXPORTACAO);
 
+    // O Bitrix limita a 2 req/s e responde 200 com error no CORPO quando o
+    // limite estoura (QUERY_LIMIT_EXCEEDED). O throw dentro do withRetry faz o
+    // backoff exponencial enxergar o limite; esgotadas as tentativas, o lote
+    // para em vez de martelar conta por conta (etapa 074).
+    let abortadoPorLimite = false;
+    // Etapa que representa "pago" no Bitrix: a configurada em
+    // bitrix24_stage_mappings (tela Integrações > Bitrix24); sem mapeamento,
+    // mantém o WON de antes. A tabela é global (sem empresa_id).
+    const { data: mapeamentosEtapa } = await supabase
+      .from('bitrix24_stage_mappings')
+      .select('bitrix_stage_id, lalamove_status, created_at');
+    const etapaPago = resolverEstagioParaStatus(mapeamentosEtapa, 'pago', 'WON');
     for (const conta of contasPagas || []) {
       try {
-        // Update deal stage in Bitrix to "WON"
-        const result = await callBitrixAPI('crm.deal.update', accessToken, {
-          id: conta.bitrix_deal_id,
-          fields: {
-            STAGE_ID: 'WON',
-            COMMENTS: `Pagamento recebido em ${
-              conta.data_recebimento || new Date().toISOString().split('T')[0]
-            }`,
-          },
-        });
+        await withRetry(
+          async () => {
+            // Update deal stage in Bitrix para a etapa de "pago" (padrão WON)
+            const result = await callBitrixAPI('crm.deal.update', accessToken, {
+              id: conta.bitrix_deal_id,
+              fields: {
+                STAGE_ID: etapaPago,
+                COMMENTS: `Pagamento recebido em ${
+                  conta.data_recebimento || new Date().toISOString().split('T')[0]
+                }`,
+              },
+            });
 
-        if (result.error) {
-          throw new Error(result.error_description || result.error);
-        }
+            if (result.error) {
+              throw new Error(result.error_description || result.error);
+            }
+          },
+          { maxRetries: 3, initialDelay: 1000, maxDelay: 8000 }
+        );
+
+        // A marca é o que impede o reenvio no próximo lote: se não gravar, a
+        // conta volta na próxima execução, então conta como erro.
+        const { error: erroMarca } = await supabase
+          .from('contas_receber')
+          .update({ bitrix_exportado_em: new Date().toISOString() })
+          .eq('id', conta.id)
+          .eq('empresa_id', empresaId);
+        if (erroMarca) throw new Error(`marca de exportação nao gravada: ${erroMarca.message}`);
 
         processed++;
       } catch (err) {
+        const limite = /QUERY_LIMIT_EXCEEDED/i.test(mensagemErro(err));
         log.error(`[bitrix24-sync] Error updating deal ${conta.bitrix_deal_id}:`, {
           error_message: mensagemErro(err),
           context: contextoErro(err),
+          ...(limite ? { limite_bitrix: true } : {}),
         });
         errors++;
+        if (limite) {
+          abortadoPorLimite = true;
+          break;
+        }
       }
     }
 
@@ -677,11 +869,28 @@ async function exportPaymentStatus(
       })
       .eq('id', logId);
 
+    if (abortadoPorLimite) {
+      await supabase
+        .from('bitrix_sync_logs')
+        .update({
+          status: 'parcial',
+          registros_processados: processed,
+          registros_com_erro: errors,
+          mensagem_erro:
+            'Limite de requisicoes do Bitrix atingido - lote interrompido, retoma na proxima execucao',
+          finalizado_em: new Date().toISOString(),
+        })
+        .eq('id', logId);
+    }
+
     return {
       success: true,
       processed,
       errors,
-      message: `Exportação concluída: ${processed} status atualizados, ${errors} erros`,
+      restante: (contasPagas?.length ?? 0) === LOTE_EXPORTACAO,
+      message: abortadoPorLimite
+        ? `Limite de requisicoes do Bitrix atingido: ${processed} status atualizados, ${errors} erros - rode novamente para continuar`
+        : `Exportação concluída: ${processed} status atualizados, ${errors} erros`,
     };
   } catch (error: any) {
     log.error('[bitrix24-sync] Export failed:', {
@@ -704,6 +913,7 @@ async function exportPaymentStatus(
       success: false,
       processed,
       errors,
+      restante: true,
       message: 'Erro na exportação',
     };
   }
@@ -888,8 +1098,16 @@ serve(
         const { action, params } = validation.data;
         log.info(`[bitrix24-sync] Action: ${action}, User: ${user.id}`);
 
-        // Get valid Bitrix token
-        const accessToken = await getValidToken(supabase);
+        // Get valid Bitrix token da empresa do chamador
+        const empresaId = await resolverEmpresaDoUsuario(supabase, user.id);
+        if (action === 'connection_status') {
+          // Antes de getValidToken: empresa sem token recebe { existe: false },
+          // não o erro "não conectado" — e nunca dispara refresh só por consulta.
+          return new Response(JSON.stringify(await statusConexao(supabase, empresaId)), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+        const accessToken = await getValidToken(supabase, empresaId);
 
         let result;
         switch (action) {
@@ -906,7 +1124,7 @@ serve(
             result = await syncCompanies(supabase, accessToken, user.id);
             break;
           case 'export_payment_status':
-            result = await exportPaymentStatus(supabase, accessToken, user.id);
+            result = await exportPaymentStatus(supabase, accessToken, user.id, empresaId);
             break;
           case 'sync_elisao_task':
             result = await syncElisaoTask(supabase, accessToken, params?.id, user.id);

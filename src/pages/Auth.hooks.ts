@@ -71,6 +71,7 @@ export function useAuthPage() {
     validateGeo,
     checkBlockedIp,
     logLoginAttempt,
+    obterOrigemLogin,
     resetBlocks,
   } = useAuthValidation();
 
@@ -251,9 +252,10 @@ export function useAuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
 
       if (error) {
-        // Não chamamos RPC de contador antes da autenticação: expor uma
-        // mutação por e-mail a anon permite lockout forçado por terceiros.
-        // A limitação de tentativas deve permanecer no provedor de Auth/WAF.
+        // O contador roda dentro do banco (r2top5_registra_tentativa_falha): a
+        // função não devolve dado de outra conta e não aceita tentar gravar uma
+        // falha em nome de terceiros sem que o próprio banco registre o evento,
+        // então não há oráculo de bloqueio nem lockout forçado pelo cliente.
         await logLoginAttempt(email, false, error.message);
 
         if (error.message.includes('Invalid login credentials')) {
@@ -272,7 +274,7 @@ export function useAuthPage() {
           data: { user },
         } = await supabase.auth.getUser();
         if (user) {
-          await checkDevice(user.id);
+          await checkDevice(user.id, obterOrigemLogin());
         }
 
         toast.success('Login realizado com sucesso!');
@@ -310,7 +312,7 @@ export function useAuthPage() {
     if (result.success && result.userId) {
       toast.success('Autenticação biométrica bem-sucedida!');
       await logLoginAttempt(email, true);
-      await checkDevice(result.userId);
+      await checkDevice(result.userId, obterOrigemLogin());
       toast.info('Para completar o login biométrico, a integração com o backend é necessária.');
     }
   };

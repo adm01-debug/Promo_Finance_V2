@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { parseDateOnly, toISOLocal, todayISOLocal } from '@/lib/formatters';
 import { useState, useEffect, useRef, type ComponentProps } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -31,6 +31,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -191,12 +193,10 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       const finalContaId =
         data.conta_bancaria_id === 'none' ? null : data.conta_bancaria_id || null;
 
-      const { error } = await supabase.from('contas_receber').insert({
+      const base = {
         cliente_id: data.cliente_id || null,
         cliente_nome: data.cliente_nome,
         descricao: data.descricao,
-        valor: data.valor,
-        data_vencimento: data.data_vencimento,
         data_emissao: data.data_emissao || todayISOLocal(),
         empresa_id: data.empresa_id,
         centro_custo_id: data.centro_custo_id || null,
@@ -214,11 +214,40 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         status: 'pendente',
         etapa_cobranca: 'preventiva',
         recorrente: data.recorrente || false,
+      };
+
+      // CR-02: o formulário dizia "Criar N Parcelas" e gravava UM título pelo
+      // valor total. Cada parcela vira um título próprio em
+      // numero_parcela_atual/total_parcelas (é o que a listagem e o detalhe
+      // exibem como "3/6"); a última absorve o resto da divisão em centavos.
+      const numeroParcelas =
+        data.parcelado && (data.numero_parcelas ?? 0) >= 2 ? (data.numero_parcelas as number) : 1;
+      const valorCentavos = Math.round((data.valor || 0) * 100);
+      const centavosPorParcela = Math.floor(valorCentavos / numeroParcelas);
+      const vencimentoBase = parseDateOnly(data.data_vencimento);
+
+      const linhas = Array.from({ length: numeroParcelas }, (_, indice) => {
+        const ultima = indice === numeroParcelas - 1;
+        const centavos = ultima
+          ? valorCentavos - centavosPorParcela * (numeroParcelas - 1)
+          : centavosPorParcela;
+        const vencimento = new Date(vencimentoBase);
+        vencimento.setMonth(vencimento.getMonth() + indice);
+        return {
+          ...base,
+          valor: centavos / 100,
+          data_vencimento: toISOLocal(vencimento),
+          numero_parcela_atual: numeroParcelas > 1 ? indice + 1 : null,
+          total_parcelas: numeroParcelas > 1 ? numeroParcelas : null,
+          parcela_atual: numeroParcelas > 1 ? indice + 1 : null,
+        };
       });
+
+      const { error } = await supabase.from('contas_receber').insert(linhas);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
       rascunho.limpar();
@@ -270,7 +299,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       // Aguarda a recarga antes de fechar: reabrir o mesmo recebível com a
       // lista velha forneceria o updated_at pré-save e o próximo envio
       // cairia em falso conflito.
-      await queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      await invalidarContaReceber(queryClient);
       toast({ title: 'Conta atualizada', description: 'Alterações salvas.' });
       onOpenChange(false);
     },
@@ -278,7 +307,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       logger.error('Error updating conta receber:', error);
       if (error instanceof ConflitoVersaoError) {
         if (!conta) return;
-        queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+        invalidarContaReceber(queryClient);
         const contaId = conta.id;
         supabase
           .from('contas_receber')
@@ -402,6 +431,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
                     <AnexoList entidadeId={conta.id} entidadeTipo="contas_receber" />
                   </div>
                 )}
+
+                <CamposPersonalizados entityType="contas_receber" registro={conta} />
               </div>
 
               <div className="flex justify-end gap-3 pt-4 border-t">

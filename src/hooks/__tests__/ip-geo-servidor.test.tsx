@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 
 const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
+  rpc: vi.fn(),
   auth: { user: { id: 'u1' } },
   inserts: [] as Array<{ tabela: string; payload: Record<string, unknown> }>,
 }));
@@ -36,6 +37,7 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       from: (t: string) => builder(t),
       functions: { invoke: mocks.invoke },
+      rpc: mocks.rpc,
     },
   };
 });
@@ -49,6 +51,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.inserts = [];
   fetchSpy.mockReset();
+  mocks.rpc.mockReset();
+  mocks.rpc.mockResolvedValue({ data: [{ bloqueado: false }], error: null });
   vi.stubGlobal('fetch', fetchSpy);
 });
 
@@ -74,8 +78,26 @@ describe('E-012: IP/geo só no servidor', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(mocks.invoke).toHaveBeenCalledWith('validate-ip-geo', { body: {} });
     expect(result.current.geoData).toEqual({ ip: '200.1.2.3', country: 'BR' });
-    const tentativa = mocks.inserts.find((i) => i.tabela === 'login_attempts');
-    expect(tentativa?.payload.ip_address).toBe('200.1.2.3');
+    // O histórico não é escrito pelo navegador; o IP do servidor vai para o RPC.
+    expect(mocks.rpc).toHaveBeenCalledWith('r2top5_limpa_tentativas', { p_email: 'a@b.c' });
+    expect(mocks.inserts.find((i) => i.tabela === 'login_attempts')).toBeUndefined();
+  });
+
+  it('país bloqueado pelo admin (geo_blocks) nega o login com motivo próprio', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: { allowed: false, reason: 'country_blocked', ip: '5.6.7.8', country: 'KP' },
+      error: null,
+    });
+    const { result } = renderHook(() => useAuthValidation());
+
+    let validacao: { allowed: boolean; reason?: string } | undefined;
+    await act(async () => {
+      validacao = await result.current.validateIp();
+    });
+
+    expect(validacao).toEqual({ allowed: false, reason: 'Acesso não permitido do país: KP' });
+    expect(result.current.geoBlocked).toBe(true);
+    expect(result.current.obterOrigemLogin()).toEqual({ ip: '5.6.7.8', country: 'KP' });
   });
 
   it('sessão: linha nasce sem IP e a edge grava o IP do proxy', async () => {

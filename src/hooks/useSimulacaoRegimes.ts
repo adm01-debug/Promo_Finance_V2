@@ -15,6 +15,11 @@ import type {
 } from '@/lib/tributario/types';
 import { useDecidirRegimeServer } from './useDecidirRegimeServer';
 import {
+  QUERY_KEY_SIMULACOES_REGIME,
+  persistirSimulacaoRegime,
+} from './useHistoricoSimulacoesRegime';
+import { normalizarInputs } from '@/lib/tributario/simulacoes-historico';
+import {
   diagnosticarParametros,
   type AjusteParametro,
 } from '@/lib/tributario/diagnostico-parametros';
@@ -252,21 +257,44 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
         fator_r: resultado.recomendado.fatorR ?? null,
         regime_atual: regimeAtual ?? null,
         regime_recomendado: resultado.recomendado.regime,
-        cenarios: resultado.cenarios as unknown as Json,
-        alertas: resultado.alertas as unknown as Json,
+        cenarios: resultado.cenarios as unknown as NonNullable<Json>,
+        alertas: resultado.alertas as unknown as NonNullable<Json>,
         justificativa: resultado.justificativa,
         economia_anual_estimada: resultado.economiaAnualVsAtual ?? null,
-        parametros: parametros as unknown as Json,
+        parametros: parametros as unknown as NonNullable<Json>,
         created_by: user?.id ?? null,
         audit_log_id: resultado.auditLogId ?? null,
         versao_motor: VERSAO_MOTOR_TRIBUTARIO,
-        ajustes_aplicados: ajustesAplicados as unknown as Json,
+        ajustes_aplicados: ajustesAplicados as unknown as NonNullable<Json>,
       });
       if (error) throw error;
+
+      // Histórico detalhado (`simulacoes`): inputs + hash + resultado por regime.
+      // Falha aqui não desfaz o snapshot acima; é sinalizada ao usuário.
+      try {
+        await persistirSimulacaoRegime({
+          empresaId,
+          userId: user?.id ?? null,
+          inputs: normalizarInputs(parametrosCompletos, {
+            anoReferencia,
+            mesReferencia,
+            regimeAtual: regimeAtual ?? null,
+          }),
+        });
+        return { historicoDetalhado: true as const };
+      } catch (e) {
+        console.error('Erro ao registrar simulação detalhada:', e);
+        return { historicoDetalhado: false as const };
+      }
     },
-    onSuccess: () => {
-      toast.success('Simulação salva no histórico');
+    onSuccess: (r) => {
+      if (r.historicoDetalhado) toast.success('Simulação salva no histórico');
+      else
+        toast.warning('Simulação salva, mas não foi registrada no histórico detalhado', {
+          description: 'Tente salvar novamente para gravar o histórico de simulações.',
+        });
       queryClient.invalidateQueries({ queryKey: ['regimes-simulados', empresaId] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY_SIMULACOES_REGIME] });
     },
     onError: (e: Error) => toast.error(e.message),
   });

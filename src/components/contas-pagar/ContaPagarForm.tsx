@@ -24,6 +24,7 @@ import { ConflitoVersaoError } from '@/lib/optimistic-lock';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -44,7 +45,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
 
-  const processarNF = useProcessarNFMutation();
   const { data: fornecedores = [] } = useFornecedores();
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: contasBancarias = [] } = useContasBancarias();
@@ -67,6 +67,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       recorrente: false,
     },
   });
+
+  const processarNF = useProcessarNFMutation(form.watch('empresa_id') || undefined);
 
   // Navegar fora com o form sujo pede confirmação ("Descartar alterações?")
   useUnsavedChangesGuard(open && form.formState.isDirty);
@@ -235,6 +237,16 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     const file = event.target.files?.[0];
     if (!file) return;
 
+    if (!form.getValues('empresa_id')) {
+      toast({
+        title: 'Selecione a empresa',
+        description: 'Escolha a empresa antes de ler a nota fiscal.',
+        variant: 'destructive',
+      });
+      event.target.value = '';
+      return;
+    }
+
     setIsOcrProcessing(true);
     try {
       const result = await processarNF.mutateAsync(file);
@@ -383,6 +395,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
             requestClose={requestClose}
             isPending={isPending}
           />
+
+          <CustomFieldsPanel entityType="contas_pagar" entityId={conta?.id} />
         </DialogContent>
       </Dialog>
     </>

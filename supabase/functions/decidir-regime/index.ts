@@ -14,6 +14,7 @@ import {
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -297,23 +298,26 @@ Deno.serve(
         Regime Recomendado: ${resultado.recomendado.nome}
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
-          const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.0-flash-exp',
-              messages: [
-                { role: 'system', content: 'Você é um consultor tributário sênior.' },
-                { role: 'user', content: prompt },
-              ],
-            }),
-          });
+          const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
+            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-2.0-flash-exp',
+                messages: [
+                  { role: 'system', content: 'Você é um consultor tributário sênior.' },
+                  { role: 'user', content: prompt },
+                ],
+              }),
+            }
+          );
 
           if (aiResponse.ok) {
-            const aiData = await aiResponse.json();
+            const aiData = JSON.parse(aiResponseText);
             justificativaIA = aiData.choices?.[0]?.message?.content;
           }
         }

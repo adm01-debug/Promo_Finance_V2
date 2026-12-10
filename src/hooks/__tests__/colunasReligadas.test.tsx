@@ -31,7 +31,7 @@ vi.mock('@/lib/formatters', async (orig) => ({
   todayISOLocal: () => '2026-11-13',
 }));
 
-import { useCreateMovimentacao, useCancelTransferencia } from '../useFinancialOperations';
+import { useCancelTransferencia } from '../useFinancialOperations';
 import { useCreditosTributarios } from '../useCreditosTributarios';
 import { useAlertasTributarios } from '../useAlertasTributarios';
 
@@ -68,37 +68,6 @@ beforeEach(() => {
 });
 
 describe('movimentações e transferências', () => {
-  it('insert de movimentação leva conta, vínculos, origem e observações', async () => {
-    const escritas = montaCliente({ data: { id: 'm1' }, error: null });
-    const { result } = renderHook(() => useCreateMovimentacao(), { wrapper });
-
-    await act(async () => {
-      await result.current.mutateAsync({
-        empresa_id: 'emp-1',
-        conta_bancaria_id: 'cb-1',
-        tipo: 'entrada',
-        descricao: 'X',
-        valor: 10,
-        data_movimentacao: '2026-11-13',
-        categoria_id: 'cat-1',
-        conta_receber_id: 'cr-1',
-        origem: 'conciliacao',
-        observacoes: 'obs',
-      });
-    });
-
-    expect(escritas[0]).toMatchObject({
-      tabela: 'movimentacoes',
-      payload: {
-        conta_bancaria_id: 'cb-1',
-        categoria_id: 'cat-1',
-        conta_receber_id: 'cr-1',
-        origem: 'conciliacao',
-        observacoes: 'obs',
-      },
-    });
-  });
-
   it('cancelar transferência grava cancelado_em', async () => {
     const escritas = montaCliente({ data: null, error: null });
     const { result } = renderHook(() => useCancelTransferencia(), { wrapper });

@@ -54,7 +54,7 @@ export function ComparativoRegimes({ resultado }: Props) {
                   borderRadius: '8px',
                   fontSize: '12px',
                 }}
-                formatter={(v: number) => formatCurrency(v)}
+                formatter={(v) => formatCurrency(Number(v))}
               />
               <Bar dataKey="valor" radius={[6, 6, 0, 0]}>
                 {data.map((d) => (

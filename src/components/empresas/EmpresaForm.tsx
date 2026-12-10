@@ -15,7 +15,13 @@ import {
 import { Loader2 } from 'lucide-react';
 import { useCriarEmpresa, useAtualizarEmpresa } from '@/hooks/useEmpresas';
 import { applyCnpjMask, applyPhoneMask, applyCepMask } from '@/lib/masks';
-import { paraPercentual, paraFracao, applyCnaeMask, empresaSchema } from './empresa-form-model';
+import {
+  paraPercentual,
+  paraFracao,
+  applyCnaeMask,
+  empresaSchema,
+  normalizarSigla,
+} from './empresa-form-model';
 import type { EmpresaFormData } from './empresa-form-model';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import {
@@ -24,9 +30,11 @@ import {
   buscarFpas,
 } from '@/lib/tributario/folha/fpas-terceiros';
 import { useResolucaoCnae } from '@/hooks/useCnaes';
+import { useSiglaSugerida } from '@/hooks/useSiglaEmpresa';
 import { CnaeCatalogoInfo } from './CnaeCatalogoInfo';
 import type { EmpresaFormProps } from './EmpresaForm.types';
 import { EmpresaFormCidade } from './EmpresaFormCidade';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 
 export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) {
   const isEditing = !!empresa;
@@ -42,12 +50,14 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
     watch,
     formState: { errors },
     reset,
+    getValues,
   } = useForm<EmpresaFormData>({
     resolver: zodResolver(empresaSchema),
     defaultValues: {
       cnpj: '',
       razao_social: '',
       nome_fantasia: '',
+      sigla: '',
       inscricao_estadual: '',
       telefone: '',
       email: '',
@@ -63,12 +73,15 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
     },
   });
 
+  const formSincronizadoRef = useRef(false);
+
   useEffect(() => {
     if (empresa) {
       reset({
         cnpj: empresa.cnpj || '',
         razao_social: empresa.razao_social || '',
         nome_fantasia: empresa.nome_fantasia || '',
+        sigla: empresa.sigla || '',
         inscricao_estadual: empresa.inscricao_estadual || '',
         telefone: empresa.telefone || '',
         email: empresa.email || '',
@@ -83,6 +96,7 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         aliquota_terceiros: paraPercentual(empresa.aliquota_terceiros) ?? 5.8,
       });
     }
+    formSincronizadoRef.current = true;
   }, [empresa, reset]);
 
   const handleCnpjChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -101,20 +115,11 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
   };
 
   /**
-   * Marca que o CNAE foi editado pelo usuário nesta sessão do formulário.
-   * Sem isso, a derivação assíncrona do catálogo sobrescreveria RAT/Terceiros
-   * já persistidos ao abrir uma empresa em edição — apagando ajustes manuais
-   * (FAP individual, por exemplo) que o usuário fez de propósito.
-   */
-  const cnaeEditadoRef = useRef(false);
-
-  /**
    * Ao digitar o CNAE, deriva automaticamente o FPAS e a alíquota de Terceiros.
    * A derivação é apenas uma sugestão: o usuário pode sobrescrever ambos manualmente.
    */
   const handleCnaeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const masked = applyCnaeMask(e.target.value);
-    cnaeEditadoRef.current = true;
     setValue('cnae_principal', masked, { shouldValidate: true });
     const digitos = masked.replace(/\D/g, '');
     if (digitos.length >= 2) {
@@ -144,6 +149,8 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         cnpj: data.cnpj,
         razao_social: data.razao_social,
         nome_fantasia: data.nome_fantasia || null,
+        // Em branco = não envia: o banco mantém a sigla atual (ou o padrão 'EMP').
+        ...(normalizarSigla(data.sigla) ? { sigla: normalizarSigla(data.sigla) } : {}),
         inscricao_estadual: data.inscricao_estadual || null,
         telefone: data.telefone || null,
         email: data.email || null,
@@ -171,6 +178,16 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
     }
   };
 
+  // Sigla: na criação, sugerida por gerar_sigla_empresa a partir do nome e
+  // editável; depois que o usuário digita, a sugestão para de sobrescrever.
+  const siglaEditadaRef = useRef(false);
+  const nomeBase = (watch('nome_fantasia') || watch('razao_social') || '').trim();
+  const { data: siglaSugerida } = useSiglaSugerida(nomeBase, !isEditing);
+  useEffect(() => {
+    if (isEditing || siglaEditadaRef.current || !siglaSugerida) return;
+    setValue('sigla', normalizarSigla(siglaSugerida));
+  }, [isEditing, siglaSugerida, setValue]);
+
   const ativoValue = watch('ativo');
   const estadoValue = watch('estado');
   const cnaeValue = watch('cnae_principal');
@@ -183,10 +200,22 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
   const resolucaoCnae = useResolucaoCnae(cnaeValue);
   const ratCatalogo = resolucaoCnae.registro?.rat_padrao ?? null;
 
+  /**
+   * CNAE carregado junto com a empresa em edição. O catálogo só pode
+   * sobrescrever o RAT quando o código atual difere deste — caso contrário,
+   * ajustes manuais (FAP individual) seriam apagados ao abrir o formulário.
+   */
+  const cnaeOriginal = empresa?.cnae_principal ?? '';
   useEffect(() => {
-    if (!cnaeEditadoRef.current || ratCatalogo === null) return;
+    if (ratCatalogo === null) return;
+    // Enquanto o `reset` não hidratar o formulário, `cnaeValue` é vazio e
+    // a comparação abaixo daria falso positivo, sobrescrevendo o RAT salvo.
+    if (!formSincronizadoRef.current) return;
+    // `cnaeValue` vem do `watch` e não é atualizado pelo `reset`; lê o valor
+    // real do formulário para comparar com o CNAE que veio da empresa.
+    if (getValues('cnae_principal') === cnaeOriginal) return;
     setValue('aliquota_rat', Number((ratCatalogo * 100).toFixed(2)), { shouldValidate: true });
-  }, [ratCatalogo, setValue]);
+  }, [ratCatalogo, cnaeValue, cnaeOriginal, setValue, getValues]);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -241,6 +270,27 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         {errors.nome_fantasia && (
           <p className="text-sm text-destructive">{errors.nome_fantasia.message}</p>
         )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="sigla">Sigla</Label>
+        <Input
+          id="sigla"
+          {...register('sigla')}
+          onChange={(e) => {
+            siglaEditadaRef.current = true;
+            setValue('sigla', normalizarSigla(e.target.value), { shouldValidate: true });
+          }}
+          placeholder="Ex.: PRO"
+          maxLength={10}
+          disabled={isLoading}
+        />
+        <p className="text-xs text-muted-foreground">
+          {isEditing
+            ? 'Identifica a empresa nos selos e relatórios.'
+            : 'Sugerida a partir do nome; edite se preferir.'}
+        </p>
+        {errors.sigla && <p className="text-sm text-destructive">{errors.sigla.message}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -406,6 +456,7 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
           </Button>
         </div>
       </div>
+      <CamposPersonalizados entityType="empresas" registro={empresa} empresaId={empresa?.id} />
     </form>
   );
 }

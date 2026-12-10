@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
@@ -98,74 +99,80 @@ REGRAS:
 4. Priorize alertas de risco
 5. Sugira ações concretas`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um CFO especialista. Responda APENAS com JSON válido seguindo a estrutura: {"resumo": "string", "insights": [{"tipo": "alerta|oportunidade|recomendacao", "titulo": "string", "descricao": "string", "impacto": "string opcional", "prioridade": "alta|media|baixa"}], "acoes_sugeridas": ["string"], "score_saude": number}',
-          },
-          { role: 'user', content: prompt },
-        ],
-        tools: [
-          {
-            type: 'function',
-            function: {
-              name: 'analise_fluxo',
-              description: 'Retorna análise estruturada do fluxo de caixa',
-              parameters: {
-                type: 'object',
-                properties: {
-                  resumo: {
-                    type: 'string',
-                    description: 'Resumo executivo da situação financeira em 1-2 frases',
-                  },
-                  insights: {
-                    type: 'array',
-                    items: {
-                      type: 'object',
-                      properties: {
-                        tipo: { type: 'string', enum: ['alerta', 'oportunidade', 'recomendacao'] },
-                        titulo: { type: 'string' },
-                        descricao: { type: 'string' },
-                        impacto: { type: 'string' },
-                        prioridade: { type: 'string', enum: ['alta', 'media', 'baixa'] },
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-2.5-flash',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um CFO especialista. Responda APENAS com JSON válido seguindo a estrutura: {"resumo": "string", "insights": [{"tipo": "alerta|oportunidade|recomendacao", "titulo": "string", "descricao": "string", "impacto": "string opcional", "prioridade": "alta|media|baixa"}], "acoes_sugeridas": ["string"], "score_saude": number}',
+            },
+            { role: 'user', content: prompt },
+          ],
+          tools: [
+            {
+              type: 'function',
+              function: {
+                name: 'analise_fluxo',
+                description: 'Retorna análise estruturada do fluxo de caixa',
+                parameters: {
+                  type: 'object',
+                  properties: {
+                    resumo: {
+                      type: 'string',
+                      description: 'Resumo executivo da situação financeira em 1-2 frases',
+                    },
+                    insights: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          tipo: {
+                            type: 'string',
+                            enum: ['alerta', 'oportunidade', 'recomendacao'],
+                          },
+                          titulo: { type: 'string' },
+                          descricao: { type: 'string' },
+                          impacto: { type: 'string' },
+                          prioridade: { type: 'string', enum: ['alta', 'media', 'baixa'] },
+                        },
+                        required: ['tipo', 'titulo', 'descricao', 'prioridade'],
                       },
-                      required: ['tipo', 'titulo', 'descricao', 'prioridade'],
+                    },
+                    acoes_sugeridas: {
+                      type: 'array',
+                      items: { type: 'string' },
+                    },
+                    score_saude: {
+                      type: 'number',
+                      description: 'Score de saúde financeira de 0 a 100',
                     },
                   },
-                  acoes_sugeridas: {
-                    type: 'array',
-                    items: { type: 'string' },
-                  },
-                  score_saude: {
-                    type: 'number',
-                    description: 'Score de saúde financeira de 0 a 100',
-                  },
+                  required: ['resumo', 'insights', 'acoes_sugeridas', 'score_saude'],
                 },
-                required: ['resumo', 'insights', 'acoes_sugeridas', 'score_saude'],
               },
             },
-          },
-        ],
-        tool_choice: { type: 'function', function: { name: 'analise_fluxo' } },
-      }),
-    });
+          ],
+          tool_choice: { type: 'function', function: { name: 'analise_fluxo' } },
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      log.error('Erro na API Lovable AI:', { context: { args: [response.status, errorText] } });
-      throw new Error(`Erro na API: ${response.status}`);
+    if (!aiResp.ok) {
+      const errorText = aiText;
+      log.error('Erro na API Lovable AI:', { context: { args: [aiResp.status, errorText] } });
+      throw new Error(`Erro na API: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     log.info('Resposta da IA:', { context: { args: [JSON.stringify(aiData, null, 2)] } });
 
     // Extrair argumentos do tool call

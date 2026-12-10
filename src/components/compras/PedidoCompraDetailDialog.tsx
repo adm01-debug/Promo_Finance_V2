@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -16,6 +16,8 @@ import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useAuth } from '@/hooks/useAuth';
+import { ConferenciaRecebimento } from '@/components/compras/ConferenciaRecebimento';
+import type { ConferenciaPedido } from '@/lib/compras/conferencia-pedido';
 
 type PedidoCompraComItens = Tables<'pedidos_compra'> & {
   fornecedores: Pick<Tables<'fornecedores'>, 'nome_fantasia' | 'razao_social'> | null;
@@ -43,7 +45,21 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const [updating, setUpdating] = useState(false);
+  const [conferindo, setConferindo] = useState(false);
+  const [conferencia, setConferencia] = useState<ConferenciaPedido | null>(null);
   const ehProprioSolicitante = !!pedido && pedido.user_id === user?.id;
+
+  const itensConferencia = useMemo(
+    () =>
+      (pedido?.itens_pedido_compra ?? []).map((item) => ({
+        id: item.id,
+        descricao: item.descricao,
+        quantidade: Number(item.quantidade),
+        valorUnitario: Number(item.valor_unitario),
+        valorTotal: Number(item.valor_total),
+      })),
+    [pedido]
+  );
 
   async function atualizarStatus(novoStatus: string) {
     if (!pedido) return;
@@ -63,6 +79,7 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
       );
     } finally {
       setUpdating(false);
+      setConferindo(false);
     }
   }
 
@@ -130,6 +147,18 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                 ))}
               </div>
 
+              {conferindo && (
+                <div className="space-y-3 border-t border-line-2 pt-4">
+                  <div className="text-[10px] uppercase font-bold text-muted-foreground">
+                    Conferência pedido × recebimento × nota (DD-136)
+                  </div>
+                  <ConferenciaRecebimento
+                    itens={itensConferencia}
+                    dataPrevista={pedido.previsao_entrega}
+                    onResultado={setConferencia}
+                  />
+                </div>
+              )}
               <div className="flex items-center justify-between pt-2 border-t border-line-2">
                 <span className="text-sm font-black uppercase tracking-widest text-muted-foreground">
                   Total
@@ -169,7 +198,7 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                   </Button>
                 </>
               )}
-              {pedido.status === 'aprovado' && (
+              {pedido.status === 'aprovado' && !conferindo && (
                 <>
                   <Button
                     type="button"
@@ -183,9 +212,29 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                     type="button"
                     className="bg-primary font-black"
                     disabled={updating}
-                    onClick={() => atualizarStatus('recebido')}
+                    onClick={() => setConferindo(true)}
                   >
                     Marcar como Recebido
+                  </Button>
+                </>
+              )}
+              {pedido.status === 'aprovado' && conferindo && (
+                <>
+                  <Button type="button" variant="ghost" onClick={() => setConferindo(false)}>
+                    Voltar
+                  </Button>
+                  <Button
+                    type="button"
+                    className="bg-primary font-black"
+                    disabled={updating || !conferencia}
+                    onClick={() => atualizarStatus('recebido')}
+                  >
+                    {conferencia &&
+                    (conferencia.resultado === 'aprovado' ||
+                      conferencia.resultado === 'falta' ||
+                      conferencia.resultado === 'sobra')
+                      ? 'Confirmar recebimento'
+                      : 'Confirmar com revisão pendente'}
                   </Button>
                 </>
               )}

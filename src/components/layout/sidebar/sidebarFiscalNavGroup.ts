@@ -12,6 +12,7 @@ import {
   FileSignature,
   FileSpreadsheet,
   FileText,
+  History,
   Landmark,
   Receipt,
   RefreshCcw,
@@ -94,6 +95,7 @@ export const fiscalNavGroup: NavGroup = {
       href: '/tributario/simulacao-regimes',
       highlight: true,
     },
+    { icon: History, href: '/tributario/historico-simulacoes' },
     {
       icon: Sparkles,
       href: '/tributario/oportunidades-elisao',

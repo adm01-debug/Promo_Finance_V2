@@ -24,7 +24,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'compare-schemas',
   'conciliacao-ia',
   'consulta-tributaria',
-  'convidar-contador',
   'copilot-global',
   'copilot-tributario',
   'credito-analise',
@@ -36,8 +35,11 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'enviar-convite-organizacao',
   'enviar-digest-conformidade',
   'enviar-relatorios-tributarios-agendados',
+  // RB-009: cópias versionadas do promo-tarefas (DEC-01); não se editam aqui. Saem
+  // da lista quando o promo-tarefas exportar o handler com `import.meta.main`.
+  'eventos-despachante',
+  'eventos-inbox',
   'executar-fechamento-tributario',
-  'executar-regua-cobranca',
   'executar-relatorios',
   'exportar-sped-contribuicoes',
   'gerar-acoes-recomendadas',

@@ -38,18 +38,19 @@ permissions:
   contents: read
 
 jobs:
-  # Job de pré-requisito SEM environment: verifica se os secrets de repositório
-  # estão configurados ANTES de solicitar aprovação no Production-Ops.
-  # Quando ausentes, termina com success + warning e o job migrate fica skipped.
-  # Quando presentes, sinaliza ready=true e o migrate roda normalmente.
+  # Job de pré-requisito no mesmo environment do migrate (Production-Ops),
+  # para que a verificação enxergue exatamente os secrets que o migrate
+  # enxerga. Quando ausentes, termina com success + warning e o job migrate
+  # fica skipped. Quando presentes, sinaliza ready=true e o migrate roda.
   #
-  # Nota técnica: secrets.PROD_DB_URL e secrets.SUPABASE_ACCESS_TOKEN são
-  # secrets de REPOSITÓRIO (não de environment), portanto acessíveis aqui.
-  # Secrets exclusivos do environment Production-Ops seriam inacessíveis, mas
-  # nenhum secret crítico deste workflow é exclusivo de environment.
+  # Etapa 083: PROD_DB_URL saiu do escopo do repositório e vive no environment
+  # Production-Ops; SUPABASE_ACCESS_TOKEN continua no repositório.
   check-secrets:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    # Etapa 083: PROD_DB_URL vem do environment Production-Ops, o mesmo do job
+    # migrate que este check libera.
+    environment: Production-Ops
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:

@@ -20,7 +20,7 @@ Papéis de organização (`OrgPapel`, não confundir com `app_role`): `RESPONSAV
 ## Rotas privilegiadas (`src/routes/*Routes.tsx` + `ProtectedRoute`)
 
 As rotas do app exigem autenticação (`ProtectedRoute`); `requiredRoles` é usado
-apenas nas 29 rotas abaixo (lidas de `src/routes/*Routes.tsx`; o teste
+apenas nas 30 rotas abaixo (lidas de `src/routes/*Routes.tsx`; o teste
 `src/routes/__tests__/matriz-papeis.contract.test.ts` falha se esta tabela
 divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 
@@ -37,6 +37,7 @@ divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 | `/admin/system-health`            | `admin`               | `adminRoutes.tsx`      |
 | `/admin/sre`                      | `admin`               | `adminRoutes.tsx`      |
 | `/admin/bloat-monitor`            | `admin`               | `adminRoutes.tsx`      |
+| `/admin/barramento`               | `admin`               | `adminRoutes.tsx`      |
 | `/admin/sso`                      | `admin`               | `adminRoutes.tsx`      |
 | `/admin/sso-jit-events`           | `admin`               | `adminRoutes.tsx`      |
 | `/admin/scim-audit`               | `admin`               | `adminRoutes.tsx`      |
@@ -65,11 +66,11 @@ autenticação; a autorização fina fica com RLS + `user_empresas`.
 negativo em `e2e/auth/admin-rbac.e2e.ts` (roda só com
 `E2E_NONADMIN_EMAIL`/`E2E_NONADMIN_PASSWORD`).
 
-> **Não roda no CI hoje.** O passo "E2E crítico obrigatório" de
-> `.github/workflows/ci.yml` executa esse arquivo, mas só recebe `E2E_USER_*`;
-> sem `E2E_NONADMIN_*` o bloco das 9 rotas é pulado (`testInfo.skip`). Até os
-> secrets existirem no environment do CI e serem passados a esse passo, o gate
-> das 9 rotas não tem cobertura automatizada (E-030 parcial).
+> **Roda no CI.** O passo "E2E crítico obrigatório" de `.github/workflows/ci.yml`
+> recebe `E2E_NONADMIN_EMAIL`/`E2E_NONADMIN_PASSWORD` além de `E2E_USER_*`, então
+> o bloco das 9 rotas roda como gate (E-030 fechado). Sem os secrets no
+> environment o bloco é pulado (`testInfo.skip`) e o gate volta a ficar sem
+> cobertura automatizada.
 
 ## Edge Functions — padrão de autorização
 

@@ -5,7 +5,6 @@ import { Progress } from '@/components/ui/progress';
 import { TabsContent } from '@/components/ui/tabs';
 import {
   AlertCircle,
-  CheckCheck,
   CheckCircle2,
   Download,
   FilePieChart,
@@ -17,6 +16,7 @@ import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 import { baixarRelatorioAuditoriaCreditos } from '@/lib/tributario/relatorio-pdf';
 import type { Database } from '@/integrations/supabase/types';
 import { openExternal } from '@/lib/open-external';
+import { RegraAplicadaCredito } from './regras-creditos/RegraAplicadaCredito';
 
 type CreditoAuditoriaRow = Database['public']['Tables']['elisao_creditos_auditoria']['Row'];
 
@@ -26,9 +26,12 @@ interface CreditoAuditoriaComRelacoes extends CreditoAuditoriaRow {
   nota?: {
     arquivo_nome?: string | null;
     arquivo_url?: string | null;
+    /** A edge de OCR grava em `dados_extraidos`; o XML importado, no esquema antigo. */
     dados_extraidos?: unknown;
+    valor_total?: number | null;
+    nome_emitente?: string | null;
   } | null;
-  regra?: { descricao?: string | null } | null;
+  regra?: { codigo?: string | null; nome?: string | null; descricao?: string | null } | null;
 }
 
 interface AuditoriaTabProps {
@@ -61,18 +64,18 @@ export function AuditoriaTab({
                     <Badge variant="outline">{c.ncm}</Badge>
                     <Badge variant="secondary">{c.cst_csosn}</Badge>
                     <span className="text-sm font-medium">
-                      Nota: {c.nota?.arquivo_nome || 'Identificada'}
+                      Nota:{' '}
+                      {c.nota?.arquivo_nome ||
+                        c.nota?.nome_emitente ||
+                        (c.nota?.valor_total != null
+                          ? `R$ ${c.nota.valor_total.toFixed(2)}`
+                          : 'Identificada')}
                     </span>
                   </div>
                   <CardTitle className="text-lg">
                     Crédito de {formatCurrency(c.valor_credito_calculado)}
                   </CardTitle>
-                  {c.regra && (
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <CheckCheck className="h-3 w-3 text-success" />
-                      <span>Regra: {c.regra.descricao}</span>
-                    </div>
-                  )}
+                  <RegraAplicadaCredito credito={c} />
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   <Badge
@@ -116,8 +119,7 @@ export function AuditoriaTab({
                   </span>
                   <span className="font-semibold">
                     {((c.nota?.dados_extraidos as Record<string, unknown> | undefined)?.cst as
-                      | string
-                      | undefined) || 'N/D'}
+                      string | undefined) || 'N/D'}
                   </span>
                 </div>
                 <div>

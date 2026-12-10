@@ -17,7 +17,101 @@ import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 const log = createLogger('whatsapp-webhook');
+
+/** E104: ordem de progresso do status. Um evento nunca regride o estado. */
+export const PROGRESSO_WHATSAPP = ['enviado', 'entregue', 'lido'] as const;
+export type EstadoWhatsapp = (typeof PROGRESSO_WHATSAPP)[number];
+
+/**
+ * Evento do provedor → estado local. O que o mapa não conhece (evento
+ * atrasado, status novo do provedor) não é progresso e não grava status.
+ * Antes, o encadeado gravava 'enviado' para qualquer status desconhecido.
+ */
+export function estadoPorEvento(status: string | undefined): EstadoWhatsapp | null {
+  if (status === 'read') return 'lido';
+  if (status === 'delivered') return 'entregue';
+  return status ? 'enviado' : null;
+}
+
+/**
+ * Tabela que carrega o status da mensagem. A confirmação de envio passa por
+ * RPC (historico_cobranca, etapa 102); `execucoes_cobranca` fica acessível
+ * por env para rollback sem deploy. Ler a primeira coluna que responde.
+ */
+export async function tabelaStatusAlvo(
+  supabase: SupabaseClient,
+  messageId: string
+): Promise<'historico_cobranca' | 'execucoes_cobranca' | null> {
+  const { data: historico, error } = await supabase
+    .from('historico_cobranca')
+    .select('id')
+    .eq('provider_message_id', messageId)
+    .limit(1);
+  if (error) throw new RetryableError(`select historico_cobranca: ${error.message}`);
+  if (historico && historico.length > 0) return 'historico_cobranca';
+
+  // etapa 202: `execucoes_cobranca` não tem `provider_message_id` (a coluna só
+  // existe em historico_cobranca, gravada por confirmar_envio_cobranca); o
+  // select antigo errava sempre e caía em RetryableError antes de tudo.
+  return null;
+}
+
+/** Estados anteriores ao alvo — os únicos que a transição pode substituir. */
+export function estadosAnteriores(alvo: EstadoWhatsapp): EstadoWhatsapp[] {
+  return PROGRESSO_WHATSAPP.slice(0, PROGRESSO_WHATSAPP.indexOf(alvo));
+}
+
+/** Empresa (tenant) dona do envio que gerou esta resposta do cliente. */
+export interface VinculoEnvio {
+  empresa_id: string;
+  conta_receber_id: string | null;
+}
+
+/**
+ * Etapa 202: resolve o tenant pelo `provider_message_id` do envio
+ * (historico_cobranca, gravado por confirmar_envio_cobranca). Quando não há
+ * elo, tenta o telefone apenas para contar empresas distintas: só devolve
+ * vínculo se exatamente UMA empresa casar. Caso contrário devolve `null` — é
+ * preferível perder uma linha de auditoria a gravá-la no tenant errado.
+ */
+export async function empresaDoEnvio(
+  supabase: SupabaseClient,
+  { messageId, telefone }: { messageId?: string | null; telefone?: string | null }
+): Promise<VinculoEnvio | null> {
+  if (messageId) {
+    const { data, error } = await supabase
+      .from('historico_cobranca')
+      .select('empresa_id, conta_receber_id')
+      .eq('provider_message_id', messageId)
+      .limit(1)
+      .maybeSingle();
+    if (error) throw new RetryableError(`select historico_cobranca: ${error.message}`);
+    const linha = data as VinculoEnvio | null;
+    if (linha?.empresa_id) return linha;
+  }
+
+  if (!telefone) return null;
+  const { data: porTelefone, error: telefoneError } = await supabase
+    .from('execucoes_cobranca')
+    .select('empresa_id, conta_receber_id')
+    .eq('destinatario', telefone)
+    .limit(5);
+  if (telefoneError)
+    throw new RetryableError(`select execucoes_cobranca: ${telefoneError.message}`);
+  const empresas = new Set(
+    ((porTelefone ?? []) as VinculoEnvio[]).map((r) => r.empresa_id).filter(Boolean)
+  );
+  if (empresas.size !== 1) {
+    log.warn('whatsapp_reply_sem_vinculo_unico', {
+      context: { message_id: messageId ?? null, empresas_distintas: empresas.size },
+    });
+    return null;
+  }
+  const unico = ((porTelefone ?? []) as VinculoEnvio[])[0];
+  return { empresa_id: unico.empresa_id, conta_receber_id: unico.conta_receber_id ?? null };
+}
 
 async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
@@ -91,37 +185,56 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       { source: 'whatsapp', externalId, eventType: event, payload: body },
       async () => {
         if (messageId && status) {
-          // 1. Atualizar status na fila ou execuções
-          const { error: updateError } = await supabase
-            .from('execucoes_cobranca')
-            .update({
-              status: status === 'read' ? 'lido' : status === 'delivered' ? 'entregue' : 'enviado',
-              metadata: { ...rawPayload, updated_at: new Date().toISOString() },
-            })
-            .eq('provider_message_id', messageId);
-          if (updateError)
-            throw new RetryableError(`update execucoes_cobranca: ${updateError.message}`);
+          const avancar = estadoPorEvento(status);
+          if (!avancar) {
+            // E104: evento atrasado ou status novo do provedor não é progresso.
+            log.warn('whatsapp_status_desconhecido', {
+              context: { message_id: messageId, status },
+            });
+          } else {
+            // 1. Atualizar status na fila ou execuções
+            const tabela = await tabelaStatusAlvo(supabase, messageId);
+            if (tabela) {
+              const { error: updateError } = await supabase
+                .from(tabela)
+                .update({
+                  status: avancar,
+                  metadata: { ...rawPayload, updated_at: new Date().toISOString() },
+                })
+                // Só avança: um 'delivered' atrasado não rebaixa 'lido'.
+                .in('status', estadosAnteriores(avancar))
+                .eq('provider_message_id', messageId);
+              if (updateError) throw new RetryableError(`update ${tabela}: ${updateError.message}`);
+            }
+          }
+        }
 
-          // 2. Se for resposta (reply), registrar na auditoria/notificações
-          if (event === 'message') {
-            const { data: exec } = await supabase
-              .from('execucoes_cobranca')
-              .select('empresa_id, conta_receber_id')
-              .eq('destinatario', from)
-
-              .order('created_at', { ascending: false })
-              .limit(1)
-              .maybeSingle();
-
-            if (exec) {
-              // conta_receber_id não é id de asaas_payments, então não cabe em
-              // asaas_payment_id (FK -> asaas_payments.id): vai em details.
-              const { error: auditError } = await supabase.from('asaas_audit_trail').insert({
-                action: 'WHATSAPP_REPLY',
-                details: { message: body.text, from, conta_receber_id: exec.conta_receber_id },
-              });
-              if (auditError)
-                throw new RetryableError(`insert asaas_audit_trail: ${auditError.message}`);
+        // 2. Resposta (reply) do cliente. O evento `message` do provedor traz
+        // texto e remetente mas NÃO status — por isso o bloco é irmão do status,
+        // não filho (antes ele nunca rodava para uma resposta de verdade).
+        if (event === 'message') {
+          // etapa 202: a empresa vem do elo real (historico_cobranca.provider_message_id),
+          // nunca do telefone. Sem elo, o telefone serve só para CONTAR empresas:
+          // gravar na empresa errada vaza a conversa de um cliente para outro tenant.
+          const vinculo = await empresaDoEnvio(supabase, {
+            messageId: messageId ?? null,
+            telefone: from,
+          });
+          if (vinculo) {
+            // conta_receber_id não é id de asaas_payments, então não cabe em
+            // asaas_payment_id (FK -> asaas_payments.id): vai em details.
+            // asaas_audit_trail não tem coluna empresa_id, logo o tenant vai no JSON.
+            const { error: auditError } = await supabase.from('asaas_audit_trail').insert({
+              action: 'WHATSAPP_REPLY',
+              details: {
+                message: body.text,
+                from,
+                empresa_id: vinculo.empresa_id,
+                conta_receber_id: vinculo.conta_receber_id,
+              },
+            });
+            if (auditError) {
+              throw new RetryableError(`insert asaas_audit_trail: ${auditError.message}`);
             }
           }
         }

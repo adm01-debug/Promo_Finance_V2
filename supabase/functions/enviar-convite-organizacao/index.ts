@@ -16,6 +16,11 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('enviar-convite-organizacao');
 
 const BodySchema = z.object({
@@ -180,19 +185,23 @@ Deno.serve(
         <p style="font-size:13px;color:#555">Este convite expira em ${expiraEm}. Se você não reconhece este convite, ignore este e-mail.</p>
       </div>`;
 
-        const resp = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            'Content-Type': 'application/json',
+        const { response: resp } = await fetchComTimeout(
+          'https://api.resend.com/emails',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: Deno.env.get('RESEND_FROM') ?? 'Convites <onboarding@resend.dev>',
+              to: [convite.email_convidado],
+              subject: `Convite para ${org?.nome ?? 'organização'}`,
+              html,
+            }),
           },
-          body: JSON.stringify({
-            from: Deno.env.get('RESEND_FROM') ?? 'Convites <onboarding@resend.dev>',
-            to: [convite.email_convidado],
-            subject: `Convite para ${org?.nome ?? 'organização'}`,
-            html,
-          }),
-        });
+          RESEND_TIMEOUT_MS
+        );
 
         if (!resp.ok) {
           const detalhe = await resp.text();

@@ -26,8 +26,8 @@ vi.mock('framer-motion', () => ({
         ({ children, ...rest }: Record<string, unknown> & { children?: React.ReactNode }) => {
           const { initial, animate, exit, transition, variants, whileHover, whileTap, ...dom } =
             rest;
-          const Tag = tag as keyof JSX.IntrinsicElements;
-          return <Tag {...(dom as object)}>{children}</Tag>;
+          const Tag = tag as React.ElementType;
+          return <Tag {...(dom as Record<string, unknown>)}>{children}</Tag>;
         },
     }
   ),
@@ -35,6 +35,7 @@ vi.mock('framer-motion', () => ({
 }));
 vi.mock('@/components/nfe/NFePreview', () => ({ NFePreview: () => null }));
 vi.mock('@/components/nfe/EventosHistorico', () => ({ EventosHistorico: () => null }));
+vi.mock('@/components/nfe/ManifestacoesHistorico', () => ({ ManifestacoesHistorico: () => null }));
 vi.mock('@/components/nfe/AlertasRejeicao', () => ({ AlertasRejeicao: () => null }));
 vi.mock('@/components/nfe/SefazAnalytics', () => ({ SefazAnalytics: () => null }));
 vi.mock('@/components/nfe/InutilizacaoNFe', () => ({ InutilizacaoNFe: () => null }));

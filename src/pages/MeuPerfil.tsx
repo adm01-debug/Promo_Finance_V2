@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { SsoProfileSyncBanner } from '@/components/profile/SsoProfileSyncBanner';
+import { VerificacaoEmailCard } from '@/components/profile/VerificacaoEmailCard';
 import { logger } from '@/lib/logger';
 import { invokeEdge } from '@/lib/edge-function-error';
 
@@ -176,6 +177,8 @@ export default function MeuPerfil() {
           </Button>
         </CardContent>
       </Card>
+
+      <VerificacaoEmailCard />
 
       {/* Alterar Senha */}
       <Card>

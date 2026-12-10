@@ -21,10 +21,10 @@ import type { ZodTypeAny } from '../zod.ts';
 import {
   fakeEnv,
   fakeSupabase,
+  type Handler,
   hmacHex,
   rpcsWebhook,
   signHmac,
-  type Handler,
 } from './contract-harness.ts';
 
 export type Kind = 'json' | 'text' | 'form' | 'none';
@@ -94,10 +94,13 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['detectar-anomalias-financeiras', 'json', 'jwt', true],
   ['digest-silenciamentos-erro', 'json', 'secret', false],
   ['enviar-alerta-email', 'json', 'secret', false],
+  ['enviar-sms-cobranca', 'json', 'jwt', false],
   ['enviar-bitrix24-tributario', 'json', 'jwt', false],
   ['enviar-convite-organizacao', 'json', 'jwt', true],
   ['enviar-digest-conformidade', 'json', 'jwt', true],
   ['enviar-relatorios-tributarios-agendados', 'none', 'secret', false],
+  ['eventos-despachante', 'json', 'secret', false], // cron autentica por x-cron-secret e verify_jwt = false
+  ['eventos-inbox', 'text', 'hmac', false], // RB-009: cópia do promo-tarefas; HMAC sobre x-timestamp + corpo
   ['executar-analise-preditiva', 'none', 'secret', false],
   ['executar-fechamento-tributario', 'json', 'jwt', true],
   ['executar-regua-cobranca', 'json', 'secret', false],
@@ -126,6 +129,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['insights-relatorio', 'json', 'jwt', false],
   ['log-sped-bitrix24', 'json', 'jwt', true],
   ['mcp-query', 'none', 'secret', false],
+  ['mfa-sessoes', 'json', 'jwt', true],
   ['monitor-health', 'none', 'secret', false],
   ['monitorar-erros-frontend', 'json', 'secret', false],
   ['n8n-callback', 'text', 'hmac', false],
@@ -134,6 +138,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['nfe-vinculo-proxy', 'json', 'jwt', true],
   ['notify-performance-alert', 'json', 'secret', false],
   ['notify-saved-filter', 'json', 'jwt', true],
+  ['observabilidade-banco', 'json', 'jwt', true],
   ['open-finance', 'json', 'jwt', true],
   ['overlay-rejeicoes-auditoria', 'json', 'jwt', true],
   ['prever-carga-tributaria', 'json', 'jwt', false],
@@ -141,6 +146,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['processar-nf-ocr', 'json', 'jwt', true],
   ['processar-solicitacao-lgpd', 'json', 'jwt', true],
   ['projecao-reforma', 'json', 'jwt', true],
+  ['receber-venda-aprovada', 'text', 'hmac', false],
   ['relatorio-diario-anomalias', 'json', 'jwt', true],
   ['reprocessar-creditos-ibscbs', 'none', 'secret', false],
   ['scim-server', 'json', 'secret', false],
@@ -153,6 +159,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['simular-real', 'json', 'jwt', true],
   ['simular-simples', 'json', 'jwt', true],
   ['sincronizar-anomalia-bitrix24', 'json', 'jwt', true],
+  ['sincronizar-espelho-fontes', 'json', 'secret', false],
   ['sso-callback', 'form', 'jwt', false],
   ['sso-generate-metadata', 'json', 'jwt', true],
   ['sso-initiate', 'json', 'public', false],
@@ -168,6 +175,8 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['validar-token-contador', 'json', 'jwt', false],
   ['validate-ip-geo', 'json', 'public', false],
   ['verificar-conformidade-fiscal', 'json', 'jwt', true],
+  ['webauthn-autenticacao', 'json', 'jwt', true],
+  ['webauthn-registro', 'json', 'jwt', true],
   ['webhook-replay', 'json', 'jwt', false],
   ['webhook-retry-worker', 'json', 'secret', false],
   ['webhook-simulator', 'json', 'jwt', true],
@@ -180,9 +189,33 @@ const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
+/** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
+const EMPRESA_FIXTURE = 'empresa-anonimizada-0001';
+
 function bancoDeWebhook(provedor: string) {
   return fakeSupabase({
-    tabelas: { integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }] },
+    tabelas: {
+      integration_secrets: [
+        {
+          chave: `${provedor}_webhook_secret`,
+          valor: SEGREDO,
+        },
+      ],
+      // O bling-webhook grava alerta roteado por empresa (criarAlertaBling):
+      // sem empresa conectada e sem destinatário o evento vira retry.
+      ...(provedor === 'bling'
+        ? {
+            bling_tokens: [{ empresa_id: EMPRESA_FIXTURE }],
+            profiles: [
+              {
+                id: '00000000-0000-4000-8000-000000000001',
+                empresa_id: EMPRESA_FIXTURE,
+                role: 'admin',
+              },
+            ],
+          }
+        : {}),
+    },
     unicos: { webhook_nonce: ['source', 'nonce'] },
     rpc: rpcsWebhook(),
   });
@@ -195,7 +228,10 @@ function webhookHmac(provedor: 'bling' | 'bitrix24' | 'whatsapp', fn: string): C
       const { createHandler } = await import(`../../${fn}/index.ts`);
       const banco = bancoDeWebhook(provedor);
       return {
-        handler: createHandler({ supabase: () => banco.client, env: () => undefined }),
+        handler: createHandler({
+          supabase: () => banco.client,
+          env: () => undefined,
+        }),
         autenticar: (corpo) => signHmac(SEGREDO, corpo, provedor),
       };
     },
@@ -232,6 +268,16 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
           admin: banco.client,
           // E-171: rate limit coberto em n8n-callback/index.test.ts; aqui sempre libera.
           rateLimit: async () => null,
+          // E-179: a idempotência atômica é coberta em n8n-callback/index.test.ts.
+          processar: async () => ({
+            claim: {
+              id: 'wh-contract',
+              status: 'success',
+              attempts: 1,
+              alreadyProcessed: false,
+            },
+            result: { ok: true },
+          }),
         }),
         autenticar: async (corpo) => ({
           'x-n8n-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
@@ -248,7 +294,10 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
         handler: createHandler({
           getEnv: fakeEnv({ CI_GATE_LOG_SECRET: SEGREDO }).get,
           readJson: (req: Request) => req.json(),
-          insertRows: async (rows: unknown[]) => ({ error: null, count: rows.length }),
+          insertRows: async (rows: unknown[]) => ({
+            error: null,
+            count: rows.length,
+          }),
         }),
         autenticar: async () => ({ 'x-ci-gate-secret': SEGREDO }),
       };
@@ -274,6 +323,51 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       };
     },
     sucesso: [200],
+  },
+  'receber-venda-aprovada': {
+    schema: async () => (await import('../../receber-venda-aprovada/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../receber-venda-aprovada/index.ts');
+      const banco = fakeSupabase({
+        tabelas: { vendas_recebidas: [] },
+      });
+      return {
+        handler: createHandler({
+          supabase: () => banco.client,
+          env: fakeEnv({ CHAMPIONS_VENDA_WEBHOOK_SECRET: SEGREDO }).get,
+        }),
+        autenticar: async (corpo) => ({
+          'x-webhook-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
+        }),
+      };
+    },
+    sucesso: [201],
+  },
+  'sincronizar-espelho-fontes': {
+    schema: async () => (await import('../../sincronizar-espelho-fontes/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../sincronizar-espelho-fontes/index.ts');
+      const banco = fakeSupabase({
+        tabelas: {
+          integration_secrets: [
+            {
+              chave: 'sincronizar_espelho',
+              valor: SEGREDO,
+            },
+          ],
+        },
+      });
+      return {
+        handler: createHandler({
+          supabase: () => banco.client,
+          // Sem credencial de fonte externa: a função não chama a rede.
+          env: fakeEnv({}).get,
+        }),
+        autenticar: async () => ({ 'x-internal-secret': SEGREDO }),
+      };
+    },
+    sucesso: [200, 207, 500],
+    toleraCorpoInvalido: true,
   },
   'convidar-usuario': {
     schema: async () => (await import('../../convidar-usuario/schema.ts')).RequestSchema,
@@ -318,6 +412,10 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     montar: async () => {
       const { createHandler } = await import('../../sso-logout/index.ts');
       const banco = fakeSupabase({
+        // Contador de rate limit liberado: a matriz E-165 dispara dezenas de
+        // casos seguidos pelo mesmo IP de teste e estourava o limite de 30
+        // antes de chegar na validação de payload que o caso afirma.
+        rpc: { rate_limit_check: () => [{ permitido: true, contagem: 1 }] },
         tabelas: {
           sso_providers: [
             {
@@ -345,12 +443,17 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     schema: async () => (await import('../../webhook-retry-worker/schema.ts')).RequestSchema,
     montar: async () => {
       const { createHandler } = await import('../../webhook-retry-worker/index.ts');
-      const banco = fakeSupabase({ rpc: { webhook_dequeue_retries: () => [] } });
+      const banco = fakeSupabase({
+        rpc: { webhook_dequeue_retries: () => [] },
+      });
       return {
         handler: createHandler({
           supabase: () => banco.client,
           env: () => undefined,
-          exigirChamadaInterna: async () => ({ ok: true, dados: { origem: 'service_role' } }),
+          exigirChamadaInterna: async () => ({
+            ok: true,
+            dados: { origem: 'service_role' },
+          }),
           fetch: () => Promise.reject(new Error('sem rede')),
         }),
         autenticar: async () => ({ Authorization: 'Bearer service-role' }),

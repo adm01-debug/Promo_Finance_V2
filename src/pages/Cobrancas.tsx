@@ -31,6 +31,7 @@ import {
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { NegociacaoIA } from '@/components/cobranca/NegociacaoIA';
 import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { FilaCobrancasPanel } from '@/components/cobranca/FilaCobrancasPanel';
 import { NegativacoesProtestosPanel } from '@/components/cobranca/NegativacoesProtestosPanel';
 import { WhatsAppHistoryPanel } from '@/components/cobranca/WhatsAppHistoryPanel';
@@ -42,6 +43,7 @@ import { MetricasPorCanal } from '@/components/cobranca/MetricasPorCanal';
 import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSegmentada';
 import { CustomerDeepScore } from '@/components/cobranca/CustomerDeepScore';
 import { AcordoParcelamentoDialog } from '@/components/cobranca/AcordoParcelamentoDialog';
+import { AcordosAtivosPanel } from '@/components/cobranca/AcordosAtivosPanel';
 import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
@@ -203,7 +205,10 @@ export default function Cobrancas() {
         </TabsContent>
 
         <TabsContent value="regua">
-          <ReguaCobrancaConfig />
+          <div className="space-y-6">
+            <ReguaCobrancaConfig />
+            <ReguaEtapasEditor />
+          </div>
         </TabsContent>
 
         <TabsContent value="negativacoes">
@@ -253,8 +258,8 @@ export default function Cobrancas() {
                             fontSize={12}
                           />
                           <Tooltip
-                            formatter={(v: number, name) => [
-                              formatCurrency(v),
+                            formatter={(v, name) => [
+                              formatCurrency(Number(v)),
                               name === 'valor' ? 'Valor' : 'Qtd',
                             ]}
                             contentStyle={{
@@ -393,6 +398,7 @@ export default function Cobrancas() {
                   )}
                 </CardContent>
               </Card>
+              <AcordosAtivosPanel />
             </motion.div>
           </QueryBoundary>
         </TabsContent>

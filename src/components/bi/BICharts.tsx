@@ -56,7 +56,7 @@ export function BIEvolucaoChart({ evolucaoMensal, statusReceber }: EvolucaoChart
                 stroke="hsl(var(--muted-foreground))"
               />
               <Tooltip
-                formatter={(value: number) => formatCurrency(value)}
+                formatter={(value) => formatCurrency(Number(value))}
                 contentStyle={{
                   backgroundColor: 'hsl(var(--card))',
                   border: '1px solid hsl(var(--border))',
@@ -159,7 +159,7 @@ export function BIAgingChart({ agingReceber, topClientes }: AgingChartProps) {
                 tick={{ fontSize: 11 }}
                 stroke="hsl(var(--muted-foreground))"
               />
-              <Tooltip formatter={(value: number) => formatCurrency(value)} />
+              <Tooltip formatter={(value) => formatCurrency(Number(value))} />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
                 {agingReceber.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -221,8 +221,8 @@ export function BICentrosChart({ distribuicaoCentros }: CentrosChartProps) {
                 cy="50%"
                 outerRadius={100}
                 dataKey="valor"
-                label={({ nome, percent }) =>
-                  `${nome.substring(0, 10)}... ${(percent * 100).toFixed(0)}%`
+                label={({ payload, percent }) =>
+                  `${(payload as { nome: string }).nome.substring(0, 10)}... ${((percent ?? 0) * 100).toFixed(0)}%`
                 }
                 labelLine={false}
               >
@@ -230,7 +230,7 @@ export function BICentrosChart({ distribuicaoCentros }: CentrosChartProps) {
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => formatCurrency(value)} />
+              <Tooltip formatter={(value) => formatCurrency(Number(value))} />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>

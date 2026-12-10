@@ -6,7 +6,10 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
-import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
+import {
+  VALIDATION_ERROR_CODE,
+  createValidationErrorResponse,
+} from '../_shared/contract-response.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -17,6 +20,12 @@ import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { schema } from './schema.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
 import { problem } from '../_shared/http-errors.ts';
+import {
+  processWithIdempotency,
+  serviceClient,
+  type WebhookClaim,
+  type WebhookFailureResult,
+} from '../_shared/webhook-idempotency.ts';
 const log = createLogger('n8n-callback');
 
 type Action = z.infer<typeof schema>['action'];
@@ -25,6 +34,47 @@ type InsertResult = { data: unknown; error: { message: string } | null };
 type AwaitableInsertResult = PromiseLike<InsertResult> | Promise<InsertResult>;
 
 const ALLOWED_ALERT_SEVERITY = new Set(['info', 'warning', 'critical', 'low', 'medium', 'high']);
+
+/** E-179: o que a execução idempotente devolve — claim no banco + resultado/falha. */
+export interface Processamento {
+  claim: WebhookClaim;
+  result?: unknown;
+  failure?: WebhookFailureResult;
+}
+
+/**
+ * Superfície do client que este módulo usa. Alias nomeada (em vez de
+ * `HandlerDeps['admin']` inline) porque a expansão no tipo de retorno de
+ * `processarComIdempotencia` estourava o limite de instanciação do TS (TS2589).
+ */
+export type AdminCallback = HandlerDeps['admin'];
+
+/** Contrato do integrador violado com o payload já parseado: vira 422, não 500. */
+class ErroContrato extends Error {}
+
+/** O helper de idempotência embrulha a exceção; o sinal viaja em `cause`. */
+function ehFalhaDeContrato(error: unknown): boolean {
+  let atual: unknown = error;
+  for (let i = 0; i < 5 && atual instanceof Error; i++) {
+    if ((atual as { naoRetentavel?: boolean }).naoRetentavel === true) return true;
+    atual = (atual as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
+/**
+ * Marca a falha em `failure.cause` também: o erro atravessa o helper de
+ * idempotência (que embrulha exceção em falha retryable), e só a classe não
+ * sobrevive a essa travessia — o handler precisa dos dois sinais para não
+ * responder 500 e fazer o N8N reentregar para sempre.
+ */
+function exigirContrato(condicao: boolean, mensagem: string): void {
+  if (condicao) return;
+  throw Object.assign(new ErroContrato(mensagem), { naoRetentavel: true });
+}
+
+/** Assinatura do processador idempotente, nomeada pelo mesmo motivo acima. */
+export type ProcessadorCallback = HandlerDeps['processar'];
 
 export interface HandlerDeps {
   getEnv: (name: string) => string | undefined;
@@ -39,8 +89,23 @@ export interface HandlerDeps {
           single: () => AwaitableInsertResult;
         };
       };
+      // Etapa 211: conferência de existência do tenant antes do INSERT. Tipado
+      // como `unknown` de propósito: a cadeia `.select().eq().maybeSingle()`
+      // tipada aqui estourava o limite de instanciação do TS (TS2589) em
+      // `processWithIdempotency`, sem ganho real de segurança de tipo.
+      select: (columns: string) => unknown;
     };
   };
+  /**
+   * E-179: claim atômico (RPC `webhook_claim`) em volta da escrita, para a
+   * reentrega do N8N não duplicar tarefa/alerta/log. Injetável no teste.
+   */
+  processar: (args: {
+    source: string;
+    externalId: string;
+    eventType: Action;
+    payload: unknown;
+  }) => Promise<Processamento>;
 }
 
 export function createHandler(deps: HandlerDeps) {
@@ -77,13 +142,12 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = JSON.parse(new TextDecoder().decode(rawBytes));
     } catch {
-      return res(
-        {
-          code: VALIDATION_ERROR_CODE,
-          message: 'JSON malformado',
-          fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
-        },
-        422
+      return withCors(
+        createValidationErrorResponse(
+          [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+          {},
+          'JSON malformado'
+        )
       );
     }
 
@@ -92,10 +156,36 @@ export function createHandler(deps: HandlerDeps) {
     const body: CallbackBody = parsed.data;
 
     try {
-      const result = await executeAction(deps.admin, body);
+      // E-179: o N8N reentrega em timeout/5xx. Usa `event_id` quando vem;
+      // senão o hash do corpo bruto — o mesmo corpo reentregue colide.
+      const externalId = body.event_id ?? (await sha256(rawBytes));
+      const { claim, result, failure } = await deps.processar({
+        source: 'n8n',
+        externalId,
+        eventType: body.action,
+        payload: body,
+      });
+      if (claim.alreadyProcessed) {
+        return res({ ok: true, duplicated: true, action: body.action });
+      }
+      if (failure) {
+        return res({ ok: false, will_retry: failure.willRetry, status: failure.status });
+      }
       return res({ ok: true, action: body.action, result });
     } catch (error) {
-      const msg = error instanceof Error ? error.message : String(error);
+      // Contrato violado (ex.: empresa_id que não existe) é erro do integrador:
+      // 422 encerra o ciclo no n8n; 500 faria ele reentregar para sempre.
+      if (error instanceof ErroContrato || ehFalhaDeContrato(error)) {
+        return res(
+          {
+            code: VALIDATION_ERROR_CODE,
+            message: 'Payload inválido',
+            fields: [{ path: 'payload', message: mensagemErro(error), code: 'invalid_payload' }],
+          },
+          422
+        );
+      }
+      const msg = mensagemErro(error);
       log.error('n8n-callback error:', {
         error_message: mensagemErro(msg),
         context: contextoErro(msg),
@@ -177,7 +267,7 @@ async function authorizeHmacOrSharedSecret(
   return { ok: false, response: json({ error: 'unauthorized' }, 401) };
 }
 
-async function executeAction(admin: HandlerDeps['admin'], body: CallbackBody): Promise<unknown> {
+async function executeAction(admin: AdminCallback, body: CallbackBody): Promise<unknown> {
   const payload = body.payload;
 
   switch (body.action) {
@@ -186,7 +276,8 @@ async function executeAction(admin: HandlerDeps['admin'], body: CallbackBody): P
         activity_type: 'task',
         subject: asString(payload.subject) ?? asString(payload.title) ?? 'Task via n8n',
         order_id: asString(payload.order_id),
-        deal_id: typeof payload.deal_id === 'number' ? payload.deal_id : null,
+        // Etapa 210: o schema exige inteiro em create_task; o banco recusava null.
+        deal_id: payload.deal_id as number,
       });
     case 'create_alert': {
       const severity = (asString(payload.severity) ?? 'warning').toLowerCase();
@@ -195,7 +286,26 @@ async function executeAction(admin: HandlerDeps['admin'], body: CallbackBody): P
         // para log e para a resposta.
         throw new Error('severity invalida');
       }
+      // Etapa 211: sem empresa_id o trigger trg_alerts_set_empresa cai na
+      // empresa mais antiga (auth.uid() e nulo com service_role) e o alerta
+      // aparece para o tenant errado.
+      const empresaId = asString(payload.empresa_id);
+      const consultaEmpresa = admin.from('empresas').select('id') as {
+        eq: (
+          column: string,
+          value: string | null
+        ) => {
+          maybeSingle: () => Promise<{ data: { id: string } | null; error: Error | null }>;
+        };
+      };
+      const { data: empresa, error: empresaError } = await consultaEmpresa
+        .eq('id', empresaId)
+        .maybeSingle();
+      if (empresaError) throw new Error(mensagemErro(empresaError));
+      exigirContrato(empresa !== null, 'empresa_id inexistente');
+
       return await insertSingle(admin, 'alerts', {
+        empresa_id: empresaId,
         type: asString(payload.type) ?? asString(payload.alert_type) ?? 'n8n_generated',
         severity,
         title: asString(payload.title) ?? 'Alerta via n8n',
@@ -231,6 +341,24 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
+async function sha256(value: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', value as unknown as BufferSource);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function processarComIdempotencia(admin: AdminCallback): ProcessadorCallback {
+  // `serviceClient()` só é criado na chamada: os testes injetam `processar` e
+  // não dependem de SUPABASE_URL.
+  return async (args) => {
+    const worker = serviceClient();
+    const body = args.payload as CallbackBody;
+    const { claim, result, failure } = await processWithIdempotency(worker, args, () =>
+      executeAction(admin, body)
+    );
+    return { claim, result, failure };
+  };
+}
+
 function defaultDeps(): HandlerDeps {
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
@@ -242,6 +370,7 @@ function defaultDeps(): HandlerDeps {
     rateLimit: (req, corsHeaders) =>
       rateLimitPorIp(admin, { req, endpoint: 'n8n-callback', corsHeaders })(),
     admin,
+    processar: processarComIdempotencia(admin),
   };
 }
 

@@ -22,6 +22,10 @@ const PAINEIS = [
   'CatalogosTributariosHealthPanel',
   'CatalogosTributariosHistoryPanel',
   'CoberturaFiscalUFPanel',
+  'RegrasAlertaPanel',
+  'BaselineQueriesPanel',
+  'RpcMetricsPanel',
+  'IndicesExcecoesPanel',
   // os que ja estavam ligados, para nao serem desligados sem reprovar
   'IntegrityAlertsPanel',
   'PerformanceAlertsPanel',

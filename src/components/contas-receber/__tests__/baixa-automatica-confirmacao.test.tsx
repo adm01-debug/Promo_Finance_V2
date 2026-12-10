@@ -41,7 +41,20 @@ const resultadoContasReceber = (atualizou: boolean) => {
 const criarBuilder = (tabela: string) => {
   const builder: Record<string, unknown> = {};
   let atualizou = false;
-  const metodos = ['select', 'eq', 'neq', 'or', 'order', 'limit', 'not', 'in', 'is', 'gte', 'lte'];
+  const metodos = [
+    'select',
+    'eq',
+    'neq',
+    'or',
+    'order',
+    'limit',
+    'not',
+    'in',
+    'is',
+    'gte',
+    'lte',
+    'maybeSingle',
+  ];
   for (const metodo of metodos) {
     builder[metodo] = vi.fn((...args: unknown[]) => {
       chamadas.push({ tabela, metodo, args });
@@ -59,19 +72,37 @@ const criarBuilder = (tabela: string) => {
       tabela === 'alertas' && erroAoGravarAlerta ? { message: 'permission denied' } : null;
     return Promise.resolve({ data: null, error: erro });
   });
-  builder.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve(
-      tabela === 'contas_receber' ? resultadoContasReceber(atualizou) : { data: null, error: null }
-    ).then(resolve);
+  // A releitura do título no ato da escrita (valor/status) recebe o título como
+  // está agora; as leituras de candidatas usam a lista configurada no teste.
+  const resultado = () => {
+    if (tabela !== 'contas_receber') return { data: null, error: null };
+    const relendoTitulo = chamadas.some(
+      (c) => c.tabela === tabela && c.metodo === 'eq' && c.args[0] === 'id'
+    );
+    if (relendoTitulo) {
+      const id = chamadas.find(
+        (c) => c.tabela === tabela && c.metodo === 'eq' && c.args[0] === 'id'
+      )?.args[1];
+      return { data: titulosEmAberto.find((t) => t.id === id) ?? null, error: null };
+    }
+    return resultadoContasReceber(atualizou || chamadasRpc.length > 0);
+  };
+  builder.then = (resolve: (v: unknown) => unknown) => Promise.resolve(resultado()).then(resolve);
   return builder;
 };
 
 const fromMock = vi.fn((tabela: string) => criarBuilder(tabela));
 const getUserMock = vi.fn(() => Promise.resolve({ data: { user: { id: 'user-1' } }, error: null }));
+// A liquidação é a RPC registrar_recebimento_titulo (etapa 122): ela lança a
+// movimentação com o valor/data do crédito e o banco deriva valor_recebido e
+// status. false = este crédito não liquida nada (idempotência).
+const rpcMock = vi.fn();
+const chamadasRpc: Array<{ fn: string; args: Record<string, unknown> }> = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => fromMock(...(args as [string])),
+    rpc: (...args: unknown[]) => rpcMock(...args),
     auth: { getUser: () => getUserMock() },
   },
 }));
@@ -171,8 +202,20 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
   beforeEach(() => {
     vi.clearAllMocks();
     chamadas.length = 0;
+    titulosEmAberto.splice(1);
     titulosLiquidados = null;
     erroAoGravarAlerta = false;
+    chamadasRpc.length = 0;
+    rpcMock.mockImplementation((fn: string, args: Record<string, unknown>) => {
+      chamadasRpc.push({ fn, args });
+      if (fn !== 'registrar_recebimento_titulo')
+        return Promise.resolve({ data: null, error: null });
+      // Lista vazia simula crédito que não liquida mais o título.
+      const elegivel = titulosLiquidados === null || titulosLiquidados.length > 0;
+      const registrou = elegivel && titulosEmAberto.some((t) => t.valor === args.p_valor);
+      if (registrou && titulosLiquidados !== null) titulosLiquidados.shift();
+      return Promise.resolve({ data: registrou, error: null });
+    });
     parseExtratoBancarioMock.mockReturnValue(
       extratoCom([
         transacaoCredito(1500, 'TED RECEBIDA', '2026-04-20'),
@@ -190,30 +233,28 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
 
     await waitFor(() => expect(screen.getByText('Volume Recuperado')).toBeInTheDocument());
 
-    const update = chamadas.find((c) => c.tabela === 'contas_receber' && c.metodo === 'update');
-    expect(update?.args[0]).toEqual(
+    const liquidacao = chamadasRpc.find((c) => c.fn === 'registrar_recebimento_titulo');
+    expect(liquidacao?.args).toEqual(
       expect.objectContaining({
-        status: 'pago',
-        valor_recebido: 1500,
-        data_recebimento: '2026-04-20',
+        p_conta_receber_id: 'conta-1',
+        p_valor: 1500,
+        p_data: '2026-04-20',
+        p_ref_origem: expect.any(String),
       })
     );
 
-    // Escopo de escrita: só o encadeamento que segue o update() prova que o
-    // filtro de empresa/valor está na gravação — as leituras também filtram
-    // por empresa, então olhar a lista inteira não comprovaria nada.
-    const indiceUpdate = chamadas.findIndex(
-      (c) => c.tabela === 'contas_receber' && c.metodo === 'update'
-    );
-    expect(indiceUpdate).toBeGreaterThanOrEqual(0);
+    // Revalidação no ato da escrita: o título é relido antes de lançar, com filtro
+    // de empresa e checagem de valor/status — as leituras de candidatas também
+    // filtram por empresa, então olhar a lista inteira não comprovaria nada.
     const filtrosEscrita = chamadas
-      .slice(indiceUpdate + 1)
       .filter((c) => c.tabela === 'contas_receber')
       .map((c) => [c.metodo, ...c.args] as unknown[]);
     expect(filtrosEscrita).toContainEqual(['eq', 'id', 'conta-1']);
     expect(filtrosEscrita).toContainEqual(['eq', 'empresa_id', 'emp-1']);
-    expect(filtrosEscrita).toContainEqual(['not', 'status', 'in', '(pago,recebido,cancelado)']);
-    expect(filtrosEscrita).toContainEqual(['eq', 'valor', 1500]);
+    expect(chamadas.some((c) => c.tabela === 'contas_receber' && c.metodo === 'update')).toBe(
+      false
+    );
+    expect(filtrosEscrita).toContainEqual(['maybeSingle']);
 
     const alertas = chamadas.filter((c) => c.tabela === 'alertas' && c.metodo === 'insert');
     expect(alertas).toHaveLength(1);
@@ -225,7 +266,9 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
         resultado: 'Arquivo retorno.ofx: 1/1 sucesso',
-        detalhes: expect.objectContaining({ sucesso_count: 1, falha_count: 0 }),
+        empresa_id: 'emp-1',
+        sucesso_count: 1,
+        falha_count: 0,
       }),
     ]);
 
@@ -269,7 +312,9 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 0, falha_count: 1 }),
+        empresa_id: 'emp-1',
+        sucesso_count: 0,
+        falha_count: 1,
       }),
     ]);
 
@@ -311,7 +356,8 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 1, falha_count: 0 }),
+        sucesso_count: 1,
+        falha_count: 0,
       }),
     ]);
     const alertas = chamadas.filter((c) => c.tabela === 'alertas' && c.metodo === 'insert');
@@ -674,9 +720,7 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
           'Os créditos vinculados vieram de contas diferentes. Escolha "Sem conta bancária" para liquidar sem lançamento ou importe um arquivo por conta.'
         )
       );
-      expect(
-        chamadas.filter((c) => c.tabela === 'contas_receber' && c.metodo === 'update')
-      ).toHaveLength(0);
+      expect(chamadasRpc.filter((c) => c.fn === 'registrar_recebimento_titulo')).toHaveLength(0);
       expect(screen.queryByText('Volume Recuperado')).not.toBeInTheDocument();
 
       // O destino pode ser removido sem perder os vínculos manuais da prévia.
@@ -684,9 +728,6 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
       fireEvent.click(screen.getByText('CONFIRMAR BAIXA EM MASSA'));
 
       await waitFor(() => expect(screen.getByText('Volume Recuperado')).toBeInTheDocument());
-      expect(
-        chamadas.filter((c) => c.tabela === 'contas_receber' && c.metodo === 'update')
-      ).toHaveLength(2);
       expect(
         chamadas.filter((c) => c.tabela === 'transacoes_bancarias' && c.metodo === 'insert')
       ).toHaveLength(0);
@@ -762,18 +803,15 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
         'Os créditos vinculados entraram na conta 001/1234/5678, que não é a conta de destino escolhida. Selecione a conta de origem, importe um arquivo por conta ou escolha "Sem conta bancária" para liquidar sem lançamento.'
       )
     );
-    expect(
-      chamadas.filter((c) => c.tabela === 'contas_receber' && c.metodo === 'update')
-    ).toHaveLength(0);
+    expect(chamadasRpc.filter((c) => c.fn === 'registrar_recebimento_titulo')).toHaveLength(0);
     expect(screen.queryByText('Volume Recuperado')).not.toBeInTheDocument();
-
     // O mesmo lote com o destino da conta de origem é aceito e concilia no BB.
     await selecionarConta(/BB/);
     fireEvent.click(screen.getByText('CONFIRMAR BAIXA EM MASSA'));
 
     await waitFor(() => expect(screen.getByText('Volume Recuperado')).toBeInTheDocument());
-    const update = chamadas.find((c) => c.tabela === 'contas_receber' && c.metodo === 'update');
-    expect(update?.args[0]).toEqual(expect.objectContaining({ conta_bancaria_id: 'cb-1' }));
+    const liquidacao = chamadasRpc.find((c) => c.fn === 'registrar_recebimento_titulo');
+    expect(liquidacao?.args).toEqual(expect.objectContaining({ p_conta_bancaria_id: 'cb-1' }));
     const insert = chamadas.find(
       (c) => c.tabela === 'transacoes_bancarias' && c.metodo === 'insert'
     );
@@ -855,6 +893,7 @@ describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () =>
   beforeEach(() => {
     vi.clearAllMocks();
     chamadas.length = 0;
+    titulosEmAberto.splice(1);
     titulosLiquidados = null;
     ls.getItem.mockReset();
     parseExtratoBancarioMock.mockReturnValue(
@@ -929,12 +968,13 @@ describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () =>
     } finally {
       titulosEmAberto.pop();
     }
-    const updates = chamadas.filter((c) => c.tabela === 'contas_receber' && c.metodo === 'update');
-    expect(updates).toHaveLength(2);
+    const liquidacoes = chamadasRpc.filter((c) => c.fn === 'registrar_recebimento_titulo');
+    expect(liquidacoes).toHaveLength(2);
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 2, falha_count: 0 }),
+        sucesso_count: 2,
+        falha_count: 0,
       }),
     ]);
   });

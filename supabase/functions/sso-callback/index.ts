@@ -213,8 +213,14 @@ function normalizePhone(v: unknown): {
 // buildProfileSyncDelta foi extraída para ./profile-sync-delta.ts
 import { buildProfileSyncDelta } from './profile-sync-delta.ts';
 import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
+// validacao administrativa em sso-validate-config, que faz a MESMA chamada).
+const OIDC_DISCOVERY_TIMEOUT_MS = 5000;
 const log = createLogger('sso-callback');
 
 async function applyPipeline(opts: {
@@ -479,6 +485,8 @@ async function applyPipeline(opts: {
           user_id: userId,
           provider_id: providerId,
           groups: normalizedGroups,
+          // group_name é NOT NULL sem default; sem ele o upsert falhava em silêncio.
+          group_name: matchedGroup ?? normalizedGroups[0] ?? '',
           matched_group: matchedGroup,
           matched_role: role,
           last_synced_at: new Date().toISOString(),
@@ -830,6 +838,15 @@ Deno.serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
+      // callback de SSO: limite por IP antes de consultar state/IdP.
+      const excedido = await excedeuRateLimitAuth(
+        createClient(SUPABASE_URL, SERVICE_ROLE),
+        req,
+        corsHeaders,
+        { endpoint: 'sso-callback', limit: 60 }
+      );
+      if (excedido) return excedido;
+
       // Roteia POST com body { kind: 'saml-finalize' } para o branch SAML
       if (req.method === 'POST') {
         const peek = await safeJson(req);
@@ -986,7 +1003,12 @@ Deno.serve(
         let tokenEndpoint = provider.token_endpoint;
         let userinfoEndpoint = provider.userinfo_endpoint;
         if ((!tokenEndpoint || !userinfoEndpoint) && provider.discovery_url) {
-          const meta = await (await fetch(provider.discovery_url)).json();
+          const { text: metaText } = await fetchComTimeout(
+            provider.discovery_url,
+            {},
+            OIDC_DISCOVERY_TIMEOUT_MS
+          );
+          const meta = JSON.parse(metaText);
           tokenEndpoint ??= meta.token_endpoint;
           userinfoEndpoint ??= meta.userinfo_endpoint;
         }

@@ -51,6 +51,13 @@ INSERT INTO _allow VALUES
   ('public.get_performance_alerts_weekly(p_weeks integer)',                                                 'authenticated', 'weekly-trend; exige admin'),
   ('public.get_catalogos_tributarios_health()',                                                             'authenticated', 'FiscalHealthBadge; exige admin'),
   ('public.get_catalogos_tributarios_history(_dias integer)',                                               'authenticated', 'CatalogosTributariosHistoryPanel; exige admin'),
+  ('public.get_isolamento_tenant_findings()',                                                              'authenticated', 'IsolamentoTenantPanel (SRE); exige admin'),
+  ('public.get_db_gate_findings(p_gate text)', 'authenticated', 'DbGatesPanel (SRE); exige admin'),
+  ('public.admin_tabelas_particionadas()', 'authenticated', 'ManutencaoBancoPanel (SRE); exige admin'),
+  ('public.admin_preview_drop_old_partitions(p_table text, p_retention_months integer)', 'authenticated', 'ManutencaoBancoPanel; pré-visualização somente leitura; exige admin'),
+  ('public.admin_drop_old_partitions(p_table text, p_retention_months integer, p_confirmacao text)', 'authenticated', 'ManutencaoBancoPanel; exige admin + confirmação com nome da tabela'),
+  ('public.admin_run_daily_cleanup()', 'authenticated', 'ManutencaoBancoPanel; exige admin'),
+  ('public.admin_backfill_empresa_id(_dry_run boolean, p_confirmacao text)', 'authenticated', 'ManutencaoBancoPanel; dry-run por padrão; exige admin'),
   ('public.get_cobertura_fiscal_uf()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_ultima_carga_fiscal()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_cron_jobs()',                                                                                'authenticated', 'AutomacoesTab; exige admin'),
@@ -64,13 +71,15 @@ INSERT INTO _allow VALUES
   ('public.get_user_permissions(user_id uuid)',                    'authenticated', 'useStartupDiagnostic; bloqueia consulta a terceiros'),
   ('public.get_retencoes_pendentes_count(p_empresa_id uuid)',      'authenticated', 'useAlertasTributarios; valida empresa_acessivel'),
   ('public.registrar_auditoria_config(_tipo_acao text, _empresa_id uuid, _detalhes jsonb)', 'authenticated', 'useUserEmpresas; valida empresa_acessivel'),
+  ('public.registrar_evento_cobranca(p_conta_id uuid, p_evento text, p_mensagem text, p_canal text, p_destinatario text, p_metadata jsonb)', 'authenticated', 'useSimularEtapaRegua (editor de etapas da régua); valida empresa_acessivel'),
   ('public.registrar_evento_pagar(p_conta_id uuid, p_tipo text, p_mensagem text, p_metadata jsonb)', 'authenticated', 'registrarEvento; valida empresa_acessivel'),
   ('public.registrar_evento_receber(p_conta_id uuid, p_evento text, p_detalhes jsonb, p_tipo text, p_mensagem text, p_metadata jsonb)', 'authenticated', 'registrarEvento; valida empresa_acessivel'),
   ('public.get_frontend_error_groups(p_desde timestamp with time zone, p_severity text, p_limit integer)', 'authenticated', 'AdminErrosFrontend; exige has_role admin no corpo'),
   ('public.get_frontend_error_occurrences(p_assinatura text, p_desde timestamp with time zone, p_limit integer)', 'authenticated', 'AdminErrosFrontend; exige has_role admin no corpo'),
   ('public.silenciar_alerta_erro_frontend(p_assinatura text, p_horas integer, p_motivo text)', 'authenticated', 'AlertasProativosErros; exige has_role admin e audita em audit_logs'),
   ('public.get_silenciamentos_expirando(p_horas integer)', 'authenticated', 'SilenciamentosExpirando (Gap #28); exige has_role admin, somente leitura, clamp de 720h'),
-  ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros');
+  ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros'),
+  ('public.resolver_bloqueio_duplicidade(p_bloqueio_id uuid, p_acao text, p_observacao text)', 'authenticated', 'ResolverBloqueioPanel (Cofre de Integridade); exige admin/financeiro da empresa e empresa_acessivel no corpo');
 
 
 

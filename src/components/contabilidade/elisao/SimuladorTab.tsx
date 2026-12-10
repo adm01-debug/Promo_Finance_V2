@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Calculator } from 'lucide-react';
+import { Plus, Calculator, ChevronDown } from 'lucide-react';
 import { TabsContent } from '@/components/ui/tabs';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   Dialog,
   DialogContent,
@@ -15,9 +16,11 @@ import { anoDoCenario, nomeDoCenario, formatarMoeda } from '@/lib/contabilidade/
 import { ROTULO_FONTE_FOLHA } from '@/lib/contabilidade/fontes-contabeis';
 import { cn } from '@/lib/utils';
 import type { SimulacaoElisao } from './ElisaoFiscalTab.types';
+import { TributosDetalhadosCenario } from './TributosDetalhadosCenario';
 
 interface Props {
   simulacoes: SimulacaoElisao[];
+  empresaId: string;
   onNovaSimulacao: () => void;
 }
 
@@ -35,7 +38,7 @@ function corEconomia(valor: number) {
   );
 }
 
-export function SimuladorTab({ simulacoes, onNovaSimulacao }: Props) {
+export function SimuladorTab({ simulacoes, empresaId, onNovaSimulacao }: Props) {
   const [detalhe, setDetalhe] = useState<SimulacaoElisao | null>(null);
   const fontes = detalhe?.detalhes?.fontes;
   const resultado = detalhe?.detalhes?.resultado;
@@ -110,6 +113,17 @@ export function SimuladorTab({ simulacoes, onNovaSimulacao }: Props) {
                 >
                   Ver Detalhes do Cenário
                 </Button>
+                <Collapsible>
+                  <CollapsibleTrigger asChild>
+                    <Button variant="ghost" size="sm" className="group w-full gap-1 text-xs">
+                      <ChevronDown className="h-3 w-3 transition-transform group-data-[state=open]:rotate-180" />
+                      Detalhar por tributo
+                    </Button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="pt-2">
+                    <TributosDetalhadosCenario simulacaoId={sim.id} empresaId={empresaId} />
+                  </CollapsibleContent>
+                </Collapsible>
               </CardContent>
             </Card>
           ))
