@@ -15,7 +15,6 @@ import { Database } from 'lucide-react';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { FaturamentoTab } from '@/components/tributario/historico/FaturamentoTab';
 import { FolhaTab } from '@/components/tributario/historico/FolhaTab';
-import { DreMensalTab } from '@/components/tributario/historico/DreMensalTab';
 
 export default function HistoricoFinanceiro() {
   const { data: empresas = [] } = useAllEmpresas();
@@ -58,16 +57,12 @@ export default function HistoricoFinanceiro() {
           <TabsList>
             <TabsTrigger value="faturamento">Faturamento Mensal</TabsTrigger>
             <TabsTrigger value="folha">Folha de Pagamento</TabsTrigger>
-            <TabsTrigger value="dre">DRE Mensal</TabsTrigger>
           </TabsList>
           <TabsContent value="faturamento">
             <FaturamentoTab empresaId={empresaId} />
           </TabsContent>
           <TabsContent value="folha">
             <FolhaTab empresaId={empresaId} />
-          </TabsContent>
-          <TabsContent value="dre">
-            <DreMensalTab empresaId={empresaId} />
           </TabsContent>
         </Tabs>
       )}
