@@ -603,6 +603,47 @@ test("queryReadOnlyCatalog falha fechado em resposta malformada e só consulta o
   }
 });
 
+test("evaluateNullEmpresaPolicies reprova o escape empresa_id IS NULL e aprova user_id IS NULL", () => {
+  assert.equal(ALLOWED_NULL_EMPRESA_POLICIES.length, 0);
+  assert.deepEqual(evaluateNullEmpresaPolicies([]), { checked: 0 });
+
+  const escape = {
+    tableName: "clientes",
+    policyName: "clientes_leitura",
+    cmd: "SELECT",
+    rolesCsv: "authenticated",
+    qual: "(has_role(auth.uid(), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+    withCheck: "",
+  };
+  assert.throws(() => evaluateNullEmpresaPolicies([escape]), /extras: clientes\.clientes_leitura/);
+
+  // Escrito de outra forma (sem espaço, com quebra de linha) continua sendo o
+  // mesmo furo: a allowlist é comparada por chave normalizada de tabela/policy.
+  const escapeComQuebra = {
+    ...escape,
+    policyName: "clientes_insert",
+    cmd: "INSERT",
+    qual: "",
+    withCheck: "empresa_id\n  IS   NULL OR empresa_acessivel(empresa_id)",
+  };
+  assert.throws(() => evaluateNullEmpresaPolicies([escapeComQuebra]), /clientes_insert/);
+
+  // `user_id IS NULL` marca registro de sistema e é legítimo (bloco `alertas`).
+  // A consulta do gate casa `empresa_idisnull`, nunca `isnull` genérico.
+  assert.doesNotMatch("user_idisnull", /empresa_idisnull/);
+
+  // Allowlist é fechada nos dois sentidos: entrada que suma do banco também reprova.
+  const allow = [{ tableName: "clientes", policyName: "legado", cmd: "SELECT", rolesCsv: "authenticated" }];
+  assert.throws(() => evaluateNullEmpresaPolicies([], allow), /ausentes: clientes\.legado/);
+  assert.equal(
+    evaluateNullEmpresaPolicies(
+      [{ tableName: "clientes", policyName: "legado", cmd: "SELECT", rolesCsv: "authenticated" }],
+      allow,
+    ).checked,
+    1,
+  );
+});
+
 test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async () => {
   const casos = {
     migrations: [(s) => { s.migrations = s.migrations.slice(1); }, /Migrations obrigatórias ausentes/],
