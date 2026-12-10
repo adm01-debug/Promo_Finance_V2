@@ -43,6 +43,7 @@ import { ConciliacaoPageHeader } from './ConciliacaoPageHeader';
 import { ConciliacaoConteudo } from './ConciliacaoConteudo';
 import { ConciliacaoBulkActionsBar } from './ConciliacaoBulkActionsBar';
 import { ConciliacaoPendentes } from './ConciliacaoPendentes';
+import { PendenciasConciliacaoCard } from '@/components/conciliacao/PendenciasConciliacaoCard';
 
 export default function Conciliacao() {
   const {
@@ -233,6 +234,8 @@ export default function Conciliacao() {
               Ajustes
             </TabsTrigger>
           </TabsList>
+
+          <PendenciasConciliacaoCard />
 
           <ConciliacaoPendentes
             statusTab={statusTab}

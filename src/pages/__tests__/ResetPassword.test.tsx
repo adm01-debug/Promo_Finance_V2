@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   metodos: [] as Metodo[],
   ouvinte: null as null | ((event: string) => void),
   updateUser: vi.fn(),
+  rpc: vi.fn(),
   signOut: vi.fn(),
   toastError: vi.fn(),
   toastSuccess: vi.fn(),
@@ -38,6 +39,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       updateUser: mocks.updateUser,
       signOut: mocks.signOut,
     },
+    rpc: (...args: unknown[]) => mocks.rpc(...args),
   },
 }));
 
@@ -64,6 +66,7 @@ beforeEach(() => {
   mocks.session = null;
   mocks.metodos = [];
   mocks.ouvinte = null;
+  mocks.rpc.mockResolvedValue({ data: [], error: null });
   window.history.replaceState(null, '', '/reset-password');
 });
 
@@ -119,6 +122,58 @@ describe('ResetPassword (E-034)', () => {
 
     expect(await screen.findByTestId('reset-link-error')).toHaveTextContent(
       'Email link is invalid or has expired'
+    );
+  });
+
+  it('auditoria: token já usado/substituído após o início da sessão bloqueia com mensagem clara', async () => {
+    mocks.session = { user: { id: 'u1' } };
+    mocks.metodos = [{ method: 'recovery', timestamp: agora() - 60 }];
+    mocks.rpc.mockResolvedValue({
+      data: [
+        {
+          valido: false,
+          usado_em: new Date().toISOString(),
+          expira_em: new Date(Date.now() + 3_600_000).toISOString(),
+          emitido_em: new Date(Date.now() - 120_000).toISOString(),
+        },
+      ],
+      error: null,
+    });
+    renderPagina();
+
+    expect(await screen.findByText('Link já utilizado')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Nova Senha')).not.toBeInTheDocument();
+  });
+
+  it('auditoria: token usado ANTES da sessão é de outro link e não trava o formulário', async () => {
+    mocks.session = { user: { id: 'u1' } };
+    mocks.metodos = [{ method: 'recovery', timestamp: agora() - 30 }];
+    mocks.rpc.mockResolvedValue({
+      data: [
+        {
+          valido: false,
+          usado_em: new Date(Date.now() - 3_600_000).toISOString(),
+          expira_em: new Date(Date.now() - 1_800_000).toISOString(),
+          emitido_em: new Date(Date.now() - 7_200_000).toISOString(),
+        },
+      ],
+      error: null,
+    });
+    renderPagina();
+
+    expect(await screen.findByLabelText('Nova Senha')).toBeInTheDocument();
+  });
+
+  it('registra o uso único na auditoria depois de trocar a senha', async () => {
+    mocks.session = { user: { id: 'u1' } };
+    mocks.metodos = [{ method: 'recovery', timestamp: agora() }];
+    mocks.updateUser.mockResolvedValue({ error: null });
+    renderPagina();
+    await screen.findByLabelText('Nova Senha');
+
+    preencher('Senha_Forte1');
+    await waitFor(() =>
+      expect(mocks.rpc).toHaveBeenCalledWith('consumir_token_reset_senha', undefined)
     );
   });
 

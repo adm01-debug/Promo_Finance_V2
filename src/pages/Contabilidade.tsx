@@ -42,6 +42,7 @@ import { VerificacaoIntegracoesPanel } from '@/components/contabilidade/Verifica
 import { AuditoriaLancamentosPanel } from '@/components/contabilidade/AuditoriaLancamentosPanel';
 import { ContabilizacaoAutomaticaTab } from '@/components/contabilidade/ContabilizacaoAutomaticaTab';
 import { ElisaoFiscalTab } from '@/components/contabilidade/elisao/ElisaoFiscalTab';
+import { LivroRazaoTab } from '@/components/contabilidade/LivroRazaoTab';
 import { BalanceteTab } from '@/components/contabilidade/BalanceteTab';
 import { IndicesTab } from '@/components/contabilidade/IndicesTab';
 import type { TabId, HistoricoMin } from './Contabilidade.types';
@@ -187,7 +188,7 @@ export default function Contabilidade() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 md:grid-cols-11">
+        <TabsList className="grid w-full grid-cols-3 md:grid-cols-12">
           <TabsTrigger value="inicio" className="gap-1.5">
             <LayoutGrid className="h-4 w-4" />
             Início
@@ -203,6 +204,10 @@ export default function Contabilidade() {
           <TabsTrigger value="razao" className="gap-1.5">
             <BookText className="h-4 w-4" />
             Razão & Diário
+          </TabsTrigger>
+          <TabsTrigger value="livro-razao" className="gap-1.5">
+            <BookText className="h-4 w-4" />
+            Livro Razão
           </TabsTrigger>
           <TabsTrigger value="balancete" className="gap-1.5">
             <BookOpenCheck className="h-4 w-4" />
@@ -276,6 +281,9 @@ export default function Contabilidade() {
         </TabsContent>
         <TabsContent value="razao">
           <RazaoDiarioTab empresaId={empresaId} ano={ano} />
+        </TabsContent>
+        <TabsContent value="livro-razao">
+          <LivroRazaoTab empresaId={empresaId} ano={ano} />
         </TabsContent>
         <TabsContent value="balancete">
           <BalanceteTab empresaId={empresaId} ano={ano} />
