@@ -23,6 +23,13 @@
         "index.ts": "4a2e0b142f1117fb6d4f55c0e277c445435d128eca68ad66ec2408993f791b52"
       }
     },
+    "edge/eventos-despachante": {
+      "destino": "supabase/functions/eventos-despachante",
+      "hash": "c246a9b3b9f4f0c6400b8f4e6aa5cfe58b9312a1dd83f8f062df31e7bb225644",
+      "arquivos": {
+        "index.ts": "51525f66781214e200a268067289562b0793ac5a5334fed900c801aba39a2857"
+      }
+    },
     "sql": {
       "destino": "supabase/promo-tarefas",
       "hash": "8c31b194c945c088896c94717b5e545b20b1228e28f47b3fc5f543d6126b7905",

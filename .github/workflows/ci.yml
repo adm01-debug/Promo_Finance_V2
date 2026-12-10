@@ -444,6 +444,29 @@ jobs:
           fi
           echo "✅ Catálogos tributários íntegros."
 
+      - name: reservar_pix_fornecedor respeita parcela liberada (EX-02, pgTAP estático)
+        # Regressão: garante que o gate de pagamento_solicitado_parcelas
+        # (DD-48/RN-34) segue presente no corpo de reservar_pix_fornecedor.
+        #
+        # Este passo olha PRODUÇÃO (igual ao "Gate — FK nova nasce com índice"
+        # acima) e por isso NÃO é bloqueante: a migration desta própria PR só
+        # entra em produção pela aprovação do dono, então até lá o gate
+        # aparece como ausente aqui — é esperado, não uma regressão.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/reservar_pix_parcela_liberada.test.sql 2>&1 | tee reservar_pix.tap
+          if grep -q "not ok" reservar_pix.tap; then
+            echo "::warning::reservar_pix_fornecedor sem o gate de parcela liberada (esperado enquanto a migration do PR não for aplicada)."
+            grep "not ok" reservar_pix.tap
+          else
+            echo "✅ reservar_pix_fornecedor com gate de parcela liberada."
+          fi
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou

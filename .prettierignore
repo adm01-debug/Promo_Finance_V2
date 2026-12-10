@@ -27,4 +27,5 @@ src/integrations/supabase/types.ts
 # qualquer edição local, inclusive formatação. Mudança só por PR no promo-tarefas.
 supabase/functions/_shared/promo-tarefas/
 supabase/functions/eventos-inbox/
+supabase/functions/eventos-despachante/
 supabase/promo-tarefas/

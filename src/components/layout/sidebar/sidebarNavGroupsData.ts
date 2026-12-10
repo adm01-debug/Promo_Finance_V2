@@ -3,6 +3,7 @@ import {
   Database,
   Gauge,
   QrCode,
+  Radio,
   LayoutDashboard,
   ArrowDownCircle,
   ArrowUpCircle,
@@ -178,6 +179,7 @@ export const navGroups: NavGroup[] = [
       { icon: Zap, href: '/admin/edge-health' },
       { icon: Gauge, href: '/admin/sre' },
       { icon: Database, href: '/admin/bloat-monitor' },
+      { icon: Radio, href: '/admin/barramento' },
 
       { sectionHeader: 'Identidade & SSO', icon: Key, href: '/admin/sso' },
       { icon: ScrollText, href: '/admin/sso-events' },

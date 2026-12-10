@@ -29,6 +29,7 @@ import {
   ApiManagement,
   CustomFieldsAdmin,
   AdminErrosFrontend,
+  AdminBarramento,
 } from './adminPages';
 
 export function adminRoutes() {
@@ -87,6 +88,14 @@ export function adminRoutes() {
         element={
           <ProtectedRoute requiredRoles={['admin']}>
             <AdminTelemetria />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/barramento"
+        element={
+          <ProtectedRoute requiredRoles={['admin']}>
+            <AdminBarramento />
           </ProtectedRoute>
         }
       />
