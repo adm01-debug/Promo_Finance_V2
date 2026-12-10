@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2200f3dc08` · branch `main` · 2026-12-10 14:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4bdc9f45e` · branch `main` · 2026-12-10 14:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1197,6 +1197,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_run_daily_cleanup` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Confirmação inválida: digite APLICAR para gravar o backfill | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_painel_destinos` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_painel_fila` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_painel_fila` | barramento: status inválido (%) | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_painel_entrada_erros` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_reenfileirar` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_reenfileirar` | barramento: entrega % para % não está morta (ou não existe) | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_reprocessar_entrada` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_reprocessar_entrada` | barramento: evento % não está na caixa de entrada | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: destino sem nome | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: a URL do destino precisa ser https (http só em localhost): % | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: destino sem nenhum tipo assinado (use ''*'' para todos) | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: tipo de evento inválido (%); use dominio.fato ou ''*'' | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: % | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_salvar` | barramento: max_tentativas fora de 1..20 (%) | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_ativar` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_ativar` | barramento: ativo não pode ser nulo | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
+| `eventos_destino_ativar` | barramento: destino % não existe | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -1557,7 +1576,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `em_andamento` | compara | `src/components/reforma-tributaria/CronogramaTransicao.tsx`<br>`src/components/reforma-tributaria/ObrigacoesAcessorias.tsx` |
 | `status` | `em_revisao` | escreve | `src/hooks/useFechamentoTributario.ts`<br>`supabase/functions/executar-fechamento-tributario/index.ts` |
 | `status` | `empty` | compara, escreve | `src/pages/configuracoes/filtros-salvos/Badges.tsx`<br>`src/pages/configuracoes/filtros-salvos/helpers.ts` |
-| `status` | `entregue` | compara | `src/hooks/useEntregasObrigacoes.ts`<br>`src/lib/tributario/obrigacoes/conformidade.ts`<br>`src/pages/tributario/ObrigacoesAcessorias.tsx`<br>`supabase/functions/_shared/obrigacoes/conformidade.ts` |
+| `status` | `entregue` | compara | `src/components/admin/barramento/FilaSaidaBarramento.tsx`<br>`src/hooks/useEntregasObrigacoes.ts`<br>`src/lib/tributario/obrigacoes/conformidade.ts`<br>`src/pages/tributario/ObrigacoesAcessorias.tsx`<br>`supabase/functions/_shared/obrigacoes/conformidade.ts` |
 | `status` | `enviado` | compara, escreve | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/contas-receber/DrawerCobrancasTab.tsx`<br>`src/components/contas-receber/EnviarCobrancaDialog.tsx`<br>`src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx`<br>… +7 |
 | `status` | `erro` | compara, escreve | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>`src/components/reforma-tributaria/ImportacaoXMLPanel.tsx`<br>… +12 |
 | `status` | `error` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>`src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx`<br>… +13 |
@@ -1592,7 +1611,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `loading` | compara | `src/components/ui/status-badge.tsx`<br>`src/pages/configuracoes/filtros-salvos/Badges.tsx` |
 | `status` | `matched` | compara, escreve | `src/components/admin/sso/sandbox/ClaimFocusCard.tsx`<br>`src/components/admin/sso/sandbox/RulesAppliedCard.tsx`<br>`src/components/admin/sso/sandbox/SandboxRunDetailSheet.tsx`<br>`src/components/admin/sso/sandbox/outcome.ts`<br>`src/components/admin/sso/sandbox/types.ts`<br>… +2 |
 | `status` | `melhor` | compara, escreve | `src/components/analytics/BenchmarkingSetorial.tsx` |
-| `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| `status` | `morto` | compara | `src/components/admin/barramento/FilaSaidaBarramento.tsx`<br>`supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `nao_encontrada` | compara | `src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx` |
 | `status` | `nova` | compara, escreve, filtra | `src/components/admin/AnomaliaDrillDownDrawer.tsx`<br>`src/components/admin/AnomaliasDetectadasPanel.helpers.ts`<br>`src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AcoesSugeridasCard.tsx`<br>… +7 |
 | `status` | `number` | compara | `src/lib/queryClient.ts` |
@@ -1793,6 +1812,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FiltroIA | todos \| sim \| nao | `src/hooks/useTrilhaDecisoesRegime.ts` |
 | OrdemTrilha | desc \| asc | `src/hooks/useTrilhaDecisoesRegime.ts` |
 | StatusConsistencia | ok \| desbalanceado \| sem_partidas \| orfao | `src/hooks/useVerificacaoIntegracoes.ts` |
+| STATUS_ENTREGA | 'pendente', 'enviando', 'entregue', 'morto' | `src/hooks/admin/useBarramento.ts` |
+| BARRAMENTO | 'barramento' | `src/hooks/admin/useBarramento.ts` |
 | EtapaCobranca | preventiva \| lembrete \| cobranca \| negociacao \| juridico | `src/hooks/expert-actions/types.ts` |
 | ExpertActionType | criar_alerta \| gerar_relatorio \| listar_aprovacoes \| aprovar_pagamento \| navegar \| consultar_saldos \| criar_conta_pagar \| criar_conta_receber \| consultar_cliente \| consultar_fornecedor \| analisar_fluxo \| agendar_cobranca \| consultar_vencimentos \| gerar_boleto \| atualizar_score_cliente | `src/hooks/expert-actions/types.ts` |
 | StatusPagamento | pago \| pendente \| vencido \| parcial \| cancelado | `src/hooks/financial/types.ts` |
@@ -1940,9 +1961,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TipoCobranca | boleto \| pix \| cartao_credito \| cartao_debito \| transferencia \| dinheiro | `src/types/financial.ts` |
 | PrioridadeAlerta | baixa \| media \| alta \| critica | `src/types/financial.ts` |
 | EtapaReguaCobranca | preventiva \| lembrete \| cobranca \| negociacao \| juridico | `src/types/financial.ts` |
-| RegimeTributario | lucro_real \| lucro_presumido \| simples_nacional \| mei | `src/types/reforma-tributaria/enums.ts` |
-| TipoTributoNovo | CBS \| IBS \| IS | `src/types/reforma-tributaria/enums.ts` |
-| … +42 linhas — lista completa em `context.json` | | |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2754,6 +2773,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `n8n-max` | max, type=number, min=0, max=100, max | `src/components/admin/N8nWorkflowConfigsPanel.tsx` |
 | `n8n-retry` | type=number, min=0, max=10 | `src/components/admin/N8nWorkflowConfigsPanel.tsx` |
 | `n8n-timeout` | type=number, min=1000, max=60000, step=500 | `src/components/admin/N8nWorkflowConfigsPanel.tsx` |
+| `barramento-tentativas` | type=number, min=1, max=20, max | `src/components/admin/barramento/RotasBarramento.tsx` |
 | `regra-intervalo` | min | `src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx` |
 | `valorMinimo` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | `aprovadores` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
@@ -5074,6 +5094,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `DEFAULT_PAGE` | `1` | `src/hooks/useUrlPage.ts` |
 | `AMOSTRA` | `500` | `src/hooks/useValidacoesIpGeo.ts` |
 | `LIMITE_LINHAS` | `50` | `src/hooks/useVigiaSaude.ts` |
+| `TETO_LINHAS` | `500` | `src/hooks/admin/useBarramento.ts` |
 | `PAGINA_CONTAS_PAGAR` | `1000` | `src/hooks/financial/useContasPagar.ts` |
 | `MAX_PAGINAS_CONTAS_PAGAR` | `10` | `src/hooks/financial/useContasPagar.ts` |
 | `PAGINA_CONTAS_RECEBER` | `1000` | `src/hooks/financial/useContasReceber.ts` |
@@ -5260,8 +5281,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IRRF_PISO_RECOLHIMENTO` | `10` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `INSS_RETENCAO_CESSAO` | `0.11` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `ALIQUOTA_IRPJ` | `0.15` | `src/lib/tributario/irpj-csll/tabelas.ts` |
-| `ALIQUOTA_ADICIONAL_IRPJ` | `0.1` | `src/lib/tributario/irpj-csll/tabelas.ts` |
-| … +184 linhas — lista completa em `context.json` | | |
+| … +185 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6105,7 +6125,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7141 testes em 713 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7154 testes em 714 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6267,6 +6287,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useConciliacaoPage.test.tsx` | 13 | useConciliacaoPage — seleção, lote, filtros e KPIs · não confirma em lote sem lançamento vinculado · handleBulkIgnorar só abre a confirmação — não persiste antes da confirmação (E-022) · remove em lote somente após cada persistência confirmada … |
 | `src/hooks/__tests__/useIndicesContabeis.test.ts` | 13 | normalizarAgregados · aceita retorno em array (RPC set-returning) · preenche zeros quando o campo está ausente · nunca produz NaN a partir de lixo … |
 | `src/hooks/__tests__/useRascunhoFormulario.test.tsx` | 13 | useRascunhoFormulario (N-127) · grava os valores 800 ms depois da última alteração, só com form sujo · form limpo não grava nada · ao abrir com rascunho oferece recuperar; recuperar restaura e deixa o form sujo … |
+| `src/hooks/admin/__tests__/useBarramento.test.ts` | 13 | useBarramento — nunca toca a tabela direto · toda leitura passa por RPC, nenhuma por supabase.from · toda escrita passa por RPC, nenhuma por supabase.from · useBarramentoFila — argumentos que a RPC aceita … |
 | `src/lib/__tests__/audit-diff.test.ts` | 13 | audit-diff · computeDiff · objetos vazios ou nulos → diff vazio · classifica added/removed/changed/unchanged … |
 | `src/lib/__tests__/magic-bytes.test.ts` | 13 | detectarTipo · identifica PDF, PNG e ZIP/XLSX pelas assinaturas · identifica executáveis: PE, ELF e shebang · identifica texto UTF-8 e XML … |
 | `src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts` | 13 | manifesto de arquitetura · declara exatamente 12 módulos e 4 camadas · não possui ids duplicados · distribui os módulos entre todas as camadas … |
@@ -6408,8 +6429,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useBenchmarksSetoriais.test.tsx` | 8 | useBenchmarksSetoriais · lista da tabela, ordenada, normalizando numeric em string · expõe o erro da consulta · criar grava com indicador padrão e invalida a lista … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | `src/hooks/__tests__/useKeyboardNavigation.test.tsx` | 8 | useKeyboardNavigation · navigates back to in-app entry on Alt+ArrowLeft · goes up to parent route on Alt+ArrowLeft without in-app history · navigates forward on Alt+ArrowRight … |
-| `src/lib/__tests__/hojeFusoLocal.test.ts` | 8 | hoje em fuso local após 21h BRT · hojeIso do catálogo fiscal é o dia civil local · normalizarReferencia(Date) usa o dia civil local · cache fiscal não expira antes da meia-noite local do último dia de vigência … |
-| … +413 linhas — lista completa em `context.json` | | |
+| … +414 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6775,6 +6795,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | real ("permission denied for table alertas") sumiria atrás de um genérico. | `src/components/admin/VigiaSaudePanel.tsx` |
 | * Mensagem de validação do comentário (mínimo de caracteres por ação). */ | `src/components/admin/anomalias-review-queue/helpers.ts` |
 | de validação (ex.: comentário curto) nem conflito de concorrência. | `src/components/admin/anomalias-review-queue/retry.ts` |
+| * Mensagem do servidor primeiro: as regras de negócio do barramento (somente | `src/components/admin/barramento/barramentoUi.ts` |
 | * Aba somente leitura: quem recebeu qual papel via SSO e por quê (auditoria de acesso). */ | `src/components/admin/sso/SSOUserGroupsTab.tsx` |
 | Step 3: Validação */} | `src/components/admin/sso/SSOWizardDialog.tsx` |
 | * Uma leitura por catálogo (limit 1, ordenada pela carga) mais o último run | `src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx` |
@@ -7032,5 +7053,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Fetch rate limit logs | `src/hooks/useRateLimitLogs.ts` |
 | limite do cache de ids | `src/hooks/useRealtimeAuditToasts.ts` |
 | * Erro de negócio com mensagem pronta para a UI (PT-BR). */ | `src/hooks/useRegrasAlerta.ts` |
-| * Histórico de entregas (somente leitura). `alerts_sent` não tem `empresa_id`: | `src/hooks/useRegrasAlerta.ts` |
-| … +812 linhas — lista completa em `context.json` | |
+| … +814 linhas — lista completa em `context.json` | |

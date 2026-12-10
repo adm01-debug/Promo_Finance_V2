@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1085,
+ "total": 1089,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -580,6 +580,60 @@
    ],
    "tabelas": [],
    "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+   "exports": [
+    "EntradaErrosBarramento",
+    "EntradaErrosBarramentoProps"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useReprocessarEntrada"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+   "exports": [
+    "FilaSaidaBarramento",
+    "FilaSaidaBarramentoProps"
+   ],
+   "export_default": null,
+   "linhas": 129,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useReenfileirarEntrega"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/barramento/RotasBarramento.tsx",
+   "exports": [
+    "RotasBarramento",
+    "RotasBarramentoProps"
+   ],
+   "export_default": null,
+   "linhas": 194,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAtivarDestino",
+    "useSalvarDestino"
+   ],
+   "tabelas": [],
+   "edges": [
+    "eventos-inbox"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -12521,7 +12575,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 510,
+   "usado_por": 511,
    "orfao": false
   },
   {
@@ -12570,7 +12624,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 601,
+   "usado_por": 605,
    "orfao": false
   },
   {
@@ -12611,7 +12665,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 534,
+   "usado_por": 538,
    "orfao": false
   },
   {
@@ -13004,7 +13058,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -13018,7 +13072,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -13350,7 +13404,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 203,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -13449,7 +13503,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -13507,7 +13561,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -13914,6 +13968,25 @@
    "dominio": "pages/admin-telemetria",
    "hooks_locais": [
     "useVirtualRows"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminBarramento.tsx",
+   "exports": [
+    "AdminBarramento"
+   ],
+   "export_default": "AdminBarramento",
+   "linhas": 133,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useBarramentoDestinos",
+    "useBarramentoEntradaErros",
+    "useBarramentoFila",
+    "useBarramentoResumo"
    ],
    "tabelas": [],
    "edges": [],

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3108)",
-   "SQL (1310)",
+   "TypeScript (3116)",
+   "SQL (1311)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -1124,7 +1124,7 @@
   {
    "arquivo": "docs/MATRIZ_PAPEIS.md",
    "titulo": "Matriz papel × rota × acesso a dados",
-   "linhas": 103
+   "linhas": 104
   },
   {
    "arquivo": "docs/MIGRATIONS_ADR.md",
@@ -1370,6 +1370,7 @@
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PUBLIC_APP_URL",
    "REGUA_CRON_SECRET",
    "RESEND_API_KEY",
@@ -1444,6 +1445,7 @@
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "PUBLIC_APP_URL",
    "REGUA_CRON_SECRET",
@@ -1608,11 +1610,11 @@
     "arquivos": 10
    },
    {
-    "host": "api.supabase.com",
-    "arquivos": 6
+    "host": "exemplo.com",
+    "arquivos": 7
    },
    {
-    "host": "exemplo.com",
+    "host": "api.supabase.com",
     "arquivos": 6
    },
    {
@@ -2072,6 +2074,10 @@
     "arquivos": 1
    },
    {
+    "host": "tarefas.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "tracker.example",
     "arquivos": 1
    },
@@ -2131,6 +2137,7 @@
    "N8N_DISPATCH_SECRET",
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REGUA_CRON_SECRET",
    "RESEND_API_KEY",
@@ -2171,6 +2178,7 @@
    "enviar-bitrix24-tributario",
    "enviar-relatorios-tributarios-agendados",
    "enviar-sms-cobranca",
+   "eventos-despachante",
    "eventos-inbox",
    "executar-analise-preditiva",
    "executar-regua-cobranca",
@@ -2462,7 +2470,7 @@
    "src/components/navigation/UnsavedGuardProvider.tsx",
    "src/routes/layoutRoutes.tsx"
   ],
-  "rotas_protegidas": 123,
+  "rotas_protegidas": 124,
   "rotas_publicas": [
    "/__especimes",
    "/*",

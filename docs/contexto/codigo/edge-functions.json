@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 122,
+ "total": 123,
  "verify_jwt_false": [
   "analise-fluxo-ia",
   "analyze-document",
@@ -26,6 +26,7 @@
   "enviar-bitrix24-tributario",
   "enviar-relatorios-tributarios-agendados",
   "enviar-sms-cobranca",
+  "eventos-despachante",
   "eventos-inbox",
   "executar-analise-preditiva",
   "executar-regua-cobranca",
@@ -1870,6 +1871,32 @@
    "testes": 1
   },
   {
+   "nome": "eventos-despachante",
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 19,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 1,
@@ -1890,7 +1917,9 @@
     "assinatura.ts",
     "eventos.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/components/admin/barramento/RotasBarramento.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

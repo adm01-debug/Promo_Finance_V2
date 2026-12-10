@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2200f3dc08db486a08b6b4e9b78f58b4d40d4ce1",
+  "sha": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 14:14 UTC",
-  "files_total": 5061,
-  "code_files": 4562,
-  "code_lines": 652905
+  "generated_at": "2026-12-10 14:48 UTC",
+  "files_total": 5070,
+  "code_files": 4571,
+  "code_lines": 654372
  },
  "version": "1.3.2",
- "facts_hash": "ae056d7b2337de32",
+ "facts_hash": "4a1271c2cb57bf15",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1680,
-   ".tsx": 1427,
-   ".sql": 1310,
+   ".ts": 1684,
+   ".tsx": 1431,
+   ".sql": 1311,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -432,6 +432,7 @@
     "receber-venda-aprovada",
     "credito-analise",
     "convidar-contador",
+    "eventos-despachante",
     "eventos-inbox"
    ],
    "auth": {}
@@ -48721,6 +48722,148 @@
      "v_rows"
     ]
    },
+   "eventos_painel_resumo": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v jsonb; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'destinos_total', (SELECT count(*) FROM public.evento_destinos), 'destinos_ativos', (SELECT count(*) FROM public.evento_destinos WHERE ativo), 'eventos_total', (SELECT count(*) FROM public.outbox), 'saida_pendente', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'pendente'), 'saida_enviando', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'enviando'), 'saida_entregue', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'entregue'), 'saida_morta', (SELECT count(*) FROM public.outbox_entregas WHERE s …",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_inbox",
+     "evento_inbox_erros",
+     "outbox",
+     "outbox_entregas",
+     "v"
+    ]
+   },
+   "eventos_painel_destinos": {
+    "args": "",
+    "returns": "TABLE (\n  nome text, url text, tipos text[], segredo_env text, ativo boolean,\n  max_tentativas integer, criado_em timestamptz,\n  pendentes bigint, entregues bigint, mortos bigint, ultima_entrega_em timestamptz,\n  ultimo_erro text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT d.nome, d.url, d.tipos, d.segredo_env, d.ativo, d.max_tentativas, d.criado_em, COALESCE(f.pendentes, 0), COALESCE(f.entregues, 0), COALESCE(f.mortos, 0), f.ultima_entrega_em, f.ultimo_erro FROM public.evento_destinos d LEFT JOIN ( SELECT e.destino, count(*) FILTER (WHERE e.status IN ('pendente', 'enviando')) AS pendentes, count(*) FILTER (WHERE e.status = 'entregue') AS entregues, count(*) FILTER (WHERE e.status = 'morto') AS mortos, max(e.entregue_em) AS ultima_entrega_em, (ARRAY_AGG(e.ultimo_erro ORDER BY e.reservado_em DESC NULLS LAST) FILTER (WHERE e.u …",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas"
+    ]
+   },
+   "eventos_painel_fila": {
+    "args": "p_status text DEFAULT NULL, p_limite integer DEFAULT 100",
+    "returns": "TABLE (\n  evento_id uuid, destino text, status text, tentativas integer,\n  proxima_tentativa_em timestamptz, reservado_em timestamptz, entregue_em timestamptz,\n  ultimo_erro text, tipo text, origem text, ocorrido_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_status IS NOT NULL AND p_status NOT IN ('pendente', 'enviando', 'entregue', 'morto') THEN RAISE EXCEPTION 'barramento: status inválido (%)', p_status USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT e.evento_id, e.destino, e.status, e.tentativas, e.proxima_tentativa_em, e.reservado_em, e.entregue_em, e.ultimo_erro, o.tipo, o.origem, o.ocorrido_em FROM public.outbox_entregas e JOIN public.outbox o ON o.evento_id = e.evento_id WHERE p_status IS NULL OR e.status = p_status ORDER BY e.proxima_tentativa_em DESC LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: status inválido (%)"
+    ],
+    "tables": [
+     "outbox",
+     "outbox_entregas"
+    ]
+   },
+   "eventos_painel_entrada_erros": {
+    "args": "p_resolvidos boolean DEFAULT false, p_limite integer DEFAULT 100",
+    "returns": "TABLE (\n  evento_id uuid, tipo text, erro text, tentativas integer,\n  primeiro_em timestamptz, ultimo_em timestamptz, resolvido_em timestamptz,\n  origem text, recebido_em timestamptz, processado_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT x.evento_id, x.tipo, x.erro, x.tentativas, x.primeiro_em, x.ultimo_em, x.resolvido_em, i.origem, i.recebido_em, i.processado_em FROM public.evento_inbox_erros x LEFT JOIN public.evento_inbox i ON i.evento_id = x.evento_id WHERE COALESCE(p_resolvidos, false) OR x.resolvido_em IS NULL ORDER BY x.ultimo_em DESC LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_inbox",
+     "evento_inbox_erros"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; UPDATE public.outbox_entregas e SET status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = NULL WHERE e.evento_id = p_evento_id AND e.destino = p_destino AND e.status = 'morto' RETURNING e.status INTO v_status; IF v_status IS NULL THEN RAISE EXCEPTION 'barramento: entrega % para % não está morta (ou não existe)', p_evento_id, p_destino USING ERRCODE = '22023'; END IF; RETURN v_status; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: entrega % para % não está morta (ou não existe)"
+    ],
+    "tables": [
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ok boolean; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF NOT EXISTS (SELECT 1 FROM public.evento_inbox i WHERE i.evento_id = p_evento_id) THEN RAISE EXCEPTION 'barramento: evento % não está na caixa de entrada', p_evento_id USING ERRCODE = '22023'; END IF; v_ok := private.processar_evento_recebido(p_evento_id); RETURN v_ok; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: evento % não está na caixa de entrada"
+    ],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_destino_salvar": {
+    "args": "p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean DEFAULT true, p_max_tentativas integer DEFAULT 8",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_tipo text; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_nome IS NULL OR btrim(p_nome) = '' THEN RAISE EXCEPTION 'barramento: destino sem nome' USING ERRCODE = '22023'; END IF; IF p_url IS NULL OR NOT ( p_url ~ '^https://' OR p_url ~ '^http://localhost(:[0-9]+)?(/|$)' OR p_url ~ '^http://127\\.0\\.0\\.1(:[0-9]+)?(/|$)' ) THEN RAISE EXCEPTION 'barramento: a URL do destino precisa ser https (http só em localhost): %', COALESCE(p_url, '(vazia)') USING ERRCODE = '22023'; END IF; IF p_tipos IS NULL OR cardinality(p_tipos) = 0 THEN RAISE EXCEPTION 'barramento: destino sem nenhum tipo assinado (use ''*'' para todos) …",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: destino sem nome",
+     "barramento: a URL do destino precisa ser https (http só em localhost): %",
+     "barramento: destino sem nenhum tipo assinado (use ''*'' para todos)",
+     "barramento: tipo de evento inválido (%); use dominio.fato ou ''*''",
+     "barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: %",
+     "barramento: max_tentativas fora de 1..20 (%)"
+    ],
+    "tables": [
+     "SET",
+     "evento_destinos"
+    ]
+   },
+   "eventos_destino_ativar": {
+    "args": "p_nome text, p_ativo boolean",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ativo boolean; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_ativo IS NULL THEN RAISE EXCEPTION 'barramento: ativo não pode ser nulo' USING ERRCODE = '22023'; END IF; UPDATE public.evento_destinos d SET ativo = p_ativo WHERE d.nome = p_nome RETURNING d.ativo INTO v_ativo; IF v_ativo IS NULL THEN RAISE EXCEPTION 'barramento: destino % não existe', COALESCE(p_nome, '(vazio)') USING ERRCODE = '22023'; END IF; RETURN v_ativo; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: ativo não pode ser nulo",
+     "barramento: destino % não existe"
+    ],
+    "tables": [
+     "evento_destinos",
+     "v_ativo"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -57481,6 +57624,7 @@
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+   "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -67369,6 +67513,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_painel_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_destinos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_entrada_erros",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_destinos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_fila",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_entrada_erros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gerar_alertas_pendencias_conciliacao",
     "objkind": "function",
     "roles": "public",
@@ -68987,6 +69259,101 @@
     "function": "admin_backfill_empresa_id",
     "msg": "Confirmação inválida: digite APLICAR para gravar o backfill",
     "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "eventos_painel_resumo",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_destinos",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_fila",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_fila",
+    "msg": "barramento: status inválido (%)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_entrada_erros",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reenfileirar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reenfileirar",
+    "msg": "barramento: entrega % para % não está morta (ou não existe)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reprocessar_entrada",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reprocessar_entrada",
+    "msg": "barramento: evento % não está na caixa de entrada",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: destino sem nome",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: a URL do destino precisa ser https (http só em localhost): %",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: destino sem nenhum tipo assinado (use ''*'' para todos)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: tipo de evento inválido (%); use dominio.fato ou ''*''",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: %",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: max_tentativas fora de 1..20 (%)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: ativo não pode ser nulo",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: destino % não existe",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
    },
    {
     "function": "gerar_alertas_pendencias_conciliacao",
@@ -72487,6 +72854,27 @@
     "idempotency": false
    },
    {
+    "name": "eventos-despachante",
+    "file": "supabase/functions/eventos-despachante/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "PROMO_EVENTOS_CRON_SECRET",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredos: PROMO_EVENTOS_CRON_SECRET e um por destino (nome em evento_destinos.segredo_env). Deploy com verify_jwt = false (a autenticação é o x-cron-secret).",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "eventos-inbox",
     "file": "supabase/functions/eventos-inbox/index.ts",
     "methods": [
@@ -75111,6 +75499,13 @@
     "file": "src/routes/adminRoutes.tsx"
    },
    {
+    "path": "/admin/barramento",
+    "component": "AdminBarramento",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/adminRoutes.tsx"
+   },
+   {
     "path": "/admin/bloat-monitor",
     "component": "AdminBloatMonitor",
     "guard": "ProtectedRoute",
@@ -76578,7 +76973,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1220,
+  "components_count": 1224,
   "hooks": [
    {
     "name": "useContacts",
@@ -76715,6 +77110,38 @@
    {
     "name": "useEmpresaScope",
     "file": "src/contexts/useEmpresaScope.ts"
+   },
+   {
+    "name": "useBarramentoResumo",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useBarramentoDestinos",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useBarramentoFila",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useBarramentoEntradaErros",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useReenfileirarEntrega",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useReprocessarEntrada",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useSalvarDestino",
+    "file": "src/hooks/admin/useBarramento.ts"
+   },
+   {
+    "name": "useAtivarDestino",
+    "file": "src/hooks/admin/useBarramento.ts"
    },
    {
     "name": "useBlingContatos",
@@ -79281,6 +79708,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/routes/adminRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/routes/analiseRoutes.tsx"
    },
    {
@@ -80215,8 +80646,8 @@
   },
   {
    "module": "src/components",
-   "files": 1217,
-   "lines": 202352,
+   "files": 1221,
+   "lines": 202811,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -80439,14 +80870,14 @@
     "src/components/admin/anomalias-review-queue/types.ts",
     "src/components/admin/anomalias-review-queue/useReviewQueue.ts",
     "src/components/admin/anomalias-review-queue/__tests__/useReviewQueue.idempotency.test.tsx",
+    "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+    "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+    "src/components/admin/barramento/RotasBarramento.tsx",
+    "src/components/admin/barramento/barramentoUi.ts",
     "src/components/admin/sso/CopyField.tsx",
     "src/components/admin/sso/IdpPresets.ts",
     "src/components/admin/sso/SSOConsistencyPanel.tsx",
-    "src/components/admin/sso/SSODocumentacao.tsx",
-    "src/components/admin/sso/SSOMetricsPanel.tsx",
-    "src/components/admin/sso/SSOProvidersList.tsx",
-    "src/components/admin/sso/SSOSandboxPanel.tsx",
-    "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx"
+    "src/components/admin/sso/SSODocumentacao.tsx"
    ]
   },
   {
@@ -80509,8 +80940,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 464,
-   "lines": 67241,
+   "files": 466,
+   "lines": 67677,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -80894,7 +81325,7 @@
   {
    "module": "src/lib",
    "files": 582,
-   "lines": 82681,
+   "lines": 82692,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -81101,8 +81532,8 @@
   },
   {
    "module": "src/pages",
-   "files": 322,
-   "lines": 53772,
+   "files": 323,
+   "lines": 53906,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -81290,7 +81721,7 @@
   {
    "module": "src/routes",
    "files": 19,
-   "lines": 1706,
+   "lines": 1716,
    "tables": [],
    "exports": [
     "adminPages.ts: Configuracoes, Usuarios, AuditLogs, Seguranca, Integracoes, AdminTelemetria",
@@ -81486,8 +81917,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 380,
-   "lines": 74012,
+   "files": 381,
+   "lines": 74034,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -81771,8 +82202,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1223,
-   "lines": 97995,
+   "files": 1224,
+   "lines": 98390,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -86721,6 +87152,9 @@
     "playwright.destructive.config.ts",
     "playwright.financeiro.config.ts"
    ],
+   "PROMO_EVENTOS_CRON_SECRET": [
+    "supabase/functions/eventos-despachante/index.ts"
+   ],
    "PROMO_EVENTOS_WEBHOOK_SECRETS": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
@@ -86867,6 +87301,7 @@
     "supabase/functions/enviar-digest-conformidade/index.ts",
     "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
     "supabase/functions/enviar-sms-cobranca/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/executar-analise-preditiva/index.ts",
     "supabase/functions/executar-fechamento-tributario/index.ts",
@@ -86962,6 +87397,7 @@
     "supabase/functions/enviar-digest-conformidade/index.ts",
     "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
     "supabase/functions/enviar-sms-cobranca/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/executar-analise-preditiva/index.ts",
     "supabase/functions/executar-fechamento-tributario/index.ts",
@@ -87138,11 +87574,35 @@
    "enqueue_webhook_retry": [
     "db/functions/webhooks/enqueue_webhook_retry.sql"
    ],
+   "eventos_destino_ativar": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "eventos_destino_salvar": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
    "eventos_finalizar": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
+   "eventos_painel_destinos": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "eventos_painel_entrada_erros": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "eventos_painel_fila": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "eventos_painel_resumo": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
    "eventos_receber": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_reenfileirar": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "eventos_reprocessar_entrada": [
+    "src/hooks/admin/useBarramento.ts"
    ],
    "eventos_reservar_lote": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -89670,6 +90130,11 @@
     "rules": "type=number, min=1000, max=60000, step=500"
    },
    {
+    "file": "src/components/admin/barramento/RotasBarramento.tsx",
+    "field": "barramento-tentativas",
+    "rules": "type=number, min=1, max=20, max"
+   },
+   {
     "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
     "field": "regra-intervalo",
     "rules": "min"
@@ -90810,6 +91275,16 @@
     "file": "src/hooks/useVerificacaoIntegracoes.ts",
     "name": "StatusConsistencia",
     "values": "ok | desbalanceado | sem_partidas | orfao"
+   },
+   {
+    "file": "src/hooks/admin/useBarramento.ts",
+    "name": "STATUS_ENTREGA",
+    "values": "'pendente', 'enviando', 'entregue', 'morto'"
+   },
+   {
+    "file": "src/hooks/admin/useBarramento.ts",
+    "name": "BARRAMENTO",
+    "values": "'barramento'"
    },
    {
     "file": "src/hooks/expert-actions/types.ts",
@@ -97389,6 +97864,10 @@
     "text": "de validação (ex.: comentário curto) nem conflito de concorrência."
    },
    {
+    "file": "src/components/admin/barramento/barramentoUi.ts",
+    "text": "* Mensagem do servidor primeiro: as regras de negócio do barramento (somente"
+   },
+   {
     "file": "src/components/admin/sso/SSOUserGroupsTab.tsx",
     "text": "* Aba somente leitura: quem recebeu qual papel via SSO e por quê (auditoria de acesso). */"
    },
@@ -100107,6 +100586,10 @@
    {
     "file": "src/pages/ThemeDiagnostics.tsx",
     "text": "* A página é pública para permitir validação rápida antes do login."
+   },
+   {
+    "file": "src/pages/admin/AdminBarramento.tsx",
+    "text": "* O painel nunca mostra `dados`/`ids` do envelope (a carga é dado de negócio, e"
    },
    {
     "file": "src/pages/auth/CorporateOnboarding.hook.ts",
@@ -117023,6 +117506,11 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/admin/useBarramento.ts",
+    "name": "TETO_LINHAS",
+    "value": "500"
+   },
+   {
     "file": "src/hooks/financial/useContasPagar.ts",
     "name": "PAGINA_CONTAS_PAGAR",
     "value": "1000"
@@ -119910,6 +120398,18 @@
     "file": "src/components/admin/anomalias-review-queue/useReviewQueue.ts",
     "field": "status",
     "value": "investigando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+    "field": "status",
+    "value": "entregue",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+    "field": "status",
+    "value": "morto",
     "kind": "compara"
    },
    {
@@ -128610,6 +129110,12 @@
     "file": "src/hooks/useZodForm.ts",
     "field": "type",
     "value": "number",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/admin/useBarramento.ts",
+    "field": "status",
+    "value": "todos",
     "kind": "compara"
    },
    {
@@ -151837,6 +152343,58 @@
    {
     "file": "src/hooks/__tests__/useVirtualListScrollRestoration.test.tsx",
     "name": "navegação nova (PUSH) não restaura"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "useBarramento — nunca toca a tabela direto"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "toda leitura passa por RPC, nenhuma por supabase.from"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "toda escrita passa por RPC, nenhuma por supabase.from"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "useBarramentoFila — argumentos que a RPC aceita"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "cada status do CHECK passa como ele mesmo"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "limite acima do teto da RPC é cortado antes de sair"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "useBarramento — a recusa do banco chega à tela"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "leitura propaga o erro em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "escrita propaga a mensagem da regra de negócio do banco"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "useBarramento — defaults e chaves de cache"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "salvar manda ativo=true e max_tentativas=8 quando não vêm"
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "toda chave de cache começa por "
+   },
+   {
+    "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
+    "name": "reprocessar devolve boolean, nunca o data cru"
    },
    {
     "file": "src/hooks/expert-actions/financial-actions.test.ts",
@@ -187958,6 +188516,148 @@
      "v_rows"
     ]
    },
+   "eventos_painel_resumo": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v jsonb; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'destinos_total', (SELECT count(*) FROM public.evento_destinos), 'destinos_ativos', (SELECT count(*) FROM public.evento_destinos WHERE ativo), 'eventos_total', (SELECT count(*) FROM public.outbox), 'saida_pendente', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'pendente'), 'saida_enviando', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'enviando'), 'saida_entregue', (SELECT count(*) FROM public.outbox_entregas WHERE status = 'entregue'), 'saida_morta', (SELECT count(*) FROM public.outbox_entregas WHERE s …",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_inbox",
+     "evento_inbox_erros",
+     "outbox",
+     "outbox_entregas",
+     "v"
+    ]
+   },
+   "eventos_painel_destinos": {
+    "args": "",
+    "returns": "TABLE (\n  nome text, url text, tipos text[], segredo_env text, ativo boolean,\n  max_tentativas integer, criado_em timestamptz,\n  pendentes bigint, entregues bigint, mortos bigint, ultima_entrega_em timestamptz,\n  ultimo_erro text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT d.nome, d.url, d.tipos, d.segredo_env, d.ativo, d.max_tentativas, d.criado_em, COALESCE(f.pendentes, 0), COALESCE(f.entregues, 0), COALESCE(f.mortos, 0), f.ultima_entrega_em, f.ultimo_erro FROM public.evento_destinos d LEFT JOIN ( SELECT e.destino, count(*) FILTER (WHERE e.status IN ('pendente', 'enviando')) AS pendentes, count(*) FILTER (WHERE e.status = 'entregue') AS entregues, count(*) FILTER (WHERE e.status = 'morto') AS mortos, max(e.entregue_em) AS ultima_entrega_em, (ARRAY_AGG(e.ultimo_erro ORDER BY e.reservado_em DESC NULLS LAST) FILTER (WHERE e.u …",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas"
+    ]
+   },
+   "eventos_painel_fila": {
+    "args": "p_status text DEFAULT NULL, p_limite integer DEFAULT 100",
+    "returns": "TABLE (\n  evento_id uuid, destino text, status text, tentativas integer,\n  proxima_tentativa_em timestamptz, reservado_em timestamptz, entregue_em timestamptz,\n  ultimo_erro text, tipo text, origem text, ocorrido_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_status IS NOT NULL AND p_status NOT IN ('pendente', 'enviando', 'entregue', 'morto') THEN RAISE EXCEPTION 'barramento: status inválido (%)', p_status USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT e.evento_id, e.destino, e.status, e.tentativas, e.proxima_tentativa_em, e.reservado_em, e.entregue_em, e.ultimo_erro, o.tipo, o.origem, o.ocorrido_em FROM public.outbox_entregas e JOIN public.outbox o ON o.evento_id = e.evento_id WHERE p_status IS NULL OR e.status = p_status ORDER BY e.proxima_tentativa_em DESC LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: status inválido (%)"
+    ],
+    "tables": [
+     "outbox",
+     "outbox_entregas"
+    ]
+   },
+   "eventos_painel_entrada_erros": {
+    "args": "p_resolvidos boolean DEFAULT false, p_limite integer DEFAULT 100",
+    "returns": "TABLE (\n  evento_id uuid, tipo text, erro text, tentativas integer,\n  primeiro_em timestamptz, ultimo_em timestamptz, resolvido_em timestamptz,\n  origem text, recebido_em timestamptz, processado_em timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT x.evento_id, x.tipo, x.erro, x.tentativas, x.primeiro_em, x.ultimo_em, x.resolvido_em, i.origem, i.recebido_em, i.processado_em FROM public.evento_inbox_erros x LEFT JOIN public.evento_inbox i ON i.evento_id = x.evento_id WHERE COALESCE(p_resolvidos, false) OR x.resolvido_em IS NULL ORDER BY x.ultimo_em DESC LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END",
+    "raises": [
+     "barramento: somente admin"
+    ],
+    "tables": [
+     "evento_inbox",
+     "evento_inbox_erros"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; UPDATE public.outbox_entregas e SET status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = NULL WHERE e.evento_id = p_evento_id AND e.destino = p_destino AND e.status = 'morto' RETURNING e.status INTO v_status; IF v_status IS NULL THEN RAISE EXCEPTION 'barramento: entrega % para % não está morta (ou não existe)', p_evento_id, p_destino USING ERRCODE = '22023'; END IF; RETURN v_status; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: entrega % para % não está morta (ou não existe)"
+    ],
+    "tables": [
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ok boolean; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF NOT EXISTS (SELECT 1 FROM public.evento_inbox i WHERE i.evento_id = p_evento_id) THEN RAISE EXCEPTION 'barramento: evento % não está na caixa de entrada', p_evento_id USING ERRCODE = '22023'; END IF; v_ok := private.processar_evento_recebido(p_evento_id); RETURN v_ok; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: evento % não está na caixa de entrada"
+    ],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_destino_salvar": {
+    "args": "p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean DEFAULT true, p_max_tentativas integer DEFAULT 8",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_tipo text; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_nome IS NULL OR btrim(p_nome) = '' THEN RAISE EXCEPTION 'barramento: destino sem nome' USING ERRCODE = '22023'; END IF; IF p_url IS NULL OR NOT ( p_url ~ '^https://' OR p_url ~ '^http://localhost(:[0-9]+)?(/|$)' OR p_url ~ '^http://127\\.0\\.0\\.1(:[0-9]+)?(/|$)' ) THEN RAISE EXCEPTION 'barramento: a URL do destino precisa ser https (http só em localhost): %', COALESCE(p_url, '(vazia)') USING ERRCODE = '22023'; END IF; IF p_tipos IS NULL OR cardinality(p_tipos) = 0 THEN RAISE EXCEPTION 'barramento: destino sem nenhum tipo assinado (use ''*'' para todos) …",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: destino sem nome",
+     "barramento: a URL do destino precisa ser https (http só em localhost): %",
+     "barramento: destino sem nenhum tipo assinado (use ''*'' para todos)",
+     "barramento: tipo de evento inválido (%); use dominio.fato ou ''*''",
+     "barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: %",
+     "barramento: max_tentativas fora de 1..20 (%)"
+    ],
+    "tables": [
+     "SET",
+     "evento_destinos"
+    ]
+   },
+   "eventos_destino_ativar": {
+    "args": "p_nome text, p_ativo boolean",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ativo boolean; BEGIN IF NOT public.is_user_admin() THEN RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501'; END IF; IF p_ativo IS NULL THEN RAISE EXCEPTION 'barramento: ativo não pode ser nulo' USING ERRCODE = '22023'; END IF; UPDATE public.evento_destinos d SET ativo = p_ativo WHERE d.nome = p_nome RETURNING d.ativo INTO v_ativo; IF v_ativo IS NULL THEN RAISE EXCEPTION 'barramento: destino % não existe', COALESCE(p_nome, '(vazio)') USING ERRCODE = '22023'; END IF; RETURN v_ativo; END",
+    "raises": [
+     "barramento: somente admin",
+     "barramento: ativo não pode ser nulo",
+     "barramento: destino % não existe"
+    ],
+    "tables": [
+     "evento_destinos",
+     "v_ativo"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -189885,6 +190585,101 @@
     "function": "admin_backfill_empresa_id",
     "msg": "Confirmação inválida: digite APLICAR para gravar o backfill",
     "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "eventos_painel_resumo",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_destinos",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_fila",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_fila",
+    "msg": "barramento: status inválido (%)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_painel_entrada_erros",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reenfileirar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reenfileirar",
+    "msg": "barramento: entrega % para % não está morta (ou não existe)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reprocessar_entrada",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_reprocessar_entrada",
+    "msg": "barramento: evento % não está na caixa de entrada",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: destino sem nome",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: a URL do destino precisa ser https (http só em localhost): %",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: destino sem nenhum tipo assinado (use ''*'' para todos)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: tipo de evento inválido (%); use dominio.fato ou ''*''",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: segredo_env precisa ser o NOME de uma variável PROMO_EVENTOS_*: %",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_salvar",
+    "msg": "barramento: max_tentativas fora de 1..20 (%)",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: somente admin",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: ativo não pode ser nulo",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "function": "eventos_destino_ativar",
+    "msg": "barramento: destino % não existe",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
    },
    {
     "function": "gerar_alertas_pendencias_conciliacao",
@@ -192505,6 +193300,17 @@
       "escreve:supabase/functions/detectar-anomalias-financeiras/index.ts",
       "escreve:supabase/functions/webhook-simulator/index.ts"
      ],
+     "entregue": [
+      "compara:src/components/admin/barramento/FilaSaidaBarramento.tsx",
+      "compara:src/hooks/useEntregasObrigacoes.ts",
+      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
+      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx",
+      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
+     ],
+     "morto": [
+      "compara:src/components/admin/barramento/FilaSaidaBarramento.tsx",
+      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     ],
      "matched": [
       "compara:src/components/admin/sso/sandbox/ClaimFocusCard.tsx",
       "compara:src/components/admin/sso/sandbox/RulesAppliedCard.tsx",
@@ -193154,6 +193960,7 @@
      ],
      "todos": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
+      "compara:src/hooks/admin/useBarramento.ts",
       "compara:src/hooks/useNfeRecebidas.ts",
       "compara:src/hooks/useRegrasAlerta.ts",
       "compara:supabase/functions/credito-analise/index.ts",
@@ -193352,12 +194159,6 @@
      "revogado": [
       "escreve:src/hooks/useConvitesContador.ts"
      ],
-     "entregue": [
-      "compara:src/hooks/useEntregasObrigacoes.ts",
-      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
-      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx",
-      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
-     ],
      "em_revisao": [
       "escreve:src/hooks/useFechamentoTributario.ts",
       "escreve:supabase/functions/executar-fechamento-tributario/index.ts"
@@ -193500,9 +194301,6 @@
      ],
      "OPEN": [
       "compara:supabase/functions/_shared/resilience.ts"
-     ],
-     "morto": [
-      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
      ],
      "paga": [
       "escreve:supabase/functions/_shared/testing/contract-harness_test.ts",
@@ -199727,6 +200525,8 @@
    "scripts/test_check_external_secret_isolation.py",
    "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
    "src/components/financeiro/AnexoList.tsx",
+   "src/hooks/admin/__tests__/useBarramento.test.ts",
+   "src/hooks/admin/useBarramento.ts",
    "src/hooks/useAsaas.ts",
    "src/hooks/useAsaasWebhookReplay.ts",
    "src/hooks/useBitrixConexao.ts",
@@ -199796,6 +200596,7 @@
    "supabase/functions/enviar-digest-conformidade/index.ts",
    "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
    "supabase/functions/enviar-sms-cobranca/index.ts",
+   "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/executar-analise-preditiva/index.test.ts",
    "supabase/functions/executar-analise-preditiva/index.ts",
@@ -200130,6 +200931,7 @@
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+   "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -200209,9 +201011,17 @@
    "ensure_monthly_partitions",
    "escalate_stale_integrity_alerts",
    "evento_inbox_ao_receber",
+   "eventos_destino_ativar",
+   "eventos_destino_salvar",
    "eventos_finalizar",
+   "eventos_painel_destinos",
+   "eventos_painel_entrada_erros",
+   "eventos_painel_fila",
+   "eventos_painel_resumo",
    "eventos_publicar",
    "eventos_receber",
+   "eventos_reenfileirar",
+   "eventos_reprocessar_entrada",
    "eventos_reservar_lote",
    "exec_sql",
    "export_asaas_audit_csv",
@@ -200468,6 +201278,7 @@
    "receber-venda-aprovada",
    "credito-analise",
    "convidar-contador",
+   "eventos-despachante",
    "eventos-inbox"
   ],
   "auth_config": {},
@@ -210051,6 +210862,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_painel_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_destinos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_painel_entrada_erros",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_destinos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_fila",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_painel_entrada_erros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gerar_alertas_pendencias_conciliacao",
     "objkind": "function",
     "roles": "public",
@@ -210401,6 +211340,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/pages/admin/AuditoriaIA.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/adminRoutes.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -210931,6 +211874,13 @@
    {
     "path": "/admin/auditoria-ia",
     "component": "AuditoriaIA",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/adminRoutes.tsx"
+   },
+   {
+    "path": "/admin/barramento",
+    "component": "AdminBarramento",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -223212,6 +224162,64 @@
     "#6 [bitrix idempotente] retry+sucesso dispara sincronizar UMA vez para o mesmo id",
     "#7 [guard comentário curto] não invoca mutation nem trava inFlight"
    ]
+  },
+  "src/components/admin/barramento/EntradaErrosBarramento.tsx": {
+   "path": "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+   "lines": 109,
+   "exports": [
+    "interface EntradaErrosBarramentoProps",
+    "function EntradaErrosBarramento"
+   ],
+   "doc": "O que chegou pelo barramento e o Finance não conseguiu tratar."
+  },
+  "src/components/admin/barramento/FilaSaidaBarramento.tsx": {
+   "path": "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+   "lines": 130,
+   "exports": [
+    "interface FilaSaidaBarramentoProps",
+    "function FilaSaidaBarramento"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "entregue",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "morto",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Fila de saída: uma linha por (evento, destino). Sem `dados`/`ids` do envelope."
+  },
+  "src/components/admin/barramento/RotasBarramento.tsx": {
+   "path": "src/components/admin/barramento/RotasBarramento.tsx",
+   "lines": 195,
+   "exports": [
+    "interface RotasBarramentoProps",
+    "function RotasBarramento"
+   ],
+   "html_constraints": [
+    {
+     "field": "barramento-tentativas",
+     "rules": "type=number, min=1, max=20, max"
+    }
+   ],
+   "doc": "Rotas (destinos) do barramento: lista com a fila de cada uma e o formulário."
+  },
+  "src/components/admin/barramento/barramentoUi.ts": {
+   "path": "src/components/admin/barramento/barramentoUi.ts",
+   "lines": 23,
+   "exports": [
+    "const fmtData",
+    "function mensagemDoErro",
+    "const CLASSE_BADGE"
+   ],
+   "rule_comments": [
+    "* Mensagem do servidor primeiro: as regras de negócio do barramento (somente"
+   ],
+   "doc": "Formatação e leitura de erro compartilhadas pelos painéis do barramento."
   },
   "src/components/admin/sso/CopyField.tsx": {
    "path": "src/components/admin/sso/CopyField.tsx",
@@ -236961,7 +237969,7 @@
   },
   "src/components/layout/sidebar/sidebarNavGroupsData.ts": {
    "path": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-   "lines": 198,
+   "lines": 200,
    "exports": [
     "const navGroups"
    ],
@@ -260296,6 +261304,99 @@
     "navegação nova (PUSH) não restaura"
    ]
   },
+  "src/hooks/admin/useBarramento.ts": {
+   "path": "src/hooks/admin/useBarramento.ts",
+   "lines": 223,
+   "exports": [
+    "const STATUS_ENTREGA",
+    "type StatusEntrega",
+    "const TETO_LINHAS",
+    "interface ResumoBarramento",
+    "interface DestinoBarramento",
+    "interface EntregaBarramento",
+    "interface ErroEntrada",
+    "interface DestinoParaSalvar",
+    "const BARRAMENTO",
+    "const CHAVES_BARRAMENTO",
+    "function useBarramentoResumo",
+    "function useBarramentoDestinos",
+    "function useBarramentoFila",
+    "function useBarramentoEntradaErros",
+    "function useReenfileirarEntrega",
+    "function useReprocessarEntrada",
+    "function useSalvarDestino",
+    "function useAtivarDestino"
+   ],
+   "rpc": [
+    "eventos_destino_ativar",
+    "eventos_destino_salvar",
+    "eventos_painel_destinos",
+    "eventos_painel_entrada_erros",
+    "eventos_painel_fila",
+    "eventos_painel_resumo",
+    "eventos_reenfileirar",
+    "eventos_reprocessar_entrada"
+   ],
+   "enums": [
+    {
+     "name": "STATUS_ENTREGA",
+     "values": "'pendente', 'enviando', 'entregue', 'morto'"
+    },
+    {
+     "name": "BARRAMENTO",
+     "values": "'barramento'"
+    }
+   ],
+   "params": [
+    {
+     "name": "TETO_LINHAS",
+     "value": "500"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useBarramentoResumo",
+    "useBarramentoDestinos",
+    "useBarramentoFila",
+    "useBarramentoEntradaErros",
+    "useReenfileirarEntrega",
+    "useReprocessarEntrada",
+    "useSalvarDestino",
+    "useAtivarDestino"
+   ],
+   "uses_service_role": true
+  },
+  "src/hooks/admin/__tests__/useBarramento.test.ts": {
+   "path": "src/hooks/admin/__tests__/useBarramento.test.ts",
+   "lines": 213,
+   "is_test": true,
+   "rule_comments": [
+    "2. O limite enviado ao banco respeita o teto da RPC (LEAST(..., 500)).",
+    "4. Erro da RPC é propagado, não engolido: a regra de negócio (somente admin,"
+   ],
+   "tests": [
+    "useBarramento — nunca toca a tabela direto",
+    "toda leitura passa por RPC, nenhuma por supabase.from",
+    "toda escrita passa por RPC, nenhuma por supabase.from",
+    "useBarramentoFila — argumentos que a RPC aceita",
+    "cada status do CHECK passa como ele mesmo",
+    "limite acima do teto da RPC é cortado antes de sair",
+    "useBarramento — a recusa do banco chega à tela",
+    "leitura propaga o erro em vez de devolver lista vazia",
+    "escrita propaga a mensagem da regra de negócio do banco",
+    "useBarramento — defaults e chaves de cache",
+    "salvar manda ativo=true e max_tentativas=8 quando não vêm",
+    "toda chave de cache começa por ",
+    "reprocessar devolve boolean, nunca o data cru"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/bling/client.ts": {
    "path": "src/hooks/bling/client.ts",
    "lines": 18,
@@ -263083,7 +264184,7 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 459,
+   "lines": 464,
    "exports": [
     "interface RouteMeta",
     "const ROUTE_META",
@@ -264806,7 +265907,7 @@
   },
   "src/lib/__tests__/edge-functions.security.test.ts": {
    "path": "src/lib/__tests__/edge-functions.security.test.ts",
-   "lines": 230,
+   "lines": 236,
    "is_test": true,
    "errors": [
     ": /exigirUsuario\\s*\\(/,\n  "
@@ -281268,6 +282369,16 @@
     "ResetPassword com link inválido: "
    ]
   },
+  "src/pages/admin/AdminBarramento.tsx": {
+   "path": "src/pages/admin/AdminBarramento.tsx",
+   "lines": 134,
+   "exports": [
+    "function AdminBarramento"
+   ],
+   "rule_comments": [
+    "* O painel nunca mostra `dados`/`ids` do envelope (a carga é dado de negócio, e"
+   ]
+  },
   "src/pages/admin/AdminBloatMonitor.tsx": {
    "path": "src/pages/admin/AdminBloatMonitor.tsx",
    "lines": 412,
@@ -284033,7 +285144,7 @@
   },
   "src/routes/adminPages.ts": {
    "path": "src/routes/adminPages.ts",
-   "lines": 35,
+   "lines": 36,
    "exports": [
     "const Configuracoes",
     "const Usuarios",
@@ -284061,13 +285172,14 @@
     "const SharedFiltersAdmin",
     "const ApiManagement",
     "const CustomFieldsAdmin",
-    "const AdminErrosFrontend"
+    "const AdminErrosFrontend",
+    "const AdminBarramento"
    ],
    "doc": "Páginas (lazy chunks) do domínio \"admin\" — módulo só de componentes (Fast Refresh)."
   },
   "src/routes/adminRoutes.tsx": {
    "path": "src/routes/adminRoutes.tsx",
-   "lines": 256,
+   "lines": 265,
    "exports": [
     "function adminRoutes"
    ],
@@ -284111,6 +285223,12 @@
     {
      "path": "/admin/telemetria",
      "component": "AdminTelemetria",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
+     "path": "/admin/barramento",
+     "component": "AdminBarramento",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -284236,6 +285354,7 @@
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -286610,7 +287729,7 @@
   },
   "supabase/functions/_shared/create-handler-gate_test.ts": {
    "path": "supabase/functions/_shared/create-handler-gate_test.ts",
-   "lines": 144,
+   "lines": 145,
    "doc": "E-160: gate do padrão `createHandler(deps)` + `Deno.serve` protegido. Toda função precisa (a) exportar `createHandler` ou `handler`, para o teste exercitar o handler real em memória, e (b) só chamar `Deno.serve` dentro de `if (import.meta.main)`, para que importar o módulo num teste não suba um serv …",
    "side_effects": [
     "notify"
@@ -289372,7 +290491,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 486,
+   "lines": 487,
    "exports": [
     "type Kind",
     "type Auth",
@@ -293825,6 +294944,17 @@
      "chain": []
     }
    ]
+  },
+  "supabase/functions/eventos-despachante/index.ts": {
+   "path": "supabase/functions/eventos-despachante/index.ts",
+   "lines": 20,
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredos: PROMO_EVENTOS_CRON_SECRET e um por destino (nome em evento_destinos.segredo_env). Deploy com verify_jwt = false (a autenticação é o x-cron-secret).",
+   "uses_service_role": true
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
@@ -308114,6 +309244,11 @@
    "lines": 304,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214150000_barramento_painel_rpc.sql": {
+   "path": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+   "lines": 395,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql": {
    "path": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "lines": 99,
@@ -308314,10 +309449,42 @@
   }
  },
  "git": {
-  "sha": "2200f3dc08db486a08b6b4e9b78f58b4d40d4ce1",
+  "sha": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a4bdc9f",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)",
+    "files": [
+     ".env.example",
+     ".prettierignore",
+     ".promo-tarefas.lock",
+     "docs/MATRIZ_PAPEIS.md",
+     "env.manifest.json",
+     "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+     "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+     "src/components/admin/barramento/RotasBarramento.tsx",
+     "src/components/admin/barramento/barramentoUi.ts",
+     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+     "src/hooks/admin/__tests__/useBarramento.test.ts",
+     "src/hooks/admin/useBarramento.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/edge-functions.security.test.ts",
+     "src/lib/navigation.ts",
+     "src/pages/admin/AdminBarramento.tsx",
+     "src/routes/adminPages.ts",
+     "src/routes/adminRoutes.tsx",
+     "src/test/vendor/eventos-despachante.contract.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/create-handler-gate_test.ts",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/eventos-despachante/index.ts",
+     "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
+    ]
+   },
    {
     "sha": "2200f3d",
     "date": "2026-12-10",
@@ -308850,26 +310017,17 @@
      "src/lib/bancos/codigo-compe.ts",
      "src/lib/barcode-parser.ts"
     ]
-   },
-   {
-    "sha": "d890ed3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)",
-    "files": [
-     "PENDENCIAS.md",
-     "RELATORIO_CI.md",
-     "docs/FUNCIONALIDADES_SISTEMA.md",
-     "docs/N8N_WORKFLOWS.md",
-     "docs/TESTING.md",
-     "docs/api/openapi.yaml",
-     "docs/contract-conformance-summary.md",
-     "docs/contract-conformance.json",
-     "docs/runbooks/HOTFIX.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/config.toml",
+    3
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    3
+   ],
    [
     "scripts/integrity/baseline/schema-counts.json",
     3
@@ -308877,6 +310035,14 @@
    [
     "scripts/security/test-privilege-baseline.sql",
     3
+   ],
+   [
+    "env.manifest.json",
+    2
+   ],
+   [
+    "src/lib/navigation.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -308903,51 +310069,35 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
-    2
-   ],
-   [
     "scripts/integrity/baseline/allowed-secdef-exec.json",
     2
    ],
    [
-    "env.manifest.json",
+    ".env.example",
     1
    ],
    [
-    "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+    ".prettierignore",
     1
    ],
    [
-    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
+    ".promo-tarefas.lock",
     1
    ],
    [
-    "AGENTS.md",
+    "docs/MATRIZ_PAPEIS.md",
     1
    ],
    [
-    "docs/agentes/sistema.md",
+    "src/components/admin/barramento/EntradaErrosBarramento.tsx",
     1
    ],
    [
-    "docs/agentes/vercel-deploy.md",
+    "src/components/admin/barramento/FilaSaidaBarramento.tsx",
     1
    ],
    [
-    "src/components/admin/telemetry/TelemetryCharts.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/weekly-trend/TrendBarChart.tsx",
-    1
-   ],
-   [
-    "src/components/analytics/InadimplenciaSegmentada.tsx",
+    "src/components/admin/barramento/RotasBarramento.tsx",
     1
    ]
   ]

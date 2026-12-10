@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 341,
+ "total": 342,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -674,6 +674,49 @@
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
    "coberto_por_testes": 6
+  },
+  {
+   "arquivo": "src/hooks/admin/useBarramento.ts",
+   "hooks_exportados": [
+    "useAtivarDestino",
+    "useBarramentoDestinos",
+    "useBarramentoEntradaErros",
+    "useBarramentoFila",
+    "useBarramentoResumo",
+    "useReenfileirarEntrega",
+    "useReprocessarEntrada",
+    "useSalvarDestino"
+   ],
+   "linhas": 222,
+   "dominio": "hooks/admin",
+   "tabelas": [],
+   "rpcs": [
+    "eventos_destino_ativar",
+    "eventos_destino_salvar",
+    "eventos_painel_destinos",
+    "eventos_painel_entrada_erros",
+    "eventos_painel_fila",
+    "eventos_painel_resumo",
+    "eventos_reenfileirar",
+    "eventos_reprocessar_entrada"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useInvalidarBarramento",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+    "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+    "src/components/admin/barramento/RotasBarramento.tsx",
+    "src/components/admin/barramento/barramentoUi.ts",
+    "src/pages/admin/AdminBarramento.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/bling/useContatos.ts",

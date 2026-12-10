@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 133,
+  "urls": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 132
+  "lazy": 133
  },
  "urls": [
   {
@@ -524,6 +524,73 @@
     "status"
    ],
    "arquivos_puxados": 54
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/barramento",
+   "componente": "AdminBarramento",
+   "arquivo": "src/pages/admin/AdminBarramento.tsx",
+   "definida_em": "src/routes/adminRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtivarDestino",
+    "useBarramentoDestinos",
+    "useBarramentoEntradaErros",
+    "useBarramentoFila",
+    "useBarramentoResumo",
+    "useInvalidarBarramento",
+    "useMemo",
+    "useMotionValue",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useReenfileirarEntrega",
+    "useReprocessarEntrada",
+    "useSalvarDestino",
+    "useSpring",
+    "useState",
+    "useTransform"
+   ],
+   "hooks_locais": [
+    "useAtivarDestino",
+    "useBarramentoDestinos",
+    "useBarramentoEntradaErros",
+    "useBarramentoFila",
+    "useBarramentoResumo",
+    "useReenfileirarEntrega",
+    "useReprocessarEntrada",
+    "useSalvarDestino"
+   ],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
+   "rpcs": [
+    "eventos_destino_ativar",
+    "eventos_destino_salvar",
+    "eventos_painel_destinos",
+    "eventos_painel_entrada_erros",
+    "eventos_painel_fila",
+    "eventos_painel_resumo",
+    "eventos_reenfileirar",
+    "eventos_reprocessar_entrada"
+   ],
+   "edges": [
+    "eventos-inbox"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -13122,6 +13189,7 @@
  ],
  "lazy": {
   "AceitarConvitePage": "src/pages/organizacoes/AceitarConvite.tsx",
+  "AdminBarramento": "src/pages/admin/AdminBarramento.tsx",
   "AdminBloatMonitor": "src/pages/admin/AdminBloatMonitor.tsx",
   "AdminEdgeHealth": "src/pages/AdminEdgeHealth.tsx",
   "AdminErrosFrontend": "src/pages/admin/AdminErrosFrontend.tsx",

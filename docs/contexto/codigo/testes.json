@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 917,
+ "total": 918,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 822
+  "unit": 823
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 621
+   "arquivos": 622
   },
   {
    "padrao": "outro",
@@ -3827,6 +3827,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/admin/__tests__/useBarramento.test.ts",
+   "tipo": "unit",
+   "linhas": 212,
+   "testa": [
+    "src/hooks/admin/useBarramento.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
    "tipo": "unit",
    "linhas": 291,
@@ -4271,7 +4280,7 @@
   {
    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
    "tipo": "unit",
-   "linhas": 229,
+   "linhas": 235,
    "testa": [],
    "casos": 6
   },
@@ -7285,7 +7294,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 144,
    "testa": [],
    "casos": 2
   },
@@ -8741,6 +8750,7 @@
   "src/contexts/EmpresaScopeContext.tsx": 4,
   "src/contexts/useEmpresaScope.ts": 6,
   "src/hooks/AuthProvider.tsx": 3,
+  "src/hooks/admin/useBarramento.ts": 1,
   "src/hooks/anomaliaPreferencesValidation.ts": 1,
   "src/hooks/conciliacaoPage.types.ts": 1,
   "src/hooks/expert-actions/financial-actions.ts": 3,
@@ -9341,6 +9351,7 @@
    "src/pages/Tesouraria.tsx",
    "src/pages/ThemeDiagnostics.tsx",
    "src/pages/Vendedores.tsx",
+   "src/pages/admin/AdminBarramento.tsx",
    "src/pages/admin/AdminBloatMonitor.tsx",
    "src/pages/admin/AdminErrosFrontend.tsx",
    "src/pages/admin/ApiManagement.tsx",
@@ -9616,6 +9627,7 @@
    "enviar-convite-organizacao",
    "enviar-digest-conformidade",
    "enviar-relatorios-tributarios-agendados",
+   "eventos-despachante",
    "eventos-inbox",
    "executar-fechamento-tributario",
    "executar-relatorios",

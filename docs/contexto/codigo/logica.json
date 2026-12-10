@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 372,
+   "usado_por": 373,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -831,6 +831,7 @@
     "components/tributario",
     "components/usuarios",
     "hooks",
+    "hooks/admin",
     "hooks/bling",
     "hooks/expert-actions",
     "hooks/financial",
@@ -866,7 +867,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 20748,
+   "linhas": 20823,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3771,7 +3772,7 @@
     "subscribeNavStack"
    ],
    "export_default": null,
-   "linhas": 458,
+   "linhas": 463,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

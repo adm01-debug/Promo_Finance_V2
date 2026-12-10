@@ -531,6 +531,37 @@
    "src/hooks/useSincronizarAnomaliaBitrix.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/admin/barramento/EntradaErrosBarramento.tsx": [
+   "src/components/admin/barramento/barramentoUi.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/admin/useBarramento.ts"
+  ],
+  "src/components/admin/barramento/FilaSaidaBarramento.tsx": [
+   "src/components/admin/barramento/barramentoUi.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useBarramento.ts"
+  ],
+  "src/components/admin/barramento/RotasBarramento.tsx": [
+   "src/components/admin/barramento/barramentoUi.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/admin/useBarramento.ts"
+  ],
+  "src/components/admin/barramento/barramentoUi.ts": [
+   "src/hooks/admin/useBarramento.ts"
+  ],
   "src/components/admin/sso/CopyField.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx"
@@ -7602,6 +7633,9 @@
    "src/lib/sso-slo-state.ts",
    "src/lib/sso-sync.ts"
   ],
+  "src/hooks/admin/useBarramento.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/anomaliaPreferencesValidation.ts": [
    "src/hooks/useAnomaliaPreferences.ts"
   ],
@@ -11175,6 +11209,15 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useVirtualRows.ts"
   ],
+  "src/pages/admin/AdminBarramento.tsx": [
+   "src/components/admin/barramento/EntradaErrosBarramento.tsx",
+   "src/components/admin/barramento/FilaSaidaBarramento.tsx",
+   "src/components/admin/barramento/RotasBarramento.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/admin/useBarramento.ts"
+  ],
   "src/pages/admin/AdminBloatMonitor.tsx": [
    "src/components/admin/BloatTrendCard.tsx",
    "src/components/admin/IndexUsagePanel.tsx",
@@ -12589,6 +12632,7 @@
    "src/pages/Integracoes.tsx",
    "src/pages/Seguranca.tsx",
    "src/pages/Usuarios.tsx",
+   "src/pages/admin/AdminBarramento.tsx",
    "src/pages/admin/AdminBloatMonitor.tsx",
    "src/pages/admin/AdminErrosFrontend.tsx",
    "src/pages/admin/AnomaliaDetalhe.tsx",
@@ -13338,6 +13382,9 @@
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/enviar-sms-cobranca/mensagem.ts",
    "supabase/functions/enviar-sms-cobranca/schema.ts"
+  ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",

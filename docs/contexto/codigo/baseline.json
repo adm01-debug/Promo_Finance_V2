@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2200f3dc08db486a08b6b4e9b78f58b4d40d4ce1",
+  "commit": "a4bdc9f45e2aa61245039314400c89f39e1a2243",
   "branch": "main",
-  "data_commit": "2026-12-10T11:06:41-03:00",
+  "data_commit": "2026-12-10T11:36:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4bdc9f",
+    "data": "2026-12-10",
+    "assunto": "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)"
+   },
    {
     "sha": "2200f3d",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "6a237e2",
     "data": "2026-12-09",
     "assunto": "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)"
-   },
-   {
-    "sha": "9a849b3",
-    "data": "2026-12-09",
-    "assunto": "feat: editor de etapas da régua de cobrança com histórico (#857)"
    }
   ],
-  "arquivos_mudados_7d": 1017,
+  "arquivos_mudados_7d": 1029,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 188
+    "mudancas": 190
    },
    {
     "pasta": "src/pages/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 175
+    "mudancas": 179
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 123
+    "mudancas": 124
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "pasta": "src/components/nfe",
@@ -192,8 +192,8 @@
     "mudancas": 60
    },
    {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 55
+    "pasta": "src/pages/admin",
+    "mudancas": 56
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -219,22 +219,22 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 12
+    "mudancas": 13
+   },
+   {
+    "arquivo": "env.manifest.json",
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "env.manifest.json",
-    "mudancas": 9
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5027,
-  "arquivos_codigo": 3251,
-  "linhas_codigo": 562969,
-  "rotas": 133,
+  "arquivos_total": 5036,
+  "arquivos_codigo": 3259,
+  "linhas_codigo": 564108,
+  "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 141,
-  "componentes": 1085,
-  "hooks": 341,
-  "edge_functions": 122,
+  "modulos": 142,
+  "componentes": 1089,
+  "hooks": 342,
+  "edge_functions": 123,
   "tabelas": 338,
-  "migrations": 1223,
+  "migrations": 1224,
   "cron_jobs": 36,
-  "testes": 917,
+  "testes": 918,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1217,
-   "linhas": 201135
+   "arquivos": 1221,
+   "linhas": 201590
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 464,
-   "linhas": 66777
+   "arquivos": 466,
+   "linhas": 67211
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,23 +716,23 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 20884
+   "linhas": 20959
   },
   "src/lib": {
    "arquivos": 582,
-   "linhas": 82099
+   "linhas": 82110
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 322,
-   "linhas": 53450
+   "arquivos": 323,
+   "linhas": 53583
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1687
+   "linhas": 1697
   },
   "src/test": {
    "arquivos": 28,
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 380,
-   "linhas": 73632
+   "arquivos": 381,
+   "linhas": 73653
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -766,7 +766,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 20748
+   "linhas": 20823
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

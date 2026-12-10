@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1223,
+ "migrations": 1224,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -381,9 +381,17 @@
   "ensure_monthly_partitions",
   "ensure_single_default_filter",
   "escalate_stale_integrity_alerts",
+  "eventos_destino_ativar",
+  "eventos_destino_salvar",
   "eventos_finalizar",
+  "eventos_painel_destinos",
+  "eventos_painel_entrada_erros",
+  "eventos_painel_fila",
+  "eventos_painel_resumo",
   "eventos_publicar",
   "eventos_receber",
+  "eventos_reenfileirar",
+  "eventos_reprocessar_entrada",
   "eventos_reservar_lote",
   "exec_sql",
   "export_asaas_audit_csv",
@@ -53100,12 +53108,52 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_destino_ativar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_destino_salvar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_finalizar",
    "definida": true,
    "usada_em": 1
   },
   {
+   "nome": "eventos_painel_destinos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_entrada_erros",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_fila",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_resumo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_receber",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reenfileirar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reprocessar_entrada",
    "definida": true,
    "usada_em": 1
   },
