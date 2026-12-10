@@ -32,3 +32,4 @@ export const SharedFiltersAdmin = lazy(() => import('../pages/admin/SharedFilter
 export const ApiManagement = lazy(() => import('../pages/admin/ApiManagement'));
 export const CustomFieldsAdmin = lazy(() => import('../pages/admin/CustomFieldsAdmin'));
 export const AdminErrosFrontend = lazy(() => import('../pages/admin/AdminErrosFrontend'));
+export const AdminBarramento = lazy(() => import('../pages/admin/AdminBarramento'));

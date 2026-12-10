@@ -99,6 +99,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['enviar-convite-organizacao', 'json', 'jwt', true],
   ['enviar-digest-conformidade', 'json', 'jwt', true],
   ['enviar-relatorios-tributarios-agendados', 'none', 'secret', false],
+  ['eventos-despachante', 'json', 'secret', false], // cron autentica por x-cron-secret e verify_jwt = false
   ['eventos-inbox', 'text', 'hmac', false], // RB-009: cópia do promo-tarefas; HMAC sobre x-timestamp + corpo
   ['executar-analise-preditiva', 'none', 'secret', false],
   ['executar-fechamento-tributario', 'json', 'jwt', true],

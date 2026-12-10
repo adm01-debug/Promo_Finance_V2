@@ -92,6 +92,12 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // index.ts:4-14 — recebedor da malha construído com os segredos de rotação;
   // a comparação HMAC (x-timestamp + corpo cru) fica em promo-tarefas/assinatura.ts.
   'eventos-inbox': /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,200}lerSegredos\s*\(/,
+  // index.ts:15-19 — despachante (cópia vendor do kit) construído com o segredo
+  // de cron; a comparação do `x-cron-secret` em tempo constante (`iguais()`)
+  // acontece em promo-tarefas/eventos.ts ANTES de qualquer leitura da fila, e
+  // sem `PROMO_EVENTOS_CRON_SECRET` o handler responde 500 em vez de despachar.
+  'eventos-despachante':
+    /criarHandlerDespachante\s*\(\s*\{[\s\S]{0,200}segredoCron:\s*Deno\.env\.get\('PROMO_EVENTOS_CRON_SECRET'\)/,
 };
 
 /**
