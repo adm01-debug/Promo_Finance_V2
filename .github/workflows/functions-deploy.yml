@@ -48,6 +48,7 @@ on:
           - enviar-digest-conformidade
           - enviar-relatorios-tributarios-agendados
           - enviar-sms-cobranca
+          - eventos-despachante
           - eventos-inbox
           - executar-analise-preditiva
           - executar-fechamento-tributario
