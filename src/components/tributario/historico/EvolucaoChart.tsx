@@ -94,7 +94,7 @@ export function EvolucaoChart({ titulo, descricao, pontos, corHsl = 'var(--prima
                   borderRadius: 8,
                   fontSize: 12,
                 }}
-                formatter={(v: number) => [formatCurrency(v), 'Valor']}
+                formatter={(v) => [formatCurrency(Number(v)), 'Valor']}
               />
               <Area
                 type="monotone"

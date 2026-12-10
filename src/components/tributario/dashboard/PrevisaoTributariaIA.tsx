@@ -75,7 +75,7 @@ export function PrevisaoTributariaIA({ empresaId, serieReal = [] }: Props) {
                     tick={{ fontSize: 10 }}
                     tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                   />
-                  <Tooltip formatter={(v: number) => formatCurrency(v)} />
+                  <Tooltip formatter={(v) => formatCurrency(Number(v))} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Line
                     type="monotone"

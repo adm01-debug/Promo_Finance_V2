@@ -64,7 +64,7 @@ export function SefazChartsRow({ healthHistory }: Props) {
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px',
                     }}
-                    formatter={(value: number) => [`${value}ms`, 'Latência']}
+                    formatter={(value) => [`${value}ms`, 'Latência']}
                   />
                   <Area
                     type="monotone"
@@ -121,7 +121,7 @@ export function SefazChartsRow({ healthHistory }: Props) {
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px',
                     }}
-                    formatter={(value: number) => [value === 100 ? 'Online' : 'Offline', 'Status']}
+                    formatter={(value) => [value === 100 ? 'Online' : 'Offline', 'Status']}
                   />
                   <Area
                     type="stepAfter"

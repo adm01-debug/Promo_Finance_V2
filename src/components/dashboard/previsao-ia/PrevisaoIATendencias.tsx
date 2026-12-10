@@ -148,7 +148,7 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
                         backdropFilter: 'blur(10px)',
                       }}
                       itemStyle={{ fontSize: '12px', fontWeight: 'bold' }}
-                      formatter={(value: number) => [formatCurrency(value), '']}
+                      formatter={(value) => [formatCurrency(Number(value)), '']}
                       labelFormatter={(label) => `Ciclo: ${label}`}
                     />
                     <Legend
