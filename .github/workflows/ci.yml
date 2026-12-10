@@ -11,6 +11,7 @@ on:
   workflow_dispatch: {}
 
 # Cancela runs anteriores do mesmo branch/PR para economizar minutos de runner.
+#
 # Em main o grupo e a ref, nao o SHA: 1 push por merge significa que um dia de
 # 74 merges abria 74 runs, cada um com os 8 jobs obrigatorios, e os runners do
 # repositorio (concorrencia limitada) ficavam todos ocupados por commits que ja

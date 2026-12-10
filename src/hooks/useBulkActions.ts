@@ -39,7 +39,7 @@ type TabelaComStatus = keyof typeof STATUS_CONCLUIDO_TABELAS;
 /** `alertas` não usa `status` para conclusão: marca a coluna booleana `lido`. */
 const PATCH_CONCLUIDO_TABELAS: Partial<Record<ValidTableName, Record<string, unknown>>> = {
   ...Object.fromEntries(
-    Object.entries(STATUS_CONCLUIDO_TABELAS).map(([t, status]) => [t, { status }])
+    Object.entries(STATUS_CONCLUIDO_TABELAS).map(([t, status]) => [t, { status }]),
   ),
   alertas: { lido: true, status: 'lido' },
 } as Partial<Record<ValidTableName, Record<string, unknown>>>;
