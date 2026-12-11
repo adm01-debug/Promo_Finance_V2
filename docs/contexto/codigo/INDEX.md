@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e` (2026-12-11T13:09:49-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c08d05071dfa0ba121cfdf411bfe04261ed14a52` (2026-12-11T13:49:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3125), SQL (1323), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3125), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5059 |
+| arquivos_total | 5060 |
 | arquivos_codigo | 3269 |
 | linhas_codigo | 567996 |
 | rotas | 134 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1230 |
-| cron_jobs | 36 |
+| migrations | 1231 |
+| cron_jobs | 37 |
 | testes | 929 |
 | workflows | 20 |
 | scripts | 135 |
@@ -339,7 +339,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `enviar-digest-conformidade` — tabelas: alertas_tributarios, digest_envios_log, empresas, integration_secrets, profiles, user_digest_preferences, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `enviar-relatorios-tributarios-agendados` (verify_jwt=false) — tabelas: empresas, relatorios_tributarios_agendados; chamada por 0 arquivo(s) do front, por SQL/cron
 - `enviar-sms-cobranca` (verify_jwt=false) — tabelas: clientes, contas_receber, execucoes_cobranca; chamada por 1 arquivo(s) do front
-- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
+- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `executar-analise-preditiva` (verify_jwt=false) — tabelas: alertas_preditivos, clientes, contas_bancarias, contas_pagar, contas_receber, empresas, historico_analises_preditivas, historico_score_saude, metas_financeiras, recomendacoes_metas_ia, transacoes_bancarias, user_empresas; chamada por 0 arquivo(s) do front
 - `executar-fechamento-tributario` — tabelas: apuracoes_tributarias, contas_bancarias, empresas, fechamentos_tributarios, regime_decision_cache, relatorios_tributarios, transacoes_bancarias, user_roles, verificacoes_conformidade; chamada por 1 arquivo(s) do front
@@ -434,6 +434,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `digest-silenciamentos-erro` 0 11 * * 1 → edge digest-silenciamentos-erro (20260728183119_5fa30fdd-f9ad-40b1-b372-c22b511306f4.sql)
 - `enviar-digest-conformidade-horario` 30 * * * * → edge enviar-digest-conformidade (20260726180529_06dcfab8-b837-491e-b01c-84859005e05b.sql)
 - `enviar-relatorios-tributarios` 5 * * * * → edge enviar-relatorios-tributarios-agendados (20261126122000_cron_tributarios_alertas_relatorios.sql)
+- `eventos-despachante-1min` * * * * * → edge eventos-despachante (20261214190000_agenda_eventos_despachante.sql)
 - `executar-regua-cobranca-diaria` 0 12 * * * (20260822115000_agendar_regua_cobranca.sql)
 - `gerar-alertas-pendencia-conciliacao-diario` 20 8 * * * (20261214170000_alertas_pendencia_conciliacao.sql)
 - `gerar-alertas-tributarios-diario` 15 6 * * * → edge gerar-alertas-tributarios (20261126122000_cron_tributarios_alertas_relatorios.sql)
@@ -672,6 +673,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `c08d050` infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)
 - 2026-12-11 `f7bcee3` feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)
 - 2026-12-11 `aea7bc0` feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)
 - 2026-12-11 `b535934` fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)
@@ -686,7 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `34ecd6b` fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)
 - 2026-12-10 `cfd39e6` fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)
 - 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
-- 2026-12-10 `7cc3522` feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

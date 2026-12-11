@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1230,
+ "migrations": 1231,
  "seeds": [],
  "avisos": [
   "220 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2854,6 +2854,12 @@
    "agenda": "5 * * * *",
    "migration": "20261126122000_cron_tributarios_alertas_relatorios.sql",
    "chama_edge": "enviar-relatorios-tributarios-agendados"
+  },
+  {
+   "nome": "eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20261214190000_agenda_eventos_despachante.sql",
+   "chama_edge": "eventos-despachante"
   },
   {
    "nome": "executar-regua-cobranca-diaria",

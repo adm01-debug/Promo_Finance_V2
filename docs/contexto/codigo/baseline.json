@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
+  "commit": "c08d05071dfa0ba121cfdf411bfe04261ed14a52",
   "branch": "main",
-  "data_commit": "2026-12-11T13:09:49-03:00",
+  "data_commit": "2026-12-11T13:49:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c08d050",
+    "data": "2026-12-11",
+    "assunto": "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)"
+   },
    {
     "sha": "f7bcee3",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "b840784",
     "data": "2026-12-09",
     "assunto": "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)"
-   },
-   {
-    "sha": "399830a",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)"
    }
   ],
-  "arquivos_mudados_7d": 1048,
+  "arquivos_mudados_7d": 1049,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 189
+    "mudancas": 185
    },
    {
     "pasta": "src/components/admin",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5059,
+  "arquivos_total": 5060,
   "arquivos_codigo": 3269,
   "linhas_codigo": 567996,
   "rotas": 134,
@@ -326,8 +326,8 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1230,
-  "cron_jobs": 36,
+  "migrations": 1231,
+  "cron_jobs": 37,
   "testes": 929,
   "workflows": 20,
   "scripts": 135,

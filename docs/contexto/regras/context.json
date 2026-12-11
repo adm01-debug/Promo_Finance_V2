@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
+  "sha": "c08d05071dfa0ba121cfdf411bfe04261ed14a52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 16:26 UTC",
-  "files_total": 5093,
-  "code_files": 4593,
-  "code_lines": 658939
+  "generated_at": "2026-12-11 17:06 UTC",
+  "files_total": 5094,
+  "code_files": 4594,
+  "code_lines": 659012
  },
  "version": "1.3.2",
- "facts_hash": "74a53cfc3c85c325",
+ "facts_hash": "8633a44cd3a7c9fa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1688,
    ".tsx": 1436,
-   ".sql": 1323,
+   ".sql": 1324,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -56719,6 +56719,12 @@
     "schedule": "20 8 * * *",
     "body": "select public.gerar_alertas_pendencias_conciliacao(7);",
     "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
+    "job": "eventos-despachante-1min",
+    "schedule": "* * * * *",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/eventos-despachante', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', ( SELECT valor FROM public.integration_secrets WHERE chave = 'promo_eventos_cron' LIMIT 1 ) ), body := '{}'::j …",
+    "src": "supabase/migrations/20261214190000_agenda_eventos_despachante.sql"
    }
   ],
   "views": {
@@ -58051,6 +58057,7 @@
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261214190000_agenda_eventos_despachante.sql",
    "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
@@ -82898,8 +82905,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1230,
-   "lines": 99423,
+   "files": 1231,
+   "lines": 99496,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -202611,6 +202618,7 @@
    "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261214190000_agenda_eventos_despachante.sql",
    "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
@@ -311545,6 +311553,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214190000_agenda_eventos_despachante.sql": {
+   "path": "supabase/migrations/20261214190000_agenda_eventos_despachante.sql",
+   "lines": 73,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql": {
    "path": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
    "lines": 414,
@@ -311802,10 +311815,19 @@
   }
  },
  "git": {
-  "sha": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
+  "sha": "c08d05071dfa0ba121cfdf411bfe04261ed14a52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c08d050",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)",
+    "files": [
+     "supabase/migrations/20261214190000_agenda_eventos_despachante.sql"
+    ]
+   },
    {
     "sha": "f7bcee3",
     "date": "2026-12-11",
@@ -312233,27 +312255,6 @@
      "src/pages/EmpresasConteudo.tsx",
      "src/pages/__tests__/erro-de-consulta.test.tsx"
     ]
-   },
-   {
-    "sha": "e24b92b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: estatísticas e exportação de auditoria do Asaas (#863)",
-    "files": [
-     "src/components/asaas/AsaasAuditoriaPanel.tsx",
-     "src/components/asaas/AsaasEstatisticasCards.tsx",
-     "src/components/asaas/WebhooksLogPanel.tsx",
-     "src/hooks/__tests__/useAsaasEstatisticas.test.tsx",
-     "src/hooks/useAsaasEstatisticas.ts",
-     "src/hooks/useAsaasWebhookReplay.ts",
-     "src/hooks/useExtratoWebhooks.ts",
-     "src/lib/asaas/__tests__/estatisticas.test.ts",
-     "src/lib/asaas/__tests__/webhooks.test.ts",
-     "src/lib/asaas/estatisticas.ts",
-     "src/lib/asaas/webhooks.ts",
-     "src/pages/Asaas.tsx",
-     "supabase/migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -312314,6 +312315,10 @@
     2
    ],
    [
+    "supabase/migrations/20261214190000_agenda_eventos_despachante.sql",
+    1
+   ],
+   [
     "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
     1
    ],
@@ -312331,10 +312336,6 @@
    ],
    [
     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
     1
    ]
   ]
