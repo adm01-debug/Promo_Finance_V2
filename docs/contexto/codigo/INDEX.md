@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578` (2026-12-11T03:17:45-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc3044196f824f8540cc69c0d8fb0b0b7c199878` (2026-12-11T08:16:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -496,8 +496,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/schema-counts.json (25)
-- scripts/integrity/baseline/expected-policies.json (18)
+- scripts/integrity/baseline/schema-counts.json (24)
+- scripts/integrity/baseline/expected-policies.json (17)
 - bun.lock (13)
 - package.json (12)
 - env.manifest.json (10)
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `fc30441` fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)
 - 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
 - 2026-12-10 `97491bc` fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)
 - 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `a4bdc9f` feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)
 - 2026-12-10 `2200f3d` fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)
 - 2026-12-10 `2ab10cc` docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)
-- 2026-12-10 `ceabd8f` infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

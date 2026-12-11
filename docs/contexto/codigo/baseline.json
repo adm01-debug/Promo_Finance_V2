@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578",
+  "commit": "fc3044196f824f8540cc69c0d8fb0b0b7c199878",
   "branch": "main",
-  "data_commit": "2026-12-11T03:17:45-03:00",
+  "data_commit": "2026-12-11T08:16:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc30441",
+    "data": "2026-12-11",
+    "assunto": "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)"
+   },
    {
     "sha": "e9e1174",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "e24b92b",
     "data": "2026-12-09",
     "assunto": "feat: estatísticas e exportação de auditoria do Asaas (#863)"
-   },
-   {
-    "sha": "c12dfbc",
-    "data": "2026-12-09",
-    "assunto": "feat: cadastro das regras de crédito de elisão fiscal (#860)"
    }
   ],
   "arquivos_mudados_7d": 1027,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 58
+    "mudancas": 55
    },
    {
     "pasta": "src/pages/admin",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "bun.lock",
@@ -274,14 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/query-keys.ts",
     "mudancas": 6
    }
   ],

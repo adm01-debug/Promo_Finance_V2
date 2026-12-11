@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9e1174b13` · branch `main` · 2026-12-11 06:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc3044196f` · branch `main` · 2026-12-11 11:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5579,8 +5579,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `lido = case when a.created_at < now() - interval '7 days' then true else a.lido end` | `supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
-| `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql` |
-| `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql` |
+| `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
+| `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
