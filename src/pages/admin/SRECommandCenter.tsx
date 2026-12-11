@@ -10,6 +10,7 @@ import { logger } from '@/lib/logger';
 import { SLOPanel } from '@/components/admin/SLOPanel';
 import { IsolamentoTenantPanel } from '@/components/admin/IsolamentoTenantPanel';
 import { DbGatesPanel } from '@/components/admin/DbGatesPanel';
+import { GateSegurancaCiPanel } from '@/components/admin/GateSegurancaCiPanel';
 import { ManutencaoBancoPanel } from '@/components/admin/ManutencaoBancoPanel';
 import { VigiaSaudePanel } from '@/components/admin/VigiaSaudePanel';
 
@@ -45,7 +46,7 @@ const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; descripti
   banco: {
     label: 'Banco',
     icon: Database,
-    description: 'Gates de segurança do banco e manutenção administrativa',
+    description: 'Gates de segurança do banco, gate de privilégios de RPC no CI e manutenção administrativa',
   },
 };
 
@@ -166,6 +167,7 @@ export default function SRECommandCenter() {
 
         <TabsContent value="banco" className="space-y-4">
           <DbGatesPanel />
+          <GateSegurancaCiPanel />
           <ManutencaoBancoPanel />
         </TabsContent>
       </Tabs>
