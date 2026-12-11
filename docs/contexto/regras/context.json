@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c5179bffe84a1631fef2169b807abfdb74238839",
+  "sha": "ab8f0f093af61a2653e71936e44e49a286d915a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 12:46 UTC",
-  "files_total": 5083,
-  "code_files": 4584,
-  "code_lines": 656572
+  "generated_at": "2026-12-11 14:02 UTC",
+  "files_total": 5084,
+  "code_files": 4585,
+  "code_lines": 656672
  },
  "version": "1.3.2",
- "facts_hash": "05cb51b73b6aaafe",
+ "facts_hash": "36721fd302a3b06d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1686,
    ".tsx": 1436,
-   ".sql": 1316,
+   ".sql": 1317,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -57632,6 +57632,7 @@
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+   "supabase/tests/sql/has_any_role_is_active.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -82395,8 +82396,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 15,
-   "lines": 4542,
+   "files": 16,
+   "lines": 4642,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82414,6 +82415,7 @@
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+    "supabase/tests/sql/has_any_role_is_active.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
     "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -310120,6 +310122,14 @@
    "lines": 64,
    "is_test": true
   },
+  "supabase/tests/sql/has_any_role_is_active.test.sql": {
+   "path": "supabase/tests/sql/has_any_role_is_active.test.sql",
+   "lines": 100,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/sql/infra.test.sql": {
    "path": "supabase/tests/sql/infra.test.sql",
    "lines": 218,
@@ -310201,10 +310211,20 @@
   }
  },
  "git": {
-  "sha": "c5179bffe84a1631fef2169b807abfdb74238839",
+  "sha": "ab8f0f093af61a2653e71936e44e49a286d915a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ab8f0f0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/tests/sql/has_any_role_is_active.test.sql"
+    ]
+   },
    {
     "sha": "c5179bf",
     "date": "2026-12-11",
@@ -310662,22 +310682,12 @@
      "supabase/functions/bitrix24-sync/index.ts",
      "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
     ]
-   },
-   {
-    "sha": "78b74e2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)",
-    "files": [
-     "src/hooks/AuthProvider.tsx",
-     "src/hooks/__tests__/AuthProvider.papel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
     "src/components/nfe/SefazStatusPanel.tsx",
@@ -310736,6 +310746,10 @@
     2
    ],
    [
+    "supabase/tests/sql/has_any_role_is_active.test.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
     1
    ],
@@ -310749,10 +310763,6 @@
    ],
    [
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
     1
    ]
   ]

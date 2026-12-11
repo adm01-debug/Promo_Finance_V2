@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5179bffe84a1631fef2169b807abfdb74238839` (2026-12-11T09:12:37-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab8f0f093af61a2653e71936e44e49a286d915a5` (2026-12-11T10:10:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3123), SQL (1316), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3123), SQL (1317), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5049 |
+| arquivos_total | 5050 |
 | arquivos_codigo | 3267 |
 | linhas_codigo | 567000 |
 | rotas | 134 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 339 |
 | migrations | 1227 |
 | cron_jobs | 36 |
-| testes | 924 |
+| testes | 925 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 245 |
@@ -504,9 +504,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
+- .github/workflows/ci.yml (9)
 - src/pages/AdminTelemetria.tsx (9)
 - supabase/functions/asaas-webhook/index.ts (9)
-- .github/workflows/ci.yml (8)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
 - scripts/security/test-privilege-baseline.sql (7)
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `ab8f0f0` infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)
 - 2026-12-11 `c5179bf` fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)
 - 2026-12-11 `fc30441` fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)
 - 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `396e4e1` fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)
 - 2026-12-10 `5f739ca` fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)
 - 2026-12-10 `a4bdc9f` feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)
-- 2026-12-10 `2200f3d` fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

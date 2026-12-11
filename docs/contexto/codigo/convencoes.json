@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)",
    "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)",
    "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)",
    "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)",
-   "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)",
-   "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)"
+   "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
