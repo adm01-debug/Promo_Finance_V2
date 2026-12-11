@@ -764,6 +764,30 @@
         "version": 165
       },
       {
+        "created_at": 1796950145796,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/eventos-despachante/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "eventos-despachante",
+        "slug": "eventos-despachante",
+        "status": "ACTIVE",
+        "updated_at": 1796950145796,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
+        "created_at": 1796953250576,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/eventos-inbox/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "eventos-inbox",
+        "slug": "eventos-inbox",
+        "status": "ACTIVE",
+        "updated_at": 1796953250576,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
         "created_at": 1787655368587,
         "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-analise-preditiva/index.ts",
         "import_map": false,
@@ -1302,6 +1326,18 @@
         "updated_at": 1796105543219,
         "verify_jwt": true,
         "version": 169
+      },
+      {
+        "created_at": 1796993754275,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/receber-venda-aprovada/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "receber-venda-aprovada",
+        "slug": "receber-venda-aprovada",
+        "status": "ACTIVE",
+        "updated_at": 1796993754275,
+        "verify_jwt": false,
+        "version": 1
       },
       {
         "created_at": 1787655368587,
@@ -74296,7 +74332,7 @@
               "hits": 5
             },
             {
-              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 1
             }
           ],
@@ -74721,9 +74757,13 @@
             {
               "file": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.processar_evento_recebido",
@@ -74759,9 +74799,13 @@
             {
               "file": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.processar_evento_recebido"
@@ -74798,7 +74842,7 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 2
             }
           ],
@@ -74837,9 +74881,13 @@
             {
               "file": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.processar_evento_recebido",
@@ -74877,7 +74925,7 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 1
             }
           ],
@@ -74960,9 +75008,13 @@
             {
               "file": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.processar_evento_recebido"
@@ -83012,9 +83064,13 @@
             {
               "file": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
               "hits": 10
+            },
+            {
+              "file": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.eventos_destino_ativar",

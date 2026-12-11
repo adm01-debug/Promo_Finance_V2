@@ -42,6 +42,8 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | enviar-convite-organizacao | enviar-convite-organizacao | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-convite-organizacao/index.ts |
 | enviar-digest-conformidade | enviar-digest-conformidade | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-digest-conformidade/index.ts |
 | enviar-relatorios-tributarios-agendados | enviar-relatorios-tributarios-agendados | ACTIVE | 165 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-relatorios-tributarios-agendados/index.ts |
+| eventos-despachante | eventos-despachante | ACTIVE | 1 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/eventos-despachante/index.ts |
+| eventos-inbox | eventos-inbox | ACTIVE | 1 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/eventos-inbox/index.ts |
 | executar-analise-preditiva | executar-analise-preditiva | ACTIVE | 167 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-analise-preditiva/index.ts |
 | executar-fechamento-tributario | executar-fechamento-tributario | ACTIVE | 163 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-fechamento-tributario/index.ts |
 | executar-regua-cobranca | executar-regua-cobranca | ACTIVE | 170 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-regua-cobranca/index.ts |
@@ -87,6 +89,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | processar-nf-ocr | processar-nf-ocr | ACTIVE | 164 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/processar-nf-ocr/index.ts |
 | processar-solicitacao-lgpd | processar-solicitacao-lgpd | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/processar-solicitacao-lgpd/index.ts |
 | projecao-reforma | projecao-reforma | ACTIVE | 169 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/projecao-reforma/index.ts |
+| receber-venda-aprovada | receber-venda-aprovada | ACTIVE | 1 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/receber-venda-aprovada/index.ts |
 | relatorio-diario-anomalias | relatorio-diario-anomalias | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/relatorio-diario-anomalias/index.ts |
 | reprocessar-creditos-ibscbs | reprocessar-creditos-ibscbs | ACTIVE | 8 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/reprocessar-creditos-ibscbs/index.ts |
 | scim-server | scim-server | ACTIVE | 163 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/scim-server/index.ts |

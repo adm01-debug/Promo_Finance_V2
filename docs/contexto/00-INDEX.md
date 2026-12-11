@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-11 15:02 UTC · HEAD `b535934e56` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-11 15:11 UTC · HEAD `b535934e56` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 2 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 14h atrás · ⚠️ desatualizado há 14h18 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 4 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 12 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 5 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 13 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -72,6 +72,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/enviar-convite-organizacao/README.md`
 - `docs/contexto/supabase/edge-functions/enviar-digest-conformidade/README.md`
 - `docs/contexto/supabase/edge-functions/enviar-relatorios-tributarios-agendados/README.md`
+- `docs/contexto/supabase/edge-functions/eventos-despachante/README.md`
+- `docs/contexto/supabase/edge-functions/eventos-inbox/README.md`
 - `docs/contexto/supabase/edge-functions/executar-analise-preditiva/README.md`
 - `docs/contexto/supabase/edge-functions/executar-fechamento-tributario/README.md`
 - `docs/contexto/supabase/edge-functions/executar-regua-cobranca/README.md`
@@ -106,9 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/n8n-callback/README.md`
 - `docs/contexto/supabase/edge-functions/n8n-dispatch/README.md`
 - `docs/contexto/supabase/edge-functions/nfe-upload-certificado/README.md`
-- `docs/contexto/supabase/edge-functions/nfe-vinculo-proxy/README.md`
-- `docs/contexto/supabase/edge-functions/notify-performance-alert/README.md`
-- … +362
+- … +365
 
 </details>
 

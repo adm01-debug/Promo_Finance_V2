@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 15:05 UTC
+
+- **edge functions** adicionado (3): `eventos-despachante`, `eventos-inbox`, `receber-venda-aprovada`
+- **functions** alterado (8): `private.alcada_limite_analista()`, `private.gatilho_do_evento(p_tipo text)`, `private.liberar_parcelas(p_evento_id uuid, p_oc uuid, p_gatilho text)`, `private.normalizar_chave_pix(p_chave text, p_tipo text)`, `private.oc_do_evento(p_ids jsonb, p_dados jsonb)`, `private.pagamento_fornecedor_aprovado(p_conta_pagar_id uuid, p_valor numeric)`, `private.processar_pagamento_solicitado(p_evento_id uuid, p_origem text, p_ids jsonb, p_dados jsonb)`, `public.is_user_admin()`
+
 ## 2026-12-11 00:43 UTC
 
 - **config: auth_config** alterado (1): `auth_config`
