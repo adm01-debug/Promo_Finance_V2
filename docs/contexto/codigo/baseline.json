@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab8f0f093af61a2653e71936e44e49a286d915a5",
+  "commit": "b535934e56d9470e8a7a13ca2f2516cb661c2f74",
   "branch": "main",
-  "data_commit": "2026-12-11T10:10:28-03:00",
+  "data_commit": "2026-12-11T11:17:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b535934",
+    "data": "2026-12-11",
+    "assunto": "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)"
+   },
    {
     "sha": "ab8f0f0",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "181cdbf",
     "data": "2026-12-09",
     "assunto": "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)"
-   },
-   {
-    "sha": "9797dbf",
-    "data": "2026-12-09",
-    "assunto": "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)"
    }
   ],
-  "arquivos_mudados_7d": 1029,
+  "arquivos_mudados_7d": 1031,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5050,
+  "arquivos_total": 5052,
   "arquivos_codigo": 3267,
   "linhas_codigo": 567000,
   "rotas": 134,
@@ -326,9 +326,9 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 339,
-  "migrations": 1227,
+  "migrations": 1228,
   "cron_jobs": 36,
-  "testes": 925,
+  "testes": 926,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 245

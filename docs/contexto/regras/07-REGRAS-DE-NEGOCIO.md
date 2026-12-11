@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab8f0f093a` · branch `main` · 2026-12-11 14:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b535934e56` · branch `main` · 2026-12-11 14:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1162,8 +1162,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `processar_pagamento_solicitado` | OC %: numeração de parcelas deve ser contígua de 1 a % (recebido: % a %) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: parcelas somam % e a compra vale % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: empresa pagadora com CNPJ % não está cadastrada no Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_evento_recebido` | % sem a OC (ids.supply_pedido_compra_id / dados.compra.id) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `contas_pagar_exige_parcela_liberada` | Parcela aguardando o gatilho "%": ainda não pode ser paga | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `emitir_token_reset_senha` | acesso_negado | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `emitir_token_reset_senha` | ttl_invalido | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
@@ -1197,7 +1195,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_run_daily_cleanup` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Confirmação inválida: digite APLICAR para gravar o backfill | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
-| `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_painel_destinos` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_painel_fila` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_painel_fila` | barramento: status inválido (%) | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
@@ -1217,6 +1214,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_destino_ativar` | barramento: ativo não pode ser nulo | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_destino_ativar` | barramento: destino % não existe | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
+| `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
+| `processar_evento_recebido` | % sem a OC (ids.supply_pedido_compra_id / dados.compra.id) | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
+| `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
