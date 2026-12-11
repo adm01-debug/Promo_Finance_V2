@@ -94,6 +94,8 @@
   "supabase/functions/_shared/cnae.ts",
   "supabase/functions/_shared/cnae_test.ts",
   "supabase/functions/_shared/compat-harness.ts",
+  "supabase/functions/_shared/comprovante-transferencia.ts",
+  "supabase/functions/_shared/comprovante-transferencia_test.ts",
   "supabase/functions/_shared/concurrency-limiter.ts",
   "supabase/functions/_shared/console-persist.ts",
   "supabase/functions/_shared/contador/assinatura.ts",
@@ -415,7 +417,7 @@
    "nome": "asaas-proxy",
    "entrada": "supabase/functions/asaas-proxy/index.ts",
    "arquivos": 4,
-   "linhas": 1586,
+   "linhas": 1597,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -457,6 +459,7 @@
    "usa_shared": [
     "asaas-config.ts",
     "auth-guard.ts",
+    "comprovante-transferencia.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
@@ -481,7 +484,7 @@
    "nome": "asaas-webhook",
    "entrada": "supabase/functions/asaas-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 281,
+   "linhas": 299,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -500,6 +503,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth-guard.ts",
+    "comprovante-transferencia.ts",
     "cors.ts",
     "edge-observability.ts",
     "handler-deps.ts",

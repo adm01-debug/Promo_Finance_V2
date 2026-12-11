@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b535934e56` · branch `main` · 2026-12-11 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aea7bc0fc7` · branch `main` · 2026-12-11 15:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -41,7 +41,7 @@
 | `asaas_payments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `asaas_reconciliation_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `asaas_sync_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `asaas_transfers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `asaas_transfers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `auditoria_financeira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `auditoria_tributaria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -334,7 +334,7 @@
 | status | valor `pior` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `completo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/aprovacoes/WorkflowVisualizer.tsx`<br>`escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`escreve:src/components/aprovacoes/WorkflowVisualizer.tsx` |
 | status | valor `ACTIVE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/AssinaturasListPanel.tsx` |
-| status | valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
+| status | valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`compara:supabase/functions/_shared/comprovante-transferencia.ts`<br>`compara:supabase/functions/asaas-proxy/index.ts`<br>`escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFASettings.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:supabase/functions/mfa-sessoes/index.ts`<br>`escreve:src/hooks/useMFA.ts` |
 | status | valor `incluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cobranca/NegativacoesProtestosPanel.tsx`<br>`escreve:src/components/cobranca/NegativacoesProtestosPanel.tsx` |
@@ -377,6 +377,7 @@
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx` |
 | status | valor `outage` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx`<br>`compara:supabase/functions/health/index.ts` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
+| status | valor `BANK_PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | status | valor `OPEN` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `paga` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/testing/contract-harness_test.ts`<br>`filtra:supabase/functions/_shared/testing/contract-harness_test.ts` |
 | status | valor `ACCEPTED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/asaas-proxy/index.ts` |
@@ -439,6 +440,7 @@
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/optimistic-lock.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/tributario/catalogos/cclasstrib.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/alertas-integracao.ts` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/comprovante-transferencia.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/validation.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/nfe/xml-storage.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/gerar-pacote-evidencias/index.ts` |

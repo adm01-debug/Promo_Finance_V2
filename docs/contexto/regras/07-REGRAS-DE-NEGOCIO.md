@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b535934e56` · branch `main` · 2026-12-11 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aea7bc0fc7` · branch `main` · 2026-12-11 15:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1214,6 +1214,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_destino_ativar` | barramento: ativo não pode ser nulo | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_destino_ativar` | barramento: destino % não existe | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
+| `registrar_comprovante_pagamento_pix` | registrar_comprovante_pagamento_pix é só do servidor | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
+| `registrar_comprovante_pagamento_pix` | Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
+| `registrar_comprovante_pagamento_pix` | Transferência % não existe | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
+| `registrar_comprovante_pagamento_pix` | Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %) | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
 | `processar_evento_recebido` | % sem a OC (ids.supply_pedido_compra_id / dados.compra.id) | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
 | `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
@@ -1504,19 +1508,20 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `work` | escreve | `src/lib/scim/userTemplate.ts`<br>`supabase/functions/scim-server/index.ts` |
 | `status` | `ACCEPTED` | escreve | `supabase/functions/asaas-proxy/index.ts` |
 | `status` | `ACTIVE` | compara | `src/components/asaas/AssinaturasListPanel.tsx` |
+| `status` | `BANK_PROCESSING` | escreve | `supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | `status` | `CANCELLED` | escreve | `supabase/functions/asaas-proxy/index.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useAprovacoesPendentesCount.ts` |
 | `status` | `CLOSED` | compara, escreve | `src/hooks/useAprovacoesPendentesCount.ts`<br>`supabase/functions/_shared/resilience.ts` |
 | `status` | `COMPLETED` | compara, escreve | `src/hooks/useAsaasFilaAuditoria.ts`<br>`supabase/functions/asaas-proxy/index.ts` |
 | `status` | `CONFIRMED` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx` |
 | `status` | `Conciliado` | compara | `src/components/relatorios/RelatoriosDetalhado.tsx` |
-| `status` | `DONE` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
+| `status` | `DONE` | compara, escreve | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`supabase/functions/_shared/comprovante-transferencia.ts`<br>`supabase/functions/_shared/comprovante-transferencia_test.ts`<br>`supabase/functions/asaas-proxy/index.ts` |
 | `status` | `EXPIRADO` | compara | `src/lib/organizacoes/convites.ts` |
 | `status` | `FAILED` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/FilaTab.tsx`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>`supabase/functions/asaas-proxy/index.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts` |
 | `status` | `OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `status` | `OVERDUE` | compara | `src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/useAsaas.ts`<br>`src/pages/Asaas.parts.tsx` |
 | `status` | `PENDENTE` | compara | `src/pages/organizacoes/Organizacoes.parts.tsx` |
-| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>… +4 |
+| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>… +5 |
 | `status` | `PROCESSING` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
 | `status` | `RECEIVED` | compara, escreve, filtra | `src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx`<br>`supabase/functions/_shared/validation_test.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts`<br>`supabase/functions/webhook-simulator/contract_test.ts`<br>… +1 |
 | `status` | `REFUNDED` | escreve | `supabase/functions/asaas-proxy/index.ts` |
@@ -1654,8 +1659,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `revogado` | escreve | `src/hooks/useConvitesContador.ts` |
 | `status` | `revoked` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`supabase/functions/detectar-anomalias-financeiras/index.ts`<br>`supabase/functions/webhook-simulator/index.ts` |
-| `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
-| … +318 linhas — lista completa em `context.json` | | | |
+| … +319 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5282,7 +5286,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CSRF_PISO_PAGAMENTO` | `215.05` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `IRRF_PISO_RECOLHIMENTO` | `10` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `INSS_RETENCAO_CESSAO` | `0.11` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +187 linhas — lista completa em `context.json` | | |
+| … +192 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6129,7 +6133,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7203 testes em 717 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7206 testes em 717 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6633,6 +6637,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/functions/_shared/asaas-config.ts` |
 | `asaas` | `supabase/functions/_shared/asaas-config_test.ts` |
 | `asaas` | `supabase/functions/_shared/compat-harness.ts` |
+| `asaas` | `supabase/functions/_shared/comprovante-transferencia.ts` |
+| `asaas` | `supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | `asaas` | `supabase/functions/_shared/contract-coverage_test.ts` |
 | `notify` | `supabase/functions/_shared/contract-coverage_test.ts` |
 | `asaas` | `supabase/functions/_shared/contract-schemas_test.ts` |
@@ -6749,9 +6755,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_performance_alert_trigger` | `supabase/migrations/20260728210937_aa8871bf-bdb9-412b-b5c1-dea538b3ee8d.sql` |
 | `asaas` | `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql` |
 | `asaas` | `supabase/migrations/20260728214221_0cb29975-9b45-43c5-9853-d4ed66f527ad.sql` |
-| `asaas` | `supabase/migrations/20260728214657_9ced93f8-4a12-458a-9a86-fc4359b6c16c.sql` |
-| `asaas` | `supabase/migrations/20260728214750_22fdf05d-a28b-40eb-bd2f-ea165020d0ed.sql` |
-| … +47 linhas — lista completa em `context.json` | |
+| … +50 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

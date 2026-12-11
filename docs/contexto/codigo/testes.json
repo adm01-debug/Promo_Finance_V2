@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 926,
+ "total": 928,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 827
+  "unit": 828
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 143
+   "arquivos": 144
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7250,6 +7250,16 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+   "tipo": "unit",
+   "linhas": 301,
+   "testa": [
+    "supabase/functions/_shared/comprovante-transferencia.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/contador/assinatura_test.ts",
    "tipo": "unit",
    "linhas": 37,
@@ -7661,12 +7671,12 @@
   {
    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 206,
    "testa": [
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/asaas-webhook/index.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/bitrix24-sync/index.test.ts",
@@ -8516,6 +8526,7 @@
   "supabase/tests/sql/lint_function_repairs.test.sql",
   "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
   "supabase/tests/sql/overloads.test.sql",
+  "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
@@ -9233,6 +9244,7 @@
   "supabase/functions/_shared/carga-tributaria.ts": 1,
   "supabase/functions/_shared/cnae.ts": 1,
   "supabase/functions/_shared/compat-harness.ts": 4,
+  "supabase/functions/_shared/comprovante-transferencia.ts": 1,
   "supabase/functions/_shared/contador/assinatura.ts": 1,
   "supabase/functions/_shared/contract-response.ts": 2,
   "supabase/functions/_shared/contract-validator.ts": 2,
@@ -9266,7 +9278,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 20,
+  "supabase/functions/_shared/testing/contract-harness.ts": 21,
   "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
   "supabase/functions/_shared/validation.ts": 8,

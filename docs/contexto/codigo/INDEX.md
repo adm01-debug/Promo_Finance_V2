@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b535934e56d9470e8a7a13ca2f2516cb661c2f74` (2026-12-11T11:17:50-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726` (2026-12-11T12:14:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3123), SQL (1319), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3125), SQL (1321), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5052 |
-| arquivos_codigo | 3267 |
-| linhas_codigo | 567000 |
+| arquivos_total | 5057 |
+| arquivos_codigo | 3269 |
+| linhas_codigo | 567681 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 339 |
-| migrations | 1228 |
+| migrations | 1229 |
 | cron_jobs | 36 |
-| testes | 926 |
+| testes | 928 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 245 |
+| docs_md | 246 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
 - componentes: src/components (862), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
 - servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (625), outro (143), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (625), outro (144), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -464,7 +464,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, i18next, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, exemplo.com, api.supabase.com, x.supabase.co, app.test, bwwbeyolnnzppeuhgkcd.supabase.co, exemplo.test, wa.me, x.test, idp.acme, api.asaas.com
+- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, exemplo.com, api.supabase.com, x.supabase.co, api.asaas.com, app.test, bwwbeyolnnzppeuhgkcd.supabase.co, exemplo.test, wa.me, x.test, idp.acme
 - webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZENVIA_TOKEN
 
@@ -504,9 +504,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
+- supabase/functions/asaas-webhook/index.ts (10)
 - .github/workflows/ci.yml (9)
 - src/pages/AdminTelemetria.tsx (9)
-- supabase/functions/asaas-webhook/index.ts (9)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
 - scripts/security/test-privilege-baseline.sql (7)
@@ -668,10 +668,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (129 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `aea7bc0` feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)
 - 2026-12-11 `b535934` fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)
 - 2026-12-11 `ab8f0f0` infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)
 - 2026-12-11 `c5179bf` fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
 - 2026-12-10 `7cc3522` feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)
 - 2026-12-10 `396e4e1` fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)
-- 2026-12-10 `5f739ca` fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

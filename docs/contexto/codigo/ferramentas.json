@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3123)",
-   "SQL (1319)",
-   "Markdown (245)",
+   "TypeScript (3125)",
+   "SQL (1321)",
+   "Markdown (246)",
    "JSON (102)",
    "JavaScript (101)",
    "Python (46)",
@@ -1340,6 +1340,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/contratos",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/evidencias",
    "arquivos_md": 1
   }
@@ -1623,6 +1627,10 @@
     "arquivos": 6
    },
    {
+    "host": "api.asaas.com",
+    "arquivos": 5
+   },
+   {
     "host": "app.test",
     "arquivos": 5
    },
@@ -1645,10 +1653,6 @@
    {
     "host": "idp.acme",
     "arquivos": 4
-   },
-   {
-    "host": "api.asaas.com",
-    "arquivos": 3
    },
    {
     "host": "www1.nfe.fazenda.gov.br",
@@ -1695,6 +1699,10 @@
     "arquivos": 2
    },
    {
+    "host": "evil.example",
+    "arquivos": 2
+   },
+   {
     "host": "fake.supabase.co",
     "arquivos": 2
    },
@@ -1736,6 +1744,10 @@
    },
    {
     "host": "worker.example.dev",
+    "arquivos": 2
+   },
+   {
+    "host": "www.asaas.com",
     "arquivos": 2
    },
    {
@@ -1807,6 +1819,10 @@
     "arquivos": 1
    },
    {
+    "host": "asaas.com.evil.example",
+    "arquivos": 1
+   },
+   {
     "host": "atacante.test",
     "arquivos": 1
    },
@@ -1863,10 +1879,6 @@
     "arquivos": 1
    },
    {
-    "host": "evil.example",
-    "arquivos": 1
-   },
-   {
     "host": "evil.example.net",
     "arquivos": 1
    },
@@ -1876,6 +1888,10 @@
    },
    {
     "host": "evil.test",
+    "arquivos": 1
+   },
+   {
+    "host": "evilasaas.com",
     "arquivos": 1
    },
    {
@@ -2047,6 +2063,10 @@
     "arquivos": 1
    },
    {
+    "host": "sandbox.asaas.com",
+    "arquivos": 1
+   },
+   {
     "host": "secondary.png",
     "arquivos": 1
    },
@@ -2060,6 +2080,10 @@
    },
    {
     "host": "stgref.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "storage.exemplo.invalido",
     "arquivos": 1
    },
    {

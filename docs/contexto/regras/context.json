@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b535934e56d9470e8a7a13ca2f2516cb661c2f74",
+  "sha": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 14:59 UTC",
-  "files_total": 5086,
-  "code_files": 4587,
-  "code_lines": 656983
+  "generated_at": "2026-12-11 15:40 UTC",
+  "files_total": 5091,
+  "code_files": 4591,
+  "code_lines": 657975
  },
  "version": "1.3.2",
- "facts_hash": "2fd167b588235c94",
+ "facts_hash": "8b3ae77a2034c5df",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1686,
+   ".ts": 1688,
    ".tsx": 1436,
-   ".sql": 1319,
+   ".sql": 1321,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -17920,6 +17920,48 @@
       "fk": "fornecedor_chaves_pix.id",
       "generated": "",
       "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "comprovante_storage_path",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "comprovante_sha256",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "comprovante_mime",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "comprovante_tamanho_bytes",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "comprovante_guardado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "pagamento_efetuado_evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
      }
     ],
     "constraints": [],
@@ -48838,6 +48880,29 @@
      "v_ativo"
     ]
    },
+   "registrar_comprovante_pagamento_pix": {
+    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamptz, p_data_pagamento date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_t record; v_psp record; v_chave text; v_evento uuid; v_existente uuid; v_data date; BEGIN IF COALESCE(auth.role(), 'service_role') <> 'service_role' THEN RAISE EXCEPTION 'registrar_comprovante_pagamento_pix é só do servidor' USING ERRCODE = '42501'; END IF; IF p_caminho IS NULL OR btrim(p_caminho) = '' OR p_mime NOT IN ('application/pdf', 'image/png', 'image/jpeg') OR COALESCE(p_tamanho_bytes, 0) <= 0 OR p_sha256 IS NULL OR p_sha256 !~ '^[0-9a-f]{64}$' OR p_url_assinada IS NULL OR btrim(p_url_assinada) = '' OR p_url_expira_em IS NULL OR p_url_expira_em <= now() THEN RAISE EXCEPTION 'Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado vá …",
+    "raises": [
+     "registrar_comprovante_pagamento_pix é só do servidor",
+     "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+     "Transferência % não existe",
+     "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)"
+    ],
+    "tables": [
+     "asaas_transfers",
+     "outbox",
+     "pagamento_solicitado_parcelas",
+     "v_existente",
+     "v_psp",
+     "v_t"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -49045,6 +49110,17 @@
      "pg_namespace",
      "pg_proc"
     ]
+   },
+   "registra": {
+    "args": "p_t uuid, p_sha text DEFAULT repeat('a', 64",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09');",
+    "raises": [],
+    "tables": []
    },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
@@ -57625,6 +57701,7 @@
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -57640,6 +57717,7 @@
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
    "supabase/tests/sql/overloads.test.sql",
+   "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -67678,6 +67756,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_comprovante_pagamento_pix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_comprovante_pagamento_pix",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "private.processar_evento_recebido",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -69423,6 +69517,26 @@
     "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
    },
    {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Transferência % não existe",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
     "function": "processar_evento_recebido",
     "msg": "pagamento.solicitado de origem não aceita: %",
     "src": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql"
@@ -69563,7 +69677,9 @@
    "table:fornecedor_creditos": "Saldo a favor da Promo com o fornecedor (devolução aceita). Abatido nas próximas parcelas ",
    "column:bitrix24_stage_mappings.status_interno": "Status interno do título (pendente, pago, vencido...) para a etapa do Bitrix24. Substitui lalamove_status (legado, mantido em espelho).",
    "column:bitrix24_stage_mappings.lalamove_status": "LEGADO: nome herdado de integração anterior. Use status_interno.",
-   "table:bitrix24_tokens": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui."
+   "table:bitrix24_tokens": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui.",
+   "column:asaas_transfers.comprovante_storage_path": "RB-012: caminho do comprovante oficial do Asaas no bucket privado comprovantes-financeiro.",
+   "column:asaas_transfers.pagamento_efetuado_evento_id": "RB-012: evento_id do pagamento.efetuado publicado para esta transferência (null = ainda não publicado)."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -71931,6 +72047,7 @@
      "contas_receber",
      "edge_function_logs",
      "integration_secrets",
+     "pagamento_solicitado_parcelas",
      "user_empresas",
      "user_roles"
     ],
@@ -71974,6 +72091,7 @@
      "contas_receber",
      "edge_function_logs",
      "integration_secrets",
+     "pagamento_solicitado_parcelas",
      "user_empresas",
      "user_roles"
     ],
@@ -82016,8 +82134,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 382,
-   "lines": 74141,
+   "files": 384,
+   "lines": 74806,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -82108,6 +82226,7 @@
     "organizacao_membros",
     "organizacoes",
     "overlay_rejeicoes_auditoria",
+    "pagamento_solicitado_parcelas",
     "partidas_contabeis",
     "performance_alerts",
     "pg_stat_statements_baseline",
@@ -82161,6 +82280,7 @@
     "carga-tributaria.ts: LinhaFaturamento, cargaEfetivaDeFaturamento, Competencia, competenciasConsecutivas",
     "cnae.ts: prefixosCnaeCandidatos, porPrefixoMaisEspecifico, REGIMES_CANONICOS, RegimeCanonico, regimeParaBenchmark, chaveReferenciaInterna",
     "compat-harness.ts: ChamadaDb, FixtureCompat, executarComBancoFalso, lerFixtures, normalizar, registrarTesteCompat",
+    "comprovante-transferencia.ts: BUCKET_COMPROVANTES, VALIDADE_LINK_SEGUNDOS, ResultadoComprovante, OpcoesComprovante, urlDoAsaas, confirmarComprovantePix",
     "concurrency-limiter.ts: ConcurrencyLimiter",
     "contract-response.ts: VALIDATION_ERROR_CODE, ContractFieldError, ContractValidationError, normalizeValidationFields, createValidationErrorResponse",
     "contract-schemas_test.ts: restricoesNovas",
@@ -82191,8 +82311,7 @@
     "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge",
     "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS",
     "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, JANELA_TIMESTAMP_MS, modoLegadoPermitido",
-    "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure",
-    "webhook-pipeline.ts: WebhookPipelineSpec, WebhookPipelineResult, respostaJsonMalformado, webhookPipeline, rateLimitPorIp"
+    "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -82200,7 +82319,7 @@
     "bitrix-estagios.ts: Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …",
     "carga-tributaria.ts: Helpers de carga tributária compartilhados entre o benchmark setorial e o detector de anomalias. Estão aqui, e não dentro de cada `index.ts`, porque os dois arquivos chamam `serve` no topo e não podem ser importados por teste.",
     "compat-harness.ts: E-174: harness dos testes de retrocompatibilidade v1 → v2 (só testes). Roda o handler real com um PostgREST falso no `fetch` e registra toda chamada ao banco (tabela/RPC, método, filtros e corpo). O `compat_test.ts` de cada função versionada executa a fixture congelada v1 e a v2 equivalente e exige …",
-    "concurrency-limiter.ts: Concurrency Limiter Utility Limits the number of concurrent asynchronous operations."
+    "comprovante-transferencia.ts: RB-012: comprovante OFICIAL do PIX a fornecedor + evento `pagamento.efetuado`. Chamado pelas edges `asaas-webhook` (TRANSFER_DONE) e `asaas-proxy` (`sincronizar_transferencia`). Só age quando o banco confirmou (status DONE na transferência E no retorno do Asaas), baixa o comprovante do Asaas, guarda …"
    ],
    "deps": [
     "https:",
@@ -82231,6 +82350,8 @@
     "supabase/functions/_shared/cnae.ts",
     "supabase/functions/_shared/cnae_test.ts",
     "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/_shared/comprovante-transferencia.ts",
+    "supabase/functions/_shared/comprovante-transferencia_test.ts",
     "supabase/functions/_shared/concurrency-limiter.ts",
     "supabase/functions/_shared/console-persist.ts",
     "supabase/functions/_shared/contract-coverage_test.ts",
@@ -82294,15 +82415,13 @@
     "supabase/functions/_shared/credito/regras.ts",
     "supabase/functions/_shared/credito/regras_test.ts",
     "supabase/functions/_shared/credito/schemas.ts",
-    "supabase/functions/_shared/nfe/ibscbs.ts",
-    "supabase/functions/_shared/nfe/itens.ts",
-    "supabase/functions/_shared/nfe/xml-storage.ts"
+    "supabase/functions/_shared/nfe/ibscbs.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1228,
-   "lines": 98841,
+   "files": 1229,
+   "lines": 99009,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82422,8 +82541,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 17,
-   "lines": 4799,
+   "files": 18,
+   "lines": 4958,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82448,6 +82567,7 @@
     "supabase/tests/sql/lint_function_repairs.test.sql",
     "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
     "supabase/tests/sql/overloads.test.sql",
+    "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
@@ -82816,6 +82936,7 @@
    "asaas_transfers": {
     "select": [
      "src/hooks/useAsaas.ts",
+     "supabase/functions/_shared/comprovante-transferencia.ts",
      "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/asaas-webhook/index.ts"
     ],
@@ -84244,6 +84365,11 @@
     ],
     "insert": [
      "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
+    ]
+   },
+   "pagamento_solicitado_parcelas": {
+    "select": [
+     "supabase/functions/_shared/comprovante-transferencia.ts"
     ]
    },
    "pagamentos_recorrentes": {
@@ -85685,9 +85811,16 @@
    ],
    "asaas_transfers": [
     "asaas_id",
+    "comprovante_mime",
+    "comprovante_sha256",
+    "comprovante_storage_path",
+    "comprovante_tamanho_bytes",
+    "conta_pagar_id",
     "empresa_id",
     "id",
-    "status"
+    "pagamento_efetuado_evento_id",
+    "status",
+    "transaction_receipt_url"
    ],
    "audit_logs": [
     "action",
@@ -86511,6 +86644,10 @@
     "severidade",
     "ultima_deteccao",
     "valor_recebido"
+   ],
+   "pagamento_solicitado_parcelas": [
+    "conta_pagar_id",
+    "id"
    ],
    "pagamentos_recorrentes": [
     "id"
@@ -87851,6 +87988,9 @@
    "registrar_auditoria_config": [
     "src/hooks/useUserEmpresas.ts"
    ],
+   "registrar_comprovante_pagamento_pix": [
+    "supabase/functions/_shared/comprovante-transferencia.ts"
+   ],
    "registrar_evento_cobranca": [
     "src/hooks/useReguaEtapas.ts"
    ],
@@ -88307,6 +88447,10 @@
     "count": 1
    },
    {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "count": 2
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "count": 1
    },
@@ -88554,7 +88698,6 @@
    "job_run_details",
    "outbox",
    "outbox_entregas",
-   "pagamento_solicitado_parcelas",
    "password_reset_tokens",
    "protocolos_st",
    "regras_tarefa",
@@ -118841,6 +118984,31 @@
     "value": "60"
    },
    {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "name": "BUCKET_COMPROVANTES",
+    "value": "'comprovantes-financeiro'"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "name": "VALIDADE_LINK_SEGUNDOS",
+    "value": "7"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "name": "TAMANHO_MAXIMO_BYTES",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "name": "TIMEOUT_MS",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "name": "ASAAS_API",
+    "value": "'https://api.asaas.com/v3'"
+   },
+   {
     "file": "supabase/functions/_shared/console-persist.ts",
     "name": "LIMITE_BUFFER",
     "value": "200"
@@ -132899,6 +133067,48 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "field": "status",
+    "value": "DONE",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "field": "status",
+    "value": "DONE",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "field": "status",
+    "value": "DONE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "field": "status",
+    "value": "DONE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "field": "status",
+    "value": "BANK_PROCESSING",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "field": "status",
+    "value": "DONE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/edge-observability.ts",
     "field": "type",
     "value": "event",
@@ -133434,6 +133644,12 @@
    },
    {
     "file": "supabase/functions/_shared/testing/contract-harness.ts",
+    "field": "tipo",
+    "value": "storage",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/testing/contract-harness.ts",
     "field": "status",
     "value": "processing",
     "kind": "escreve"
@@ -133826,6 +134042,12 @@
     "file": "supabase/functions/asaas-proxy/index.ts",
     "field": "tipo",
     "value": "boleto",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/asaas-proxy/index.ts",
+    "field": "status",
+    "value": "DONE",
     "kind": "compara"
    },
    {
@@ -169577,6 +169799,18 @@
     "name": "Asaas Webhook: E-169 chave extra do payload real não vira 422"
    },
    {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: TRANSFER_DONE baixa o comprovante e publica pagamento.efetuado"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: comprovante indisponível reagenda o webhook e o reenvio conclui"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento"
+   },
+   {
     "file": "supabase/functions/bitrix24-sync/index.test.ts",
     "name": "066: não lê mais BITRIX24_ACCESS_TOKEN do env"
    },
@@ -171945,6 +172179,14 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/functions/_shared/comprovante-transferencia.ts",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "call": "asaas"
+   },
+   {
     "file": "supabase/functions/_shared/contract-coverage_test.ts",
     "call": "asaas"
    },
@@ -172598,6 +172840,10 @@
    },
    {
     "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
     "call": "asaas"
    },
    {
@@ -189107,6 +189353,29 @@
      "v_ativo"
     ]
    },
+   "registrar_comprovante_pagamento_pix": {
+    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamptz, p_data_pagamento date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_t record; v_psp record; v_chave text; v_evento uuid; v_existente uuid; v_data date; BEGIN IF COALESCE(auth.role(), 'service_role') <> 'service_role' THEN RAISE EXCEPTION 'registrar_comprovante_pagamento_pix é só do servidor' USING ERRCODE = '42501'; END IF; IF p_caminho IS NULL OR btrim(p_caminho) = '' OR p_mime NOT IN ('application/pdf', 'image/png', 'image/jpeg') OR COALESCE(p_tamanho_bytes, 0) <= 0 OR p_sha256 IS NULL OR p_sha256 !~ '^[0-9a-f]{64}$' OR p_url_assinada IS NULL OR btrim(p_url_assinada) = '' OR p_url_expira_em IS NULL OR p_url_expira_em <= now() THEN RAISE EXCEPTION 'Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado vá …",
+    "raises": [
+     "registrar_comprovante_pagamento_pix é só do servidor",
+     "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+     "Transferência % não existe",
+     "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)"
+    ],
+    "tables": [
+     "asaas_transfers",
+     "outbox",
+     "pagamento_solicitado_parcelas",
+     "v_existente",
+     "v_psp",
+     "v_t"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -189314,6 +189583,17 @@
      "pg_namespace",
      "pg_proc"
     ]
+   },
+   "registra": {
+    "args": "p_t uuid, p_sha text DEFAULT repeat('a', 64",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09');",
+    "raises": [],
+    "tables": []
    },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
@@ -191133,6 +191413,26 @@
     "function": "gerar_alertas_pendencias_conciliacao",
     "msg": "Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao",
     "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Transferência % não existe",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
    },
    {
     "function": "processar_evento_recebido",
@@ -194040,7 +194340,10 @@
       "compara:src/components/asaas/AssinaturasListPanel.tsx"
      ],
      "DONE": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx"
+      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:supabase/functions/_shared/comprovante-transferencia.ts",
+      "compara:supabase/functions/asaas-proxy/index.ts",
+      "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
      ],
      "CONFIRMED": [
       "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
@@ -194062,6 +194365,7 @@
       "compara:src/hooks/useAsaas.ts",
       "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "compara:src/pages/Asaas.parts.tsx",
+      "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts",
       "escreve:supabase/functions/_shared/testing/security_matrix_test.ts",
       "escreve:supabase/functions/webhook-simulator/index.ts",
       "filtra:src/hooks/financial/useDashboardKPIs.ts",
@@ -194770,6 +195074,9 @@
      "processing": [
       "escreve:supabase/functions/_shared/compat-harness.ts",
       "escreve:supabase/functions/_shared/testing/contract-harness.ts"
+     ],
+     "BANK_PROCESSING": [
+      "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
      ],
      "OPEN": [
       "compara:supabase/functions/_shared/resilience.ts"
@@ -201416,6 +201723,7 @@
    "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -201624,6 +201932,7 @@
    "registrar_bloqueio_duplicidade_pagar",
    "registrar_bloqueio_duplicidade_pagar_remoto",
    "registrar_bloqueio_duplicidade_regra_remoto",
+   "registrar_comprovante_pagamento_pix",
    "registrar_evento_cobranca",
    "registrar_evento_pagar",
    "registrar_evento_receber",
@@ -211505,6 +211814,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_comprovante_pagamento_pix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_comprovante_pagamento_pix",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "private.processar_evento_recebido",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -215980,7 +216305,10 @@
     "kind": "status",
     "msg": "valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx"
+     "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+     "compara:supabase/functions/_shared/comprovante-transferencia.ts",
+     "compara:supabase/functions/asaas-proxy/index.ts",
+     "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
     ]
    },
    {
@@ -216315,6 +216643,13 @@
     "where": [
      "compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
      "escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `BANK_PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
     ]
    },
    {
@@ -216745,6 +217080,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/_shared/alertas-integracao.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/_shared/comprovante-transferencia.ts"
     ]
    },
    {
@@ -288273,6 +288615,123 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/comprovante-transferencia.ts": {
+   "path": "supabase/functions/_shared/comprovante-transferencia.ts",
+   "lines": 216,
+   "exports": [
+    "const BUCKET_COMPROVANTES",
+    "const VALIDADE_LINK_SEGUNDOS",
+    "type ResultadoComprovante",
+    "interface OpcoesComprovante",
+    "function urlDoAsaas",
+    "function confirmarComprovantePix"
+   ],
+   "tables": [
+    {
+     "table": "asaas_transfers",
+     "op": "select"
+    },
+    {
+     "table": "pagamento_solicitado_parcelas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "asaas_transfers": [
+     "asaas_id",
+     "comprovante_mime",
+     "comprovante_sha256",
+     "comprovante_storage_path",
+     "comprovante_tamanho_bytes",
+     "conta_pagar_id",
+     "empresa_id",
+     "id",
+     "pagamento_efetuado_evento_id",
+     "status",
+     "transaction_receipt_url"
+    ],
+    "pagamento_solicitado_parcelas": [
+     "conta_pagar_id",
+     "id"
+    ]
+   },
+   "dyn_from": 2,
+   "rpc": [
+    "registrar_comprovante_pagamento_pix"
+   ],
+   "params": [
+    {
+     "name": "BUCKET_COMPROVANTES",
+     "value": "'comprovantes-financeiro'"
+    },
+    {
+     "name": "VALIDADE_LINK_SEGUNDOS",
+     "value": "7"
+    },
+    {
+     "name": "TAMANHO_MAXIMO_BYTES",
+     "value": "10"
+    },
+    {
+     "name": "TIMEOUT_MS",
+     "value": "15"
+    },
+    {
+     "name": "ASAAS_API",
+     "value": "'https://api.asaas.com/v3'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "DONE",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "DONE",
+     "kind": "compara"
+    }
+   ],
+   "doc": "RB-012: comprovante OFICIAL do PIX a fornecedor + evento `pagamento.efetuado`. Chamado pelas edges `asaas-webhook` (TRANSFER_DONE) e `asaas-proxy` (`sincronizar_transferencia`). Só age quando o banco confirmou (status DONE na transferência E no retorno do Asaas), baixa o comprovante do Asaas, guarda …",
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/functions/_shared/comprovante-transferencia_test.ts": {
+   "path": "supabase/functions/_shared/comprovante-transferencia_test.ts",
+   "lines": 302,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "DONE",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "DONE",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "BANK_PROCESSING",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "DONE",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "escreve"
+    }
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/functions/_shared/concurrency-limiter.ts": {
    "path": "supabase/functions/_shared/concurrency-limiter.ts",
    "lines": 31,
@@ -291101,7 +291560,7 @@
   },
   "supabase/functions/_shared/testing/contract-harness.ts": {
    "path": "supabase/functions/_shared/testing/contract-harness.ts",
-   "lines": 507,
+   "lines": 527,
    "exports": [
     "type Handler",
     "const ORIGEM_TESTE",
@@ -291144,6 +291603,11 @@
     {
      "field": "tipo",
      "value": "rpc",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "storage",
      "kind": "escreve"
     },
     {
@@ -291942,7 +292406,7 @@
   },
   "supabase/functions/asaas-proxy/index.ts": {
    "path": "supabase/functions/asaas-proxy/index.ts",
-   "lines": 1507,
+   "lines": 1518,
    "exports": [
     "const handler"
    ],
@@ -292283,6 +292747,11 @@
      "kind": "compara"
     },
     {
+     "field": "status",
+     "value": "DONE",
+     "kind": "compara"
+    },
+    {
      "field": "role",
      "value": "admin",
      "kind": "compara"
@@ -292367,7 +292836,7 @@
   },
   "supabase/functions/asaas-webhook/index.test.ts": {
    "path": "supabase/functions/asaas-webhook/index.test.ts",
-   "lines": 109,
+   "lines": 207,
    "is_test": true,
    "rule_comments": [
     "E-171: rate limit roda antes do parse; nada além dele toca o banco."
@@ -292376,7 +292845,10 @@
     "Asaas Webhook: v1 inválido retorna 422 com header de versão",
     "Asaas Webhook: v2 JSON malformado retorna 422",
     "Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber",
-    "Asaas Webhook: E-169 chave extra do payload real não vira 422"
+    "Asaas Webhook: E-169 chave extra do payload real não vira 422",
+    "Asaas Webhook: TRANSFER_DONE baixa o comprovante e publica pagamento.efetuado",
+    "Asaas Webhook: comprovante indisponível reagenda o webhook e o reenvio conclui",
+    "Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento"
    ],
    "side_effects": [
     "asaas",
@@ -292385,7 +292857,7 @@
   },
   "supabase/functions/asaas-webhook/index.ts": {
    "path": "supabase/functions/asaas-webhook/index.ts",
-   "lines": 270,
+   "lines": 288,
    "exports": [
     "function createHandler",
     "const handler"
@@ -310057,6 +310529,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql": {
+   "path": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
+   "lines": 168,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql": {
    "path": "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
    "lines": 154
@@ -310231,6 +310711,18 @@
     "admin"
    ]
   },
+  "supabase/tests/sql/pagamento_efetuado_evento.test.sql": {
+   "path": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+   "lines": 159,
+   "is_test": true,
+   "temporal": [
+    "CREATE FUNCTION pg_temp.registra(p_t uuid, p_sha text DEFAULT repeat('a', 64), p_expira interval DEFAULT interval '7 days',",
+    "SELECT throws_ok($$ SELECT pg_temp.registra((SELECT t_ok FROM _fx), repeat('a', 64), interval '1 day', 'text/html') $$,"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql": {
    "path": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "lines": 254,
@@ -310271,10 +310763,28 @@
   }
  },
  "git": {
-  "sha": "b535934e56d9470e8a7a13ca2f2516cb661c2f74",
+  "sha": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "aea7bc0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)",
+    "files": [
+     "docs/contratos/pagamento-efetuado.md",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/_shared/comprovante-transferencia.ts",
+     "supabase/functions/_shared/comprovante-transferencia_test.ts",
+     "supabase/functions/_shared/testing/contract-harness.ts",
+     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/asaas-webhook/index.test.ts",
+     "supabase/functions/asaas-webhook/index.ts",
+     "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
+     "supabase/tests/sql/pagamento_efetuado_evento.test.sql"
+    ]
+   },
    {
     "sha": "b535934",
     "date": "2026-12-11",
@@ -310702,29 +311212,16 @@
      "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
      "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
     ]
-   },
-   {
-    "sha": "b001faa",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: histórico de sessões de conciliação com detalhe e desfazer (#859)",
-    "files": [
-     "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
-     "src/components/conciliacao/__tests__/SessoesConciliacaoHistorico.test.tsx",
-     "src/hooks/__tests__/useSessoesConciliacao.test.ts",
-     "src/hooks/useConciliacao.ts",
-     "src/hooks/useConciliacaoPage.ts",
-     "src/hooks/useSessoesConciliacao.ts",
-     "src/lib/conciliacao/__tests__/sessoes.test.ts",
-     "src/lib/conciliacao/sessoes.ts",
-     "src/pages/Conciliacao.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "src/components/nfe/SefazStatusPanel.tsx",
@@ -310748,10 +311245,6 @@
    ],
    [
     "src/hooks/admin/useBarramento.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -310779,27 +311272,27 @@
     2
    ],
    [
-    "src/pages/Conciliacao.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
+    "docs/contratos/pagamento-efetuado.md",
     1
    ],
    [
-    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
+    "supabase/functions/_shared/comprovante-transferencia.ts",
     1
    ],
    [
-    "supabase/tests/sql/has_any_role_is_active.test.sql",
+    "supabase/functions/_shared/comprovante-transferencia_test.ts",
     1
    ],
    [
-    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
+    "supabase/functions/_shared/testing/contract-harness.ts",
     1
    ],
    [
-    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
+    "supabase/functions/asaas-proxy/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.test.ts",
     1
    ]
   ]

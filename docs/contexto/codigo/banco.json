@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1228,
+ "migrations": 1229,
  "seeds": [],
  "avisos": [
   "220 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -539,6 +539,7 @@
   "registrar_bloqueio_duplicidade_pagar",
   "registrar_bloqueio_duplicidade_pagar_remoto",
   "registrar_bloqueio_duplicidade_regra_remoto",
+  "registrar_comprovante_pagamento_pix",
   "registrar_decisao_elisao",
   "registrar_evento_cobranca",
   "registrar_evento_pagar",
@@ -2999,6 +3000,11 @@
    "nome": "bucket-multilinha",
    "criado_em_sql": false,
    "usado_em": 1
+  },
+  {
+   "nome": "comprovantes-financeiro",
+   "criado_em_sql": true,
+   "usado_em": 0
   },
   {
    "nome": "empresas",
@@ -9780,6 +9786,41 @@
      "default": null,
      "ref": null
     },
+    "comprovante_guardado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comprovante_mime": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comprovante_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comprovante_storage_path": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comprovante_tamanho_bytes": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "comprovante_url": {
      "tipo": "text",
      "nn": false,
@@ -9855,6 +9896,13 @@
      "nn": false,
      "pk": false,
      "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "pagamento_efetuado_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "status": {
@@ -9970,6 +10018,11 @@
    "colunas_types": {
     "asaas_id": "string | null",
     "chave_pix": "string | null",
+    "comprovante_guardado_em": "string | null",
+    "comprovante_mime": "string | null",
+    "comprovante_sha256": "string | null",
+    "comprovante_storage_path": "string | null",
+    "comprovante_tamanho_bytes": "number | null",
     "conta_pagar_id": "string | null",
     "created_at": "string",
     "descricao": "string | null",
@@ -9979,6 +10032,7 @@
     "id": "string",
     "idempotency_key": "string | null",
     "metadata": "Json | null",
+    "pagamento_efetuado_evento_id": "string | null",
     "status": "string | null",
     "tipo_chave": "string | null",
     "transaction_receipt_url": "string | null",
@@ -9995,6 +10049,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "asaas-proxy",
     "asaas-webhook"
    ],
@@ -36218,10 +36273,12 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "pagamentos_recorrentes": {
    "colunas": {
@@ -53754,6 +53811,11 @@
   },
   {
    "nome": "registrar_auditoria_config",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_comprovante_pagamento_pix",
    "definida": true,
    "usada_em": 1
   },

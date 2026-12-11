@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (625)",
-   "outro (143)",
+   "outro (144)",
    "co-localizado (*.test) (105)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)",
    "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)",
    "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)",
    "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)",
-   "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)",
-   "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)"
+   "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

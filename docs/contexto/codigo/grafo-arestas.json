@@ -12873,6 +12873,9 @@
   "supabase/functions/_shared/auth-guard.ts": [
    "supabase/functions/_shared/cors.ts"
   ],
+  "supabase/functions/_shared/comprovante-transferencia.ts": [
+   "supabase/functions/_shared/magic-bytes.ts"
+  ],
   "supabase/functions/_shared/contract-response.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
@@ -13049,6 +13052,7 @@
   "supabase/functions/asaas-proxy/index.ts": [
    "supabase/functions/_shared/asaas-config.ts",
    "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/comprovante-transferencia.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
@@ -13062,6 +13066,7 @@
   ],
   "supabase/functions/asaas-webhook/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/comprovante-transferencia.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/handler-deps.ts",

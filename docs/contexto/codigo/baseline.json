@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b535934e56d9470e8a7a13ca2f2516cb661c2f74",
+  "commit": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
   "branch": "main",
-  "data_commit": "2026-12-11T11:17:50-03:00",
+  "data_commit": "2026-12-11T12:14:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "aea7bc0",
+    "data": "2026-12-11",
+    "assunto": "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)"
+   },
    {
     "sha": "b535934",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "bef7f3b",
     "data": "2026-12-09",
     "assunto": "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)"
-   },
-   {
-    "sha": "181cdbf",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)"
    }
   ],
-  "arquivos_mudados_7d": 1031,
+  "arquivos_mudados_7d": 1038,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 193
+    "mudancas": 196
    },
    {
     "pasta": "src/components/contabilidade",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -259,6 +259,14 @@
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 7
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/query-keys.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5052,
-  "arquivos_codigo": 3267,
-  "linhas_codigo": 567000,
+  "arquivos_total": 5057,
+  "arquivos_codigo": 3269,
+  "linhas_codigo": 567681,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 339,
-  "migrations": 1228,
+  "migrations": 1229,
   "cron_jobs": 36,
-  "testes": 926,
+  "testes": 928,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 245
+  "docs_md": 246
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -716,7 +716,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22138
+   "linhas": 22156
   },
   "src/lib": {
    "arquivos": 582,
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 382,
-   "linhas": 73759
+   "arquivos": 384,
+   "linhas": 74422
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -766,7 +766,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22002
+   "linhas": 22020
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -778,7 +778,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1506
+   "linhas": 1517
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
