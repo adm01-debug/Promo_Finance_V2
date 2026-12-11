@@ -4,7 +4,7 @@
 |---|---|
 | nome | observabilidade-banco |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 3 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/observabilidade-banco/index.ts |
 | import_map |  |

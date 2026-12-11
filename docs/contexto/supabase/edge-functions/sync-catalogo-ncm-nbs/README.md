@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-catalogo-ncm-nbs |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 3 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-catalogo-ncm-nbs/index.ts |
 | import_map |  |

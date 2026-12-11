@@ -4,7 +4,7 @@
 |---|---|
 | nome | calcular-health-score-operacional |
 | status | ACTIVE |
-| versão | 162 |
+| versão | 163 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calcular-health-score-operacional/index.ts |
 | import_map |  |

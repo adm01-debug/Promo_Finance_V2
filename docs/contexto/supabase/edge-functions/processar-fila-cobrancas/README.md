@@ -4,7 +4,7 @@
 |---|---|
 | nome | processar-fila-cobrancas |
 | status | ACTIVE |
-| versão | 163 |
+| versão | 164 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/processar-fila-cobrancas/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | credito-solicitacao |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 3 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/credito-solicitacao/index.ts |
 | import_map |  |

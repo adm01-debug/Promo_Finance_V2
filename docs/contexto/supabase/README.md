@@ -30,7 +30,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | extensões | 9 |
 | cron jobs | 45 |
 | filas pgmq | 0 |
-| migrations | 1224 |
+| migrations | 1225 |
 | buckets | 6 |
 | edge functions | 118 |
 | webhooks | 0 |
@@ -88,16 +88,3 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | `manifest.json` | data UTC da coleta concluída, erros e seções reaproveitadas; usado pelo índice de contexto |
 | `CHANGELOG.md` | diff semântico a cada mudança |
 | `errors.md` | seções que falharam na última coleta |
-
-## ⚠️ Problemas na última coleta
-
-Seções reaproveitadas da coleta anterior: `api.project`, `api.edge_functions`, `api.secrets_names`, `api.auth_config`, `api.postgrest_config`, `api.postgres_config`, `api.pooler_config`, `api.storage_config`, `api.network_restrictions`, `api.ssl_enforcement`, `api.branches`.
-
-| seção | erro |
-|---|---|
-| api.project | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd |
-| api.edge_functions | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/functions |
-| api.secrets | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/secrets |
-| api.auth_config | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/config/auth |
-| api.postgrest_config | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/postgrest |
-| api.pooler_config | HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/config/database/pooler |

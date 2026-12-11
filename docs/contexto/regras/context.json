@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "34ecd6b96bc875dbd869aa719009cbdb66460212",
+  "sha": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-10 21:24 UTC",
+  "generated_at": "2026-12-11 00:38 UTC",
   "files_total": 5078,
   "code_files": 4579,
   "code_lines": 656027
@@ -309942,10 +309942,30 @@
   }
  },
  "git": {
-  "sha": "34ecd6b96bc875dbd869aa719009cbdb66460212",
+  "sha": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c47c4ec",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)",
+    "files": [
+     "docs/receitafederal/rfb-changelog-state.json"
+    ]
+   },
+   {
+    "sha": "11b870f",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(docs): estado real do CI e das edge functions [auto] (#892)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "docs/ci/README.md",
+     "docs/ci/kpi.json"
+    ]
+   },
    {
     "sha": "34ecd6b",
     "date": "2026-12-10",
@@ -310449,49 +310469,6 @@
      "src/pages/admin/SRECommandCenter.tsx",
      "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
     ]
-   },
-   {
-    "sha": "afbd7c6",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
-    "files": [
-     "src/components/security/KnownDevicesPanel.tsx",
-     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
-     "src/hooks/__tests__/useDeviceDetection.test.tsx",
-     "src/hooks/useAuthValidation.ts",
-     "src/hooks/useDeviceDetection.ts",
-     "src/lib/__tests__/seguranca-dispositivos.test.ts",
-     "src/lib/seguranca-dispositivos.ts",
-     "src/pages/Auth.hooks.ts",
-     "supabase/functions/validate-ip-geo/index.ts",
-     "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
-    ]
-   },
-   {
-    "sha": "6baad9f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)",
-    "files": [
-     "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-     "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx",
-     "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
-     "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx",
-     "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
-     "src/components/tributario/simulacoes-historico/formatacao.ts",
-     "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
-     "src/hooks/useHistoricoSimulacoesRegime.ts",
-     "src/hooks/useSimulacaoRegimes.ts",
-     "src/lib/navigation.ts",
-     "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
-     "src/lib/tributario/simulacoes-hash.ts",
-     "src/lib/tributario/simulacoes-historico.ts",
-     "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
-     "src/pages/tributario/SimulacaoRegimes.tsx",
-     "src/routes/tributarioPages.ts",
-     "src/routes/tributarioRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -310506,6 +310483,18 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
+    "docs/ci/kpi.json",
+    2
    ],
    [
     ".github/workflows/functions-deploy.yml",
@@ -310540,10 +310529,6 @@
     2
    ],
    [
-    "src/lib/navigation.ts",
-    2
-   ],
-   [
     "bun.lock",
     2
    ],
@@ -310560,19 +310545,11 @@
     2
    ],
    [
+    "docs/receitafederal/rfb-changelog-state.json",
+    1
+   ],
+   [
     "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/security/test-functions-deploy-opcoes.mjs",
     1
    ]
   ]

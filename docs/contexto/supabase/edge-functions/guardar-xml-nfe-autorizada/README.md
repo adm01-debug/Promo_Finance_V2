@@ -4,7 +4,7 @@
 |---|---|
 | nome | guardar-xml-nfe-autorizada |
 | status | ACTIVE |
-| versão | 7 |
+| versão | 8 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/guardar-xml-nfe-autorizada/index.ts |
 | import_map |  |

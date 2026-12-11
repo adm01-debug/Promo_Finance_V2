@@ -239,7 +239,7 @@
       "sessions_single_per_user": false,
       "sessions_tags": null,
       "sessions_timebox": 0,
-      "site_url": "https://promo-finance-v2-juca1.vercel.app/",
+      "site_url": "https://promo-finance-v2-pro.vercel.app/",
       "sms_autoconfirm": false,
       "sms_max_frequency": 5,
       "sms_messagebird_access_key": null,
@@ -269,12 +269,16 @@
       "smtp_port": null,
       "smtp_sender_name": null,
       "smtp_user": null,
-      "uri_allow_list": "https://promo-finance-v2-juca1.vercel.app/,https://promo-finance-v2-juca1.vercel.app/**,https://promo-*-finance-v2-juca1.vercel.app,https://promo-*-finance-v2-juca1.vercel.app/**",
+      "uri_allow_list": "https://promo-finance-v2-juca1.vercel.app/,https://promo-finance-v2-juca1.vercel.app/**,https://promo-*-finance-v2-juca1.vercel.app,https://promo-*-finance-v2-juca1.vercel.app/**,https://promo-finance-v2-pro.vercel.app/,https://promo-finance-v2-pro.vercel.app/**,https://promo-finance-v2-pro.vercel.app,https://promo-finance-v2.vercel.app,https://promo-finance-v2.vercel.app/**",
       "webauthn_rp_display_name": null,
       "webauthn_rp_id": null,
       "webauthn_rp_origins": null
     },
-    "backups_config": null,
+    "backups_config": {
+      "pitr_enabled": false,
+      "region": "us-east-1",
+      "walg_enabled": true
+    },
     "branches": [
       {
         "git_branch": "claude/fix-supabase-preview-cron-260928-1235",
@@ -313,7 +317,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105335486,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -325,7 +329,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105338746,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -337,7 +341,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105342146,
         "verify_jwt": true,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -349,7 +353,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105345291,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1789232363492,
@@ -361,7 +365,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105347774,
         "verify_jwt": false,
-        "version": 154
+        "version": 155
       },
       {
         "created_at": 1785325583131,
@@ -373,7 +377,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105350634,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -385,7 +389,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105353001,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -397,7 +401,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105355839,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -409,7 +413,7 @@
         "status": "ACTIVE",
         "updated_at": 1796823991968,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -421,7 +425,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105360668,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -433,7 +437,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105363868,
         "verify_jwt": false,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -445,7 +449,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105366492,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -457,7 +461,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105369441,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -469,7 +473,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105371418,
         "verify_jwt": true,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -481,7 +485,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105374052,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -493,7 +497,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105376712,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -505,7 +509,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105379570,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -517,7 +521,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105381960,
         "verify_jwt": false,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1785349017739,
@@ -529,7 +533,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105384598,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -541,7 +545,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105387786,
         "verify_jwt": false,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -553,7 +557,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105390176,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -565,7 +569,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105392576,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -577,7 +581,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105395558,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -589,7 +593,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105397956,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -601,7 +605,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105400167,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1789217313886,
@@ -613,7 +617,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105402734,
         "verify_jwt": false,
-        "version": 155
+        "version": 156
       },
       {
         "created_at": 1787655368587,
@@ -625,7 +629,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105405505,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -637,7 +641,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105408485,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1796096211970,
@@ -649,7 +653,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105410629,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1796096210067,
@@ -661,7 +665,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105414041,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1787416826942,
@@ -673,7 +677,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105416424,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -685,7 +689,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105418944,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -697,7 +701,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105421455,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -709,7 +713,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105424118,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -721,7 +725,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105426585,
         "verify_jwt": false,
-        "version": 161
+        "version": 162
       },
       {
         "created_at": 1787655368587,
@@ -733,7 +737,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105429018,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -745,7 +749,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105431435,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -757,7 +761,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105434631,
         "verify_jwt": false,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -769,7 +773,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105438373,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -781,7 +785,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105440723,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787410714411,
@@ -793,7 +797,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815527149,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -805,7 +809,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105446048,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -817,7 +821,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105448518,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655421259,
@@ -829,7 +833,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105451065,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1785267975129,
@@ -841,7 +845,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105453000,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -853,7 +857,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105455667,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -865,7 +869,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105462050,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -877,7 +881,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105458005,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -889,7 +893,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105459990,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1785349068086,
@@ -901,7 +905,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105465208,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1785349108621,
@@ -913,7 +917,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105467620,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -925,7 +929,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105470154,
         "verify_jwt": true,
-        "version": 160
+        "version": 161
       },
       {
         "created_at": 1787655368587,
@@ -937,7 +941,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105473896,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -949,7 +953,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105476722,
         "verify_jwt": false,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -961,7 +965,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105479216,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -973,7 +977,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105481051,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -985,7 +989,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105483795,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -997,7 +1001,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105486234,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -1009,7 +1013,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105488822,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -1021,7 +1025,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105490601,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -1033,7 +1037,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105492873,
         "verify_jwt": false,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1795611057744,
@@ -1045,7 +1049,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105495192,
         "verify_jwt": false,
-        "version": 7
+        "version": 8
       },
       {
         "created_at": 1787655368587,
@@ -1057,7 +1061,7 @@
         "status": "ACTIVE",
         "updated_at": 1796106503223,
         "verify_jwt": false,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1069,7 +1073,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105499496,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1081,7 +1085,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105501834,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1093,7 +1097,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105504744,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1796815515081,
@@ -1105,7 +1109,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815515081,
         "verify_jwt": true,
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1794586833536,
@@ -1117,7 +1121,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105507141,
         "verify_jwt": false,
-        "version": 148
+        "version": 149
       },
       {
         "created_at": 1787655368587,
@@ -1129,7 +1133,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105509615,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1141,7 +1145,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105512614,
         "verify_jwt": false,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -1153,7 +1157,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105515755,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -1165,7 +1169,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105518353,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1177,7 +1181,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105520789,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1189,7 +1193,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105523574,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -1201,7 +1205,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105526412,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1796813552857,
@@ -1213,7 +1217,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815524233,
         "verify_jwt": true,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785410693262,
@@ -1225,7 +1229,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105529088,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1237,7 +1241,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105531592,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1785348804189,
@@ -1249,7 +1253,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105534042,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1261,7 +1265,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105535859,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1273,7 +1277,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105538083,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655426108,
@@ -1285,7 +1289,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105540420,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1297,7 +1301,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105543219,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1309,7 +1313,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105545725,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1795611059706,
@@ -1321,7 +1325,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105548017,
         "verify_jwt": false,
-        "version": 7
+        "version": 8
       },
       {
         "created_at": 1787655368587,
@@ -1333,7 +1337,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105550508,
         "verify_jwt": false,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -1345,7 +1349,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105552020,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1357,7 +1361,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105554381,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1369,7 +1373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105556834,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1381,7 +1385,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105559361,
         "verify_jwt": false,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -1393,7 +1397,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105561677,
         "verify_jwt": false,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -1405,7 +1409,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105564139,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1417,7 +1421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105566437,
         "verify_jwt": true,
-        "version": 163
+        "version": 164
       },
       {
         "created_at": 1787655368587,
@@ -1429,7 +1433,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105568985,
         "verify_jwt": true,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -1441,7 +1445,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105571285,
         "verify_jwt": true,
-        "version": 160
+        "version": 161
       },
       {
         "created_at": 1787655368587,
@@ -1453,7 +1457,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105573674,
         "verify_jwt": false,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1787655368587,
@@ -1465,7 +1469,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105576138,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1477,7 +1481,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105578542,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -1489,7 +1493,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105581156,
         "verify_jwt": false,
-        "version": 160
+        "version": 161
       },
       {
         "created_at": 1787418259817,
@@ -1501,7 +1505,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105583611,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1513,7 +1517,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105585808,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1796095446834,
@@ -1525,7 +1529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105588318,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1795611011397,
@@ -1537,7 +1541,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105590929,
         "verify_jwt": false,
-        "version": 7
+        "version": 8
       },
       {
         "created_at": 1796095452029,
@@ -1549,7 +1553,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105593791,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1796095454795,
@@ -1561,7 +1565,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105596531,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1787655368587,
@@ -1573,7 +1577,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105598974,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1791907976432,
@@ -1585,7 +1589,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105601654,
         "verify_jwt": true,
-        "version": 151
+        "version": 152
       },
       {
         "created_at": 1787655368587,
@@ -1597,7 +1601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105604308,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1609,7 +1613,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815529448,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1621,7 +1625,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105609180,
         "verify_jwt": true,
-        "version": 162
+        "version": 163
       },
       {
         "created_at": 1796815519089,
@@ -1633,7 +1637,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815519089,
         "verify_jwt": true,
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1796815521734,
@@ -1645,7 +1649,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815521734,
         "verify_jwt": true,
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1787655368587,
@@ -1657,7 +1661,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105611616,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1669,7 +1673,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105614838,
         "verify_jwt": false,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -1681,7 +1685,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105618136,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787655368587,
@@ -1693,7 +1697,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105620788,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1705,7 +1709,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105623289,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1717,7 +1721,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105625844,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       }
     ],
     "enabled": true,
@@ -1764,7 +1768,7 @@
       "created_at": "2026-05-17T18:15:26.724017Z",
       "id": "bwwbeyolnnzppeuhgkcd",
       "name": "Promo_Finance_V2",
-      "organization_id": "vercel_icfg_ljrwZ7dvf5ItsrP0HGRAyo48",
+      "organization_id": "xrrhvlfxuodojrxnebjr",
       "region": "us-east-1",
       "status": "ACTIVE_HEALTHY"
     },
@@ -1847,19 +1851,7 @@
     },
     "url": "https://bwwbeyolnnzppeuhgkcd.supabase.co"
   },
-  "carried": [
-    "api.project",
-    "api.edge_functions",
-    "api.secrets_names",
-    "api.auth_config",
-    "api.postgrest_config",
-    "api.postgres_config",
-    "api.pooler_config",
-    "api.storage_config",
-    "api.network_restrictions",
-    "api.ssl_enforcement",
-    "api.branches"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -74302,9 +74294,13 @@
             {
               "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
@@ -74800,9 +74796,13 @@
             {
               "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.reservar_pix_fornecedor"
@@ -74875,9 +74875,13 @@
             {
               "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -74913,9 +74917,13 @@
             {
               "file": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.evento_inbox_ao_receber",
@@ -75537,8 +75545,13 @@
       {
         "args": "p_fornecedor_id uuid, p_chave_pix text, p_tipo_chave text, p_titular_documento text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useChavesPixFornecedor.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78024,7 +78037,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 108,
+          "code_total_files": 109,
           "cron": [],
           "db": [
             "public.cadastrar_chave_pix_fornecedor",
@@ -78486,8 +78499,13 @@
       {
         "args": "p_nome text, p_ativo boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78516,8 +78534,13 @@
       {
         "args": "p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78581,8 +78604,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78611,8 +78639,13 @@
       {
         "args": "p_resolvidos boolean, p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78641,8 +78674,13 @@
       {
         "args": "p_status text, p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78671,8 +78709,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78774,8 +78817,13 @@
       {
         "args": "p_evento_id uuid, p_destino text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78804,8 +78852,13 @@
       {
         "args": "p_evento_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/admin/useBarramento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -82133,7 +82186,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 223,
+          "code_total_files": 224,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -82955,9 +83008,13 @@
             {
               "file": "supabase/migrations/20260825200000_plano_correcoes_100_etapas_wave1.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.eventos_destino_ativar",
@@ -86347,9 +86404,13 @@
             {
               "file": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -87395,9 +87456,13 @@
             {
               "file": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -87496,8 +87561,13 @@
       {
         "args": "p_chave_id uuid, p_video_validacao_ref text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useChavesPixFornecedor.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112565,6 +112635,11 @@
         "name": "alertas_pendencia_conciliacao",
         "statements": null,
         "version": "20261214170000"
+      },
+      {
+        "name": "remove_funcoes_superadas_sem_chamador",
+        "statements": null,
+        "version": "20261214180000"
       }
     ],
     "policies": [
@@ -128069,31 +128144,6 @@
     ],
     "webhooks": []
   },
-  "errors": [
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/secrets",
-      "section": "api.secrets"
-    },
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/config/auth",
-      "section": "api.auth_config"
-    },
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/postgrest",
-      "section": "api.postgrest_config"
-    },
-    {
-      "error": "HTTP 403 em /projects/bwwbeyolnnzppeuhgkcd/config/database/pooler",
-      "section": "api.pooler_config"
-    }
-  ],
+  "errors": [],
   "format_version": 2
 }

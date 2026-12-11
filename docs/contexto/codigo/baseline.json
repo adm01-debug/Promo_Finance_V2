@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34ecd6b96bc875dbd869aa719009cbdb66460212",
+  "commit": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
   "branch": "main",
-  "data_commit": "2026-12-10T18:22:59-03:00",
+  "data_commit": "2026-12-10T20:56:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c47c4ec",
+    "data": "2026-12-10",
+    "assunto": "chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)"
+   },
+   {
+    "sha": "11b870f",
+    "data": "2026-12-10",
+    "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#892)"
+   },
    {
     "sha": "34ecd6b",
     "data": "2026-12-10",
@@ -121,31 +131,21 @@
     "sha": "78b74e2",
     "data": "2026-12-09",
     "assunto": "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)"
-   },
-   {
-    "sha": "62c829f",
-    "data": "2026-12-09",
-    "assunto": "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)"
-   },
-   {
-    "sha": "cfaef69",
-    "data": "2026-12-09",
-    "assunto": "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)"
    }
   ],
-  "arquivos_mudados_7d": 1035,
+  "arquivos_mudados_7d": 1028,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
     "mudancas": 263
    },
    {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 191
-   },
-   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 190
+   },
+   {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 189
    },
    {
     "pasta": "src/pages/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 168
+    "mudancas": 166
    },
    {
     "pasta": "src/components/tributario",
@@ -189,33 +189,33 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 56
+    "mudancas": 55
    }
   ],
   "arquivos_mais_mudados_90d": [
-   {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 26
-   },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 25
    },
    {
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 25
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/config.toml",

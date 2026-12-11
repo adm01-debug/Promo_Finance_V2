@@ -1228,3 +1228,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214150000 | [barramento_painel_rpc](migrations/20261214150000_barramento_painel_rpc.sql) | 0 |
 | 20261214160000 | [alertas_empresa_id_fallback_user_empresas](migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql) | 0 |
 | 20261214170000 | [alertas_pendencia_conciliacao](migrations/20261214170000_alertas_pendencia_conciliacao.sql) | 0 |
+| 20261214180000 | [remove_funcoes_superadas_sem_chamador](migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql) | 0 |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34ecd6b96bc875dbd869aa719009cbdb66460212` (2026-12-10T18:22:59-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c47c4ec4f7f9fd6976eb683adff87895222bc6b5` (2026-12-10T20:56:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -495,11 +495,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (26)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/expected-policies.json (19)
-- bun.lock (15)
-- package.json (14)
+- scripts/integrity/baseline/schema-counts.json (25)
+- scripts/integrity/baseline/expected-policies.json (18)
+- bun.lock (14)
+- package.json (13)
 - supabase/config.toml (12)
 - env.manifest.json (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
@@ -672,6 +672,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
+- 2026-12-10 `11b870f` chore(docs): estado real do CI e das edge functions [auto] (#892)
 - 2026-12-10 `34ecd6b` fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)
 - 2026-12-10 `cfd39e6` fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)
 - 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
@@ -685,8 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `793e7aa` chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)
 - 2026-12-09 `27e4cf5` chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)
 - 2026-12-09 `b840784` feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)
-- 2026-12-09 `399830a` chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)
-- 2026-12-09 `bef7f3b` feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

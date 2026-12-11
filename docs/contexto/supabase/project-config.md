@@ -8,12 +8,16 @@
 | schemas expostos (PostgREST) | public,graphql_public |
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
-| PITR |  |
+| PITR | não |
 | branches | 3 |
 
 ```json
 {
-  "backups_config": null,
+  "backups_config": {
+    "pitr_enabled": false,
+    "region": "us-east-1",
+    "walg_enabled": true
+  },
   "branches": [
     {
       "git_branch": "claude/fix-supabase-preview-cron-260928-1235",
@@ -84,7 +88,7 @@
     "created_at": "2026-05-17T18:15:26.724017Z",
     "id": "bwwbeyolnnzppeuhgkcd",
     "name": "Promo_Finance_V2",
-    "organization_id": "vercel_icfg_ljrwZ7dvf5ItsrP0HGRAyo48",
+    "organization_id": "xrrhvlfxuodojrxnebjr",
     "region": "us-east-1",
     "status": "ACTIVE_HEALTHY"
   },
