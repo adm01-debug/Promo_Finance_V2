@@ -1,7 +1,7 @@
 {
   "calculadora-rtc-regime-regular": {
-    "tag": "1.7.2",
-    "changelog_sha256": "78c9448c74843806c98e0c5c71a6c5b3e0ff236491a00e66ed87db05f2d471d0"
+    "tag": "1.7.3",
+    "changelog_sha256": "ca11b5c8a2495ddd89c4991490e6516c9a94a8440a6c1601178541b0747b27fe"
   },
   "calculadora-rtc-simples-nacional": {
     "tag": "1.0.2",
