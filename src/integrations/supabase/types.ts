@@ -2284,6 +2284,11 @@ export type Database = {
         Row: {
           asaas_id: string | null;
           chave_pix: string | null;
+          comprovante_guardado_em: string | null;
+          comprovante_mime: string | null;
+          comprovante_sha256: string | null;
+          comprovante_storage_path: string | null;
+          comprovante_tamanho_bytes: number | null;
           conta_pagar_id: string | null;
           created_at: string;
           descricao: string | null;
@@ -2293,6 +2298,7 @@ export type Database = {
           id: string;
           idempotency_key: string | null;
           metadata: Json | null;
+          pagamento_efetuado_evento_id: string | null;
           status: string | null;
           tipo_chave: string | null;
           transaction_receipt_url: string | null;
@@ -2304,6 +2310,11 @@ export type Database = {
         Insert: {
           asaas_id?: string | null;
           chave_pix?: string | null;
+          comprovante_guardado_em?: string | null;
+          comprovante_mime?: string | null;
+          comprovante_sha256?: string | null;
+          comprovante_storage_path?: string | null;
+          comprovante_tamanho_bytes?: number | null;
           conta_pagar_id?: string | null;
           created_at?: string;
           descricao?: string | null;
@@ -2313,6 +2324,7 @@ export type Database = {
           id?: string;
           idempotency_key?: string | null;
           metadata?: Json | null;
+          pagamento_efetuado_evento_id?: string | null;
           status?: string | null;
           tipo_chave?: string | null;
           transaction_receipt_url?: string | null;
@@ -2323,6 +2335,11 @@ export type Database = {
         Update: {
           asaas_id?: string | null;
           chave_pix?: string | null;
+          comprovante_guardado_em?: string | null;
+          comprovante_mime?: string | null;
+          comprovante_sha256?: string | null;
+          comprovante_storage_path?: string | null;
+          comprovante_tamanho_bytes?: number | null;
           conta_pagar_id?: string | null;
           created_at?: string;
           descricao?: string | null;
@@ -2332,6 +2349,7 @@ export type Database = {
           id?: string;
           idempotency_key?: string | null;
           metadata?: Json | null;
+          pagamento_efetuado_evento_id?: string | null;
           status?: string | null;
           tipo_chave?: string | null;
           transaction_receipt_url?: string | null;

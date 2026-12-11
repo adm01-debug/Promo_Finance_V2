@@ -15,6 +15,7 @@ import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { confirmarComprovantePix } from '../_shared/comprovante-transferencia.ts';
 
 const logger = createLogger('asaas-webhook');
 
@@ -196,6 +197,23 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
                   message: `Transferência alterada via Webhook: ${event}`,
                 },
               });
+            }
+
+            // RB-012: banco confirmou (DONE) → comprovante oficial + `pagamento.efetuado`.
+            // Roda também quando o status já era DONE: é o que faz o reenvio do
+            // webhook concluir um comprovante que falhou na tentativa anterior.
+            if (newStatus === 'DONE') {
+              const comprovante = await confirmarComprovantePix(
+                supabase,
+                { id: localTransfer.id },
+                { apiKey: deps.env('ASAAS_API_KEY') }
+              );
+              if (!comprovante.ok) {
+                const msg = `comprovante do pagamento ${localTransfer.id}: ${comprovante.motivo}`;
+                // Retentável volta à fila do webhook; o resto vai ao DLQ para alguém olhar.
+                if (comprovante.retentavel) throw new RetryableError(msg);
+                throw new Error(msg);
+              }
             }
           }
         }
