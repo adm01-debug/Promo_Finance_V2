@@ -163,6 +163,25 @@ export function filtrarContasPagar(
   });
 }
 
+/**
+ * RB-011 — fila de pagamento do Supply: 0 urgente em aberto, 1 diária em
+ * aberto, 2 o resto. O campo vem da view (`ordem_fila`); sem ele (antes da
+ * migration) todas valem 2 e a ordem não muda.
+ */
+export function ordemFila(conta: ContaPagarType): number {
+  const ordem = (conta as { ordem_fila?: number | null }).ordem_fila;
+  return typeof ordem === 'number' ? ordem : 2;
+}
+
+/** Ordenações escolhidas de propósito pelo usuário não são reordenadas pela fila. */
+const ORDENACOES_SEM_FILA = new Set([
+  'vencimento_desc',
+  'valor',
+  'valor_asc',
+  'fornecedor',
+  'prioridade_aprovacao',
+]);
+
 export function ordenarContasPagar(
   contas: ContaPagarType[],
   ordenacao: string,
@@ -187,7 +206,13 @@ export function ordenarContasPagar(
     return Math.ceil((dataVenc.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
   };
 
+  const usaFila = !ORDENACOES_SEM_FILA.has(ordenacao);
+
   return [...contas].sort((a, b) => {
+    if (usaFila) {
+      const porFila = ordemFila(a) - ordemFila(b);
+      if (porFila !== 0) return porFila;
+    }
     switch (ordenacao) {
       case 'prioridade_aprovacao': {
         const prioA = calcularPrioridadeAprovacao(a);
