@@ -282,5 +282,7 @@
   "regras_contabilizacao_automatica": 2,
   "relatorios_tributarios_agendados": 4,
   "frontend_error_silence_digest_log": 1,
-  "catalogos_tributarios_health_history": 1
+  "catalogos_tributarios_health_history": 1,
+  "pagamento_nao_realizado_motivos": 1,
+  "pagamentos_nao_realizados": 1
 }
