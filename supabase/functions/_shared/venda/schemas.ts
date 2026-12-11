@@ -32,6 +32,12 @@ export const VendaAprovadaSchema = z
         // Aliases do envelope `venda.aprovada` (PR #770).
         pedido_id: z.string().min(1).max(64).optional().nullable(),
         pedido_numero: z.string().max(64).optional().nullable(),
+        // Grafias que o dispatcher do Champions realmente enfileira
+        // (sales_outbox: order_id, order_number, cliente_nome, total).
+        order_id: z.string().min(1).max(64).optional().nullable(),
+        order_number: z.string().max(64).optional().nullable(),
+        cliente_nome: z.string().max(200).optional().nullable(),
+        total: z.union([z.number(), z.string()]).optional().nullable(),
         /** Cliente aninhado, como o `venda.aprovada` entrega. */
         cliente: z
           .object({
@@ -66,16 +72,21 @@ export const VendaAprovadaSchema = z
       // `path: payload.os_id` (e não `payload`) porque é esse o campo que o
       // chamador precisa mandar.
       .superRefine((p, ctx) => {
-        if (p.os_id ?? p.pedido_id) return;
+        if (p.os_id ?? p.pedido_id ?? p.order_id) return;
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['os_id'],
-          message: 'informe os_id ou pedido_id',
+          message: 'informe os_id, pedido_id ou order_id',
         });
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['pedido_id'],
-          message: 'informe os_id ou pedido_id',
+          message: 'informe os_id, pedido_id ou order_id',
+        });
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['order_id'],
+          message: 'informe os_id, pedido_id ou order_id',
         });
       }),
   })

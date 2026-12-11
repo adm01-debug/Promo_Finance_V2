@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(42);
+SELECT plan(43);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -34,11 +34,19 @@ SELECT
   gen_random_uuid() AS ev4,
   gen_random_uuid() AS ev_triagem,
   gen_random_uuid() AS ev_receb,
-  gen_random_uuid() AS solicitante;
+  gen_random_uuid() AS solicitante,
+  gen_random_uuid() AS dono,
+  gen_random_uuid() AS dono2;
 GRANT SELECT ON _fx TO anon, authenticated;
 
+-- Em producao `empresas` nao tem chave estrangeira; no cluster do replay
+-- (scripts/db/replay-migrations.sh) `empresas_user_id_fkey` aponta para
+-- auth.users. So (id, email): as colunas que existem nos dois.
+INSERT INTO auth.users (id, email)
+SELECT dono, dono::text || '@teste.invalid' FROM _fx
+ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
-SELECT empresa, gen_random_uuid(), '_t Promo Brindes', cnpj_emp FROM _fx;
+SELECT empresa, dono, '_t Promo Brindes', cnpj_emp FROM _fx;
 -- CNPJ formatado como está em produção.
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
 SELECT forn, '_t Fabrica de Canecas', '11.222.333/0001-81', empresa FROM _fx;
@@ -71,7 +79,15 @@ $fn$;
 
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply')
 RETURNS boolean LANGUAGE sql AS $fn$
-  SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), '{}'::jsonb, p_dados)
+  -- `ids` como o produtor do Supply realmente manda: o id universal da compra
+  -- (Promo_Supply_V2/supabase/migrations/
+  --  20261207010000_supply_pede_pagamento_ao_finance.sql:334). Antes ia
+  -- '{}'::jsonb, e o teste provava o caminho com um envelope que o produtor
+  -- nunca produz.
+  SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(),
+    CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb
+         ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END,
+    p_dados)
 $fn$;
 
 -- ---------------------------------------------------------------------------
@@ -106,6 +122,11 @@ SELECT is((SELECT c.metadata ->> 'solicitante_supply_id' FROM public.contas_paga
 SELECT is((SELECT p.parcela_chave FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc1 AND p.parcela = 2),
   (SELECT oc1::text || ':2' FROM _fx), 'chave da parcela do Supply (<oc>:<n>)');
 SELECT ok((SELECT processado_em IS NOT NULL FROM public.evento_inbox, _fx WHERE evento_id = ev1), 'evento marcado como processado');
+-- O id universal do envelope fica gravado: junto com os testes 2 a 4 (que
+-- acham a conta pelo mesmo valor em metadata), isto prende produtor e
+-- processador no mesmo id.
+SELECT is((SELECT i.ids ->> 'supply_pedido_compra_id' FROM public.evento_inbox i, _fx WHERE i.evento_id = ev1),
+  (SELECT oc1::text FROM _fx), 'ids do envelope guardados com o id universal da compra');
 SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'conta_pagar.criada' AND o.ids ->> 'supply_pedido_compra_id' = oc1::text),
   2, 'gancho do RB-024: conta_pagar.criada por parcela na outbox');
 
@@ -192,7 +213,10 @@ SELECT matches((SELECT erro FROM public.evento_inbox_erros, _fx WHERE evento_id 
 -- já libera a parcela do liso na criação.
 SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3)), 'promo_supply'),
   'recebimento.conferido chega antes da conta existir') FROM _fx;
-INSERT INTO public.empresas (user_id, razao_social, cnpj) VALUES (gen_random_uuid(), '_t Promo 2', '00999888000177');
+INSERT INTO auth.users (id, email)
+SELECT dono2, dono2::text || '@teste.invalid' FROM _fx ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.empresas (user_id, razao_social, cnpj)
+SELECT dono2, '_t Promo 2', '00999888000177' FROM _fx;
 SELECT ok(public.reprocessar_evento_recebido(ev3), 'reprocessa depois do cadastro') FROM _fx;
 SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc3),
   'liberada', 'liso nasce liberado: o recebimento conferido já tinha chegado');
