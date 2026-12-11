@@ -39,19 +39,11 @@ CREATE SCHEMA IF NOT EXISTS private;
 ALTER TABLE public.anexos_financeiros
   ADD COLUMN IF NOT EXISTS finalidade text NOT NULL DEFAULT 'documento';
 
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint
-     WHERE conname = 'chk_anexos_financeiros_finalidade'
-       AND conrelid = 'public.anexos_financeiros'::regclass
-  ) THEN
-    ALTER TABLE public.anexos_financeiros
-      ADD CONSTRAINT chk_anexos_financeiros_finalidade
-      CHECK (finalidade IN ('documento', 'comprovante_pagamento'));
-  END IF;
-END
-$$;
+ALTER TABLE public.anexos_financeiros
+  DROP CONSTRAINT IF EXISTS chk_anexos_financeiros_finalidade;
+ALTER TABLE public.anexos_financeiros
+  ADD CONSTRAINT chk_anexos_financeiros_finalidade
+  CHECK (finalidade IN ('documento', 'comprovante_pagamento'));
 
 COMMENT ON COLUMN public.anexos_financeiros.finalidade IS
   'RB-011: documento (padrão) ou comprovante_pagamento. Só o servidor (upload-anexo, service_role) grava comprovante_pagamento.';
