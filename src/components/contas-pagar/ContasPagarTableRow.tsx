@@ -41,7 +41,12 @@ import { supabase } from '@/integrations/supabase/client';
 import { DuplicateButton } from '@/components/common/DuplicateButton';
 import { toast } from 'sonner';
 import type { ContasPagarTableRowProps } from './ContasPagarTableRow.types';
-import { statusConfig, tipoCobrancaIcons } from './ContasPagarTableRow.helpers';
+import {
+  ROTULO_NAO_REALIZADO,
+  filaDaConta,
+  statusConfig,
+  tipoCobrancaIcons,
+} from './ContasPagarTableRow.helpers';
 
 export const ContasPagarTableRow = memo(
   ({
@@ -66,6 +71,7 @@ export const ContasPagarTableRow = memo(
     const TipoIcon = tipoCobrancaIcons[conta.tipo_cobranca as TipoCobranca] || Banknote;
     // data_vencimento e date-only: passar a string direto para o helper (parse local)
     const overdueDays = calculateOverdueDays(conta.data_vencimento);
+    const fila = filaDaConta(conta);
 
     const Content = (
       <>
@@ -133,6 +139,27 @@ export const ContasPagarTableRow = memo(
                 >
                   <Tag className="h-2 w-2 mr-1" />
                   {conta.categoria}
+                </Badge>
+              )}
+              {fila.ordem === 0 && (
+                <Badge className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md bg-destructive/10 text-destructive border-destructive/30 tracking-wider">
+                  Urgente
+                </Badge>
+              )}
+              {fila.ordem === 1 && (
+                <Badge
+                  variant="outline"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md tracking-wider"
+                >
+                  Fila diária
+                </Badge>
+              )}
+              {fila.naoRealizado && (
+                <Badge
+                  variant="outline"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-destructive/40 text-destructive tracking-wider"
+                >
+                  Não realizado: {ROTULO_NAO_REALIZADO[fila.naoRealizado] ?? fila.naoRealizado}
                 </Badge>
               )}
               {conta.numero_documento && (

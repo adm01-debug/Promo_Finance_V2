@@ -421,6 +421,35 @@ describe('useContasPagarPaginated', () => {
     expect(result.current.data?.totalPages).toBe(3); // ceil(101/50)
   });
 
+  it('RB-011: lista urgente → diária → resto (ordem_fila) e depois vencimento', async () => {
+    nextResponses.push({ count: 1, data: null, error: null });
+    nextResponses.push({ data: [{ id: 'x' }], error: null });
+
+    const { result } = renderHook(() => useContasPagarPaginated({ page: 1, pageSize: 10 }), {
+      wrapper: wrapper(),
+    });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const dataCall = calls.filter((c) => c.table === 'vw_contas_pagar_painel')[0];
+    expect(dataCall.orders.map((o) => o.column)).toEqual(['ordem_fila', 'data_vencimento']);
+  });
+
+  it('RB-011: sem a coluna ordem_fila (antes da migration) volta à ordem de vencimento', async () => {
+    nextResponses.push({ count: 1, data: null, error: null });
+    nextResponses.push({ data: null, error: { code: '42703', message: 'column ordem_fila' } });
+    nextResponses.push({ data: [{ id: 'x' }], error: null });
+
+    const { result } = renderHook(() => useContasPagarPaginated({ page: 1, pageSize: 10 }), {
+      wrapper: wrapper(),
+    });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const dados = calls.filter((c) => c.table === 'vw_contas_pagar_painel');
+    expect(dados).toHaveLength(2);
+    expect(dados[1].orders.map((o) => o.column)).toEqual(['data_vencimento']);
+    expect(result.current.data?.data).toEqual([{ id: 'x' }]);
+  });
+
   it('usa fornecedor_nome no filtro de busca', async () => {
     nextResponses.push({ count: 0, data: null, error: null });
     nextResponses.push({ data: [], error: null });

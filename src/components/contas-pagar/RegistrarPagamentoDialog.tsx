@@ -29,6 +29,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -47,6 +48,7 @@ import type {
 } from './RegistrarPagamentoDialog.types';
 import {
   MSG_ALCADA_NAO_LIDA,
+  MSG_FALTA_COMPROVANTE,
   MSG_REQUER_APROVACAO,
   pagamentoSchema,
   tiposPagamento,
@@ -138,8 +140,13 @@ export function RegistrarPagamentoDialog({
     },
   });
 
+  // RB-011: pagamento manual só fecha com comprovante. O banco recusa sem ele;
+  // aqui o arquivo sobe antes (edge upload-anexo, que confere os magic bytes).
+  const [comprovante, setComprovante] = useState<File | null>(null);
+
   useEffect(() => {
     if (conta && open) {
+      setComprovante(null);
       const saldo = conta.valor - (conta.valor_pago || 0);
       form.reset({
         valor_pago: tipoPagamento === 'total' ? saldo : 0,
@@ -157,6 +164,17 @@ export function RegistrarPagamentoDialog({
       if (aprovacaoBloqueada) {
         throw new Error(alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO);
       }
+
+      if (!comprovante) throw new Error(MSG_FALTA_COMPROVANTE);
+      const envio = new FormData();
+      envio.append('arquivo', comprovante);
+      envio.append('entidade_tipo', 'contas_pagar');
+      envio.append('entidade_id', conta.id);
+      envio.append('finalidade', 'comprovante_pagamento');
+      const { error: erroComprovante } = await supabase.functions.invoke('upload-anexo', {
+        body: envio,
+      });
+      if (erroComprovante) throw erroComprovante;
 
       // O pagamento entra pelo caixa como movimentação vinculada: o banco deriva
       // valor_pago, data e status (mesma fonte da conciliação manual). Gravar
@@ -218,6 +236,15 @@ export function RegistrarPagamentoDialog({
       toast({
         title: alcadaNaoResolvida ? 'Alçada não verificada' : 'Aprovação necessária',
         description: alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (!comprovante) {
+      toast({
+        title: 'Comprovante obrigatório',
+        description: MSG_FALTA_COMPROVANTE,
         variant: 'destructive',
       });
       return;
@@ -395,6 +422,20 @@ export function RegistrarPagamentoDialog({
                 </FormItem>
               )}
             />
+
+            {/* Comprovante (RB-011): sem ele o pagamento manual não fecha */}
+            <div className="space-y-2">
+              <Label htmlFor="comprovante-pagamento">Comprovante do pagamento *</Label>
+              <Input
+                id="comprovante-pagamento"
+                type="file"
+                accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+                onChange={(e) => setComprovante(e.target.files?.[0] ?? null)}
+              />
+              <p className="text-xs text-muted-foreground">
+                PDF ou imagem do comprovante. Cada pagamento, inclusive parcial, tem o seu.
+              </p>
+            </div>
 
             {/* Actions */}
             <div className="flex justify-end gap-3 pt-4 border-t">

@@ -137,37 +137,47 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
         // KPIs/contadores de pendências.
         .is('deleted_at', null);
 
-      let dataQuery = supabase
-        .from('vw_contas_pagar_painel')
-        .select('*')
-        .order('data_vencimento', { ascending: true })
-        .range(from, to);
+      // RB-011: fila urgente × diária. `ordem_fila` (0 urgente em aberto, 1
+      // diária em aberto, 2 o resto) vem da view; antes da migration a coluna
+      // não existe (42703) e a lista cai na ordem de vencimento de sempre.
+      const montarDados = (comFila: boolean) => {
+        let q = supabase.from('vw_contas_pagar_painel').select('*');
+        if (comFila) q = q.order('ordem_fila', { ascending: true });
+        q = q.order('data_vencimento', { ascending: true }).range(from, to);
+
+        if (search) {
+          const termo = padraoIlikeContem(search);
+          q = q.or(`fornecedor_nome.ilike.${termo},descricao.ilike.${termo}`);
+        }
+        if (status && status !== 'all') q = q.eq('status', status as StatusPagamento);
+        if (centroCustoId && centroCustoId !== 'all') q = q.eq('centro_custo_id', centroCustoId);
+        if (empresaId && empresaId !== 'all') q = q.eq('empresa_id', empresaId);
+        if (contaBancariaId && contaBancariaId !== 'all') {
+          q = q.eq('conta_bancaria_id', contaBancariaId);
+        }
+        return q;
+      };
 
       if (search) {
         const termo = padraoIlikeContem(search);
-        const searchFilter = `fornecedor_nome.ilike.${termo},descricao.ilike.${termo}`;
-        countQuery = countQuery.or(searchFilter);
-        dataQuery = dataQuery.or(searchFilter);
+        countQuery = countQuery.or(`fornecedor_nome.ilike.${termo},descricao.ilike.${termo}`);
       }
       if (status && status !== 'all') {
-        const validStatus = status as StatusPagamento;
-        countQuery = countQuery.eq('status', validStatus);
-        dataQuery = dataQuery.eq('status', validStatus);
+        countQuery = countQuery.eq('status', status as StatusPagamento);
       }
       if (centroCustoId && centroCustoId !== 'all') {
         countQuery = countQuery.eq('centro_custo_id', centroCustoId);
-        dataQuery = dataQuery.eq('centro_custo_id', centroCustoId);
       }
       if (empresaId && empresaId !== 'all') {
         countQuery = countQuery.eq('empresa_id', empresaId);
-        dataQuery = dataQuery.eq('empresa_id', empresaId);
       }
       if (contaBancariaId && contaBancariaId !== 'all') {
         countQuery = countQuery.eq('conta_bancaria_id', contaBancariaId);
-        dataQuery = dataQuery.eq('conta_bancaria_id', contaBancariaId);
       }
 
-      const [countResult, dataResult] = await Promise.all([countQuery, dataQuery]);
+      const [countResult, dataComFila] = await Promise.all([countQuery, montarDados(true)]);
+      const dataResult =
+        dataComFila.error?.code === '42703' ? await montarDados(false) : dataComFila;
 
       if (countResult.error) throw countResult.error;
       if (dataResult.error) throw dataResult.error;

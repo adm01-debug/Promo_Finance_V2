@@ -10,7 +10,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const mocks = vi.hoisted(() => ({
   toastPaymentSuccess: vi.fn(),
   rpc: vi.fn(),
+  invoke: vi.fn(() => Promise.resolve({ error: null })),
+  toast: vi.fn(),
 }));
+
+vi.mock('@/hooks/use-toast', () => ({ toast: mocks.toast }));
 
 vi.mock('@/hooks/useAprovacoes', () => ({
   useConfiguracaoAprovacao: () => ({ data: null }),
@@ -19,6 +23,7 @@ vi.mock('@/hooks/useAprovacoes', () => ({
 vi.mock('@/hooks/useFinancialData', () => ({ useContasBancarias: () => ({ data: [] }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    functions: { invoke: (...args: unknown[]) => mocks.invoke(...(args as [])) },
     rpc: (...args: unknown[]) => {
       mocks.rpc(...args);
       return Promise.resolve({ error: null });
@@ -54,13 +59,42 @@ describe('RegistrarPagamentoDialog — toast com link (N-077)', () => {
       </Wrapper>
     );
 
+    // RB-011: pagamento manual só fecha com comprovante.
+    fireEvent.change(document.querySelector('#comprovante-pagamento') as HTMLInputElement, {
+      target: { files: [new File(['%PDF-1.4'], 'comprovante.pdf', { type: 'application/pdf' })] },
+    });
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
     await waitFor(() => expect(mocks.toastPaymentSuccess).toHaveBeenCalled());
+    const [funcao, opcoes] = mocks.invoke.mock.calls[0] as unknown as [string, { body: FormData }];
+    expect(funcao).toBe('upload-anexo');
+    expect(opcoes.body.get('finalidade')).toBe('comprovante_pagamento');
+    expect(opcoes.body.get('entidade_id')).toBe('cp-42');
     expect(mocks.rpc).toHaveBeenCalledWith('registrar_pagamento_titulo', expect.any(Object));
     expect(mocks.toastPaymentSuccess).toHaveBeenCalledWith(expect.any(String), {
       label: 'Ver conta',
       to: '/contas-pagar?highlight=cp-42',
     });
+  });
+
+  it('sem comprovante não registra: nem sobe arquivo nem chama o banco', async () => {
+    mocks.rpc.mockClear();
+    mocks.invoke.mockClear();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={qc}>
+        <RegistrarPagamentoDialog conta={conta} open onOpenChange={() => {}} empresaId="e1" />
+      </QueryClientProvider>
+    );
+
+    fireEvent.submit(document.querySelector('form') as HTMLFormElement);
+
+    await waitFor(() =>
+      expect(mocks.toast).toHaveBeenCalledWith(
+        expect.objectContaining({ title: 'Comprovante obrigatório', variant: 'destructive' })
+      )
+    );
+    expect(mocks.invoke).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });

@@ -96,6 +96,10 @@ export const contasPagarPainelRowSchema = z
     fornecedor_nome_display: nStr,
     centro_custo_nome: nStr,
     conta_bancaria_nome: nStr,
+    // RB-011 (colunas no fim da view; ausentes até a migration ser aplicada)
+    prioridade_pagamento: nStr,
+    ordem_fila: nNum,
+    nao_realizado_motivo: nStr,
   })
   .passthrough();
 

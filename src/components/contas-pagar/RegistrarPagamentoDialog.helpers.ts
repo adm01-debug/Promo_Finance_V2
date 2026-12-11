@@ -19,3 +19,5 @@ export const MSG_ALCADA_NAO_LIDA =
 
 /** Valor acima da faixa configurada e sem aprovação vigente. */
 export const MSG_REQUER_APROVACAO = 'Este pagamento requer aprovação antes de ser efetuado.';
+export const MSG_FALTA_COMPROVANTE =
+  'Pagamento manual só fecha com comprovante: anexe o PDF ou a imagem do comprovante.';
