@@ -1759,13 +1759,18 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 10`] 
     fields: [
       {
         code: "custom",
-        message: "informe os_id ou pedido_id",
+        message: "informe os_id, pedido_id ou order_id",
         path: "payload.os_id",
       },
       {
         code: "custom",
-        message: "informe os_id ou pedido_id",
+        message: "informe os_id, pedido_id ou order_id",
         path: "payload.pedido_id",
+      },
+      {
+        code: "custom",
+        message: "informe os_id, pedido_id ou order_id",
+        path: "payload.order_id",
       },
     ],
     message: "Payload invalido",
