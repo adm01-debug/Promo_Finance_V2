@@ -473,6 +473,30 @@ jobs:
             echo "✅ reservar_pix_fornecedor com gate de parcela liberada."
           fi
 
+      - name: Guarda — has_any_role nunca volta a decidir sem is_active (E030, pgTAP)
+        # Papel revogado valendo no sistema que paga PIX é o furo de acesso de
+        # maior dano do ecossistema. A correção já está em produção
+        # (20261204090000_has_role_filtra_validade.sql), mas a PR #772 recria
+        # funções de aprovação com CREATE OR REPLACE: sem esta guarda no
+        # caminho, ela desfaz a correção em silêncio e o pipeline fica verde.
+        #
+        # Teste estático e BLOQUEANTE: lê pg_get_functiondef, não escreve nada
+        # e não depende de migration desta PR ter sido aplicada — a definição
+        # que ele cobre já está viva. Qualquer "not ok" aqui é regressão real.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/has_any_role_is_active.test.sql 2>&1 | tee has_any_role.tap
+          if grep -q "not ok" has_any_role.tap; then
+            echo "::error::has_any_role ou has_role voltaram a decidir sem is_active/expires_at — papel revogado passa a valer."
+            grep "not ok" has_any_role.tap
+            exit 1
+          fi
+          echo "✅ has_any_role e has_role exigem is_active e expires_at."
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou
