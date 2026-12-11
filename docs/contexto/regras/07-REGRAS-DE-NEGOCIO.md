@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc3044196f` · branch `main` · 2026-12-11 11:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5179bffe8` · branch `main` · 2026-12-11 12:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
 | `feedback_conciliacao_ia` | `created_at` | default now() |
-| … +2662 linhas — lista completa em `context.json` | | |
+| … +2666 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -6751,7 +6751,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728214221_0cb29975-9b45-43c5-9853-d4ed66f527ad.sql` |
 | `asaas` | `supabase/migrations/20260728214657_9ced93f8-4a12-458a-9a86-fc4359b6c16c.sql` |
 | `asaas` | `supabase/migrations/20260728214750_22fdf05d-a28b-40eb-bd2f-ea165020d0ed.sql` |
-| … +46 linhas — lista completa em `context.json` | |
+| … +47 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

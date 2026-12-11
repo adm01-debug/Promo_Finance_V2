@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc3044196f824f8540cc69c0d8fb0b0b7c199878` (2026-12-11T08:16:26-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5179bffe84a1631fef2169b807abfdb74238839` (2026-12-11T09:12:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3123), SQL (1314), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3123), SQL (1316), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5047 |
+| arquivos_total | 5049 |
 | arquivos_codigo | 3267 |
 | linhas_codigo | 567000 |
 | rotas | 134 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1091 |
 | hooks | 343 |
 | edge_functions | 123 |
-| tabelas | 338 |
-| migrations | 1226 |
+| tabelas | 339 |
+| migrations | 1227 |
 | cron_jobs | 36 |
-| testes | 923 |
+| testes | 924 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 245 |
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `c5179bf` fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)
 - 2026-12-11 `fc30441` fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)
 - 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
 - 2026-12-10 `97491bc` fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `5f739ca` fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)
 - 2026-12-10 `a4bdc9f` feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)
 - 2026-12-10 `2200f3d` fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)
-- 2026-12-10 `2ab10cc` docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 923,
+ "total": 924,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
@@ -8507,6 +8507,7 @@
  "sql": [
   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
+  "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
   "supabase/tests/sql/infra.test.sql",
   "supabase/tests/sql/integrity_cycle.test.sql",
