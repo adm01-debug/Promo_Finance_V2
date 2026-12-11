@@ -115,9 +115,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   }
 
   const { correlation_key, payload } = validation.data;
-  // Aceita as duas grafias do envelope (`os_id` e `pedido_id`).
-  const idPedido: string = payload.os_id ?? payload.pedido_id ?? '';
-  const numeroPedido = payload.os_number ?? payload.pedido_numero ?? null;
+  // Aceita as tres grafias do envelope (`os_id`, `pedido_id` e o `order_id`
+  // que o dispatcher do Champions enfileira).
+  const idPedido: string = payload.os_id ?? payload.pedido_id ?? payload.order_id ?? '';
+  const numeroPedido = payload.os_number ?? payload.pedido_numero ?? payload.order_number ?? null;
   const referencia = chaveIdempotencia(idPedido, validation.data.event);
   const admin = deps.supabase();
   const valor = valorDoTitulo(payload);
@@ -197,7 +198,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       status: 'pendente',
       cliente_id: clienteId,
       empresa_id: empresaId,
-      cliente_nome: payload.cliente?.nome ?? payload.empresa ?? null,
+      cliente_nome: payload.cliente?.nome ?? payload.empresa ?? payload.cliente_nome ?? null,
       numero_documento: numeroPedido,
       referencia_externa: referencia,
       origem: 'promo_champions',

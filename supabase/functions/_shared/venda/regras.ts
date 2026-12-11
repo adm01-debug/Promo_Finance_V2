@@ -21,6 +21,8 @@ export function converterValor(bruto: unknown): number | null {
 export function valorDoTitulo(payload: {
   valor_liquido?: unknown;
   valor_total?: unknown;
+  /** `total`: grafia do dispatcher do Champions (sales_outbox). */
+  total?: unknown;
   quantidade?: unknown;
   valor_unitario?: unknown;
 }): number {
@@ -29,6 +31,9 @@ export function valorDoTitulo(payload: {
 
   const total = converterValor(payload.valor_total);
   if (total !== null && total > 0) return total;
+
+  const totalChampions = converterValor(payload.total);
+  if (totalChampions !== null && totalChampions > 0) return totalChampions;
 
   const qtd = Number(payload.quantidade ?? 0);
   const unitario = converterValor(payload.valor_unitario);
