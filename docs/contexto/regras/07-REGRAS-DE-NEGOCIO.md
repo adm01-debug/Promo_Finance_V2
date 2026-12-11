@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f4ab947775` · branch `main` · 2026-12-11 01:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `97491bc999` · branch `main` · 2026-12-11 03:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2372,9 +2372,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **VendaAprovadaSchema** (`supabase/functions/_shared/venda/schemas.ts`, z.object):
   ```ts
-  { // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), /** Cliente aninhado, como o `venda.aprovada` …
+  { // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), // Grafias que o dispatcher do Champions real …
   ```
-  - Regras cruzadas (refine): “informe os_id ou pedido_id”
+  - Regras cruzadas (refine): “informe os_id, pedido_id ou order_id”
 - **BodySchema** (`supabase/functions/aceitar-convite/index.ts`, z.object):
   ```ts
   { token: z .string() .trim() .regex(/^[a-f0-9]{64}$/, 'Token inválido'), }
@@ -4521,10 +4521,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (bruto === null || bruto === undefined || bruto === '') return null; const n = typeof bruto === 'number' ? bruto : Number(String(bruto).replace(',', '.')); if (!Number.isFinite(n) || n < 0) return null; return Math.round(n * 100) / 100;
   ```
-- **valorDoTitulo(payload: { valor_liquido?: unknown; valor_total?: unknown; quantidade?: unknown; valor_unitario?: unknown; })** — `supabase/functions/_shared/venda/regras.ts`
-  ```
-  const liquido = converterValor(payload.valor_liquido); if (liquido !== null && liquido > 0) return liquido; const total = converterValor(payload.valor_total); if (total !== null && total > 0) return total; const qtd = Number(payload.quantidade ?? 0); const unitario = converterValor(payload.valor_unitario); if (Number.isFinite(qtd) && qtd > 0 && unitario !== null) { return Math.round(qtd * unitario * 100) / 100; } return 0;
-  ```
 - **gerarAnaliseFallback(dados: DadosFluxo)** — `supabase/functions/analise-fluxo-ia/index.ts`
   ```
   const insights: Insight[] = []; const acoes: string[] = []; let score = 70; // Análise de cobertura if (dados.dias_cobertura < 7) { insights.push({ tipo: 'alerta', titulo: 'Cobertura de Caixa Crítica', descricao: `Apenas ${dados.dias_cobertura} dias de cobertura. Risco alto de ruptura de caixa.`, impacto: 'Pode comprometer operações essenciais', prioridade: 'alta', }); acoes.push('Antecipar recebíveis com desconto ou negociar linha de crédito emergencial'); score -= 25; } else if (dados.dias_cob …
@@ -5286,7 +5282,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CSRF_PISO_PAGAMENTO` | `215.05` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `IRRF_PISO_RECOLHIMENTO` | `10` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `INSS_RETENCAO_CESSAO` | `0.11` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +187 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

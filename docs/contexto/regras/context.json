@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f4ab947775d290105251a1260ff20834610582e8",
+  "sha": "97491bc999f49d9b7eeed1925f25650afa332cf7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 01:33 UTC",
-  "files_total": 5080,
-  "code_files": 4581,
-  "code_lines": 656246
+  "generated_at": "2026-12-11 03:14 UTC",
+  "files_total": 5081,
+  "code_files": 4582,
+  "code_lines": 656353
  },
  "version": "1.3.2",
- "facts_hash": "769ca83f7998c32f",
+ "facts_hash": "e8ea3ea4311e969b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1685,
+   ".ts": 1686,
    ".tsx": 1436,
    ".sql": 1314,
    ".mjs": 84,
@@ -81873,8 +81873,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 381,
-   "lines": 74034,
+   "files": 382,
+   "lines": 74141,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -89277,9 +89277,9 @@
     "file": "supabase/functions/_shared/venda/schemas.ts",
     "name": "VendaAprovadaSchema",
     "kind": "object",
-    "body": "{ // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), /** Cliente aninhado, como o `venda.aprovada` …",
+    "body": "{ // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), // Grafias que o dispatcher do Champions real …",
     "refines": [
-     "informe os_id ou pedido_id"
+     "informe os_id, pedido_id ou order_id"
     ],
     "chain": []
    },
@@ -119089,6 +119089,11 @@
     "value": "20"
    },
    {
+    "file": "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste-suficientemente-longo-123456'"
+   },
+   {
     "file": "supabase/functions/receber-venda-aprovada/index.ts",
     "name": "MAX_BODY_BYTES",
     "value": "64"
@@ -138703,12 +138708,6 @@
     "name": "converterValor",
     "params": "bruto: unknown",
     "body": "if (bruto === null || bruto === undefined || bruto === '') return null; const n = typeof bruto === 'number' ? bruto : Number(String(bruto).replace(',', '.')); if (!Number.isFinite(n) || n < 0) return null; return Math.round(n * 100) / 100;"
-   },
-   {
-    "file": "supabase/functions/_shared/venda/regras.ts",
-    "name": "valorDoTitulo",
-    "params": "payload: { valor_liquido?: unknown; valor_total?: unknown; quantidade?: unknown; valor_unitario?: unknown; }",
-    "body": "const liquido = converterValor(payload.valor_liquido); if (liquido !== null && liquido > 0) return liquido; const total = converterValor(payload.valor_total); if (total !== null && total > 0) return total; const qtd = Number(payload.quantidade ?? 0); const unitario = converterValor(payload.valor_unitario); if (Number.isFinite(qtd) && qtd > 0 && unitario !== null) { return Math.round(qtd * unitario * 100) / 100; } return 0;"
    },
    {
     "file": "supabase/functions/analise-fluxo-ia/index.ts",
@@ -291129,7 +291128,7 @@
   },
   "supabase/functions/_shared/venda/regras.ts": {
    "path": "supabase/functions/_shared/venda/regras.ts",
-   "lines": 83,
+   "lines": 88,
    "exports": [
     "function converterValor",
     "function valorDoTitulo",
@@ -291147,11 +291146,6 @@
      "name": "converterValor",
      "params": "bruto: unknown",
      "body": "if (bruto === null || bruto === undefined || bruto === '') return null; const n = typeof bruto === 'number' ? bruto : Number(String(bruto).replace(',', '.')); if (!Number.isFinite(n) || n < 0) return null; return Math.round(n * 100) / 100;"
-    },
-    {
-     "name": "valorDoTitulo",
-     "params": "payload: { valor_liquido?: unknown; valor_total?: unknown; quantidade?: unknown; valor_unitario?: unknown; }",
-     "body": "const liquido = converterValor(payload.valor_liquido); if (liquido !== null && liquido > 0) return liquido; const total = converterValor(payload.valor_total); if (total !== null && total > 0) return total; const qtd = Number(payload.quantidade ?? 0); const unitario = converterValor(payload.valor_unitario); if (Number.isFinite(qtd) && qtd > 0 && unitario !== null) { return Math.round(qtd * unitario * 100) / 100; } return 0;"
     }
    ]
   },
@@ -291165,7 +291159,7 @@
   },
   "supabase/functions/_shared/venda/schemas.ts": {
    "path": "supabase/functions/_shared/venda/schemas.ts",
-   "lines": 85,
+   "lines": 96,
    "exports": [
     "const VendaAprovadaSchema",
     "type VendaAprovada"
@@ -291181,9 +291175,9 @@
     {
      "name": "VendaAprovadaSchema",
      "kind": "object",
-     "body": "{ // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), /** Cliente aninhado, como o `venda.aprovada` …",
+     "body": "{ // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado` // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas // descrevem o mesmo fato de negócio e são aceitas. event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]), correlation_key: z.string().min(1).max(128), payload: z .object({ /** Id do item do pedido no Champions; é a chave de idempotência. */ os_id: z.string().min(1).max(64).optional().nullable(), /** Número do pedido no Champions (ordem legível). */ os_number: z.string().min(1).max(64).optional().nullable(), // Aliases do envelope `venda.aprovada` (PR #770). pedido_id: z.string().min(1).max(64).optional().nullable(), pedido_numero: z.string().max(64).optional().nullable(), // Grafias que o dispatcher do Champions real …",
      "refines": [
-      "informe os_id ou pedido_id"
+      "informe os_id, pedido_id ou order_id"
      ],
      "chain": []
     }
@@ -299968,9 +299962,20 @@
     }
    ]
   },
+  "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts": {
+   "path": "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
+   "lines": 90,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste-suficientemente-longo-123456'"
+    }
+   ],
+   "doc": "O dispatcher do Champions enfileira o payload com as grafias `order_id`, `order_number`, `cliente_nome` e `total` — ver o trigger Promo_Champions_V2.1/supabase/migrations/20261211120000_sales_outbox_para_finance.sql. Antes desta correção o envelope real voltava 422 (\"informe os_id ou pedido_id\") e n …"
+  },
   "supabase/functions/receber-venda-aprovada/index.ts": {
    "path": "supabase/functions/receber-venda-aprovada/index.ts",
-   "lines": 276,
+   "lines": 277,
    "exports": [
     "function createHandler",
     "const handler"
@@ -309982,10 +309987,23 @@
   }
  },
  "git": {
-  "sha": "f4ab947775d290105251a1260ff20834610582e8",
+  "sha": "97491bc999f49d9b7eeed1925f25650afa332cf7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "97491bc",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)",
+    "files": [
+     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
+     "supabase/functions/_shared/venda/regras.ts",
+     "supabase/functions/_shared/venda/schemas.ts",
+     "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
+     "supabase/functions/receber-venda-aprovada/index.ts"
+    ]
+   },
    {
     "sha": "f4ab947",
     "date": "2026-12-10",
@@ -310472,42 +310490,11 @@
      "supabase/functions/webauthn-registro/schema.ts",
      "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
     ]
-   },
-   {
-    "sha": "a0511fd",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)",
-    "files": [
-     "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
-     "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
-     "src/components/admin/telemetry/RpcMetricsPanel.tsx",
-     "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
-     "src/hooks/useObservabilidadeBanco.ts",
-     "src/lib/__tests__/observabilidade-banco.test.ts",
-     "src/lib/observabilidade-banco.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/observabilidade-banco/index.test.ts",
-     "supabase/functions/observabilidade-banco/index.ts",
-     "supabase/functions/observabilidade-banco/schema.ts",
-     "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "supabase/config.toml",
-    3
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
     3
    ],
    [
@@ -310559,6 +310546,14 @@
     2
    ],
    [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    2
+   ],
+   [
     "bun.lock",
     2
    ],
@@ -310575,7 +310570,7 @@
     2
    ],
    [
-    "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
     1
    ]
   ]

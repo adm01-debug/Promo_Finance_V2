@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f4ab947775d290105251a1260ff20834610582e8",
+  "commit": "97491bc999f49d9b7eeed1925f25650afa332cf7",
   "branch": "main",
-  "data_commit": "2026-12-10T22:08:26-03:00",
+  "data_commit": "2026-12-10T23:49:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "97491bc",
+    "data": "2026-12-10",
+    "assunto": "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)"
+   },
    {
     "sha": "f4ab947",
     "data": "2026-12-10",
@@ -126,22 +131,17 @@
     "sha": "b001faa",
     "data": "2026-12-09",
     "assunto": "feat: histórico de sessões de conciliação com detalhe e desfazer (#859)"
-   },
-   {
-    "sha": "9541d9f",
-    "data": "2026-12-09",
-    "assunto": "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)"
    }
   ],
-  "arquivos_mudados_7d": 1026,
+  "arquivos_mudados_7d": 1027,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 263
+    "mudancas": 262
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 190
+    "mudancas": 193
    },
    {
     "pasta": "src/components/contabilidade",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 170
+    "mudancas": 167
    },
    {
     "pasta": "src/components/ui",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "env.manifest.json",
@@ -282,19 +282,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5046,
-  "arquivos_codigo": 3266,
-  "linhas_codigo": 566894,
+  "arquivos_total": 5047,
+  "arquivos_codigo": 3267,
+  "linhas_codigo": 567000,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 338,
   "migrations": 1226,
   "cron_jobs": 36,
-  "testes": 922,
+  "testes": 923,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 245
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 381,
-   "linhas": 73653
+   "arquivos": 382,
+   "linhas": 73759
   },
   "supabase/tests": {
    "arquivos": 2,

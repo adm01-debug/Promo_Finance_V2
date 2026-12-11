@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3122)",
+   "TypeScript (3123)",
    "SQL (1314)",
    "Markdown (245)",
    "JSON (102)",
@@ -1695,6 +1695,10 @@
     "arquivos": 2
    },
    {
+    "host": "fake.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "hom.nfe.fazenda.gov.br",
     "arquivos": 2
    },
@@ -1888,10 +1892,6 @@
    },
    {
     "host": "existing.png",
-    "arquivos": 1
-   },
-   {
-    "host": "fake.supabase.co",
     "arquivos": 1
    },
    {

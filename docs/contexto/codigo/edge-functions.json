@@ -3797,7 +3797,7 @@
    "nome": "receber-venda-aprovada",
    "entrada": "supabase/functions/receber-venda-aprovada/index.ts",
    "arquivos": 2,
-   "linhas": 283,
+   "linhas": 284,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3828,7 +3828,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "relatorio-diario-anomalias",

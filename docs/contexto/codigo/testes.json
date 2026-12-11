@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 922,
+ "total": 923,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 826
+  "unit": 827
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 142
+   "arquivos": 143
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8112,6 +8112,16 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/receber-venda-aprovada/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/receber-venda-aprovada/reenvio_test.ts",
    "tipo": "unit",
    "linhas": 105,
@@ -9253,7 +9263,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 19,
+  "supabase/functions/_shared/testing/contract-harness.ts": 20,
   "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
   "supabase/functions/_shared/validation.ts": 8,
@@ -9312,7 +9322,7 @@
   "supabase/functions/open-finance/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
-  "supabase/functions/receber-venda-aprovada/index.ts": 1,
+  "supabase/functions/receber-venda-aprovada/index.ts": 2,
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": 1,
   "supabase/functions/scim-server/index.ts": 1,
   "supabase/functions/sefaz-dfe-dispatcher/policy.ts": 1,
