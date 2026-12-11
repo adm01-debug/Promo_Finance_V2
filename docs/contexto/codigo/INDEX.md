@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97491bc999f49d9b7eeed1925f25650afa332cf7` (2026-12-10T23:49:13-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578` (2026-12-11T03:17:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -500,8 +500,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (18)
 - bun.lock (13)
 - package.json (12)
-- supabase/config.toml (11)
 - env.manifest.json (10)
+- supabase/config.toml (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - src/pages/AdminTelemetria.tsx (9)
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
 - 2026-12-10 `97491bc` fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)
 - 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
 - 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `2200f3d` fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)
 - 2026-12-10 `2ab10cc` docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)
 - 2026-12-10 `ceabd8f` infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)
-- 2026-12-09 `793e7aa` chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

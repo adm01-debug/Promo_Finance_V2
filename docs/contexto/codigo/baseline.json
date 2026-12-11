@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97491bc999f49d9b7eeed1925f25650afa332cf7",
+  "commit": "e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578",
   "branch": "main",
-  "data_commit": "2026-12-10T23:49:13-03:00",
+  "data_commit": "2026-12-11T03:17:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e9e1174",
+    "data": "2026-12-11",
+    "assunto": "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)"
+   },
    {
     "sha": "97491bc",
     "data": "2026-12-10",
@@ -126,18 +131,13 @@
     "sha": "c12dfbc",
     "data": "2026-12-09",
     "assunto": "feat: cadastro das regras de crédito de elisão fiscal (#860)"
-   },
-   {
-    "sha": "b001faa",
-    "data": "2026-12-09",
-    "assunto": "feat: histórico de sessões de conciliação com detalhe e desfazer (#859)"
    }
   ],
   "arquivos_mudados_7d": 1027,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 262
+    "mudancas": 258
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -156,11 +156,11 @@
     "mudancas": 179
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 167
+    "pasta": "src/components/ui",
+    "mudancas": 166
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 166
    },
    {
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "src/components/contas-receber",
@@ -218,11 +218,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 11
+    "arquivo": "env.manifest.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
    {
@@ -262,14 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useAcordosParcelamento.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    }
   ],

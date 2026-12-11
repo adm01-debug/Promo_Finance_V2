@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "97491bc999f49d9b7eeed1925f25650afa332cf7",
+  "sha": "e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 03:14 UTC",
+  "generated_at": "2026-12-11 06:18 UTC",
   "files_total": 5081,
   "code_files": 4582,
-  "code_lines": 656353
+  "code_lines": 656377
  },
  "version": "1.3.2",
- "facts_hash": "e8ea3ea4311e969b",
+ "facts_hash": "d11199c927cc9264",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49020,7 +49020,7 @@
     "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), '{}'::jsonb, p_dados)",
+    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
     "raises": [],
     "tables": []
    },
@@ -82280,7 +82280,7 @@
   {
    "module": "supabase/tests",
    "files": 14,
-   "lines": 4424,
+   "lines": 4448,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -189175,7 +189175,7 @@
     "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), '{}'::jsonb, p_dados)",
+    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
     "raises": [],
     "tables": []
    },
@@ -309949,7 +309949,7 @@
   },
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql": {
    "path": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
-   "lines": 230,
+   "lines": 254,
    "is_test": true,
    "uses_service_role": true
   },
@@ -309987,10 +309987,19 @@
   }
  },
  "git": {
-  "sha": "97491bc999f49d9b7eeed1925f25650afa332cf7",
+  "sha": "e9e1174b13bf5e9b0c91f29d944b01f0b0a4a578",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e9e1174",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)",
+    "files": [
+     "supabase/tests/sql/pagamento_solicitado_supply.test.sql"
+    ]
+   },
    {
     "sha": "97491bc",
     "date": "2026-12-10",
@@ -310448,48 +310457,6 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "74fdca0",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)",
-    "files": [
-     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-     "src/components/auth/MFASettings.tsx",
-     "src/components/auth/MfaSessoesPanel.tsx",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/auth/WebAuthnManager.tsx",
-     "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
-     "src/components/auth/__tests__/WebAuthnManager.test.tsx",
-     "src/components/configuracoes/BiometricSettings.tsx",
-     "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
-     "src/hooks/__tests__/usePasskeys.test.tsx",
-     "src/hooks/useMFA.ts",
-     "src/hooks/useMfaSessoes.ts",
-     "src/hooks/usePasskeys.ts",
-     "src/lib/__tests__/mfa-sessoes.test.ts",
-     "src/lib/__tests__/passkeys-regras.test.ts",
-     "src/lib/__tests__/webauthn-regras.test.ts",
-     "src/lib/mfa-sessoes.ts",
-     "src/lib/passkeys/regras.ts",
-     "src/pages/Configuracoes.tsx",
-     "supabase/config.toml",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/webauthn-challenges.ts",
-     "supabase/functions/_shared/webauthn-regras.ts",
-     "supabase/functions/_shared/webauthn-regras_test.ts",
-     "supabase/functions/mfa-sessoes/index.test.ts",
-     "supabase/functions/mfa-sessoes/index.ts",
-     "supabase/functions/mfa-sessoes/schema.ts",
-     "supabase/functions/webauthn-autenticacao/index.test.ts",
-     "supabase/functions/webauthn-autenticacao/index.ts",
-     "supabase/functions/webauthn-autenticacao/schema.ts",
-     "supabase/functions/webauthn-registro/index.test.ts",
-     "supabase/functions/webauthn-registro/index.ts",
-     "supabase/functions/webauthn-registro/schema.ts",
-     "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -310546,14 +310513,6 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
-    2
-   ],
-   [
     "bun.lock",
     2
    ],
@@ -310570,7 +310529,15 @@
     2
    ],
    [
+    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    1
+   ],
+   [
     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
+    1
+   ],
+   [
+    "supabase/functions/_shared/venda/regras.ts",
     1
    ]
   ]

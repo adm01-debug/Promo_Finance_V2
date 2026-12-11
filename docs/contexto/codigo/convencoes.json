@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)",
    "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)",
    "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)",
    "chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)",
-   "chore(docs): estado real do CI e das edge functions [auto] (#892)",
-   "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)"
+   "chore(docs): estado real do CI e das edge functions [auto] (#892)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
