@@ -31,6 +31,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem, type CodigoErro } from '../_shared/http-errors.ts';
+import { confirmarComprovantePix } from '../_shared/comprovante-transferencia.ts';
 
 const CODIGO_POR_STATUS: Record<number, CodigoErro> = {
   400: 'VALIDATION_ERROR',
@@ -871,6 +872,16 @@ export const handler = async (req: Request) => {
             transaction_receipt_url: result.transactionReceiptUrl || null,
           })
           .eq('asaas_id', data.asaas_id);
+
+        // RB-012: banco confirmou → comprovante oficial + `pagamento.efetuado`.
+        // Falha aqui não esconde o status; o resultado vai junto na resposta.
+        if (result.status === 'DONE') {
+          result.comprovante_pagamento = await confirmarComprovantePix(
+            supabase,
+            { asaasId: data.asaas_id },
+            { apiKey: ASAAS_API_KEY, consultaAsaas: result }
+          );
+        }
 
         break;
       }
