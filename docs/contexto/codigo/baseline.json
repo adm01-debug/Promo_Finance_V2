@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
+  "commit": "f4ab947775d290105251a1260ff20834610582e8",
   "branch": "main",
-  "data_commit": "2026-12-10T20:56:11-03:00",
+  "data_commit": "2026-12-10T22:08:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f4ab947",
+    "data": "2026-12-10",
+    "assunto": "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)"
+   },
    {
     "sha": "c47c4ec",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "9541d9f",
     "data": "2026-12-09",
     "assunto": "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)"
-   },
-   {
-    "sha": "78b74e2",
-    "data": "2026-12-09",
-    "assunto": "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)"
    }
   ],
-  "arquivos_mudados_7d": 1028,
+  "arquivos_mudados_7d": 1026,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 62
+    "mudancas": 64
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 227
+    "commits": 228
    },
    {
     "autor": "Claude",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5044,
-  "arquivos_codigo": 3264,
-  "linhas_codigo": 566677,
+  "arquivos_total": 5046,
+  "arquivos_codigo": 3266,
+  "linhas_codigo": 566894,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1090,
+  "componentes": 1091,
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 338,
   "migrations": 1226,
   "cron_jobs": 36,
-  "testes": 921,
+  "testes": 922,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1222,
-   "linhas": 202291
+   "arquivos": 1224,
+   "linhas": 202508
   },
   "src/config": {
    "arquivos": 3,
@@ -1153,6 +1153,7 @@
    "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/layout/EmpresaSwitcher.tsx",
+   "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",
    "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
    "src/components/ui/chart.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
+  "sha": "f4ab947775d290105251a1260ff20834610582e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 00:38 UTC",
-  "files_total": 5078,
-  "code_files": 4579,
-  "code_lines": 656027
+  "generated_at": "2026-12-11 01:33 UTC",
+  "files_total": 5080,
+  "code_files": 4581,
+  "code_lines": 656246
  },
  "version": "1.3.2",
- "facts_hash": "f67152246b24e7b4",
+ "facts_hash": "769ca83f7998c32f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1685,
-   ".tsx": 1434,
+   ".tsx": 1436,
    ".sql": 1314,
    ".mjs": 84,
    ".py": 46,
@@ -76911,7 +76911,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1225,
+  "components_count": 1227,
   "hooks": [
    {
     "name": "useContacts",
@@ -80600,8 +80600,8 @@
   },
   {
    "module": "src/components",
-   "files": 1222,
-   "lines": 203513,
+   "files": 1224,
+   "lines": 203732,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -146581,6 +146581,26 @@
    {
     "file": "src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx",
     "name": "inutilização: envio abre confirmação com empresa, série e faixa e só segue com a faixa digitada"
+   },
+   {
+    "file": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "name": "SefazStatusPanel"
+   },
+   {
+    "file": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "name": "nao renderiza nada ocioso (sem envio e sem resposta)"
+   },
+   {
+    "file": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "name": "mostra as cinco etapas reais do envio, com a etapa corrente destacada"
+   },
+   {
+    "file": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "name": "exibe a resposta homologada com chave e protocolo reais"
+   },
+   {
+    "file": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+    "name": "exibe a rejeicao com o motivo vindo da resposta, sem inventar protocolo"
    },
    {
     "file": "src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx",
@@ -239203,6 +239223,13 @@
     "// `null` enquanto nenhuma verificação real aconteceu: 100% seria uptime"
    ]
   },
+  "src/components/nfe/SefazStatusPanel.tsx": {
+   "path": "src/components/nfe/SefazStatusPanel.tsx",
+   "lines": 131,
+   "exports": [
+    "function SefazStatusPanel"
+   ]
+  },
   "src/components/nfe/nfe-types.ts": {
    "path": "src/components/nfe/nfe-types.ts",
    "lines": 87,
@@ -239306,6 +239333,19 @@
     "NF-e: ação irreversível exige confirmação por digitação (N-132)",
     "ConfirmDialog só habilita confirmar com o texto exato digitado",
     "inutilização: envio abre confirmação com empresa, série e faixa e só segue com a faixa digitada"
+   ]
+  },
+  "src/components/nfe/__tests__/sefaz-status-panel.test.tsx": {
+   "path": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "doc": "O painel de progresso do envio da NF-e voltou para a arvore depois de ter sido tratado como \"modulo sem importador com gemeo vivo\" (etapa 159) e removido. O gemeo citado na epoca -- sefaz-monitor/SefazStatusBanner -- mostra a saude do monitor (online, latencia, contingencia), nao as cinco etapas do …",
+   "tests": [
+    "SefazStatusPanel",
+    "nao renderiza nada ocioso (sem envio e sem resposta)",
+    "mostra as cinco etapas reais do envio, com a etapa corrente destacada",
+    "exibe a resposta homologada com chave e protocolo reais",
+    "exibe a rejeicao com o motivo vindo da resposta, sem inventar protocolo"
    ]
   },
   "src/components/nfe/auto-contingencia/ContingenciaGlobalSettings.tsx": {
@@ -309942,10 +309982,20 @@
   }
  },
  "git": {
-  "sha": "c47c4ec4f7f9fd6976eb683adff87895222bc6b5",
+  "sha": "f4ab947775d290105251a1260ff20834610582e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f4ab947",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)",
+    "files": [
+     "src/components/nfe/SefazStatusPanel.tsx",
+     "src/components/nfe/__tests__/sefaz-status-panel.test.tsx"
+    ]
+   },
    {
     "sha": "c47c4ec",
     "date": "2026-12-10",
@@ -310445,30 +310495,6 @@
      "supabase/functions/observabilidade-banco/schema.ts",
      "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
     ]
-   },
-   {
-    "sha": "43fb88d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: painel de gates de segurança e manutenção segura do banco (#856)",
-    "files": [
-     "docs/SECURITY_DEFINER_ATTESTATION.md",
-     "scripts/integrity/baseline/allowed-secdef-exec.json",
-     "scripts/security/test-privilege-baseline.sql",
-     "src/components/admin/BackfillEmpresaSection.tsx",
-     "src/components/admin/DbGatesPanel.tsx",
-     "src/components/admin/ManutencaoBancoPanel.tsx",
-     "src/components/admin/__tests__/DbGatesPanel.test.tsx",
-     "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
-     "src/hooks/useDbGates.ts",
-     "src/hooks/useManutencaoBanco.ts",
-     "src/lib/__tests__/db-gates.test.ts",
-     "src/lib/__tests__/manutencao-banco.test.ts",
-     "src/lib/db-gates.ts",
-     "src/lib/manutencao-banco.ts",
-     "src/pages/admin/SRECommandCenter.tsx",
-     "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -310483,6 +310509,10 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "src/components/nfe/SefazStatusPanel.tsx",
+    2
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -310545,11 +310575,7 @@
     2
    ],
    [
-    "docs/receitafederal/rfb-changelog-state.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
+    "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
     1
    ]
   ]

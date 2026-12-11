@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1090,
- "orfaos": 27,
+ "total": 1091,
+ "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -9405,6 +9405,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/nfe/SefazStatusPanel.tsx",
+   "exports": [
+    "SefazStatusPanel"
+   ],
+   "export_default": null,
+   "linhas": 130,
+   "dominio": "components/nfe",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/offline/OfflineBanner.tsx",
    "exports": [
     "OfflineBanner",
@@ -12597,7 +12611,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 511,
+   "usado_por": 512,
    "orfao": false
   },
   {
@@ -13255,7 +13269,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "orfao": false
   },
   {

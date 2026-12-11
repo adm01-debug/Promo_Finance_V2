@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 921,
+ "total": 922,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 825
+  "unit": 826
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 624
+   "arquivos": 625
   },
   {
    "padrao": "outro",
@@ -2151,6 +2151,16 @@
     "src/components/ui/confirm-dialog.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/nfe/__tests__/sefaz-status-panel.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/nfe/SefazStatusPanel.tsx",
+    "src/lib/sefaz-simulator.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx",
@@ -8695,6 +8705,7 @@
   "src/components/nfe/ManifestacoesHistorico.tsx": 1,
   "src/components/nfe/NovaNFeForm.tsx": 1,
   "src/components/nfe/SefazMonitor.tsx": 1,
+  "src/components/nfe/SefazStatusPanel.tsx": 1,
   "src/components/nfe/contingencia/ContingenciaPendingList.tsx": 1,
   "src/components/nfe/nfe-types.ts": 3,
   "src/components/nfe/sefaz-analytics/SefazAnalyticsKPIs.tsx": 1,
@@ -9028,7 +9039,7 @@
   "src/lib/sefaz-contingency/storage.ts": 2,
   "src/lib/sefaz-event-logger.ts": 1,
   "src/lib/sefaz-rejection-monitor.ts": 1,
-  "src/lib/sefaz-simulator.ts": 1,
+  "src/lib/sefaz-simulator.ts": 2,
   "src/lib/seguranca-dispositivos.ts": 1,
   "src/lib/seguranca/tokens-conta.ts": 1,
   "src/lib/sharedFiltersExport.ts": 1,

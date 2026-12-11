@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2355,
- "arestas": 10345,
+ "nos": 2356,
+ "arestas": 10348,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 512
+   "importado_por": 513
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 79
+   "importado_por": 80
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -234,6 +234,7 @@
   "src/components/empresa/EmpresaActionPicker.tsx",
   "src/components/layout/EmpresaSwitcher.tsx",
   "src/components/layout/page-transition.constants.ts",
+  "src/components/nfe/SefazStatusPanel.tsx",
   "src/components/quick-create/QuickCreateModal.hooks.tsx",
   "src/components/reforma-tributaria/KPIComparativo.tsx",
   "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",

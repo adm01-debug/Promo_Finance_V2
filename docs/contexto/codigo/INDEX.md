@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c47c4ec4f7f9fd6976eb683adff87895222bc6b5` (2026-12-10T20:56:11-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f4ab947775d290105251a1260ff20834610582e8` (2026-12-10T22:08:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3120), SQL (1314), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3122), SQL (1314), Markdown (245), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5044 |
-| arquivos_codigo | 3264 |
-| linhas_codigo | 566677 |
+| arquivos_total | 5046 |
+| arquivos_codigo | 3266 |
+| linhas_codigo | 566894 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 142 |
-| componentes | 1090 |
+| componentes | 1091 |
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 338 |
 | migrations | 1226 |
 | cron_jobs | 36 |
-| testes | 921 |
+| testes | 922 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 245 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (861), src/pages (222), src/hooks (3)
+- componentes: src/components (862), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
 - servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (624), outro (142), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (625), outro (142), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/integracoes | 0 | 0 | 10 | 3 | 5 | 8 |
 | components/layout | 0 | 0 | 29 | 36 | 1 | 14 |
 | components/navigation | 0 | 0 | 6 | 8 | 0 | 4 |
-| components/nfe | 0 | 0 | 32 | 31 | 4 | 31 |
+| components/nfe | 0 | 0 | 33 | 31 | 4 | 31 |
 | components/reforma-tributaria | 0 | 0 | 70 | 36 | 1 | 33 |
 | components/relatorios | 0 | 0 | 22 | 31 | 3 | 17 |
 | components/security | 0 | 0 | 11 | 17 | 2 | 13 |
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
-- componentes_orfaos: 27 — ex.: src/components/admin/GateSegurancaCiPanel.tsx, src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx
+- componentes_orfaos: 28 — ex.: src/components/admin/GateSegurancaCiPanel.tsx, src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, MODE, NODE_ENV
@@ -498,8 +498,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (25)
 - scripts/integrity/baseline/schema-counts.json (25)
 - scripts/integrity/baseline/expected-policies.json (18)
-- bun.lock (14)
-- package.json (13)
+- bun.lock (13)
+- package.json (12)
 - supabase/config.toml (12)
 - env.manifest.json (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
@@ -672,6 +672,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
 - 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
 - 2026-12-10 `11b870f` chore(docs): estado real do CI e das edge functions [auto] (#892)
 - 2026-12-10 `34ecd6b` fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)
@@ -686,7 +687,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `ceabd8f` infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)
 - 2026-12-09 `793e7aa` chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)
 - 2026-12-09 `27e4cf5` chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)
-- 2026-12-09 `b840784` feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
