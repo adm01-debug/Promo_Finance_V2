@@ -4,7 +4,7 @@
 -- vazia o Finance "avisava" Supply e Tarefas sem avisar ninguém e sem registro.
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(10);
+SELECT plan(12);
 
 SELECT has_table('public', 'evento_publicacao_falha',
   'public.evento_publicacao_falha deve existir (é onde a tentativa perdida fica)');
@@ -41,10 +41,15 @@ SELECT throws_ok(
   'publicar sem chave de negócio deve ser recusado');
 
 -- Nenhum destino assina este tipo: a publicação não pode virar linha na outbox.
-SELECT is(
-  public.eventos_publicar('guarda.tipo_sem_destino', 'finance', '{}'::jsonb, '{}'::jsonb, 'guarda:1'),
+-- Statement própria: a publicação tem de terminar antes das contagens.
+CREATE TEMP TABLE guarda_sem_destino AS
+  SELECT public.eventos_publicar(
+    'guarda.tipo_sem_destino', 'finance', '{}'::jsonb, '{}'::jsonb, 'guarda:1') AS evento_id;
+
+SELECT isnt(
+  (SELECT evento_id FROM guarda_sem_destino),
   NULL,
-  'sem destino ativo, publicar deve devolver null');
+  'sem destino, publicar deve continuar devolvendo o evento_id (marca de idempotência do chamador)');
 
 SELECT is(
   (SELECT count(*)::int FROM public.evento_publicacao_falha
@@ -54,8 +59,19 @@ SELECT is(
 
 SELECT is(
   (SELECT count(*)::int FROM public.outbox WHERE tipo = 'guarda.tipo_sem_destino'),
+  1,
+  'sem destino, o evento deve ficar na outbox para ser recuperável depois');
+
+SELECT is(
+  (SELECT count(*)::int FROM public.outbox_entregas e
+     JOIN guarda_sem_destino g ON g.evento_id = e.evento_id),
   0,
-  'a tentativa sem destino não pode gravar na outbox');
+  'sem destino, nenhuma entrega deve ser criada');
+
+SELECT is(
+  public.eventos_publicar('guarda.tipo_sem_destino', 'finance', '{}'::jsonb, '{}'::jsonb, 'guarda:1'),
+  (SELECT evento_id FROM guarda_sem_destino),
+  'republicar a mesma chave sem destino deve devolver o mesmo evento_id');
 
 -- Com destino ativo o caminho feliz segue intacto: outbox + entrega.
 INSERT INTO public.evento_destinos (nome, url, segredo_env, tipos, ativo)

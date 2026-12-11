@@ -3,10 +3,14 @@
 -- e `private.processar_pagamento_solicitado` publicam `conta_pagar.liberada` e
 -- `conta_pagar.criada` por esse caminho, e `public.evento_destinos` está vazia em
 -- produção: o Finance "avisa" Supply e Tarefas sem avisar ninguém, e nada aponta.
--- Alinha `eventos_publicar` ao modelo do kit promo-tarefas (sql/promo_eventos_modelo.sql):
--- a tentativa sem destino fica registrada e publicar sem chave de negócio é recusado.
--- O `on conflict` segue em (chave_unica), que é o índice único desta base
--- (outbox_chave_unica_key); o alinhamento do índice ao kit é etapa separada.
+-- A tentativa sem destino passa a ficar registrada em evento_publicacao_falha com
+-- motivo `sem_destino`, e publicar sem chave de negócio é recusado (22023).
+-- A mudança é aditiva de propósito: o evento continua indo para a outbox e a
+-- função continua devolvendo o evento_id, ao contrário do modelo do kit
+-- (sql/promo_eventos_modelo.sql), que devolve null e não grava. O motivo está
+-- no comentário dentro da função. O `on conflict` segue em (chave_unica), que é
+-- o índice único desta base (outbox_chave_unica_key); alinhar o índice ao kit
+-- é etapa separada.
 
 create table if not exists public.evento_publicacao_falha (
   id             bigserial primary key,
@@ -49,8 +53,15 @@ begin
     raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023';
   end if;
 
-  -- Sem destino ativo que assine o tipo não há o que entregar: registra a
-  -- tentativa e sai SEM gravar na outbox (era aqui que o evento se perdia).
+  -- Sem destino ativo que assine o tipo não há o que entregar. A tentativa fica
+  -- registrada aqui, mas o evento CONTINUA indo para a outbox e a função segue
+  -- devolvendo o evento_id. O modelo do kit devolve null e não grava; aqui isso
+  -- seria pior: `public.registrar_comprovante_pagamento_pix` guarda o retorno em
+  -- `asaas_transfers.pagamento_efetuado_evento_id` e usa esse campo como marca de
+  -- "já anunciei". Com null a marca nunca é gravada, cada chamada anuncia de novo
+  -- e o payload do evento não fica em lugar nenhum — irrecuperável quando o
+  -- destino for cadastrado. Medido em Postgres 16 local: 3 chamadas seguidas
+  -- devolveram {emitido:true, evento_id:null} com a outbox vazia.
   if not exists (
     select 1 from public.evento_destinos d
      where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos))
@@ -58,7 +69,6 @@ begin
     insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
     values (p_tipo, v_chave, p_origem, 'sem_destino');
     raise warning 'sem_destino_ativo: %', p_tipo;
-    return null;
   end if;
 
   insert into public.outbox (tipo, origem, dados, ids, chave_unica)
