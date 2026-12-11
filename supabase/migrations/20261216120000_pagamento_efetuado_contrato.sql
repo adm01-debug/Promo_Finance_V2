@@ -22,6 +22,12 @@
 -- (supply_pagamento_id, finance_transferencia_id) viajam em `dados`. Nenhuma
 -- informacao foi perdida. Autorizacao, validacao do comprovante, trava de
 -- duplicidade e idempotencia ficam como estao.
+--
+-- `p_data_pagamento date default null` e obrigatorio: CREATE OR REPLACE nao
+-- remove default de funcao existente, e a definicao vigente
+-- (20261215110000_pagamento_efetuado_evento.sql:50) declara DEFAULT NULL.
+-- Sem ele o replay falha com "cannot remove parameter defaults from existing
+-- function" e a migration nunca aplica num banco vazio.
 
 create or replace function public.registrar_comprovante_pagamento_pix(
   p_transferencia_id uuid,
@@ -31,7 +37,7 @@ create or replace function public.registrar_comprovante_pagamento_pix(
   p_sha256 text,
   p_url_assinada text,
   p_url_expira_em timestamp with time zone,
-  p_data_pagamento date
+  p_data_pagamento date default null
 ) returns jsonb
 language plpgsql
 security definer
