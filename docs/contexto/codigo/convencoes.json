@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)",
    "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)",
    "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)",
    "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)",
-   "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)",
-   "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)"
+   "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

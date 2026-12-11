@@ -2736,7 +2736,7 @@
    "modulo": "components/contas-pagar",
    "arquivos": 19,
    "testes": 2,
-   "linhas": 3351,
+   "linhas": 3436,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2852,7 +2852,9 @@
     "status"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "upload-anexo"
+    ],
     "tabelas": [
      "contas_pagar",
      "solicitacoes_aprovacao"
@@ -7595,7 +7597,7 @@
    "modulo": "hooks",
    "arquivos": 291,
    "testes": 12,
-   "linhas": 43747,
+   "linhas": 43772,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9871,7 +9873,7 @@
    "modulo": "hooks/financial",
    "arquivos": 13,
    "testes": 5,
-   "linhas": 1725,
+   "linhas": 1739,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10157,7 +10159,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 22118,
+   "linhas": 22121,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

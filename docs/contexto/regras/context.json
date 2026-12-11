@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
+  "sha": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-11 15:40 UTC",
-  "files_total": 5091,
-  "code_files": 4591,
-  "code_lines": 657975
+  "generated_at": "2026-12-11 16:26 UTC",
+  "files_total": 5093,
+  "code_files": 4593,
+  "code_lines": 658939
  },
  "version": "1.3.2",
- "facts_hash": "8b3ae77a2034c5df",
+ "facts_hash": "74a53cfc3c85c325",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1688,
    ".tsx": 1436,
-   ".sql": 1321,
+   ".sql": 1323,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -10576,9 +10576,18 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261013120000_anexos_rls_metadados_e_orfaos.sql"
+     },
+     {
+      "name": "finalidade",
+      "type": "text NOT NULL DEFAULT 'documento'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint chk_anexos_financeiros_finalidade CHECK (finalidade IN ('documento', 'comprovante_pagamento'))"
+    ],
     "src": "supabase/migrations/20260518180000_73eeb2d6-0d42-4b13-99c6-272287342949.sql",
     "comment": "",
     "origin": "migration"
@@ -31123,6 +31132,115 @@
     "comment": "",
     "origin": "migration"
    },
+   "pagamento_nao_realizado_motivos": {
+    "columns": [
+     {
+      "name": "codigo",
+      "type": "text PRIMARY KEY CHECK (codigo ~ '^[a-z_]+$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "rotulo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "ordem",
+      "type": "smallint NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "pagamentos_nao_realizados": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "conta_pagar_id",
+      "type": "uuid NOT NULL REFERENCES public.contas_pagar (id)",
+      "fk": "contas_pagar.id",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas (id)",
+      "fk": "empresas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL REFERENCES public.pagamento_nao_realizado_motivos (codigo)",
+      "fk": "pagamento_nao_realizado_motivos.codigo",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "detalhe",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "registrado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "registrado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "resolvido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "resolvido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     },
+     {
+      "name": "resolucao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT pagamentos_nao_realizados_resolucao_coerente CHECK ((resolvido_em IS NULL) = (resolucao IS NULL))"
+    ],
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "comment": "RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta.",
+    "origin": "migration"
+   },
    "evento_publicacao_falha": {
     "columns": [
      {
@@ -40870,6 +40988,26 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "pagamento_nao_realizado_motivos_select",
+    "table": "pagamento_nao_realizado_motivos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "pagamentos_nao_realizados_select",
+    "table": "pagamentos_nao_realizados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -43810,6 +43948,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
+    "name": "trg_anexo_comprovante_so_servidor",
+    "when": "BEFORE INSERT OR UPDATE OF FINALIDADE",
+    "table": "anexos_financeiros",
+    "function": "anexo_comprovante_so_servidor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_pagamento_manual_exige_comprovante",
+    "when": "BEFORE INSERT OR UPDATE OF CONTA_PAGAR_ID, TIPO, ORIGEM, DELETED_AT",
+    "table": "movimentacoes",
+    "function": "pagamento_manual_exige_comprovante",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_transferencia_falha_nao_realizado",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "asaas_transfers",
+    "function": "transferencia_falha_abre_nao_realizado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_conta_paga_resolve_nao_realizado",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "contas_pagar",
+    "function": "conta_paga_resolve_nao_realizado",
+    "condition": "NEW.status::text = 'pago' AND OLD.status::text IS DISTINCT FROM 'pago'",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -48880,6 +49054,110 @@
      "v_ativo"
     ]
    },
+   "anexo_comprovante_so_servidor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.finalidade = 'comprovante_pagamento' AND (TG_OP = 'INSERT' OR OLD.finalidade IS DISTINCT FROM NEW.finalidade) AND auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)"
+    ],
+    "tables": [
+     "NEW"
+    ]
+   },
+   "pagamento_manual_exige_comprovante": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM public.movimentacoes m WHERE m.conta_pagar_id = NEW.conta_pagar_id AND m.tipo = 'saida' AND m.origem = 'manual' AND m.deleted_at IS NULL AND m.id IS DISTINCT FROM NEW.id; SELECT EXISTS ( SELECT 1 FROM public.anexos_financeiros a WHERE a.entidade_id = NEW.conta_pagar_id AND a.entidade_tipo IN ('contas_pag …",
+    "raises": [
+     "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo"
+    ],
+    "tables": [
+     "NEW",
+     "anexos_financeiros",
+     "movimentacoes",
+     "storage",
+     "v_tem_comprovante",
+     "v_ultimo_pagamento"
+    ]
+   },
+   "registrar_pagamento_nao_realizado": {
+    "args": "p_conta_pagar_id uuid, p_motivo text, p_detalhe text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_status text; v_id uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Sem permissão para registrar pagamento não realizado' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.status::text INTO v_empresa, v_status FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.deleted_at IS NULL; IF v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Conta a pagar não encontrada' USING ERRCODE = 'P0002'; END IF; IF v_status = 'cancelado' THEN RAISE EXCEPTION 'Conta cancelada não tem pagamento a realizar' USING ERRCODE = '22023 …",
+    "raises": [
+     "Sem permissão para registrar pagamento não realizado",
+     "Conta a pagar não encontrada",
+     "Conta cancelada não tem pagamento a realizar",
+     "Pagamento não realizado exige um dos motivos: %",
+     "Esta conta já tem um pagamento não realizado em aberto"
+    ],
+    "tables": [
+     "contas_pagar",
+     "pagamento_nao_realizado_motivos",
+     "pagamentos_nao_realizados",
+     "v_empresa",
+     "v_id"
+    ]
+   },
+   "resolver_pagamento_nao_realizado": {
+    "args": "p_id uuid, p_resolucao text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Sem permissão para resolver pagamento não realizado' USING ERRCODE = '42501'; END IF; IF NULLIF(btrim(COALESCE(p_resolucao, '')), '') IS NULL THEN RAISE EXCEPTION 'Informe como o pagamento foi resolvido' USING ERRCODE = '22023'; END IF; SELECT n.empresa_id INTO v_empresa FROM public.pagamentos_nao_realizados n WHERE n.id = p_id AND n.resolvido_em IS NULL; IF v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Ocorrência não encontrada ou já resolvida' USING ERRCODE = 'P0002'; END IF; UP …",
+    "raises": [
+     "Sem permissão para resolver pagamento não realizado",
+     "Informe como o pagamento foi resolvido",
+     "Ocorrência não encontrada ou já resolvida"
+    ],
+    "tables": [
+     "pagamentos_nao_realizados",
+     "v_empresa"
+    ]
+   },
+   "transferencia_falha_abre_nao_realizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_empresa uuid; BEGIN IF NEW.conta_pagar_id IS NULL OR NEW.status IS DISTINCT FROM 'FAILED' OR OLD.status IS NOT DISTINCT FROM 'FAILED' THEN RETURN NEW; END IF; SELECT c.empresa_id INTO v_empresa FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id; IF v_empresa IS NULL THEN RETURN NEW; END IF; INSERT INTO public.pagamentos_nao_realizados (conta_pagar_id, empresa_id, motivo, detalhe) VALUES (NEW.conta_pagar_id, v_empresa, 'pix_erro', 'Transferência PIX ' || COALESCE(NEW.asaas_id, NEW.id::text) || ' retornou FAILED') ON CONFLICT (conta_pagar_id) WHERE resolvido_em IS NULL DO NOTHING; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "pagamentos_nao_realizados",
+     "v_empresa"
+    ]
+   },
+   "conta_paga_resolve_nao_realizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.pagamentos_nao_realizados SET resolvido_em = now(), resolucao = 'conta paga' WHERE conta_pagar_id = NEW.id AND resolvido_em IS NULL AND motivo <> 'ja_pago'; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "pagamentos_nao_realizados"
+    ]
+   },
    "registrar_comprovante_pagamento_pix": {
     "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamptz, p_data_pagamento date DEFAULT NULL",
     "returns": "jsonb",
@@ -49122,6 +49400,57 @@
     "raises": [],
     "tables": []
    },
+   "como": {
+    "args": "p_user uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
+   "sem_usuario": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '', true);",
+    "raises": [],
+    "tables": []
+   },
+   "comprovante": {
+    "args": "p_conta uuid, p_nome text, p_quando timestamptz, p_arquivo_existe boolean DEFAULT true",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, 'comprovante_pagamento', p_quando); END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "anexos_financeiros",
+     "storage"
+    ]
+   },
+   "paga": {
+    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
     "returns": "jsonb",
@@ -49169,17 +49498,6 @@
     "tables": [
      "supabase_migrations"
     ]
-   },
-   "como": {
-    "args": "p_user uuid",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
-    "raises": [],
-    "tables": []
    },
    "reservar": {
     "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
@@ -56021,6 +56339,38 @@
     "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
    },
    {
+    "name": "anexos_financeiros_comprovante_idx",
+    "table": "anexos_financeiros",
+    "columns": "entidade_id, created_at",
+    "unique": false,
+    "where": "WHERE finalidade = 'comprovante_pagamento'",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "pagamentos_nao_realizados_aberto_idx",
+    "table": "pagamentos_nao_realizados",
+    "columns": "conta_pagar_id",
+    "unique": true,
+    "where": "WHERE resolvido_em IS NULL",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "pagamentos_nao_realizados_empresa_idx",
+    "table": "pagamentos_nao_realizados",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "pagamentos_nao_realizados_motivo_idx",
+    "table": "pagamentos_nao_realizados",
+    "columns": "motivo",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
     "name": "evento_publicacao_falha_vez_idx",
     "table": "evento_publicacao_falha",
     "columns": "criado_em desc",
@@ -56414,7 +56764,7 @@
    },
    "vw_contas_pagar_painel": {
     "body": "SELECT cp.id, cp.descricao, cp.valor, cp.data_vencimento, cp.data_pagamento, cp.status, cp.fornecedor_id, cp.user_id, cp.created_at, cp.updated_at, cp.empresa_id, cp.categoria_id, cp.centro_custo_id, cp.forma_pagamento, cp.conta_bancaria_id, cp.numero_documento, cp.observacoes, cp.valor_pago, cp.juros, cp.multa, cp.desconto, cp.recorrente, cp.parcela_atual, cp.total_parcelas, cp.anexo_url, cp.metadata, cp.categoria, cp.fornecedor_nome, cp.categoria_nome, cp.centro_resultado, cp.aprovado_por, cp.tipo_cobranca, f.razao_social AS fornecedor_razao_social, f.nome_fantasia AS fornecedor_nome_fantasi …",
-    "src": "supabase/migrations/20261210090000_soft_delete_titulos_views.sql"
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
    },
    "vw_contas_receber_painel": {
     "body": "SELECT cr.id, cr.descricao, cr.valor, cr.data_vencimento, cr.data_recebimento, cr.status, cr.cliente_id, cr.user_id, cr.created_at, cr.updated_at, cr.empresa_id, cr.categoria_id, cr.centro_custo_id, cr.forma_recebimento, cr.conta_bancaria_id, cr.numero_documento, cr.observacoes, cr.valor_recebido, cr.juros, cr.multa, cr.desconto, cr.recorrente, cr.parcela_atual, cr.total_parcelas, cr.anexo_url, cr.score, cr.metadata, cr.cliente_nome, cr.etapa_cobranca, cr.tipo_cobranca, cr.numero_parcela_atual, cr.valor_desconto, CASE WHEN pode_ver_dado_sensivel() THEN cr.chave_pix ELSE mascarar_chave_pix(cr.c …",
@@ -57701,6 +58051,7 @@
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
@@ -57718,6 +58069,7 @@
    "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
    "supabase/tests/sql/overloads.test.sql",
    "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+   "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -58004,6 +58356,8 @@
    "fornecedor_creditos": "enabled",
    "fornecedor_credito_usos": "enabled",
    "evento_inbox_erros": "enabled",
+   "pagamento_nao_realizado_motivos": "enabled",
+   "pagamentos_nao_realizados": "enabled",
    "evento_publicacao_falha": "enabled",
    "acesso_usuario": "enabled",
    "tarefa_quadros": "enabled",
@@ -67756,6 +68110,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.anexo_comprovante_so_servidor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_manual_exige_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.transferencia_falha_abre_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.conta_paga_resolve_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolver_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolver_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_comprovante_pagamento_pix",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -68080,6 +68498,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql"
    },
    {
     "kind": "grant",
@@ -69517,6 +69943,56 @@
     "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
    },
    {
+    "function": "anexo_comprovante_so_servidor",
+    "msg": "Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Sem permissão para registrar pagamento não realizado",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Conta a pagar não encontrada",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Conta cancelada não tem pagamento a realizar",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Pagamento não realizado exige um dos motivos: %",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Esta conta já tem um pagamento não realizado em aberto",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Sem permissão para resolver pagamento não realizado",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Informe como o pagamento foi resolvido",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Ocorrência não encontrada ou já resolvida",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
     "function": "registrar_comprovante_pagamento_pix",
     "msg": "registrar_comprovante_pagamento_pix é só do servidor",
     "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
@@ -69678,6 +70154,8 @@
    "column:bitrix24_stage_mappings.status_interno": "Status interno do título (pendente, pago, vencido...) para a etapa do Bitrix24. Substitui lalamove_status (legado, mantido em espelho).",
    "column:bitrix24_stage_mappings.lalamove_status": "LEGADO: nome herdado de integração anterior. Use status_interno.",
    "table:bitrix24_tokens": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui.",
+   "column:anexos_financeiros.finalidade": "RB-011: documento (padrão) ou comprovante_pagamento. Só o servidor (upload-anexo, service_role) grava comprovante_pagamento.",
+   "table:pagamentos_nao_realizados": "RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta.",
    "column:asaas_transfers.comprovante_storage_path": "RB-012: caminho do comprovante oficial do Asaas no bucket privado comprovantes-financeiro.",
    "column:asaas_transfers.pagamento_efetuado_evento_id": "RB-012: evento_id do pagamento.efetuado publicado para esta transferência (null = ainda não publicado)."
   },
@@ -80862,7 +81340,7 @@
   {
    "module": "src/components",
    "files": 1224,
-   "lines": 203732,
+   "lines": 203851,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81156,7 +81634,7 @@
   {
    "module": "src/hooks",
    "files": 469,
-   "lines": 68238,
+   "lines": 68341,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82135,7 +82613,7 @@
   {
    "module": "supabase/functions",
    "files": 384,
-   "lines": 74806,
+   "lines": 74896,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -82420,8 +82898,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1229,
-   "lines": 99009,
+   "files": 1230,
+   "lines": 99423,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82541,8 +83019,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 18,
-   "lines": 4958,
+   "files": 19,
+   "lines": 5196,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82568,6 +83046,7 @@
     "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
     "supabase/tests/sql/overloads.test.sql",
     "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+    "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
@@ -88274,6 +88753,7 @@
     "src/hooks/useSSO.ts"
    ],
    "upload-anexo": [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/financeiro/AnexoList.tsx"
    ],
    "validar-token-contador": [
@@ -88698,6 +89178,8 @@
    "job_run_details",
    "outbox",
    "outbox_entregas",
+   "pagamento_nao_realizado_motivos",
+   "pagamentos_nao_realizados",
    "password_reset_tokens",
    "protocolos_st",
    "regras_tarefa",
@@ -89076,7 +89558,7 @@
     "file": "src/hooks/financial/views.schemas.ts",
     "name": "contasPagarPainelRowSchema",
     "kind": "object",
-    "body": "{ id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, }",
+    "body": "{ id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, // RB-011 (colunas no fim da view; ausentes at …",
     "refines": [],
     "chain": []
    },
@@ -90247,11 +90729,14 @@
     "file": "supabase/functions/upload-anexo/schema.ts",
     "name": "RequestSchema",
     "kind": "object",
-    "body": "{ arquivo: z .instanceof(File, { message: 'Campo \"arquivo\" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), }",
+    "body": "{ arquivo: z .instanceof(File, { message: 'Campo \"arquivo\" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), finalidade: z .enum(FINALIDADES, { errorMap: () => ({ message: 'finalidade fora da lista aceita.' }) }) .default(' …",
     "refines": [
-     "Arquivo vazio ou acima de 10MB."
+     "Arquivo vazio ou acima de 10MB.",
+     "Comprovante de pagamento só se anexa a conta a pagar."
     ],
-    "chain": []
+    "chain": [
+     "superRefine"
+    ]
    },
    {
     "file": "supabase/functions/validar-token-contador/schema.ts",
@@ -90579,6 +91064,11 @@
     "file": "src/components/contas-pagar/ContaPagarForm.tsx",
     "field": "ocr-upload",
     "rules": "accept=application/pdf,image/*, disabled=isOcrProcessing"
+   },
+   {
+    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "field": "comprovante-pagamento",
+    "rules": "accept=.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
    },
    {
     "file": "src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx",
@@ -92503,6 +92993,11 @@
     "values": "'contas_pagar', 'contas_receber', 'movimentacoes'"
    },
    {
+    "file": "supabase/functions/upload-anexo/schema.ts",
+    "name": "FINALIDADES",
+    "values": "'documento', 'comprovante_pagamento'"
+   },
+   {
     "file": "supabase/functions/whatsapp-webhook/index.ts",
     "name": "PROGRESSO_WHATSAPP",
     "values": "'enviado', 'entregue', 'lido'"
@@ -93984,6 +94479,10 @@
    {
     "file": "src/components/contas-pagar/LeitorCodigoBarras.tsx",
     "msg": "Não foi possível processar o código de barras"
+   },
+   {
+    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "msg": "Comprovante obrigatório"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -99348,6 +99847,10 @@
    {
     "file": "src/hooks/financial/useContasPagar.ts",
     "text": "useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais"
+   },
+   {
+    "file": "src/hooks/financial/useContasPagar.ts",
+    "text": "não existe (42703) e a lista cai na ordem de vencimento de sempre."
    },
    {
     "file": "src/hooks/financial/useContasReceber.ts",
@@ -106705,6 +107208,16 @@
     "table": "anexos_financeiros",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "anexos_financeiros",
+    "column": "finalidade",
+    "rule": "default 'documento'"
+   },
+   {
+    "table": "anexos_financeiros",
+    "column": "(tabela)",
+    "rule": "constraint chk_anexos_financeiros_finalidade CHECK (finalidade IN ('documento', 'comprovante_pagamento'))"
    },
    {
     "table": "auditoria_financeira",
@@ -116795,6 +117308,51 @@
     "table": "evento_inbox_erros",
     "column": "ultimo_em",
     "rule": "default now()"
+   },
+   {
+    "table": "pagamento_nao_realizado_motivos",
+    "column": "codigo",
+    "rule": "PK; CHECK codigo ~ '^[a-z_]+$'"
+   },
+   {
+    "table": "pagamento_nao_realizado_motivos",
+    "column": "rotulo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pagamento_nao_realizado_motivos",
+    "column": "ordem",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "conta_pagar_id",
+    "rule": "obrigatório; FK → contas_pagar.id"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "motivo",
+    "rule": "obrigatório; FK → pagamento_nao_realizado_motivos.codigo"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "registrado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "pagamentos_nao_realizados",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pagamentos_nao_realizados_resolucao_coerente CHECK ((resolvido_em IS NULL) = (resolucao IS NULL))"
    },
    {
     "table": "evento_publicacao_falha",
@@ -129668,6 +130226,12 @@
     "file": "src/hooks/expert-actions/report-actions.ts",
     "field": "tipo",
     "value": "inadimplencia",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/financial/useContasPagar.ts",
+    "field": "status",
+    "value": "all",
     "kind": "compara"
    },
    {
@@ -145067,6 +145631,10 @@
     "name": "sucesso mostra "
    },
    {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
+    "name": "sem comprovante não registra: nem sobe arquivo nem chama o banco"
+   },
+   {
     "file": "src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx",
     "name": "AplicarDescontoDialog"
    },
@@ -151147,6 +151715,22 @@
     "name": "lista vazia devolve mapa vazio"
    },
    {
+    "file": "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+    "name": "RB-011 — fila urgente × diária"
+   },
+   {
+    "file": "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+    "name": "ordenação por vencimento (padrão) põe urgente, depois diária, depois o resto"
+   },
+   {
+    "file": "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+    "name": "sem o campo da view (antes da migration) a ordem é só por vencimento"
+   },
+   {
+    "file": "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+    "name": "ordenação explícita por valor não é reordenada pela fila"
+   },
+   {
     "file": "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
     "name": "separarBaixaEmMassa — alçada no "
    },
@@ -153357,6 +153941,14 @@
    {
     "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
     "name": "calcula range e totalPages para páginas subsequentes"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
+    "name": "RB-011: lista urgente → diária → resto (ordem_fila) e depois vencimento"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
+    "name": "RB-011: sem a coluna ordem_fila (antes da migration) volta à ordem de vencimento"
    },
    {
     "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
@@ -171283,6 +171875,26 @@
     "name": "upload-anexo: PDF válido grava no storage e registra o anexo"
    },
    {
+    "file": "supabase/functions/upload-anexo/index.test.ts",
+    "name": "upload-anexo: sem finalidade grava como documento (sem a coluna nova)"
+   },
+   {
+    "file": "supabase/functions/upload-anexo/index.test.ts",
+    "name": "upload-anexo: comprovante_pagamento de conta a pagar grava com a finalidade"
+   },
+   {
+    "file": "supabase/functions/upload-anexo/index.test.ts",
+    "name": "upload-anexo: comprovante em conta a receber → 422 finalidade_invalida"
+   },
+   {
+    "file": "supabase/functions/upload-anexo/index.test.ts",
+    "name": "upload-anexo: finalidade fora da lista → 422 finalidade_invalida"
+   },
+   {
+    "file": "supabase/functions/upload-anexo/index.test.ts",
+    "name": "upload-anexo: comprovante que não é PDF/imagem → 415"
+   },
+   {
     "file": "supabase/functions/validar-token-contador/index.test.ts",
     "name": "validar-token-contador: token ausente ou curto é 422 de contrato"
    },
@@ -171661,6 +172273,10 @@
    {
     "file": "src/components/contabilidade/sped-ecf-wizard/crosscheck.ts",
     "call": ".add('row-highlight-flash'"
+   },
+   {
+    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "call": "invoke("
    },
    {
     "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
@@ -172840,6 +173456,10 @@
    },
    {
     "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
     "call": "asaas"
    },
    {
@@ -181343,6 +181963,26 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "pagamento_nao_realizado_motivos_select",
+    "table": "pagamento_nao_realizado_motivos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "pagamentos_nao_realizados_select",
+    "table": "pagamentos_nao_realizados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -184283,6 +184923,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
+    "name": "trg_anexo_comprovante_so_servidor",
+    "when": "BEFORE INSERT OR UPDATE OF FINALIDADE",
+    "table": "anexos_financeiros",
+    "function": "anexo_comprovante_so_servidor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_pagamento_manual_exige_comprovante",
+    "when": "BEFORE INSERT OR UPDATE OF CONTA_PAGAR_ID, TIPO, ORIGEM, DELETED_AT",
+    "table": "movimentacoes",
+    "function": "pagamento_manual_exige_comprovante",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_transferencia_falha_nao_realizado",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "asaas_transfers",
+    "function": "transferencia_falha_abre_nao_realizado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_conta_paga_resolve_nao_realizado",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "contas_pagar",
+    "function": "conta_paga_resolve_nao_realizado",
+    "condition": "NEW.status::text = 'pago' AND OLD.status::text IS DISTINCT FROM 'pago'",
+    "each": "row",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -189353,6 +190029,110 @@
      "v_ativo"
     ]
    },
+   "anexo_comprovante_so_servidor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.finalidade = 'comprovante_pagamento' AND (TG_OP = 'INSERT' OR OLD.finalidade IS DISTINCT FROM NEW.finalidade) AND auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)"
+    ],
+    "tables": [
+     "NEW"
+    ]
+   },
+   "pagamento_manual_exige_comprovante": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM public.movimentacoes m WHERE m.conta_pagar_id = NEW.conta_pagar_id AND m.tipo = 'saida' AND m.origem = 'manual' AND m.deleted_at IS NULL AND m.id IS DISTINCT FROM NEW.id; SELECT EXISTS ( SELECT 1 FROM public.anexos_financeiros a WHERE a.entidade_id = NEW.conta_pagar_id AND a.entidade_tipo IN ('contas_pag …",
+    "raises": [
+     "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo"
+    ],
+    "tables": [
+     "NEW",
+     "anexos_financeiros",
+     "movimentacoes",
+     "storage",
+     "v_tem_comprovante",
+     "v_ultimo_pagamento"
+    ]
+   },
+   "registrar_pagamento_nao_realizado": {
+    "args": "p_conta_pagar_id uuid, p_motivo text, p_detalhe text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_status text; v_id uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Sem permissão para registrar pagamento não realizado' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.status::text INTO v_empresa, v_status FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.deleted_at IS NULL; IF v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Conta a pagar não encontrada' USING ERRCODE = 'P0002'; END IF; IF v_status = 'cancelado' THEN RAISE EXCEPTION 'Conta cancelada não tem pagamento a realizar' USING ERRCODE = '22023 …",
+    "raises": [
+     "Sem permissão para registrar pagamento não realizado",
+     "Conta a pagar não encontrada",
+     "Conta cancelada não tem pagamento a realizar",
+     "Pagamento não realizado exige um dos motivos: %",
+     "Esta conta já tem um pagamento não realizado em aberto"
+    ],
+    "tables": [
+     "contas_pagar",
+     "pagamento_nao_realizado_motivos",
+     "pagamentos_nao_realizados",
+     "v_empresa",
+     "v_id"
+    ]
+   },
+   "resolver_pagamento_nao_realizado": {
+    "args": "p_id uuid, p_resolucao text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Sem permissão para resolver pagamento não realizado' USING ERRCODE = '42501'; END IF; IF NULLIF(btrim(COALESCE(p_resolucao, '')), '') IS NULL THEN RAISE EXCEPTION 'Informe como o pagamento foi resolvido' USING ERRCODE = '22023'; END IF; SELECT n.empresa_id INTO v_empresa FROM public.pagamentos_nao_realizados n WHERE n.id = p_id AND n.resolvido_em IS NULL; IF v_empresa IS NULL OR NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Ocorrência não encontrada ou já resolvida' USING ERRCODE = 'P0002'; END IF; UP …",
+    "raises": [
+     "Sem permissão para resolver pagamento não realizado",
+     "Informe como o pagamento foi resolvido",
+     "Ocorrência não encontrada ou já resolvida"
+    ],
+    "tables": [
+     "pagamentos_nao_realizados",
+     "v_empresa"
+    ]
+   },
+   "transferencia_falha_abre_nao_realizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_empresa uuid; BEGIN IF NEW.conta_pagar_id IS NULL OR NEW.status IS DISTINCT FROM 'FAILED' OR OLD.status IS NOT DISTINCT FROM 'FAILED' THEN RETURN NEW; END IF; SELECT c.empresa_id INTO v_empresa FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id; IF v_empresa IS NULL THEN RETURN NEW; END IF; INSERT INTO public.pagamentos_nao_realizados (conta_pagar_id, empresa_id, motivo, detalhe) VALUES (NEW.conta_pagar_id, v_empresa, 'pix_erro', 'Transferência PIX ' || COALESCE(NEW.asaas_id, NEW.id::text) || ' retornou FAILED') ON CONFLICT (conta_pagar_id) WHERE resolvido_em IS NULL DO NOTHING; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "pagamentos_nao_realizados",
+     "v_empresa"
+    ]
+   },
+   "conta_paga_resolve_nao_realizado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.pagamentos_nao_realizados SET resolvido_em = now(), resolucao = 'conta paga' WHERE conta_pagar_id = NEW.id AND resolvido_em IS NULL AND motivo <> 'ja_pago'; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "pagamentos_nao_realizados"
+    ]
+   },
    "registrar_comprovante_pagamento_pix": {
     "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamptz, p_data_pagamento date DEFAULT NULL",
     "returns": "jsonb",
@@ -189595,6 +190375,57 @@
     "raises": [],
     "tables": []
    },
+   "como": {
+    "args": "p_user uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
+   "sem_usuario": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '', true);",
+    "raises": [],
+    "tables": []
+   },
+   "comprovante": {
+    "args": "p_conta uuid, p_nome text, p_quando timestamptz, p_arquivo_existe boolean DEFAULT true",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, 'comprovante_pagamento', p_quando); END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "anexos_financeiros",
+     "storage"
+    ]
+   },
+   "paga": {
+    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
     "returns": "jsonb",
@@ -189642,17 +190473,6 @@
     "tables": [
      "supabase_migrations"
     ]
-   },
-   "como": {
-    "args": "p_user uuid",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
-    "raises": [],
-    "tables": []
    },
    "reservar": {
     "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
@@ -191415,6 +192235,56 @@
     "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
    },
    {
+    "function": "anexo_comprovante_so_servidor",
+    "msg": "Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo)",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Sem permissão para registrar pagamento não realizado",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Conta a pagar não encontrada",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Conta cancelada não tem pagamento a realizar",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Pagamento não realizado exige um dos motivos: %",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "registrar_pagamento_nao_realizado",
+    "msg": "Esta conta já tem um pagamento não realizado em aberto",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Sem permissão para resolver pagamento não realizado",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Informe como o pagamento foi resolvido",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "function": "resolver_pagamento_nao_realizado",
+    "msg": "Ocorrência não encontrada ou já resolvida",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
     "function": "registrar_comprovante_pagamento_pix",
     "msg": "registrar_comprovante_pagamento_pix é só do servidor",
     "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
@@ -191520,7 +192390,7 @@
    },
    "vw_contas_pagar_painel": {
     "body": "SELECT cp.id, cp.descricao, cp.valor, cp.data_vencimento, cp.data_pagamento, cp.status, cp.fornecedor_id, cp.user_id, cp.created_at, cp.updated_at, cp.empresa_id, cp.categoria_id, cp.centro_custo_id, cp.forma_pagamento, cp.conta_bancaria_id, cp.numero_documento, cp.observacoes, cp.valor_pago, cp.juros, cp.multa, cp.desconto, cp.recorrente, cp.parcela_atual, cp.total_parcelas, cp.anexo_url, cp.metadata, cp.categoria, cp.fornecedor_nome, cp.categoria_nome, cp.centro_resultado, cp.aprovado_por, cp.tipo_cobranca, f.razao_social AS fornecedor_razao_social, f.nome_fantasia AS fornecedor_nome_fantasi …",
-    "src": "supabase/migrations/20261210090000_soft_delete_titulos_views.sql"
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
    },
    "vw_contas_receber_painel": {
     "body": "SELECT cr.id, cr.descricao, cr.valor, cr.data_vencimento, cr.data_recebimento, cr.status, cr.cliente_id, cr.user_id, cr.created_at, cr.updated_at, cr.empresa_id, cr.categoria_id, cr.centro_custo_id, cr.forma_recebimento, cr.conta_bancaria_id, cr.numero_documento, cr.observacoes, cr.valor_recebido, cr.juros, cr.multa, cr.desconto, cr.recorrente, cr.parcela_atual, cr.total_parcelas, cr.anexo_url, cr.score, cr.metadata, cr.cliente_nome, cr.etapa_cobranca, cr.tipo_cobranca, cr.numero_parcela_atual, cr.valor_desconto, CASE WHEN pode_ver_dado_sensivel() THEN cr.chave_pix ELSE mascarar_chave_pix(cr.c …",
@@ -199449,7 +200319,25 @@
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …"
     ]
    },
+   "pagamento_nao_realizado_motivos": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "pagamento_solicitado_parcelas": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "pagamentos_nao_realizados": {
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres …"
@@ -201723,6 +202611,7 @@
    "supabase/migrations/20261214150000_barramento_painel_rpc.sql",
    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+   "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -201741,6 +202630,7 @@
    "admin_preview_drop_old_partitions",
    "admin_run_daily_cleanup",
    "admin_tabelas_particionadas",
+   "anexo_comprovante_so_servidor",
    "aprovador_na_alcada",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
@@ -201777,6 +202667,7 @@
    "confirmar_conciliacao_manual",
    "confirmar_envio_cobranca",
    "consumir_token_reset_senha",
+   "conta_paga_resolve_nao_realizado",
    "contabilizar_movimentacao",
    "contabilizar_movimentacao_registro",
    "contas_pagar_alcada_aprovacao",
@@ -201913,6 +202804,7 @@
    "notificar_bloqueio_duplicidade",
    "notify_performance_alert_trigger",
    "pagamento_fornecedor_aprovado",
+   "pagamento_manual_exige_comprovante",
    "pode_ver_dado_sensivel",
    "processar_evento_recebido",
    "processar_fila_cobrancas",
@@ -201936,6 +202828,7 @@
    "registrar_evento_cobranca",
    "registrar_evento_pagar",
    "registrar_evento_receber",
+   "registrar_pagamento_nao_realizado",
    "registrar_pagamento_titulo",
    "registrar_recebimento_titulo",
    "registrar_tentativa_sso",
@@ -201947,6 +202840,7 @@
    "resolve_integrity_alert",
    "resolve_sso_providers_for_domain",
    "resolver_bloqueio_duplicidade",
+   "resolver_pagamento_nao_realizado",
    "run_daily_cleanup_with_logging",
    "run_integrity_cycle",
    "run_observability_rpc",
@@ -201974,6 +202868,7 @@
    "tarefas_processar_evento",
    "tarefas_registrar_evento",
    "toggle_cron_job",
+   "transferencia_falha_abre_nao_realizado",
    "trigger_bitrix24_sync",
    "trigger_log_receber_status_change",
    "trigger_whatsapp_ai_analysis",
@@ -211814,6 +212709,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.anexo_comprovante_so_servidor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_manual_exige_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.transferencia_falha_abre_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.conta_paga_resolve_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolver_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolver_pagamento_nao_realizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_comprovante_pagamento_pix",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -212138,6 +213097,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql"
    },
    {
     "kind": "grant",
@@ -213812,7 +214779,8 @@
    "fornecedor_chaves_pix",
    "pagamento_solicitado_parcelas",
    "fornecedor_creditos",
-   "fornecedor_credito_usos"
+   "fornecedor_credito_usos",
+   "pagamentos_nao_realizados"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.46,
@@ -215092,6 +216060,8 @@
    ],
    "fornecedor_credito_usos": [],
    "evento_inbox_erros": [],
+   "pagamento_nao_realizado_motivos": [],
+   "pagamentos_nao_realizados": [],
    "evento_publicacao_falha": [
     "criado_em"
    ],
@@ -217340,7 +218310,7 @@
    "`fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "289/306 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "290/308 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -234082,15 +235052,17 @@
   },
   "src/components/contas-pagar/ContasPagarTableRow.helpers.ts": {
    "path": "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
-   "lines": 54,
+   "lines": 69,
    "exports": [
     "const statusConfig",
-    "const tipoCobrancaIcons"
+    "const tipoCobrancaIcons",
+    "const ROTULO_NAO_REALIZADO",
+    "function filaDaConta"
    ]
   },
   "src/components/contas-pagar/ContasPagarTableRow.tsx": {
    "path": "src/components/contas-pagar/ContasPagarTableRow.tsx",
-   "lines": 333,
+   "lines": 360,
    "exports": [
     "const ContasPagarTableRow"
    ],
@@ -234174,12 +235146,13 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-   "lines": 22,
+   "lines": 24,
    "exports": [
     "const pagamentoSchema",
     "const tiposPagamento",
     "const MSG_ALCADA_NAO_LIDA",
-    "const MSG_REQUER_APROVACAO"
+    "const MSG_REQUER_APROVACAO",
+    "const MSG_FALTA_COMPROVANTE"
    ],
    "zod": [
     {
@@ -234199,7 +235172,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 453,
+   "lines": 494,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -234217,10 +235190,20 @@
    "rpc": [
     "registrar_pagamento_titulo"
    ],
+   "invokes": [
+    "upload-anexo"
+   ],
    "errors": [
+    "Comprovante obrigatório",
     "Conta não encontrada",
     "Erro ao registrar pagamento",
     "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
+   ],
+   "html_constraints": [
+    {
+     "field": "comprovante-pagamento",
+     "rules": "accept=.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+    }
    ],
    "status_values": [
     {
@@ -234241,6 +235224,9 @@
    ],
    "rule_comments": [
     "Show \"Request Approval\" button if approval is required but not granted */}"
+   ],
+   "side_effects": [
+    "invoke("
    ],
    "pagination": [
     "1"
@@ -234283,12 +235269,16 @@
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx": {
    "path": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
-   "lines": 67,
+   "lines": 101,
    "is_test": true,
    "doc": "N-077 - pagamento registrado: o toast de sucesso leva \"Ver conta\" até a linha na lista de contas a pagar (/contas-pagar?highlight=<id>).",
    "tests": [
     "RegistrarPagamentoDialog — toast com link (N-077)",
-    "sucesso mostra "
+    "sucesso mostra ",
+    "sem comprovante não registra: nem sobe arquivo nem chama o banco"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx": {
@@ -250733,13 +251723,14 @@
   },
   "src/hooks/useContasPagarLogic.calculos.ts": {
    "path": "src/hooks/useContasPagarLogic.calculos.ts",
-   "lines": 341,
+   "lines": 366,
    "exports": [
     "type AprovacaoStatusMap",
     "type RequerAprovacao",
     "interface ContaKpi",
     "function calcularKpisContasPagar",
     "function filtrarContasPagar",
+    "function ordemFila",
     "function ordenarContasPagar",
     "interface ContaAprovacao",
     "function calcularStatusAprovacao",
@@ -261369,7 +262360,7 @@
   },
   "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts": {
    "path": "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
-   "lines": 242,
+   "lines": 277,
    "is_test": true,
    "tests": [
     "ordenarContasPagar",
@@ -261395,7 +262386,11 @@
     "agruparHistoricoAprovacao",
     "agrupa por conta preservando a ordem recebida",
     "descarta solicitação sem conta vinculada",
-    "lista vazia devolve mapa vazio"
+    "lista vazia devolve mapa vazio",
+    "RB-011 — fila urgente × diária",
+    "ordenação por vencimento (padrão) põe urgente, depois diária, depois o resto",
+    "sem o campo da view (antes da migration) a ordem é só por vencimento",
+    "ordenação explícita por valor não é reordenada pela fila"
    ]
   },
   "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts": {
@@ -263287,7 +264282,7 @@
   },
   "src/hooks/financial/useContasPagar.ts": {
    "path": "src/hooks/financial/useContasPagar.ts",
-   "lines": 276,
+   "lines": 286,
    "exports": [
     "interface ContasPagarAgregado",
     "interface OpcoesConsultaFinanceira",
@@ -263346,11 +264341,17 @@
      "field": "status",
      "value": "all",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
     "* Trava de segurança contra laço infinito — não é mais limite de dados. */",
-    "useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais"
+    "useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais",
+    "não existe (42703) e a lista cai na ordem de vencimento de sempre."
    ],
    "hooks": [
     "useContasPagar",
@@ -263674,7 +264675,7 @@
   },
   "src/hooks/financial/views.schemas.ts": {
    "path": "src/hooks/financial/views.schemas.ts",
-   "lines": 161,
+   "lines": 165,
    "exports": [
     "const contasReceberPainelRowSchema",
     "const contasPagarPainelRowSchema",
@@ -263722,7 +264723,7 @@
     {
      "name": "contasPagarPainelRowSchema",
      "kind": "object",
-     "body": "{ id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, }",
+     "body": "{ id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, // RB-011 (colunas no fim da view; ausentes at …",
      "refines": [],
      "chain": []
     }
@@ -263755,7 +264756,7 @@
   },
   "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx": {
    "path": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
-   "lines": 451,
+   "lines": 480,
    "is_test": true,
    "params": [
     {
@@ -263786,6 +264787,8 @@
     "ignora filtros com valor ",
     "useContasPagarPaginated",
     "calcula range e totalPages para páginas subsequentes",
+    "RB-011: lista urgente → diária → resto (ordem_fila) e depois vencimento",
+    "RB-011: sem a coluna ordem_fila (antes da migration) volta à ordem de vencimento",
     "usa fornecedor_nome no filtro de busca",
     "propaga erro quando a query de count falha"
    ]
@@ -303406,7 +304409,7 @@
   },
   "supabase/functions/upload-anexo/index.test.ts": {
    "path": "supabase/functions/upload-anexo/index.test.ts",
-   "lines": 121,
+   "lines": 175,
    "is_test": true,
    "params": [
     {
@@ -303432,7 +304435,12 @@
     "upload-anexo: ${nome} → ${status} ${codigo}",
     "upload-anexo: entidade_tipo inválido tem precedência sobre arquivo vazio",
     "upload-anexo: visualizador não grava (somente leitura)",
-    "upload-anexo: PDF válido grava no storage e registra o anexo"
+    "upload-anexo: PDF válido grava no storage e registra o anexo",
+    "upload-anexo: sem finalidade grava como documento (sem a coluna nova)",
+    "upload-anexo: comprovante_pagamento de conta a pagar grava com a finalidade",
+    "upload-anexo: comprovante em conta a receber → 422 finalidade_invalida",
+    "upload-anexo: finalidade fora da lista → 422 finalidade_invalida",
+    "upload-anexo: comprovante que não é PDF/imagem → 415"
    ],
    "side_effects": [
     "invoke("
@@ -303440,7 +304448,7 @@
   },
   "supabase/functions/upload-anexo/index.ts": {
    "path": "supabase/functions/upload-anexo/index.ts",
-   "lines": 236,
+   "lines": 253,
    "exports": [
     "interface DepsUploadAnexo",
     "function createHandler",
@@ -303485,10 +304493,11 @@
   },
   "supabase/functions/upload-anexo/schema.ts": {
    "path": "supabase/functions/upload-anexo/schema.ts",
-   "lines": 67,
+   "lines": 86,
    "exports": [
     "const TAMANHO_MAX",
     "const ENTIDADES",
+    "const FINALIDADES",
     "interface ErroCampo",
     "const RequestSchema",
     "type RequestUploadAnexo",
@@ -303498,17 +304507,24 @@
     {
      "name": "RequestSchema",
      "kind": "object",
-     "body": "{ arquivo: z .instanceof(File, { message: 'Campo \"arquivo\" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), }",
+     "body": "{ arquivo: z .instanceof(File, { message: 'Campo \"arquivo\" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), finalidade: z .enum(FINALIDADES, { errorMap: () => ({ message: 'finalidade fora da lista aceita.' }) }) .default(' …",
      "refines": [
-      "Arquivo vazio ou acima de 10MB."
+      "Arquivo vazio ou acima de 10MB.",
+      "Comprovante de pagamento só se anexa a conta a pagar."
      ],
-     "chain": []
+     "chain": [
+      "superRefine"
+     ]
     }
    ],
    "enums": [
     {
      "name": "ENTIDADES",
      "values": "'contas_pagar', 'contas_receber', 'movimentacoes'"
+    },
+    {
+     "name": "FINALIDADES",
+     "values": "'documento', 'comprovante_pagamento'"
     }
    ],
    "params": [
@@ -310529,6 +311545,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql": {
+   "path": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+   "lines": 414,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql": {
    "path": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "lines": 168,
@@ -310723,6 +311747,21 @@
     "asaas"
    ]
   },
+  "supabase/tests/sql/pagamento_manual_comprovante.test.sql": {
+   "path": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+   "lines": 238,
+   "is_test": true,
+   "temporal": [
+    "SELECT pg_temp.comprovante((SELECT c_parcial FROM _fx), 'p1', now() - interval '3 hour');",
+    "SELECT pg_temp.comprovante((SELECT c_parcial FROM _fx), 'p2', now() + interval '1 hour');",
+    "SELECT pg_temp.comprovante((SELECT c_pix FROM _fx), 'ok-pix', now() + interval '2 hour');",
+    "SELECT pg_temp.comprovante((SELECT c_total FROM _fx), 'fantasma', now() - interval '1 hour', false);",
+    "SELECT pg_temp.comprovante((SELECT c_total FROM _fx), 'pix-1', now() - interval '1 hour');"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql": {
    "path": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "lines": 254,
@@ -310763,10 +311802,34 @@
   }
  },
  "git": {
-  "sha": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
+  "sha": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f7bcee3",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)",
+    "files": [
+     "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
+     "src/components/contas-pagar/ContasPagarTableRow.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
+     "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+     "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
+     "src/hooks/financial/useContasPagar.ts",
+     "src/hooks/financial/views.schemas.ts",
+     "src/hooks/useContasPagarLogic.calculos.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/upload-anexo/index.test.ts",
+     "supabase/functions/upload-anexo/index.ts",
+     "supabase/functions/upload-anexo/schema.ts",
+     "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+     "supabase/tests/sql/pagamento_manual_comprovante.test.sql"
+    ]
+   },
    {
     "sha": "aea7bc0",
     "date": "2026-12-11",
@@ -311191,37 +312254,16 @@
      "src/pages/Asaas.tsx",
      "supabase/migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql"
     ]
-   },
-   {
-    "sha": "c12dfbc",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: cadastro das regras de crédito de elisão fiscal (#860)",
-    "files": [
-     "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
-     "src/hooks/useRegrasCreditosElisao.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
-     "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
-     "src/lib/tributario/elisao/regras-creditos-schema.ts",
-     "src/lib/tributario/elisao/regras-creditos.ts",
-     "src/pages/tributario/OportunidadesElisao.tsx",
-     "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
-     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
-     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
-     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/ci.yml",
+    "src/integrations/supabase/types.ts",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "src/components/nfe/SefazStatusPanel.tsx",
@@ -311272,27 +312314,27 @@
     2
    ],
    [
-    "docs/contratos/pagamento-efetuado.md",
+    "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
     1
    ],
    [
-    "supabase/functions/_shared/comprovante-transferencia.ts",
+    "src/components/contas-pagar/ContasPagarTableRow.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/comprovante-transferencia_test.ts",
+    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
     1
    ],
    [
-    "supabase/functions/_shared/testing/contract-harness.ts",
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-proxy/index.ts",
+    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-webhook/index.test.ts",
+    "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
     1
    ]
   ]

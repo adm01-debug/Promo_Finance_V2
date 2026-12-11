@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1229,
+ "migrations": 1230,
  "seeds": [],
  "avisos": [
   "220 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -545,6 +545,7 @@
   "registrar_evento_pagar",
   "registrar_evento_receber",
   "registrar_nfe_com_creditos",
+  "registrar_pagamento_nao_realizado",
   "registrar_pagamento_titulo",
   "registrar_recebimento_titulo",
   "registrar_tentativa_sso",
@@ -556,6 +557,7 @@
   "resolve_integrity_alert",
   "resolve_sso_providers_for_domain",
   "resolver_bloqueio_duplicidade",
+  "resolver_pagamento_nao_realizado",
   "run_daily_cleanup",
   "run_daily_cleanup_with_logging",
   "run_integrity_cycle",
@@ -725,6 +727,13 @@
    "funcao": "tg_analises_credito_updated_at"
   },
   {
+   "nome": "trg_anexo_comprovante_so_servidor",
+   "quando": "before",
+   "evento": "insert or update of finalidade",
+   "tabela": "anexos_financeiros",
+   "funcao": "private"
+  },
+  {
    "nome": "update_anexos_financeiros_updated_at",
    "quando": "before",
    "evento": "update",
@@ -891,6 +900,13 @@
    "evento": "update",
    "tabela": "asaas_transfers",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_transferencia_falha_nao_realizado",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "asaas_transfers",
+   "funcao": "private"
   },
   {
    "nome": "sanitize_auth_log_metadata_trigger",
@@ -1185,6 +1201,13 @@
    "evento": "insert or update or delete",
    "tabela": "contas_pagar",
    "funcao": "fn_auditoria_financeira"
+  },
+  {
+   "nome": "trg_conta_paga_resolve_nao_realizado",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "contas_pagar",
+   "funcao": "private"
   },
   {
    "nome": "trg_contas_pagar_transicao_status",
@@ -6336,6 +6359,13 @@
      "default": null,
      "ref": null
     },
+    "finalidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'documento'",
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -6448,7 +6478,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "anexos_financeiros_comprovante_idx",
+     "colunas": "entidade_id, created_at",
+     "unico": false
+    }
+   ],
    "fks": [
     "user_id->auth"
    ],
@@ -6473,7 +6509,8 @@
      "descricao",
      "uploaded_by",
      "updated_at",
-     "uploaded_por"
+     "uploaded_por",
+     "finalidade"
     ],
     "so_no_types": []
    },
@@ -6482,6 +6519,7 @@
     "upload-anexo"
    ],
    "triggers": [
+    "trg_anexo_comprovante_so_servidor",
     "update_anexos_financeiros_updated_at"
    ],
    "sem_rls": false,
@@ -10055,7 +10093,8 @@
    ],
    "triggers": [
     "audit_asaas_transfers",
-    "set_updated_at_750f942dec954ad99332"
+    "set_updated_at_750f942dec954ad99332",
+    "trg_transferencia_falha_nao_realizado"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -17125,6 +17164,7 @@
     "trg_anexos_sync_empresa",
     "trg_audit_contas_pagar",
     "trg_auditoria_contas_pagar",
+    "trg_conta_paga_resolve_nao_realizado",
     "trg_contas_pagar_transicao_status",
     "trg_registrar_bloqueio_duplicidade_pagar",
     "trg_sync_valor_cp",
@@ -36041,6 +36081,48 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "pagamento_nao_realizado_motivos": {
+   "colunas": {
+    "codigo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ordem": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rotulo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pagamento_nao_realizado_motivos_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "pagamento_solicitado_parcelas": {
    "colunas": {
     "compra_numero": {
@@ -36279,6 +36361,117 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "pagamentos_nao_realizados": {
+   "colunas": {
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
+    "detalhe": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "pagamento_nao_realizado_motivos"
+    },
+    "registrado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "registrado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolucao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pagamentos_nao_realizados_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "pagamentos_nao_realizados_aberto_idx",
+     "colunas": "conta_pagar_id",
+     "unico": true
+    },
+    {
+     "nome": "pagamentos_nao_realizados_empresa_idx",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_nao_realizados_motivo_idx",
+     "colunas": "motivo",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "conta_pagar_id->contas_pagar",
+    "empresa_id->empresas",
+    "motivo->pagamento_nao_realizado_motivos"
+   ],
+   "criada_em": "20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "pagamentos_recorrentes": {
    "colunas": {

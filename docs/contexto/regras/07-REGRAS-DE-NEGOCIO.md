@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aea7bc0fc7` · branch `main` · 2026-12-11 15:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7bcee3de2` · branch `main` · 2026-12-11 16:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +564 linhas — lista completa em `context.json` | | | | | | |
+| … +566 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
 | `feedback_conciliacao_ia` | `created_at` | default now() |
-| … +2666 linhas — lista completa em `context.json` | | |
+| … +2677 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +13 linhas — lista completa em `context.json` | | | | |
+| … +17 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1214,17 +1214,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_destino_ativar` | barramento: ativo não pode ser nulo | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `eventos_destino_ativar` | barramento: destino % não existe | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
+| `anexo_comprovante_so_servidor` | Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo) | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `pagamento_manual_exige_comprovante` | Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `registrar_pagamento_nao_realizado` | Sem permissão para registrar pagamento não realizado | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `registrar_pagamento_nao_realizado` | Conta a pagar não encontrada | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `registrar_pagamento_nao_realizado` | Conta cancelada não tem pagamento a realizar | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `registrar_pagamento_nao_realizado` | Pagamento não realizado exige um dos motivos: % | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `registrar_pagamento_nao_realizado` | Esta conta já tem um pagamento não realizado em aberto | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `resolver_pagamento_nao_realizado` | Sem permissão para resolver pagamento não realizado | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `resolver_pagamento_nao_realizado` | Informe como o pagamento foi resolvido | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
+| `resolver_pagamento_nao_realizado` | Ocorrência não encontrada ou já resolvida | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `registrar_comprovante_pagamento_pix` | registrar_comprovante_pagamento_pix é só do servidor | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `registrar_comprovante_pagamento_pix` | Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `registrar_comprovante_pagamento_pix` | Transferência % não existe | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `registrar_comprovante_pagamento_pix` | Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %) | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
-| `processar_evento_recebido` | % sem a OC (ids.supply_pedido_compra_id / dados.compra.id) | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
-| `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
-| `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| … +6 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1965,7 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | REGIMES | 'MEI', 'SIMPLES', 'PRESUMIDO', 'REAL', 'ARBITRADO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
 | StatusPagamento | pago \| pendente \| vencido \| parcial \| cancelado | `src/types/financial.ts` |
 | TipoTransacao | receita \| despesa | `src/types/financial.ts` |
-| … +47 linhas — lista completa em `context.json` | | |
+| … +48 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2138,7 +2143,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **contasPagarPainelRowSchema** (`src/hooks/financial/views.schemas.ts`, z.object):
   ```ts
-  { id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, }
+  { id: nStr, descricao: nStr, valor: nNum, data_vencimento: nStr, data_pagamento: nStr, status: nStr, fornecedor_id: nStr, user_id: nStr, created_at: nStr, updated_at: nStr, empresa_id: nStr, categoria_id: nStr, centro_custo_id: nStr, forma_pagamento: nStr, conta_bancaria_id: nStr, numero_documento: nStr, observacoes: nStr, valor_pago: nNum, juros: nNum, multa: nNum, desconto: nNum, recorrente: nBool, parcela_atual: nNum, total_parcelas: nNum, anexo_url: nStr, metadata: nMeta, categoria: nStr, fornecedor_nome: nStr, categoria_nome: nStr, centro_resultado: nStr, aprovado_por: nStr, tipo_cobranca: nStr, fornecedor_razao_social: nStr, fornecedor_nome_fantasia: nStr, fornecedor_nome_display: nStr, centro_custo_nome: nStr, conta_bancaria_nome: nStr, // RB-011 (colunas no fim da view; ausentes at …
   ```
 - **ipSchema** (`src/lib/ip-whitelist-schema.ts`, z.string, encadeia refine):
   ```ts
@@ -2712,11 +2717,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { full_name: z.string().optional(), avatar_url: z.string().url().nullable().optional(), telefone: z.string().nullable().optional(), }
   ```
-- **RequestSchema** (`supabase/functions/upload-anexo/schema.ts`, z.object):
+- **RequestSchema** (`supabase/functions/upload-anexo/schema.ts`, z.object, encadeia superRefine):
   ```ts
-  { arquivo: z .instanceof(File, { message: 'Campo "arquivo" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), }
+  { arquivo: z .instanceof(File, { message: 'Campo "arquivo" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), finalidade: z .enum(FINALIDADES, { errorMap: () => ({ message: 'finalidade fora da lista aceita.' }) }) .default(' …
   ```
-  - Regras cruzadas (refine): “Arquivo vazio ou acima de 10MB.”
+  - Regras cruzadas (refine): “Arquivo vazio ou acima de 10MB.” · “Comprovante de pagamento só se anexa a conta a pagar.”
 - **_TokenSchema** (`supabase/functions/validar-token-contador/schema.ts`, z.object):
   ```ts
   { token: z.string().min(10) }
@@ -2818,6 +2823,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `idx-inicio` | type=date | `src/components/contabilidade/indices/IndicesToolbar.tsx` |
 | `idx-fim` | type=date | `src/components/contabilidade/indices/IndicesToolbar.tsx` |
 | `ocr-upload` | accept=application/pdf,image/*, disabled=isOcrProcessing | `src/components/contas-pagar/ContaPagarForm.tsx` |
+| `comprovante-pagamento` | accept=.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
 | `retorno-upload` | accept=.ofx,.csv | `src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx` |
 | `cnpj` | max, disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
 | `inscricao_estadual` | disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
@@ -6050,7 +6056,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +989 linhas — lista completa em `context.json` | |
+| … +990 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6133,7 +6139,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7206 testes em 717 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7218 testes em 717 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6181,6 +6187,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/conformidade-historico.test.ts` | 29 | competenciaValida · aceita apenas AAAA-MM válido · construirHistorico · retorna série vazia sem itens … |
 | `src/components/reforma-tributaria/__tests__/EmptyStateTributario.test.tsx` | 28 | EmptyStateTributario · Tipo: apuracoes · exibe título correto · exibe botão primário Criar Apuração … |
 | `src/components/reforma-tributaria/__tests__/GlossarioTooltip.test.tsx` | 28 | GlossarioTooltip · Termos conhecidos · renderiza termo CBS com dashed underline · renderiza termo IBS … |
+| `src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts` | 28 | ordenarContasPagar · não altera o array recebido · ordena por vencimento, crescente e decrescente · ordena por valor, do maior e do menor … |
 | `src/lib/__tests__/plano-contas-csv-importer.test.ts` | 28 | parsePlanoContasCsv — cabeçalho e formato · rejeita arquivo vazio · rejeita cabeçalho sem colunas obrigatórias · aceita  … |
 | `src/lib/tributario/__tests__/ipi-iss.test.ts` | 28 | TIPI — catálogo · não possui NCM duplicado e todos têm 8 dígitos · normaliza NCM com máscara · IPI … |
 | `src/lib/__tests__/barcode-parser.test.ts` | 27 | Barcode Parser · parseBoleto · código inválido com poucos dígitos retorna erros · 44 dígitos é reconhecido como código de barras … |
@@ -6195,7 +6202,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/asaas/__tests__/estatisticas.test.ts` | 25 | parseEstatisticas · converte o jsonb da RPC · aceita números como texto e trata ausentes como 0/null · rejeita o que não é objeto … |
 | `src/lib/organizacoes/__tests__/convites.test.ts` | 25 | convites: token e validade · gera token hexadecimal de 64 caracteres · gera tokens distintos em 500 execuções (sem colisão) · respeita gerador determinístico injetado … |
 | `src/lib/sso/__tests__/consistency.test.ts` | 25 | validateSSOConfig — happy path · configuração consistente: nenhum issue · summarizeIssues: hasBlocker=false quando sem erros · claim_mapping … |
-| `src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts` | 24 | ordenarContasPagar · não altera o array recebido · ordena por vencimento, crescente e decrescente · ordena por valor, do maior e do menor … |
 | `src/lib/tributario/__tests__/overlay-ncm.test.ts` | 24 | normalizarAliquotaIpi · aceita fração, percentual e string com vírgula · trata 1 como 100% em fração e 100 como 100% em percentual · rejeita valores não numéricos, negativos e nulos … |
 | `src/lib/tributario/relatorio-pdf/__tests__/executivo.test.ts` | 24 | gerarRelatorioPdfExecutivo — capa · traz título, nome da empresa, CNPJ formatado e regime recomendado · omite a linha de CNPJ quando ele não é informado · mostra a economia anual só quando é positiva … |
 | `src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx` | 23 | HeroKPIs · Renderização dos cards · exibe carga tributária efetiva · exibe alíquotas CBS e IBS como badges … |
@@ -6213,12 +6219,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx` | 21 | BaixaAutomaticaDialog — vínculo manual e confirmação do lote · liquida o título vinculado pelo valor real do crédito e alerta só a divergência · registra o lançamento bancário com o valor efetivamente creditado · aborta o lote quando o título deixou de estar elegível na escrita … |
 | `src/components/layout/sidebar/SidebarNavGroups.test.tsx` | 21 | SidebarNavGroups - destaque do item ativo (N-051) · aplica fundo e barra à esquerda no item da rota ativa · item inativo do mesmo grupo não recebe o destaque · rótulos do menu × ROUTE_META (N-082) … |
 | `src/hooks/__tests__/useAprovacoes.test.tsx` | 21 | useComentariosAprovacao (contrato real user_id/comentario) · busca comentarios com select simples (sem embed profiles — FK inexistente) · propaga erro do supabase · useConfiguracaoAprovacao (alcada com varias faixas ativas) … |
+| `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 21 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
 | `src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx` | 20 | RegrasAlertaPanel · lista as regras da empresa ativa filtrando por empresa_id · mostra estado vazio · mostra erro de carga com botão de nova tentativa … |
 | `src/hooks/__tests__/useChavesPixFornecedor.test.tsx` | 20 | somenteDigitos · tira pontuação do CNPJ — é o formato que o banco compara · chaveVigente · ignora as revogadas e devolve a que vale … |
 | `src/lib/seguranca/__tests__/tokens-conta.test.ts` | 20 | avaliarToken · ativo antes da expiração · expirado na expiração exata e depois · uso único: usado vence a expiração … |
 | `src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx` | 19 | BaselineQueriesPanel · mostra estado vazio sem baselines · valida o rótulo antes de capturar · captura com o rótulo aparado … |
-| `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 19 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
 | `src/lib/financeiro/__tests__/conciliacao-extrato.test.ts` | 19 | titulosCompativeis · aceita diferença de até R$ 0,05 e 5 dias · ehMesmoPagador · reconhece o cliente escrito na descrição do crédito … |
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
 | `supabase/functions/bitrix24-sync/index.test.ts` | 19 | 066: não lê mais BITRIX24_ACCESS_TOKEN do env · 066: getValidToken recebe e filtra a empresa · 066: token renovado guarda a empresa · 066: sem token da empresa falha com mensagem explícita … |
@@ -6332,6 +6338,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx` | 12 | RegrasCreditosTab · lista as regras com NCM, CST, alíquota e status · busca filtra a lista · mostra estado de carregamento, erro e vazio … |
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `supabase/functions/observabilidade-banco/index.test.ts` | 12 | sem papel admin: 403 e nenhum acesso ao repositório · GET é recusado com 405 · capturar_baseline devolve linhas capturadas · executar_rpc fora da lista permitida: 422 sem executar … |
+| `supabase/functions/upload-anexo/index.test.ts` | 12 | upload-anexo: 405 fora de POST · upload-anexo: anônimo não chega ao Zod nem ao banco · upload-anexo: corpo que não é multipart vira 422 (antes 500) · upload-anexo: ${nome} → ${status} ${codigo} … |
 | `src/components/__tests__/GeoBlocksSection.test.tsx` | 11 | GeoBlocksSection · nomePais resolve código ISO e rejeita inválido · lista bloqueios com tipo, motivo e expiração · estado vazio … |
 | `src/components/cobranca/__tests__/ParcelasAcordoDialog.test.tsx` | 11 | etapa 149 — parcelas do acordo visíveis · lista as parcelas com cabeçalho e valor formatado · avisa quando o acordo não tem parcelas em vez de quebrar · etapa 150 — registrar pagamento da parcela … |
 | `src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx` | 11 | RegrasBloqueioDuplicidadePanel · mostra as regras gravadas com campos, tempo e situação · marca regra repetida (as 4 linhas de produção são 2 regras duplicadas) · sem regra ativa avisa que vale a configuração antiga … |
@@ -6436,7 +6443,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/useConvitesContador.test.tsx` | 8 | useConvitesContador · lista por empresa sem pedir token · não consulta sem empresa ou quando desabilitado · propaga erro da consulta … |
 | `src/hooks/__tests__/mfa-sessoes-erro.test.tsx` | 8 | useMFA — leitura dos fatores (E-056) · erro do servidor não vira  · exceção também expõe o erro, em vez de falhar calada · sucesso limpa o erro e reflete o fator verificado … |
 | `src/hooks/__tests__/useBenchmarksSetoriais.test.tsx` | 8 | useBenchmarksSetoriais · lista da tabela, ordenada, normalizando numeric em string · expõe o erro da consulta · criar grava com indicador padrão e invalida a lista … |
-| `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | … +417 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -6508,6 +6514,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `invoke(` | `src/components/cobranca/WhatsAppProativoPanel.tsx` |
 | `invoke(` | `src/components/comprovantes/ComprovanteOCR.tsx` |
 | `.add('row-highlight-flash'` | `src/components/contabilidade/sped-ecf-wizard/crosscheck.ts` |
+| `invoke(` | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
 | `invoke(` | `src/components/contas-receber/EnviarCobrancaDialog.tsx` |
 | `invoke(` | `src/components/dashboard/PrevisaoIA.tsx` |
 | `invoke(` | `src/components/expert/DocumentAnalyzer.tsx` |
@@ -6754,8 +6761,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify` | `supabase/migrations/20260728210937_aa8871bf-bdb9-412b-b5c1-dea538b3ee8d.sql` |
 | `notify_performance_alert_trigger` | `supabase/migrations/20260728210937_aa8871bf-bdb9-412b-b5c1-dea538b3ee8d.sql` |
 | `asaas` | `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql` |
-| `asaas` | `supabase/migrations/20260728214221_0cb29975-9b45-43c5-9853-d4ed66f527ad.sql` |
-| … +50 linhas — lista completa em `context.json` | |
+| … +52 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7061,4 +7067,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | do usuário no servidor — o cliente nunca decide sobre permissão. | `src/hooks/useOverlayRejeicoesAuditoria.ts` |
 | Snapshot anterior para auditoria (apenas em UPDATE) | `src/hooks/usePlanoContas.ts` |
 | Pré-validação de dados antes de gerar SPED ECD/ECF. | `src/hooks/usePreValidacaoSped.ts` |
-| … +819 linhas — lista completa em `context.json` | |
+| … +820 linhas — lista completa em `context.json` | |

@@ -4761,7 +4761,7 @@
    "nome": "upload-anexo",
    "entrada": "supabase/functions/upload-anexo/index.ts",
    "arquivos": 2,
-   "linhas": 301,
+   "linhas": 337,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -4789,6 +4789,7 @@
     "zod.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/financeiro/AnexoList.tsx"
    ],
    "chamada_por_edges": [],

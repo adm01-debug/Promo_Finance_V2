@@ -978,7 +978,7 @@
     "useDeleteContaPagar",
     "useUpdateContaPagar"
    ],
-   "linhas": 275,
+   "linhas": 285,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_pagar",
@@ -3518,7 +3518,7 @@
   {
    "arquivo": "src/hooks/useContasPagarLogic.calculos.ts",
    "hooks_exportados": [],
-   "linhas": 340,
+   "linhas": 365,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

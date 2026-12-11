@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aea7bc0fc7e2a94ad6a66de74ce3657c6cb95726",
+  "commit": "f7bcee3de2c1ee44cb1aa54a4fc9f41b6063535e",
   "branch": "main",
-  "data_commit": "2026-12-11T12:14:02-03:00",
+  "data_commit": "2026-12-11T13:09:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f7bcee3",
+    "data": "2026-12-11",
+    "assunto": "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)"
+   },
    {
     "sha": "aea7bc0",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "399830a",
     "data": "2026-12-09",
     "assunto": "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)"
-   },
-   {
-    "sha": "bef7f3b",
-    "data": "2026-12-09",
-    "assunto": "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)"
    }
   ],
-  "arquivos_mudados_7d": 1038,
+  "arquivos_mudados_7d": 1048,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 64
+    "mudancas": 60
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5057,
+  "arquivos_total": 5059,
   "arquivos_codigo": 3269,
-  "linhas_codigo": 567681,
+  "linhas_codigo": 567996,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 1091,
   "hooks": 343,
   "edge_functions": 123,
-  "tabelas": 339,
-  "migrations": 1229,
+  "tabelas": 341,
+  "migrations": 1230,
   "cron_jobs": 36,
-  "testes": 928,
+  "testes": 929,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 246
@@ -696,7 +696,7 @@
   },
   "src/components": {
    "arquivos": 1224,
-   "linhas": 202508
+   "linhas": 202627
   },
   "src/config": {
    "arquivos": 3,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 469,
-   "linhas": 67769
+   "linhas": 67872
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22156
+   "linhas": 22159
   },
   "src/lib": {
    "arquivos": 582,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 384,
-   "linhas": 74422
+   "linhas": 74512
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -766,7 +766,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22020
+   "linhas": 22023
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
