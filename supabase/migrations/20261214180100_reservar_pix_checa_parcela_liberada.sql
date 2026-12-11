@@ -1,3 +1,11 @@
+-- Renumerada de 20261214180000 para 20261214180100: colidia com
+-- 20261214180000_remove_funcoes_superadas_sem_chamador.sql (mesmo timestamp,
+-- dois agentes no mesmo minuto). A colisao bloqueava o prod-migrate desde
+-- 10/12: `supabase db push` abortava em "duplicate key value violates unique
+-- constraint schema_migrations_pkey" ao tentar inserir a segunda migration
+-- com a mesma PK de versao (producao ja tinha 20261214180000 registrado com
+-- o nome remove_funcoes_superadas_sem_chamador). Conteudo inalterado.
+--
 -- EX-02 (anexo ANDAMENTO-EXECUCAO.md do manual do ecossistema): reservar_pix_fornecedor
 -- (20261213100000) nunca checou pagamento_solicitado_parcelas.liberacao_status —
 -- só podia, porque a tabela só nasceu um dia depois, em 20261214100100. O
