@@ -382,7 +382,7 @@ verify_jwt = false
 verify_jwt = false
 
 # verify_jwt=true explícito (padrão da CLI): funções que autenticam por JWT de usuário (getUser no código ou invocadas pelo front via
-# supabase.functions.invoke) ou por bearer da service key (calcular-slo-metrics-diario). Os guards em código seguem como defesa em profundidade.
+# supabase.functions.invoke) ou por bearer da service key. Os guards em código seguem como defesa em profundidade.
 # Sem bloco, scripts/migrate-functions.sh abortava com exit 6 e a função não entrava no deploy em lote.
 [functions.aceitar-convite]
 verify_jwt = true
@@ -390,8 +390,13 @@ verify_jwt = true
 [functions.calcular-health-score-operacional]
 verify_jwt = true
 
+# verify_jwt=false: job interno do pg_cron (migration
+# 20261216100000_cron_slo_metrics_diario.sql). O pg_cron nao envia JWT de
+# usuario nem a service key, entao o gateway rejeitava a chamada (401) antes do
+# handler; a prova de origem passa a ser o header `x-cron-secret` conferido por
+# `exigirChamadaInterna` (chave `internal_jobs`).
 [functions.calcular-slo-metrics-diario]
-verify_jwt = true
+verify_jwt = false
 
 # Job de backfill do grupo IBS/CBS (etapa 50). Chamado so pelo pg_cron com
 # x-cron-secret; verify_jwt=true nao atrapalha porque o cron manda a service key.
