@@ -34,7 +34,7 @@ const leitura = (dados, erro = null) => ({ dados, erro });
 function estado(over = {}) {
   return {
     vercelEnvs: leitura(new Map([['VITE_SUPABASE_PROJECT_ID', REF]])),
-    supabaseSecrets: leitura(new Set(['ASAAS_API_KEY'])),
+    supabaseVault: leitura(new Set(['ASAAS_API_KEY'])),
     githubSecrets: leitura(new Set(['E2E_USER_PASSWORD'])),
     githubVariables: leitura(new Map([['PROD_PROJECT_REF', REF]])),
     tokens: { vercel: true, supabase: true, github: true },
@@ -48,7 +48,7 @@ test('auditar: tudo cadastrado → zero falhas e zero linhas', opcoes, () => {
 });
 
 test('auditar: obrigatória ausente em cada destino vira [MISSING]; opcional e supabase_auto não', opcoes, () => {
-  const r = mod.auditar(VARS, estado({ vercelEnvs: leitura(new Map()), supabaseSecrets: leitura(new Set()), githubSecrets: leitura(new Set()), githubVariables: leitura(new Map()) }));
+  const r = mod.auditar(VARS, estado({ vercelEnvs: leitura(new Map()), supabaseVault: leitura(new Set()), githubSecrets: leitura(new Set()), githubVariables: leitura(new Map()) }));
   assert.equal(r.failures, 4);
   assert.deepEqual(r.linhas, [
     '  ❌ [MISSING] VITE_SUPABASE_PROJECT_ID → vercel',
@@ -59,7 +59,7 @@ test('auditar: obrigatória ausente em cada destino vira [MISSING]; opcional e s
 });
 
 test('auditar: sem token o destino é SKIP (não falha); destino desconhecido é [MISSING]', opcoes, () => {
-  const vazio = { vercelEnvs: leitura(new Map()), supabaseSecrets: leitura(new Set()), githubSecrets: leitura(new Set()), githubVariables: leitura(new Map()) };
+  const vazio = { vercelEnvs: leitura(new Map()), supabaseVault: leitura(new Set()), githubSecrets: leitura(new Set()), githubVariables: leitura(new Map()) };
   const r = mod.auditar(VARS, estado({ ...vazio, tokens: { vercel: false, supabase: false, github: false } }));
   assert.equal(r.failures, 0);
   assert.deepEqual(r.linhas, [
@@ -74,10 +74,10 @@ test('auditar: sem token o destino é SKIP (não falha); destino desconhecido é
 
 test('auditar: leitura falhada é [READ-FAIL] — uma falha por destino, sem enxurrada de [MISSING] falso', opcoes, () => {
   const muitas = Array.from({ length: 50 }, (_, i) => ({ name: `SEGREDO_${i}`, scope: 'edge', required: true, dest: 'supabase_vault' }));
-  const r = mod.auditar(muitas, estado({ supabaseSecrets: leitura(new Set(), 'HTTP 401') }));
+  const r = mod.auditar(muitas, estado({ supabaseVault: leitura(new Set(), 'HTTP 401') }));
   assert.equal(r.failures, 1, 'antes: 50 [MISSING] para um token expirado');
   assert.deepEqual(r.linhas.filter((l) => !l.includes('[ORPHAN-')), ['  ❌ [READ-FAIL] supabase_vault: leitura do destino falhou (HTTP 401)']);
-  const todos = mod.auditar(VARS, estado({ vercelEnvs: leitura(new Map(), 'HTTP 403'), supabaseSecrets: leitura(new Set(), 'TimeoutError'), githubSecrets: leitura(new Set(), 'HTTP 500'), githubVariables: leitura(new Map(), 'HTTP 404') }));
+  const todos = mod.auditar(VARS, estado({ vercelEnvs: leitura(new Map(), 'HTTP 403'), supabaseVault: leitura(new Set(), 'TimeoutError'), githubSecrets: leitura(new Set(), 'HTTP 500'), githubVariables: leitura(new Map(), 'HTTP 404') }));
   assert.equal(todos.failures, 4);
   assert.deepEqual(todos.linhas.map((l) => l.trim().split(' ')[1]), ['[READ-FAIL]', '[READ-FAIL]', '[READ-FAIL]', '[READ-FAIL]']);
 });
@@ -85,7 +85,7 @@ test('auditar: leitura falhada é [READ-FAIL] — uma falha por destino, sem enx
 test('auditar: cadastrada e não declarada é aviso [ORPHAN-*], não falha', opcoes, () => {
   const r = mod.auditar(VARS, estado({
     vercelEnvs: leitura(new Map([['VITE_SUPABASE_PROJECT_ID', REF], ['SOBRA_V', 'x']])),
-    supabaseSecrets: leitura(new Set(['ASAAS_API_KEY', 'SOBRA_S'])),
+    supabaseEdgeSecrets: leitura(new Set(['ASAAS_API_KEY', 'SOBRA_S'])),
     githubSecrets: leitura(new Set(['E2E_USER_PASSWORD', 'SOBRA_G'])),
     githubVariables: leitura(new Map([['PROD_PROJECT_REF', REF], ['SOBRA_GV', 'y']])),
   }));
@@ -109,8 +109,8 @@ test('auditar: referência de projeto apontando para outro banco é [BAD-REF]; v
 // ---- leitura dos destinos com `buscar` falso --------------------------------
 function buscarFalso(rotas) {
   const pedidos = [];
-  const buscar = async (url, headers) => {
-    pedidos.push({ url, headers });
+  const buscar = async (url, headers, corpo) => {
+    pedidos.push({ url, headers, corpo });
     const u = new URL(url);
     const rota = rotas[`${u.host}${u.pathname}`];
     if (rota === undefined) return { ok: false, erro: 'HTTP 404', json: null };
@@ -163,8 +163,9 @@ test('falha em qualquer etapa da leitura vira `erro`, nunca "destino vazio"', op
     [mod.fetchGithubSecrets, { [`${GH}/actions/secrets`]: paginar('secrets', []), [`${GH}/environments`]: paginar('environments', [{ name: 'P' }]) }, 'environment P: HTTP 404'],
     [mod.fetchGithubVariables, { [`${GH}/environments`]: paginar('environments', []), [`${GH}/actions/variables`]: falha }, 'HTTP 401'],
     [mod.fetchVercelEnvs, { 'api.vercel.com/v10/projects/prj_y/env': falha }, 'HTTP 401'],
-    [mod.fetchSupabaseSecrets, { [`api.supabase.com/v1/projects/${REF}/secrets`]: falha }, 'HTTP 401'],
-    [mod.fetchSupabaseSecrets, { [`api.supabase.com/v1/projects/${REF}/secrets`]: { message: 'não é lista' } }, 'resposta inesperada'],
+    [mod.fetchSupabaseVault, { [`api.supabase.com/v1/projects/${REF}/database/query/read-only`]: falha }, 'HTTP 401'],
+    [mod.fetchSupabaseVault, { [`api.supabase.com/v1/projects/${REF}/database/query/read-only`]: { message: 'não é lista' } }, 'resposta inesperada'],
+    [mod.fetchSupabaseEdgeSecrets, { [`api.supabase.com/v1/projects/${REF}/secrets`]: falha }, 'HTTP 401'],
   ];
   for (const [fn, rotas, esperado] of casos) {
     const r = await fn(CONFIG, buscarFalso(rotas).buscar);
@@ -175,7 +176,7 @@ test('falha em qualquer etapa da leitura vira `erro`, nunca "destino vazio"', op
 test('sem token nenhum destino é consultado', opcoes, async () => {
   const proibido = async () => { throw new Error('rede não pode ser tocada'); };
   const semTokens = { ...CONFIG, vercelToken: '', supabasePat: '', githubToken: '' };
-  for (const fn of [mod.fetchVercelEnvs, mod.fetchSupabaseSecrets, mod.fetchGithubSecrets, mod.fetchGithubVariables]) {
+  for (const fn of [mod.fetchVercelEnvs, mod.fetchSupabaseVault, mod.fetchSupabaseEdgeSecrets, mod.fetchGithubSecrets, mod.fetchGithubVariables]) {
     const r = await fn(semTokens, proibido);
     assert.equal(r.erro, null);
     assert.equal(r.dados.size, 0);
@@ -200,7 +201,8 @@ test('Vercel: só valor `plain` é comparado — cifrado/secret não gera [BAD-R
 test('executar: ponta a ponta com destinos falsos; nenhuma linha traz o token', opcoes, async () => {
   const { buscar } = buscarFalso({
     'api.vercel.com/v10/projects/prj_y/env': { envs: [{ key: 'VITE_SUPABASE_PROJECT_ID', value: 'errado', type: 'plain' }] },
-    [`api.supabase.com/v1/projects/${REF}/secrets`]: [{ name: 'ASAAS_API_KEY' }, { name: 'ORFA' }],
+    [`api.supabase.com/v1/projects/${REF}/secrets`]: [{ name: 'ORFA' }],
+    [`api.supabase.com/v1/projects/${REF}/database/query/read-only`]: [{ name: 'ASAAS_API_KEY' }],
     [`${GH}/actions/secrets`]: { erro: 'HTTP 403' },
     [`${GH}/environments`]: paginar('environments', []),
     [`${GH}/actions/variables`]: paginar('variables', []),
@@ -225,6 +227,39 @@ test('manifesto real: sem tokens é tudo SKIP, zero falhas e zero rede', opcoes,
   assert.ok(r.linhas.every((l) => /^ {2}⚠️ {2}SKIP \S+ \(sem (VERCEL_TOKEN|SUPABASE_PAT|GITHUB_TOKEN)\)$/.test(l)), r.linhas.find((l) => !l.includes('SKIP')));
   const destinos = new Set(manifesto.vars.map((v) => v.dest));
   for (const d of destinos) assert.ok(['vercel', 'supabase_vault', 'supabase_auto', 'github_actions', 'github_actions_vars'].includes(d), `destino sem tratamento no auditor: ${d}`);
+});
+
+// ---- destino `supabase_vault` (o bug que reprovou o inventário semanal) ----
+test('auditar: Vault ilegível por falta de privilégio (403) é [SKIP-VAULT], não [MISSING] em série', opcoes, () => {
+  const r = mod.auditar(VARS, estado({ supabaseVault: leitura(new Set(), 'HTTP 403') }));
+  assert.equal(r.failures, 0);
+  assert.deepEqual(r.linhas, ['  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (HTTP 403)']);
+});
+
+test('fetchSupabaseVault: lê `vault.secrets` por SQL (POST) e aceita lista ou { result }', opcoes, async () => {
+  const { buscar, pedidos } = buscarFalso({
+    [`api.supabase.com/v1/projects/${REF}/database/query/read-only`]: [
+      { name: 'ASAAS_API_KEY' },
+      { name: 'BLING_CLIENT_SECRET' },
+      { semnome: true },
+    ],
+  });
+  const r = await mod.fetchSupabaseVault(CONFIG, buscar);
+  assert.deepEqual([...r.dados].sort(), ['ASAAS_API_KEY', 'BLING_CLIENT_SECRET']);
+  assert.equal(r.erro, null);
+  assert.equal(pedidos[0].url, `https://api.supabase.com/v1/projects/${REF}/database/query/read-only`);
+  const corpo = JSON.parse(pedidos[0].corpo);
+  assert.match(corpo.query, /^select name from vault\.secrets$/);
+  assert.equal(JSON.stringify(corpo).includes('secret '), false, 'não pode pedir a coluna do segredo');
+});
+
+test('fetchSupabaseVault: /secrets não é o destino do manifesto — quem usa é o leitor de órfãs', opcoes, async () => {
+  const { buscar, pedidos } = buscarFalso({
+    [`api.supabase.com/v1/projects/${REF}/secrets`]: [{ name: 'SO_EDGE' }],
+  });
+  const edge = await mod.fetchSupabaseEdgeSecrets(CONFIG, buscar);
+  assert.deepEqual([...edge.dados], ['SO_EDGE']);
+  assert.match(pedidos[0].url, /\/secrets$/);
 });
 
 // ---- `get` contra servidor HTTP local ---------------------------------------
