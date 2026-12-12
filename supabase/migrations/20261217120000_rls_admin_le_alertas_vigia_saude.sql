@@ -13,6 +13,10 @@
 --
 -- Trabalho resgatado da branch `claude/feat-painel-vigia-saude-261207-0052`:
 -- o painel, o hook e o teste chegaram à main, esta migration não.
+-- Baseline: `scripts/integrity/baseline/expected-policies.json` (chave `alertas`) sobe de 3 para 4
+-- numa PR de `chore` depois que esta migration rodar em staging/producao -- no mesmo PR o gate #26
+-- reprova ("policies.changed: alertas 4 -> 3") porque o baseline descreve o estado aplicado no banco.
+
 DROP POLICY IF EXISTS "Admins podem ver alertas do vigia de saude" ON public.alertas;
 
 CREATE POLICY "Admins podem ver alertas do vigia de saude"
