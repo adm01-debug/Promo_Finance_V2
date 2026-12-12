@@ -205,7 +205,10 @@ Deno.serve(
             .from('relatorios_tributarios_agendados')
             .update(
               ok
-                ? { ultimo_envio_em: agora, proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio) }
+                ? {
+                    ultimo_envio_em: agora,
+                    proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio),
+                  }
                 : { proximo_envio_em: calcularRetentativa() }
             )
             .eq('id', ag.id);
