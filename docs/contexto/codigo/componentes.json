@@ -9282,7 +9282,7 @@
     "NovaNFeForm"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 556,
    "dominio": "components/nfe",
    "hooks_locais": [
     "useCatalogoCclasstrib",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 930,
+ "total": 931,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 829
+  "unit": 830
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 626
+   "arquivos": 627
   },
   {
    "padrao": "outro",
@@ -2116,7 +2116,7 @@
   {
    "arquivo": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
    "tipo": "unit",
-   "linhas": 258,
+   "linhas": 273,
    "testa": [
     "src/components/nfe/NovaNFeForm.tsx",
     "src/components/nfe/nfe-types.ts",
@@ -2125,7 +2125,7 @@
     "src/lib/nfe/pre-validacao-nota.ts",
     "src/lib/tributario/produtos/cclasstrib-padrao.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/nfe/__tests__/sefaz-monitor-sem-laco.test.tsx",
@@ -5402,6 +5402,15 @@
     "src/lib/reforma-tributaria/cronograma-oficial.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/lib/reforma-tributaria/__tests__/totalizar.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/lib/reforma-tributaria/totalizar.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
@@ -9062,6 +9071,7 @@
   "src/lib/reforma-tributaria/calcular-tributos.ts": 1,
   "src/lib/reforma-tributaria/cronograma-oficial.ts": 2,
   "src/lib/reforma-tributaria/simulador.ts": 1,
+  "src/lib/reforma-tributaria/totalizar.ts": 1,
   "src/lib/reforma-tributaria/types.ts": 1,
   "src/lib/safe-markdown.ts": 1,
   "src/lib/scrollMemory.ts": 3,

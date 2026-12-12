@@ -5468,6 +5468,7 @@
    "src/lib/nfe/pre-validacao-nota.ts",
    "src/lib/nfe/pre-validar-ibscbs.ts",
    "src/lib/reforma-tributaria/base-calculo.ts",
+   "src/lib/reforma-tributaria/totalizar.ts",
    "src/lib/tributario/icms/tabelas.ts",
    "src/lib/tributario/natureza-operacao.ts",
    "src/lib/tributario/produtos/cclasstrib-padrao.ts"

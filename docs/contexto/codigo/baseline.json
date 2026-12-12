@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0",
+  "commit": "c26ccece73278310f4a37b97603800cb12efd74d",
   "branch": "main",
-  "data_commit": "2026-12-11T23:44:32-03:00",
+  "data_commit": "2026-12-12T04:36:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c26ccec",
+    "data": "2026-12-12",
+    "assunto": "feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)"
+   },
+   {
+    "sha": "d982a37",
+    "data": "2026-12-12",
+    "assunto": "chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)"
+   },
+   {
+    "sha": "b7c0887",
+    "data": "2026-12-12",
+    "assunto": "chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)"
+   },
    {
     "sha": "cbd7a95",
     "data": "2026-12-11",
@@ -116,24 +131,9 @@
     "sha": "5f739ca",
     "data": "2026-12-10",
     "assunto": "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)"
-   },
-   {
-    "sha": "a4bdc9f",
-    "data": "2026-12-10",
-    "assunto": "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)"
-   },
-   {
-    "sha": "2200f3d",
-    "data": "2026-12-10",
-    "assunto": "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)"
-   },
-   {
-    "sha": "2ab10cc",
-    "data": "2026-12-10",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)"
    }
   ],
-  "arquivos_mudados_7d": 1051,
+  "arquivos_mudados_7d": 1055,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 109
+    "mudancas": 103
    },
    {
     "pasta": "src/components/contas-receber",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5061,
-  "arquivos_codigo": 3270,
-  "linhas_codigo": 568278,
+  "arquivos_total": 5062,
+  "arquivos_codigo": 3271,
+  "linhas_codigo": 568349,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 341,
   "migrations": 1231,
   "cron_jobs": 37,
-  "testes": 930,
+  "testes": 931,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 246
@@ -696,7 +696,7 @@
   },
   "src/components": {
    "arquivos": 1225,
-   "linhas": 202748
+   "linhas": 202781
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 22317
   },
   "src/lib": {
-   "arquivos": 582,
-   "linhas": 82110
+   "arquivos": 583,
+   "linhas": 82148
   },
   "src/main.tsx": {
    "arquivos": 1,

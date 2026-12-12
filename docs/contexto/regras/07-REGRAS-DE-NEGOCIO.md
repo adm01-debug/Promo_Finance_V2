@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbd7a95aee` · branch `main` · 2026-12-12 03:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c26ccece73` · branch `main` · 2026-12-12 11:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6139,7 +6139,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7222 testes em 718 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7227 testes em 719 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6235,6 +6235,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/currency.test.ts` | 18 | Currency Utilities - Robustness & Regression · Floating Point Precision · deve somar valores decimais corretamente evitando erros de precisão IEEE 754 · deve lidar com somas complexas com muitos decimais … |
 | `src/lib/__tests__/db-gates.test.ts` | 18 | classificarSeveridade · vazamento entre empresas em RPC/view é crítico · policy (gate 25): escrita é crítica, leitura é alta · search_path e PII são altos; índice de empresa e retenção são médios … |
 | `src/lib/__tests__/passkeys-regras.test.ts` | 18 | nome da passkey · recusa vazio e acima do limite; aceita nome normal · normaliza espaços e rotula passkey sem nome · rotula o tipo conforme o autenticador … |
+| `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 17 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
 | `src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx` | 17 | NavigationTributaria · Renderização de grupos · renderiza grupos na versão mobile · Badge de alertas dinâmico … |
 | `src/hooks/__tests__/savedFiltersValidation.test.ts` | 17 | savedFiltersValidation > isAppRole · aceita os 4 papéis canônicos · rejeita valor inválido %p · savedFiltersValidation > normalizeRoles … |
 | `src/hooks/__tests__/useConciliacaoPage.importacao.test.tsx` | 17 | useConciliacaoPage — carregamento inicial · sem conta selecionada não consulta transações e mantém a lista vazia · normaliza receita e despesa ao carregar transações bancárias · notifica erro de consulta e não mantém dados parciais … |
@@ -6250,7 +6251,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/elisao/__tests__/orquestrador-elisao.e2e.test.ts` | 17 | E2E orquestrador-elisao — cobertura das 9 estratégias · Lucro Real maximiza estratégias aplicáveis vs Lucro Presumido vs Simples · JCP só é aplicável em Lucro Real com PL e lucro suficientes · REINTEGRA aplicável apenas com receita de exportação > 0 … |
 | `supabase/functions/n8n-callback/index.test.ts` | 17 | n8n-callback: OPTIONS responde 200 sem tocar body ou DB · n8n-callback: 405 para método inválido · n8n-callback: 503 quando o segredo não está configurado · n8n-callback: 401 com segredo incorreto … |
 | `src/components/contas-receber/__tests__/ContasReceberFilters.test.tsx` | 16 | ContasReceberFilters · Busca textual · renderiza input de busca · chama onSearchChange ao digitar … |
-| `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 16 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
 | `src/components/ui/__tests__/alert.test.tsx` | 16 | Alert · renders with children · has role= · renders default variant with bg-muted … |
 | `src/lib/__tests__/regua-cobranca-template.contract.test.ts` | 16 | executar-regua-cobranca — usa o template real · consulta templates_cobranca · carrega o template em cada envio (chamada real, não código morto) · seleciona assunto e corpo do template … |
 | `src/lib/contabil/__tests__/livro-razao.test.ts` | 16 | calcularLivroRazao · acumula saldo a partir do saldo anterior (débito soma, crédito subtrai) · saldo final = saldo anterior + débitos - créditos, sem deriva de ponto flutuante · período sem movimento mantém o saldo anterior … |
@@ -6443,7 +6443,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/useConvitesContador.test.tsx` | 8 | useConvitesContador · lista por empresa sem pedir token · não consulta sem empresa ou quando desabilitado · propaga erro da consulta … |
 | `src/hooks/__tests__/mfa-sessoes-erro.test.tsx` | 8 | useMFA — leitura dos fatores (E-056) · erro do servidor não vira  · exceção também expõe o erro, em vez de falhar calada · sucesso limpa o erro e reflete o fator verificado … |
 | `src/hooks/__tests__/useBenchmarksSetoriais.test.tsx` | 8 | useBenchmarksSetoriais · lista da tabela, ordenada, normalizando numeric em string · expõe o erro da consulta · criar grava com indicador padrão e invalida a lista … |
-| … +418 linhas — lista completa em `context.json` | | |
+| … +419 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

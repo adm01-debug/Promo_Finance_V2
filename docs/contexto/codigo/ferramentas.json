@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3126)",
+   "TypeScript (3127)",
    "SQL (1324)",
    "Markdown (246)",
    "JSON (102)",
@@ -1165,7 +1165,7 @@
   {
    "arquivo": "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
    "titulo": "Plano Front-End — 190 etapas de correção e melhoria (2026-11-22)",
-   "linhas": 1389
+   "linhas": 1410
   },
   {
    "arquivo": "docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md",
@@ -1180,7 +1180,7 @@
   {
    "arquivo": "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
    "titulo": "Plano UX de Navegação — 200 etapas (2026-11-22)",
-   "linhas": 1373
+   "linhas": 1395
   },
   {
    "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_2026-09-27.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0` (2026-12-11T23:44:32-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c26ccece73278310f4a37b97603800cb12efd74d` (2026-12-12T04:36:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3126), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3127), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5061 |
-| arquivos_codigo | 3270 |
-| linhas_codigo | 568278 |
+| arquivos_total | 5062 |
+| arquivos_codigo | 3271 |
+| linhas_codigo | 568349 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1231 |
 | cron_jobs | 37 |
-| testes | 930 |
+| testes | 931 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 246 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (862), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
 - servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (626), outro (144), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (627), outro (144), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -646,10 +646,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (315 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
-- `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1389 linhas)
+- `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1410 linhas)
 - `docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md` — Plano de Melhorias e Correções — 50 Etapas (741 linhas)
 - `docs/PLANO_RTC_RECEITAFEDERAL_100_ETAPAS.md` — PLANO — Incorporação do RTC (Regime Tributário de Caixa) ao módulo tributário do Promo_Finance_V2 (176 linhas)
-- `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md` — Plano UX de Navegação — 200 etapas (2026-11-22) (1373 linhas)
+- `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md` — Plano UX de Navegação — 200 etapas (2026-11-22) (1395 linhas)
 - `docs/PLANO_WORKFLOWS_100_ETAPAS_2026-09-27.md` — Plano de correções e melhorias — GitHub Workflows (100 etapas) (192 linhas)
 - `docs/QA_EXHAUSTIVE_REPORT.md` — Relatório QA Exaustivo — 2026-07-22 (68 linhas)
 - `docs/QA_VALIDATION_REPORT.md` — QA Validation Report — Auditoria Exaustiva (123 linhas)
@@ -673,6 +673,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `c26ccec` feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)
+- 2026-12-12 `d982a37` chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)
+- 2026-12-12 `b7c0887` chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)
 - 2026-12-11 `cbd7a95` feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)
 - 2026-12-11 `ca8b135` feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)
 - 2026-12-11 `46e1500` chore(db): regenera tipos Supabase após drift de schema (#907)
@@ -685,9 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `c5179bf` fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)
 - 2026-12-11 `fc30441` fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)
 - 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
-- 2026-12-10 `97491bc` fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)
-- 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
-- 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
