@@ -73,7 +73,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['bling-proxy', 'json', 'jwt', false],
   ['bling-webhook', 'text', 'hmac', false],
   ['calcular-health-score-operacional', 'json', 'jwt', true],
-  ['calcular-slo-metrics-diario', 'none', 'secret', true],
+  ['calcular-slo-metrics-diario', 'none', 'secret', false],
   ['calculo-iva', 'json', 'jwt', true],
   ['categorizar-despesa', 'json', 'jwt', false],
   ['ci-security-gate-log', 'json', 'secret', false],

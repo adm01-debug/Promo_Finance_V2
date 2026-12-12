@@ -1,5 +1,6 @@
 [
   { "jobname": "auditar-acessos-cross-tenant", "schedule": "10 * * * *" },
+  { "jobname": "calcular-slo-metrics-diario", "schedule": "55 23 * * *" },
   { "jobname": "capture-index-usage-daily", "schedule": "20 4 * * *" },
   { "jobname": "capture-slow-queries", "schedule": "0 * * * *" },
   { "jobname": "cleanup-cron-logs", "schedule": "0 4 * * 0" },
