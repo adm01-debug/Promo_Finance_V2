@@ -7,7 +7,31 @@
 > **Última auditoria:** 2026-07-16
 > **Total de funções auditadas:** 72
 > **Status geral:** ✅ Todas com `search_path` explícito (`public, pg_catalog[, extensions]`).
-> **Exposição a `anon`:** apenas 1 função (`resolve_sso_providers_for_domain`), intencional.
+> **Exposição a `anon`:** 2 funções, ambas intencionais e pré-login — ver abaixo.
+
+### Funções executáveis por `anon`
+
+Levantadas a partir dos `GRANT`/`REVOKE` das migrations, na ordem em que foram
+aplicadas (o estado final é o da última migration que toca a função):
+
+| Função | Por que `anon` | O que devolve | Evidência |
+|---|---|---|---|
+| `resolve_sso_providers_for_domain(text)` | Roda antes do login para descobrir se o domínio do e-mail usa SSO. | Lista de provedores do domínio. | grant em `20260825130000_fixes_phd_validation.sql:9`; justificado em `20261204140000_revoke_lockout_rpcs_sem_chamador.sql:20` |
+| `is_user_locked(text)` | `handleSignIn` precisa saber que a conta está bloqueada **antes** de chamar `signInWithPassword`; sem `anon` o lockout não tinha efeito. | **Apenas `boolean`** — nenhum contador, data ou duração. `FALSE` para e-mail inexistente, então não confirma cadastro. | criada em `20260903001300_add_is_user_locked_function.sql` (`RETURNS boolean`, `SECURITY DEFINER`, `SET search_path`); mantida por desenho em `20261209095000_restringe_trigger_audit_e_super_admin.sql:8` |
+
+Funções que já tiveram `anon` e **não** têm mais:
+
+- `get_lockout_details(text)` — `REVOKE`/regrant só a `service_role` em
+  `20261211110000_fecha_execute_funcoes_manutencao.sql:64`. Expunha contadores e
+  duração, o que servia de oracle de enumeração; por isso `is_user_locked`
+  passou a ser o único caminho público.
+- `increment_failed_attempts(text)` — `REVOKE ALL ... FROM PUBLIC, anon,
+  authenticated` em `20261211110000_fecha_execute_funcoes_manutencao.sql:43`.
+- `gerar_numero_acordo()` — concedida só a `authenticated, service_role` em
+  `20260827101000_hardening_views_pii_rpcs.sql:13`.
+
+> Este levantamento é estático (migrations). O estado efetivo do banco de
+> produção não foi consultado nesta revisão.
 
 ---
 
