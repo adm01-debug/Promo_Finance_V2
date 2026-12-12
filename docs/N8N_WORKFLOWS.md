@@ -3,7 +3,7 @@
 ## Endpoints
 
 - **Dispatch (backend → n8n)**: `POST /functions/v1/n8n-dispatch`
-  Header obrigatório: `x-n8n-secret: <N8N_DISPATCH_SECRET>` (sem ele a função responde 401).
+  Header obrigatório: `x-n8n-secret: <N8N_DISPATCH_SECRET>` (sem ele a função responde 401). O secret é conferido com comparação timing-safe em `n8n-dispatch/index.ts:99` **antes** do kill-switch de integração — requisição sem o header nunca recebe o 503 que revelaria a configuração.
 
   ```json
   {
@@ -38,7 +38,7 @@ VALUES ('Triagem risco alto', 'driver_approval', 'https://n8n.exemplo/webhook/xy
 `Webhook (min=40,max=69)` → `HTTP Request` → callback `create_task`:
 
 ```json
-{ "action": "create_task", "payload": { "title": "Revisar motorista", "description": "Score {{ $json.risk_score }}", "deal_id": {{ $json.deal_id }} } }
+{ "action": "create_task", "payload": { "subject": "Revisar motorista", "deal_id": 1234 } }
 ```
 
 ### 3. Disparo condicional (risco alto ≥ 70)
