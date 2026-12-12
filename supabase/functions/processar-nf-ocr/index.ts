@@ -6,7 +6,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import {
   montarAtualizacaoErro,
@@ -61,10 +61,12 @@ serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
-      try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY não configurado');
+      const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+      // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
+      // baixar o arquivo ou gastar chamada de IA.
+      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
+      try {
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,

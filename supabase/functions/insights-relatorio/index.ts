@@ -9,7 +9,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 const log = createLogger('insights-relatorio');
 
 const InsightsRelatorioBodySchema = z.object({
@@ -48,7 +48,7 @@ export const handler = async (req: Request): Promise<Response> => {
     if (!validation.success) return validation.response;
     const { dados, contexto } = validation.data;
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY não configurada');
+    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
     const prompt = `Você é um CFO especialista em análise financeira para empresas de eventos. Analise os dados abaixo e forneça insights acionáveis em português brasileiro.
 
