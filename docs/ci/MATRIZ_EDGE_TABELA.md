@@ -6,7 +6,7 @@
 > Não cobre: tabelas acessadas por `.rpc()` (chamada de função, não de tabela), por nome em variável
 > (`from(nome)`) nem por SQL cru. Chamadas `storage.from('bucket')` são bucket de storage, não tabela, e ficam de fora.
 
-**123 edge functions · 131 tabelas citadas · 31 funções sem `.from()` literal.**
+**123 edge functions · 132 tabelas citadas · 31 funções sem `.from()` literal.**
 
 ## Por função
 
@@ -54,7 +54,7 @@
 | `eventos-despachante` | — |
 | `eventos-inbox` | — |
 | `executar-analise-preditiva` | `alertas_preditivos`, `clientes`, `contas_bancarias`, `contas_pagar`, `contas_receber`, `empresas`, `historico_analises_preditivas`, `historico_score_saude`, `metas_financeiras`, `recomendacoes_metas_ia`, `transacoes_bancarias`, `user_empresas` |
-| `executar-fechamento-tributario` | `apuracoes_tributarias`, `contas_bancarias`, `empresas`, `fechamentos_tributarios`, `regime_decision_cache`, `relatorios_tributarios`, `transacoes_bancarias`, `user_roles`, `verificacoes_conformidade` |
+| `executar-fechamento-tributario` | `apuracoes_tributarias`, `contas_bancarias`, `darfs`, `empresas`, `fechamentos_tributarios`, `regime_decision_cache`, `sped_contabil_arquivos`, `transacoes_bancarias`, `user_roles`, `verificacoes_conformidade` |
 | `executar-regua-cobranca` | `contas_receber`, `execucoes_regua_cobranca`, `regua_cobranca`, `templates_cobranca` |
 | `executar-relatorios` | `contas_bancarias`, `contas_pagar`, `contas_receber`, `historico_relatorios`, `relatorios_agendados`, `user_empresas` |
 | `expert-agent` | — |
@@ -64,7 +64,7 @@
 | `gerar-alertas` | `alertas`, `contas_pagar`, `contas_receber`, `metas_financeiras` |
 | `gerar-alertas-dispatcher` | — |
 | `gerar-alertas-tributarios` | `alertas_tributarios`, `apuracoes_tributarias`, `benchmarks_setoriais`, `edge_function_logs`, `empresas`, `faturamento_mensal`, `folha_pagamento`, `movimentacoes`, `notas_fiscais` |
-| `gerar-dre-tributaria` | `empresas`, `faturamento_mensal`, `user_empresas` |
+| `gerar-dre-tributaria` | `empresas`, `faturamento_mensal`, `user_empresas`, `vw_dre_mensal` |
 | `gerar-heatmap-tributario` | `faturamento_mensal`, `user_empresas` |
 | `gerar-pacote-evidencias` | `evidencias_pacotes`, `user_empresas`, `user_roles` |
 | `gerar-pdf-tributario` | `apuracoes_tributarias`, `empresas`, `user_empresas` |
@@ -184,6 +184,7 @@
 | `convites` | `aceitar-convite`, `enviar-convite-organizacao` |
 | `convites_contador` | `convidar-contador`, `validar-token-contador` |
 | `cron_job_logs` | `sefaz-dfe-dispatcher` |
+| `darfs` | `executar-fechamento-tributario` |
 | `digest_envios_log` | `enviar-digest-conformidade` |
 | `edge_function_logs` | `gerar-alertas-tributarios` |
 | `elisao_tarefas_acionaveis` | `bitrix24-sync` |
@@ -242,7 +243,6 @@
 | `regras_contabilizacao_automatica` | `contabilizar-evento` |
 | `regua_cobranca` | `executar-regua-cobranca` |
 | `relatorios_agendados` | `executar-relatorios` |
-| `relatorios_tributarios` | `executar-fechamento-tributario` |
 | `relatorios_tributarios_agendados` | `enviar-relatorios-tributarios-agendados`, `gerar-resumo-executivo-semanal`, `verificar-conformidade-fiscal` |
 | `resumos_executivos_semanais` | `gerar-resumo-executivo-semanal` |
 | `scim_operations_log` | `scim-server` |
@@ -250,7 +250,7 @@
 | `sefaz_dfe_cursor` | `nfe-upload-certificado`, `sefaz-dfe-dispatcher`, `sefaz-dfe-puxar` |
 | `slo_metrics_diarias` | `calcular-slo-metrics-diario` |
 | `solicitacoes_lgpd` | `calcular-health-score-operacional`, `gerar-acoes-recomendadas`, `processar-solicitacao-lgpd` |
-| `sped_contabil_arquivos` | `gerar-sped-ecd`, `gerar-sped-ecf` |
+| `sped_contabil_arquivos` | `executar-fechamento-tributario`, `gerar-sped-ecd`, `gerar-sped-ecf` |
 | `sso_login_attempts` | `sso-callback`, `sso-initiate`, `sso-logout` |
 | `sso_providers` | `scim-server`, `sso-callback`, `sso-initiate`, `sso-logout`, `sso-test-login` |
 | `sso_role_mappings` | `scim-server`, `sso-callback`, `sso-test-login` |
@@ -266,6 +266,7 @@
 | `user_sessions` | `validate-ip-geo` |
 | `vendas_recebidas` | `receber-venda-aprovada` |
 | `verificacoes_conformidade` | `executar-fechamento-tributario`, `verificar-conformidade-fiscal` |
+| `vw_dre_mensal` | `gerar-dre-tributaria` |
 | `vw_edge_health` | `calcular-slo-metrics-diario` |
 | `vw_tributario_dashboard` | `gerar-relatorio-anual` |
 | `webhook_simulation_results` | `webhook-simulator` |
