@@ -20,6 +20,7 @@ import { calcularGrupoIbscbs, resolverCclassTribPadrao } from '@/lib/nfe/grupo-i
 import { calcularBaseCalculo } from '@/lib/reforma-tributaria/base-calculo';
 import { adaptarItem, preValidarIbscbs } from '@/lib/nfe/pre-validar-ibscbs';
 import { crtDoRegime, totaisDaNota } from '@/lib/nfe/pre-validacao-nota';
+import { totalizarTributos } from '@/lib/reforma-tributaria/totalizar';
 import { PreValidacaoIbscbs } from './PreValidacaoIbscbs';
 import {
   cclasstribManualAposTroca,
@@ -195,7 +196,17 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   };
 
   const totalProdutos = itens.reduce((acc, item) => acc + item.valorTotal, 0);
-  const totalIbscbs = itens.reduce((acc, item) => acc + (item.vCBS ?? 0) + (item.vIBS ?? 0), 0);
+  // NT 2025.002 / rejeicao 1091: vTotalTributos = soma item a item de CBS + IBS
+  // (split UF/Municipio quando o item traz) + IS. Somar aliquotas sobre a base
+  // agregada diverge por arredondamento.
+  const totalTributos = totalizarTributos(
+    itens.map((item) => ({
+      valorCBS: item.vCBS ?? 0,
+      valorIBS: item.vIBS ?? 0,
+      valorIBSUF: item.vIBSUF,
+      valorIBSMun: item.vIBSMun,
+    }))
+  );
   // Item com enquadramento sem linha no catalogo da RFB entra no total como zero:
   // enquanto existir, o total de IBS/CBS e parcial.
   const itensSemReferencia = itens.filter(
@@ -437,7 +448,14 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
             <span className="text-sm text-muted-foreground">
               CBS + IBS dos itens ({ANO_REFERENCIA}):
             </span>
-            <p className="text-xl font-bold">{formatCurrency(totalIbscbs)}</p>
+            <p className="text-xl font-bold">{formatCurrency(totalTributos.totalGeral)}</p>
+            {totalTributos.totalGeral > 0 && (
+              <p className="text-xs text-muted-foreground">
+                IBS UF {formatCurrency(totalTributos.totalIBSUF)} · IBS Mun{' '}
+                {formatCurrency(totalTributos.totalIBSMun)} · CBS{' '}
+                {formatCurrency(totalTributos.totalCBS)}
+              </p>
+            )}
             {itensSemReferencia > 0 && (
               <p className="text-xs text-warning">
                 Parcial: {itensSemReferencia} {itensSemReferencia === 1 ? 'item sem' : 'itens sem'}{' '}
