@@ -20,7 +20,7 @@ export interface PreferenciasSistema {
 export const PREFERENCIAS_DEFAULT: PreferenciasSistema = {
   notificacoesEmail: true,
   notificacoesPush: true,
-  alertasVencimento: 3,
+  alertasVencimento: 7,
   alertasFluxoCaixa: true,
   temaEscuro: false,
   formatoData: 'dd/MM/yyyy',
@@ -38,6 +38,11 @@ const KEY = 'configuracoes.sistema';
  * tela só exibia toast de sucesso e nada era gravado — no reload tudo voltava
  * ao default. Com a tabela restaurada (migration 20261121000000), o load lê a
  * chave do usuário e o save faz upsert; sem registro ainda, usa o default.
+ *
+ * `alertasVencimento` é lido pelo cron `gerar_alertas_vencimento` (migration
+ * 20261217130000): quem nunca salvou recebe a janela de 7 dias, que era o
+ * comportamento fixo anterior — por isso o default aqui também é 7, para a tela
+ * não prometer 3 dias enquanto o servidor alerta com 7.
  */
 export function usePreferenciasSistema() {
   const { user } = useAuth();
