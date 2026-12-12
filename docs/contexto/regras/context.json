@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c26ccece73278310f4a37b97603800cb12efd74d",
+  "sha": "6f8bdd3a401da771889f058ba9253bc136320460",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-12 11:16 UTC",
-  "files_total": 5096,
-  "code_files": 4596,
-  "code_lines": 659209
+  "generated_at": "2026-12-12 13:41 UTC",
+  "files_total": 5100,
+  "code_files": 4599,
+  "code_lines": 659523
  },
  "version": "1.3.2",
- "facts_hash": "0fed055ae85f125c",
+ "facts_hash": "f51cf3ba78639869",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1689,
-   ".tsx": 1437,
+   ".ts": 1691,
+   ".tsx": 1438,
    ".sql": 1324,
    ".mjs": 84,
    ".py": 46,
@@ -70477,12 +70477,17 @@
     "tables_transitive": [
      "contas_pagar",
      "contas_receber",
+     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs"
+     "frontend_performance_logs",
+     "user_empresas"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 19
+    "rpc_transitive": [
+     "log_audit",
+     "registrar_auditoria_config"
+    ],
+    "deps_count": 27
    },
    {
     "path": "",
@@ -70705,10 +70710,11 @@
      "upload-anexo"
     ],
     "rpc_transitive": [
+     "log_audit",
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 167
+    "deps_count": 171
    },
    {
     "path": "",
@@ -71271,8 +71277,10 @@
      "asaas-proxy",
      "bitrix24-sync"
     ],
-    "rpc_transitive": [],
-    "deps_count": 49
+    "rpc_transitive": [
+     "log_audit"
+    ],
+    "deps_count": 55
    },
    {
     "path": "/categorias",
@@ -71655,10 +71663,11 @@
     ],
     "rpc_transitive": [
      "aprovar_solicitacao_pagamento",
+     "log_audit",
      "registrar_auditoria_config",
      "registrar_pagamento_titulo"
     ],
-    "deps_count": 153
+    "deps_count": 157
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -71718,10 +71727,11 @@
      "upload-anexo"
     ],
     "rpc_transitive": [
+     "log_audit",
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 181
+    "deps_count": 183
    },
    {
     "path": "/contratos",
@@ -77657,7 +77667,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1228,
+  "components_count": 1229,
   "hooks": [
    {
     "name": "useContacts",
@@ -81346,8 +81356,8 @@
   },
   {
    "module": "src/components",
-   "files": 1225,
-   "lines": 204006,
+   "files": 1226,
+   "lines": 204179,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82026,8 +82036,8 @@
   },
   {
    "module": "src/lib",
-   "files": 583,
-   "lines": 82731,
+   "files": 585,
+   "lines": 82864,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82235,7 +82245,7 @@
   {
    "module": "src/pages",
    "files": 323,
-   "lines": 53909,
+   "lines": 53917,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -100584,6 +100594,10 @@
     "text": "* Explicação em linguagem de negócio do porquê do ajuste. */"
    },
    {
+    "file": "src/lib/tributario/empresa-candidata.ts",
+    "text": "nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como"
+   },
+   {
     "file": "src/lib/tributario/encargos-folha.ts",
     "text": "Extraído de `shared-logic.ts` (modularização max-lines). Ciclo de tipo apenas."
    },
@@ -118859,6 +118873,11 @@
     "value": "1"
    },
    {
+    "file": "src/lib/tributario/empresa-candidata.ts",
+    "name": "AVISO_REGIME_AUSENTE",
+    "value": "'Regime tributário não cadastrado — pontuada como Lucro Real'"
+   },
+   {
     "file": "src/lib/tributario/encargos-folha.ts",
     "name": "TERCEIROS_PADRAO",
     "value": "0.058"
@@ -122203,6 +122222,12 @@
    },
    {
     "file": "src/components/boletos/NovoBoletoForm.tsx",
+    "field": "tipo",
+    "value": "venda_produto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/boletos/NovoBoletoForm.tsx",
     "field": "type",
     "value": "receber",
     "kind": "compara"
@@ -124038,6 +124063,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/contas-pagar/ContaPagarFormFields.tsx",
+    "field": "tipo",
+    "value": "compra_produto",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx",
     "field": "status",
     "value": "aprovada",
@@ -124329,6 +124360,12 @@
     "file": "src/components/contas-receber/ContaReceberForm.tsx",
     "field": "status",
     "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contas-receber/ContaReceberFormFields.tsx",
+    "field": "tipo",
+    "value": "venda_produto",
     "kind": "escreve"
    },
    {
@@ -146574,6 +146611,34 @@
     "name": "sem a preferência continua animando palavra por palavra"
    },
    {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "EmpresaActionPicker — fonte externa de empresas"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "mostra as empresas passadas por prop, mesmo fora do escopo do usuário"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "marca exatamente uma opção como sugerida pela IA"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "exibe o aviso de regime ausente junto da opção afetada"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "escolher dispara onChange e audita a decisão"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "sem empresas em nenhuma fonte, explica como resolver"
+   },
+   {
+    "file": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    "name": "ignora empresa_id que não está na lista (sem crash)"
+   },
+   {
     "file": "src/components/empresas/__tests__/EmpresaCardView.padrao.test.tsx",
     "name": "EmpresaCardView — empresa padrão"
    },
@@ -163640,6 +163705,42 @@
    {
     "file": "src/lib/tributario/__tests__/drift-guard-obrigacoes.test.ts",
     "name": "mantém as funções de dias úteis do espelho idênticas às do módulo DARF"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "regimeTributarioValido"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "aceita os três regimes do union"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "rejeita nulo, vazio e texto fora do union"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "empresasParaCandidatas"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "usa o regime real e não gera aviso quando está cadastrado"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "cai em lucro_real COM aviso quando o regime não está cadastrado"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "preserva inativa e usa razão social quando não há nome fantasia"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "não perde empresa alguma: uma candidata por empresa de entrada"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    "name": "lista vazia devolve candidatas vazias e nenhum aviso"
    },
    {
     "file": "src/lib/tributario/__tests__/fator-r.test.ts",
@@ -196302,6 +196403,10 @@
       "escreve:src/pages/ConciliacaoPendentes.tsx",
       "escreve:src/pages/DashboardEmpresa.tsx"
      ],
+     "venda_produto": [
+      "escreve:src/components/boletos/NovoBoletoForm.tsx",
+      "escreve:src/components/contas-receber/ContaReceberFormFields.tsx"
+     ],
      "desconto": [
       "compara:src/components/cobranca/NegociacaoIA.tsx",
       "escreve:src/components/cobranca/NegociacaoIA.tsx"
@@ -196509,6 +196614,9 @@
      ],
      "conta-pagar": [
       "escreve:src/components/contas-pagar/ContaPagarForm.tsx"
+     ],
+     "compra_produto": [
+      "escreve:src/components/contas-pagar/ContaPagarFormFields.tsx"
      ],
      "bancario": [
       "compara:src/components/contas-pagar/LeitorCodigoBarras.tsx",
@@ -229357,7 +229465,7 @@
   },
   "src/components/boletos/NovoBoletoForm.tsx": {
    "path": "src/components/boletos/NovoBoletoForm.tsx",
-   "lines": 251,
+   "lines": 260,
    "exports": [
     "function NovoBoletoForm"
    ],
@@ -229407,6 +229515,11 @@
     {
      "field": "type",
      "value": "receber",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "venda_produto",
      "kind": "escreve"
     },
     {
@@ -235029,9 +235142,16 @@
   },
   "src/components/contas-pagar/ContaPagarFormFields.tsx": {
    "path": "src/components/contas-pagar/ContaPagarFormFields.tsx",
-   "lines": 377,
+   "lines": 387,
    "exports": [
     "function ContaPagarFormFields"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "compra_produto",
+     "kind": "escreve"
+    }
    ]
   },
   "src/components/contas-pagar/ContaPagarFormFormulario.tsx": {
@@ -235804,14 +235924,21 @@
   },
   "src/components/contas-receber/ContaReceberFormFields.tsx": {
    "path": "src/components/contas-receber/ContaReceberFormFields.tsx",
-   "lines": 400,
+   "lines": 397,
    "exports": [
     "function ContaReceberFormFields"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "venda_produto",
+     "kind": "escreve"
+    }
    ]
   },
   "src/components/contas-receber/ContaReceberFormFields.types.ts": {
    "path": "src/components/contas-receber/ContaReceberFormFields.types.ts",
-   "lines": 83,
+   "lines": 81,
    "exports": [
     "interface ContaReceberFormValues",
     "interface ClienteOption",
@@ -237769,7 +237896,7 @@
   },
   "src/components/empresa/EmpresaActionPicker.tsx": {
    "path": "src/components/empresa/EmpresaActionPicker.tsx",
-   "lines": 171,
+   "lines": 190,
    "exports": [
     "interface EmpresaActionPickerProps",
     "function EmpresaActionPicker"
@@ -237795,6 +237922,21 @@
     "function EmpresaScopeBar"
    ],
    "doc": "EmpresaScopeBar — substitui o EmpresaSwitcher legado. - Mostra badges das empresas em escopo - Toggle \"📊 Consolidado\" / \"🎯 Focado\" - Multi-select via popover (consolidado) - Single-select via popover (focado) - Suporta atalho Cmd+E (ou Ctrl+E) para abrir"
+  },
+  "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx": {
+   "path": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "doc": "O picker nasceu lendo `useEmpresaScope()` (vínculos do usuário). Para usar nos formulários de criação ele precisa aceitar a lista de empresas do próprio formulário — senão esconde CNPJ que o operador pode lançar.",
+   "tests": [
+    "EmpresaActionPicker — fonte externa de empresas",
+    "mostra as empresas passadas por prop, mesmo fora do escopo do usuário",
+    "marca exatamente uma opção como sugerida pela IA",
+    "exibe o aviso de regime ausente junto da opção afetada",
+    "escolher dispara onChange e audita a decisão",
+    "sem empresas em nenhuma fonte, explica como resolver",
+    "ignora empresa_id que não está na lista (sem crash)"
+   ]
   },
   "src/components/empresas/AnimatedCounter.tsx": {
    "path": "src/components/empresas/AnimatedCounter.tsx",
@@ -274669,6 +274811,27 @@
     "* Explicação em linguagem de negócio do porquê do ajuste. */"
    ]
   },
+  "src/lib/tributario/empresa-candidata.ts": {
+   "path": "src/lib/tributario/empresa-candidata.ts",
+   "lines": 54,
+   "exports": [
+    "const AVISO_REGIME_AUSENTE",
+    "interface EmpresaCadastrada",
+    "interface CandidatasDoFormulario",
+    "function regimeTributarioValido",
+    "function empresasParaCandidatas"
+   ],
+   "params": [
+    {
+     "name": "AVISO_REGIME_AUSENTE",
+     "value": "'Regime tributário não cadastrado — pontuada como Lucro Real'"
+    }
+   ],
+   "rule_comments": [
+    "nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como"
+   ],
+   "doc": "Converte empresas cadastradas em candidatas do motor `recomendarEmpresa`. O motor exige um regime tributário e assume Lucro Real quando não recebe nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como Lucro Real, mas a escolha mostra um aviso para o operador saber que a sugestão f …"
+  },
   "src/lib/tributario/encargos-folha.ts": {
    "path": "src/lib/tributario/encargos-folha.ts",
    "lines": 59,
@@ -275921,6 +276084,22 @@
     "o módulo ",
     "expõe exatamente a mesma superfície pública por módulo",
     "mantém as funções de dias úteis do espelho idênticas às do módulo DARF"
+   ]
+  },
+  "src/lib/tributario/__tests__/empresa-candidata.test.ts": {
+   "path": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "regimeTributarioValido",
+    "aceita os três regimes do union",
+    "rejeita nulo, vazio e texto fora do union",
+    "empresasParaCandidatas",
+    "usa o regime real e não gera aviso quando está cadastrado",
+    "cai em lucro_real COM aviso quando o regime não está cadastrado",
+    "preserva inativa e usa razão social quando não há nome fantasia",
+    "não perde empresa alguma: uma candidata por empresa de entrada",
+    "lista vazia devolve candidatas vazias e nenhum aviso"
    ]
   },
   "src/lib/tributario/__tests__/fator-r.test.ts": {
@@ -282507,7 +282686,7 @@
   },
   "src/pages/BoletosHeader.tsx": {
    "path": "src/pages/BoletosHeader.tsx",
-   "lines": 140,
+   "lines": 148,
    "exports": [
     "function BoletosHeader"
    ],
@@ -311875,10 +312054,62 @@
   }
  },
  "git": {
-  "sha": "c26ccece73278310f4a37b97603800cb12efd74d",
+  "sha": "6f8bdd3a401da771889f058ba9253bc136320460",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6f8bdd3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
+    "files": []
+   },
+   {
+    "sha": "5701fcb",
+    "date": "2026-12-12",
+    "author": "Copilot App",
+    "subject": "chore: aplica prettier em ContaReceberFormFields.types.ts",
+    "files": [
+     "src/components/contas-receber/ContaReceberFormFields.types.ts"
+    ]
+   },
+   {
+    "sha": "2a37c79",
+    "date": "2026-12-12",
+    "author": "Claude",
+    "subject": "docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)",
+    "files": [
+     "docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md"
+    ]
+   },
+   {
+    "sha": "76055fc",
+    "date": "2026-12-12",
+    "author": "Claude",
+    "subject": "feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto",
+    "files": [
+     "src/components/boletos/NovoBoletoForm.tsx",
+     "src/components/contas-pagar/ContaPagarFormFields.tsx",
+     "src/components/contas-receber/ContaReceberFormFields.tsx",
+     "src/components/contas-receber/ContaReceberFormFields.types.ts",
+     "src/components/empresa/EmpresaActionPicker.tsx",
+     "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+     "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+     "src/lib/tributario/empresa-candidata.ts",
+     "src/pages/BoletosHeader.tsx"
+    ]
+   },
+   {
+    "sha": "b2df08c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)",
+    "files": [
+     "docs/FUNCIONALIDADES_SISTEMA.md",
+     "docs/GAPS_ENTERPRISE.md"
+    ]
+   },
    {
     "sha": "c26ccec",
     "date": "2026-12-12",
@@ -312172,134 +312403,23 @@
      "docs/agentes/vercel-deploy.md",
      "scripts/ci/audit-env.ts"
     ]
-   },
-   {
-    "sha": "a4bdc9f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(barramento): painel do barramento de eventos (resgate da branch de outro agente) (#884)",
-    "files": [
-     ".env.example",
-     ".prettierignore",
-     ".promo-tarefas.lock",
-     "docs/MATRIZ_PAPEIS.md",
-     "env.manifest.json",
-     "src/components/admin/barramento/EntradaErrosBarramento.tsx",
-     "src/components/admin/barramento/FilaSaidaBarramento.tsx",
-     "src/components/admin/barramento/RotasBarramento.tsx",
-     "src/components/admin/barramento/barramentoUi.ts",
-     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-     "src/hooks/admin/__tests__/useBarramento.test.ts",
-     "src/hooks/admin/useBarramento.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/edge-functions.security.test.ts",
-     "src/lib/navigation.ts",
-     "src/pages/admin/AdminBarramento.tsx",
-     "src/routes/adminPages.ts",
-     "src/routes/adminRoutes.tsx",
-     "src/test/vendor/eventos-despachante.contract.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/create-handler-gate_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/migrations/20261214150000_barramento_painel_rpc.sql"
-    ]
-   },
-   {
-    "sha": "2200f3d",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(db): reservar_pix_fornecedor passa a checar parcela liberada (EX-02) (#889)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "env.manifest.json",
-     "supabase/migrations/20261214180000_reservar_pix_checa_parcela_liberada.sql",
-     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql"
-    ]
-   },
-   {
-    "sha": "2ab10cc",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/sistema.md",
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "ceabd8f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "793e7aa",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/components/admin/telemetry/TelemetryCharts.tsx",
-     "src/components/admin/telemetry/weekly-trend/TrendBarChart.tsx",
-     "src/components/analytics/InadimplenciaSegmentada.tsx",
-     "src/components/bi/BICharts.tsx",
-     "src/components/bi/BIEmpresasTab.tsx",
-     "src/components/dashboard-empresa/EmpresaCharts.tsx",
-     "src/components/dashboard-receber/ReceberCharts.tsx",
-     "src/components/dashboard/TopCentrosCustoChart.tsx",
-     "src/components/dashboard/previsao-ia/PrevisaoIATendencias.tsx",
-     "src/components/fluxo-caixa/FluxoCaixaBarChart.tsx",
-     "src/components/fluxo-caixa/GraficoCenarios.tsx",
-     "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-     "src/components/insights-ia/AprendizadoMetricasTab.tsx",
-     "src/components/insights-ia/anomalia/HistoricoContextualCard.tsx",
-     "src/components/nfe/SefazAnalytics.tsx",
-     "src/components/nfe/sefaz-monitor/SefazChartsRow.tsx",
-     "src/components/orcamento/OrcamentoChartsView.tsx",
-     "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx",
-     "src/components/reforma-tributaria/DashboardMetricasTributarias.tsx",
-     "src/components/reforma-tributaria/DashboardReformaVisaoGeral.tsx",
-     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-     "src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx",
-     "src/components/reforma-tributaria/simulador/SimuladorChartsGrid.tsx",
-     "src/components/relatorios/RelatoriosComparativo.tsx",
-     "src/components/relatorios/RelatoriosInadimplenciaCard.tsx",
-     "src/components/relatorios/RelatoriosVisaoGeral.tsx",
-     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-     "src/components/tesouraria/ProjectedCashFlowChart.tsx",
-     "src/components/tributario/ConformidadeHistoricoCard.tsx",
-     "src/components/tributario/ProjecaoConformidadeCard.tsx",
-     "src/components/tributario/dashboard/ComparativoRegimes.tsx",
-     "src/components/tributario/dashboard/ConformidadeTendenciaWidget.tsx",
-     "src/components/tributario/dashboard/EvolucaoCargaChart.tsx",
-     "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx",
-     "src/components/tributario/historico/EvolucaoChart.tsx",
-     "src/components/ui/chart.tsx",
-     "src/pages/Asaas.parts.tsx",
-     "src/pages/CentroCustosArvoreOrcadoVsRealizado.tsx",
-     "src/pages/Cobrancas.tsx",
-     "src/pages/benchmarking/BenchmarkResultTabs.tsx",
-     "src/pages/tributario/SimulacaoRegimes.parts.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
-    5
-   ],
-   [
-    ".github/workflows/ci.yml",
     4
    ],
    [
+    "src/components/contas-receber/ContaReceberFormFields.types.ts",
+    2
+   ],
+   [
     "src/components/nfe/NovaNFeForm.tsx",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -312307,28 +312427,48 @@
     2
    ],
    [
-    "src/hooks/admin/__tests__/useBarramento.test.ts",
-    2
+    "docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md",
+    1
    ],
    [
-    "src/hooks/admin/useBarramento.ts",
-    2
+    "src/components/boletos/NovoBoletoForm.tsx",
+    1
    ],
    [
-    "AGENTS.md",
-    2
+    "src/components/contas-pagar/ContaPagarFormFields.tsx",
+    1
    ],
    [
-    "docs/agentes/sistema.md",
-    2
+    "src/components/contas-receber/ContaReceberFormFields.tsx",
+    1
    ],
    [
-    "docs/agentes/vercel-deploy.md",
-    2
+    "src/components/empresa/EmpresaActionPicker.tsx",
+    1
    ],
    [
-    "env.manifest.json",
-    2
+    "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+    1
+   ],
+   [
+    "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+    1
+   ],
+   [
+    "src/lib/tributario/empresa-candidata.ts",
+    1
+   ],
+   [
+    "src/pages/BoletosHeader.tsx",
+    1
+   ],
+   [
+    "docs/FUNCIONALIDADES_SISTEMA.md",
+    1
+   ],
+   [
+    "docs/GAPS_ENTERPRISE.md",
+    1
    ],
    [
     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
@@ -312344,30 +312484,6 @@
    ],
    [
     "docs/receitafederal/VERSOES_RFB.md",
-    1
-   ],
-   [
-    "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
-    1
-   ],
-   [
-    "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
-    1
-   ],
-   [
-    "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/SRECommandCenter.tsx",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c26ccece73278310f4a37b97603800cb12efd74d` (2026-12-12T04:36:15-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f8bdd3a401da771889f058ba9253bc136320460` (2026-12-12T10:10:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3127), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3130), SQL (1324), Markdown (247), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5062 |
-| arquivos_codigo | 3271 |
-| linhas_codigo | 568349 |
+| arquivos_total | 5066 |
+| arquivos_codigo | 3274 |
+| linhas_codigo | 568660 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1231 |
 | cron_jobs | 37 |
-| testes | 931 |
+| testes | 933 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 246 |
+| docs_md | 247 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
 - componentes: src/components (862), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
-- servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (627), outro (144), co-localizado (*.test) (105)
+- servicos_logica: src/lib (330), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (629), outro (144), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -78,7 +78,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/bi | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/bitrix | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/bling | 0 | 0 | 14 | 44 | 2 | 22 |
-| components/boletos | 0 | 0 | 5 | 1 | 0 | 5 |
+| components/boletos | 0 | 0 | 5 | 6 | 0 | 7 |
 | components/clientes | 0 | 0 | 7 | 38 | 2 | 19 |
 | components/cobranca | 0 | 0 | 24 | 46 | 3 | 26 |
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-contingency | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
-| lib/tributario | 0 | 0 | 134 | 0 | 0 | 14 |
+| lib/tributario | 0 | 0 | 135 | 0 | 0 | 14 |
 | pages | 11 | 64 | 109 | 444 | 53 | 207 |
 | pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
@@ -485,7 +485,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
-- componentes_orfaos: 27 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx, src/components/layout/EmpresaSwitcher.tsx
+- componentes_orfaos: 26 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/layout/EmpresaSwitcher.tsx, src/components/nfe/SefazStatusPanel.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, MODE, NODE_ENV
@@ -669,10 +669,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (129 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `6f8bdd3` Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905
+- 2026-12-12 `5701fcb` chore: aplica prettier em ContaReceberFormFields.types.ts
+- 2026-12-12 `2a37c79` docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)
+- 2026-12-12 `76055fc` feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto
+- 2026-12-12 `b2df08c` docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)
 - 2026-12-12 `c26ccec` feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)
 - 2026-12-12 `d982a37` chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)
 - 2026-12-12 `b7c0887` chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)
@@ -683,11 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `c08d050` infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)
 - 2026-12-11 `f7bcee3` feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)
 - 2026-12-11 `aea7bc0` feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)
-- 2026-12-11 `b535934` fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)
-- 2026-12-11 `ab8f0f0` infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)
-- 2026-12-11 `c5179bf` fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)
-- 2026-12-11 `fc30441` fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)
-- 2026-12-11 `e9e1174` fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

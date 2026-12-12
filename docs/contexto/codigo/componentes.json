@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1091,
- "orfaos": 27,
+ "orfaos": 26,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -3248,7 +3248,7 @@
     "NovoBoletoForm"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 259,
    "dominio": "components/boletos",
    "hooks_locais": [],
    "tabelas": [
@@ -6223,7 +6223,7 @@
     "ContaPagarFormFields"
    ],
    "export_default": null,
-   "linhas": 376,
+   "linhas": 386,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6531,7 +6531,7 @@
     "ContaReceberFormFields"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 396,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [],
@@ -7665,15 +7665,15 @@
     "EmpresaActionPickerProps"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 189,
    "dominio": "components/empresa",
    "hooks_locais": [
     "useEmpresaScope"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 3,
+   "orfao": false
   },
   {
    "arquivo": "src/components/empresa/EmpresaBadge.tsx",
@@ -14811,7 +14811,7 @@
     "BoletosHeader"
    ],
    "export_default": null,
-   "linhas": 139,
+   "linhas": 147,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

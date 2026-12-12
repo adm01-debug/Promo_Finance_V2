@@ -1852,13 +1852,15 @@
    "src/lib/pdf-generator.ts"
   ],
   "src/components/boletos/NovoBoletoForm.tsx": [
+   "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useBoletos.types.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/tributario/empresa-candidata.ts"
   ],
   "src/components/categorias/CategoriaForm.tsx": [
    "src/components/categorias/categoria-icones.ts",
@@ -3788,6 +3790,7 @@
   ],
   "src/components/contas-pagar/ContaPagarFormFields.tsx": [
    "src/components/contas-pagar/CategorizacaoIABadge.tsx",
+   "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
@@ -3795,6 +3798,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/tributario/empresa-candidata.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contas-pagar/ContaPagarFormFormulario.tsx": [
@@ -4021,12 +4025,14 @@
    "src/components/contas-receber/ContaReceberFormFieldsCliente.tsx",
    "src/components/contas-receber/ContaReceberFormFieldsObservacoes.tsx",
    "src/components/contas-receber/ContaReceberFormFieldsRecorrente.tsx",
+   "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/tributario/empresa-candidata.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contas-receber/ContaReceberFormFieldsCamposCondicionais.tsx": [
@@ -9777,6 +9783,10 @@
   "src/lib/tributario/elisao/regras-creditos-schema.ts": [
    "src/integrations/supabase/types.ts",
    "src/lib/tributario/elisao/regras-creditos.ts"
+  ],
+  "src/lib/tributario/empresa-candidata.ts": [
+   "src/lib/tributario/recomendar-empresa.ts",
+   "src/lib/tributario/types.ts"
   ],
   "src/lib/tributario/encargos-folha.ts": [
    "src/lib/tributario/shared-logic.ts"

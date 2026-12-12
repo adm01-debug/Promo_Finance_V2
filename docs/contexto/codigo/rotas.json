@@ -3173,10 +3173,15 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useBoletos",
     "useCallback",
+    "useContext",
+    "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaScope",
     "useHistoricoBoletos",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "useQuery",
@@ -3185,12 +3190,19 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
-    "useTransform"
+    "useTemVinculoAtivo",
+    "useTransform",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAuth",
     "useBoletos",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
     "useHistoricoBoletos",
-    "useSoundFeedback"
+    "useSoundFeedback",
+    "useTemVinculoAtivo",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "asaas_customers",
@@ -3201,9 +3213,13 @@
     "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "historico_cobrancas_boletos"
+    "historico_cobrancas_boletos",
+    "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit",
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "asaas-proxy",
     "bitrix24-sync"
@@ -3215,7 +3231,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -5447,6 +5463,7 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "log_audit",
     "registrar_auditoria_config",
     "registrar_pagamento_titulo"
    ],
@@ -5466,7 +5483,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -5752,6 +5769,7 @@
    ],
    "rpcs": [
     "criar_acordo_parcelamento",
+    "log_audit",
     "registrar_auditoria_config",
     "registrar_recebimento_titulo",
     "reprocess_dlq"
@@ -5775,7 +5793,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 202
+   "arquivos_puxados": 206
   },
   {
    "protegida": true,

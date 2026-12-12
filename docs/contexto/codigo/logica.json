@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 350,
+ "total": 351,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 329,
+  "lib": 330,
   "python": 15
  },
  "arquivos": [
@@ -8231,6 +8231,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tributario/empresa-candidata.ts",
+   "camada": "lib",
+   "exports": [
+    "AVISO_REGIME_AUSENTE",
+    "CandidatasDoFormulario",
+    "EmpresaCadastrada",
+    "empresasParaCandidatas",
+    "regimeTributarioValido"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/boletos",
+    "components/contas-pagar",
+    "components/contas-receber"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/tributario/encargos-folha.ts",
    "camada": "lib",
    "exports": [
@@ -10101,11 +10130,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/empresa"
+    "components/empresa",
+    "lib/tributario"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -10501,7 +10531,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/empresa",
     "hooks",

@@ -1254,24 +1254,34 @@
    "modulo": "components/boletos",
    "arquivos": 5,
    "testes": 1,
-   "linhas": 909,
+   "linhas": 918,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 5,
    "hooks_locais": [
-    "useHistoricoBoletos"
+    "useAuth",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "useHistoricoBoletos",
+    "useTemVinculoAtivo",
+    "useUserEmpresas"
    ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
     "contas_pagar",
     "contas_receber",
+    "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "historico_cobrancas_boletos"
+    "historico_cobrancas_boletos",
+    "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit",
+    "registrar_auditoria_config"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -1302,10 +1312,12 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/empresa",
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/tributario"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -2736,7 +2748,7 @@
    "modulo": "components/contas-pagar",
    "arquivos": 19,
    "testes": 2,
-   "linhas": 3436,
+   "linhas": 3446,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2826,6 +2838,7 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "log_audit",
     "registrar_auditoria_config",
     "registrar_pagamento_titulo"
    ],
@@ -2870,6 +2883,7 @@
    "depende_de_modulos": [
     "components/common",
     "components/custom-fields",
+    "components/empresa",
     "components/financeiro",
     "components/motion",
     "components/navigation",
@@ -2879,6 +2893,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "lib/tributario",
     "types"
    ],
    "pacotes_externos": [
@@ -2896,7 +2911,7 @@
    "modulo": "components/contas-receber",
    "arquivos": 40,
    "testes": 10,
-   "linhas": 6853,
+   "linhas": 6848,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2990,6 +3005,7 @@
    ],
    "rpcs": [
     "criar_acordo_parcelamento",
+    "log_audit",
     "registrar_auditoria_config",
     "registrar_recebimento_titulo",
     "reprocess_dlq"
@@ -3050,6 +3066,7 @@
     "components/cobranca",
     "components/common",
     "components/custom-fields",
+    "components/empresa",
     "components/financeiro",
     "components/navigation",
     "components/shared",
@@ -3059,6 +3076,7 @@
     "integrations/supabase",
     "lib",
     "lib/financeiro",
+    "lib/tributario",
     "types"
    ],
    "pacotes_externos": [
@@ -3819,8 +3837,8 @@
   {
    "modulo": "components/empresa",
    "arquivos": 3,
-   "testes": 0,
-   "linhas": 494,
+   "testes": 1,
+   "linhas": 513,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3867,6 +3885,9 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "components/boletos",
+    "components/contas-pagar",
+    "components/contas-receber",
     "components/layout",
     "pages"
    ],
@@ -11507,9 +11528,9 @@
   },
   {
    "modulo": "lib/tributario",
-   "arquivos": 134,
-   "testes": 102,
-   "linhas": 20428,
+   "arquivos": 135,
+   "testes": 103,
+   "linhas": 20481,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11575,7 +11596,10 @@
    "importado_por_outros_modulos": [
     "components/admin",
     "components/bling",
+    "components/boletos",
     "components/contabilidade",
+    "components/contas-pagar",
+    "components/contas-receber",
     "components/dashboard",
     "components/empresa",
     "components/empresas",
@@ -11632,7 +11656,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 21185,
+   "linhas": 21193,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

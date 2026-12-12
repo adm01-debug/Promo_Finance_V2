@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 931,
+ "total": 933,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 830
+  "unit": 832
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 627
+   "arquivos": 629
   },
   {
    "padrao": "outro",
@@ -1801,6 +1801,16 @@
     "src/components/effects/BlurText.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
+   "tipo": "unit",
+   "linhas": 139,
+   "testa": [
+    "src/components/empresa/EmpresaActionPicker.tsx",
+    "src/lib/tributario/recomendar-empresa.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/empresas/__tests__/EmpresaCardView.padrao.test.tsx",
@@ -5750,6 +5760,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/lib/tributario/empresa-candidata.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/tributario/__tests__/fator-r.test.ts",
    "tipo": "unit",
    "linhas": 22,
@@ -8707,6 +8726,7 @@
   "src/components/dashboard/DashboardExecutivo.tsx": 1,
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
   "src/components/effects/BlurText.tsx": 1,
+  "src/components/empresa/EmpresaActionPicker.tsx": 1,
   "src/components/empresa/EmpresaScopeBar.tsx": 1,
   "src/components/empresas/EmpresaCardView.tsx": 1,
   "src/components/empresas/EmpresaForm.tsx": 1,
@@ -9144,6 +9164,7 @@
   "src/lib/tributario/elisao/regras-creditos-schema.ts": 2,
   "src/lib/tributario/elisao/regras-creditos.ts": 1,
   "src/lib/tributario/elisao/types.ts": 5,
+  "src/lib/tributario/empresa-candidata.ts": 1,
   "src/lib/tributario/fator-r.ts": 3,
   "src/lib/tributario/folha/fpas-terceiros.ts": 1,
   "src/lib/tributario/folha/index.ts": 1,
@@ -9184,7 +9205,7 @@
   "src/lib/tributario/projecao-reforma-salva.ts": 2,
   "src/lib/tributario/projecao-reforma.ts": 6,
   "src/lib/tributario/rbt12.ts": 3,
-  "src/lib/tributario/recomendar-empresa.ts": 1,
+  "src/lib/tributario/recomendar-empresa.ts": 2,
   "src/lib/tributario/relatorio-pdf.ts": 1,
   "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts": 1,
   "src/lib/tributario/relatorio-pdf/charts.ts": 1,

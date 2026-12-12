@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (329)",
+   "src/lib (330)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (627)",
+   "co-localizado (__tests__) (629)",
    "outro (144)",
    "co-localizado (*.test) (105)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)",
-   "chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)",
-   "chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)",
-   "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)",
-   "feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)"
+   "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
+   "chore: aplica prettier em ContaReceberFormFields.types.ts",
+   "docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)",
+   "feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto",
+   "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c26ccece73278310f4a37b97603800cb12efd74d",
+  "commit": "6f8bdd3a401da771889f058ba9253bc136320460",
   "branch": "main",
-  "data_commit": "2026-12-12T04:36:15-03:00",
+  "data_commit": "2026-12-12T10:10:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f8bdd3",
+    "data": "2026-12-12",
+    "assunto": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905"
+   },
+   {
+    "sha": "5701fcb",
+    "data": "2026-12-12",
+    "assunto": "chore: aplica prettier em ContaReceberFormFields.types.ts"
+   },
+   {
+    "sha": "2a37c79",
+    "data": "2026-12-12",
+    "assunto": "docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)"
+   },
+   {
+    "sha": "76055fc",
+    "data": "2026-12-12",
+    "assunto": "feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto"
+   },
+   {
+    "sha": "b2df08c",
+    "data": "2026-12-12",
+    "assunto": "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)"
+   },
    {
     "sha": "c26ccec",
     "data": "2026-12-12",
@@ -106,38 +131,13 @@
     "sha": "34ecd6b",
     "data": "2026-12-10",
     "assunto": "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)"
-   },
-   {
-    "sha": "cfd39e6",
-    "data": "2026-12-10",
-    "assunto": "fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)"
-   },
-   {
-    "sha": "62daf84",
-    "data": "2026-12-10",
-    "assunto": "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)"
-   },
-   {
-    "sha": "7cc3522",
-    "data": "2026-12-10",
-    "assunto": "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)"
-   },
-   {
-    "sha": "396e4e1",
-    "data": "2026-12-10",
-    "assunto": "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)"
-   },
-   {
-    "sha": "5f739ca",
-    "data": "2026-12-10",
-    "assunto": "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)"
    }
   ],
-  "arquivos_mudados_7d": 1055,
+  "arquivos_mudados_7d": 1065,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 255
+    "mudancas": 257
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 89
+    "mudancas": 92
    },
    {
     "pasta": "src/components/layout",
@@ -305,18 +305,22 @@
    },
    {
     "autor": "Claude",
-    "commits": 68
+    "commits": 70
    },
    {
     "autor": "dependabot[bot]",
     "commits": 4
+   },
+   {
+    "autor": "Copilot App",
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5062,
-  "arquivos_codigo": 3271,
-  "linhas_codigo": 568349,
+  "arquivos_total": 5066,
+  "arquivos_codigo": 3274,
+  "linhas_codigo": 568660,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,10 +332,10 @@
   "tabelas": 341,
   "migrations": 1231,
   "cron_jobs": 37,
-  "testes": 931,
+  "testes": 933,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 246
+  "docs_md": 247
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -695,8 +699,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1225,
-   "linhas": 202781
+   "arquivos": 1226,
+   "linhas": 202953
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +723,8 @@
    "linhas": 22317
   },
   "src/lib": {
-   "arquivos": 583,
-   "linhas": 82148
+   "arquivos": 585,
+   "linhas": 82279
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +732,7 @@
   },
   "src/pages": {
    "arquivos": 323,
-   "linhas": 53586
+   "linhas": 53594
   },
   "src/routes": {
    "arquivos": 19,
@@ -1150,7 +1154,6 @@
   ],
   "componentes_orfaos": [
    "src/components/contabilidade/sped-ecd-atoms.tsx",
-   "src/components/empresa/EmpresaActionPicker.tsx",
    "src/components/layout/EmpresaSwitcher.tsx",
    "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2357,
- "arestas": 10356,
+ "nos": 2358,
+ "arestas": 10364,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 35
   },
   {
-   "arquivo": "src/contexts/useEmpresaScope.ts",
-   "importado_por": 33
+   "arquivo": "src/lib/tributario/types.ts",
+   "importado_por": 34
   },
   {
-   "arquivo": "src/lib/tributario/types.ts",
+   "arquivo": "src/contexts/useEmpresaScope.ts",
    "importado_por": 33
   }
  ],
@@ -230,7 +230,6 @@
   "public/sw.js",
   "src/components/auth/PermissionGate.hoc.tsx",
   "src/components/contabilidade/sped-ecd-atoms.tsx",
-  "src/components/empresa/EmpresaActionPicker.tsx",
   "src/components/layout/EmpresaSwitcher.tsx",
   "src/components/layout/page-transition.constants.ts",
   "src/components/nfe/SefazStatusPanel.tsx",
@@ -316,29 +315,29 @@
    "importado_por": 15
   },
   {
+   "modulo": "lib/tributario",
+   "depende_de": 4,
+   "importado_por": 15
+  },
+  {
+   "modulo": "components/contas-receber",
+   "depende_de": 15,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/contabilidade",
    "depende_de": 15,
    "importado_por": 1
   },
   {
-   "modulo": "components/contas-receber",
-   "depende_de": 13,
-   "importado_por": 3
-  },
-  {
-   "modulo": "lib/tributario",
-   "depende_de": 4,
-   "importado_por": 12
+   "modulo": "components/contas-pagar",
+   "depende_de": 14,
+   "importado_por": 2
   },
   {
    "modulo": "pages/admin",
    "depende_de": 14,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/contas-pagar",
-   "depende_de": 12,
-   "importado_por": 2
   },
   {
    "modulo": "components/conciliacao",

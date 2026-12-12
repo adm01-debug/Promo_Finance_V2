@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3127)",
+   "TypeScript (3130)",
    "SQL (1324)",
-   "Markdown (246)",
+   "Markdown (247)",
    "JSON (102)",
    "JavaScript (101)",
    "Python (46)",
@@ -1345,6 +1345,10 @@
   },
   {
    "pasta": "docs/evidencias",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/tributario",
    "arquivos_md": 1
   }
  ],
