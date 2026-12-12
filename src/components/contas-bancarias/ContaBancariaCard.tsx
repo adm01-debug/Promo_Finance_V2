@@ -1,7 +1,11 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import {
+  lerMapeamentoExtrato,
+  salvarMapeamentoExtrato,
+  type MapeamentoExtrato,
+} from '@/lib/conciliacao/mapeamento-extrato';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -58,25 +62,22 @@ export function ContaBancariaCard({
   onDelete,
 }: Props) {
   const [showMapping, setShowMapping] = useState(false);
-  const [mapping, setMapping] = useState<Record<string, string>>(
-    (conta as { mapeamento_extrato?: Record<string, string> }).mapeamento_extrato || {
-      data: 'Data',
-      descricao: 'Descrição',
-      valor: 'Valor',
-      tipo: 'Tipo',
-    }
+  const [mapping, setMapping] = useState<MapeamentoExtrato>(() =>
+    lerMapeamentoExtrato(
+      (conta as { configuracoes_conciliacao?: unknown }).configuracoes_conciliacao
+    )
   );
 
   const saveMapping = async () => {
-    const { error } = await supabase
-      .from('contas_bancarias')
-      .update({ mapeamento_extrato: mapping } as never)
-      .eq('id', conta.id);
-
-    if (error) toast.error('Erro ao salvar mapeamento');
-    else {
+    try {
+      // O destino canônico é configuracoes_conciliacao.mapeamento_extrato: a
+      // importação relê de lá, e gravar numa coluna solta sumia com o layout.
+      const salvo = await salvarMapeamentoExtrato(conta.id, mapping);
+      setMapping(salvo);
       toast.success('Mapeamento salvo com sucesso');
       setShowMapping(false);
+    } catch {
+      toast.error('Erro ao salvar mapeamento');
     }
   };
 
