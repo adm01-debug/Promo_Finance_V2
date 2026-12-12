@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { EnviarCobrancaDialog } from '../EnviarCobrancaDialog';
 
 // Mock window.open
@@ -13,8 +13,15 @@ vi.mock('sonner', () => ({
 
 // Etapa 202: o canal SMS chama a edge `enviar-sms-cobranca`.
 const mockInvoke = vi.fn();
+// O canal WhatsApp le o telefone do cliente para abrir a conversa no Zapp.
+const mockMaybeSingle = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { functions: { invoke: (...args: unknown[]) => mockInvoke(...args) } },
+  supabase: {
+    functions: { invoke: (...args: unknown[]) => mockInvoke(...args) },
+    from: () => ({
+      select: () => ({ eq: () => ({ maybeSingle: () => mockMaybeSingle() }) }),
+    }),
+  },
 }));
 
 describe('EnviarCobrancaDialog', () => {
@@ -26,11 +33,14 @@ describe('EnviarCobrancaDialog', () => {
     data_vencimento: '2025-03-15',
     status: 'pendente',
     empresa_id: 'empresa-1',
+    cliente_id: 'cliente-1',
   };
 
   beforeEach(() => {
     mockOpen.mockClear();
     mockInvoke.mockReset();
+    mockMaybeSingle.mockReset();
+    mockMaybeSingle.mockResolvedValue({ data: { telefone: '11999998888' }, error: null });
   });
 
   // ===== #2: Enviar Cobrança funcional =====
@@ -66,14 +76,27 @@ describe('EnviarCobrancaDialog', () => {
       expect(whatsappBtn?.className).toContain('success');
     });
 
-    it('abre WhatsApp web ao enviar', () => {
+    it('abre a conversa do cliente no Zapp ao enviar', async () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       fireEvent.click(screen.getByText(/Enviar via WhatsApp/i));
-      expect(mockOpen).toHaveBeenCalledWith(
-        expect.stringContaining('wa.me'),
-        '_blank',
-        'noopener,noreferrer'
+      await waitFor(() =>
+        expect(mockOpen).toHaveBeenCalledWith(
+          expect.stringContaining('view=inbox&telefone=5511999998888'),
+          '_blank',
+          'noopener,noreferrer'
+        )
       );
+      expect(mockOpen.mock.calls[0][0]).not.toContain('wa.me');
+    });
+
+    it('nao abre nada quando o cliente nao tem telefone valido', async () => {
+      mockMaybeSingle.mockResolvedValue({ data: { telefone: '' }, error: null });
+      const onOpenChange = vi.fn();
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
+      fireEvent.click(screen.getByText(/Enviar via WhatsApp/i));
+      await waitFor(() => expect(mockMaybeSingle).toHaveBeenCalled());
+      expect(mockOpen).not.toHaveBeenCalled();
+      expect(onOpenChange).not.toHaveBeenCalledWith(false);
     });
 
     it('abre mailto ao enviar por email', () => {
@@ -107,18 +130,19 @@ describe('EnviarCobrancaDialog', () => {
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
 
-    it('fecha dialog após enviar', () => {
+    it('fecha dialog após enviar', async () => {
       const onOpenChange = vi.fn();
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
       fireEvent.click(screen.getByText(/Enviar via/));
-      expect(onOpenChange).toHaveBeenCalledWith(false);
+      await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     });
 
-    it('inclui nome do cliente na mensagem WhatsApp', () => {
+    it('inclui nome do cliente na mensagem WhatsApp', async () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       fireEvent.click(screen.getByText(/Enviar via/));
+      await waitFor(() => expect(mockOpen).toHaveBeenCalled());
       const url = mockOpen.mock.calls[0][0] as string;
-      expect(url).toContain(encodeURIComponent('Cliente Teste'));
+      expect(new URL(url).searchParams.get('texto')).toContain('Cliente Teste');
     });
 
     it('alterna canal ao clicar', () => {
