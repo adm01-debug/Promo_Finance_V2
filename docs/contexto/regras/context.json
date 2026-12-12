@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "df3c9765c92bb0d4694924aa325e714edc154c1b",
+  "sha": "0e312e17b3ab1735c53b3d03b8cfc5de98b6dec8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-12 21:06 UTC",
-  "files_total": 5135,
-  "code_files": 4631,
-  "code_lines": 662365
+  "generated_at": "2026-12-12 22:27 UTC",
+  "files_total": 5136,
+  "code_files": 4632,
+  "code_lines": 662418
  },
  "version": "1.3.2",
- "facts_hash": "388f01006771cb72",
+ "facts_hash": "f13fb4f9efb83895",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1710,
    ".tsx": 1446,
-   ".sql": 1329,
+   ".sql": 1330,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -423,6 +423,8 @@
     "whatsapp-ai-analyzer",
     "whatsapp-webhook",
     "monitor-health",
+    "calcular-health-score-operacional",
+    "calcular-slo-metrics-diario",
     "reprocessar-creditos-ibscbs",
     "sync-catalogo-cclasstrib",
     "sync-catalogo-ncm-nbs",
@@ -56743,6 +56745,12 @@
     "schedule": "* * * * *",
     "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/eventos-despachante', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', ( SELECT valor FROM public.integration_secrets WHERE chave = 'promo_eventos_cron' LIMIT 1 ) ), body := '{}'::j …",
     "src": "supabase/migrations/20261214190000_agenda_eventos_despachante.sql"
+   },
+   {
+    "job": "calcular-slo-metrics-diario",
+    "schedule": "55 23 * * *",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/calcular-slo-metrics-diario', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', ( SELECT valor FROM public.integration_secrets WHERE chave = 'internal_jobs' LIMIT 1 ) ), body := '{\"s …",
+    "src": "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql"
    }
   ],
   "views": {
@@ -58080,6 +58088,7 @@
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
+   "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql",
    "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
    "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
    "supabase/migrations/20261217100000_eventos_reenviar_janela.sql",
@@ -72831,7 +72840,7 @@
      "OPTIONS",
      "POST"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "alertas",
      "apuracoes_tributarias",
@@ -72865,7 +72874,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "edge_function_logs",
      "integration_secrets",
@@ -82986,8 +82995,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1236,
-   "lines": 99753,
+   "files": 1237,
+   "lines": 99806,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -203527,6 +203536,8 @@
    "whatsapp-ai-analyzer",
    "whatsapp-webhook",
    "monitor-health",
+   "calcular-health-score-operacional",
+   "calcular-slo-metrics-diario",
    "reprocessar-creditos-ibscbs",
    "sync-catalogo-cclasstrib",
    "sync-catalogo-ncm-nbs",
@@ -312736,6 +312747,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql": {
+   "path": "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql",
+   "lines": 53
+  },
   "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql": {
    "path": "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
    "lines": 23
@@ -312990,10 +313005,22 @@
   }
  },
  "git": {
-  "sha": "df3c9765c92bb0d4694924aa325e714edc154c1b",
+  "sha": "0e312e17b3ab1735c53b3d03b8cfc5de98b6dec8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0e312e1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)",
+    "files": [
+     "scripts/integrity/baseline/expected-crons.json",
+     "supabase/config.toml",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql"
+    ]
+   },
    {
     "sha": "df3c976",
     "date": "2026-12-12",
@@ -313232,19 +313259,28 @@
     "author": "Copilot",
     "subject": "Merge remote-tracking branch 'origin/claude/fix-statuspage-dados-ficticios-261215-1030' into claude/valida-lote-261215-2300",
     "files": []
-   },
-   {
-    "sha": "a85d593",
-    "date": "2026-12-12",
-    "author": "Copilot",
-    "subject": "Merge remote-tracking branch 'origin/claude/fix-health-realtime-e-service-role-261215-1000' into claude/valida-lote-261215-2300",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "src/components/contas-receber/ContaReceberFormFields.types.ts",
     2
+   ],
+   [
+    "scripts/integrity/baseline/expected-crons.json",
+    1
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql",
+    1
    ],
    [
     "supabase/migrations/20261217120000_rls_admin_le_alertas_vigia_saude.sql",
@@ -313304,22 +313340,6 @@
    ],
    [
     "src/components/boletos/NovoBoletoForm.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarFormFields.tsx",
-    1
-   ],
-   [
-    "src/components/contas-receber/ContaReceberFormFields.tsx",
-    1
-   ],
-   [
-    "src/components/empresa/EmpresaActionPicker.tsx",
-    1
-   ],
-   [
-    "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
     1
    ]
   ]

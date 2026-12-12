@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df3c9765c92bb0d4694924aa325e714edc154c1b` (2026-12-12T16:47:57-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e312e17b3ab1735c53b3d03b8cfc5de98b6dec8` (2026-12-12T18:47:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3157), SQL (1329), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1330), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5101 |
+| arquivos_total | 5102 |
 | arquivos_codigo | 3301 |
 | linhas_codigo | 571218 |
 | rotas | 134 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1236 |
-| cron_jobs | 37 |
+| migrations | 1237 |
+| cron_jobs | 38 |
 | testes | 948 |
 | workflows | 20 |
 | scripts | 135 |
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `bling-proxy` (verify_jwt=false) — tabelas: bling_tokens, user_roles; chamada por 2 arquivo(s) do front
 - `bling-webhook` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, health_scores_operacionais, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front, por SQL/cron
-- `calcular-slo-metrics-diario` — tabelas: slo_metrics_diarias, vw_edge_health; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `calcular-slo-metrics-diario` (verify_jwt=false) — tabelas: slo_metrics_diarias, vw_edge_health; chamada por 0 arquivo(s) do front, por SQL/cron
 - `calculo-iva` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `categorizar-despesa` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `ci-security-gate-log` (verify_jwt=false) — tabelas: ci_security_gate_events; chamada por 0 arquivo(s) do front
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `whatsapp-webhook` (verify_jwt=false) — tabelas: asaas_audit_trail, execucoes_cobranca, historico_cobranca; chamada por 0 arquivo(s) do front
 
 ## Cron jobs (pg_cron / vercel)
+- `calcular-slo-metrics-diario` 55 23 * * * → edge calcular-slo-metrics-diario (20261216100000_cron_slo_metrics_diario.sql)
 - `capture-index-usage-daily` 20 4 * * * (20260729153623_f4950fa7-9942-486b-a971-7d6bd864836c.sql)
 - `capture-slow-queries` */15 * * * * (20260711153310_67e3959b-15ec-494d-869f-285ec3a9e765.sql)
 - `cleanup-rpc-obs-metrics-daily` 17 3 * * * (20260723123927_a8400102-ff92-427c-acd8-458bf4149ff6.sql)
@@ -466,7 +467,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Sentry, Supabase, i18next, react-query, zod
 - hosts mais citados: ai.gateway.lovable.dev, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, api.supabase.com, exemplo.com, x.supabase.co, bwwbeyolnnzppeuhgkcd.supabase.co, api.asaas.com, app.test, exemplo.test, wa.me, x.test, idp.acme
-- webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
+- webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, calcular-slo-metrics-diario, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZENVIA_TOKEN
 
 ## Permissões / papéis
@@ -479,7 +480,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 20 — ex.: Apuração IBS/CBS -> apuracao, Auditoria -> auditoria, Calculadora -> calculadora
-- edges_orfas: 10 — ex.: calcular-slo-metrics-diario, calculo-iva, gerar-snapshots-conformidade
+- edges_orfas: 9 — ex.: calculo-iva, gerar-snapshots-conformidade, get-mapbox-token
 - edges_chamadas_sem_pasta: 1 — ex.: receive-credit-decision
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
@@ -502,12 +503,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - package.json (12)
 - env.manifest.json (11)
+- supabase/functions/_shared/testing/contracts.registry.ts (11)
+- supabase/config.toml (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
-- supabase/functions/_shared/testing/contracts.registry.ts (10)
 - supabase/functions/asaas-webhook/index.ts (10)
 - .github/workflows/ci.yml (9)
 - src/pages/AdminTelemetria.tsx (9)
-- supabase/config.toml (9)
 - supabase/functions/n8n-callback/index.ts (9)
 - src/App.tsx (8)
 - src/integrations/supabase/types.ts (8)
@@ -673,6 +674,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `0e312e1` fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)
 - 2026-12-12 `df3c976` fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)
 - 2026-12-12 `4ac5de3` fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)
 - 2026-12-12 `25eb48b` docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)
@@ -687,7 +689,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `2a37c79` docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)
 - 2026-12-12 `76055fc` feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto
 - 2026-12-12 `b3bfe92` merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940
-- 2026-12-12 `b86cf2f` teste corrigido da #960
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

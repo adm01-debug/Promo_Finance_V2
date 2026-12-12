@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3157)",
-   "SQL (1329)",
+   "SQL (1330)",
    "Markdown (250)",
    "JSON (102)",
    "JavaScript (101)",
@@ -2205,6 +2205,7 @@
    "bitrix24-webhook",
    "bling-proxy",
    "bling-webhook",
+   "calcular-slo-metrics-diario",
    "categorizar-despesa",
    "ci-security-gate-log",
    "cnpja-lookup",

@@ -13,6 +13,7 @@
   "bitrix24-webhook",
   "bling-proxy",
   "bling-webhook",
+  "calcular-slo-metrics-diario",
   "categorizar-despesa",
   "ci-security-gate-log",
   "cnpja-lookup",
@@ -797,7 +798,7 @@
    "entrada": "supabase/functions/calcular-slo-metrics-diario/index.ts",
    "arquivos": 1,
    "linhas": 177,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -824,8 +825,8 @@
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
    "testes": 1
   },
   {

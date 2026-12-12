@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1236,
+ "migrations": 1237,
  "seeds": [],
  "avisos": [
   "221 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2808,6 +2808,12 @@
   }
  ],
  "cron_jobs": [
+  {
+   "nome": "calcular-slo-metrics-diario",
+   "agenda": "55 23 * * *",
+   "migration": "20261216100000_cron_slo_metrics_diario.sql",
+   "chama_edge": "calcular-slo-metrics-diario"
+  },
   {
    "nome": "capture-index-usage-daily",
    "agenda": "20 4 * * *",

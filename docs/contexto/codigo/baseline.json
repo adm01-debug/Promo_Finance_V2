@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df3c9765c92bb0d4694924aa325e714edc154c1b",
+  "commit": "0e312e17b3ab1735c53b3d03b8cfc5de98b6dec8",
   "branch": "main",
-  "data_commit": "2026-12-12T16:47:57-03:00",
+  "data_commit": "2026-12-12T18:47:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0e312e1",
+    "data": "2026-12-12",
+    "assunto": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)"
+   },
    {
     "sha": "df3c976",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "75b2519",
     "data": "2026-12-12",
     "assunto": "Merge remote-tracking branch 'origin/claude/docs-pwa-real-261215-1400' into claude/valida-lote-261215-2300"
-   },
-   {
-    "sha": "b70b15a",
-    "data": "2026-12-12",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-tamanhos-widget-distintos-261215-1320' into claude/valida-lote-261215-23"
    }
   ],
-  "arquivos_mudados_7d": 1135,
+  "arquivos_mudados_7d": 1136,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 201
+    "mudancas": 202
    },
    {
     "pasta": "src/components/contabilidade",
@@ -192,7 +192,7 @@
     "mudancas": 61
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "scripts/integrity/baseline",
     "mudancas": 56
    }
   ],
@@ -222,11 +222,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
    },
    {
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    }
   ],
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5101,
+  "arquivos_total": 5102,
   "arquivos_codigo": 3301,
   "linhas_codigo": 571218,
   "rotas": 134,
@@ -338,8 +338,8 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1236,
-  "cron_jobs": 37,
+  "migrations": 1237,
+  "cron_jobs": 38,
   "testes": 948,
   "workflows": 20,
   "scripts": 135,
@@ -979,7 +979,6 @@
    "Split Payment -> split-payment"
   ],
   "edges_orfas": [
-   "calcular-slo-metrics-diario",
    "calculo-iva",
    "gerar-snapshots-conformidade",
    "get-mapbox-token",
