@@ -6,6 +6,17 @@
 > Toda marcação abaixo tem prova (comando, query, log ou request real). Nada marcado como
 > "não verificado": o que não pôde ser provado está como **BLOQUEADO** com o erro exato.
 
+> ⚠️ **Triagem de 13/12/2026 contra `main` em `ca8b135a7` — itens deste documento que já foram fechados depois:**
+>
+> - **SEC-01 / "escrita negada em compras e transações bancárias" (`#339`) — RESOLVIDO.** As policies existem na
+>   `main`: `20261113181200_rls_escrita_compras_transacoes_bancarias.sql:20,29,42,53` cria
+>   `pedidos_compra_financeiro_insert`, `itens_pedido_compra_financeiro_insert`,
+>   `transacoes_bancarias_financeiro_insert` e `..._update`. A outra metade do achado — `empresa_id` ausente no
+>   formulário — também está fechada: `PedidoCompraForm.tsx:42` exige empresa (zod `.min(1)`), `:63` carrega
+>   `useEmpresas()`, `:100` envia `empresa_id` no INSERT.
+> - Os demais itens deste documento **não foram revalidados** nesta triagem: exigem consulta ao banco de produção,
+>   que não estava acessível deste ambiente.
+
 ## 0. Resultado por critério
 
 | #   | critério          | status              | prova / motivo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
