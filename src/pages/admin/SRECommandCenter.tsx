@@ -46,7 +46,8 @@ const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; descripti
   banco: {
     label: 'Banco',
     icon: Database,
-    description: 'Gates de segurança do banco, gate de privilégios de RPC no CI e manutenção administrativa',
+    description:
+      'Gates de segurança do banco, gate de privilégios de RPC no CI e manutenção administrativa',
   },
 };
 
