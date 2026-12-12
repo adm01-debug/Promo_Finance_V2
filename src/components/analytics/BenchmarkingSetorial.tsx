@@ -20,7 +20,10 @@ interface IndicadorBenchmark {
   estimado?: boolean;
 }
 
-// Dados de benchmark do setor (simulados - em produção viriam de uma API)
+// Médias de referência de mercado do setor de brindes/gráfico. São valores fixos
+// de referência (não uma medição ao vivo de concorrentes) — declarados aqui para
+// que a tela nunca os apresente como dado real coletado de mercado.
+const FONTE_BENCHMARK = 'Referência de mercado do setor (estimativa interna)';
 const BENCHMARKS_SETOR = {
   inadimplencia: 5.2, // %
   prazoMedioRecebimento: 45, // dias
@@ -253,6 +256,10 @@ export function BenchmarkingSetorial() {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="text-xs text-muted-foreground">
+          Valores de mercado: {FONTE_BENCHMARK}. Indicadores marcados como "Estimado" não são
+          medidos a partir dos seus lançamentos e ficam fora do Score Geral.
+        </p>
         <TooltipProvider>
           {indicadores.map((ind, idx) => {
             const { status } = getComparativo(ind);
