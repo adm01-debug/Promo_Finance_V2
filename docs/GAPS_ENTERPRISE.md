@@ -292,7 +292,7 @@ Folha & RH               █░░░░░░░░░░░░░░░░░�
 ## 🎯 Conclusão executiva
 
 **Posicionamento atual:** Promo Finance é **best-in-class para PMEs brasileiras com foco tributário e IA**, competindo de igual para igual com **Omie e Conta Azul Pro**, e **superando todos os concorrentes** em:
-- 🥇 Capacidade de IA (Copilot SSE, EXPERT Agent com 15 tools, 12+ edges IA)
+- 🥇 Capacidade de IA (Copilot SSE com 4 tools nativas, EXPERT com 15 ações textuais, 12+ edges IA)
 - 🥇 Preparação para Reforma Tributária 2026 (CBS/IBS/IS, split payment, cashback)
 - 🥇 UX/Design (bento grid premium, animações, design system maduro)
 - 🥇 Observabilidade (SLO p50/p95/p99 + Health Score + anomalias em tempo real)
