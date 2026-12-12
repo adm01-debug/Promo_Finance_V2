@@ -3,6 +3,7 @@
 
 import { useState, useMemo } from 'react';
 import useReformaTributaria from '@/hooks/useReformaTributaria';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 import { RegimeEspecial, CategoriaIS } from '@/types/reforma-tributaria';
 import { SimuladorInputForm } from './simulador/SimuladorInputForm';
 import { SimuladorResultadoCard } from './simulador/SimuladorResultadoCard';
@@ -22,7 +23,7 @@ export function SimuladorCenariosTributarios() {
   const [categoriaIS, setCategoriaIS] = useState<CategoriaIS>('bebidas_alcoolicas');
   const [aliquotaISCustomizada, setAliquotaISCustomizada] = useState(0);
   const [cenarioCBS, setCenarioCBS] = useState<'tcu' | 'livre' | undefined>(undefined);
-  const [aliquotaCBSOverride, setAliquotaCBSOverride] = useState(11.2);
+  const [aliquotaCBSOverride, setAliquotaCBSOverride] = useState(REF_CBS_2027);
 
   const [resultadosProjecao, setResultadosProjecao] = useState<
     { ano: number; resultado: ReturnType<typeof simularCenario> }[]
@@ -113,7 +114,9 @@ export function SimuladorCenariosTributarios() {
             }
           >
             <option value="">Tabela de transição (padrão)</option>
-            <option value="tcu">11,2% — Estimativa TCU (2024)</option>
+            <option value="tcu">
+              {REF_CBS_2027.toFixed(1).replace('.', ',')}% — Referência TCU
+            </option>
             <option value="livre">Valor livre</option>
           </select>
         </div>

@@ -135,20 +135,24 @@ Deno.serve(
         detail: `Score atual: ${score.toFixed(0)}/100`,
       });
 
-      // 3. DARFs gerados (relatorios_tributarios com tipo darf)
+      // 3. DARFs gerados. A tabela é `darfs`: `relatorios_tributarios` não existe
+      // em nenhuma migration nem nos tipos gerados, então a consulta antiga
+      // falhava com 42P01. Como o `error` não era checado, o `?? 0` transformava
+      // a falha em "0 guia(s) registrada(s)" sem ter medido nada.
       const periodo = `${body.ano}-${String(body.mes).padStart(2, '0')}`;
-      const { count: darfsCount } = await admin
-        .from('relatorios_tributarios' as never)
+      const { count: darfsCount, error: erroDarfs } = await admin
+        .from('darfs')
         .select('*', { count: 'exact', head: true })
         .eq('empresa_id', body.empresa_id)
-        .eq('tipo', 'darf')
         .like('competencia', `${periodo}%`);
       checks.push({
         id: 'darfs',
         label: 'DARFs/guias geradas',
-        ok: (darfsCount ?? 0) > 0,
+        ok: !erroDarfs && (darfsCount ?? 0) > 0,
         critical: false,
-        detail: `${darfsCount ?? 0} guia(s) registrada(s)`,
+        detail: erroDarfs
+          ? `Falha ao consultar guias: ${erroDarfs.message}`
+          : `${darfsCount ?? 0} guia(s) registrada(s)`,
       });
 
       // 4. Conciliação bancária do período (movimentações conciliadas)
@@ -198,19 +202,23 @@ Deno.serve(
         detail: regime ? 'Cache válido encontrado' : 'Recomendação não calculada',
       });
 
-      // 6. SPED preliminar (relatorio tipo sped)
-      const { count: spedCount } = await admin
-        .from('relatorios_tributarios' as never)
+      // 6. SPED preliminar. A tabela é `sped_contabil_arquivos` (mesmo 42P01 do
+      // check de DARFs). O filtro é pelo período que o arquivo cobre: `competencia`
+      // é derivada do período e pode vir nula nos arquivos gerados pelas edges.
+      const { count: spedCount, error: erroSped } = await admin
+        .from('sped_contabil_arquivos')
         .select('*', { count: 'exact', head: true })
         .eq('empresa_id', body.empresa_id)
-        .eq('tipo', 'sped')
-        .like('competencia', `${periodo}%`);
+        .lte('periodo_inicio', fim)
+        .gte('periodo_fim', inicio);
       checks.push({
         id: 'sped',
         label: 'SPED preliminar gerado',
-        ok: (spedCount ?? 0) > 0,
+        ok: !erroSped && (spedCount ?? 0) > 0,
         critical: false,
-        detail: `${spedCount ?? 0} arquivo(s) SPED`,
+        detail: erroSped
+          ? `Falha ao consultar arquivos SPED: ${erroSped.message}`
+          : `${spedCount ?? 0} arquivo(s) SPED`,
       });
 
       // Avaliação
