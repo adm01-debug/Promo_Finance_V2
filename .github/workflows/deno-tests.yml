@@ -178,5 +178,4 @@ jobs:
             --allow-net \
             --allow-env \
             --allow-read \
-            --no-check \
             supabase/functions/sso-test-login/index.test.ts
