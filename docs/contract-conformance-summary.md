@@ -3,7 +3,7 @@
 > Gerado por `node scripts/ci/gerar-matriz-conformidade-contratos.mjs` — não editar à mão.
 > Detalhe completo: `docs/contract-conformance.json`.
 
-**118 funções · 90 consomem body · 90 com validação (100%) · 58 com teste local (49.2%) · 34 tratam `invalid_json` · 3 com cobertura evidenciada de JSON malformado · 25 sem body detectável.**
+**123 funções · 94 consomem body · 94 com validação (100%) · 62 com teste local (50.4%) · 37 tratam `invalid_json` · 3 com cobertura evidenciada de JSON malformado · 26 sem body detectável.**
 
 ## Por função
 
@@ -48,6 +48,7 @@
 | `enviar-digest-conformidade` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | — |
 | `enviar-relatorios-tributarios-agendados` | — | ✅ | — | — | — | — | — |
 | `enviar-sms-cobranca` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | ✅ |
+| `eventos-despachante` | — | ✅ | — | — | — | — | — |
 | `eventos-inbox` | — | ✅ | — | — | — | — | — |
 | `executar-analise-preditiva` | — | ✅ | — | — | — | — | ✅ |
 | `executar-fechamento-tributario` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | — |
@@ -77,6 +78,7 @@
 | `insights-relatorio` | ✅ | ✅ | — | — | — | exigirUsuario | — |
 | `log-sped-bitrix24` | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `mcp-query` | — | ✅ | — | — | — | — | ✅ |
+| `mfa-sessoes` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `monitor-health` | — | ✅ | — | — | — | — | ✅ |
 | `monitorar-erros-frontend` | ✅ | ✅ | ✅ | — | — | — | — |
 | `n8n-callback` | ✅ | ✅ | ✅ | ✅ | ? | — | ✅ |
@@ -85,6 +87,7 @@
 | `nfe-vinculo-proxy` | ✅ | ✅ | — | ✅ | ? | — | ✅ |
 | `notify-performance-alert` | ✅ | ✅ | — | ✅ | ? | guardInternal | ✅ |
 | `notify-saved-filter` | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| `observabilidade-banco` | ✅ | ✅ | — | — | — | — | ✅ |
 | `open-finance` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | ✅ |
 | `overlay-rejeicoes-auditoria` | ✅ | ✅ | — | ✅ | — | — | — |
 | `prever-carga-tributaria` | ✅ | ✅ | — | — | — | — | — |
@@ -121,6 +124,8 @@
 | `validar-token-contador` | ✅ | ✅ | — | — | — | — | ✅ |
 | `validate-ip-geo` | ✅ | ✅ | — | — | — | — | — |
 | `verificar-conformidade-fiscal` | ✅ | ✅ | — | — | — | — | — |
+| `webauthn-autenticacao` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
+| `webauthn-registro` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `webhook-replay` | ✅ | ✅ | ✅ | — | — | — | — |
 | `webhook-retry-worker` | ✅ | ✅ | ✅ | — | — | — | ✅ |
 | `webhook-simulator` | ✅ | ✅ | — | — | — | — | ✅ |

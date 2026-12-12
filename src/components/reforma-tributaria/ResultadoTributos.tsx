@@ -36,6 +36,11 @@ export function ResultadoTributos({ resultado, anoReferencia, faseAtual }: Props
     ? resultado.totalTributosAntigos + resultado.valorIS
     : resultado.totalTributosNovos + resultado.totalTributosAntigos;
 
+  // A alíquota efetiva acompanha a carga que o card acima exibe: em ano-teste a
+  // CBS/IBS compensável não entra, então a % não pode incluir esses valores.
+  const aliquotaEfetivaPercentual =
+    resultado.valorBase > 0 ? (cargaEfetivaReais / resultado.valorBase) * 100 : 0;
+
   return (
     <div className="space-y-4">
       <Card>
@@ -230,9 +235,7 @@ export function ResultadoTributos({ resultado, anoReferencia, faseAtual }: Props
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Alíquota Efetiva</span>
-                  <Badge variant="secondary">
-                    {resultado.cargaTributariaPercentual.toFixed(2)}%
-                  </Badge>
+                  <Badge variant="secondary">{aliquotaEfetivaPercentual.toFixed(2)}%</Badge>
                 </div>
               </div>
 

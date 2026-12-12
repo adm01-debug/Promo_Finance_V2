@@ -1,7 +1,7 @@
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { clientDeServico, exigirUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { pingRealtime, type StatusServico } from './realtime-probe.ts';
 
 /**
  * Liveness probe público e mínimo; probe profundo para usuário autenticado.
@@ -28,36 +28,46 @@ Deno.serve(
       // Probe público: roda os mesmos checks e devolve o status agregado mais o
       // status por dependência (nomes ASAAS/Bling inclusos), sem mensagem de erro.
       const url = Deno.env.get('SUPABASE_URL');
-      const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-      if (!url || !key) return json({ status: 'ok', timestamp: new Date().toISOString() });
-      const anon = createClient(url, key);
+      const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+      if (!url || !anonKey) return json({ status: 'ok', timestamp: new Date().toISOString() });
       const ping = async (u: string): Promise<string> => {
         try {
           const res = await fetch(u, { signal: AbortSignal.timeout(3000) });
-          return res.ok ? 'operational' : 'degraded';
+          return res.ok ? 'operational' : res.status >= 500 ? 'outage' : 'degraded';
         } catch {
           return 'outage';
         }
       };
-      const [dbErr, asaasRes, blingRes] = await Promise.all([
-        (async () => {
-          try {
-            const { error } = await anon
-              .from('asaas_config')
-              .select('count', { count: 'exact', head: true })
-              .limit(1);
-            return error;
-          } catch {
-            return true;
-          }
-        })(),
+      // Probe público lê o root do PostgREST com a chave ANÔNIMA: responde 200
+      // quando PostgREST + banco estão de pé e 503 quando o banco cai. Não usa
+      // service_role — visitante anônimo não pode acionar credencial que ignora
+      // RLS, nem uma query que atravesse dados de todas as empresas.
+      const pingBanco = async (): Promise<StatusServico> => {
+        try {
+          const res = await fetch(`${url}/rest/v1/`, {
+            headers: { apikey: anonKey },
+            signal: AbortSignal.timeout(3000),
+          });
+          return res.ok ? 'operational' : res.status >= 500 ? 'outage' : 'degraded';
+        } catch {
+          return 'outage';
+        }
+      };
+      const [banco, asaasRes, blingRes, realtime] = await Promise.all([
+        pingBanco(),
         ping('https://api.asaas.com/v3/ping'),
         ping('https://api.bling.com.br/Api/v3/ping'),
+        pingRealtime(url, anonKey),
       ]);
       // Banco fora = app fora ('outage'). Integração externa sem resposta 2xx
       // (ex.: ping sem credencial) só degrada — não derruba o status geral.
       const externaDegradada = asaasRes !== 'operational' || blingRes !== 'operational';
-      const statusGeral = dbErr ? 'outage' : externaDegradada ? 'degraded' : 'ok';
+      const statusGeral =
+        banco === 'outage'
+          ? 'outage'
+          : externaDegradada || banco !== 'operational'
+            ? 'degraded'
+            : 'ok';
       // Semântica de liveness: 503 só quando o app não consegue servir (banco
       // fora). APIs externas degradadas não mudam o HTTP — o corpo agregado
       // marca 'degraded' para monitores que o leem. O esqueleto de
@@ -69,15 +79,15 @@ Deno.serve(
           timestamp: new Date().toISOString(),
           services: {
             edge_runtime: { status: 'operational' },
-            database: { status: dbErr ? 'outage' : 'operational' },
-            realtime: { status: dbErr ? 'outage' : 'operational' },
+            database: { status: banco },
+            realtime: { status: realtime },
             external_apis: {
               asaas: { status: asaasRes },
               bling: { status: blingRes },
             },
           },
         },
-        dbErr ? 503 : 200
+        banco === 'outage' ? 503 : 200
       );
     }
 
@@ -133,7 +143,11 @@ Deno.serve(
     apis.asaas.status = asaasStatus;
     apis.bling.status = blingStatus;
 
-    services.realtime = { status: db.status };
+    // Realtime é serviço separado do banco: testa o handshake, não herda o
+    // status do PostgREST.
+    services.realtime = {
+      status: await pingRealtime(Deno.env.get('SUPABASE_URL'), Deno.env.get('SUPABASE_ANON_KEY')),
+    };
     if (db.status === 'outage') health.status = 'degraded';
 
     return json(health);

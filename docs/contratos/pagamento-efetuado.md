@@ -106,3 +106,23 @@ VALUES ('supply.pagamentos', 'https://<projeto-supply>.supabase.co/functions/v1/
 ```
 
 E o segredo `PROMO_EVENTOS_SUPPLY` (mesmo valor nos dois lados) nos secrets da edge `eventos-despachante` do Finance e da `eventos-inbox` do Supply. **Crie o destino antes do primeiro pagamento:** a entrega é enfileirada para os destinos ativos no momento em que o evento é publicado; evento publicado sem destino ativo fica só na outbox (registrado, mas sem entrega) e precisa ser reenfileirado à mão.
+
+---
+
+## Divergência conhecida com o registro central (reconferido em 2026-12-12)
+
+Existem duas descrições do mesmo evento e elas **não** concordam:
+
+| Fonte | `ids` | `dados.comprovante` |
+| --- | --- | --- |
+| Este documento e o payload **em produção** (Finance → Supply) | `ids.finance_conta_pagar_id` (uuid, obrigatório) | objeto `{bucket, caminho, mime_type, tamanho_bytes, sha256, url_assinada, url_expira_em}` |
+| Registro central `promo-tarefas/contratos/eventos/pagamento.efetuado/v1.json` | `ids.finance_titulo_id` | string (a URL assinada) |
+
+Medição feita contra o receptor real do Supply (`eventos-inbox`, `pagamentoEfetuado.ts`, RB-013, assinatura HMAC de verdade):
+
+- payload que a produção publica hoje → `HTTP 200 {"ok":true,...}`;
+- payload alinhado ao registro central → `HTTP 400 {"erro":"evento_invalido","campo":"finance_conta_pagar_id"}`.
+
+Além do zod, `public.registrar_pagamento_efetuado` (Supply, migration `20261210200000`) grava `(p_ids->>'finance_conta_pagar_id')::uuid` numa coluna `not null` de `comprovantes_fornecedor`.
+
+**Consequência:** o código do Finance está correto; **o registro central é o documento atrasado**. Enquanto ele não for corrigido em `promo-tarefas` (mudança de arquivo, sem deploy aqui), nenhuma alteração de payload no Finance deve ser aceita — ela quebraria a entrega do comprovante à OC. A tentativa de alinhar o Finance ao registro está registrada e arquivada na tag `arquivo/2026-12-12/pagamento-efetuado-contrato-v1` (PR #904, fechada sem merge).

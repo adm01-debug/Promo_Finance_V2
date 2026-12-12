@@ -12,7 +12,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analise-preditiva');
 
@@ -25,12 +25,12 @@ serve(
         return new Response(null, { headers: corsHeaders });
       }
 
-      try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (!LOVABLE_API_KEY) {
-          throw new Error('LOVABLE_API_KEY is not configured');
-        }
+      const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+      // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
+      // qualquer leitura de dados ou custo de IA.
+      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
+      try {
         // `verify_jwt = true` prova apenas que existe *algum* JWT válido — não diz
         // nada sobre a qual empresa o chamador pertence. Sem o vínculo explícito
         // abaixo, o client service-role (que ignora RLS) devolveria o financeiro de
