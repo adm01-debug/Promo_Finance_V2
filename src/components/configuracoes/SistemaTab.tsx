@@ -198,19 +198,19 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Backup Automático</p>
-                <p className="text-sm text-muted-foreground">Criar backups automaticamente</p>
+                <p className="text-sm text-muted-foreground">
+                  Backup diário do banco pela plataforma (PITR disponível no plano)
+                </p>
               </div>
               <Switch
                 checked={preferencias.backupAutomatico}
-                onCheckedChange={(v) => set('backupAutomatico', v)}
+                disabled
+                title="Backup é feito pela plataforma (Supabase). Esta preferência não agenda nem altera nenhum backup."
               />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="sistema-frequencia">Frequência</Label>
-              <Select
-                value={preferencias.frequenciaBackup}
-                onValueChange={(v) => set('frequenciaBackup', v)}
-              >
+              <Select value={preferencias.frequenciaBackup} disabled>
                 <SelectTrigger id="sistema-frequencia">
                   <SelectValue />
                 </SelectTrigger>
