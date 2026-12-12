@@ -1,4 +1,4 @@
-// Widget: Previsão tributária com IA
+// Widget: previsão de carga tributária (determinística, baseada no histórico real)
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -35,7 +35,7 @@ export function PrevisaoTributariaIA({ empresaId, serieReal = [] }: Props) {
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          Previsão Tributária IA
+          Previsão de carga tributária
         </CardTitle>
         <Button
           size="sm"
@@ -67,53 +67,65 @@ export function PrevisaoTributariaIA({ empresaId, serieReal = [] }: Props) {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
             <p className="text-xs text-muted-foreground">{data.resumo_executivo}</p>
 
-            <div className="h-40">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData}>
-                  <XAxis dataKey="label" tick={{ fontSize: 10 }} />
-                  <YAxis
-                    tick={{ fontSize: 10 }}
-                    tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
-                  />
-                  <Tooltip formatter={(v) => formatCurrency(Number(v))} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line
-                    type="monotone"
-                    dataKey="real"
-                    stroke="hsl(var(--primary))"
-                    strokeWidth={2}
-                    name="Real"
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="previsto"
-                    stroke="hsl(var(--warning))"
-                    strokeDasharray="4 2"
-                    strokeWidth={2}
-                    name="Previsto"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            {data.previsao_base.length === 0 ? (
+              <div className="flex items-start gap-2 rounded-lg bg-muted/40 p-3 text-xs text-muted-foreground">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>
+                  Sem base para projetar: nenhuma competência com tributo apurado em
+                  faturamento_mensal. Nenhum valor é estimado aqui.
+                </span>
+              </div>
+            ) : (
+              <>
+                <div className="h-40">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={chartData}>
+                      <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                      <YAxis
+                        tick={{ fontSize: 10 }}
+                        tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
+                      />
+                      <Tooltip formatter={(v) => formatCurrency(Number(v))} />
+                      <Legend wrapperStyle={{ fontSize: 11 }} />
+                      <Line
+                        type="monotone"
+                        dataKey="real"
+                        stroke="hsl(var(--primary))"
+                        strokeWidth={2}
+                        name="Real"
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="previsto"
+                        stroke="hsl(var(--warning))"
+                        strokeDasharray="4 2"
+                        strokeWidth={2}
+                        name="Previsto"
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg bg-destructive/10 p-2">
-                <div className="flex items-center gap-1 text-xs text-destructive">
-                  <TrendingUp className="h-3 w-3" /> Conservador
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-lg bg-destructive/10 p-2">
+                    <div className="flex items-center gap-1 text-xs text-destructive">
+                      <TrendingUp className="h-3 w-3" /> Conservador
+                    </div>
+                    <div className="text-sm font-semibold">
+                      {formatCurrency(data.cenario_conservador_total)}
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-success/10 p-2">
+                    <div className="flex items-center gap-1 text-xs text-success">
+                      <TrendingDown className="h-3 w-3" /> Agressivo
+                    </div>
+                    <div className="text-sm font-semibold">
+                      {formatCurrency(data.cenario_agressivo_total)}
+                    </div>
+                  </div>
                 </div>
-                <div className="text-sm font-semibold">
-                  {formatCurrency(data.cenario_conservador_total)}
-                </div>
-              </div>
-              <div className="rounded-lg bg-success/10 p-2">
-                <div className="flex items-center gap-1 text-xs text-success">
-                  <TrendingDown className="h-3 w-3" /> Agressivo
-                </div>
-                <div className="text-sm font-semibold">
-                  {formatCurrency(data.cenario_agressivo_total)}
-                </div>
-              </div>
-            </div>
+              </>
+            )}
 
             {data.acoes_recomendadas?.length > 0 && (
               <div className="space-y-2">
@@ -132,7 +144,9 @@ export function PrevisaoTributariaIA({ empresaId, serieReal = [] }: Props) {
                         }
                         className="text-[10px] px-1.5 py-0"
                       >
-                        {formatCurrency(a.impacto_estimado_brl)}
+                        {a.impacto_estimado_brl > 0
+                          ? formatCurrency(a.impacto_estimado_brl)
+                          : 'A apurar'}
                       </Badge>
                     </div>
                     <p className="text-muted-foreground line-clamp-2">{a.descricao}</p>
