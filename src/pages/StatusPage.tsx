@@ -43,6 +43,11 @@ export default function StatusPage() {
       status: healthData?.services?.database?.status ?? 'unknown',
     },
     {
+      id: 'realtime',
+      name: 'Realtime (tempo real)',
+      status: healthData?.services?.realtime?.status ?? 'unknown',
+    },
+    {
       id: 'asaas',
       name: 'Integração ASAAS',
       status: healthData?.services?.external_apis?.asaas?.status ?? 'unknown',
