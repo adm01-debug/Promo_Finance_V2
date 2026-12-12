@@ -13,6 +13,7 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 import { supabase } from '@/integrations/supabase/client';
 
 interface ContaReceber {
@@ -28,6 +29,12 @@ interface ContaReceber {
    * caso o envio por SMS fica desabilitado em vez de falhar em silêncio.
    */
   empresa_id: string | null;
+  /**
+   * Necessário para a cobrança por WhatsApp: o telefone fica em `clientes` e é
+   * buscado no clique (a lista de títulos não carrega telefone). Nulo só se a
+   * linha vier sem cliente, e aí o canal avisa em vez de abrir link vazio.
+   */
+  cliente_id: string | null;
 }
 
 interface EnviarCobrancaDialogProps {
@@ -70,9 +77,37 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
     const textoFinal = mensagem || mensagemPadrao;
 
     if (canal === 'whatsapp') {
-      const encoded = encodeURIComponent(textoFinal);
-      openExternal(`https://wa.me/?text=${encoded}`);
-      toast.success('Redirecionando para o WhatsApp...');
+      // Antes: `wa.me/?text=` sem numero — abria o WhatsApp pessoal do cobrador
+      // e ele escolhia o destinatario na mao. Agora a conversa abre no Zapp, no
+      // numero da empresa, ja no contato certo e com a mensagem no input.
+      if (!conta.cliente_id) {
+        toast.error('Título sem cliente vinculado — não é possível cobrar por WhatsApp.');
+        return;
+      }
+      setEnviando(true);
+      try {
+        const { data: cliente, error } = await supabase
+          .from('clientes')
+          .select('telefone')
+          .eq('id', conta.cliente_id)
+          .maybeSingle();
+        if (error) {
+          toast.error('Não foi possível ler o telefone do cliente.');
+          return;
+        }
+        const url = buildZappConversaUrl(cliente?.telefone, {
+          texto: textoFinal,
+          ref: conta.id,
+        });
+        if (!url) {
+          toast.error('Cliente sem telefone válido cadastrado — nada foi aberto.');
+          return;
+        }
+        openExternal(url);
+        toast.success('Abrindo a conversa no Zapp...');
+      } finally {
+        setEnviando(false);
+      }
     } else if (canal === 'email') {
       const subject = encodeURIComponent(`Cobrança - ${conta.descricao}`);
       const body = encodeURIComponent(textoFinal);

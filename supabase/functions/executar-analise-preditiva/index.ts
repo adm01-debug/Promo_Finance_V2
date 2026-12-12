@@ -5,6 +5,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
+import { montarScoreHistorico } from './payload.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
@@ -268,13 +269,17 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
     });
   }
 
-  // Salvar score de saúde
-  const { error: scoreError } = await supabase.from('historico_score_saude').insert({
-    empresa_id: empresaId,
-    score: analise.score_saude_financeira || 50,
-    indicadores: analise.indicadores,
-    observacoes: analise.resumo_executivo,
-  });
+  // Salvar score de saúde. `indicadores`/`observacoes` não existem em
+  // historico_score_saude (o insert anterior devolvia PGRST204 e o histórico
+  // ficava sempre vazio); o payload monta só colunas reais.
+  const { error: scoreError } = await supabase.from('historico_score_saude').insert(
+    montarScoreHistorico({
+      empresaId,
+      score: analise.score_saude_financeira || 50,
+      indicadores: analise.indicadores,
+      resumoExecutivo: analise.resumo_executivo,
+    })
+  );
 
   if (scoreError) {
     log.error('[executar-analise-preditiva] Erro salvar score:', {

@@ -7,7 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 import { withTimeout } from '../_shared/resilience.ts';
 const log = createLogger('expert-agent');
 
@@ -153,9 +153,7 @@ export const handler = async (req: Request) => {
 
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
-    }
+    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
     // Build context-aware system prompt with memory
     let enhancedSystemPrompt = SYSTEM_PROMPT;

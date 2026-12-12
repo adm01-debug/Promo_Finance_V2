@@ -226,6 +226,21 @@ describe('NovaNFeForm: totais do grupo e CRT do emitente', () => {
     expect(screen.queryByText(/não informa os totais/)).toBeNull();
     expect(screen.queryByText(/difere da soma dos itens/)).toBeNull();
   });
+  it('mostra o split IBS UF/Municipio e o CBS do total da nota', () => {
+    catalogo.opcoes = [
+      { cst: '200', cclasstrib: '200032', descricao: 'tributado', vigencia_inicio: '2026-01-01' },
+    ];
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
+
+    digitarSku('KIT-1');
+    fireEvent.change(campoDoItem('Quantidade'), { target: { value: '2' } });
+    fireEvent.change(campoDoItem('Valor Unitário'), { target: { value: '100' } });
+
+    // O total do rodape e a soma item a item (rejeicao 1091) com o split IBS
+    // UF/Municipio que o item ja carrega — antes so havia um numero agregado.
+    const linha = screen.getByText(/^IBS UF /);
+    expect(linha.textContent).toMatch(/^IBS UF .+ · IBS Mun .+ · CBS .+$/);
+  });
 });
 
 describe('NovaNFeForm dentro do dialog (E-131)', () => {
