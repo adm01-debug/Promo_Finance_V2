@@ -27,6 +27,10 @@ export interface EmpresaActionPickerProps {
     { regime: RegimeTributario; rbt12?: number; creditoIcms?: number }
   >;
   label?: string;
+  /** Candidatas já montadas (ex.: lista do próprio formulário). Sobrepõe o escopo. */
+  empresas?: EmpresaCandidata[];
+  /** empresaId → aviso extra exibido junto da opção (ex.: regime não cadastrado) */
+  avisosPorEmpresa?: Record<string, string>;
 }
 
 export function EmpresaActionPicker({
@@ -35,11 +39,14 @@ export function EmpresaActionPicker({
   contexto,
   metaPorEmpresa = {},
   label = 'Faturar/registrar por qual CNPJ?',
+  empresas: empresasProp,
+  avisosPorEmpresa,
 }: EmpresaActionPickerProps) {
   const { availableEmpresas, ids } = useEmpresaScope();
 
-  const ranking = useMemo(() => {
-    const candidatas: EmpresaCandidata[] = availableEmpresas
+  const candidatas = useMemo<EmpresaCandidata[]>(() => {
+    if (empresasProp) return empresasProp;
+    return availableEmpresas
       .filter((v) => ids.includes(v.empresa_id))
       .map((v) => {
         const meta = metaPorEmpresa[v.empresa_id];
@@ -53,8 +60,21 @@ export function EmpresaActionPicker({
           ativa: true,
         };
       });
-    return recomendarEmpresa(candidatas, contexto);
-  }, [availableEmpresas, ids, metaPorEmpresa, contexto]);
+  }, [empresasProp, availableEmpresas, ids, metaPorEmpresa]);
+
+  const nomePorId = useMemo(
+    () => new Map(candidatas.map((c) => [c.id, c.nome] as const)),
+    [candidatas]
+  );
+
+  const ranking = useMemo(() => {
+    const base = recomendarEmpresa(candidatas, contexto);
+    if (!avisosPorEmpresa) return base;
+    return base.map((rec) => {
+      const aviso = avisosPorEmpresa[rec.empresaId];
+      return aviso ? { ...rec, alertas: [...rec.alertas, aviso] } : rec;
+    });
+  }, [candidatas, contexto, avisosPorEmpresa]);
 
   const recomendadaId = ranking[0]?.empresaId ?? null;
 
@@ -100,11 +120,10 @@ export function EmpresaActionPicker({
       </label>
       <div className="grid gap-2">
         {ranking.map((rec) => {
-          const vinculo = availableEmpresas.find((v) => v.empresa_id === rec.empresaId);
-          if (!vinculo) return null;
+          const label = nomePorId.get(rec.empresaId);
+          if (!label) return null;
           const isSelected = value === rec.empresaId;
           const isRecommended = rec.empresaId === recomendadaId;
-          const label = vinculo.empresa.nome_fantasia || vinculo.empresa.razao_social;
 
           return (
             <button

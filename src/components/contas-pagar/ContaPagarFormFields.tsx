@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import {
   Building2,
@@ -24,6 +25,8 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { CategorizacaoIABadge } from './CategorizacaoIABadge';
+import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
+import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 
 const tipoCobrancaOptions = [
   { value: 'boleto', label: 'Boleto', icon: Banknote },
@@ -36,7 +39,14 @@ const tipoCobrancaOptions = [
 
 interface Props {
   form: UseFormReturn<FieldValues>;
-  empresas: Array<{ id: string; nome_fantasia?: string | null; razao_social: string }>;
+  empresas: Array<{
+    id: string;
+    nome_fantasia?: string | null;
+    razao_social: string;
+    cnpj?: string | null;
+    regime_tributario?: string | null;
+    ativo?: boolean | null;
+  }>;
   centrosCusto: Array<{ id: string; codigo: string; nome: string }>;
   contasBancarias: Array<{ id: string; banco: string; agencia: string; conta: string }>;
   categorias?: Array<{ id: string; nome: string }>;
@@ -49,34 +59,34 @@ export function ContaPagarFormFields({
   contasBancarias,
   categorias = [],
 }: Props) {
+  const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
+    () => empresasParaCandidatas(empresas),
+    [empresas]
+  );
+
+  const empresaIdAtual = form.watch('empresa_id');
+  const valorOperacao = Number(form.watch('valor')) || 0;
+  const contraparteId = form.watch('fornecedor_id');
+
   return (
     <>
       {/* Empresa e Centro de Custo */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormField
-          control={form.control}
-          name="empresa_id"
-          render={({ field }) => (
-            <FormItem>
-              <FieldLabel label="Empresa" required tooltip="Empresa responsável por esta despesa" />
-              <Select onValueChange={field.onChange} value={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Selecione a empresa" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {empresas.map((e) => (
-                    <SelectItem key={e.id} value={e.id}>
-                      {e.nome_fantasia || e.razao_social}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <FormItem>
+          <EmpresaActionPicker
+            label="Empresa — por qual CNPJ esta despesa?"
+            value={typeof empresaIdAtual === 'string' ? empresaIdAtual : null}
+            onChange={(id) => form.setValue('empresa_id', id, { shouldValidate: true })}
+            contexto={{
+              tipo: 'compra_produto',
+              valor: valorOperacao,
+              contraparteId: typeof contraparteId === 'string' ? contraparteId : undefined,
+            }}
+            empresas={empresasCandidatas}
+            avisosPorEmpresa={avisosEmpresa}
+          />
+          <FormMessage />
+        </FormItem>
         <FormField
           control={form.control}
           name="centro_custo_id"

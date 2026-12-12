@@ -39,11 +39,11 @@ function renderizar() {
 }
 
 describe('StatusPage - serviço sem resposta vira Desconhecido (etapa 197)', () => {
-  it('health com erro: os seis serviços aparecem como Desconhecido', async () => {
+  it('health com erro: os sete serviços aparecem como Desconhecido', async () => {
     invoke.mockResolvedValue({ data: null, error: new Error('indisponível') });
     renderizar();
     await screen.findByText('Status por Serviço');
-    expect(screen.getAllByText('Desconhecido')).toHaveLength(6);
+    expect(screen.getAllByText('Desconhecido')).toHaveLength(7);
     expect(screen.queryByText('Operacional')).toBeNull();
     expect(screen.getByText('Status não confirmado')).toBeInTheDocument();
   });
@@ -56,11 +56,11 @@ describe('StatusPage - serviço sem resposta vira Desconhecido (etapa 197)', () 
     renderizar();
     // espera a resposta do health ser aplicada (o primeiro render é o de loading)
     await waitFor(() => expect(screen.getByText('Fora do Ar')).toBeInTheDocument());
-    expect(screen.getAllByText('Desconhecido')).toHaveLength(5);
+    expect(screen.getAllByText('Desconhecido')).toHaveLength(6);
     expect(screen.getByText('Status não confirmado')).toBeInTheDocument();
   });
 
-  it('health completo operacional: os quatro serviços apurados ficam verdes', async () => {
+  it('health completo operacional: os quatro serviços apurados ficam verdes e o realtime segue desconhecido', async () => {
     invoke.mockResolvedValue({
       data: {
         services: {
@@ -75,9 +75,9 @@ describe('StatusPage - serviço sem resposta vira Desconhecido (etapa 197)', () 
       error: null,
     });
     renderizar();
-    // auth e storage não são apurados pela edge: seguem desconhecidos
+    // auth, storage e realtime não são apurados pela edge: seguem desconhecidos
     await waitFor(() => expect(screen.getAllByText('Operacional')).toHaveLength(4));
-    expect(screen.getAllByText('Desconhecido')).toHaveLength(2);
+    expect(screen.getAllByText('Desconhecido')).toHaveLength(3);
     // com auth/storage em aberto o selo do topo não afirma "todos operacionais"
     expect(screen.getByText('Status não confirmado')).toBeInTheDocument();
   });
