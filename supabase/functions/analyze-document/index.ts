@@ -13,7 +13,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analyze-document');
 
@@ -55,10 +55,9 @@ export const handler = async (req: Request): Promise<Response> => {
     const { fileName, fileType, fileContent } = validation.data;
 
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
-    }
+    // Segredo ausente é falha do servidor (503 nomeando o segredo), não 500
+    // genérico: o operador precisa saber o que falta no ambiente.
+    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
     // fileName vem do cliente e pode conter PII em texto livre — fora do
     // evento persistido; o tipo MIME já diz o que precisamos saber.

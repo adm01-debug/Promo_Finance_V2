@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageSquare, CheckCircle2, AlertTriangle, ExternalLink, Send } from 'lucide-react';
+import { MessageSquare, Info, ExternalLink, Send, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,37 +7,43 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { openExternal } from '@/lib/open-external';
+
+/**
+ * Sem Cloud API da Meta no projeto: `whatsapp-ia-proativo` (action `test` e
+ * `enviar-mensagem`) devolve um link `wa.me` montado no servidor e quem envia é
+ * o usuario, pelo proprio WhatsApp. Antes desta correcao o painel mostrava
+ * "Integracao configurada e funcionando" so porque a edge respondeu 200 — nada
+ * era enviado e os campos de credencial eram digitados e descartados.
+ */
+const MENSAGEM_TESTE = 'Teste de integracao WhatsApp - Promo Finance';
 
 export function WhatsAppConfigPanel() {
-  const [phoneId, setPhoneId] = useState('');
-  const [accessToken, setAccessToken] = useState('');
   const [testNumber, setTestNumber] = useState('');
   const [testing, setTesting] = useState(false);
-  const [configured, setConfigured] = useState(false);
+  const [ultimoTeste, setUltimoTeste] = useState<{ telefone: string; link: string } | null>(null);
 
   const handleTestSend = async () => {
-    if (!testNumber) {
-      toast.error('Informe um número para teste');
+    const telefone = testNumber.trim();
+    if (!telefone) {
+      toast.error('Informe um numero para teste');
       return;
     }
     setTesting(true);
     try {
-      const { error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
-        body: {
-          action: 'test',
-          data: {
-            telefone: testNumber,
-            mensagem: '✅ Teste de integração WhatsApp Business - Promo Finance',
-          },
-        },
+      const { data, error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
+        body: { action: 'test', data: { telefone, mensagem: MENSAGEM_TESTE } },
       });
       if (error) throw error;
-      toast.success('Mensagem de teste enviada!');
-      setConfigured(true);
+      const link = typeof data?.whatsapp_link === 'string' ? data.whatsapp_link : null;
+      if (!link) throw new Error('A funcao nao devolveu o link de envio.');
+      if (!openExternal(link)) {
+        throw new Error('O navegador bloqueou a abertura do WhatsApp.');
+      }
+      setUltimoTeste({ telefone, link });
+      toast.success('Conversa aberta no WhatsApp - conclua o envio no aplicativo.');
     } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : 'Falha no envio. Verifique as configurações.'
-      );
+      toast.error(err instanceof Error ? err.message : 'Falha ao gerar o link de teste.');
     } finally {
       setTesting(false);
     }
@@ -48,72 +54,77 @@ export function WhatsAppConfigPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <MessageSquare className="h-5 w-5 text-green-500" />
-          WhatsApp Business API
+          WhatsApp Business
         </CardTitle>
-        <CardDescription>
-          Configure a integração com WhatsApp para cobranças automáticas
-        </CardDescription>
+        <CardDescription>Cobrancas e avisos enviados por WhatsApp para os clientes</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Status */}
-        <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
-          {configured ? (
-            <>
-              <CheckCircle2 className="h-5 w-5 text-success" />
-              <span className="text-sm font-medium text-success">
-                Integração configurada e funcionando
-              </span>
-            </>
-          ) : (
-            <>
-              <AlertTriangle className="h-5 w-5 text-warning" />
-              <span className="text-sm font-medium text-warning">Configuração pendente</span>
-            </>
-          )}
+        <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
+          <Info className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="text-sm font-medium">Envio por link (wa.me), sem Cloud API da Meta</p>
+            <p className="text-sm text-muted-foreground">
+              O sistema monta a mensagem com os dados da cobranca e abre a conversa no WhatsApp
+              Web/App. O disparo final e feito por voce, na propria conversa.
+            </p>
+          </div>
         </div>
 
-        {/* Pré-requisitos */}
+        {ultimoTeste && (
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-success/10">
+            <CheckCircle2 className="h-5 w-5 text-success" />
+            <span className="text-sm font-medium text-success">
+              Link de teste aberto para {ultimoTeste.telefone}
+            </span>
+          </div>
+        )}
+
         <div className="space-y-2">
-          <h4 className="text-sm font-semibold">Pré-requisitos</h4>
+          <h4 className="text-sm font-semibold">Pre-requisitos</h4>
           <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-            <li>Conta Meta Business verificada</li>
-            <li>Número de telefone verificado no WhatsApp Business</li>
-            <li>Templates de mensagem aprovados pela Meta</li>
-            <li>Token de acesso permanente configurado</li>
+            <li>Numero do cliente com WhatsApp ativo</li>
+            <li>Telefone cadastrado no cliente (DDI + DDD + numero)</li>
+            <li>Templates de mensagem revisados pelo time comercial</li>
           </ul>
         </div>
 
         <Separator />
 
-        {/* Configuração */}
         <div className="space-y-3">
           <div>
-            <Label>Phone Number ID (Meta)</Label>
+            <Label htmlFor="whatsapp-phone-id">Phone Number ID (Meta)</Label>
             <Input
-              value={phoneId}
-              onChange={(e) => setPhoneId(e.target.value)}
-              placeholder="Ex: 123456789012345"
+              id="whatsapp-phone-id"
+              value=""
+              disabled
+              title="Disponivel apenas quando a Cloud API da Meta for habilitada; hoje o envio usa link wa.me."
+              placeholder="Reservado para a Cloud API"
             />
           </div>
           <div>
-            <Label>Access Token</Label>
+            <Label htmlFor="whatsapp-access-token">Access Token</Label>
             <Input
+              id="whatsapp-access-token"
               type="password"
-              value={accessToken}
-              onChange={(e) => setAccessToken(e.target.value)}
-              placeholder="Token permanente do Meta Business"
+              value=""
+              disabled
+              title="Credencial de servidor: nunca e digitada na tela. Configure como secret do backend quando a Cloud API for habilitada."
+              placeholder="Credencial de servidor"
             />
           </div>
         </div>
 
         <Separator />
 
-        {/* Teste */}
         <div className="space-y-3">
-          <h4 className="text-sm font-semibold">Testar Envio</h4>
+          <h4 className="text-sm font-semibold">Testar envio</h4>
           <div className="flex gap-2">
             <div className="flex-1">
+              <Label htmlFor="whatsapp-teste" className="sr-only">
+                Numero para teste
+              </Label>
               <Input
+                id="whatsapp-teste"
                 value={testNumber}
                 onChange={(e) => setTestNumber(e.target.value)}
                 placeholder="5511999999999"
@@ -121,26 +132,19 @@ export function WhatsAppConfigPanel() {
             </div>
             <Button onClick={handleTestSend} disabled={testing} className="gap-2">
               <Send className="h-4 w-4" />
-              {testing ? 'Enviando...' : 'Enviar Teste'}
+              {testing ? 'Gerando...' : 'Enviar Teste'}
             </Button>
           </div>
-        </div>
-
-        {/* Dica */}
-        <div className="p-3 rounded-lg bg-primary/5 border border-primary/10">
-          <p className="text-xs text-muted-foreground">
-            <strong>Nota:</strong> As secrets WHATSAPP_PHONE_ID e WHATSAPP_ACCESS_TOKEN devem ser
-            configuradas nas variáveis de ambiente do backend para que o envio funcione em produção.
-          </p>
         </div>
 
         <Button variant="outline" className="gap-2" asChild>
           <a
             href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
           >
-            <ExternalLink className="h-4 w-4" /> Documentação Meta WhatsApp API
+            <ExternalLink className="h-4 w-4" />
+            Documentacao da Cloud API
           </a>
         </Button>
       </CardContent>

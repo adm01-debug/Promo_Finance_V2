@@ -15,18 +15,25 @@ export interface DRETributaria {
     iss: number;
     total: number;
   };
+  /** Rateio por esfera, presente quando a view mensal concorda com o faturamento. */
+  tributos_federal?: number;
+  tributos_municipal?: number;
+  decomposicao?: 'por_esfera' | 'nao_disponivel';
   receita_liquida: number;
-  custos: number;
-  lucro_bruto: number;
-  irpj: number;
-  csll: number;
-  lucro_liquido: number;
+  /** null: não há despesas lançadas para a competência (não é calculado). */
+  custos: number | null;
+  lucro_bruto: number | null;
+  irpj: number | null;
+  csll: number | null;
+  lucro_liquido: number | null;
   carga_tributaria_pct: number;
   comparativo_regime_otimo: {
     regime: string;
     tributos_estimados: number;
     economia_potencial: number;
   } | null;
+  observacoes?: string[];
+  regime_tributario?: string;
 }
 
 export function useDRETributaria(empresaId?: string, periodo?: string) {

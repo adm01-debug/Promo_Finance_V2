@@ -1,4 +1,4 @@
-// Hook: previsão tributária com IA
+// Hook: previsão de carga tributária (determinística, ancorada em faturamento_mensal)
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -28,6 +28,15 @@ export interface PrevisaoTributaria {
   cenario_agressivo_total: number;
   acoes_recomendadas: AcaoRecomendada[];
   resumo_executivo: string;
+  /**
+   * `dados_reais`: projeção vem da carga efetiva apurada em `faturamento_mensal`.
+   * `sem_historico`: histórico insuficiente — `previsao_base` vem vazio de propósito.
+   */
+  origem?: 'dados_reais' | 'sem_historico' | 'stub_deterministico';
+  /** Carga efetiva apurada (% sobre receita) usada na projeção; null quando indefinida. */
+  carga_efetiva_pct?: number | null;
+  base_mensal?: number;
+  dispersao_mensal?: number;
 }
 
 export function usePrevisaoTributaria(empresaId?: string) {
@@ -42,9 +51,8 @@ export function usePrevisaoTributaria(empresaId?: string) {
         body: { empresa_id: empresaId, meses_historico: 12 },
       });
       if (error) {
-        if (error.message?.includes('429'))
-          toast.error('Limite de IA excedido. Tente novamente em alguns instantes.');
-        else if (error.message?.includes('402')) toast.error('Créditos de IA esgotados.');
+        // A edge é determinística (sem Lovable AI Gateway): não há mais 429 de
+        // rate-limit de IA nem 402 de crédito esgotado para traduzir aqui.
         throw error;
       }
       if (data?.error) throw new Error(data.error);

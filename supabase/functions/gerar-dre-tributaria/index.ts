@@ -1,12 +1,20 @@
-// Edge: gerar-dre-tributaria — versão determinística (stub)
-// Substitui a versão com Lovable AI Gateway.
-// Calcula DRE com decomposição fiscal: CBS+IBS+PIS+COFINS+ICMS+ISS+IRPJ+CSLL.
+// Edge: gerar-dre-tributaria — versao deterministica ancorada no faturamento real
+// Substitui a versao com Lovable AI Gateway.
+// Monta a DRE a partir de `faturamento_mensal` (receita + tributo apurado) e usa
+// `vw_dre_mensal` so para o rateio federal/municipal, quando ela concorda com o
+// faturamento do periodo. Calculo puro em ../_shared/dre-tributaria.ts
+// (testado em ../_shared/dre-tributaria_test.ts).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { z } from '../_shared/zod.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import {
+  calcularDreTributaria,
+  type DRETributariaCalculada,
+  type EsferaDreMensal,
+} from '../_shared/dre-tributaria.ts';
 
 const ReqBodySchema = z.object({
   empresa_id: z.string().uuid(),
@@ -26,19 +34,20 @@ Deno.serve(
     try {
       const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
-        if (!parsed.success)
-          return problem(
-            req,
-            'VALIDATION_ERROR',
-            'empresa_id e periodo YYYY-MM são obrigatórios',
-            parsed.error
-          );
+        return problem(
+          req,
+          'VALIDATION_ERROR',
+          'empresa_id e periodo YYYY-MM são obrigatórios',
+          parsed.error
+        );
       const { empresa_id: empresaId, periodo } = parsed.data;
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL');
       const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
       let receitaBruta = 0;
+      let valorImpostos = 0;
+      let esfera: EsferaDreMensal | null = null;
       let regime = 'simples';
 
       if (supabaseUrl && serviceKey) {
@@ -67,8 +76,9 @@ Deno.serve(
           .from('faturamento_mensal')
           // `total_tributos` não existe em faturamento_mensal (e nada aqui usava
           // o valor): pedir a coluna derrubava o select inteiro e a DRE saía
-          // com receita bruta zero
-          .select('receita_bruta')
+          // com receita bruta zero. `valor_impostos` é o tributo apurado real
+          // da competência.
+          .select('receita_bruta, valor_impostos')
           .eq('empresa_id', empresaId)
           .eq('ano', ano)
           .eq('mes', mes)
@@ -76,6 +86,30 @@ Deno.serve(
 
         if (fat) {
           receitaBruta = Number(fat.receita_bruta || 0);
+          valorImpostos = Number(fat.valor_impostos || 0);
+        }
+
+        // Rateio por esfera (federal/municipal) só existe na view mensal; ela é
+        // aceita apenas se concordar com o faturamento do período (ver
+        // `esferaConfiavel`). View indisponível/divergente não derruba a DRE.
+        const { data: dreMensal } = await supa
+          .from('vw_dre_mensal')
+          .select('receita_bruta, impostos_federais, impostos_municipais, total_tributos')
+          .eq('empresa_id', empresaId)
+          .eq('ano', ano)
+          .eq('mes', mes)
+          .maybeSingle();
+
+        if (dreMensal) {
+          esfera = {
+            receita_bruta: dreMensal.receita_bruta == null ? null : Number(dreMensal.receita_bruta),
+            impostos_federais:
+              dreMensal.impostos_federais == null ? null : Number(dreMensal.impostos_federais),
+            impostos_municipais:
+              dreMensal.impostos_municipais == null ? null : Number(dreMensal.impostos_municipais),
+            total_tributos:
+              dreMensal.total_tributos == null ? null : Number(dreMensal.total_tributos),
+          };
         }
 
         const { data: emp } = await supa
@@ -87,11 +121,8 @@ Deno.serve(
       }
 
       // Sem faturamento no periodo nao se monta DRE: a receita era substituida
-      // por 285000 fixos e TODA a DRE saia dai -- PIS, COFINS, ICMS, ISS,
-      // CBS, IBS, imposto seletivo, IRPJ, CSLL e lucro liquido. O usuario via
-      // uma DRE tributaria completa e plausivel construida sobre um numero que
-      // nao existe. O painel ja trata a ausencia
-      // (DRETributariaPanel.tsx:74 -> "Sem dados para o periodo."), entao devolver
+      // por 285000 fixos e TODA a DRE saia dai. O painel ja trata a ausencia
+      // (DRETributariaPanel.tsx -> "Sem dados para o periodo."), entao devolver
       // nada e o comportamento honesto e nao quebra tela.
       if (receitaBruta === 0) {
         return jsonComCors(
@@ -106,66 +137,14 @@ Deno.serve(
         );
       }
 
-      // Decomposição fiscal proporcional à carga média brasileira
-      const pis = receitaBruta * 0.0165;
-      const cofins = receitaBruta * 0.076;
-      const icms = receitaBruta * 0.04;
-      const iss = receitaBruta * 0.025;
-      // CBS+IBS já vigentes em 2026 (transição Reforma Tributária)
-      const cbs = receitaBruta * 0.012; // 12% CBS em 2026
-      const ibs = receitaBruta * 0.017; // IBS estadual+ municipal parcial
-      const impostoSeletivo = receitaBruta * 0.004;
+      const dre: DRETributariaCalculada & { periodo: string; regime_tributario: string } = {
+        periodo,
+        regime_tributario: regime,
+        ...calcularDreTributaria({ receitaBruta, valorImpostos, esfera }),
+      };
 
-      const totalDeducoes = pis + cofins + icms + iss + cbs + ibs + impostoSeletivo;
-      const receitaLiquida = receitaBruta - totalDeducoes;
-      const custos = receitaLiquida * 0.55;
-      const lucroBruto = receitaLiquida - custos;
-      const irpj = lucroBruto * 0.15;
-      const csll = lucroBruto * 0.09;
-      const lucroLiquido = lucroBruto - irpj - csll;
-      const cargaTributariaPct =
-        receitaBruta > 0 ? Math.round((totalDeducoes / receitaBruta) * 1000) / 10 : 0;
-
-      // Simulação regime ótimo: Lucro Real quando carga > 20%
-      let comparativoRegimeOtimo = null;
-      if (regime !== 'real') {
-        const tributosReais = receitaBruta * 0.22;
-        comparativoRegimeOtimo = {
-          regime: 'real',
-          tributos_estimados: Math.round(tributosReais),
-          economia_potencial: Math.round(totalDeducoes - tributosReais),
-        };
-      }
-
-      return jsonComCors(
-        {
-          dre: {
-            periodo,
-            receita_bruta: Math.round(receitaBruta),
-            deducoes: {
-              cbs: Math.round(cbs),
-              ibs: Math.round(ibs),
-              imposto_seletivo: Math.round(impostoSeletivo),
-              pis: Math.round(pis),
-              cofins: Math.round(cofins),
-              icms: Math.round(icms),
-              iss: Math.round(iss),
-              total: Math.round(totalDeducoes),
-            },
-            receita_liquida: Math.round(receitaLiquida),
-            custos: Math.round(custos),
-            lucro_bruto: Math.round(lucroBruto),
-            irpj: Math.round(irpj),
-            csll: Math.round(csll),
-            lucro_liquido: Math.round(lucroLiquido),
-            carga_tributaria_pct: cargaTributariaPct,
-            comparativo_regime_otimo: comparativoRegimeOtimo,
-          },
-        },
-        200,
-        req
-      );
-    } catch (err) {
+      return jsonComCors({ dre }, 200, req);
+    } catch (_err) {
       return jsonComCors({ error: 'Erro interno' }, 500, req);
     }
   })

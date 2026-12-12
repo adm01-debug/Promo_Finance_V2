@@ -1,5 +1,6 @@
 import { CONFIGURACOES_IS, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
-import { calcularComArredondamento } from './arredondamento';
+import { arredondar, calcularComArredondamento } from './arredondamento';
+import { obterLinhaCronograma } from './cronograma-oficial';
 import {
   aplicarRegimeEspecial,
   determinarFaseTransicao,
@@ -78,12 +79,29 @@ export function calcularTributosReforma(
   const aliquotaIS = obterAliquotaIS(dados.categoriaIS, dados.aliquotaISCustomizada);
   const valorIS = calcularComArredondamento(valorBase, aliquotaIS);
 
-  // Tributos antigos (regime transitório — percentuais residuais)
-  const icmsResidual = valorBase * (aliquotasTransicao.icmsResidual / 100);
-  const issResidual = valorBase * (aliquotasTransicao.issResidual / 100);
-  const pisResidual = valorBase * (aliquotasTransicao.pisResidual / 100);
-  const cofinsResidual = valorBase * (aliquotasTransicao.cofinsResidual / 100);
-  const totalTributosAntigos = icmsResidual + issResidual + pisResidual + cofinsResidual;
+  // Tributos antigos (regime transitório). Os campos `*Residual` do cronograma são
+  // a fração (%) do tributo ORIGINAL ainda devida — não um percentual da base
+  // (ver cronograma-oficial.ts). Antes de 2029 valem 100%, ou seja, o tributo
+  // antigo continua 100% cobrado e a carga cresce; tratar como base zerava
+  // ICMS/ISS/PIS/COFINS até 2028.
+  const aliquotaICMS = dados.aliquotaICMS ?? 18;
+  const aliquotaISS = dados.aliquotaISS ?? 5;
+  const aliquotaPIS = dados.aliquotaPIS ?? 1.65;
+  const aliquotaCOFINS = dados.aliquotaCOFINS ?? 7.6;
+  const linhaCronograma = obterLinhaCronograma(anoReferencia);
+
+  const icmsAntigo = calcularComArredondamento(valorBase, aliquotaICMS);
+  const issAntigo = calcularComArredondamento(valorBase, aliquotaISS);
+  const pisAntigo = calcularComArredondamento(valorBase, aliquotaPIS);
+  const cofinsAntigo = calcularComArredondamento(valorBase, aliquotaCOFINS);
+
+  const icmsResidual = arredondar(icmsAntigo * (linhaCronograma.icmsResidual / 100));
+  const issResidual = arredondar(issAntigo * (linhaCronograma.issResidual / 100));
+  const pisResidual = arredondar(pisAntigo * (linhaCronograma.pisResidual / 100));
+  const cofinsResidual = arredondar(cofinsAntigo * (linhaCronograma.cofinsResidual / 100));
+  const totalTributosAntigos = arredondar(
+    icmsResidual + issResidual + pisResidual + cofinsResidual
+  );
 
   const totalTributosNovos = valorCBS + valorIBS + valorIS;
   const totalTributos = totalTributosNovos + totalTributosAntigos;
@@ -99,6 +117,15 @@ export function calcularTributosReforma(
   detalhamento.push(`CBS calculado: R$ ${valorCBS.toFixed(2)} (${aliquotaCBS.toFixed(4)}%)`);
   detalhamento.push(`IBS calculado: R$ ${valorIBS.toFixed(2)} (${aliquotaIBS.toFixed(4)}%)`);
   if (valorIS > 0) detalhamento.push(`IS calculado: R$ ${valorIS.toFixed(2)} (${aliquotaIS}%)`);
+  if (totalTributosAntigos > 0) {
+    detalhamento.push(
+      `Tributos antigos residuais (${linhaCronograma.icmsResidual}% de ICMS ${aliquotaICMS}%, ` +
+        `${linhaCronograma.issResidual}% de ISS ${aliquotaISS}%, ` +
+        `${linhaCronograma.pisResidual}% de PIS ${aliquotaPIS}%, ` +
+        `${linhaCronograma.cofinsResidual}% de COFINS ${aliquotaCOFINS}%): ` +
+        `R$ ${totalTributosAntigos.toFixed(2)}`
+    );
+  }
   detalhamento.push(`Split payment: desligado (arts. 31-35 LC 214/2025)`);
 
   return {
@@ -113,6 +140,9 @@ export function calcularTributosReforma(
     valorIS,
     totalTributosNovos,
     cargaTributariaPercentual,
+    // Ano-teste (art. 348): CBS/IBS são compensáveis/dispensáveis com PIS/COFINS
+    // e não integram a carga efetiva — a UI usa este flag para excluí-los.
+    cbsIbsCompensavel: !!linhaCronograma.anoTeste,
     icmsResidual,
     issResidual,
     pisResidual,

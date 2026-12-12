@@ -56,6 +56,8 @@ export function WhatsAppProativoPanel() {
   const [sendingIdx, setSendingIdx] = useState<number | null>(null);
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [editText, setEditText] = useState('');
+  // Índices já abertos no WhatsApp nesta sessão. Nada é enviado pelo sistema:
+  // o edge só devolve o link wa.me e grava `status: 'gerado'`.
   const [sentIds, setSentIds] = useState<Set<number>>(new Set());
 
   const analisarAlertas = async () => {
@@ -271,7 +273,7 @@ export function WhatsAppProativoPanel() {
                               variant="outline"
                             >
                               <CheckCircle2 className="h-3 w-3" />
-                              Enviado
+                              Aberto nesta sessão
                             </Badge>
                           )}
                         </div>
@@ -335,7 +337,7 @@ export function WhatsAppProativoPanel() {
                           ) : (
                             <ExternalLink className="h-3.5 w-3.5" />
                           )}
-                          {isSent ? 'Reenviar' : 'Abrir WhatsApp'}
+                          {isSent ? 'Abrir novamente' : 'Abrir WhatsApp'}
                         </Button>
                         <span className="text-xs text-muted-foreground">
                           📱 {alerta.cliente_telefone}
