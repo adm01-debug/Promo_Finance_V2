@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ac5de327cd2ff96ee84affd8347e253c99a2528` (2026-12-12T15:31:47-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df3c9765c92bb0d4694924aa325e714edc154c1b` (2026-12-12T16:47:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3157), SQL (1328), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1329), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5100 |
+| arquivos_total | 5101 |
 | arquivos_codigo | 3301 |
 | linhas_codigo | 571218 |
 | rotas | 134 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1235 |
+| migrations | 1236 |
 | cron_jobs | 37 |
 | testes | 948 |
 | workflows | 20 |
@@ -673,6 +673,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `df3c976` fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)
 - 2026-12-12 `4ac5de3` fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)
 - 2026-12-12 `25eb48b` docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)
 - 2026-12-12 `b8e5136` fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)
@@ -687,7 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `76055fc` feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto
 - 2026-12-12 `b3bfe92` merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940
 - 2026-12-12 `b86cf2f` teste corrigido da #960
-- 2026-12-12 `37f4458` Merge remote-tracking branch 'origin/claude/docs-orfaos-classificados-261215-2030' into claude/valida-lote-261215-2300
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

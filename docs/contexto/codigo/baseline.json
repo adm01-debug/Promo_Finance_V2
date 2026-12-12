@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ac5de327cd2ff96ee84affd8347e253c99a2528",
+  "commit": "df3c9765c92bb0d4694924aa325e714edc154c1b",
   "branch": "main",
-  "data_commit": "2026-12-12T15:31:47-03:00",
+  "data_commit": "2026-12-12T16:47:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "df3c976",
+    "data": "2026-12-12",
+    "assunto": "fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)"
+   },
    {
     "sha": "4ac5de3",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "b70b15a",
     "data": "2026-12-12",
     "assunto": "Merge remote-tracking branch 'origin/claude/fix-tamanhos-widget-distintos-261215-1320' into claude/valida-lote-261215-23"
-   },
-   {
-    "sha": "0b50e52",
-    "data": "2026-12-12",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-matriz-conformance-desatualizada-261215-1245' into claude/valida-lote-26"
    }
   ],
-  "arquivos_mudados_7d": 1134,
+  "arquivos_mudados_7d": 1135,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5100,
+  "arquivos_total": 5101,
   "arquivos_codigo": 3301,
   "linhas_codigo": 571218,
   "rotas": 134,
@@ -338,7 +338,7 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1235,
+  "migrations": 1236,
   "cron_jobs": 37,
   "testes": 948,
   "workflows": 20,
