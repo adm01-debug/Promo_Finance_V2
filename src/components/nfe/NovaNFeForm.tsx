@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -25,6 +25,8 @@ import {
   cclasstribManualAposTroca,
   ncmAposTrocaDeCodigo,
 } from '@/lib/tributario/produtos/cclasstrib-padrao';
+import { resolverNaturezaOperacaoVenda } from '@/lib/tributario/natureza-operacao';
+import { UFS } from '@/lib/tributario/icms/tabelas';
 import { toast } from 'sonner';
 import { NotaFiscal, ItemNFe } from './nfe-types';
 
@@ -51,6 +53,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
     destinatarioNome: '',
     destinatarioCnpj: '',
     destinatarioEndereco: '',
+    destinatarioUf: '',
     naturezaOperacao: 'Venda de Mercadoria',
     empresa: '',
     observacoes: '',
@@ -205,6 +208,31 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
 
   /** Achados da pré-validação IBS/CBS do contexto atual (etapa 54 do plano RT/RFB). */
   const empresaEmitente = empresas.find((emp) => emp.id === formData.empresa);
+
+  /**
+   * Natureza da operação e CFOP vêm das duas UFs (`lib/tributario/natureza-operacao`):
+   * mesma UF = venda dentro do estado (5102), UF diferente = fora do estado (6102).
+   * Sem as duas UFs não há como decidir e o CFOP anterior é preservado — nada de valor fixo.
+   */
+  const naturezaVenda = resolverNaturezaOperacaoVenda({
+    ufEmitente: empresaEmitente?.estado,
+    ufDestinatario: formData.destinatarioUf,
+  });
+
+  useEffect(() => {
+    if (!naturezaVenda) return;
+    setFormData((anterior) =>
+      anterior.naturezaOperacao === naturezaVenda.natureza
+        ? anterior
+        : { ...anterior, naturezaOperacao: naturezaVenda.natureza }
+    );
+    setItens((anteriores) =>
+      anteriores.every((item) => item.cfop === naturezaVenda.cfop)
+        ? anteriores
+        : anteriores.map((item) => ({ ...item, cfop: naturezaVenda.cfop }))
+    );
+  }, [naturezaVenda?.cfop, naturezaVenda?.natureza]);
+
   const preValidacao = preValidarIbscbs({
     crt: crtDoRegime(empresaEmitente?.regime_tributario),
     dataEmissao: todayISOLocal(),
@@ -265,7 +293,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               value={formData.empresa}
               onValueChange={(value) => setFormData({ ...formData, empresa: value })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="empresa">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -286,6 +314,31 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               placeholder="Rua, número, bairro, cidade/UF"
               required
             />
+          </div>
+          <div>
+            <Label htmlFor="destinatarioUf">UF do Destinatário</Label>
+            <Select
+              value={formData.destinatarioUf}
+              onValueChange={(value) => setFormData({ ...formData, destinatarioUf: value })}
+            >
+              <SelectTrigger id="destinatarioUf">
+                <SelectValue placeholder="Selecione" />
+              </SelectTrigger>
+              <SelectContent>
+                {UFS.map((uf) => (
+                  <SelectItem key={uf} value={uf}>
+                    {uf}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-end">
+            <p className="text-xs text-muted-foreground">
+              {naturezaVenda
+                ? `CFOP ${naturezaVenda.cfop} — venda ${naturezaVenda.dentroDoEstado ? 'dentro' : 'fora'} do estado (${naturezaVenda.ufEmitente} → ${naturezaVenda.ufDestinatario})`
+                : 'Escolha a empresa emitente e a UF do destinatario para resolver o CFOP.'}
+            </p>
           </div>
         </div>
       </div>
