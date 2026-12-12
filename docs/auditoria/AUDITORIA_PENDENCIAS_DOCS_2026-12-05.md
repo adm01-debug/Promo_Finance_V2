@@ -747,6 +747,10 @@ diagnóstico.
 | 66 | #946 | matriz de conformidade regenerada (118 → 123 funções) |
 | 68, 69, 70 | #944 | contrato real do `create_n8n` e dos headers |
 | 62 | #949 | job de integração Deno deixa de rodar com `--no-check` |
+| 24 | #953 | attestation de `anon` lista as 2 funções reais (era "apenas 1") |
+| 47 | #952 | "Salvar layout" do extrato grava em `configuracoes_conciliacao.mapeamento_extrato` |
+| 30 | #954 | badge do WhatsApp proativo deixa de dizer "Enviado" (nada é enviado) |
+| 44 | #954 | card de Backup declara que não há rotina automática implementada |
 
 ### Itens provados falso positivo ou já corrigidos (não refazer)
 
@@ -761,6 +765,42 @@ diagnóstico.
 - **72** já corrigido: `HOTFIX.md:17` usa `$HOME/projetos/_worktrees/`.
 - **73** falso positivo: os edges existem com sufixo (`gerar-sped-ecd` etc.).
 - **27, 59, 65** dependem de query no ledger/índices de **produção** — NÃO VERIFICADO daqui.
+
+### Lacuna fechada em 2026-12-15 — os 24 itens que a tabela acima não citava
+
+A primeira versão desta seção citava 49 dos 73 itens. Os 24 restantes
+(`1, 7, 8, 9, 10, 14, 21, 22, 23, 24, 25, 26, 30, 35, 37, 38, 41, 42, 44, 45, 47, 48, 49, 53`)
+foram triados um a um com leitura do código na `main`. Veredito e evidência:
+
+| Item | Veredito | Evidência |
+| --- | --- | --- |
+| 1 | Já corrigido | `supabase/functions/processar-fila-cobrancas/index.ts:34` chama `supabase.rpc('processar_fila_cobrancas', …)`; o comentário em `:30` documenta que a RPC reivindica a fila de forma atômica |
+| 7 | Já corrigido | `supabase/migrations/20260518190420_53bef609-dce0-4196-ad25-311e3df47320.sql:102` — a view soma contas a pagar/receber reais; os literais 2500/1200/1300 não existem mais |
+| 8 | Já corrigido | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql:49` cria `avaliar_regras_duplicidade_pagar(contas_pagar)`; espelho em `src/lib/duplicidade/regras.ts:180`; UI em `RegrasBloqueioDuplicidadePanel.tsx:42` |
+| 9 | Já corrigido | `src/lib/barcode-parser.ts:302` trata 48 dígitos (convênio/concessionária) com módulo 11 próprio (`:91`, `:118`); `:376` valida 44/47/48 |
+| 10 | Por desenho, não é bug | `src/hooks/AuthProvider.tsx:32` — `contador` é alias **legado** de `RawAppRole` mapeado para o `AppRole` `financeiro`; o valor original continua em `user_roles.role`, a normalização só decide permissão |
+| 14 | Já corrigido; o arquivo citado é órfão | A rota (`src/routes/tributarioPages.ts:53`) usa `src/pages/tributario/ObrigacoesAcessorias.tsx`, que persiste entregas (`useEntregasObrigacoes`), calcula multa (`calcularMultaAtraso`) e tem CSV funcional (`:289 onClick={baixarCsv}`). O `src/components/reforma-tributaria/ObrigacoesAcessorias.tsx` não é importado por ninguém e está superado |
+| 21 | Já corrigido | `src/hooks/useAuthValidation.ts:117` `r2top5_limpa_tentativas` e `:127` `r2top5_registra_tentativa_falha` (SECURITY DEFINER, sem insert sujeito a policy); `src/pages/Auth.hooks.ts:212` lê `is_user_locked` |
+| 22 | **Regra 8** — DDL pendente | `20261126120000_produto_cclasstrib_padrao.sql:14-20` declara single-tenant por conexão Bling, mas `empresa_id` aparece 1719× no schema — vazamento cross-tenant real. Exige migration em PR |
+| 23 | **Regra 8** — DDL pendente | 46+ policies "Empresa-based access" em `20260825110000:5078+` sem garantia de `empresa_id` na tabela alvo |
+| 24 | Corrigido por #953 | `docs/SECURITY_DEFINER_ATTESTATION.md` dizia "apenas 1 função"; o estado final tem 2 (`resolve_sso_providers_for_domain` e `is_user_locked`) |
+| 25, 26 | **Regra 8** — DDL pendente | policies de `super_admin` a revisar por migration |
+| 30 | Corrigido por #954 | `WhatsAppProativoPanel.tsx:239` calcula `isSent` a partir de `sentIds` (estado **local**, `:59`), mas `:268-274` mostrava badge "Enviado". O edge grava `status: 'gerado'` (`whatsapp-ia-proativo/index.ts:696`) e só monta link `wa.me` — nada é enviado |
+| 35 | Já corrigido | `supabase/functions/bitrix24-sync/index.ts:787` documenta `'pago'` como grafia legada resolvida por `resolverEstagioParaStatus` |
+| 37 | Já corrigido | `whatsapp-webhook` correlaciona por `provider_message_id` |
+| 38 | Já corrigido | `src/hooks/useBoletos.ts:349` chama `invokeAsaas('cancelar_cobranca')` |
+| 41 | Honesto por desenho | `AssinaturaDigital`: botão `disabled` + aviso de que nenhum documento é enviado (sem provedor integrado) |
+| 42 | Já corrigido | `RegrasRoteamentoTab.tsx:75` usa as mutations `criar`/`atualizar` |
+| 44 | Corrigido por #954 | O badge "Conectado" fixo já foi resolvido por `BitrixConexaoStatus.tsx` (+3 testes). Mas `SistemaTab.tsx:196-207` ainda prometia "Criar backups automaticamente" e `frequenciaBackup` só existe em preferências locais — nenhum motor lê o valor |
+| 45 | Corrigido por #926 | ver tabela principal |
+| 47 | Corrigido por #952 | ver tabela principal |
+| 48 | Já corrigido | `NovaContaDialog.tsx:54` usa `codigoCompe(banco)` e bloqueia quando o código não existe |
+| 49 | Já corrigido | `private.contas_pagar_alcada_aprovacao()` + trigger em `2026…:159-169` |
+| 53 | Já corrigido | `CronogramaTransicao.tsx:72` usa a fonte única `REF_CBS_2027` |
+
+Os itens **22, 23, 25, 26** continuam abertos por exigirem DDL em produção (regra 8) e
+seguem listados para o dono decidir. **27, 59, 65** seguem NÃO VERIFICADOS: dependem de query
+no ledger/índices de produção, inalcançável deste ambiente.
 
 ### Resgate das 31 PRs fechadas sem merge — nenhuma perda
 
