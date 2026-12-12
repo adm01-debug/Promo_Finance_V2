@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,11 +20,14 @@ import { calcularGrupoIbscbs, resolverCclassTribPadrao } from '@/lib/nfe/grupo-i
 import { calcularBaseCalculo } from '@/lib/reforma-tributaria/base-calculo';
 import { adaptarItem, preValidarIbscbs } from '@/lib/nfe/pre-validar-ibscbs';
 import { crtDoRegime, totaisDaNota } from '@/lib/nfe/pre-validacao-nota';
+import { totalizarTributos } from '@/lib/reforma-tributaria/totalizar';
 import { PreValidacaoIbscbs } from './PreValidacaoIbscbs';
 import {
   cclasstribManualAposTroca,
   ncmAposTrocaDeCodigo,
 } from '@/lib/tributario/produtos/cclasstrib-padrao';
+import { resolverNaturezaOperacaoVenda } from '@/lib/tributario/natureza-operacao';
+import { UFS } from '@/lib/tributario/icms/tabelas';
 import { toast } from 'sonner';
 import { NotaFiscal, ItemNFe } from './nfe-types';
 
@@ -51,6 +54,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
     destinatarioNome: '',
     destinatarioCnpj: '',
     destinatarioEndereco: '',
+    destinatarioUf: '',
     naturezaOperacao: 'Venda de Mercadoria',
     empresa: '',
     observacoes: '',
@@ -195,7 +199,17 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   };
 
   const totalProdutos = itens.reduce((acc, item) => acc + item.valorTotal, 0);
-  const totalIbscbs = itens.reduce((acc, item) => acc + (item.vCBS ?? 0) + (item.vIBS ?? 0), 0);
+  // NT 2025.002 / rejeicao 1091: vTotalTributos = soma item a item de CBS + IBS
+  // (split UF/Municipio quando o item traz) + IS. Somar aliquotas sobre a base
+  // agregada diverge por arredondamento.
+  const totalTributos = totalizarTributos(
+    itens.map((item) => ({
+      valorCBS: item.vCBS ?? 0,
+      valorIBS: item.vIBS ?? 0,
+      valorIBSUF: item.vIBSUF,
+      valorIBSMun: item.vIBSMun,
+    }))
+  );
   // Item com enquadramento sem linha no catalogo da RFB entra no total como zero:
   // enquanto existir, o total de IBS/CBS e parcial.
   const itensSemReferencia = itens.filter(
@@ -205,6 +219,31 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
 
   /** Achados da pré-validação IBS/CBS do contexto atual (etapa 54 do plano RT/RFB). */
   const empresaEmitente = empresas.find((emp) => emp.id === formData.empresa);
+
+  /**
+   * Natureza da operação e CFOP vêm das duas UFs (`lib/tributario/natureza-operacao`):
+   * mesma UF = venda dentro do estado (5102), UF diferente = fora do estado (6102).
+   * Sem as duas UFs não há como decidir e o CFOP anterior é preservado — nada de valor fixo.
+   */
+  const naturezaVenda = resolverNaturezaOperacaoVenda({
+    ufEmitente: empresaEmitente?.estado,
+    ufDestinatario: formData.destinatarioUf,
+  });
+
+  useEffect(() => {
+    if (!naturezaVenda) return;
+    setFormData((anterior) =>
+      anterior.naturezaOperacao === naturezaVenda.natureza
+        ? anterior
+        : { ...anterior, naturezaOperacao: naturezaVenda.natureza }
+    );
+    setItens((anteriores) =>
+      anteriores.every((item) => item.cfop === naturezaVenda.cfop)
+        ? anteriores
+        : anteriores.map((item) => ({ ...item, cfop: naturezaVenda.cfop }))
+    );
+  }, [naturezaVenda?.cfop, naturezaVenda?.natureza]);
+
   const preValidacao = preValidarIbscbs({
     crt: crtDoRegime(empresaEmitente?.regime_tributario),
     dataEmissao: todayISOLocal(),
@@ -265,7 +304,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               value={formData.empresa}
               onValueChange={(value) => setFormData({ ...formData, empresa: value })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="empresa">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -286,6 +325,31 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               placeholder="Rua, número, bairro, cidade/UF"
               required
             />
+          </div>
+          <div>
+            <Label htmlFor="destinatarioUf">UF do Destinatário</Label>
+            <Select
+              value={formData.destinatarioUf}
+              onValueChange={(value) => setFormData({ ...formData, destinatarioUf: value })}
+            >
+              <SelectTrigger id="destinatarioUf">
+                <SelectValue placeholder="Selecione" />
+              </SelectTrigger>
+              <SelectContent>
+                {UFS.map((uf) => (
+                  <SelectItem key={uf} value={uf}>
+                    {uf}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-end">
+            <p className="text-xs text-muted-foreground">
+              {naturezaVenda
+                ? `CFOP ${naturezaVenda.cfop} — venda ${naturezaVenda.dentroDoEstado ? 'dentro' : 'fora'} do estado (${naturezaVenda.ufEmitente} → ${naturezaVenda.ufDestinatario})`
+                : 'Escolha a empresa emitente e a UF do destinatario para resolver o CFOP.'}
+            </p>
           </div>
         </div>
       </div>
@@ -437,7 +501,14 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
             <span className="text-sm text-muted-foreground">
               CBS + IBS dos itens ({ANO_REFERENCIA}):
             </span>
-            <p className="text-xl font-bold">{formatCurrency(totalIbscbs)}</p>
+            <p className="text-xl font-bold">{formatCurrency(totalTributos.totalGeral)}</p>
+            {totalTributos.totalGeral > 0 && (
+              <p className="text-xs text-muted-foreground">
+                IBS UF {formatCurrency(totalTributos.totalIBSUF)} · IBS Mun{' '}
+                {formatCurrency(totalTributos.totalIBSMun)} · CBS{' '}
+                {formatCurrency(totalTributos.totalCBS)}
+              </p>
+            )}
             {itensSemReferencia > 0 && (
               <p className="text-xs text-warning">
                 Parcial: {itensSemReferencia} {itensSemReferencia === 1 ? 'item sem' : 'itens sem'}{' '}

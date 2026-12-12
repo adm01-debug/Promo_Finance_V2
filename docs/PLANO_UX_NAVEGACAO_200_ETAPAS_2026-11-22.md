@@ -4,6 +4,28 @@
 > navegabilidade: botão "Voltar", histórico, trilha de navegação, transições, consistência,
 > acessibilidade, fluxos multi-etapas, métricas e integração com busca, modais e multi-aba.
 > Documento de **plano**: nada aqui foi aplicado. Em conflito com este arquivo, vale `AGENTS.md`.
+## Status de execução — reconferência 2026-12-12 (HEAD `ca8b135a7`)
+
+> Written as a plan on 2026-11-22; **a maior parte já está na `main`**. Antes de executar qualquer etapa deste
+> documento, confira a tabela abaixo — sem isso o agente reimplementa o que já existe. As linhas abaixo foram
+> conferidas por leitura de código nesta data; o resto do documento continua como plano.
+
+A premissa do §0 também envelheceu: "0 rota aninhada (`<Outlet>`)" e "89 páginas montam `<MainLayout>`" não valem
+mais — hoje existe casca única em `src/routes/layoutRoutes.tsx`.
+
+| Etapa | Estado | Evidência (main @ `ca8b135a7`) |
+| --- | --- | --- |
+| N-003 · 19 rotas sem shell | **Feito** | Casca única: `src/routes/layoutRoutes.tsx:31` (`LayoutProtegido` com `<Outlet>`) e `src/App.tsx:131-146` aninhando `analiseRoutes()`, `contabilRoutes()`, `financeiroRoutes()`, `geralRoutes()`, `fiscalRoutes()`, `adminRoutes()`, `reformaTributariaRoutes()`, `tributarioRoutes()` — nenhuma página de `src/pages/tributario/` importa `MainLayout` porque o shell vem do layout route |
+| N-004 · rotas de diagnóstico | **Feito** | `src/App.tsx:106-112`: `/design-system-debug`, `/__especimes` e `/theme-diagnostics` atrás de `import.meta.env.DEV`; `/status` segue pública de propósito (comentário em `:115-117`) |
+| N-051 · classe `active-nav-item` | **Feito (moot)** | `grep -rn "active-nav-item" src` = 0 ocorrências: nem definição nem uso — a classe não existe no código atual |
+| N-052 · high-contrast | **Feito** | `src/styles/high-contrast.css:5` usa `@media (prefers-contrast: more)` e os tokens no formato `H S% L%` consumido por `hsl(var(--x))` |
+| N-053 · toast no mobile | **Feito** | `src/App.tsx:70-78`: `position={isMobile ? 'bottom-center' : 'top-right'}` com `offset` acima da bottom nav e da safe-area |
+| N-086 · `#main-content` | **Feito** | `src/components/layout/MainLayout.tsx:81` define `id="main-content"`; o `<main>` recebe nome acessível via `useMainHeadingLabel` (`:52`) |
+| N-001 · Voltar do 404 | **Feito** | `src/pages/NotFound.tsx:13` liga `useKeyboardNavigation()` e `:6` usa o `BackButton` compartilhado, que se oculta fora do app (`src/components/navigation/BackButton.tsx`) |
+| N-177 · Ctrl+K com dono único | **Feito** | `src/components/command-palette/CommandPalette.tsx:38` é o único listener de `Ctrl/Cmd+K` |
+| N-066 · nome acessível no Menu | **Feito** | `src/components/layout/sidebar/MobileBottomNav.tsx:98` `aria-label` com a contagem de aprovações (comentário `:90-93` sobre `sr-only` dentro do botão) |
+
+
 
 ## 0. Diagnóstico do estado atual
 
