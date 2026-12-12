@@ -115,6 +115,8 @@
   "supabase/functions/_shared/credito/regras.ts",
   "supabase/functions/_shared/credito/regras_test.ts",
   "supabase/functions/_shared/credito/schemas.ts",
+  "supabase/functions/_shared/dre-tributaria.ts",
+  "supabase/functions/_shared/dre-tributaria_test.ts",
   "supabase/functions/_shared/edge-observability.ts",
   "supabase/functions/_shared/edge-observability_test.ts",
   "supabase/functions/_shared/empresa-usuario.ts",
@@ -144,6 +146,8 @@
   "supabase/functions/_shared/obrigacoes/preferencias-digest.ts",
   "supabase/functions/_shared/obrigacoes/types.ts",
   "supabase/functions/_shared/observability.ts",
+  "supabase/functions/_shared/previsao-carga.ts",
+  "supabase/functions/_shared/previsao-carga_test.ts",
   "supabase/functions/_shared/promo-tarefas/api.ts",
   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
   "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -342,7 +346,7 @@
    "nome": "analyze-document",
    "entrada": "supabase/functions/analyze-document/index.ts",
    "arquivos": 1,
-   "linhas": 221,
+   "linhas": 220,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1052,7 +1056,7 @@
    "nome": "conciliacao-ia",
    "entrada": "supabase/functions/conciliacao-ia/index.ts",
    "arquivos": 1,
-   "linhas": 287,
+   "linhas": 286,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1290,7 +1294,7 @@
    "nome": "copilot-global",
    "entrada": "supabase/functions/copilot-global/index.ts",
    "arquivos": 1,
-   "linhas": 364,
+   "linhas": 368,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1784,7 +1788,7 @@
    "nome": "enviar-relatorios-tributarios-agendados",
    "entrada": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
    "arquivos": 1,
-   "linhas": 231,
+   "linhas": 260,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1932,8 +1936,8 @@
   {
    "nome": "executar-analise-preditiva",
    "entrada": "supabase/functions/executar-analise-preditiva/index.ts",
-   "arquivos": 1,
-   "linhas": 476,
+   "arquivos": 2,
+   "linhas": 511,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1979,13 +1983,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "executar-fechamento-tributario",
    "entrada": "supabase/functions/executar-fechamento-tributario/index.ts",
    "arquivos": 1,
-   "linhas": 357,
+   "linhas": 365,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1993,10 +1997,11 @@
    "tabelas": [
     "apuracoes_tributarias",
     "contas_bancarias",
+    "darfs",
     "empresas",
     "fechamentos_tributarios",
     "regime_decision_cache",
-    "relatorios_tributarios",
+    "sped_contabil_arquivos",
     "transacoes_bancarias",
     "user_roles",
     "verificacoes_conformidade"
@@ -2122,7 +2127,7 @@
    "nome": "expert-agent",
    "entrada": "supabase/functions/expert-agent/index.ts",
    "arquivos": 1,
-   "linhas": 250,
+   "linhas": 248,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2415,7 +2420,7 @@
    "nome": "gerar-dre-tributaria",
    "entrada": "supabase/functions/gerar-dre-tributaria/index.ts",
    "arquivos": 1,
-   "linhas": 172,
+   "linhas": 151,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2424,7 +2429,8 @@
    "tabelas": [
     "empresas",
     "faturamento_mensal",
-    "user_empresas"
+    "user_empresas",
+    "vw_dre_mensal"
    ],
    "rpcs": [
     "has_role"
@@ -2439,6 +2445,7 @@
    "usa_shared": [
     "auth-guard.ts",
     "cors.ts",
+    "dre-tributaria.ts",
     "edge-observability.ts",
     "http-errors.ts",
     "zod.ts"
@@ -2954,8 +2961,8 @@
   {
    "nome": "health",
    "entrada": "supabase/functions/health/index.ts",
-   "arquivos": 1,
-   "linhas": 141,
+   "arquivos": 2,
+   "linhas": 225,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2965,7 +2972,7 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2985,7 +2992,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "insights-relatorio",
@@ -3224,8 +3231,8 @@
   {
    "nome": "n8n-callback",
    "entrada": "supabase/functions/n8n-callback/index.ts",
-   "arquivos": 2,
-   "linhas": 451,
+   "arquivos": 3,
+   "linhas": 495,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3260,7 +3267,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "n8n-dispatch",
@@ -3604,7 +3611,7 @@
    "nome": "prever-carga-tributaria",
    "entrada": "supabase/functions/prever-carga-tributaria/index.ts",
    "arquivos": 1,
-   "linhas": 200,
+   "linhas": 165,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3629,6 +3636,7 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
+    "previsao-carga.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -3686,7 +3694,7 @@
    "nome": "processar-nf-ocr",
    "entrada": "supabase/functions/processar-nf-ocr/index.ts",
    "arquivos": 2,
-   "linhas": 221,
+   "linhas": 223,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4137,8 +4145,8 @@
   {
    "nome": "send-push-notification",
    "entrada": "supabase/functions/send-push-notification/index.ts",
-   "arquivos": 1,
-   "linhas": 362,
+   "arquivos": 2,
+   "linhas": 506,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -4150,10 +4158,14 @@
    ],
    "rpcs": [],
    "env": [
+    "APP_BASE_URL",
+    "APP_PUBLIC_URL",
+    "PUBLIC_APP_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "VAPID_PRIVATE_KEY",
-    "VAPID_PUBLIC_KEY"
+    "VAPID_PUBLIC_KEY",
+    "VAPID_SUBJECT"
    ],
    "buckets": [],
    "chama_edges": [],
@@ -4179,7 +4191,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "simular-presumido",

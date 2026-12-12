@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 933,
+ "total": 948,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 832
+  "unit": 847
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 629
+   "arquivos": 638
   },
   {
    "padrao": "outro",
-   "arquivos": 144
+   "arquivos": 150
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -339,11 +339,11 @@
   {
    "arquivo": "scripts/ci/audit-env.unit.mjs",
    "tipo": "unit",
-   "linhas": 264,
+   "linhas": 299,
    "testa": [
     "scripts/ci/audit-env.ts"
    ],
-   "casos": 15
+   "casos": 18
   },
   {
    "arquivo": "scripts/ci/check-chave-invalidada.unit.mjs",
@@ -1719,11 +1719,11 @@
   {
    "arquivo": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 195,
+   "linhas": 219,
    "testa": [
     "src/components/contas-receber/EnviarCobrancaDialog.tsx"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",
@@ -1773,6 +1773,15 @@
     "src/components/navigation/UnsavedGuardProvider.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/components/dashboard/AlertasPreditivosPanel.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx",
@@ -1902,6 +1911,15 @@
     "src/components/integracoes/WebhookReplayPanel.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/components/integracoes/WhatsAppConfigPanel.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/layout/__tests__/PageHeader.showBack.test.tsx",
@@ -2323,6 +2341,16 @@
    "casos": 9
   },
   {
+   "arquivo": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+    "src/lib/tributario/obrigacoes/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx",
    "tipo": "unit",
    "linhas": 183,
@@ -2437,6 +2465,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "src/components/tributario/dashboard/DRETributariaPanel.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
    "tipo": "unit",
    "linhas": 226,
@@ -2445,6 +2482,15 @@
     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
@@ -5054,6 +5100,15 @@
    "casos": 28
   },
   {
+   "arquivo": "src/lib/__tests__/zappWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/zappWeb.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts",
    "tipo": "unit",
    "linhas": 138,
@@ -5200,6 +5255,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "src/lib/conciliacao/mapeamento-extrato.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/conciliacao/__tests__/sessoes.test.ts",
    "tipo": "unit",
    "linhas": 121,
@@ -5268,8 +5332,9 @@
   {
    "arquivo": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
    "tipo": "unit",
-   "linhas": 217,
+   "linhas": 220,
    "testa": [
+    "src/config/reforma-tributaria.ts",
     "src/lib/contabilidade/simulacao-regimes.ts",
     "src/lib/contabilidade/tributos-detalhados.ts"
    ],
@@ -5392,6 +5457,16 @@
     "src/lib/queryClient.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/lib/reforma-tributaria/calcular-tributos.ts",
+    "src/lib/reforma-tributaria/types.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
@@ -6651,6 +6726,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/components/api/endpoints-api.ts",
+    "src/pages/Integracoes.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
    "tipo": "unit",
    "linhas": 41,
@@ -6957,13 +7042,13 @@
   {
    "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 204,
    "testa": [
     "src/components/ui/tabs.tsx",
     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.contrato.test.ts",
@@ -7384,6 +7469,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/dre-tributaria_test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "supabase/functions/_shared/dre-tributaria.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/edge-observability_test.ts",
    "tipo": "unit",
    "linhas": 130,
@@ -7455,6 +7549,15 @@
     "supabase/functions/_shared/nfe/xml-storage.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/previsao-carga_test.ts",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "supabase/functions/_shared/previsao-carga.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit_test.ts",
@@ -7892,6 +7995,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/executar-analise-preditiva/payload_test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "supabase/functions/executar-analise-preditiva/payload.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/executar-regua-cobranca/domain.test.ts",
    "tipo": "unit",
    "linhas": 158,
@@ -8066,6 +8178,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/health/realtime-probe_test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/health/realtime-probe.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/mcp-query/index_test.ts",
    "tipo": "unit",
    "linhas": 509,
@@ -8104,9 +8225,18 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/n8n-callback/create-task_test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/n8n-callback/create-task.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/n8n-callback/index.test.ts",
    "tipo": "unit",
-   "linhas": 440,
+   "linhas": 453,
    "testa": [
     "supabase/functions/n8n-callback/index.ts"
    ],
@@ -8273,6 +8403,15 @@
     "supabase/functions/send-push-notification/index.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/send-push-notification/webpush_test.ts",
+   "tipo": "unit",
+   "linhas": 209,
+   "testa": [
+    "supabase/functions/send-push-notification/webpush.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/simular-presumido/erro-generico.test.ts",
@@ -8644,6 +8783,7 @@
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
+  "src/components/api/endpoints-api.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
   "src/components/asaas/TransferenciaPixDialog.tsx": 1,
@@ -8722,6 +8862,7 @@
   "src/components/contas-receber/WebhookDlqPanel.tsx": 1,
   "src/components/custom-fields/CamposPersonalizados.tsx": 1,
   "src/components/custom-fields/CustomFieldsPanel.tsx": 1,
+  "src/components/dashboard/AlertasPreditivosPanel.tsx": 1,
   "src/components/dashboard/DashboardConfigDialog.tsx": 1,
   "src/components/dashboard/DashboardExecutivo.tsx": 1,
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
@@ -8740,6 +8881,7 @@
   "src/components/integracoes/OpenFinancePanel.tsx": 1,
   "src/components/integracoes/WebhookEventsPanel.tsx": 1,
   "src/components/integracoes/WebhookReplayPanel.tsx": 1,
+  "src/components/integracoes/WhatsAppConfigPanel.tsx": 1,
   "src/components/layout/EmpresaSwitcher.tsx": 1,
   "src/components/layout/Header.tsx": 1,
   "src/components/layout/MainLayout.tsx": 1,
@@ -8789,6 +8931,7 @@
   "src/components/reforma-tributaria/ImportacaoXMLPanel.tsx": 1,
   "src/components/reforma-tributaria/KPIComparativo.tsx": 1,
   "src/components/reforma-tributaria/NavigationTributaria.tsx": 1,
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx": 1,
   "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx": 1,
   "src/components/reforma-tributaria/irpj-csll/form-calculo.ts": 1,
   "src/components/security/EventosSegurancaTab.tsx": 1,
@@ -8808,7 +8951,9 @@
   "src/components/tributario/consulta-rapida/format.ts": 1,
   "src/components/tributario/consulta-rapida/offlineMeta.ts": 1,
   "src/components/tributario/dashboard/BenchmarkSetorialCard.tsx": 1,
+  "src/components/tributario/dashboard/DRETributariaPanel.tsx": 1,
   "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx": 1,
+  "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx": 1,
   "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx": 1,
   "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx": 1,
   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": 1,
@@ -8840,7 +8985,7 @@
   "src/components/ui/tooltip.tsx": 18,
   "src/components/usuarios/ConviteUsuarioDialog.tsx": 1,
   "src/config/env.ts": 2,
-  "src/config/reforma-tributaria.ts": 6,
+  "src/config/reforma-tributaria.ts": 7,
   "src/contexts/EmpresaScopeContext.tsx": 4,
   "src/contexts/useEmpresaScope.ts": 6,
   "src/hooks/AuthProvider.tsx": 3,
@@ -9027,6 +9172,7 @@
   "src/lib/compras/pedidos.ts": 1,
   "src/lib/conciliacao-page-helpers.ts": 2,
   "src/lib/conciliacao/importar-extrato-banco.ts": 1,
+  "src/lib/conciliacao/mapeamento-extrato.ts": 1,
   "src/lib/conciliacao/sessoes.ts": 1,
   "src/lib/concurrency-limiter.ts": 1,
   "src/lib/confetti-lazy.ts": 1,
@@ -9088,11 +9234,11 @@
   "src/lib/queryClient.ts": 6,
   "src/lib/reforma-tributaria-calculator.ts": 1,
   "src/lib/reforma-tributaria/arredondamento.ts": 1,
-  "src/lib/reforma-tributaria/calcular-tributos.ts": 1,
+  "src/lib/reforma-tributaria/calcular-tributos.ts": 2,
   "src/lib/reforma-tributaria/cronograma-oficial.ts": 2,
   "src/lib/reforma-tributaria/simulador.ts": 1,
   "src/lib/reforma-tributaria/totalizar.ts": 1,
-  "src/lib/reforma-tributaria/types.ts": 1,
+  "src/lib/reforma-tributaria/types.ts": 2,
   "src/lib/safe-markdown.ts": 1,
   "src/lib/scrollMemory.ts": 3,
   "src/lib/secure-random.ts": 1,
@@ -9195,7 +9341,7 @@
   "src/lib/tributario/obrigacoes/conformidade.ts": 5,
   "src/lib/tributario/obrigacoes/digest.ts": 2,
   "src/lib/tributario/obrigacoes/historico.ts": 4,
-  "src/lib/tributario/obrigacoes/index.ts": 3,
+  "src/lib/tributario/obrigacoes/index.ts": 4,
   "src/lib/tributario/obrigacoes/preferencias-digest.ts": 1,
   "src/lib/tributario/obrigacoes/projecao.ts": 1,
   "src/lib/tributario/obrigacoes/types.ts": 3,
@@ -9224,6 +9370,7 @@
   "src/lib/utils.ts": 1,
   "src/lib/validators.ts": 1,
   "src/lib/webhooks/eventos.ts": 1,
+  "src/lib/zappWeb.ts": 1,
   "src/pages/AdminTelemetria.tsx": 1,
   "src/pages/Alertas.tsx": 1,
   "src/pages/BloqueiosDuplicidade.tsx": 1,
@@ -9238,7 +9385,7 @@
   "src/pages/Financeiro.tsx": 1,
   "src/pages/FluxoCaixa.tsx": 1,
   "src/pages/Fornecedores.tsx": 1,
-  "src/pages/Integracoes.tsx": 3,
+  "src/pages/Integracoes.tsx": 4,
   "src/pages/MeuPerfil.tsx": 1,
   "src/pages/Movimentacoes.tsx": 1,
   "src/pages/NotFound.tsx": 1,
@@ -9291,6 +9438,7 @@
   "supabase/functions/_shared/contract-validator.ts": 2,
   "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
+  "supabase/functions/_shared/dre-tributaria.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
   "supabase/functions/_shared/empresa-usuario.ts": 1,
   "supabase/functions/_shared/fuzzer.ts": 2,
@@ -9305,6 +9453,7 @@
   "supabase/functions/_shared/obrigacoes/calendario.ts": 1,
   "supabase/functions/_shared/obrigacoes/catalogo.ts": 1,
   "supabase/functions/_shared/obrigacoes/conformidade.ts": 1,
+  "supabase/functions/_shared/previsao-carga.ts": 1,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 1,
   "supabase/functions/_shared/promo-tarefas/eventos.ts": 1,
   "supabase/functions/_shared/rate-limit-auth.ts": 1,
@@ -9354,6 +9503,7 @@
   "supabase/functions/enviar-alerta-email/index.ts": 1,
   "supabase/functions/enviar-sms-cobranca/mensagem.ts": 1,
   "supabase/functions/executar-analise-preditiva/index.ts": 1,
+  "supabase/functions/executar-analise-preditiva/payload.ts": 1,
   "supabase/functions/executar-regua-cobranca/domain.ts": 3,
   "supabase/functions/executar-regua-cobranca/index.ts": 3,
   "supabase/functions/exportar-sped-contribuicoes/layout.ts": 2,
@@ -9364,12 +9514,14 @@
   "supabase/functions/gerar-sped-ecd/layout.ts": 2,
   "supabase/functions/gerar-sped-ecf/layout.ts": 2,
   "supabase/functions/guardar-xml-nfe-autorizada/index.ts": 1,
+  "supabase/functions/health/realtime-probe.ts": 1,
   "supabase/functions/insights-relatorio/index.ts": 1,
   "supabase/functions/mcp-query/index.ts": 1,
   "supabase/functions/mcp-query/sql-policy.ts": 1,
   "supabase/functions/mfa-sessoes/index.ts": 1,
   "supabase/functions/mfa-sessoes/schema.ts": 1,
   "supabase/functions/monitor-health/index.ts": 1,
+  "supabase/functions/n8n-callback/create-task.ts": 1,
   "supabase/functions/n8n-callback/index.ts": 1,
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
   "supabase/functions/notify-performance-alert/index.ts": 1,
@@ -9385,6 +9537,7 @@
   "supabase/functions/sefaz-dfe-puxar/index.ts": 3,
   "supabase/functions/sefaz-manifestar/index.ts": 1,
   "supabase/functions/send-push-notification/index.ts": 1,
+  "supabase/functions/send-push-notification/webpush.ts": 1,
   "supabase/functions/sso-callback/claims.ts": 1,
   "supabase/functions/sso-callback/profile-sync-delta.ts": 1,
   "supabase/functions/sso-callback/schema.ts": 1,

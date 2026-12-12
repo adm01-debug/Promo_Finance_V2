@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f8bdd3a401da771889f058ba9253bc136320460",
+  "sha": "d8d4267c9c9b018d7295875d6ea4f66abcd6a860",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-12 13:41 UTC",
-  "files_total": 5100,
-  "code_files": 4599,
-  "code_lines": 659523
+  "generated_at": "2026-12-12 14:28 UTC",
+  "files_total": 5128,
+  "code_files": 4626,
+  "code_lines": 662108
  },
  "version": "1.3.2",
- "facts_hash": "f51cf3ba78639869",
+ "facts_hash": "fecda5f834a22265",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1691,
-   ".tsx": 1438,
+   ".ts": 1710,
+   ".tsx": 1446,
    ".sql": 1324,
    ".mjs": 84,
    ".py": 46,
@@ -70579,7 +70579,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "",
@@ -70714,7 +70714,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 171
+    "deps_count": 172
    },
    {
     "path": "",
@@ -70806,7 +70806,8 @@
      "kpis_operacionais",
      "metas_financeiras",
      "planos_acao",
-     "recomendacoes_metas_ia"
+     "recomendacoes_metas_ia",
+     "user_preferences"
     ],
     "invokes_transitive": [
      "calcular-health-score-operacional",
@@ -70814,7 +70815,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -70953,6 +70954,7 @@
      "solicitacoes_aprovacao",
      "ufs",
      "user_empresas",
+     "user_preferences",
      "vendedores",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
@@ -70969,7 +70971,7 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "/admin/edge-health",
@@ -71461,7 +71463,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 180
+    "deps_count": 182
    },
    {
     "path": "/configuracoes",
@@ -71514,7 +71516,7 @@
      "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "/configuracoes/privacidade",
@@ -71622,7 +71624,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 80
+    "deps_count": 82
    },
    {
     "path": "/contas-pagar",
@@ -71731,7 +71733,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 183
+    "deps_count": 184
    },
    {
     "path": "/contratos",
@@ -71989,7 +71991,7 @@
      "whatsapp-ia-proativo"
     ],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "/meu-perfil",
@@ -72176,6 +72178,7 @@
      "creditos_tributarios",
      "darfs",
      "empresas",
+     "entregas_obrigacoes",
      "frontend_error_logs",
      "frontend_performance_logs",
      "incentivos_fiscais",
@@ -72186,7 +72189,8 @@
      "prejuizos_fiscais",
      "regimes_especiais_empresa",
      "retencoes_fonte",
-     "split_payment_transacoes"
+     "split_payment_transacoes",
+     "user_empresas"
     ],
     "invokes_transitive": [
      "executar-fechamento-tributario"
@@ -72196,9 +72200,10 @@
      "gerar_darf_retencoes",
      "get_retencoes_pendentes_count",
      "pagar_darf_retencoes",
+     "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 145
+    "deps_count": 160
    },
    {
     "path": "/relatorios",
@@ -72462,7 +72467,6 @@
     "errors": [
      "AI gateway error: ${aiResp.status}",
      "Invalid JSON response from AI",
-     "LOVABLE_API_KEY is not configured",
      "No content in AI response"
     ],
     "side_effects": [],
@@ -72491,8 +72495,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Erro ao analisar documento",
-     "LOVABLE_API_KEY is not configured"
+     "Erro ao analisar documento"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -72629,8 +72632,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "AI gateway error: ${aiResp.status}",
-     "LOVABLE_API_KEY não configurada"
+     "AI gateway error: ${aiResp.status}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -73001,8 +73003,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "AI gateway error: ${aiResp.status}",
-     "LOVABLE_API_KEY is not configured"
+     "AI gateway error: ${aiResp.status}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -73503,7 +73504,7 @@
     "invokes": [
      "gerar-relatorio-anual"
     ],
-    "doc": "============================================ EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7) Cron diário 06:00 — drena agendamentos vencidos, gera PDF e envia por e-mail. ============================================",
+    "doc": "============================================ EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7) Cron de hora em hora (:05) — drena agendamentos vencidos, gera PDF e envia por e-mail. Falha de envio não consome o ciclo: agenda retentativa curta. ============================================",
     "errors": [],
     "side_effects": [
      "invoke("
@@ -73645,10 +73646,12 @@
     "tables": [
      "apuracoes_tributarias",
      "contas_bancarias",
+     "darfs",
      "edge_function_logs",
      "empresas",
      "fechamentos_tributarios",
      "integration_secrets",
+     "sped_contabil_arquivos",
      "transacoes_bancarias",
      "user_empresas",
      "user_roles"
@@ -73759,9 +73762,7 @@
     ],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "LOVABLE_API_KEY is not configured"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -73956,7 +73957,8 @@
      "faturamento_mensal",
      "integration_secrets",
      "user_empresas",
-     "user_roles"
+     "user_roles",
+     "vw_dre_mensal"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -73964,7 +73966,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge: gerar-dre-tributaria — versão determinística (stub) Substitui a versão com Lovable AI Gateway. Calcula DRE com decomposição fiscal: CBS+IBS+PIS+COFINS+ICMS+ISS+IRPJ+CSLL.",
+    "doc": "Edge: gerar-dre-tributaria — versao deterministica ancorada no faturamento real Substitui a versao com Lovable AI Gateway. Monta a DRE a partir de `faturamento_mensal` (receita + tributo apurado) e usa `vw_dre_mensal` so para o rateio federal/municipal, quando ela concorda com o faturamento do perio …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -74321,7 +74323,7 @@
      "user_roles"
     ],
     "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -74356,8 +74358,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "AI gateway error: ${aiResp.status}",
-     "LOVABLE_API_KEY não configurada"
+     "AI gateway error: ${aiResp.status}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -74779,7 +74780,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge: prever-carga-tributaria — versão determinística Substitui a versão com Lovable AI Gateway (que exigia LOVABLE_API_KEY inexistente neste projeto). Mantém o MESMO contrato consumido por usePrevisaoTributaria.ts: { empresa_id, gerado_em, historico_meses, previsao_base[], cenario_conservador_total …",
+    "doc": "Edge: prever-carga-tributaria — versao deterministica e ancorada no historico real Substitui a versao com Lovable AI Gateway (que exigia LOVABLE_API_KEY inexistente neste projeto). Mantem o MESMO contrato consumido por usePrevisaoTributaria.ts: { empresa_id, gerado_em, historico_meses, previsao_base …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -74837,8 +74838,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "IA não retornou tool call",
-     "LOVABLE_API_KEY não configurado"
+     "IA não retornou tool call"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -75158,16 +75158,21 @@
      "user_roles"
     ],
     "env": [
+     "APP_BASE_URL",
+     "APP_PUBLIC_URL",
+     "PUBLIC_APP_URL",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL",
      "VAPID_PRIVATE_KEY",
-     "VAPID_PUBLIC_KEY"
+     "VAPID_PUBLIC_KEY",
+     "VAPID_SUBJECT"
     ],
     "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
-     ",\n      data: data || { url: "
+     ",\n      data: data || { url: ",
+     "VAPID_SUBJECT ausente: configure VAPID_SUBJECT ou APP_PUBLIC_URL"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -77667,7 +77672,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1229,
+  "components_count": 1238,
   "hooks": [
    {
     "name": "useContacts",
@@ -79538,6 +79543,10 @@
     "file": "src/hooks/usePreValidacaoSped.ts"
    },
    {
+    "name": "usePreferenciaAlertasFluxoCaixa",
+    "file": "src/hooks/usePreferenciasSistema.ts"
+   },
+   {
     "name": "usePreferenciasSistema",
     "file": "src/hooks/usePreferenciasSistema.ts"
    },
@@ -81047,7 +81056,7 @@
   {
    "module": "scripts",
    "files": 177,
-   "lines": 54649,
+   "lines": 54768,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -81127,7 +81136,7 @@
     "test_supabase_admin_ops_scenarios.py: _resp, TestReqHelper, TestWantVerifyJwt, TestMutateAndFalhas, TestTestUserAllowlist, TestMfaConfigLogic",
     "gerar.unit.mjs: AppRoutes, useContacts, Upload, useUploads, Depois, depoisDoGlob",
     "actions-kpi.mjs: duracaoMinutos, runsNaJanela, agregar, kpiPorArquivo, paginaTemMais, maisLentos",
-    "audit-env.ts: Var, Leitura, Estado, Buscar, get, Config",
+    "audit-env.ts: Var, Leitura, Estado, Buscar, get, post",
     "check-chave-invalidada.mjs: EXCECOES, analisar, orfas",
     "check-colunas-select.mjs: EXCECOES, tiraEmbeds, normalizaColuna, catalogoDoTypes, paresDoArquivo",
     "check-colunas-select.unit.mjs: Database",
@@ -81356,8 +81365,8 @@
   },
   {
    "module": "src/components",
-   "files": 1226,
-   "lines": 204179,
+   "files": 1235,
+   "lines": 204902,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81593,7 +81602,7 @@
   {
    "module": "src/config",
    "files": 3,
-   "lines": 185,
+   "lines": 191,
    "tables": [],
    "exports": [
     "env.ts: Env, env, edgeFunctionUrl",
@@ -81651,7 +81660,7 @@
   {
    "module": "src/hooks",
    "files": 469,
-   "lines": 68341,
+   "lines": 68372,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82036,8 +82045,8 @@
   },
   {
    "module": "src/lib",
-   "files": 585,
-   "lines": 82864,
+   "files": 590,
+   "lines": 83241,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82244,8 +82253,8 @@
   },
   {
    "module": "src/pages",
-   "files": 323,
-   "lines": 53917,
+   "files": 324,
+   "lines": 54078,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -82629,8 +82638,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 384,
-   "lines": 74896,
+   "files": 396,
+   "lines": 76064,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -82677,6 +82686,7 @@
     "convites",
     "convites_contador",
     "cron_job_logs",
+    "darfs",
     "digest_envios_log",
     "edge_function_logs",
     "elisao_tarefas_acionaveis",
@@ -82759,6 +82769,7 @@
     "user_sessions",
     "vendas_recebidas",
     "verificacoes_conformidade",
+    "vw_dre_mensal",
     "vw_tributario_dashboard",
     "webauthn_challenges",
     "webhook_nonce",
@@ -82782,6 +82793,7 @@
     "contract-validator.ts: CommonSchemas, validateContract, contractSuccess",
     "correlation.ts: CORRELATION_HEADER, getRequestId, correlationResponseHeaders, correlationHeaders",
     "cors.ts: ambienteLocal, resolverOrigens, origensPermitidas, origemCorsPermitida, origemCors, corsHeadersPara",
+    "dre-tributaria.ts: DecomposicaoTributos, EsferaDreMensal, DeducoesDre, DRETributariaCalculada, EntradaDreTributaria, esferaConfiavel",
     "edge-observability.ts: ObservabilityContext, framesDo, capturarExcecaoSentry, segundoPlano, withEdgeObservability",
     "empresa-usuario.ts: resolverEmpresaDoUsuario",
     "erros.ts: mensagemErro, contextoErro",
@@ -82792,6 +82804,7 @@
     "logger.ts: LogLevel, Logger, createLogger",
     "magic-bytes.ts: TipoDetectado, diretorioCentralZip, diretorioCentralZipRemoto, entradasDiretorioCentral, validarZipDiretorioCompleto, detectarTipo",
     "observability.ts: redigir, redigirTexto, EdgeLogger, createLogger",
+    "previsao-carga.ts: HistoricoFaturamento, OrigemPrevisaoCarga, PrevisaoMesCarga, ProjecaoCargaTributaria, MESES_PROJETADOS_PADRAO, projetarCargaTributaria",
     "proxy-audit.ts: AuditContext, beginAudit, withCorrelation, auditedRpc, finalizeAudit",
     "rate-limit-auth.ts: ipDaRequisicao, OpcoesRateLimitAuth, excedeuRateLimitAuth",
     "rate-limit.ts: RateLimitOptions, RateLimitResult, checkRateLimit, rateLimitResponse",
@@ -82804,9 +82817,7 @@
     "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
     "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec",
     "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge",
-    "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS",
-    "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, JANELA_TIMESTAMP_MS, modoLegadoPermitido",
-    "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure"
+    "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -82860,6 +82871,8 @@
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/create-handler-gate_test.ts",
+    "supabase/functions/_shared/dre-tributaria.ts",
+    "supabase/functions/_shared/dre-tributaria_test.ts",
     "supabase/functions/_shared/edge-observability.ts",
     "supabase/functions/_shared/edge-observability_test.ts",
     "supabase/functions/_shared/empresa-usuario.ts",
@@ -82875,6 +82888,8 @@
     "supabase/functions/_shared/magic-bytes.ts",
     "supabase/functions/_shared/magic-bytes_test.ts",
     "supabase/functions/_shared/observability.ts",
+    "supabase/functions/_shared/previsao-carga.ts",
+    "supabase/functions/_shared/previsao-carga_test.ts",
     "supabase/functions/_shared/proxy-audit.ts",
     "supabase/functions/_shared/rate-limit-auth.ts",
     "supabase/functions/_shared/rate-limit-auth_test.ts",
@@ -82906,11 +82921,7 @@
     "supabase/functions/_shared/zod.ts",
     "supabase/functions/_shared/contador/assinatura.ts",
     "supabase/functions/_shared/contador/assinatura_test.ts",
-    "supabase/functions/_shared/credito/cnpja.ts",
-    "supabase/functions/_shared/credito/regras.ts",
-    "supabase/functions/_shared/credito/regras_test.ts",
-    "supabase/functions/_shared/credito/schemas.ts",
-    "supabase/functions/_shared/nfe/ibscbs.ts"
+    "supabase/functions/_shared/credito/cnpja.ts"
    ]
   },
   {
@@ -83720,6 +83731,7 @@
      "supabase/functions/credito-analise/index.ts"
     ],
     "select": [
+     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
      "src/hooks/expert-actions/financial-actions.ts",
      "src/hooks/financial/useClientesFornecedores.ts",
      "src/hooks/useBitrix24.ts",
@@ -83813,6 +83825,7 @@
     "select": [
      "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
      "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
+     "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx",
      "src/components/conciliacao/ImportarExtratoDialog.tsx",
      "src/components/expert/ProactiveSuggestions.tsx",
      "src/components/integracoes/OpenFinancePanel.tsx",
@@ -83826,6 +83839,7 @@
      "src/hooks/useOptimizedQueries.ts",
      "src/hooks/useSessoesConciliacao.ts",
      "src/lib/conciliacao-page-helpers.ts",
+     "src/lib/conciliacao/mapeamento-extrato.ts",
      "supabase/functions/analise-preditiva/index.ts",
      "supabase/functions/calcular-health-score-operacional/index.ts",
      "supabase/functions/copilot-global/index.ts",
@@ -83836,8 +83850,8 @@
     ],
     "update": [
      "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
-     "src/components/contas-bancarias/ContaBancariaCard.tsx",
      "src/hooks/useBankAccounts.ts",
+     "src/lib/conciliacao/mapeamento-extrato.ts",
      "src/pages/ContasBancarias.tsx"
     ],
     "insert": [
@@ -84043,7 +84057,8 @@
    "darfs": {
     "select": [
      "src/hooks/useAlertasTributarios.ts",
-     "src/hooks/useRetencoesFonte.ts"
+     "src/hooks/useRetencoesFonte.ts",
+     "supabase/functions/executar-fechamento-tributario/index.ts"
     ]
    },
    "digest_envios_log": {
@@ -85554,6 +85569,7 @@
     "select": [
      "src/hooks/useSpedContabil.ts",
      "src/hooks/useSpedEcfHistorico.ts",
+     "supabase/functions/executar-fechamento-tributario/index.ts",
      "supabase/functions/gerar-sped-ecf/index.ts"
     ],
     "update": [
@@ -85976,7 +85992,8 @@
    },
    "vw_dre_mensal": {
     "select": [
-     "src/hooks/useViews.ts"
+     "src/hooks/useViews.ts",
+     "supabase/functions/gerar-dre-tributaria/index.ts"
     ]
    },
    "vw_dso_aging": {
@@ -86679,6 +86696,7 @@
    ],
    "darfs": [
     "codigo_receita",
+    "competencia",
     "data_vencimento",
     "descricao_receita",
     "empresa_id",
@@ -86822,7 +86840,8 @@
     "empresa_id",
     "id",
     "mes",
-    "receita_bruta"
+    "receita_bruta",
+    "valor_impostos"
    ],
    "feedback_conciliacao_ia": [
     "acao",
@@ -87465,6 +87484,8 @@
     "empresa_id",
     "hash_sha256",
     "id",
+    "periodo_fim",
+    "periodo_inicio",
     "recibo_transmissao",
     "status",
     "storage_path",
@@ -87646,6 +87667,15 @@
     "periodo",
     "score"
    ],
+   "vw_dre_mensal": [
+    "ano",
+    "empresa_id",
+    "impostos_federais",
+    "impostos_municipais",
+    "mes",
+    "receita_bruta",
+    "total_tributos"
+   ],
    "vw_tributario_dashboard": [
     "ano",
     "empresa_id"
@@ -87716,10 +87746,12 @@
     "vite.config.ts"
    ],
    "APP_BASE_URL": [
-    "supabase/functions/_shared/app-url.ts"
+    "supabase/functions/_shared/app-url.ts",
+    "supabase/functions/send-push-notification/index.ts"
    ],
    "APP_PUBLIC_URL": [
-    "supabase/functions/_shared/app-url.ts"
+    "supabase/functions/_shared/app-url.ts",
+    "supabase/functions/send-push-notification/index.ts"
    ],
    "ASAAS_API_KEY": [
     "supabase/functions/asaas-proxy/index.ts"
@@ -87890,7 +87922,8 @@
     "supabase/functions/eventos-inbox/index.ts"
    ],
    "PUBLIC_APP_URL": [
-    "supabase/functions/_shared/app-url.ts"
+    "supabase/functions/_shared/app-url.ts",
+    "supabase/functions/send-push-notification/index.ts"
    ],
    "REGUA_CRON_SECRET": [
     "supabase/functions/executar-regua-cobranca/index.ts"
@@ -87978,6 +88011,7 @@
     "supabase/functions/gerar-alertas-dispatcher/index.ts",
     "supabase/functions/gerar-pacote-evidencias/index.ts",
     "supabase/functions/gerar-pdf-tributario/index.ts",
+    "supabase/functions/health/index.ts",
     "supabase/functions/log-sped-bitrix24/index.ts",
     "supabase/functions/nfe-upload-certificado/index.ts",
     "supabase/functions/nfe-vinculo-proxy/index.ts",
@@ -88054,7 +88088,6 @@
     "supabase/functions/gerar-sped-ecd/index.ts",
     "supabase/functions/gerar-sped-ecf/index.ts",
     "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-    "supabase/functions/health/index.ts",
     "supabase/functions/insights-relatorio/index.ts",
     "supabase/functions/log-sped-bitrix24/index.ts",
     "supabase/functions/monitorar-erros-frontend/index.ts",
@@ -88217,6 +88250,9 @@
     "supabase/functions/get-vapid-key/index.ts",
     "supabase/functions/send-push-notification/index.ts"
    ],
+   "VAPID_SUBJECT": [
+    "supabase/functions/send-push-notification/index.ts"
+   ],
    "VITE_": [
     "eslint.config.js"
    ],
@@ -88245,6 +88281,9 @@
     "src/config/env.ts"
    ],
    "VITE_VAPID_PUBLIC_KEY": [
+    "src/config/env.ts"
+   ],
+   "VITE_ZAPP_URL": [
     "src/config/env.ts"
    ],
    "WEBHOOK_AUTH_LEGADO": [
@@ -91163,6 +91202,16 @@
     "rules": "readOnly, disabled"
    },
    {
+    "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
+    "field": "whatsapp-phone-id",
+    "rules": "disabled"
+   },
+   {
+    "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
+    "field": "whatsapp-access-token",
+    "rules": "type=password, disabled"
+   },
+   {
     "file": "src/components/nfe/InutilizacaoNFe.tsx",
     "field": "numeroInicial",
     "rules": "type=number"
@@ -91618,6 +91667,11 @@
     "file": "src/components/nfe/SefazAnalytics.types.ts",
     "name": "Periodo",
     "values": "24h | 7d | 30d | 90d"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts",
+    "name": "Esfera",
+    "values": "federal | estadual"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
@@ -92203,6 +92257,11 @@
     "file": "src/lib/cobranca/reguaEtapas.ts",
     "name": "CodigoProblema",
     "values": "template_obrigatorio | template_inexistente | template_inativo | offset_invalido | offset_fora_da_faixa | offset_duplicado | ordem_duplicada | ordem_fora_da_cronologia"
+   },
+   {
+    "file": "src/lib/conciliacao/mapeamento-extrato.ts",
+    "name": "CHAVES_MAPEAMENTO_EXTRATO",
+    "values": "'data', 'descricao', 'valor', 'tipo'"
    },
    {
     "file": "src/lib/conciliacao/sessoes.ts",
@@ -92845,6 +92904,11 @@
     "values": "'mei', 'simples_nacional', 'lucro_presumido', 'lucro_real', 'arbitrado',"
    },
    {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "name": "DecomposicaoTributos",
+    "values": "por_esfera | nao_disponivel"
+   },
+   {
     "file": "supabase/functions/_shared/logger.ts",
     "name": "LogLevel",
     "values": "DEBUG = 'DEBUG', INFO = 'INFO', WARN = 'WARN', ERROR = 'ERROR', CRITICAL = 'CRITICAL',"
@@ -92853,6 +92917,11 @@
     "file": "supabase/functions/_shared/magic-bytes.ts",
     "name": "TipoDetectado",
     "values": "pdf | png | jpeg | zip | gzip | pfx | pem | xml | texto | exe | elf | macho | wasm | classe | script | webp | desconhecido"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "name": "OrigemPrevisaoCarga",
+    "values": "dados_reais | sem_historico"
    },
    {
     "file": "supabase/functions/_shared/sql-write-guard.ts",
@@ -92993,6 +93062,16 @@
     "file": "supabase/functions/executar-regua-cobranca/domain.ts",
     "name": "CANAIS_REGUA",
     "values": "'email', 'whatsapp', 'sms', 'telefone'"
+   },
+   {
+    "file": "supabase/functions/health/realtime-probe.ts",
+    "name": "StatusServico",
+    "values": "operational | degraded | outage | unknown"
+   },
+   {
+    "file": "supabase/functions/health/realtime-probe.ts",
+    "name": "EventoHandshake",
+    "values": "aberto | erro | fechado | timeout | sem_chave"
    },
    {
     "file": "supabase/functions/observabilidade-banco/schema.ts",
@@ -94170,6 +94249,10 @@
     "msg": "Erro ao salvar configurações"
    },
    {
+    "file": "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx",
+    "msg": "Não foi possível salvar o layout"
+   },
+   {
     "file": "src/components/conciliacao/ImportarExtratoDialog.tsx",
     "msg": "Open Finance não homologado"
    },
@@ -94627,11 +94710,23 @@
    },
    {
     "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+    "msg": "Cliente sem telefone válido cadastrado — nada foi aberto."
+   },
+   {
+    "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
     "msg": "Falha ao enviar o SMS: ${e instanceof Error ? e.message : "
    },
    {
     "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
     "msg": "Não foi possível enviar o SMS: ${resultado?.erro ?? "
+   },
+   {
+    "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+    "msg": "Não foi possível ler o telefone do cliente."
+   },
+   {
+    "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+    "msg": "Título sem cliente vinculado — não é possível cobrar por WhatsApp."
    },
    {
     "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
@@ -94851,7 +94946,15 @@
    },
    {
     "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
-    "msg": "Informe um número para teste"
+    "msg": "A funcao nao devolveu o link de envio."
+   },
+   {
+    "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
+    "msg": "Informe um numero para teste"
+   },
+   {
+    "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
+    "msg": "O navegador bloqueou a abertura do WhatsApp."
    },
    {
     "file": "src/components/nfe/AutoContingenciaConfig.tsx",
@@ -94964,6 +95067,18 @@
    {
     "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     "msg": "Selecione uma empresa"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+    "msg": ";\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from "
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+    "msg": "Nenhuma obrigação para exportar neste período."
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+    "msg": "Selecione uma empresa para registrar a entrega."
    },
    {
     "file": "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
@@ -96224,14 +96339,6 @@
    {
     "file": "src/hooks/usePortalCliente.ts",
     "msg": "Erro: ${e.message}"
-   },
-   {
-    "file": "src/hooks/usePrevisaoTributaria.ts",
-    "msg": "Créditos de IA esgotados."
-   },
-   {
-    "file": "src/hooks/usePrevisaoTributaria.ts",
-    "msg": "Limite de IA excedido. Tente novamente em alguns instantes."
    },
    {
     "file": "src/hooks/useProcessarNFOCR.ts",
@@ -97615,19 +97722,11 @@
    },
    {
     "file": "supabase/functions/analise-preditiva/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
-   },
-   {
-    "file": "supabase/functions/analise-preditiva/index.ts",
     "msg": "No content in AI response"
    },
    {
     "file": "supabase/functions/analyze-document/index.ts",
     "msg": "Erro ao analisar documento"
-   },
-   {
-    "file": "supabase/functions/analyze-document/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
@@ -97668,10 +97767,6 @@
    {
     "file": "supabase/functions/benchmarking-setorial/index.ts",
     "msg": "AI gateway error: ${aiResp.status}"
-   },
-   {
-    "file": "supabase/functions/benchmarking-setorial/index.ts",
-    "msg": "LOVABLE_API_KEY não configurada"
    },
    {
     "file": "supabase/functions/bitrix24-sync/index.ts",
@@ -97746,10 +97841,6 @@
     "msg": "AI gateway error: ${aiResp.status}"
    },
    {
-    "file": "supabase/functions/conciliacao-ia/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
-   },
-   {
     "file": "supabase/functions/copilot-tributario/index.ts",
     "msg": "LOVABLE_API_KEY ausente"
    },
@@ -97806,10 +97897,6 @@
     "msg": "Tipo de relatório não suportado: ${relatorio.tipo_relatorio}"
    },
    {
-    "file": "supabase/functions/expert-agent/index.ts",
-    "msg": "LOVABLE_API_KEY is not configured"
-   },
-   {
     "file": "supabase/functions/exportar-sped-contribuicoes/index.ts",
     "msg": "Empresa não encontrada"
    },
@@ -97858,10 +97945,6 @@
     "msg": "AI gateway error: ${aiResp.status}"
    },
    {
-    "file": "supabase/functions/insights-relatorio/index.ts",
-    "msg": "LOVABLE_API_KEY não configurada"
-   },
-   {
     "file": "supabase/functions/log-sped-bitrix24/index.ts",
     "msg": "Bitrix erro: ${data.error_description ?? data.error}"
    },
@@ -97888,6 +97971,14 @@
    {
     "file": "supabase/functions/monitor-health/index.ts",
     "msg": "falha ao consultar webhooks_log: ${error?.message ?? "
+   },
+   {
+    "file": "supabase/functions/n8n-callback/create-task.ts",
+    "msg": "create_task: activity_id inteiro e obrigatorio"
+   },
+   {
+    "file": "supabase/functions/n8n-callback/create-task.ts",
+    "msg": "create_task: deal_id inteiro e obrigatorio"
    },
    {
     "file": "supabase/functions/n8n-callback/index.ts",
@@ -97932,10 +98023,6 @@
    {
     "file": "supabase/functions/processar-nf-ocr/index.ts",
     "msg": "IA não retornou tool call"
-   },
-   {
-    "file": "supabase/functions/processar-nf-ocr/index.ts",
-    "msg": "LOVABLE_API_KEY não configurado"
    },
    {
     "file": "supabase/functions/processar-solicitacao-lgpd/escrita.ts",
@@ -98012,6 +98099,22 @@
    {
     "file": "supabase/functions/send-push-notification/index.ts",
     "msg": ",\n      data: data || { url: "
+   },
+   {
+    "file": "supabase/functions/send-push-notification/index.ts",
+    "msg": "VAPID_SUBJECT ausente: configure VAPID_SUBJECT ou APP_PUBLIC_URL"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/webpush.ts",
+    "msg": "VAPID: chave publica deve ter 65 bytes e a privada 32"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/webpush.ts",
+    "msg": "auth do subscription deve ter 16 bytes"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/webpush.ts",
+    "msg": "p256dh do subscription deve ter 65 bytes"
    },
    {
     "file": "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
@@ -99082,6 +99185,10 @@
     "text": "A validação só roda na gravação: na prévia a ausência de alertas não"
    },
    {
+    "file": "src/components/reforma-tributaria/ResultadoTributos.tsx",
+    "text": "CBS/IBS compensável não entra, então a % não pode incluir esses valores."
+   },
+   {
     "file": "src/components/shared/ViewExportButton.tsx",
     "text": "* Apenas colunas visíveis (já filtradas pelo chamador) */"
    },
@@ -99691,7 +99798,15 @@
    },
    {
     "file": "src/hooks/usePreferenciasSistema.ts",
+    "text": "* Leitura somente-leitura de uma preferencia fora do formulario (dashboard):"
+   },
+   {
+    "file": "src/hooks/usePreferenciasSistema.ts",
     "text": "marca apenas os campos realmente alterados (para o merge pós-leitura)"
+   },
+   {
+    "file": "src/hooks/usePrevisaoTributaria.ts",
+    "text": "rate-limit de IA nem 402 de crédito esgotado para traduzir aqui."
    },
    {
     "file": "src/hooks/usePushNotifications.ts",
@@ -101646,6 +101761,10 @@
     "text": "Nunca lançar — observabilidade não pode derrubar a função"
    },
    {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "text": "* Aqui a projecao usa apenas o historico real:"
+   },
+   {
     "file": "supabase/functions/_shared/rate-limit-auth.ts",
     "text": "* Rate limit das funções de autenticação (pré-login e SSO)."
    },
@@ -102378,6 +102497,14 @@
     "text": "---- Idempotência: marca somente o que foi efetivamente enviado --------"
    },
    {
+    "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+    "text": "TR-13: quando o e-mail falha, `ultimo_envio_em` NÃO pode avançar e a"
+   },
+   {
+    "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+    "text": "Geração/upload quebrado também não pode consumir o ciclo: agenda"
+   },
+   {
     "file": "supabase/functions/enviar-sms-cobranca/mensagem.ts",
     "text": "* Limite prático de SMS único (GSM-7, 160 caracteres) com margem para o provedor. */"
    },
@@ -102446,6 +102573,10 @@
     "text": "fumaca provar que a inicializacao responde, e nao apenas a funcao interna:"
    },
    {
+    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
+    "text": "aceita apenas se concordar com o faturamento do período (ver"
+   },
+   {
     "file": "supabase/functions/gerar-heatmap-tributario/index.ts",
     "text": "Calcula intensidade (0-1 normalizado pelo máximo do mês+tributo) e variação MoM"
    },
@@ -102511,7 +102642,15 @@
    },
    {
     "file": "supabase/functions/health/index.ts",
+    "text": "service_role — visitante anônimo não pode acionar credencial que ignora"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
     "text": "Ping externo com prazo: uma API que segura a conexão aberta não pode"
+   },
+   {
+    "file": "supabase/functions/health/realtime-probe.ts",
+    "text": "Não abriu nem recusou no prazo: lentidão de handshake, não queda."
    },
    {
     "file": "supabase/functions/insights-relatorio/index.ts",
@@ -117918,6 +118057,11 @@
     "value": "30"
    },
    {
+    "file": "src/components/analytics/BenchmarkingSetorial.tsx",
+    "name": "FONTE_BENCHMARK",
+    "value": "'Referência de mercado do setor (estimativa interna)'"
+   },
+   {
     "file": "src/components/asaas/AsaasAuditoriaPanel.tsx",
     "name": "TODOS",
     "value": "'__todos__'"
@@ -118031,6 +118175,11 @@
     "file": "src/components/integracoes/WebhookReplayPanel.tsx",
     "name": "LIMITE_LOTE",
     "value": "500"
+   },
+   {
+    "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
+    "name": "MENSAGEM_TESTE",
+    "value": "'Teste de integracao WhatsApp - Promo Finance'"
    },
    {
     "file": "src/components/layout/transitions/presets.ts",
@@ -118608,6 +118757,11 @@
     "value": "'[role=\""
    },
    {
+    "file": "src/lib/zappWeb.ts",
+    "name": "TEXTO_MAX",
+    "value": "2000"
+   },
+   {
     "file": "src/lib/asaas/estatisticas.ts",
     "name": "TAMANHO_PAGINA_AUDITORIA",
     "value": "25"
@@ -118816,11 +118970,6 @@
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
     "name": "FUNDAMENTO_PLENO",
     "value": "'ADCT (EC 132/2023) — regime definitivo a partir de 2033'"
-   },
-   {
-    "file": "src/lib/reforma-tributaria/simulador.ts",
-    "name": "CBS_TCU",
-    "value": "11.2"
    },
    {
     "file": "src/lib/scim/userTemplate.ts",
@@ -119618,6 +119767,11 @@
     "value": "'x-request-id'"
    },
    {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "name": "TOLERANCIA",
+    "value": "0.01"
+   },
+   {
     "file": "supabase/functions/_shared/eventos-supply_test.ts",
     "name": "SEGREDO",
     "value": "'segredo-de-teste-supply-finance'"
@@ -119626,6 +119780,11 @@
     "file": "supabase/functions/_shared/observability.ts",
     "name": "MAX_BUFFER",
     "value": "500"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "name": "MESES_PROJETADOS_PADRAO",
+    "value": "6"
    },
    {
     "file": "supabase/functions/_shared/rfb-dados-abertos.ts",
@@ -122516,6 +122675,12 @@
    },
    {
     "file": "src/components/cobranca/WhatsAppProativoPanel.tsx",
+    "field": "status",
+    "value": "gerado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/cobranca/WhatsAppProativoPanel.tsx",
     "field": "tipo",
     "value": "vencimento",
     "kind": "compara"
@@ -124048,12 +124213,6 @@
     "file": "src/components/contabilidade/validacoes-pre-sped/types.ts",
     "field": "tipo",
     "value": "ECD",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/contas-bancarias/ContaBancariaCard.tsx",
-    "field": "tipo",
-    "value": "Tipo",
     "kind": "escreve"
    },
    {
@@ -126577,63 +126736,63 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "pendente",
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+    "field": "situacao",
+    "value": "entregue",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+    "field": "situacao",
+    "value": "vencida",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+    "field": "situacao",
+    "value": "vence_hoje",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+    "field": "situacao",
+    "value": "proxima",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
     "field": "status",
-    "value": "em_andamento",
+    "value": "entregue",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
     "field": "status",
-    "value": "atrasada",
+    "value": "dispensada",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "transmitida",
+    "field": "situacao",
+    "value": "entregue",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "atrasada",
+    "field": "situacao",
+    "value": "vencida",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "atrasada",
+    "field": "situacao",
+    "value": "vencida",
     "kind": "compara"
    },
    {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "transmitida",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "atrasada",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "em_andamento",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-    "field": "status",
-    "value": "pendente",
+    "field": "situacao",
+    "value": "entregue",
     "kind": "compara"
    },
    {
@@ -130801,6 +130960,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/conciliacao/mapeamento-extrato.ts",
+    "field": "tipo",
+    "value": "Tipo",
+    "kind": "escreve"
+   },
+   {
     "file": "src/lib/conciliacao/sessoes.ts",
     "field": "status",
     "value": "aberta",
@@ -132987,6 +133152,18 @@
    {
     "file": "src/pages/Integracoes.tsx",
     "field": "status",
+    "value": "configurando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Integracoes.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Integracoes.tsx",
+    "field": "status",
     "value": "ativo",
     "kind": "compara"
    },
@@ -133103,6 +133280,12 @@
     "field": "status",
     "value": "unknown",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/StatusPage.tsx",
+    "field": "status",
+    "value": "operational",
+    "kind": "compara"
    },
    {
     "file": "src/pages/StatusPage.tsx",
@@ -135593,18 +135776,6 @@
     "field": "role",
     "value": "admin",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/executar-fechamento-tributario/index.ts",
-    "field": "tipo",
-    "value": "darf",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/executar-fechamento-tributario/index.ts",
-    "field": "tipo",
-    "value": "sped",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/executar-regua-cobranca/index.ts",
@@ -139539,6 +139710,18 @@
     "body": "const body: ContractValidationError = { code: VALIDATION_ERROR_CODE, message, fields: normalizeValidationFields(error), }; return new Response(JSON.stringify(body), { status: 422, headers: { ...headers, 'Content-Type': 'application/json' }, });"
    },
    {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "name": "arredondar",
+    "params": "valor: number",
+    "body": "return Math.round(valor);"
+   },
+   {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "name": "calcularDreTributaria",
+    "params": "{ receitaBruta, valorImpostos, esfera, }: EntradaDreTributaria",
+    "body": "const receita = Math.max(0, Number(receitaBruta) || 0); const tributos = Math.max(0, Number(valorImpostos) || 0); const usaEsfera = esferaConfiavel(esfera, receita, tributos); const total = usaEsfera ? Number(esfera!.total_tributos) : tributos; const federal = usaEsfera ? Number(esfera!.impostos_federais) : 0; const municipal = usaEsfera ? Number(esfera!.impostos_municipais) : 0; const observacoes: string[] = [ 'CBS, IBS, Imposto Seletivo, PIS, COFINS, ICMS e ISS não são calculados aqui: ' + 'fa …"
+   },
+   {
     "file": "supabase/functions/_shared/edge-observability.ts",
     "name": "cancel",
     "params": "reason",
@@ -139750,9 +139933,21 @@
    },
    {
     "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+    "name": "calcularRetentativa",
+    "params": "",
+    "body": "return new Date(Date.now() + 30 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
     "name": "gerarPdf",
     "params": "payload: Record<string, unknown>, empresa: string, ano: number",
     "body": "const pdf = await PDFDocument.create(); const font = await pdf.embedFont(StandardFonts.Helvetica); const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold); const page = pdf.addPage([595, 842]); const { height } = page.getSize(); let y = height - 60; page.drawText('Relatório Anual Tributário', { x: 50, y, size: 22, font: fontBold, color: rgb(0.1, 0.2, 0.5), }); y -= 30; page.drawText(`${empresa} · Ano ${ano}`, { x: 50, y, size: 12, font, color: rgb(0.3, 0.3, 0.3) }); y -= 40; const kpis …"
+   },
+   {
+    "file": "supabase/functions/executar-analise-preditiva/payload.ts",
+    "name": "montarScoreHistorico",
+    "params": "d: ScoreHistoricoEntrada",
+    "body": "return { empresa_id: d.empresaId, score: d.score, data_calculo: d.dataCalculo ?? new Date().toISOString().slice(0, 10), detalhes: { indicadores: d.indicadores ?? null, resumo_executivo: d.resumoExecutivo ?? null, }, };"
    },
    {
     "file": "supabase/functions/executar-regua-cobranca/domain.ts",
@@ -139909,12 +140104,6 @@
     "name": "applyBatchTransactional",
     "params": "admin: SupabaseClient, cert: CertificadoRow, novoNsu: number, maxNsu: number, status: string, erro: string | null, docs:",
     "body": "novos: number; eventos: number; ignorados: number; cursor_depois: number"
-   },
-   {
-    "file": "supabase/functions/send-push-notification/index.ts",
-    "name": "generateVapidAuthHeader",
-    "params": "endpoint: string, vapidPublicKey: string, vapidPrivateKey: string, subject: string",
-    "body": "authorization: string; cryptoKey: string"
    },
    {
     "file": "supabase/functions/whatsapp-ia-proativo/index.ts",
@@ -140711,6 +140900,10 @@
     "line": ".createSignedUrl(path, 7 * 24 * 60 * 60);"
    },
    {
+    "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+    "line": "return new Date(Date.now() + 30 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "supabase/functions/executar-analise-preditiva/index.ts",
     "line": "new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],"
    },
@@ -140759,8 +140952,12 @@
     "line": "const TICK_MS = 15 * 60 * 1000;"
    },
    {
-    "file": "supabase/functions/send-push-notification/index.ts",
-    "line": "exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60, // 12 hours"
+    "file": "supabase/functions/send-push-notification/webpush.ts",
+    "line": "TEXTO.encode(JSON.stringify({ aud: audiencia, exp: agora + 12 * 60 * 60, sub: opcoes.subject }))"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/webpush_test.ts",
+    "line": "exp: 1_700_000_000 + 12 * 60 * 60,"
    },
    {
     "file": "supabase/functions/sso-callback/index.ts",
@@ -141537,10 +141734,6 @@
     "line": "transition={{ delay: 0.3 + i * 0.1 }}"
    },
    {
-    "file": "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
-    "line": "<option value=\"tcu\">11,2% — Estimativa TCU (2024)</option>"
-   },
-   {
     "file": "src/components/reforma-tributaria/irpj-csll/IRPJCSLLCalculadora.tsx",
     "line": "Limite de compensação: 30% do lucro real"
    },
@@ -142013,6 +142206,14 @@
     "line": "* Reducao do catalogo nunca extrapola 0-100%: valor ausente ou corrompido vira"
    },
    {
+    "file": "src/lib/reforma-tributaria/calcular-tributos.ts",
+    "line": "// (ver cronograma-oficial.ts). Antes de 2029 valem 100%, ou seja, o tributo"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/calcular-tributos.ts",
+    "line": "// antigo continua 100% cobrado e a carga cresce; tratar como base zerava"
+   },
+   {
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
     "line": "ibsMun: (REF_IBS * 0.1) / 2,"
    },
@@ -142043,10 +142244,6 @@
    {
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
     "line": "ibsUf: (REF_IBS * 0.4) / 2,"
-   },
-   {
-    "file": "src/lib/reforma-tributaria/simulador.ts",
-    "line": "// Cenários de alíquota CBS (etapa 92 — TCU 11,2% ou valor livre)"
    },
    {
     "file": "src/lib/reforma-tributaria/simulador.ts",
@@ -142802,11 +142999,7 @@
    },
    {
     "file": "src/pages/StatusPage.tsx",
-    "line": "O Promo Finance garante um tempo de atividade (uptime) de <strong>99.5%</strong>{' '}"
-   },
-   {
-    "file": "src/pages/StatusPage.tsx",
-    "line": "com 100% de sucesso nas rotinas de conciliação neural.\""
+    "line": "A meta de disponibilidade do Promo Finance é de <strong>99,5% ao mês</strong>, apurada"
    },
    {
     "file": "src/pages/admin/ScimAudit.tsx",
@@ -142923,6 +143116,30 @@
    {
     "file": "supabase/functions/_shared/carga-tributaria.ts",
     "line": "* envia imposto nenhum. Publicar 0% faria o benchmark classificar a empresa"
+   },
+   {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "line": "* - `comparativo_regime_otimo` usava `receitaBruta * 0.22` como \"tributos no"
+   },
+   {
+    "file": "supabase/functions/_shared/dre-tributaria.ts",
+    "line": "* IS 0,4% somados sobre a receita: as aliquotas eram fixas no arquivo, o"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "line": "* (36% / 51% / resto), a confianca (70 - 2,5 * i) e o impacto de cada"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "line": "* (`Math.sin(i / 2) * 0.08`), a tendencia (+1,2% ao mes), a divisao CBS/IBS/IS"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga.ts",
+    "line": "* recomendacao (8% / 5% / 3% / 1% da base). Nada disso saia dos dados: o"
+   },
+   {
+    "file": "supabase/functions/_shared/previsao-carga_test.ts",
+    "line": "// carga efetiva 15% sobre receita media 100k => base 15k; desvio-padrao = 5k"
    },
    {
     "file": "supabase/functions/_shared/tributario-logic.ts",
@@ -143061,54 +143278,6 @@
     "line": "if (desvio > cargaBench * 0.2) {"
    },
    {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "// Simulação regime ótimo: Lucro Real quando carga > 20%"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const cbs = receitaBruta * 0.012; // 12% CBS em 2026"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const cofins = receitaBruta * 0.076;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const csll = lucroBruto * 0.09;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const custos = receitaLiquida * 0.55;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const ibs = receitaBruta * 0.017; // IBS estadual+ municipal parcial"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const icms = receitaBruta * 0.04;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const impostoSeletivo = receitaBruta * 0.004;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const irpj = lucroBruto * 0.15;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const iss = receitaBruta * 0.025;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const pis = receitaBruta * 0.0165;"
-   },
-   {
-    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
-    "line": "const tributosReais = receitaBruta * 0.22;"
-   },
-   {
     "file": "supabase/functions/gerar-heatmap-tributario/index.ts",
     "line": "// zero fazia a ausencia virar vale do ano e variacao de -100% em relacao ao"
    },
@@ -143127,62 +143296,6 @@
    {
     "file": "supabase/functions/monitor-health/index.ts",
     "line": "// 2. Verifica se a taxa de erro de webhooks nas últimas 2 h supera 20%."
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "// +1.2% a.m. simulando transição progressiva da Reforma Tributária (CBS+IBS)"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "// Carga tributária efetiva média nacional ~33% (cesta Simples/LP/LR)"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "baseTributosMensal = Math.max(2000, Math.round(mediaReceita * 0.33));"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "cenarioAgressivoTotal += Math.round(total * 0.9); // melhor caso: -10% via otimizações"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "cenarioConservadorTotal += Math.round(total * 1.15); // pior caso: +15%"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "const cbs = Math.round(total * 0.36);"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "const ibs = Math.round(total * 0.51);"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "const sazonal = 1 + Math.sin(i / 2) * 0.08;"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "const tendenciaReforma = 1 + i * 0.012;"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "impacto_estimado_brl: Math.round(baseTributosMensal * 0.01),"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "impacto_estimado_brl: Math.round(baseTributosMensal * 0.03),"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "impacto_estimado_brl: Math.round(baseTributosMensal * 0.05),"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "impacto_estimado_brl: Math.round(baseTributosMensal * 0.08),"
-   },
-   {
-    "file": "supabase/functions/prever-carga-tributaria/index.ts",
-    "line": "let baseTributosMensal = 28500; // fallback determinístico (≈ carga efetiva de 33% sobre ~R$ 86k de receita)"
    },
    {
     "file": "supabase/functions/sso-test-login/pipeline.ts",
@@ -146264,7 +146377,11 @@
    },
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-    "name": "abre WhatsApp web ao enviar"
+    "name": "abre a conversa do cliente no Zapp ao enviar"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    "name": "nao abre nada quando o cliente nao tem telefone valido"
    },
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
@@ -146573,6 +146690,18 @@
    {
     "file": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
     "name": "cadastro novo não mostra o bloco nem consulta definições"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
+    "name": "AlertasPreditivosPanel respeita a preferencia de fluxo de caixa"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
+    "name": "nao dispara a analise quando o usuario desligou os alertas"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
+    "name": "continua disparando a analise na montagem com a preferencia ligada"
    },
    {
     "file": "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx",
@@ -146909,6 +147038,22 @@
    {
     "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
     "name": "mostra estado vazio quando não há falha na fila"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+    "name": "WhatsAppConfigPanel"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+    "name": "exige numero antes de chamar a edge"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+    "name": "abre o link devolvido pela edge e nao anuncia integracao configurada"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+    "name": "deixa claro que as credenciais da Cloud API nao sao digitadas na tela"
    },
    {
     "file": "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx",
@@ -148339,6 +148484,22 @@
     "name": "aba ativa tem fundo primário"
    },
    {
+    "file": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+    "name": "ObrigacoesAcessorias (dashboard da reforma tributária)"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+    "name": "lista as obrigações do catálogo canônico, não o catálogo local antigo"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+    "name": "registra a entrega no banco ao clicar no botão de envio"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+    "name": "exporta o calendário do período em CSV pelo botão de download"
+   },
+   {
     "file": "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts",
     "name": "formCalculoDaEmpresa"
    },
@@ -148671,6 +148832,22 @@
     "name": "cobre as 27 unidades federativas sem duplicidade"
    },
    {
+    "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    "name": "DRETributariaPanel — sem aliquotas inventadas"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    "name": "sem rateio por esfera, mostra o total apurado (não sete espécies)"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    "name": "com rateio por esfera, mostra federal e municipal"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    "name": "não inventa custos, lucro nem IRPJ/CSLL: explica a ausência"
+   },
+   {
     "file": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
     "name": "heatmap tributario — ano sem faturamento"
    },
@@ -148705,6 +148882,22 @@
    {
     "file": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
     "name": "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+    "name": "PrevisaoTributariaIA — sem numeros inventados"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+    "name": "não anuncia IA no título (a projeção é determinística)"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+    "name": "sem histórico, mostra a nota de vazio e esconde cenários"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+    "name": "impacto não apurado aparece como "
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
@@ -159627,6 +159820,66 @@
     "name": "corta o user-agent em 255 e trata vazio como nulo"
    },
    {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "zappBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "cai no endereço de produção sem VITE_ZAPP_URL"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "normalizarTelefoneZapp"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "celular de 11 dígitos ganha o 55"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "não duplica o 55 de quem já vem com o país"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "fixo de 10 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para número incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para vazio, null e undefined"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para dígitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "buildZappConversaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "monta a rota com telefone, origem e a mensagem"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "inclui o id do título em ref"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "omite texto quando vem vazio ou só com espaços"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "corta o texto em 2000 caracteres"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null quando o telefone não serve"
+   },
+   {
     "file": "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts",
     "name": "manifesto de arquitetura"
    },
@@ -160403,6 +160656,30 @@
     "name": "propaga a falha de gravação em vez de anunciar sucesso"
    },
    {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "lerMapeamentoExtrato"
+   },
+   {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "cai no padrão quando a conta ainda não tem layout salvo"
+   },
+   {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "lê o layout salvo e ignora chave desconhecida"
+   },
+   {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "salvarMapeamentoExtrato"
+   },
+   {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "grava em configuracoes_conciliacao preservando o resto da configuração"
+   },
+   {
+    "file": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+    "name": "propaga o erro do banco para a tela poder avisar"
+   },
+   {
     "file": "src/lib/conciliacao/__tests__/sessoes.test.ts",
     "name": "status da sessão"
    },
@@ -161156,7 +161433,7 @@
    },
    {
     "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
-    "name": "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU 11,2%)"
+    "name": "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)"
    },
    {
     "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
@@ -161889,6 +162166,34 @@
    {
     "file": "src/lib/pdf-generator/__tests__/conciliacao.test.ts",
     "name": "gera tabela vazia sem quebrar quando dados vazios"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "residuais da transicao (calcular-tributos)"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "2026 aplica 100% da aliquota antiga, nao 100% da base"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "2027 zera PIS/COFINS e mantem ICMS/ISS"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "2029 aplica 90% da aliquota angiga"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "2033 zera todos os residuais"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "respeita as aliquotas antigas informadas na operacao"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    "name": "marca CBS/IBS compensaveis apenas no ano-teste"
    },
    {
     "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
@@ -168875,6 +169180,22 @@
     "name": "o card "
    },
    {
+    "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+    "name": "Integracoes - KPIs com fonte (item 43)"
+   },
+   {
+    "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+    "name": "conta conectores ativos e em configuração a partir da lista real"
+   },
+   {
+    "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+    "name": "endpoints vêm da lista documentada, não de um literal"
+   },
+   {
+    "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+    "name": "não exibe tráfego inventado nem o contador antigo de endpoints"
+   },
+   {
     "file": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
     "name": "Integracoes - deep-link da aba Bitrix24 (etapa 157)"
    },
@@ -169000,7 +169321,7 @@
    },
    {
     "file": "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
-    "name": "health com erro: os seis serviços aparecem como Desconhecido"
+    "name": "health com erro: os sete serviços aparecem como Desconhecido"
    },
    {
     "file": "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
@@ -169008,7 +169329,7 @@
    },
    {
     "file": "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
-    "name": "health completo operacional: os quatro serviços apurados ficam verdes"
+    "name": "health completo operacional: os quatro serviços apurados ficam verdes e o realtime segue desconhecido"
    },
    {
     "file": "src/pages/__tests__/StatusPage.sem-metricas-fabricadas.test.tsx",
@@ -169801,6 +170122,10 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
     "name": "lista as estratégias com risco, economia e status"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "mostra a cobertura do motor: quantas estratégias ele avalia sozinho"
    },
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
@@ -173149,6 +173474,10 @@
    {
     "file": "supabase/functions/sefaz-dfe-dispatcher/index.ts",
     "call": "invoke("
+   },
+   {
+    "file": "supabase/functions/send-push-notification/webpush_test.ts",
+    "call": "fcm."
    },
    {
     "file": "supabase/functions/webhook-retry-worker/index.ts",
@@ -195083,6 +195412,7 @@
      ],
      "entregue": [
       "compara:src/components/admin/barramento/FilaSaidaBarramento.tsx",
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
       "compara:src/hooks/useEntregasObrigacoes.ts",
       "compara:src/lib/tributario/obrigacoes/conformidade.ts",
       "compara:src/pages/tributario/ObrigacoesAcessorias.tsx",
@@ -195249,7 +195579,6 @@
       "compara:src/components/fornecedores/FornecedorDetailDialog.tsx",
       "compara:src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
       "compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
-      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
       "compara:src/components/reforma-tributaria/RetencoesFonte.tsx",
       "compara:src/components/reforma-tributaria/SplitPaymentPanel.tsx",
       "compara:src/components/vendedores/VendedorDashboard.tsx",
@@ -195542,6 +195871,21 @@
       "escreve:src/hooks/useContratos.ts",
       "escreve:src/pages/Integracoes.tsx"
      ],
+     "gerado": [
+      "compara:src/components/contabilidade/sped-contabil/SpedKpiCards.tsx",
+      "compara:src/components/reforma-tributaria/retencoes/DARFsTable.tsx",
+      "compara:src/components/relatorios/RelatoriosAgendados.tsx",
+      "compara:src/components/relatorios/RelatoriosAgendadosHistoricoExecucoes.tsx",
+      "escreve:src/components/cobranca/WhatsAppProativoPanel.tsx",
+      "escreve:src/hooks/useBoletos.ts",
+      "escreve:src/hooks/useRetencoesFonte.ts",
+      "escreve:src/hooks/useSpedContabil.ts",
+      "escreve:supabase/functions/executar-relatorios/index.ts",
+      "escreve:supabase/functions/log-sped-bitrix24/index.ts",
+      "escreve:supabase/functions/whatsapp-ia-proativo/index.ts",
+      "escreve:supabase/functions/whatsapp-ia-proativo/index_test.ts",
+      "filtra:src/hooks/useAlertasTributarios.ts"
+     ],
      "error": [
       "compara:src/components/compliance/EvidenciaStatusDialog.tsx",
       "compara:src/components/compliance/EvidenciasTab.tsx",
@@ -195700,20 +196044,6 @@
      "done": [
       "compara:src/components/contabilidade/elisao/ElisaoFiscalTab.tsx"
      ],
-     "gerado": [
-      "compara:src/components/contabilidade/sped-contabil/SpedKpiCards.tsx",
-      "compara:src/components/reforma-tributaria/retencoes/DARFsTable.tsx",
-      "compara:src/components/relatorios/RelatoriosAgendados.tsx",
-      "compara:src/components/relatorios/RelatoriosAgendadosHistoricoExecucoes.tsx",
-      "escreve:src/hooks/useBoletos.ts",
-      "escreve:src/hooks/useRetencoesFonte.ts",
-      "escreve:src/hooks/useSpedContabil.ts",
-      "escreve:supabase/functions/executar-relatorios/index.ts",
-      "escreve:supabase/functions/log-sped-bitrix24/index.ts",
-      "escreve:supabase/functions/whatsapp-ia-proativo/index.ts",
-      "escreve:supabase/functions/whatsapp-ia-proativo/index_test.ts",
-      "filtra:src/hooks/useAlertasTributarios.ts"
-     ],
      "aprovada": [
       "compara:src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx"
      ],
@@ -195835,8 +196165,7 @@
       "compara:src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx"
      ],
      "em_andamento": [
-      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx",
-      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx"
+      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx"
      ],
      "disponivel": [
       "compara:src/components/reforma-tributaria/DashboardMetricasTributarias.helpers.ts",
@@ -195871,12 +196200,11 @@
       "compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
       "escreve:src/hooks/useImportacaoXMLNFe.ts"
      ],
-     "atrasada": [
-      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx"
-     ],
-     "transmitida": [
+     "dispensada": [
       "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-      "compara:supabase/functions/verificar-conformidade-fiscal/index.ts"
+      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
+      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx",
+      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
      ],
      "processado": [
       "compara:src/components/reforma-tributaria/OperacoesLista.tsx",
@@ -196043,16 +196371,12 @@
       "compara:src/lib/tributario/obrigacoes/conformidade.ts",
       "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
      ],
-     "dispensada": [
-      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
-      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx",
-      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
-     ],
      "atendida": [
       "compara:src/pages/CentroPrivacidadeLGPD.tsx",
       "escreve:supabase/functions/processar-solicitacao-lgpd/escrita.ts"
      ],
      "configurando": [
+      "compara:src/pages/Integracoes.tsx",
       "escreve:src/pages/Integracoes.tsx"
      ],
      "unknown": [
@@ -196154,6 +196478,9 @@
      ],
      "contact_not_found": [
       "escreve:supabase/functions/sync-profile-to-bitrix/index.ts"
+     ],
+     "transmitida": [
+      "compara:supabase/functions/verificar-conformidade-fiscal/index.ts"
      ],
      "fechada": [
       "compara:supabase/functions/verificar-conformidade-fiscal/index.ts"
@@ -196609,9 +196936,6 @@
       "compara:src/components/contabilidade/dre-balanco/LancamentosDrillDown.tsx",
       "escreve:src/types/reforma-tributaria/plano-contas.ts"
      ],
-     "Tipo": [
-      "escreve:src/components/contas-bancarias/ContaBancariaCard.tsx"
-     ],
      "conta-pagar": [
       "escreve:src/components/contas-pagar/ContaPagarForm.tsx"
      ],
@@ -196959,6 +197283,9 @@
      "aviso": [
       "escreve:src/lib/sefaz-rejection-monitor.ts"
      ],
+     "Tipo": [
+      "escreve:src/lib/conciliacao/mapeamento-extrato.ts"
+     ],
      "autorizacao": [
       "compara:src/lib/sefaz-simulator/handlers.ts",
       "escreve:src/lib/sefaz-simulator/types.ts"
@@ -197208,12 +197535,6 @@
      "zenvia": [
       "escreve:supabase/functions/enviar-sms-cobranca/index.ts"
      ],
-     "darf": [
-      "filtra:supabase/functions/executar-fechamento-tributario/index.ts"
-     ],
-     "sped": [
-      "filtra:supabase/functions/executar-fechamento-tributario/index.ts"
-     ],
      "meta_em_risco": [
       "escreve:supabase/functions/gerar-alertas/index.ts",
       "filtra:supabase/functions/gerar-alertas/index.ts"
@@ -197349,6 +197670,25 @@
      "verificado": [
       "compara:src/components/profile/VerificacaoEmailCard.tsx"
      ],
+     "entregue": [
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx"
+     ],
+     "vencida": [
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
+      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
+      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
+     ],
+     "vence_hoje": [
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
+      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
+     ],
+     "proxima": [
+      "compara:src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx"
+     ],
      "abertas": [
       "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
      ],
@@ -197388,14 +197728,6 @@
       "compara:src/lib/tributario/ipi-iss/overlay-ncm.ts",
       "escreve:src/lib/tributario/ipi-iss/tabelas.helpers.ts"
      ],
-     "vencida": [
-      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
-      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
-     ],
-     "vence_hoje": [
-      "compara:src/lib/tributario/obrigacoes/conformidade.ts",
-      "compara:supabase/functions/_shared/obrigacoes/conformidade.ts"
-     ],
      "ignorado": [
       "compara:src/lib/tributario/obrigacoes/observabilidade-digest.ts",
       "escreve:supabase/functions/enviar-digest-conformidade/index.ts"
@@ -197415,9 +197747,6 @@
      ],
      "processados": [
       "compara:src/lib/webhooks/eventos.ts"
-     ],
-     "entregue": [
-      "compara:src/pages/tributario/ObrigacoesAcessorias.tsx"
      ],
      "ativa": [
       "compara:supabase/functions/_shared/credito/regras.ts"
@@ -217733,30 +218062,8 @@
     "kind": "status",
     "msg": "valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
+     "compara:src/pages/Integracoes.tsx",
      "escreve:src/pages/Integracoes.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/StatusPage.tsx",
-     "escreve:supabase/functions/health/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/StatusPage.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `outage` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/StatusPage.tsx",
-     "compara:supabase/functions/health/index.ts"
     ]
    },
    {
@@ -221354,16 +221661,18 @@
   },
   "scripts/ci/audit-env.ts": {
    "path": "scripts/ci/audit-env.ts",
-   "lines": 343,
+   "lines": 427,
    "exports": [
     "type Var",
     "type Leitura",
     "type Estado",
     "type Buscar",
     "function get",
+    "function post",
     "type Config",
     "function fetchVercelEnvs",
-    "function fetchSupabaseSecrets",
+    "function fetchSupabaseEdgeSecrets",
+    "function fetchSupabaseVault",
     "function fetchGithubSecrets",
     "function fetchGithubVariables",
     "function auditar",
@@ -221396,7 +221705,7 @@
   },
   "scripts/ci/audit-env.unit.mjs": {
    "path": "scripts/ci/audit-env.unit.mjs",
-   "lines": 265,
+   "lines": 300,
    "errors": [
     "rede não pode ser tocada"
    ],
@@ -227577,7 +227886,7 @@
   },
   "src/components/analytics/BenchmarkingSetorial.tsx": {
    "path": "src/components/analytics/BenchmarkingSetorial.tsx",
-   "lines": 334,
+   "lines": 341,
    "exports": [
     "function BenchmarkingSetorial"
    ],
@@ -227607,6 +227916,12 @@
      "valor"
     ]
    },
+   "params": [
+    {
+     "name": "FONTE_BENCHMARK",
+     "value": "'Referência de mercado do setor (estimativa interna)'"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -227765,13 +228080,21 @@
   },
   "src/components/api/DocumentacaoAPI.tsx": {
    "path": "src/components/api/DocumentacaoAPI.tsx",
-   "lines": 124,
+   "lines": 116,
    "exports": [
     "function DocumentacaoAPI"
    ],
    "temporal": [
     "setTimeout(() => setCopied(null), 2000);"
    ]
+  },
+  "src/components/api/endpoints-api.ts": {
+   "path": "src/components/api/endpoints-api.ts",
+   "lines": 14,
+   "exports": [
+    "const ENDPOINTS_API"
+   ],
+   "doc": "Fonte única da lista de rotas documentadas na aba \"API & Webhooks\". O Hub de Integrações deriva o contador \"Endpoints\" daqui — antes ele era o literal 54, número que não correspondia a nada no sistema."
   },
   "src/components/aprovacoes/AprovacoesPendentes.tsx": {
    "path": "src/components/aprovacoes/AprovacoesPendentes.tsx",
@@ -230386,7 +230709,7 @@
   },
   "src/components/cobranca/WhatsAppProativoPanel.tsx": {
    "path": "src/components/cobranca/WhatsAppProativoPanel.tsx",
-   "lines": 369,
+   "lines": 371,
    "exports": [
     "function WhatsAppProativoPanel"
    ],
@@ -230401,6 +230724,11 @@
     {
      "field": "tipo",
      "value": "vencimento",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "gerado",
      "kind": "escreve"
     },
     {
@@ -231853,11 +232181,15 @@
   },
   "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx": {
    "path": "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
-   "lines": 350,
+   "lines": 363,
    "exports": [
     "function ConfiguracaoConciliacaoPanel"
    ],
    "tables": [
+    {
+     "table": "contas_bancarias",
+     "op": "select"
+    },
     {
      "table": "contas_bancarias",
      "op": "select"
@@ -231948,9 +232280,31 @@
     }
    ]
   },
+  "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx": {
+   "path": "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx",
+   "lines": 115,
+   "exports": [
+    "function ExtratoLayoutCsvEditor"
+   ],
+   "tables": [
+    {
+     "table": "contas_bancarias",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contas_bancarias": [
+     "configuracoes_conciliacao",
+     "id"
+    ]
+   },
+   "errors": [
+    "Não foi possível salvar o layout"
+   ]
+  },
   "src/components/conciliacao/ExtratoPreviewStep.tsx": {
    "path": "src/components/conciliacao/ExtratoPreviewStep.tsx",
-   "lines": 408,
+   "lines": 371,
    "exports": [
     "function ExtratoPreviewStep"
    ],
@@ -231986,7 +232340,7 @@
   },
   "src/components/conciliacao/ImportarExtratoDialog.tsx": {
    "path": "src/components/conciliacao/ImportarExtratoDialog.tsx",
-   "lines": 453,
+   "lines": 452,
    "exports": [
     "function ImportarExtratoDialog"
    ],
@@ -234990,30 +235344,12 @@
   },
   "src/components/contas-bancarias/ContaBancariaCard.tsx": {
    "path": "src/components/contas-bancarias/ContaBancariaCard.tsx",
-   "lines": 224,
+   "lines": 225,
    "exports": [
     "function ContaBancariaCard"
    ],
-   "tables": [
-    {
-     "table": "contas_bancarias",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "contas_bancarias": [
-     "id"
-    ]
-   },
    "errors": [
     "Erro ao salvar mapeamento"
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "Tipo",
-     "kind": "escreve"
-    }
    ]
   },
   "src/components/contas-bancarias/ContasBancariasKPIs.tsx": {
@@ -236170,17 +236506,32 @@
   },
   "src/components/contas-receber/EnviarCobrancaDialog.tsx": {
    "path": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-   "lines": 194,
+   "lines": 229,
    "exports": [
     "function EnviarCobrancaDialog"
    ],
+   "tables": [
+    {
+     "table": "clientes",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "clientes": [
+     "id",
+     "telefone"
+    ]
+   },
    "invokes": [
     "enviar-sms-cobranca"
    ],
    "errors": [
     "Cliente sem celular válido cadastrado — nada foi enviado.",
+    "Cliente sem telefone válido cadastrado — nada foi aberto.",
     "Falha ao enviar o SMS: ${e instanceof Error ? e.message : ",
     "Não foi possível enviar o SMS: ${resultado?.erro ?? ",
+    "Não foi possível ler o telefone do cliente.",
+    "Título sem cliente vinculado — não é possível cobrar por WhatsApp.",
     "Título sem empresa vinculada — não é possível enviar SMS."
    ],
    "status_values": [
@@ -236631,7 +236982,7 @@
   },
   "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx": {
    "path": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-   "lines": 196,
+   "lines": 220,
    "is_test": true,
    "tests": [
     "EnviarCobrancaDialog",
@@ -236641,7 +236992,8 @@
     "exibe informações da conta no dialog",
     "exibe 3 canais: WhatsApp, E-mail, SMS",
     "WhatsApp é selecionado por padrão",
-    "abre WhatsApp web ao enviar",
+    "abre a conversa do cliente no Zapp ao enviar",
+    "nao abre nada quando o cliente nao tem telefone valido",
     "abre mailto ao enviar por email",
     "exibe mensagem padrão como placeholder",
     "permite customizar mensagem",
@@ -237042,7 +237394,7 @@
   },
   "src/components/dashboard/AlertasPreditivosPanel.tsx": {
    "path": "src/components/dashboard/AlertasPreditivosPanel.tsx",
-   "lines": 249,
+   "lines": 256,
    "exports": [
     "function AlertasPreditivosPanel"
    ],
@@ -237077,7 +237429,7 @@
   },
   "src/components/dashboard/DashboardExecutivo.tsx": {
    "path": "src/components/dashboard/DashboardExecutivo.tsx",
-   "lines": 380,
+   "lines": 385,
    "exports": [
     "const DashboardExecutivo"
    ],
@@ -237364,6 +237716,17 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.04 }}"
+   ]
+  },
+  "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx": {
+   "path": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "doc": "#44 da auditoria de pendencias: a preferencia \"Alertas de fluxo de caixa\" era gravada em user_preferences e nunca lida — a analise por IA disparava na montagem do painel mesmo com o usuario desligando o alerta. Aqui travamos os dois lados: desligada nao analisa, ligada continua analisando.",
+   "tests": [
+    "AlertasPreditivosPanel respeita a preferencia de fluxo de caixa",
+    "nao dispara a analise quando o usuario desligou os alertas",
+    "continua disparando a analise na montagem com a preferencia ligada"
    ]
   },
   "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx": {
@@ -239623,7 +239986,7 @@
   },
   "src/components/integracoes/WhatsAppConfigPanel.tsx": {
    "path": "src/components/integracoes/WhatsAppConfigPanel.tsx",
-   "lines": 150,
+   "lines": 154,
    "exports": [
     "function WhatsAppConfigPanel"
    ],
@@ -239631,7 +239994,25 @@
     "whatsapp-ia-proativo"
    ],
    "errors": [
-    "Informe um número para teste"
+    "A funcao nao devolveu o link de envio.",
+    "Informe um numero para teste",
+    "O navegador bloqueou a abertura do WhatsApp."
+   ],
+   "html_constraints": [
+    {
+     "field": "whatsapp-phone-id",
+     "rules": "disabled"
+    },
+    {
+     "field": "whatsapp-access-token",
+     "rules": "type=password, disabled"
+    }
+   ],
+   "params": [
+    {
+     "name": "MENSAGEM_TESTE",
+     "value": "'Teste de integracao WhatsApp - Promo Finance'"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -239713,6 +240094,18 @@
    ],
    "side_effects": [
     "asaas"
+   ]
+  },
+  "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx": {
+   "path": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "doc": "O painel anunciava \"Integracao configurada e funcionando\" porque a edge respondeu 200, mas `whatsapp-ia-proativo` so devolve um link wa.me (nao ha Cloud API no projeto). Estes testes travam o comportamento honesto: abrir o link de verdade, avisar o usuario e nao prometer integracao configurada.",
+   "tests": [
+    "WhatsAppConfigPanel",
+    "exige numero antes de chamar a edge",
+    "abre o link devolvido pela edge e nao anuncia integracao configurada",
+    "deixa claro que as credenciais da Cloud API nao sao digitadas na tela"
    ]
   },
   "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx": {
@@ -239810,7 +240203,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 330,
+   "lines": 331,
    "exports": [
     "const Header"
    ],
@@ -242370,6 +242763,21 @@
    ],
    "doc": "NAVEGAÇÃO HIERÁRQUICA - REFORMA TRIBUTÁRIA Mega menu com grupos lógicos"
   },
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts": {
+   "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts",
+   "lines": 7,
+   "exports": [
+    "type Esfera",
+    "const esferaDoOrgao"
+   ],
+   "enums": [
+    {
+     "name": "Esfera",
+     "values": "federal | estadual"
+    }
+   ],
+   "doc": "Esfera federativa de uma obrigação do catálogo canônico."
+  },
   "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts": {
    "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
    "lines": 119,
@@ -242378,61 +242786,79 @@
    ],
    "doc": "Definição das obrigações acessórias"
   },
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx": {
+   "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+   "lines": 129,
+   "exports": [
+    "interface ResumoObrigacoes",
+    "function ObrigacoesStatusCards",
+    "function StatusObrigacaoBadge",
+    "function EsferaBadge"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "entregue",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "vencida",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "vence_hoje",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "proxima",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Cards e badges do calendário de obrigações acessórias."
+  },
   "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx": {
    "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-   "lines": 380,
+   "lines": 339,
    "exports": [
     "function ObrigacoesAcessorias"
+   ],
+   "errors": [
+    ";\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from ",
+    "Nenhuma obrigação para exportar neste período.",
+    "Selecione uma empresa para registrar a entrega."
    ],
    "status_values": [
     {
      "field": "status",
-     "value": "pendente",
+     "value": "entregue",
      "kind": "compara"
     },
     {
      "field": "status",
-     "value": "em_andamento",
+     "value": "dispensada",
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "atrasada",
+     "field": "situacao",
+     "value": "entregue",
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "transmitida",
+     "field": "situacao",
+     "value": "vencida",
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "atrasada",
+     "field": "situacao",
+     "value": "vencida",
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "atrasada",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "transmitida",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "atrasada",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "em_andamento",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
+     "field": "situacao",
+     "value": "entregue",
      "kind": "compara"
     }
    ],
@@ -242583,9 +243009,12 @@
   },
   "src/components/reforma-tributaria/ResultadoTributos.tsx": {
    "path": "src/components/reforma-tributaria/ResultadoTributos.tsx",
-   "lines": 291,
+   "lines": 294,
    "exports": [
     "function ResultadoTributos"
+   ],
+   "rule_comments": [
+    "CBS/IBS compensável não entra, então a % não pode incluir esses valores."
    ]
   },
   "src/components/reforma-tributaria/RetencoesFonte.helpers.ts": {
@@ -242633,14 +243062,11 @@
   },
   "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx": {
    "path": "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
-   "lines": 174,
+   "lines": 177,
    "exports": [
     "function SimuladorCenariosTributarios"
    ],
-   "doc": "SIMULADOR DE CENÁRIOS TRIBUTÁRIOS Comparação sistema antigo vs novo",
-   "percents": [
-    "<option value=\"tcu\">11,2% — Estimativa TCU (2024)</option>"
-   ]
+   "doc": "SIMULADOR DE CENÁRIOS TRIBUTÁRIOS Comparação sistema antigo vs novo"
   },
   "src/components/reforma-tributaria/SplitPaymentPanel.tsx": {
    "path": "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
@@ -242890,6 +243316,23 @@
     "contém itens corretos após expansão",
     "Destacar aba ativa",
     "aba ativa tem fundo primário"
+   ]
+  },
+  "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/ObrigacoesAcessorias.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HOJE",
+     "value": "'2026-06-15'"
+    }
+   ],
+   "tests": [
+    "ObrigacoesAcessorias (dashboard da reforma tributária)",
+    "lista as obrigações do catálogo canônico, não o catálogo local antigo",
+    "registra a entrega no banco ao clicar no botão de envio",
+    "exporta o calendário do período em CSV pelo botão de download"
    ]
   },
   "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts": {
@@ -244663,7 +245106,7 @@
   },
   "src/components/tributario/dashboard/DRETributariaPanel.tsx": {
    "path": "src/components/tributario/dashboard/DRETributariaPanel.tsx",
-   "lines": 173,
+   "lines": 191,
    "exports": [
     "function DRETributariaPanel"
    ],
@@ -244695,11 +245138,11 @@
   },
   "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx": {
    "path": "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx",
-   "lines": 149,
+   "lines": 163,
    "exports": [
     "function PrevisaoTributariaIA"
    ],
-   "doc": "Widget: Previsão tributária com IA"
+   "doc": "Widget: previsão de carga tributária (determinística, baseada no histórico real)"
   },
   "src/components/tributario/dashboard/ProximosVencimentosTimeline.tsx": {
    "path": "src/components/tributario/dashboard/ProximosVencimentosTimeline.tsx",
@@ -244743,6 +245186,18 @@
     }
    ]
   },
+  "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx": {
+   "path": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "doc": "Regressao (item 18 da auditoria de docs): a DRE tributaria somava aliquotas fixas no codigo (PIS 1,65% + COFINS 7,6% + ICMS 4% + ISS 2,5% + \"CBS 12%\" + IBS 1,7% + IS 0,4%), inventava custos (55% da receita liquida), lucro, IRPJ, CSLL e um \"comparativo de regime otimo\" com economia garantida. Agora a …",
+   "tests": [
+    "DRETributariaPanel — sem aliquotas inventadas",
+    "sem rateio por esfera, mostra o total apurado (não sete espécies)",
+    "com rateio por esfera, mostra federal e municipal",
+    "não inventa custos, lucro nem IRPJ/CSLL: explica a ausência"
+   ]
+  },
   "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx": {
    "path": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
    "lines": 227,
@@ -244763,6 +245218,20 @@
     "empresa sem faturamento 12m nao aparece ",
     "empresa sem regime registrado nao recebe faixa de Simples",
     "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
+   ]
+  },
+  "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx": {
+   "path": "src/components/tributario/dashboard/__tests__/previsao-carga-honesta.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "rule_comments": [
+    "* Agora a edge usa apenas o historico real (carga efetiva sobre a receita media)"
+   ],
+   "tests": [
+    "PrevisaoTributariaIA — sem numeros inventados",
+    "não anuncia IA no título (a projeção é determinística)",
+    "sem histórico, mostra a nota de vazio e esconde cenários",
+    "impacto não apurado aparece como "
    ]
   },
   "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx": {
@@ -247274,7 +247743,7 @@
   },
   "src/config/env.ts": {
    "path": "src/config/env.ts",
-   "lines": 120,
+   "lines": 126,
    "exports": [
     "type Env",
     "const env",
@@ -247289,7 +247758,8 @@
     "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
-    "VITE_VAPID_PUBLIC_KEY"
+    "VITE_VAPID_PUBLIC_KEY",
+    "VITE_ZAPP_URL"
    ],
    "errors": [
     "[promo-finance] Configuração de ambiente inválida:\\n${issues}\\n\\n"
@@ -252683,7 +253153,7 @@
   },
   "src/hooks/useDRETributaria.ts": {
    "path": "src/hooks/useDRETributaria.ts",
-   "lines": 47,
+   "lines": 54,
    "exports": [
     "interface DRETributaria",
     "function useDRETributaria"
@@ -257513,10 +257983,11 @@
   },
   "src/hooks/usePreferenciasSistema.ts": {
    "path": "src/hooks/usePreferenciasSistema.ts",
-   "lines": 184,
+   "lines": 200,
    "exports": [
     "interface PreferenciasSistema",
     "const PREFERENCIAS_DEFAULT",
+    "function usePreferenciaAlertasFluxoCaixa",
     "function usePreferenciasSistema"
    ],
    "tables": [
@@ -257537,9 +258008,11 @@
     ]
    },
    "rule_comments": [
+    "* Leitura somente-leitura de uma preferencia fora do formulario (dashboard):",
     "marca apenas os campos realmente alterados (para o merge pós-leitura)"
    ],
    "hooks": [
+    "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema"
    ]
   },
@@ -257581,7 +258054,7 @@
   },
   "src/hooks/usePrevisaoTributaria.ts": {
    "path": "src/hooks/usePrevisaoTributaria.ts",
-   "lines": 68,
+   "lines": 76,
    "exports": [
     "interface PrevisaoMes",
     "interface AcaoRecomendada",
@@ -257591,11 +258064,10 @@
    "invokes": [
     "prever-carga-tributaria"
    ],
-   "errors": [
-    "Créditos de IA esgotados.",
-    "Limite de IA excedido. Tente novamente em alguns instantes."
+   "rule_comments": [
+    "rate-limit de IA nem 402 de crédito esgotado para traduzir aqui."
    ],
-   "doc": "Hook: previsão tributária com IA",
+   "doc": "Hook: previsão de carga tributária (determinística, ancorada em faturamento_mensal)",
    "hooks": [
     "usePrevisaoTributaria"
    ],
@@ -267619,6 +268091,21 @@
     }
    ]
   },
+  "src/lib/zappWeb.ts": {
+   "path": "src/lib/zappWeb.ts",
+   "lines": 60,
+   "exports": [
+    "const zappBaseUrl",
+    "const normalizarTelefoneZapp",
+    "const buildZappConversaUrl"
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX",
+     "value": "2000"
+    }
+   ]
+  },
   "src/lib/__tests__/adaptive-chunk.test.ts": {
    "path": "src/lib/__tests__/adaptive-chunk.test.ts",
    "lines": 83,
@@ -270219,6 +270706,28 @@
     "corta o user-agent em 255 e trata vazio como nulo"
    ]
   },
+  "src/lib/__tests__/zappWeb.test.ts": {
+   "path": "src/lib/__tests__/zappWeb.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "zappBaseUrl",
+    "cai no endereço de produção sem VITE_ZAPP_URL",
+    "normalizarTelefoneZapp",
+    "celular de 11 dígitos ganha o 55",
+    "não duplica o 55 de quem já vem com o país",
+    "fixo de 10 dígitos",
+    "null para número incompleto",
+    "null para vazio, null e undefined",
+    "null para dígitos demais",
+    "buildZappConversaUrl",
+    "monta a rota com telefone, origem e a mensagem",
+    "inclui o id do título em ref",
+    "omite texto quando vem vazio ou só com espaços",
+    "corta o texto em 2000 caracteres",
+    "null quando o telefone não serve"
+   ]
+  },
   "src/lib/arquitetura/analisador-imports.ts": {
    "path": "src/lib/arquitetura/analisador-imports.ts",
    "lines": 228,
@@ -271176,6 +271685,47 @@
     }
    ]
   },
+  "src/lib/conciliacao/mapeamento-extrato.ts": {
+   "path": "src/lib/conciliacao/mapeamento-extrato.ts",
+   "lines": 75,
+   "exports": [
+    "const CHAVES_MAPEAMENTO_EXTRATO",
+    "type ChaveMapeamentoExtrato",
+    "type MapeamentoExtrato",
+    "const MAPEAMENTO_EXTRATO_PADRAO",
+    "function lerMapeamentoExtrato",
+    "function salvarMapeamentoExtrato"
+   ],
+   "tables": [
+    {
+     "table": "contas_bancarias",
+     "op": "select"
+    },
+    {
+     "table": "contas_bancarias",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "contas_bancarias": [
+     "configuracoes_conciliacao",
+     "id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVES_MAPEAMENTO_EXTRATO",
+     "values": "'data', 'descricao', 'valor', 'tipo'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "Tipo",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/lib/conciliacao/sessoes.ts": {
    "path": "src/lib/conciliacao/sessoes.ts",
    "lines": 146,
@@ -271239,6 +271789,20 @@
     "grava todas as transações quando nada existe e devolve o total salvo",
     "não regrava o que já tem o mesmo hash (reimportação)",
     "propaga a falha de gravação em vez de anunciar sucesso"
+   ]
+  },
+  "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts": {
+   "path": "src/lib/conciliacao/__tests__/mapeamento-extrato.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "doc": "CO-08: o botão \"Salvar Layout\" do preview do extrato não tinha ação, e o card da conta gravava o mapeamento numa coluna inexistente. O destino real é configuracoes_conciliacao.mapeamento_extrato — o mesmo que a importação relê.",
+   "tests": [
+    "lerMapeamentoExtrato",
+    "cai no padrão quando a conta ainda não tem layout salvo",
+    "lê o layout salvo e ignora chave desconhecida",
+    "salvarMapeamentoExtrato",
+    "grava em configuracoes_conciliacao preservando o resto da configuração",
+    "propaga o erro do banco para a tela poder avisar"
    ]
   },
   "src/lib/conciliacao/__tests__/sessoes.test.ts": {
@@ -272095,7 +272659,7 @@
   },
   "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts": {
    "path": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
-   "lines": 218,
+   "lines": 221,
    "is_test": true,
    "tests": [
     "regimeParaEnum",
@@ -272108,7 +272672,7 @@
     "ano-teste: CBS/IBS ficam como referencia e nao somam na carga simulada",
     "Simples acima do sublimite: ICMS/ISS fora do DAS e total fecham com a carga atual",
     "respeita o CHECK do banco: aliquota entre 0 e 1 e numericos finitos",
-    "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU 11,2%)",
+    "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)",
     "agruparTributos",
     "separa por lado, ordena pela ordem gravada e ignora referencia no total",
     "linhas sem memoria de calculo caem em ",
@@ -273336,9 +273900,13 @@
   },
   "src/lib/reforma-tributaria/calcular-tributos.ts": {
    "path": "src/lib/reforma-tributaria/calcular-tributos.ts",
-   "lines": 130,
+   "lines": 160,
    "exports": [
     "function calcularTributosReforma"
+   ],
+   "percents": [
+    "// (ver cronograma-oficial.ts). Antes de 2029 valem 100%, ou seja, o tributo",
+    "// antigo continua 100% cobrado e a carga cresce; tratar como base zerava"
    ]
   },
   "src/lib/reforma-tributaria/creditos.ts": {
@@ -273414,18 +273982,11 @@
   },
   "src/lib/reforma-tributaria/simulador.ts": {
    "path": "src/lib/reforma-tributaria/simulador.ts",
-   "lines": 137,
+   "lines": 139,
    "exports": [
     "function simularComparativo"
    ],
-   "params": [
-    {
-     "name": "CBS_TCU",
-     "value": "11.2"
-    }
-   ],
    "percents": [
-    "// Cenários de alíquota CBS (etapa 92 — TCU 11,2% ou valor livre)",
     "const cofinsAntigoDebito = dados.faturamentoAnual * 0.076;",
     "const cofinsCreditoAntigo = baseCreditos * 0.076;",
     "const icmsAntigo = faturamentoVendas * 0.18;",
@@ -273456,7 +274017,7 @@
   },
   "src/lib/reforma-tributaria/types.ts": {
    "path": "src/lib/reforma-tributaria/types.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "interface DadosOperacao",
     "interface ResultadoIsencao",
@@ -273468,6 +274029,20 @@
    ],
    "rule_comments": [
     "Neste caso NÃO compõem a carga tributária efetiva — apenas informativo."
+   ]
+  },
+  "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts": {
+   "path": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "residuais da transicao (calcular-tributos)",
+    "2026 aplica 100% da aliquota antiga, nao 100% da base",
+    "2027 zera PIS/COFINS e mantem ICMS/ISS",
+    "2029 aplica 90% da aliquota angiga",
+    "2033 zera todos os residuais",
+    "respeita as aliquotas antigas informadas na operacao",
+    "marca CBS/IBS compensaveis apenas no ano-teste"
    ]
   },
   "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts": {
@@ -283554,7 +284129,7 @@
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 312,
+   "lines": 352,
    "exports": [
     "function Integracoes"
    ],
@@ -283578,6 +284153,16 @@
      "field": "status",
      "value": "ativo",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "configurando",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -283935,7 +284520,7 @@
   },
   "src/pages/StatusPage.tsx": {
    "path": "src/pages/StatusPage.tsx",
-   "lines": 203,
+   "lines": 209,
    "exports": [
     "function StatusPage"
    ],
@@ -283952,6 +284537,11 @@
      "field": "status",
      "value": "unknown",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "operational",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -284015,8 +284605,7 @@
     }
    ],
    "percents": [
-    "O Promo Finance garante um tempo de atividade (uptime) de <strong>99.5%</strong>{' '}",
-    "com 100% de sucesso nas rotinas de conciliação neural.\""
+    "A meta de disponibilidade do Promo Finance é de <strong>99,5% ao mês</strong>, apurada"
    ],
    "side_effects": [
     "asaas",
@@ -284323,6 +284912,25 @@
     "asaas"
    ]
   },
+  "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx": {
+   "path": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "doc": "Item 43 da auditoria de pendências: os quatro KPIs do Hub de Integrações eram literais fixos (\"Ativas: 4\", \"Em Configuração: 2\", \"Endpoints API: 54\", \"Requisições/24h: 12.4k\") e nem batiam com a lista de conectores logo abaixo. Agora derivam da lista e dos endpoints documentados; o tráfego aparece c …",
+   "calc_fns": [
+    {
+     "name": "valorDoKpi",
+     "params": "rotulo: string",
+     "body": "const label = Array.from(document.querySelectorAll('p')).find( (p) => p.textContent?.trim() === rotulo ); expect(label, rotulo).toBeDefined(); return label!.nextElementSibling?.textContent?.trim() ?? '';"
+    }
+   ],
+   "tests": [
+    "Integracoes - KPIs com fonte (item 43)",
+    "conta conectores ativos e em configuração a partir da lista real",
+    "endpoints vêm da lista documentada, não de um literal",
+    "não exibe tráfego inventado nem o contador antigo de endpoints"
+   ]
+  },
   "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx": {
    "path": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
    "lines": 42,
@@ -284434,9 +285042,9 @@
    "doc": "Etapa 197 / ACH-UI-04 - quando o health não responde (o cenário real de indisponibilidade), a página pintava os seis serviços de verde com `|| 'operational'`. \"Não sei\" precisa aparecer como \"Desconhecido\".",
    "tests": [
     "StatusPage - serviço sem resposta vira Desconhecido (etapa 197)",
-    "health com erro: os seis serviços aparecem como Desconhecido",
+    "health com erro: os sete serviços aparecem como Desconhecido",
     "health só com database: database reflete, o resto fica Desconhecido",
-    "health completo operacional: os quatro serviços apurados ficam verdes"
+    "health completo operacional: os quatro serviços apurados ficam verdes e o realtime segue desconhecido"
    ],
    "side_effects": [
     "asaas",
@@ -287252,11 +287860,19 @@
   },
   "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
-   "lines": 190,
+   "lines": 205,
    "is_test": true,
+   "calc_fns": [
+    {
+     "name": "valorDoCard",
+     "params": "titulo: string",
+     "body": ""
+    }
+   ],
    "tests": [
     "CatalogoEstrategiasTab",
     "lista as estratégias com risco, economia e status",
+    "mostra a cobertura do motor: quantas estratégias ele avalia sozinho",
     "mostra carregando, erro com nova tentativa e vazio",
     "filtra pela busca e informa quando nada combina",
     "abre o detalhe com base legal, regimes e requisitos legíveis",
@@ -287340,7 +287956,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
-   "lines": 209,
+   "lines": 243,
    "exports": [
     "function CatalogoEstrategiasTab"
    ],
@@ -290214,6 +290830,51 @@
     "notify"
    ]
   },
+  "supabase/functions/_shared/dre-tributaria.ts": {
+   "path": "supabase/functions/_shared/dre-tributaria.ts",
+   "lines": 153,
+   "exports": [
+    "type DecomposicaoTributos",
+    "interface EsferaDreMensal",
+    "interface DeducoesDre",
+    "interface DRETributariaCalculada",
+    "interface EntradaDreTributaria",
+    "function esferaConfiavel",
+    "function calcularDreTributaria"
+   ],
+   "enums": [
+    {
+     "name": "DecomposicaoTributos",
+     "values": "por_esfera | nao_disponivel"
+    }
+   ],
+   "params": [
+    {
+     "name": "TOLERANCIA",
+     "value": "0.01"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "arredondar",
+     "params": "valor: number",
+     "body": "return Math.round(valor);"
+    },
+    {
+     "name": "calcularDreTributaria",
+     "params": "{ receitaBruta, valorImpostos, esfera, }: EntradaDreTributaria",
+     "body": "const receita = Math.max(0, Number(receitaBruta) || 0); const tributos = Math.max(0, Number(valorImpostos) || 0); const usaEsfera = esferaConfiavel(esfera, receita, tributos); const total = usaEsfera ? Number(esfera!.total_tributos) : tributos; const federal = usaEsfera ? Number(esfera!.impostos_federais) : 0; const municipal = usaEsfera ? Number(esfera!.impostos_municipais) : 0; const observacoes: string[] = [ 'CBS, IBS, Imposto Seletivo, PIS, COFINS, ICMS e ISS não são calculados aqui: ' + 'fa …"
+    }
+   ],
+   "percents": [
+    "* - `comparativo_regime_otimo` usava `receitaBruta * 0.22` como \"tributos no",
+    "* IS 0,4% somados sobre a receita: as aliquotas eram fixas no arquivo, o"
+   ]
+  },
+  "supabase/functions/_shared/dre-tributaria_test.ts": {
+   "path": "supabase/functions/_shared/dre-tributaria_test.ts",
+   "lines": 103
+  },
   "supabase/functions/_shared/edge-observability.ts": {
    "path": "supabase/functions/_shared/edge-observability.ts",
    "lines": 292,
@@ -290559,6 +291220,45 @@
    ],
    "doc": "Logger estruturado não-bloqueante para Edge Functions Faz buffer em memória e flush async para tabela edge_function_logs",
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/previsao-carga.ts": {
+   "path": "supabase/functions/_shared/previsao-carga.ts",
+   "lines": 186,
+   "exports": [
+    "interface HistoricoFaturamento",
+    "type OrigemPrevisaoCarga",
+    "interface PrevisaoMesCarga",
+    "interface ProjecaoCargaTributaria",
+    "const MESES_PROJETADOS_PADRAO",
+    "function projetarCargaTributaria"
+   ],
+   "enums": [
+    {
+     "name": "OrigemPrevisaoCarga",
+     "values": "dados_reais | sem_historico"
+    }
+   ],
+   "params": [
+    {
+     "name": "MESES_PROJETADOS_PADRAO",
+     "value": "6"
+    }
+   ],
+   "rule_comments": [
+    "* Aqui a projecao usa apenas o historico real:"
+   ],
+   "percents": [
+    "* (36% / 51% / resto), a confianca (70 - 2,5 * i) e o impacto de cada",
+    "* (`Math.sin(i / 2) * 0.08`), a tendencia (+1,2% ao mes), a divisao CBS/IBS/IS",
+    "* recomendacao (8% / 5% / 3% / 1% da base). Nada disso saia dos dados: o"
+   ]
+  },
+  "supabase/functions/_shared/previsao-carga_test.ts": {
+   "path": "supabase/functions/_shared/previsao-carga_test.ts",
+   "lines": 97,
+   "percents": [
+    "// carga efetiva 15% sobre receita media 100k => base 15k; desvio-padrao = 5k"
+   ]
   },
   "supabase/functions/_shared/proxy-audit.ts": {
    "path": "supabase/functions/_shared/proxy-audit.ts",
@@ -293458,7 +294158,6 @@
    "errors": [
     "AI gateway error: ${aiResp.status}",
     "Invalid JSON response from AI",
-    "LOVABLE_API_KEY is not configured",
     "No content in AI response"
    ],
    "status_values": [
@@ -293495,7 +294194,7 @@
   },
   "supabase/functions/analyze-document/index.ts": {
    "path": "supabase/functions/analyze-document/index.ts",
-   "lines": 222,
+   "lines": 221,
    "exports": [
     "const handler"
    ],
@@ -293505,8 +294204,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "Erro ao analisar documento",
-    "LOVABLE_API_KEY is not configured"
+    "Erro ao analisar documento"
    ],
    "status_values": [
     {
@@ -294211,8 +294909,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "AI gateway error: ${aiResp.status}",
-    "LOVABLE_API_KEY não configurada"
+    "AI gateway error: ${aiResp.status}"
    ],
    "status_values": [
     {
@@ -295299,15 +295996,14 @@
   },
   "supabase/functions/conciliacao-ia/index.ts": {
    "path": "supabase/functions/conciliacao-ia/index.ts",
-   "lines": 288,
+   "lines": 287,
    "env": [
     "LOVABLE_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "AI gateway error: ${aiResp.status}",
-    "LOVABLE_API_KEY is not configured"
+    "AI gateway error: ${aiResp.status}"
    ],
    "zod": [
     {
@@ -295913,7 +296609,7 @@
   },
   "supabase/functions/copilot-global/index.ts": {
    "path": "supabase/functions/copilot-global/index.ts",
-   "lines": 365,
+   "lines": 369,
    "tables": [
     {
      "table": "contas_pagar",
@@ -297183,7 +297879,7 @@
   },
   "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts": {
    "path": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
-   "lines": 232,
+   "lines": 261,
    "tables": [
     {
      "table": "relatorios_tributarios_agendados",
@@ -297192,6 +297888,10 @@
     {
      "table": "empresas",
      "op": "select"
+    },
+    {
+     "table": "relatorios_tributarios_agendados",
+     "op": "update"
     },
     {
      "table": "relatorios_tributarios_agendados",
@@ -297232,12 +297932,21 @@
      "value": "10000"
     }
    ],
-   "doc": "============================================ EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7) Cron diário 06:00 — drena agendamentos vencidos, gera PDF e envia por e-mail. ============================================",
+   "rule_comments": [
+    "TR-13: quando o e-mail falha, `ultimo_envio_em` NÃO pode avançar e a",
+    "Geração/upload quebrado também não pode consumir o ciclo: agenda"
+   ],
+   "doc": "============================================ EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7) Cron de hora em hora (:05) — drena agendamentos vencidos, gera PDF e envia por e-mail. Falha de envio não consome o ciclo: agenda retentativa curta. ============================================",
    "calc_fns": [
     {
      "name": "calcularProximoEnvio",
      "params": "freq: Agendamento['frequencia'], dia: number",
      "body": "const d = new Date(); d.setUTCHours(6, 0, 0, 0); if (freq === 'mensal') d.setUTCMonth(d.getUTCMonth() + 1); else if (freq === 'trimestral') d.setUTCMonth(d.getUTCMonth() + 3); else d.setUTCFullYear(d.getUTCFullYear() + 1); d.setUTCDate(Math.min(dia, 28)); return d.toISOString();"
+    },
+    {
+     "name": "calcularRetentativa",
+     "params": "",
+     "body": "return new Date(Date.now() + 30 * 60 * 1000).toISOString();"
     },
     {
      "name": "gerarPdf",
@@ -297246,7 +297955,8 @@
     }
    ],
    "temporal": [
-    ".createSignedUrl(path, 7 * 24 * 60 * 60);"
+    ".createSignedUrl(path, 7 * 24 * 60 * 60);",
+    "return new Date(Date.now() + 30 * 60 * 1000).toISOString();"
    ],
    "side_effects": [
     "invoke("
@@ -297470,7 +298180,7 @@
   },
   "supabase/functions/executar-analise-preditiva/index.ts": {
    "path": "supabase/functions/executar-analise-preditiva/index.ts",
-   "lines": 477,
+   "lines": 482,
    "exports": [
     "const handler"
    ],
@@ -297600,9 +298310,29 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/executar-analise-preditiva/payload.ts": {
+   "path": "supabase/functions/executar-analise-preditiva/payload.ts",
+   "lines": 31,
+   "exports": [
+    "interface ScoreHistoricoEntrada",
+    "function montarScoreHistorico"
+   ],
+   "doc": "Payload gravado em `public.historico_score_saude` pela função `executar-analise-preditiva`. A tabela só tem `empresa_id`, `score`, `data_calculo`, `detalhes` e `created_at`. O insert antigo mandava `indicadores` e `observacoes`, colunas que não existem: o PostgREST respondia 400 (PGRST204) e o score …",
+   "calc_fns": [
+    {
+     "name": "montarScoreHistorico",
+     "params": "d: ScoreHistoricoEntrada",
+     "body": "return { empresa_id: d.empresaId, score: d.score, data_calculo: d.dataCalculo ?? new Date().toISOString().slice(0, 10), detalhes: { indicadores: d.indicadores ?? null, resumo_executivo: d.resumoExecutivo ?? null, }, };"
+    }
+   ]
+  },
+  "supabase/functions/executar-analise-preditiva/payload_test.ts": {
+   "path": "supabase/functions/executar-analise-preditiva/payload_test.ts",
+   "lines": 27
+  },
   "supabase/functions/executar-fechamento-tributario/index.ts": {
    "path": "supabase/functions/executar-fechamento-tributario/index.ts",
-   "lines": 358,
+   "lines": 366,
    "tables": [
     {
      "table": "user_roles",
@@ -297613,11 +298343,19 @@
      "op": "select"
     },
     {
+     "table": "darfs",
+     "op": "select"
+    },
+    {
      "table": "contas_bancarias",
      "op": "select"
     },
     {
      "table": "transacoes_bancarias",
+     "op": "select"
+    },
+    {
+     "table": "sped_contabil_arquivos",
      "op": "select"
     },
     {
@@ -297646,6 +298384,10 @@
      "status",
      "total_geral"
     ],
+    "darfs": [
+     "competencia",
+     "empresa_id"
+    ],
     "contas_bancarias": [
      "empresa_id",
      "id"
@@ -297654,6 +298396,11 @@
      "conciliada",
      "conta_bancaria_id",
      "data"
+    ],
+    "sped_contabil_arquivos": [
+     "empresa_id",
+     "periodo_fim",
+     "periodo_inicio"
     ],
     "empresas": [
      "email",
@@ -297718,16 +298465,6 @@
      "field": "role",
      "value": "admin",
      "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "darf",
-     "kind": "filtra"
-    },
-    {
-     "field": "tipo",
-     "value": "sped",
-     "kind": "filtra"
     }
    ],
    "role_checks": [
@@ -298153,7 +298890,7 @@
   },
   "supabase/functions/expert-agent/index.ts": {
    "path": "supabase/functions/expert-agent/index.ts",
-   "lines": 251,
+   "lines": 249,
    "exports": [
     "const handler"
    ],
@@ -298164,9 +298901,6 @@
     "LOVABLE_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "LOVABLE_API_KEY is not configured"
    ],
    "params": [
     {
@@ -298956,7 +299690,7 @@
   },
   "supabase/functions/gerar-dre-tributaria/index.ts": {
    "path": "supabase/functions/gerar-dre-tributaria/index.ts",
-   "lines": 173,
+   "lines": 152,
    "tables": [
     {
      "table": "user_empresas",
@@ -298965,6 +299699,10 @@
     {
      "table": "faturamento_mensal",
      "op": "ref"
+    },
+    {
+     "table": "vw_dre_mensal",
+     "op": "select"
     },
     {
      "table": "empresas",
@@ -298977,6 +299715,15 @@
      "empresa_id",
      "id",
      "user_id"
+    ],
+    "vw_dre_mensal": [
+     "ano",
+     "empresa_id",
+     "impostos_federais",
+     "impostos_municipais",
+     "mes",
+     "receita_bruta",
+     "total_tributos"
     ],
     "empresas": [
      "id",
@@ -298999,21 +299746,10 @@
      "chain": []
     }
    ],
-   "doc": "Edge: gerar-dre-tributaria — versão determinística (stub) Substitui a versão com Lovable AI Gateway. Calcula DRE com decomposição fiscal: CBS+IBS+PIS+COFINS+ICMS+ISS+IRPJ+CSLL.",
-   "percents": [
-    "// Simulação regime ótimo: Lucro Real quando carga > 20%",
-    "const cbs = receitaBruta * 0.012; // 12% CBS em 2026",
-    "const cofins = receitaBruta * 0.076;",
-    "const csll = lucroBruto * 0.09;",
-    "const custos = receitaLiquida * 0.55;",
-    "const ibs = receitaBruta * 0.017; // IBS estadual+ municipal parcial",
-    "const icms = receitaBruta * 0.04;",
-    "const impostoSeletivo = receitaBruta * 0.004;",
-    "const irpj = lucroBruto * 0.15;",
-    "const iss = receitaBruta * 0.025;",
-    "const pis = receitaBruta * 0.0165;",
-    "const tributosReais = receitaBruta * 0.22;"
+   "rule_comments": [
+    "aceita apenas se concordar com o faturamento do período (ver"
    ],
+   "doc": "Edge: gerar-dre-tributaria — versao deterministica ancorada no faturamento real Substitui a versao com Lovable AI Gateway. Monta a DRE a partir de `faturamento_mensal` (receita + tributo apurado) e usa `vw_dre_mensal` so para o rateio federal/municipal, quando ela concorda com o faturamento do perio …",
    "uses_service_role": true
   },
   "supabase/functions/gerar-heatmap-tributario/index.test.ts": {
@@ -300168,12 +300904,8 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 142,
+   "lines": 156,
    "tables": [
-    {
-     "table": "asaas_config",
-     "op": "select"
-    },
     {
      "table": "asaas_config",
      "op": "select"
@@ -300185,7 +300917,7 @@
     ]
    },
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "status_values": [
@@ -300237,6 +300969,7 @@
    ],
    "rule_comments": [
     "* Liveness probe público e mínimo; probe profundo para usuário autenticado.",
+    "service_role — visitante anônimo não pode acionar credencial que ignora",
     "Ping externo com prazo: uma API que segura a conexão aberta não pode"
    ],
    "side_effects": [
@@ -300246,6 +300979,35 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/health/realtime-probe.ts": {
+   "path": "supabase/functions/health/realtime-probe.ts",
+   "lines": 71,
+   "exports": [
+    "type StatusServico",
+    "type EventoHandshake",
+    "function urlWebsocketRealtime",
+    "function statusDoHandshake",
+    "function pingRealtime"
+   ],
+   "enums": [
+    {
+     "name": "StatusServico",
+     "values": "operational | degraded | outage | unknown"
+    },
+    {
+     "name": "EventoHandshake",
+     "values": "aberto | erro | fechado | timeout | sem_chave"
+    }
+   ],
+   "rule_comments": [
+    "Não abriu nem recusou no prazo: lentidão de handshake, não queda."
+   ],
+   "doc": "Probe real do Supabase Realtime para a edge `health`. O health público devolvia `realtime: operational` sempre que o banco respondia, sem abrir nenhuma conexão. Aqui o WebSocket é aberto de verdade (com a apikey anônima, como o cliente do app faz) e o status vem do handshake: abriu = operacional, re …"
+  },
+  "supabase/functions/health/realtime-probe_test.ts": {
+   "path": "supabase/functions/health/realtime-probe_test.ts",
+   "lines": 36
   },
   "supabase/functions/insights-relatorio/index.ts": {
    "path": "supabase/functions/insights-relatorio/index.ts",
@@ -300259,8 +301021,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "AI gateway error: ${aiResp.status}",
-    "LOVABLE_API_KEY não configurada"
+    "AI gateway error: ${aiResp.status}"
    ],
    "zod": [
     {
@@ -300766,9 +301527,26 @@
    "doc": "Gap #24 — Alerta proativo de erros do frontend. Executa periodicamente (pg_cron), detecta assinaturas de erro que ultrapassaram um limiar de ocorrências dentro de uma janela e dispara notificação por e-mail (Resend) e/ou Slack. A deduplicação/cooldown é garantida no banco pela RPC `claim_frontend_er …",
    "uses_service_role": true
   },
+  "supabase/functions/n8n-callback/create-task.ts": {
+   "path": "supabase/functions/n8n-callback/create-task.ts",
+   "lines": 47,
+   "exports": [
+    "interface TaskRow",
+    "function montarTaskRow"
+   ],
+   "errors": [
+    "create_task: activity_id inteiro e obrigatorio",
+    "create_task: deal_id inteiro e obrigatorio"
+   ],
+   "doc": "Etapa 210: `bitrix24_activities` exige activity_id e deal_id NOT NULL (src/integrations/supabase/types.ts:2964). O create_task montava o insert com `deal_id: payload.deal_id as number` e sem activity_id: quando o fluxo do n8n não mandava o campo, o `undefined` saía do payload, o PostgREST devolvia N …"
+  },
+  "supabase/functions/n8n-callback/create-task_test.ts": {
+   "path": "supabase/functions/n8n-callback/create-task_test.ts",
+   "lines": 49
+  },
   "supabase/functions/n8n-callback/index.test.ts": {
    "path": "supabase/functions/n8n-callback/index.test.ts",
-   "lines": 441,
+   "lines": 454,
    "is_test": true,
    "tables": [
     {
@@ -300787,6 +301565,7 @@
     ",\n      payload: { title: ",
     ",\n  });\n  assertEquals(calls.inserts.length, 1);\n  assertEquals(calls.processar.length, 2);\n  assertEquals(calls.processar[0].source, ",
     ", payload: { title: ",
+    "create_task: activity_id e deal_id inteiros sao obrigatorios",
     "severity invalida"
    ],
    "rule_comments": [
@@ -300818,7 +301597,7 @@
   },
   "supabase/functions/n8n-callback/index.ts": {
    "path": "supabase/functions/n8n-callback/index.ts",
-   "lines": 412,
+   "lines": 410,
    "exports": [
     "interface Processamento",
     "type AdminCallback",
@@ -301445,7 +302224,7 @@
   },
   "supabase/functions/prever-carga-tributaria/index.ts": {
    "path": "supabase/functions/prever-carga-tributaria/index.ts",
-   "lines": 201,
+   "lines": 166,
    "tables": [
     {
      "table": "user_empresas",
@@ -301465,7 +302244,8 @@
     ],
     "faturamento_mensal": [
      "empresa_id",
-     "receita_bruta"
+     "receita_bruta",
+     "valor_impostos"
     ]
    },
    "rpc": [
@@ -301484,23 +302264,7 @@
      "chain": []
     }
    ],
-   "doc": "Edge: prever-carga-tributaria — versão determinística Substitui a versão com Lovable AI Gateway (que exigia LOVABLE_API_KEY inexistente neste projeto). Mantém o MESMO contrato consumido por usePrevisaoTributaria.ts: { empresa_id, gerado_em, historico_meses, previsao_base[], cenario_conservador_total …",
-   "percents": [
-    "// +1.2% a.m. simulando transição progressiva da Reforma Tributária (CBS+IBS)",
-    "// Carga tributária efetiva média nacional ~33% (cesta Simples/LP/LR)",
-    "baseTributosMensal = Math.max(2000, Math.round(mediaReceita * 0.33));",
-    "cenarioAgressivoTotal += Math.round(total * 0.9); // melhor caso: -10% via otimizações",
-    "cenarioConservadorTotal += Math.round(total * 1.15); // pior caso: +15%",
-    "const cbs = Math.round(total * 0.36);",
-    "const ibs = Math.round(total * 0.51);",
-    "const sazonal = 1 + Math.sin(i / 2) * 0.08;",
-    "const tendenciaReforma = 1 + i * 0.012;",
-    "impacto_estimado_brl: Math.round(baseTributosMensal * 0.01),",
-    "impacto_estimado_brl: Math.round(baseTributosMensal * 0.03),",
-    "impacto_estimado_brl: Math.round(baseTributosMensal * 0.05),",
-    "impacto_estimado_brl: Math.round(baseTributosMensal * 0.08),",
-    "let baseTributosMensal = 28500; // fallback determinístico (≈ carga efetiva de 33% sobre ~R$ 86k de receita)"
-   ],
+   "doc": "Edge: prever-carga-tributaria — versao deterministica e ancorada no historico real Substitui a versao com Lovable AI Gateway (que exigia LOVABLE_API_KEY inexistente neste projeto). Mantem o MESMO contrato consumido por usePrevisaoTributaria.ts: { empresa_id, gerado_em, historico_meses, previsao_base …",
    "uses_service_role": true
   },
   "supabase/functions/processar-fila-cobrancas/index.ts": {
@@ -301574,7 +302338,7 @@
   },
   "supabase/functions/processar-nf-ocr/index.ts": {
    "path": "supabase/functions/processar-nf-ocr/index.ts",
-   "lines": 193,
+   "lines": 195,
    "tables": [
     {
      "table": "notas_fiscais_ocr",
@@ -301600,8 +302364,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "IA não retornou tool call",
-    "LOVABLE_API_KEY não configurado"
+    "IA não retornou tool call"
    ],
    "zod": [
     {
@@ -303240,7 +304003,7 @@
   },
   "supabase/functions/send-push-notification/index.ts": {
    "path": "supabase/functions/send-push-notification/index.ts",
-   "lines": 363,
+   "lines": 319,
    "exports": [
     "function handler"
    ],
@@ -303265,13 +304028,18 @@
     ]
    },
    "env": [
+    "APP_BASE_URL",
+    "APP_PUBLIC_URL",
+    "PUBLIC_APP_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "VAPID_PRIVATE_KEY",
-    "VAPID_PUBLIC_KEY"
+    "VAPID_PUBLIC_KEY",
+    "VAPID_SUBJECT"
    ],
    "errors": [
-    ",\n      data: data || { url: "
+    ",\n      data: data || { url: ",
+    "VAPID_SUBJECT ausente: configure VAPID_SUBJECT ou APP_PUBLIC_URL"
    ],
    "zod": [
     {
@@ -303289,17 +304057,38 @@
      "kind": "escreve"
     }
    ],
-   "calc_fns": [
-    {
-     "name": "generateVapidAuthHeader",
-     "params": "endpoint: string, vapidPublicKey: string, vapidPrivateKey: string, subject: string",
-     "body": "authorization: string; cryptoKey: string"
-    }
-   ],
-   "temporal": [
-    "exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60, // 12 hours"
-   ],
    "uses_service_role": true
+  },
+  "supabase/functions/send-push-notification/webpush.ts": {
+   "path": "supabase/functions/send-push-notification/webpush.ts",
+   "lines": 189,
+   "exports": [
+    "function bytesParaBase64url",
+    "function base64urlParaBytes",
+    "interface AssinaturaVapid",
+    "function assinaturaVapid",
+    "interface CorpoCriptografado",
+    "function criptografarPayload"
+   ],
+   "errors": [
+    "VAPID: chave publica deve ter 65 bytes e a privada 32",
+    "auth do subscription deve ter 16 bytes",
+    "p256dh do subscription deve ter 65 bytes"
+   ],
+   "doc": "Web Push de verdade (RFC 8291 / aes128gcm + VAPID RFC 8292). Etapa S-12: o envio era um POST cru com Content-Type octet-stream. Navegador nenhum aceita isso — o endpoint exige corpo criptografado com a chave p256dh do subscription e o JWT VAPID assinado com ES256. Sem isso o push falhava em 400/403 …",
+   "temporal": [
+    "TEXTO.encode(JSON.stringify({ aud: audiencia, exp: agora + 12 * 60 * 60, sub: opcoes.subject }))"
+   ]
+  },
+  "supabase/functions/send-push-notification/webpush_test.ts": {
+   "path": "supabase/functions/send-push-notification/webpush_test.ts",
+   "lines": 210,
+   "temporal": [
+    "exp: 1_700_000_000 + 12 * 60 * 60,"
+   ],
+   "side_effects": [
+    "fcm."
+   ]
   },
   "supabase/functions/simular-presumido/erro-generico.test.ts": {
    "path": "supabase/functions/simular-presumido/erro-generico.test.ts",
@@ -312054,10 +312843,24 @@
   }
  },
  "git": {
-  "sha": "6f8bdd3a401da771889f058ba9253bc136320460",
+  "sha": "d8d4267c9c9b018d7295875d6ea4f66abcd6a860",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d8d4267",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300",
+    "files": []
+   },
+   {
+    "sha": "34c14f0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300",
+    "files": []
+   },
    {
     "sha": "6f8bdd3",
     "date": "2026-12-12",
@@ -312066,12 +312869,34 @@
     "files": []
    },
    {
+    "sha": "6103a25",
+    "date": "2026-12-12",
+    "author": "Copilot App",
+    "subject": "chore: registra VAPID_SUBJECT no env.manifest.json",
+    "files": [
+     "env.manifest.json"
+    ]
+   },
+   {
     "sha": "5701fcb",
     "date": "2026-12-12",
     "author": "Copilot App",
     "subject": "chore: aplica prettier em ContaReceberFormFields.types.ts",
     "files": [
      "src/components/contas-receber/ContaReceberFormFields.types.ts"
+    ]
+   },
+   {
+    "sha": "ab95e83",
+    "date": "2026-12-12",
+    "author": "Copilot App",
+    "subject": "chore: aplica prettier em 5 arquivos das PRs integradas",
+    "files": [
+     "src/components/reforma-tributaria/ResultadoTributos.tsx",
+     "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+     "supabase/functions/_shared/previsao-carga.ts",
+     "supabase/functions/_shared/previsao-carga_test.ts",
+     "supabase/functions/prever-carga-tributaria/index.ts"
     ]
    },
    {
@@ -312101,330 +312926,190 @@
     ]
    },
    {
-    "sha": "b2df08c",
+    "sha": "b3bfe92",
     "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)",
-    "files": [
-     "docs/FUNCIONALIDADES_SISTEMA.md",
-     "docs/GAPS_ENTERPRISE.md"
-    ]
+    "author": "validacao",
+    "subject": "merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940",
+    "files": []
    },
    {
-    "sha": "c26ccec",
+    "sha": "b86cf2f",
     "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)",
+    "author": "validacao",
+    "subject": "teste corrigido da #960",
     "files": [
-     "src/components/nfe/NovaNFeForm.tsx",
-     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-     "src/lib/reforma-tributaria/__tests__/totalizar.test.ts"
+     "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx"
     ]
    },
    {
-    "sha": "d982a37",
+    "sha": "37f4458",
     "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)",
-    "files": [
-     "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-     "docs/receitafederal/VERSOES_RFB.md"
-    ]
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/docs-orfaos-classificados-261215-2030' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "b7c0887",
+    "sha": "9f1fec7",
     "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)",
-    "files": [
-     "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
-     "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md"
-    ]
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/feat-liga-troca-empresa-header-261215-2000' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "cbd7a95",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)",
-    "files": [
-     "src/components/nfe/NovaNFeForm.tsx",
-     "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx"
-    ]
+    "sha": "55861ad",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/feat-catalogo-cobertura-motor-261215-1900' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "ca8b135",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)",
-    "files": [
-     "src/pages/admin/SRECommandCenter.tsx"
-    ]
+    "sha": "b13ccad",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-whatsapp-config-honesta-fmt-261215-1830' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "46e1500",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(db): regenera tipos Supabase após drift de schema (#907)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
+    "sha": "61bdb3b",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-ui-rotulos-sem-motor-261212-0508' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "6f4db57",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
+    "sha": "7368b04",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/docs-anon-definer-attestation-261212-0455' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "c08d050",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)",
-    "files": [
-     "supabase/migrations/20261214190000_agenda_eventos_despachante.sql"
-    ]
+    "sha": "b1fd5f9",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-mapeamento-extrato-persistido-261212-0444' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "f7bcee3",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)",
-    "files": [
-     "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
-     "src/components/contas-pagar/ContasPagarTableRow.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
-     "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
-     "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
-     "src/hooks/financial/useContasPagar.ts",
-     "src/hooks/financial/views.schemas.ts",
-     "src/hooks/useContasPagarLogic.calculos.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/upload-anexo/index.test.ts",
-     "supabase/functions/upload-anexo/index.ts",
-     "supabase/functions/upload-anexo/schema.ts",
-     "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
-     "supabase/tests/sql/pagamento_manual_comprovante.test.sql"
-    ]
+    "sha": "d4f3451",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/chore-auditoria-fechamento-261215-1530' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "aea7bc0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)",
-    "files": [
-     "docs/contratos/pagamento-efetuado.md",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/_shared/comprovante-transferencia.ts",
-     "supabase/functions/_shared/comprovante-transferencia_test.ts",
-     "supabase/functions/_shared/testing/contract-harness.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
-     "supabase/tests/sql/pagamento_efetuado_evento.test.sql"
-    ]
+    "sha": "75b2519",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/docs-pwa-real-261215-1400' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "b535934",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)",
-    "files": [
-     "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
-     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql"
-    ]
+    "sha": "b70b15a",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-tamanhos-widget-distintos-261215-1320' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "ab8f0f0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/tests/sql/has_any_role_is_active.test.sql"
-    ]
+    "sha": "0b50e52",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-matriz-conformance-desatualizada-261215-1245' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "c5179bf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)",
-    "files": [
-     "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
-     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql"
-    ]
+    "sha": "4169f81",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-n8n-docs-contrato-261215-1145' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "fc30441",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)",
-    "files": [
-     "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql"
-    ]
+    "sha": "adc4150",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-ia-segredo-ausente-503-261215-1100' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "e9e1174",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)",
-    "files": [
-     "supabase/tests/sql/pagamento_solicitado_supply.test.sql"
-    ]
+    "sha": "3b1f387",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-statuspage-dados-ficticios-261215-1030' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "97491bc",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)",
-    "files": [
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/venda/regras.ts",
-     "supabase/functions/_shared/venda/schemas.ts",
-     "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
-     "supabase/functions/receber-venda-aprovada/index.ts"
-    ]
+    "sha": "a85d593",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-health-realtime-e-service-role-261215-1000' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "f4ab947",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)",
-    "files": [
-     "src/components/nfe/SefazStatusPanel.tsx",
-     "src/components/nfe/__tests__/sefaz-status-panel.test.tsx"
-    ]
+    "sha": "5523405",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-analise-preditiva-score-cols-261212-2350' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "c47c4ec",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)",
-    "files": [
-     "docs/receitafederal/rfb-changelog-state.json"
-    ]
+    "sha": "9902b86",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-fechamento-tributario-tabelas-261212-2300' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "11b870f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(docs): estado real do CI e das edge functions [auto] (#892)",
-    "files": [
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "docs/ci/README.md",
-     "docs/ci/kpi.json"
-    ]
+    "sha": "aaa82f6",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-dre-tributaria-real-261212-2200' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "34ecd6b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)",
-    "files": [
-     "supabase/migrations/20261214180000_remove_funcoes_superadas_sem_chamador.sql",
-     "supabase/tests/sql/funcoes_superadas_removidas.test.sql"
-    ]
+    "sha": "0e01a27",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/fix-previsao-carga-real-261212-2100' into claude/valida-lote-261215-2300",
+    "files": []
    },
    {
-    "sha": "cfd39e6",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/functions-deploy.yml",
-     "scripts/automation.config.json",
-     "scripts/security/test-functions-deploy-opcoes.mjs"
-    ]
-   },
-   {
-    "sha": "62daf84",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/security/test-canonical-db-gates.test.mjs",
-     "src/components/nfe/SefazStatusPanel.tsx"
-    ]
-   },
-   {
-    "sha": "7cc3522",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat: chave PIX de fornecedor + types.ts regenerado e formatado (substitui #878) (#883)",
-    "files": [
-     "src/components/fornecedores/ChavePixFornecedorCard.tsx",
-     "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
-     "src/components/fornecedores/FornecedorDetailDialog.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-     "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
-     "src/hooks/__tests__/useChavesPixFornecedor.test.tsx",
-     "src/hooks/__tests__/useLancamentosContabeis.empresaPartida.test.tsx",
-     "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
-     "src/hooks/admin/__tests__/useBarramento.test.ts",
-     "src/hooks/admin/useBarramento.ts",
-     "src/hooks/useChavesPixFornecedor.ts",
-     "src/hooks/useLancamentosContabeis.ts",
-     "src/hooks/useNotasFiscaisOCRGestao.ts",
-     "src/hooks/useProcessarNFOCR.ts",
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "396e4e1",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix: 1.792 alertas invisíveis — gatilho resolvia empresa pela coluna errada (#880)",
-    "files": [
-     "supabase/migrations/20261214160000_alertas_empresa_id_fallback_user_empresas.sql"
-    ]
-   },
-   {
-    "sha": "5f739ca",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(vercel): aponta para a equipe promo-brindes-2027 e o projeto promo-finance-v2-pro (#874)",
-    "files": [
-     "AGENTS.md",
-     "deno.lock",
-     "docs/agentes/sistema.md",
-     "docs/agentes/vercel-deploy.md",
-     "scripts/ci/audit-env.ts"
-    ]
+    "sha": "b889526",
+    "date": "2026-12-12",
+    "author": "Copilot",
+    "subject": "Merge remote-tracking branch 'origin/claude/docs-guias-ia-reais-261212-0330' into claude/valida-lote-261215-2300",
+    "files": []
    }
   ],
   "hot_files": [
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
    [
     "src/components/contas-receber/ContaReceberFormFields.types.ts",
     2
    ],
    [
-    "src/components/nfe/NovaNFeForm.tsx",
-    2
+    "env.manifest.json",
+    1
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "src/components/reforma-tributaria/ResultadoTributos.tsx",
+    1
    ],
    [
-    "src/components/nfe/SefazStatusPanel.tsx",
-    2
+    "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/previsao-carga.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/previsao-carga_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/prever-carga-tributaria/index.ts",
+    1
    ],
    [
     "docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md",
@@ -312463,27 +313148,7 @@
     1
    ],
    [
-    "docs/FUNCIONALIDADES_SISTEMA.md",
-    1
-   ],
-   [
-    "docs/GAPS_ENTERPRISE.md",
-    1
-   ],
-   [
-    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-    1
-   ],
-   [
-    "src/lib/reforma-tributaria/__tests__/totalizar.test.ts",
-    1
-   ],
-   [
-    "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-    1
-   ],
-   [
-    "docs/receitafederal/VERSOES_RFB.md",
+    "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
     1
    ]
   ]

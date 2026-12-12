@@ -106,6 +106,8 @@
     "useMutation",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useQuery",
     "useQueryClient",
@@ -204,6 +206,8 @@
     "useMetasFinanceiras",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useRamosAtividade",
     "useRecomendacoesIA",
@@ -259,6 +263,7 @@
     "solicitacoes_aprovacao",
     "ufs",
     "user_empresas",
+    "user_preferences",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
@@ -291,7 +296,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 166
   },
   {
    "protegida": false,
@@ -4391,7 +4396,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 193
+   "arquivos_puxados": 195
   },
   {
    "protegida": true,
@@ -4452,6 +4457,7 @@
     "useOnboardingProgress",
     "useOpenFinance",
     "usePasskeys",
+    "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema",
     "usePrefetchCriticalData",
     "useProcessarFila",
@@ -4527,6 +4533,7 @@
     "useOnboardingProgress",
     "useOpenFinance",
     "usePasskeys",
+    "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema",
     "usePrefetchCriticalData",
     "useProcessarFila",
@@ -4618,7 +4625,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -5246,7 +5253,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -5793,7 +5800,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 206
+   "arquivos_puxados": 207
   },
   {
    "protegida": true,
@@ -6012,6 +6019,8 @@
     "useMutation",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useQuery",
     "useQueryClient",
@@ -6110,6 +6119,8 @@
     "useMetasFinanceiras",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useRamosAtividade",
     "useRecomendacoesIA",
@@ -6165,6 +6176,7 @@
     "solicitacoes_aprovacao",
     "ufs",
     "user_empresas",
+    "user_preferences",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
@@ -6197,7 +6209,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -7219,7 +7231,7 @@
     "operacional",
     "progressbar"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -7254,6 +7266,8 @@
     "useMotionValue",
     "useMutation",
     "usePlanosAcao",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "useQuery",
     "useQueryClient",
     "useRecomendacoesIA",
@@ -7276,6 +7290,8 @@
     "useKPIsOperacionais",
     "useMetasFinanceiras",
     "usePlanosAcao",
+    "usePreferenciaAlertasFluxoCaixa",
+    "usePreferenciasSistema",
     "useRecomendacoesIA",
     "useUpdateMeta",
     "useUpdatePlanoAcao"
@@ -7289,7 +7305,8 @@
     "kpis_operacionais",
     "metas_financeiras",
     "planos_acao",
-    "recomendacoes_metas_ia"
+    "recomendacoes_metas_ia",
+    "user_preferences"
    ],
    "rpcs": [],
    "edges": [
@@ -7303,7 +7320,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -8159,6 +8176,7 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useEntregasObrigacoes",
     "useExcluirEmpresa",
     "useFechamentoTributario",
     "useIRPJCSLL",
@@ -8179,6 +8197,7 @@
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
+    "useRegistrarEntregaObrigacao",
     "useRetencoesFonte",
     "useSplitPayment",
     "useSpring",
@@ -8205,6 +8224,7 @@
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useEntregasObrigacoes",
     "useExcluirEmpresa",
     "useFechamentoTributario",
     "useIRPJCSLL",
@@ -8218,6 +8238,7 @@
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
+    "useRegistrarEntregaObrigacao",
     "useRetencoesFonte",
     "useSplitPayment",
     "useTemVinculoAtivo",
@@ -8238,6 +8259,7 @@
     "creditos_tributarios",
     "darfs",
     "empresas",
+    "entregas_obrigacoes",
     "faixas_simples_nacional",
     "fechamentos_tributarios",
     "frontend_error_logs",
@@ -8278,10 +8300,11 @@
    "papeis": [
     "alert",
     "button",
+    "presentation",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 196
   },
   {
    "protegida": true,
@@ -8315,6 +8338,7 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useEntregasObrigacoes",
     "useExcluirEmpresa",
     "useFechamentoTributario",
     "useIRPJCSLL",
@@ -8335,6 +8359,7 @@
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
+    "useRegistrarEntregaObrigacao",
     "useRetencoesFonte",
     "useSplitPayment",
     "useSpring",
@@ -8361,6 +8386,7 @@
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useEntregasObrigacoes",
     "useExcluirEmpresa",
     "useFechamentoTributario",
     "useIRPJCSLL",
@@ -8374,6 +8400,7 @@
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
+    "useRegistrarEntregaObrigacao",
     "useRetencoesFonte",
     "useSplitPayment",
     "useTemVinculoAtivo",
@@ -8394,6 +8421,7 @@
     "creditos_tributarios",
     "darfs",
     "empresas",
+    "entregas_obrigacoes",
     "faixas_simples_nacional",
     "fechamentos_tributarios",
     "frontend_error_logs",
@@ -8434,10 +8462,11 @@
    "papeis": [
     "alert",
     "button",
+    "presentation",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 196
   },
   {
    "protegida": true,
@@ -11374,6 +11403,7 @@
     "useAplicarRegraCreditoElisao",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCatalogoEstrategiasElisao",
     "useContext",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
@@ -11397,6 +11427,7 @@
     "useAplicarRegraCreditoElisao",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCatalogoEstrategiasElisao",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEstrategiasElisaoCatalogoAdmin",
@@ -11445,7 +11476,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,

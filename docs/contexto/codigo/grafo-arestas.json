@@ -1121,6 +1121,7 @@
    "src/lib/formatters.ts"
   ],
   "src/components/api/DocumentacaoAPI.tsx": [
+   "src/components/api/endpoints-api.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2527,13 +2528,19 @@
    "src/hooks/useExtratoWebhooks.ts",
    "src/lib/formatters.ts"
   ],
+  "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/conciliacao/mapeamento-extrato.ts"
+  ],
   "src/components/conciliacao/ExtratoPreviewStep.tsx": [
+   "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/collapsible.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/tooltip.tsx",
@@ -2555,6 +2562,7 @@
    "src/components/ui/progress.tsx",
    "src/hooks/useUserEmpresas.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/conciliacao/mapeamento-extrato.ts",
    "src/lib/formatters.ts",
    "src/lib/import-checkpoint.ts",
    "src/lib/magic-bytes.ts",
@@ -3710,7 +3718,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useFinancialData.ts",
-   "src/integrations/supabase/client.ts",
+   "src/lib/conciliacao/mapeamento-extrato.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -4130,7 +4138,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/open-external.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/zappWeb.ts"
   ],
   "src/components/contas-receber/RegistrarRecebimentoDialog.tsx": [
    "src/components/contas-receber/CalculadoraJurosMulta.tsx",
@@ -4338,6 +4347,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useAlertasPreditivos.ts",
+   "src/hooks/usePreferenciasSistema.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -5109,7 +5119,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/separator.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx": [
    "src/components/ui/dialog.tsx",
@@ -5138,6 +5149,7 @@
   ],
   "src/components/layout/Header.tsx": [
    "src/components/empresa/EmpresaScopeBar.tsx",
+   "src/components/layout/EmpresaSwitcher.tsx",
    "src/components/layout/KeyboardShortcutsDialog.tsx",
    "src/components/theme/ThemeContext.ts",
    "src/components/ui/button.tsx",
@@ -6032,15 +6044,25 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx": [
-   "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
-   "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx": [
+   "src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/tributario/obrigacoes/index.ts"
+  ],
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx": [
+   "src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts",
+   "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/components/ui/table.tsx"
+   "src/components/ui/table.tsx",
+   "src/contexts/useEmpresaScope.ts",
+   "src/hooks/useEntregasObrigacoes.ts",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/obrigacoes/index.ts"
   ],
   "src/components/reforma-tributaria/OperacoesLista.tsx": [
    "src/components/ui/badge.tsx",
@@ -6145,6 +6167,7 @@
    "src/components/reforma-tributaria/simulador/SimuladorChartsGrid.tsx",
    "src/components/reforma-tributaria/simulador/SimuladorInputForm.tsx",
    "src/components/reforma-tributaria/simulador/SimuladorResultadoCard.tsx",
+   "src/config/reforma-tributaria.ts",
    "src/hooks/useReformaTributaria.ts",
    "src/types/reforma-tributaria.ts"
   ],
@@ -9193,6 +9216,10 @@
    "src/lib/formatters.ts",
    "src/lib/ofx-parser.ts"
   ],
+  "src/lib/conciliacao/mapeamento-extrato.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/lib/conciliacao/sessoes.ts": [
    "src/lib/formatters.ts"
   ],
@@ -9381,6 +9408,7 @@
   ],
   "src/lib/reforma-tributaria/calcular-tributos.ts": [
    "src/lib/reforma-tributaria/arredondamento.ts",
+   "src/lib/reforma-tributaria/cronograma-oficial.ts",
    "src/lib/reforma-tributaria/regras.ts",
    "src/lib/reforma-tributaria/types.ts",
    "src/types/reforma-tributaria.ts"
@@ -9398,6 +9426,7 @@
    "src/types/reforma-tributaria.ts"
   ],
   "src/lib/reforma-tributaria/simulador.ts": [
+   "src/config/reforma-tributaria.ts",
    "src/lib/reforma-tributaria/regras.ts",
    "src/lib/reforma-tributaria/types.ts",
    "src/types/reforma-tributaria.ts"
@@ -10081,6 +10110,9 @@
   ],
   "src/lib/validators.ts": [
    "src/lib/brazilian-validators.ts"
+  ],
+  "src/lib/zappWeb.ts": [
+   "src/config/env.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",
@@ -10980,6 +11012,7 @@
   "src/pages/Integracoes.tsx": [
    "src/components/admin/WebhookSimulator.tsx",
    "src/components/api/DocumentacaoAPI.tsx",
+   "src/components/api/endpoints-api.ts",
    "src/components/integracoes/BitrixConexaoStatus.tsx",
    "src/components/integracoes/BitrixEstagiosPanel.tsx",
    "src/components/integracoes/BitrixWebhookPanel.tsx",
@@ -12590,9 +12623,11 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useCatalogoEstrategiasElisao.ts",
    "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
    "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
@@ -12931,6 +12966,9 @@
   ],
   "supabase/functions/_shared/obrigacoes/preferencias-digest.ts": [
    "supabase/functions/_shared/obrigacoes/digest.ts"
+  ],
+  "supabase/functions/_shared/previsao-carga.ts": [
+   "supabase/functions/_shared/carga-tributaria.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -13446,7 +13484,8 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts"
+   "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/executar-analise-preditiva/payload.ts"
   ],
   "supabase/functions/executar-fechamento-tributario/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
@@ -13547,6 +13586,7 @@
   "supabase/functions/gerar-dre-tributaria/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dre-tributaria.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/zod.ts"
@@ -13666,7 +13706,8 @@
   "supabase/functions/health/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts"
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/health/realtime-probe.ts"
   ],
   "supabase/functions/insights-relatorio/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
@@ -13741,6 +13782,7 @@
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/webhook-idempotency.ts",
    "supabase/functions/_shared/webhook-pipeline.ts",
+   "supabase/functions/n8n-callback/create-task.ts",
    "supabase/functions/n8n-callback/schema.ts"
   ],
   "supabase/functions/n8n-callback/schema.ts": [
@@ -13829,6 +13871,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/previsao-carga.ts",
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/processar-fila-cobrancas/index.ts": [
@@ -13963,7 +14006,8 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/send-push-notification/webpush.ts"
   ],
   "supabase/functions/simular-presumido/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

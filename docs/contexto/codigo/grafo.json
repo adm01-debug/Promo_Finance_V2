@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2358,
- "arestas": 10364,
+ "nos": 2370,
+ "arestas": 10398,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 609
+   "importado_por": 610
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 540
+   "importado_por": 542
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,11 +18,11 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 400
+   "importado_por": 401
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 377
+   "importado_por": 378
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -109,12 +109,12 @@
    "importado_por": 73
   },
   {
-   "arquivo": "supabase/functions/_shared/erros.ts",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 61
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 60
+   "arquivo": "supabase/functions/_shared/erros.ts",
+   "importado_por": 61
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
@@ -157,12 +157,12 @@
    "importado_por": 35
   },
   {
-   "arquivo": "src/lib/tributario/types.ts",
+   "arquivo": "src/contexts/useEmpresaScope.ts",
    "importado_por": 34
   },
   {
-   "arquivo": "src/contexts/useEmpresaScope.ts",
-   "importado_por": 33
+   "arquivo": "src/lib/tributario/types.ts",
+   "importado_por": 34
   }
  ],
  "ciclos": {
@@ -230,11 +230,12 @@
   "public/sw.js",
   "src/components/auth/PermissionGate.hoc.tsx",
   "src/components/contabilidade/sped-ecd-atoms.tsx",
-  "src/components/layout/EmpresaSwitcher.tsx",
   "src/components/layout/page-transition.constants.ts",
   "src/components/nfe/SefazStatusPanel.tsx",
   "src/components/quick-create/QuickCreateModal.hooks.tsx",
   "src/components/reforma-tributaria/KPIComparativo.tsx",
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
   "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
   "src/components/tributario/calculadora/schemas.ts",
   "src/components/ui/action-button.hooks.ts",
@@ -340,24 +341,24 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/reforma-tributaria",
+   "depende_de": 11,
+   "importado_por": 3
+  },
+  {
+   "modulo": "contexts",
+   "depende_de": 2,
+   "importado_por": 12
+  },
+  {
    "modulo": "components/conciliacao",
    "depende_de": 9,
    "importado_por": 4
   },
   {
-   "modulo": "components/reforma-tributaria",
-   "depende_de": 10,
-   "importado_por": 3
-  },
-  {
    "modulo": "config",
    "depende_de": 0,
    "importado_por": 13
-  },
-  {
-   "modulo": "contexts",
-   "depende_de": 2,
-   "importado_por": 11
   },
   {
    "modulo": "pages/tributario",

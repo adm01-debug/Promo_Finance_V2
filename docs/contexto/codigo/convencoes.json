@@ -6,7 +6,7 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (862)",
+   "src/components (864)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
@@ -16,13 +16,13 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (330)",
+   "src/lib (332)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (629)",
-   "outro (144)",
+   "co-localizado (__tests__) (638)",
+   "outro (150)",
    "co-localizado (*.test) (105)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1091)"
+  ".tsx (1093)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -56,13 +56,13 @@
   }
  },
  "commits": {
-  "convencao": "conventional commits (observado)",
+  "convencao": "livre",
   "exemplos": [
+   "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300",
+   "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300",
    "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
-   "chore: aplica prettier em ContaReceberFormFields.types.ts",
-   "docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)",
-   "feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto",
-   "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)"
+   "chore: registra VAPID_SUBJECT no env.manifest.json",
+   "chore: aplica prettier em ContaReceberFormFields.types.ts"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

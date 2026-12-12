@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f8bdd3a40` · branch `main` · 2026-12-12 13:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8d4267c9c` · branch `main` · 2026-12-12 14:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `vendedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `verificacoes_conformidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +356 linhas — lista completa em `context.json` | | | |
+| … +362 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -372,10 +372,7 @@
 | status | valor `gap` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/pdf-generator/benchmarking.ts`<br>`compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | status | valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | status | valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
-| status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Integracoes.tsx` |
-| status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx`<br>`escreve:supabase/functions/health/index.ts` |
-| status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx` |
-| status | valor `outage` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx`<br>`compara:supabase/functions/health/index.ts` |
+| status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Integracoes.tsx`<br>`escreve:src/pages/Integracoes.tsx` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | status | valor `BANK_PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | status | valor `OPEN` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/resilience.ts` |

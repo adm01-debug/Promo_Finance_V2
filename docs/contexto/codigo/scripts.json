@@ -163,7 +163,7 @@
   {
    "arquivo": "scripts/ci/audit-env.ts",
    "descricao": "* scripts/ci/audit-env.ts",
-   "linhas": 342,
+   "linhas": 426,
    "env": [
     "GITHUB_REPO",
     "GITHUB_TOKEN",

@@ -2,20 +2,40 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f8bdd3a401da771889f058ba9253bc136320460",
+  "commit": "d8d4267c9c9b018d7295875d6ea4f66abcd6a860",
   "branch": "main",
-  "data_commit": "2026-12-12T10:10:42-03:00",
+  "data_commit": "2026-12-12T10:56:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d8d4267",
+    "data": "2026-12-12",
+    "assunto": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300"
+   },
+   {
+    "sha": "34c14f0",
+    "data": "2026-12-12",
+    "assunto": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300"
+   },
    {
     "sha": "6f8bdd3",
     "data": "2026-12-12",
     "assunto": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905"
    },
    {
+    "sha": "6103a25",
+    "data": "2026-12-12",
+    "assunto": "chore: registra VAPID_SUBJECT no env.manifest.json"
+   },
+   {
     "sha": "5701fcb",
     "data": "2026-12-12",
     "assunto": "chore: aplica prettier em ContaReceberFormFields.types.ts"
+   },
+   {
+    "sha": "ab95e83",
+    "data": "2026-12-12",
+    "assunto": "chore: aplica prettier em 5 arquivos das PRs integradas"
    },
    {
     "sha": "2a37c79",
@@ -28,112 +48,92 @@
     "assunto": "feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto"
    },
    {
-    "sha": "b2df08c",
+    "sha": "b3bfe92",
     "data": "2026-12-12",
-    "assunto": "docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)"
+    "assunto": "merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940"
    },
    {
-    "sha": "c26ccec",
+    "sha": "b86cf2f",
     "data": "2026-12-12",
-    "assunto": "feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)"
+    "assunto": "teste corrigido da #960"
    },
    {
-    "sha": "d982a37",
+    "sha": "37f4458",
     "data": "2026-12-12",
-    "assunto": "chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)"
+    "assunto": "Merge remote-tracking branch 'origin/claude/docs-orfaos-classificados-261215-2030' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "b7c0887",
+    "sha": "9f1fec7",
     "data": "2026-12-12",
-    "assunto": "chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)"
+    "assunto": "Merge remote-tracking branch 'origin/claude/feat-liga-troca-empresa-header-261215-2000' into claude/valida-lote-261215-2"
    },
    {
-    "sha": "cbd7a95",
-    "data": "2026-12-11",
-    "assunto": "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)"
+    "sha": "55861ad",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/feat-catalogo-cobertura-motor-261215-1900' into claude/valida-lote-261215-23"
    },
    {
-    "sha": "ca8b135",
-    "data": "2026-12-11",
-    "assunto": "feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)"
+    "sha": "b13ccad",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-whatsapp-config-honesta-fmt-261215-1830' into claude/valida-lote-261215-"
    },
    {
-    "sha": "46e1500",
-    "data": "2026-12-11",
-    "assunto": "chore(db): regenera tipos Supabase após drift de schema (#907)"
+    "sha": "61bdb3b",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-ui-rotulos-sem-motor-261212-0508' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "6f4db57",
-    "data": "2026-12-11",
-    "assunto": "chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)"
+    "sha": "7368b04",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/docs-anon-definer-attestation-261212-0455' into claude/valida-lote-261215-23"
    },
    {
-    "sha": "c08d050",
-    "data": "2026-12-11",
-    "assunto": "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)"
+    "sha": "b1fd5f9",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-mapeamento-extrato-persistido-261212-0444' into claude/valida-lote-26121"
    },
    {
-    "sha": "f7bcee3",
-    "data": "2026-12-11",
-    "assunto": "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)"
+    "sha": "d4f3451",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/chore-auditoria-fechamento-261215-1530' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "aea7bc0",
-    "data": "2026-12-11",
-    "assunto": "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)"
+    "sha": "75b2519",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/docs-pwa-real-261215-1400' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "b535934",
-    "data": "2026-12-11",
-    "assunto": "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)"
+    "sha": "b70b15a",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-tamanhos-widget-distintos-261215-1320' into claude/valida-lote-261215-23"
    },
    {
-    "sha": "ab8f0f0",
-    "data": "2026-12-11",
-    "assunto": "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)"
+    "sha": "0b50e52",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-matriz-conformance-desatualizada-261215-1245' into claude/valida-lote-26"
    },
    {
-    "sha": "c5179bf",
-    "data": "2026-12-11",
-    "assunto": "fix(eventos): publicação sem destino deixa de ser silenciosa no Finance (#901)"
+    "sha": "4169f81",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-n8n-docs-contrato-261215-1145' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "fc30441",
-    "data": "2026-12-11",
-    "assunto": "fix(db): renumera migration colidida 20261214180000 -> 20261214180100 (#902)"
+    "sha": "adc4150",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-ia-segredo-ausente-503-261215-1100' into claude/valida-lote-261215-2300"
    },
    {
-    "sha": "e9e1174",
-    "data": "2026-12-11",
-    "assunto": "fix(testes): pgTAP do pagamento.solicitado passa a usar o ids que o Supply manda (#899)"
+    "sha": "3b1f387",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-statuspage-dados-ficticios-261215-1030' into claude/valida-lote-261215-2"
    },
    {
-    "sha": "97491bc",
-    "data": "2026-12-10",
-    "assunto": "fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)"
-   },
-   {
-    "sha": "f4ab947",
-    "data": "2026-12-10",
-    "assunto": "fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)"
-   },
-   {
-    "sha": "c47c4ec",
-    "data": "2026-12-10",
-    "assunto": "chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)"
-   },
-   {
-    "sha": "11b870f",
-    "data": "2026-12-10",
-    "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#892)"
-   },
-   {
-    "sha": "34ecd6b",
-    "data": "2026-12-10",
-    "assunto": "fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)"
+    "sha": "a85d593",
+    "data": "2026-12-12",
+    "assunto": "Merge remote-tracking branch 'origin/claude/fix-health-realtime-e-service-role-261215-1000' into claude/valida-lote-2612"
    }
   ],
-  "arquivos_mudados_7d": 1065,
+  "arquivos_mudados_7d": 1128,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,18 +141,18 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 196
+    "mudancas": 201
    },
    {
     "pasta": "src/components/contabilidade",
     "mudancas": 185
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 178
+    "pasta": "src/pages/tributario",
+    "mudancas": 180
    },
    {
-    "pasta": "src/pages/tributario",
+    "pasta": "src/components/admin",
     "mudancas": 178
    },
    {
@@ -165,23 +165,27 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 134
+    "mudancas": 138
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 122
+    "mudancas": 124
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 103
+    "mudancas": 110
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 92
+    "mudancas": 94
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 76
+    "mudancas": 77
+   },
+   {
+    "pasta": "src/components/conciliacao",
+    "mudancas": 64
    },
    {
     "pasta": "src/components/nfe",
@@ -190,10 +194,6 @@
    {
     "pasta": "src/pages/admin",
     "mudancas": 56
-   },
-   {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 55
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -214,16 +214,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "env.manifest.json",
     "mudancas": 12
    },
    {
-    "arquivo": "env.manifest.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 10
+    "arquivo": "package.json",
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
@@ -246,6 +242,14 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -254,15 +258,23 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 7
    },
    {
@@ -282,60 +294,56 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/auth/ProtectedRoute.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useAcordosParcelamento.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "deno.lock",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 228
+    "commits": 309
    },
    {
     "autor": "Claude",
     "commits": 70
    },
    {
+    "autor": "Copilot",
+    "commits": 65
+   },
+   {
+    "autor": "Copilot App",
+    "commits": 6
+   },
+   {
     "autor": "dependabot[bot]",
     "commits": 4
    },
    {
-    "autor": "Copilot App",
-    "commits": 1
+    "autor": "validacao",
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5066,
-  "arquivos_codigo": 3274,
-  "linhas_codigo": 568660,
+  "arquivos_total": 5094,
+  "arquivos_codigo": 3301,
+  "linhas_codigo": 571218,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1091,
+  "componentes": 1093,
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
   "migrations": 1231,
   "cron_jobs": 37,
-  "testes": 933,
+  "testes": 948,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 247
+  "docs_md": 248
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -560,7 +568,7 @@
   },
   "scripts/ci": {
    "arquivos": 30,
-   "linhas": 8109
+   "linhas": 8228
   },
   "scripts/data": {
    "arquivos": 3,
@@ -699,12 +707,12 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1226,
-   "linhas": 202953
+   "arquivos": 1235,
+   "linhas": 203667
   },
   "src/config": {
    "arquivos": 3,
-   "linhas": 182
+   "linhas": 188
   },
   "src/contexts": {
    "arquivos": 5,
@@ -712,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 469,
-   "linhas": 67872
+   "linhas": 67903
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -723,16 +731,16 @@
    "linhas": 22317
   },
   "src/lib": {
-   "arquivos": 585,
-   "linhas": 82279
+   "arquivos": 590,
+   "linhas": 82651
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 323,
-   "linhas": 53594
+   "arquivos": 324,
+   "linhas": 53754
   },
   "src/routes": {
    "arquivos": 19,
@@ -747,8 +755,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 384,
-   "linhas": 74512
+   "arquivos": 396,
+   "linhas": 75668
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -987,8 +995,7 @@
   ],
   "tabelas_sem_rls": [],
   "tabelas_usadas_sem_definicao": [
-   "companies",
-   "relatorios_tributarios"
+   "companies"
   ],
   "tabelas_com_drift_migration_vs_types": [
    "acessos_suspeitos",
@@ -1154,7 +1161,6 @@
   ],
   "componentes_orfaos": [
    "src/components/contabilidade/sped-ecd-atoms.tsx",
-   "src/components/layout/EmpresaSwitcher.tsx",
    "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",
    "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",

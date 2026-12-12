@@ -643,7 +643,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
@@ -653,6 +653,7 @@
     "src/components/empresa/EmpresaScopeBar.tsx",
     "src/components/layout/sidebar/RecentAndFavorites.tsx",
     "src/components/navigation/ContextualBreadcrumbs.tsx",
+    "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
     "src/contexts/EmpresaScopeContext.tsx",
     "src/hooks/financial/useClientesFornecedores.ts",
     "src/hooks/useAlertas.ts",
@@ -2777,9 +2778,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx"
+    "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -4142,7 +4144,7 @@
    "hooks_exportados": [
     "useDRETributaria"
    ],
-   "linhas": 46,
+   "linhas": 53,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4235,8 +4237,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
    "coberto_por_testes": 0
@@ -6486,9 +6489,10 @@
   {
    "arquivo": "src/hooks/usePreferenciasSistema.ts",
    "hooks_exportados": [
+    "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema"
    ],
-   "linhas": 183,
+   "linhas": 199,
    "dominio": "hooks",
    "tabelas": [
     "user_preferences"
@@ -6503,8 +6507,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/dashboard/AlertasPreditivosPanel.tsx",
     "src/pages/Configuracoes.tsx"
    ],
    "coberto_por_testes": 1
@@ -6606,7 +6611,7 @@
    "hooks_exportados": [
     "usePrevisaoTributaria"
    ],
-   "linhas": 67,
+   "linhas": 75,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f8bdd3a401da771889f058ba9253bc136320460` (2026-12-12T10:10:42-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8d4267c9c9b018d7295875d6ea4f66abcd6a860` (2026-12-12T10:56:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3130), SQL (1324), Markdown (247), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1324), Markdown (248), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5066 |
-| arquivos_codigo | 3274 |
-| linhas_codigo | 568660 |
+| arquivos_total | 5094 |
+| arquivos_codigo | 3301 |
+| linhas_codigo | 571218 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 142 |
-| componentes | 1091 |
+| componentes | 1093 |
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
 | migrations | 1231 |
 | cron_jobs | 37 |
-| testes | 933 |
+| testes | 948 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 247 |
+| docs_md | 248 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (862), src/pages (222), src/hooks (3)
+- componentes: src/components (864), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
-- servicos_logica: src/lib (330), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (629), outro (144), co-localizado (*.test) (105)
+- servicos_logica: src/lib (332), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (638), outro (150), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -82,13 +82,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/clientes | 0 | 0 | 7 | 38 | 2 | 19 |
 | components/cobranca | 0 | 0 | 24 | 46 | 3 | 26 |
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
-| components/conciliacao | 0 | 0 | 32 | 49 | 3 | 33 |
+| components/conciliacao | 0 | 0 | 33 | 49 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 3 | 15 |
 | components/contabilidade | 0 | 0 | 108 | 55 | 5 | 33 |
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 19 | 47 | 4 | 25 |
 | components/contas-receber | 0 | 0 | 40 | 46 | 4 | 30 |
-| components/dashboard | 0 | 0 | 26 | 95 | 9 | 44 |
+| components/dashboard | 0 | 0 | 26 | 97 | 9 | 45 |
 | components/demonstrativos | 0 | 0 | 9 | 27 | 1 | 17 |
 | components/empresas | 0 | 0 | 9 | 25 | 0 | 14 |
 | components/expert | 0 | 0 | 7 | 13 | 2 | 13 |
@@ -99,17 +99,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/layout | 0 | 0 | 29 | 36 | 1 | 14 |
 | components/navigation | 0 | 0 | 6 | 8 | 0 | 4 |
 | components/nfe | 0 | 0 | 33 | 31 | 4 | 31 |
-| components/reforma-tributaria | 0 | 0 | 70 | 36 | 1 | 33 |
+| components/reforma-tributaria | 0 | 0 | 72 | 38 | 1 | 34 |
 | components/relatorios | 0 | 0 | 22 | 31 | 3 | 17 |
 | components/security | 0 | 0 | 11 | 17 | 2 | 13 |
 | components/shared | 0 | 0 | 16 | 4 | 0 | 6 |
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 291 | 573 | 65 | 229 |
+| hooks | 0 | 0 | 291 | 574 | 65 | 229 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 13 | 36 | 1 | 17 |
-| lib | 0 | 0 | 91 | 15 | 4 | 11 |
+| lib | 0 | 0 | 92 | 15 | 4 | 11 |
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 135 | 0 | 0 | 14 |
-| pages | 11 | 64 | 109 | 444 | 53 | 207 |
+| pages | 11 | 64 | 109 | 447 | 53 | 208 |
 | pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 116 | 21 | 70 |
-| routes | 0 | 0 | 17 | 597 | 77 | 252 |
+| routes | 0 | 0 | 17 | 599 | 77 | 252 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -342,7 +342,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `executar-analise-preditiva` (verify_jwt=false) — tabelas: alertas_preditivos, clientes, contas_bancarias, contas_pagar, contas_receber, empresas, historico_analises_preditivas, historico_score_saude, metas_financeiras, recomendacoes_metas_ia, transacoes_bancarias, user_empresas; chamada por 0 arquivo(s) do front
-- `executar-fechamento-tributario` — tabelas: apuracoes_tributarias, contas_bancarias, empresas, fechamentos_tributarios, regime_decision_cache, relatorios_tributarios, transacoes_bancarias, user_roles, verificacoes_conformidade; chamada por 1 arquivo(s) do front
+- `executar-fechamento-tributario` — tabelas: apuracoes_tributarias, contas_bancarias, darfs, empresas, fechamentos_tributarios, regime_decision_cache, sped_contabil_arquivos, transacoes_bancarias, user_roles, verificacoes_conformidade; chamada por 1 arquivo(s) do front
 - `executar-regua-cobranca` (verify_jwt=false) — tabelas: contas_receber, execucoes_regua_cobranca, regua_cobranca, templates_cobranca; chamada por 0 arquivo(s) do front, por SQL/cron
 - `executar-relatorios` (verify_jwt=false) — tabelas: contas_bancarias, contas_pagar, contas_receber, historico_relatorios, relatorios_agendados, user_empresas; chamada por 1 arquivo(s) do front
 - `expert-agent` (verify_jwt=false) — tabelas: -; chamada por 2 arquivo(s) do front
@@ -352,7 +352,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `gerar-alertas` (verify_jwt=false) — tabelas: alertas, contas_pagar, contas_receber, metas_financeiras; chamada por 0 arquivo(s) do front, por SQL/cron
 - `gerar-alertas-dispatcher` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `gerar-alertas-tributarios` (verify_jwt=false) — tabelas: alertas_tributarios, apuracoes_tributarias, benchmarks_setoriais, edge_function_logs, empresas, faturamento_mensal, folha_pagamento, movimentacoes, notas_fiscais; chamada por 0 arquivo(s) do front, por SQL/cron
-- `gerar-dre-tributaria` (verify_jwt=false) — tabelas: empresas, faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
+- `gerar-dre-tributaria` (verify_jwt=false) — tabelas: empresas, faturamento_mensal, user_empresas, vw_dre_mensal; chamada por 1 arquivo(s) do front
 - `gerar-heatmap-tributario` (verify_jwt=false) — tabelas: faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
 - `gerar-pacote-evidencias` — tabelas: evidencias_pacotes, user_empresas, user_roles; chamada por 2 arquivo(s) do front
 - `gerar-pdf-tributario` (verify_jwt=false) — tabelas: apuracoes_tributarias, empresas, user_empresas; chamada por 1 arquivo(s) do front
@@ -465,7 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, i18next, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, exemplo.com, api.supabase.com, x.supabase.co, api.asaas.com, app.test, bwwbeyolnnzppeuhgkcd.supabase.co, exemplo.test, wa.me, x.test, idp.acme
+- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, api.supabase.com, exemplo.com, x.supabase.co, bwwbeyolnnzppeuhgkcd.supabase.co, api.asaas.com, app.test, exemplo.test, wa.me, x.test, idp.acme
 - webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZENVIA_TOKEN
 
@@ -482,10 +482,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_orfas: 10 — ex.: calcular-slo-metrics-diario, calculo-iva, gerar-snapshots-conformidade
 - edges_chamadas_sem_pasta: 1 — ex.: receive-credit-decision
 - tabelas_sem_rls: 0
-- tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
+- tabelas_usadas_sem_definicao: 1 — ex.: companies
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
-- componentes_orfaos: 26 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/layout/EmpresaSwitcher.tsx, src/components/nfe/SefazStatusPanel.tsx
+- componentes_orfaos: 25 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/nfe/SefazStatusPanel.tsx, src/components/reforma-tributaria/KPIComparativo.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, MODE, NODE_ENV
@@ -500,17 +500,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (24)
 - scripts/integrity/baseline/expected-policies.json (17)
 - bun.lock (13)
+- env.manifest.json (12)
 - package.json (12)
-- env.manifest.json (10)
-- supabase/config.toml (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - supabase/functions/asaas-webhook/index.ts (10)
 - .github/workflows/ci.yml (9)
 - src/pages/AdminTelemetria.tsx (9)
+- supabase/config.toml (9)
+- supabase/functions/n8n-callback/index.ts (9)
 - src/App.tsx (8)
 - src/integrations/supabase/types.ts (8)
-- supabase/functions/n8n-callback/index.ts (8)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -617,7 +617,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ARCHITECTURE.md` — Arquitetura — Promo Finance (101 linhas)
 - `docs/ARCHITECTURE_GRAPH.md` — Grafo de Arquitetura — Promo Finance V2 (387 linhas)
 - `docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md` — Auditoria financeiro-funcional — evidências de 10/09/2026 (156 linhas)
-- `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` — Auditoria exaustiva — Planejado × Executado (Promo Finance V2) (1365 linhas)
+- `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` — Auditoria exaustiva — Planejado × Executado (Promo Finance V2) (1382 linhas)
 - `docs/AUDITORIA_SINCRONIA_2026-09-17.md` — Auditoria de Sincronia — Local ↔ GitHub ↔ Banco (2026-09-17) (79 linhas)
 - `docs/AUDITORIA_TECNICA_EXAUSTIVA_2026-09-02_R2_LIVE.md` — Auditoria Técnica Exaustiva R2 (validação live) — Promo Finance V2 (323 linhas)
 - `docs/AUDITORIA_UX_NAVEGACAO.md` — Auditoria de UX e Navegabilidade — Promo_Finance_V2 (794 linhas)
@@ -629,7 +629,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DEPLOYMENT.md` — Deployment Guide (60 linhas)
 - `docs/DIAGRAMA_ER.md` — Diagrama ER — núcleo financeiro (155 linhas)
 - `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (120 linhas)
-- `docs/FUNCIONALIDADES_SEM_UI.md` — 🔍 Funcionalidades sem UI completa — Promo Finance (189 linhas)
+- `docs/FUNCIONALIDADES_SEM_UI.md` — 🔍 Funcionalidades sem UI completa — Promo Finance (208 linhas)
 - `docs/FUNCIONALIDADES_SISTEMA.md` — 📋 Funcionalidades do Sistema — Promo Finance (359 linhas)
 - `docs/GAPS_ENTERPRISE.md` — 🌐 Análise de Gaps Enterprise — Promo Finance (325 linhas)
 - `docs/GETTING-STARTED.md` — Getting Started - Promo Finance (45 linhas)
@@ -643,7 +643,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (199 linhas)
 - `docs/MODULARIZATION_REPORT.md` — Relatório de Modularização (>400 linhas) (41 linhas)
 - `docs/N8N_WORKFLOWS.md` — Integração n8n — Triagem, Tarefas e Roteamento por Score (59 linhas)
-- `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (315 linhas)
+- `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (279 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
 - `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1410 linhas)
@@ -661,33 +661,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (234 linhas)
 - `docs/SCENARIOS.md` — Scenario Harness (102 linhas)
 - `docs/SECURITY.md` — Segurança (57 linhas)
-- `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (233 linhas)
+- `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (257 linhas)
 - `docs/STAGING_MIGRATION.md` — Runbook — Migração para Staging (137 linhas)
 - `docs/TESTING.md` — Guia de Testes (67 linhas)
 - `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (182 linhas)
 - `docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md` — Validação de segurança dos gateways — 2026-08-27 (49 linhas)
-- `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (129 linhas)
-- `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
+- `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
+- `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (918 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/auditoria (8), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `d8d4267` Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300
+- 2026-12-12 `34c14f0` Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300
 - 2026-12-12 `6f8bdd3` Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905
+- 2026-12-12 `6103a25` chore: registra VAPID_SUBJECT no env.manifest.json
 - 2026-12-12 `5701fcb` chore: aplica prettier em ContaReceberFormFields.types.ts
+- 2026-12-12 `ab95e83` chore: aplica prettier em 5 arquivos das PRs integradas
 - 2026-12-12 `2a37c79` docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)
 - 2026-12-12 `76055fc` feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto
-- 2026-12-12 `b2df08c` docs(ia): EXPERT Agent tem 15 acoes textuais, nao 15 tools (#950)
-- 2026-12-12 `c26ccec` feat(nfe): total de tributos soma item a item com split IBS UF/Municipio (#913)
-- 2026-12-12 `d982a37` chore(receitafederal): revisa o impacto da 1.7.3 (DB V0074) e atualiza as versoes RFB (#921)
-- 2026-12-12 `b7c0887` chore(docs): marca nos planos 2026-11-22 o que ja esta na main (#915)
-- 2026-12-11 `cbd7a95` feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)
-- 2026-12-11 `ca8b135` feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)
-- 2026-12-11 `46e1500` chore(db): regenera tipos Supabase após drift de schema (#907)
-- 2026-12-11 `6f4db57` chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)
-- 2026-12-11 `c08d050` infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)
-- 2026-12-11 `f7bcee3` feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)
-- 2026-12-11 `aea7bc0` feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)
+- 2026-12-12 `b3bfe92` merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940
+- 2026-12-12 `b86cf2f` teste corrigido da #960
+- 2026-12-12 `37f4458` Merge remote-tracking branch 'origin/claude/docs-orfaos-classificados-261215-2030' into claude/valida-lote-261215-2300
+- 2026-12-12 `9f1fec7` Merge remote-tracking branch 'origin/claude/feat-liga-troca-empresa-header-261215-2000' into claude/valida-lote-261215-2
+- 2026-12-12 `55861ad` Merge remote-tracking branch 'origin/claude/feat-catalogo-cobertura-motor-261215-1900' into claude/valida-lote-261215-23
+- 2026-12-12 `b13ccad` Merge remote-tracking branch 'origin/claude/fix-whatsapp-config-honesta-fmt-261215-1830' into claude/valida-lote-261215-
+- 2026-12-12 `61bdb3b` Merge remote-tracking branch 'origin/claude/fix-ui-rotulos-sem-motor-261212-0508' into claude/valida-lote-261215-2300
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

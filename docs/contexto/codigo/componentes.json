@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1091,
- "orfaos": 26,
+ "total": 1093,
+ "orfaos": 25,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -1860,7 +1860,7 @@
     "BenchmarkingSetorial"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 340,
    "dominio": "components/analytics",
    "hooks_locais": [
     "useAuth"
@@ -1941,7 +1941,7 @@
     "DocumentacaoAPI"
    ],
    "export_default": null,
-   "linhas": 123,
+   "linhas": 115,
    "dominio": "components/api",
    "hooks_locais": [],
    "tabelas": [],
@@ -3839,7 +3839,7 @@
     "WhatsAppProativoPanel"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 370,
    "dominio": "components/cobranca",
    "hooks_locais": [],
    "tabelas": [],
@@ -4349,7 +4349,7 @@
     "ConfiguracaoConciliacaoPanel"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 362,
    "dominio": "components/conciliacao",
    "hooks_locais": [],
    "tabelas": [
@@ -4393,12 +4393,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/conciliacao/ExtratoLayoutCsvEditor.tsx",
+   "exports": [
+    "ExtratoLayoutCsvEditor"
+   ],
+   "export_default": null,
+   "linhas": 114,
+   "dominio": "components/conciliacao",
+   "hooks_locais": [],
+   "tabelas": [
+    "contas_bancarias"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/conciliacao/ExtratoPreviewStep.tsx",
    "exports": [
     "ExtratoPreviewStep"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 370,
    "dominio": "components/conciliacao",
    "hooks_locais": [
     "useAuth"
@@ -4516,7 +4532,7 @@
     "ImportarExtratoDialog"
    ],
    "export_default": null,
-   "linhas": 452,
+   "linhas": 451,
    "dominio": "components/conciliacao",
    "hooks_locais": [
     "useUnsavedChangesGuard"
@@ -6087,12 +6103,10 @@
     "ContaBancariaCard"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "components/contas-bancarias",
    "hooks_locais": [],
-   "tabelas": [
-    "contas_bancarias"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6714,10 +6728,12 @@
     "EnviarCobrancaDialog"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 228,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "clientes"
+   ],
    "edges": [
     "enviar-sms-cobranca"
    ],
@@ -7092,10 +7108,11 @@
     "AlertasPreditivosPanel"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 255,
    "dominio": "components/dashboard",
    "hooks_locais": [
-    "useAlertasPreditivos"
+    "useAlertasPreditivos",
+    "usePreferenciaAlertasFluxoCaixa"
    ],
    "tabelas": [],
    "edges": [],
@@ -7138,7 +7155,7 @@
     "DashboardExecutivo"
    ],
    "export_default": null,
-   "linhas": 379,
+   "linhas": 384,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -8696,7 +8713,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 153,
    "dominio": "components/integracoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -8719,8 +8736,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/layout/Header.tsx",
@@ -8728,7 +8745,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 329,
+   "linhas": 330,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertas",
@@ -10259,14 +10276,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
+   "exports": [
+    "EsferaBadge",
+    "ObrigacoesStatusCards",
+    "ResumoObrigacoes",
+    "StatusObrigacaoBadge"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/reforma-tributaria",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
    "exports": [
     "ObrigacoesAcessorias"
    ],
    "export_default": "ObrigacoesAcessorias",
-   "linhas": 379,
+   "linhas": 338,
    "dominio": "components/reforma-tributaria",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useEmpresaScope",
+    "useEntregasObrigacoes",
+    "useRegistrarEntregaObrigacao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -10464,7 +10502,7 @@
     "ResultadoTributos"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 293,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [],
    "tabelas": [],
@@ -10579,7 +10617,7 @@
     "SimuladorCenariosTributarios"
    ],
    "export_default": "SimuladorCenariosTributarios",
-   "linhas": 173,
+   "linhas": 176,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useReformaTributaria"
@@ -11893,7 +11931,7 @@
     "DRETributariaPanel"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 190,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useDRETributaria"
@@ -12001,7 +12039,7 @@
     "PrevisaoTributariaIA"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 162,
    "dominio": "components/tributario",
    "hooks_locais": [
     "usePrevisaoTributaria"
@@ -12575,7 +12613,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -12662,7 +12700,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 607,
+   "usado_por": 608,
    "orfao": false
   },
   {
@@ -12703,7 +12741,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 539,
+   "usado_por": 541,
    "orfao": false
   },
   {
@@ -15838,7 +15876,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 311,
+   "linhas": 351,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"
@@ -16195,7 +16233,7 @@
     "StatusPage"
    ],
    "export_default": "StatusPage",
-   "linhas": 202,
+   "linhas": 208,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -17038,7 +17076,7 @@
     "CatalogoEstrategiasTab"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 242,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAuth",
