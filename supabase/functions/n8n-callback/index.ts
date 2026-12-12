@@ -18,6 +18,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { schema } from './schema.ts';
+import { montarTaskRow } from './create-task.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
 import { problem } from '../_shared/http-errors.ts';
 import {
@@ -272,13 +273,10 @@ async function executeAction(admin: AdminCallback, body: CallbackBody): Promise<
 
   switch (body.action) {
     case 'create_task':
-      return await insertSingle(admin, 'bitrix24_activities', {
-        activity_type: 'task',
-        subject: asString(payload.subject) ?? asString(payload.title) ?? 'Task via n8n',
-        order_id: asString(payload.order_id),
-        // Etapa 210: o schema exige inteiro em create_task; o banco recusava null.
-        deal_id: payload.deal_id as number,
-      });
+      // Etapa 210: activity_id e deal_id são NOT NULL em bitrix24_activities; a
+      // linha é validada antes do insert para o fluxo receber um erro claro em
+      // vez de um NOT NULL violation no banco.
+      return await insertSingle(admin, 'bitrix24_activities', montarTaskRow(payload));
     case 'create_alert': {
       const severity = (asString(payload.severity) ?? 'warning').toLowerCase();
       if (!ALLOWED_ALERT_SEVERITY.has(severity)) {
