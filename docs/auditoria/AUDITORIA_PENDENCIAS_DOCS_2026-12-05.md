@@ -712,3 +712,71 @@ Não reconferidos item a item:
 - O MCP de produção funciona em modo leitura e recusa query que termina em ";".
 
 Fonte: consultas dos verificadores nesta execução; não vieram de memória salva.
+---
+
+## Fechamento de 2026-12-12 — os 73 itens e o resgate das PRs fechadas
+
+Esta seção registra o que foi **corrigido**, o que era **falso positivo** e a prova de que
+nenhuma PR fechada sem merge perdeu trabalho. Sem isso, o próximo agente refaz o mesmo
+diagnóstico.
+
+### Itens corrigidos por PR (código ou documentação)
+
+| Item | PR | O que mudou |
+| --- | --- | --- |
+| 12, 13 | #932 | guias de análise preditiva e conciliação alinhados ao código |
+| 15 | #935 | checks de DARF/SPED consultam as tabelas reais |
+| 16 | #936 | cron de seeds fiscais chama a recarga de verdade |
+| 17 | #928 | residuais de ICMS/ISS/PIS/COFINS sobre a alíquota antiga |
+| 18 | #934 | DRE usa o tributo apurado e declara o que não calcula |
+| 19 | #930 | fonte única `REF_CBS_2027` (11,2% → 11,3%) |
+| 20 | #933 | previsão de carga usa histórico real |
+| 28 | #937 | score histórico grava em colunas existentes |
+| 29 | #938 | mapeamento de extrato em coluna existente |
+| 32 | #941 | realtime testado de verdade, probe público sem `service_role` |
+| 33 | #940 | Web Push aes128gcm com VAPID válido |
+| 34 | #950 | "15 tools" do EXPERT → 15 ações textuais `[ACTION]` |
+| 36 | #939 | `create_task` valida `activity_id` e `deal_id` |
+| 39 | #943 | `LOVABLE_API_KEY` ausente devolve 503 nomeando o segredo |
+| 40 | #942 | página pública sem SLA nem relatório fabricados |
+| 43 | #931 | KPIs do hub com fonte real |
+| 46 | #929 | fonte dos valores de mercado declarada na tela |
+| 54 | #947 | tamanho Médio deixa de ser idêntico ao Pequeno |
+| 57 | #948 | inventário real do `sw.js`; Workbox inexistente sai da doc |
+| 60, 61, 63 | #945 | `lint:strict`, suíte Vitest uma vez só, linter sem `master`/`develop` |
+| 66 | #946 | matriz de conformidade regenerada (118 → 123 funções) |
+| 68, 69, 70 | #944 | contrato real do `create_n8n` e dos headers |
+| 62 | #949 | job de integração Deno deixa de rodar com `--no-check` |
+
+### Itens provados falso positivo ou já corrigidos (não refazer)
+
+- **50** `ContasBancarias.tsx:339` já chama `importarExtratoParaBanco` (toast de erro em `:350`).
+- **51** `useAnomaliasDetectadas.ts:329` já usa `Promise.allSettled` com uma linha por anomalia.
+- **55** `PixHub.tsx:36` é `<Link to="/conciliacao">` e a rota existe em `financeiroRoutes.tsx:55`.
+- **56** `BlurText.tsx:52` já usa `usePrefersReducedMotion()`.
+- **58** desatualizado: a `main` está verde (run `48933061520`, 6/6 jobs `success`).
+- **64** falso positivo: todo uso de `PROD_DB_URL` no `ci.yml` está em job com `environment` protegido.
+- **67** falso positivo: `docs/TESTING.md` só descreve Vitest e Playwright em `e2e/`.
+- **71** já correto: o ADR-0001 descreve a prática atual (SRC define schema).
+- **72** já corrigido: `HOTFIX.md:17` usa `$HOME/projetos/_worktrees/`.
+- **73** falso positivo: os edges existem com sufixo (`gerar-sped-ecd` etc.).
+- **27, 59, 65** dependem de query no ledger/índices de **produção** — NÃO VERIFICADO daqui.
+
+### Resgate das 31 PRs fechadas sem merge — nenhuma perda
+
+Método: `refs/pull/<N>/head` de cada PR, `merge-base` com a `main`, e para cada arquivo
+alterado foi verificado se cada linha adicionada pela branch existe na `main`.
+
+| PR | Achado |
+| --- | --- |
+| #770 `receber-venda` | virou `receber-venda-aprovada` na `main` (276 linhas contra 208): mesmo `origem: 'promo_champions'`, mesma escrita em `contas_receber`, mesma idempotência por `referencia_externa`. A migration `20261207100000_sales_outbox_recebimento.sql` é **idêntica byte a byte** à `20261213121000_sales_outbox_recebimento.sql` da `main` — só renomeada |
+| #824 `ciSequencia.ts` | 18 linhas; `ROTULO_SEQUENCIA_CI = 'lote-261208'`, importado **só pelo próprio teste**. O comentário do arquivo declara que o valor existe apenas para a mudança ter conteúdo verificável. Artefato de fila de CI, não funcionalidade — não recriado |
+| #750, #807, #727 | migration `20261201160000_log_sso_onboarding_event_guarda_email.sql` — **superseded** pela `20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql`, que está na `main`; a própria branch documenta a supersessão |
+| #727 `grepInvert` | a `main` está **mais rigorosa**: removeu toda exclusão por título no gate crítico (etapa 89). A branch reintroduziria uma exclusão |
+| #878, #815, #749, #731, #807 | `mensagemDeErro`, `nfOcr.utils.ts`, `criar_acordo_parcelamento` (types `:20239` + hook `:97` + 4 migrations), `clickable.ts`, `17_tenant_empresa_id.sql` — todos presentes na `main` |
+| #867, #750, #807, #727, #749, #748, #747, #802 | baselines (`schema-counts.json`, `allowed-secdef-exec.json`, `env.manifest.json`, `grafo-observado.json`) e `docs/qa/05-PROGRESSO.md` — a `main` tem valores **mais novos**; divergir é esperado |
+| #852, #844, #774, #795, #796, #800, #801, #736 | zero linhas divergentes |
+| #882, #868, #766 | só `ci.yml`/`functions-deploy.yml` evoluíram depois |
+
+Fontes: `git` sobre `refs/pull/*/head` do repositório e leitura do código na `main`. Nenhuma
+branch ou PR foi apagada nesta verificação.
