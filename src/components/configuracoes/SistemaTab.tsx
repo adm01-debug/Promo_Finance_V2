@@ -221,6 +221,10 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                 </SelectContent>
               </Select>
             </div>
+            <p className="text-xs text-muted-foreground">
+              A preferência fica salva, mas não há rotina automática de backup implementada: as
+              cópias são feitas pela infraestrutura do banco de dados.
+            </p>
           </CardContent>
         </Card>
         <Card className="premium-card">
