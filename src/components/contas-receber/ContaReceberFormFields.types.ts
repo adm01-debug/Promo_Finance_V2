@@ -13,12 +13,7 @@ export interface ContaReceberFormValues {
   conta_bancaria_id?: string;
   vendedor_id?: string;
   tipo_cobranca?:
-    | 'boleto'
-    | 'pix'
-    | 'cartao_credito'
-    | 'cartao_debito'
-    | 'transferencia'
-    | 'dinheiro';
+    'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
   numero_documento?: string;
   codigo_barras?: string;
   chave_pix?: string;
@@ -42,6 +37,9 @@ export interface EmpresaOption {
   id: string;
   razao_social: string;
   nome_fantasia: string | null;
+  cnpj?: string | null;
+  regime_tributario?: string | null;
+  ativo?: boolean | null;
 }
 
 export interface CentroCustoOption {
