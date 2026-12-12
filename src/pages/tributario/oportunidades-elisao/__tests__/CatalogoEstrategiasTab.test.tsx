@@ -73,6 +73,21 @@ describe('CatalogoEstrategiasTab', () => {
     expect(screen.getByText('Inativa')).toBeInTheDocument();
   });
 
+  it('mostra a cobertura do motor: quantas estratégias ele avalia sozinho', () => {
+    mocks.lista.data = [
+      linha(),
+      linha({ id: 'id-9', codigo: 'FORA_DO_MOTOR', nome: 'Depende de análise manual' }),
+    ];
+    montar();
+    const valorDoCard = (titulo: string) =>
+      within(screen.getByText(titulo).closest('div')!.parentElement as HTMLElement).getByText(
+        /^\d+$/
+      ).textContent;
+    expect(valorDoCard('Estratégias catalogadas')).toBe('2');
+    expect(valorDoCard('Avaliadas automaticamente')).toBe('1');
+    expect(valorDoCard('Exigem análise manual')).toBe('1');
+  });
+
   it('mostra carregando, erro com nova tentativa e vazio', async () => {
     mocks.lista.isLoading = true;
     const { unmount } = montar();
