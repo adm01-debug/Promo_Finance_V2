@@ -42,6 +42,9 @@ export interface EmpresaOption {
   id: string;
   razao_social: string;
   nome_fantasia: string | null;
+  cnpj?: string | null;
+  regime_tributario?: string | null;
+  ativo?: boolean | null;
 }
 
 export interface CentroCustoOption {
