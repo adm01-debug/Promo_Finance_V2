@@ -1,6 +1,7 @@
 // ============================================
 // EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7)
-// Cron diário 06:00 — drena agendamentos vencidos, gera PDF e envia por e-mail.
+// Cron de hora em hora (:05) — drena agendamentos vencidos, gera PDF e envia
+// por e-mail. Falha de envio não consome o ciclo: agenda retentativa curta.
 // ============================================
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
@@ -34,6 +35,13 @@ function calcularProximoEnvio(freq: Agendamento['frequencia'], dia: number): str
   else d.setUTCFullYear(d.getUTCFullYear() + 1);
   d.setUTCDate(Math.min(dia, 28));
   return d.toISOString();
+}
+
+// TR-13: retentativa curta depois de falha. O cron roda de hora em hora, então
+// 30 min garantem nova tentativa no próximo tick sem repetir o trabalho dentro
+// do mesmo instante — e sem empurrar o relatório por um ciclo inteiro.
+function calcularRetentativa(): string {
+  return new Date(Date.now() + 30 * 60 * 1000).toISOString();
 }
 
 async function gerarPdf(
@@ -188,13 +196,25 @@ Deno.serve(
             signed?.signedUrl ?? ''
           );
 
-          await sb
+          // TR-13: quando o e-mail falha, `ultimo_envio_em` NÃO pode avançar e a
+          // próxima tentativa tem de ser em minutos, não no próximo ciclo. Antes
+          // o agendamento era dado como enviado mesmo com `ok=false`, e o ciclo
+          // seguinte só chegava um mês depois — falha silenciosa.
+          const agora = new Date().toISOString();
+          const { error: updErr } = await sb
             .from('relatorios_tributarios_agendados')
-            .update({
-              ultimo_envio_em: new Date().toISOString(),
-              proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio),
-            })
+            .update(
+              ok
+                ? { ultimo_envio_em: agora, proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio) }
+                : { proximo_envio_em: calcularRetentativa() }
+            )
             .eq('id', ag.id);
+          if (updErr) {
+            logger.error('agendamento_update_falhou', {
+              error_message: updErr.message,
+              context: { id: ag.id },
+            });
+          }
 
           if (ok) processados++;
           else falhas++;
@@ -204,6 +224,12 @@ Deno.serve(
             error_message: (err as Error).message,
             context: { id: ag.id },
           });
+          // Geração/upload quebrado também não pode consumir o ciclo: agenda
+          // retentativa curta em vez de deixar vencido para o próximo tick.
+          await sb
+            .from('relatorios_tributarios_agendados')
+            .update({ proximo_envio_em: calcularRetentativa() })
+            .eq('id', ag.id);
         }
       }
 
