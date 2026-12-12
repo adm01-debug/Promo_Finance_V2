@@ -128,11 +128,12 @@ export interface DadosSimulacao {
   /** LC 214/2025 ainda não fixou alíquota por categoria — usuário informa a sua. */
   aliquotaISCustomizada?: number;
   /**
-   * Cenário de alíquota CBS: 'tcu' (11,2% — estimativa TCU 2024) ou 'livre' (campo livre).
+   * Cenário de alíquota CBS: 'tcu' (referência TCU, `REF_CBS_2027` em
+   * src/config/reforma-tributaria.ts) ou 'livre' (campo livre).
    * Se ausente, usa o valor da tabela de transição para o ano simulado.
    */
   cenarioCBS?: 'tcu' | 'livre';
-  /** Alíquota CBS customizada (% inteiro, ex.: 11.2). Usada quando cenarioCBS='livre'. */
+  /** Alíquota CBS customizada (% inteiro, ex.: 11.3). Usada quando cenarioCBS='livre'. */
   aliquotaCBSOverride?: number;
 }
 
