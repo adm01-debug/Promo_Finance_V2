@@ -1,4 +1,5 @@
 import { REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 import { aplicarRegimeEspecial, obterAliquotaIS, obterAliquotasTransicao } from './regras';
 import type { DadosSimulacao, ResultadoSimulacao } from './types';
 
@@ -35,12 +36,13 @@ export function simularComparativo(
   let aliquotaCBS = aliquotas.cbs;
   let aliquotaIBS = aliquotas.ibs;
 
-  // Cenários de alíquota CBS (etapa 92 — TCU 11,2% ou valor livre)
-  const CBS_TCU = 11.2; // Estimativa TCU/2024; sujeita a resolução do Senado
+  // Cenário de alíquota CBS: referência TCU (`REF_CBS_2027`, fonte única em
+  // src/config/reforma-tributaria.ts) ou valor livre informado pelo usuário.
+  // Não declarar tabela própria aqui — o valor de referência muda por env sem redeploy.
   if (dados.cenarioCBS === 'tcu') {
-    aliquotaCBS = CBS_TCU;
+    aliquotaCBS = REF_CBS_2027;
     observacoes.push(
-      '⚠️ Simulado — alíquota CBS 11,2% (estimativa TCU 2024; sujeita a resolução do Senado)'
+      `⚠️ Simulado — alíquota CBS ${REF_CBS_2027.toFixed(1).replace('.', ',')}% (referência TCU; sujeita a resolução do Senado)`
     );
   } else if (
     dados.cenarioCBS === 'livre' &&

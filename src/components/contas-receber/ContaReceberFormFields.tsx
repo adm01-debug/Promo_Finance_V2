@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Calendar, FileText, Tag } from 'lucide-react';
 import { CategorizacaoIABadge } from './CategorizacaoIABadge';
+import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
+import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -35,6 +37,10 @@ export function ContaReceberFormFields({
   categorias = [],
 }: Props) {
   const [clienteSearch, setClienteSearch] = useState('');
+  const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
+    () => empresasParaCandidatas(empresas),
+    [empresas]
+  );
 
   const filteredClientes = useMemo(() => {
     if (!clienteSearch) return clientes;
@@ -70,30 +76,21 @@ export function ContaReceberFormFields({
 
       {/* Empresa e Centro de Custo */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormField
-          control={form.control}
-          name="empresa_id"
-          render={({ field }) => (
-            <FormItem>
-              <FieldLabel label="Empresa" required tooltip="Empresa que receberá este valor" />
-              <Select onValueChange={field.onChange} value={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Selecione a empresa" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {empresas.map((e) => (
-                    <SelectItem key={e.id} value={e.id}>
-                      {e.nome_fantasia || e.razao_social}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <FormItem>
+          <EmpresaActionPicker
+            label="Empresa — por qual CNPJ este recebimento?"
+            value={form.watch('empresa_id') ?? null}
+            onChange={(id) => form.setValue('empresa_id', id, { shouldValidate: true })}
+            contexto={{
+              tipo: 'venda_produto',
+              valor: Number(form.watch('valor')) || 0,
+              contraparteId: form.watch('cliente_id'),
+            }}
+            empresas={empresasCandidatas}
+            avisosPorEmpresa={avisosEmpresa}
+          />
+          <FormMessage />
+        </FormItem>
         <FormField
           control={form.control}
           name="centro_custo_id"

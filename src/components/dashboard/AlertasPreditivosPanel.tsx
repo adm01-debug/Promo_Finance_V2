@@ -20,6 +20,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/formatters';
 import { useAlertasPreditivos } from '@/hooks/useAlertasPreditivos';
+import { usePreferenciaAlertasFluxoCaixa } from '@/hooks/usePreferenciasSistema';
 
 interface AlertasPreditivosPanelProps {
   saldoAtual: number;
@@ -51,6 +52,11 @@ export function AlertasPreditivosPanel({
 }: AlertasPreditivosPanelProps) {
   const { isAnalyzing, alertas, lastAnalysis, analisarFluxoCaixa } = useAlertasPreditivos();
 
+  // Preferencia "Alertas de fluxo de caixa" (Configuracoes > Notificacoes):
+  // ate aqui era gravada e nunca lida — a analise por IA rodava sempre, mesmo
+  // com o usuario desligando o alerta (#44 da auditoria de pendencias).
+  const alertasFluxoCaixaAtivos = usePreferenciaAlertasFluxoCaixa();
+
   // Referencia com os dados mais recentes para a auto-analise one-shot:
   // os arrays de props podem ser recriados a cada render do pai (deps instaveis),
   // entao o efeito le via ref para nao disparar analises repetidas.
@@ -59,13 +65,14 @@ export function AlertasPreditivosPanel({
 
   // Auto-analisar na montagem e quando dados mudam significativamente
   useEffect(() => {
+    if (!alertasFluxoCaixaAtivos) return;
     if (!lastAnalysis && saldoAtual > 0) {
       analisarFluxoCaixa({
         saldoAtual,
         ...dadosAnaliseRef.current,
       });
     }
-  }, [saldoAtual, lastAnalysis, analisarFluxoCaixa]);
+  }, [alertasFluxoCaixaAtivos, saldoAtual, lastAnalysis, analisarFluxoCaixa]);
 
   const handleReanalisar = () => {
     analisarFluxoCaixa({

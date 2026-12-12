@@ -7,6 +7,23 @@
 > - **Banco de produção consultado:** `bwwbeyolnnzppeuhgkcd`, somente com `SELECT` no catálogo, em `cron`, `net` e nas contagens de tabelas. Nada foi alterado.
 > - **GitHub consultado:** branch protection, secrets (só nomes), runs de workflow e PRs abertas, tudo em modo leitura.
 > - **Status:** nenhum item foi corrigido por esta auditoria. É um diagnóstico.
+>
+> ⚠️ **Documento histórico — não trate os `PARCIAL` daqui como fila de trabalho sem conferir o código.**
+> Entre 12/10/2026 e 13/12/2026 outros agentes fecharam boa parte destes itens, e vários arquivos citados
+> deixaram de existir (modularização `max-lines`). Triagem feita em 13/12/2026 contra `main` em
+> `ca8b135a7`, com evidência por item:
+>
+> | Item | Situação real | Evidência |
+> | --- | --- | --- |
+> | CR-01 (boleto/recorrência descartados) | **Resolvido** | `ContaReceberForm.tsx:206-210` envia `codigo_barras`, `link_boleto`; `:214` `frequencia_recorrencia` |
+> | CM-02 (centro de custo/autor/valor descartados) | **Resolvido** | `PedidoCompraForm.tsx:101-106` envia `user_id`, `centro_custo_id`, `valor_total` |
+> | TS-11 (`codigo_banco` fixo `'000'`) | **Resolvido** | `NovaContaDialog.tsx:65` grava `codigoBanco` selecionado |
+> | TR-08 (motor tributário duplicado) | **Mitigado** | `src/lib/tributario/shared-logic.ts` virou barril de `./motor/*` + `paridade-motor-edge.test.ts` e `drift-guard-motor.test.ts` travam divergência |
+> | TR-13 (relatório agendado dado como enviado) | **Corrigido** | `enviar-relatorios-tributarios-agendados/index.ts` só avança `proximo_envio_em` quando o e-mail sai; aba linkável em `/relatorios?tab=agendados` (`Relatorios.tsx:86,386`) |
+> | CB-09 (portal do cliente sem escritor) | **Resolvido** | `PortalTokens.tsx` → `PortalClientePanel.tsx` → `usePortalCliente.ts` (`useCreatePortalToken`, `useRevokePortalToken`, `usePortalClienteAcessos`) |
+>
+> Os demais `PARCIAL` seguem **não verificados** nesta triagem: exigem consulta ao banco de produção, que não
+> estava acessível deste ambiente.
 
 ---
 
