@@ -20,7 +20,7 @@ export interface PreferenciasSistema {
 export const PREFERENCIAS_DEFAULT: PreferenciasSistema = {
   notificacoesEmail: true,
   notificacoesPush: true,
-  alertasVencimento: 3,
+  alertasVencimento: 7,
   alertasFluxoCaixa: true,
   temaEscuro: false,
   formatoData: 'dd/MM/yyyy',
@@ -32,12 +32,49 @@ export const PREFERENCIAS_DEFAULT: PreferenciasSistema = {
 
 const KEY = 'configuracoes.sistema';
 
+async function lerPreferenciasDe(userId: string): Promise<PreferenciasSistema> {
+  const { data, error } = await supabase
+    .from('user_preferences')
+    .select('payload')
+    .eq('user_id', userId)
+    .eq('key', KEY)
+    .maybeSingle();
+  if (error) throw error;
+  if (data?.payload && typeof data.payload === 'object') {
+    return {
+      ...PREFERENCIAS_DEFAULT,
+      ...(data.payload as Partial<PreferenciasSistema>),
+    };
+  }
+  return PREFERENCIAS_DEFAULT;
+}
+
+/**
+ * Leitura somente-leitura de uma preferencia fora do formulario (dashboard):
+ * usa a mesma queryKey do formulario, entao reaproveita o cache e nao duplica
+ * a consulta. Falha de leitura cai no default — nunca bloqueia a tela.
+ */
+export function usePreferenciaAlertasFluxoCaixa(): boolean {
+  const { user } = useAuth();
+  const query = useQuery({
+    queryKey: ['user_preferences', user?.id ?? 'anon', KEY],
+    queryFn: () => lerPreferenciasDe(user!.id),
+    enabled: !!user,
+  });
+  return query.data?.alertasFluxoCaixa ?? PREFERENCIAS_DEFAULT.alertasFluxoCaixa;
+}
+
 /**
  * Preferências do painel "Configurações > Sistema" persistidas por usuário na
  * tabela user_preferences (key/value JSONB). Achado #3 do inventário: antes a
  * tela só exibia toast de sucesso e nada era gravado — no reload tudo voltava
  * ao default. Com a tabela restaurada (migration 20261121000000), o load lê a
  * chave do usuário e o save faz upsert; sem registro ainda, usa o default.
+ *
+ * `alertasVencimento` é lido pelo cron `gerar_alertas_vencimento` (migration
+ * 20261217130000): quem nunca salvou recebe a janela de 7 dias, que era o
+ * comportamento fixo anterior — por isso o default aqui também é 7, para a tela
+ * não prometer 3 dias enquanto o servidor alerta com 7.
  */
 export function usePreferenciasSistema() {
   const { user } = useAuth();
@@ -49,23 +86,7 @@ export function usePreferenciasSistema() {
   // sem exigir remontagem do formulário.
   const query = useQuery({
     queryKey: ['user_preferences', user?.id ?? 'anon', KEY],
-    queryFn: async (): Promise<PreferenciasSistema> => {
-      if (!user) return PREFERENCIAS_DEFAULT;
-      const { data, error } = await supabase
-        .from('user_preferences')
-        .select('payload')
-        .eq('user_id', user.id)
-        .eq('key', KEY)
-        .maybeSingle();
-      if (error) throw error;
-      if (data?.payload && typeof data.payload === 'object') {
-        return {
-          ...PREFERENCIAS_DEFAULT,
-          ...(data.payload as Partial<PreferenciasSistema>),
-        };
-      }
-      return PREFERENCIAS_DEFAULT;
-    },
+    queryFn: () => lerPreferenciasDe(user!.id),
     enabled: !!user,
   });
 

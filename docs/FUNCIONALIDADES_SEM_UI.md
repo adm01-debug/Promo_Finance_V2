@@ -4,9 +4,10 @@
 
 > ⚠️ **Esta análise é de 2026-04-21 e já envelheceu em parte.** Reconferido em
 > 2026-12-02: o item "hook órfão crítico `useBudget`" **não vale mais** (ver
-> correção na própria seção 1). Os demais gaps (11 painéis do módulo tributário
-> em sub-tabs e 4 Edge Functions cron-only) **não foram reverificados** nesta
-> sessão — trate-os como hipótese a confirmar no código, não como fato.
+> correção na própria seção 1). Reconferido em 2026-12-12: os **11 painéis do
+> módulo tributário têm rota dedicada** (ver correção na seção 2) — o gap de rota
+> deixou de existir. O que segue em aberto nesta lista são as **4 Edge Functions
+> cron-only** da seção 3 (admin-only por decisão, não por falta de tela).
 
 **Data da análise:** 2026-04-21
 **Escopo:** 130+ hooks, 54 páginas, 51 edge functions, 100+ componentes-painel
@@ -76,9 +77,27 @@ Criar **`src/pages/Orcamentos.tsx`** + rota `/orcamentos`:
 
 ---
 
-## 🟡 2. Componentes ocultos em sub-tabs (sem rota / sidebar)
+## ✅ 2. Componentes do módulo tributário — RESOLVIDO (era "ocultos em sub-tabs")
 
-Estes 11 painéis tributários **existem e funcionam**, mas só são acessíveis trocando uma aba interna no `DashboardReformaTributaria` (`switch case`). **Sem rota dedicada, sem deep-link, sem item no sidebar.**
+Estes 11 painéis tributários **existem e funcionam** e, desde a reconferência de **2026-12-12**, **todos têm rota dedicada** (`ProtectedRoute` + página própria) — o gap descrito aqui deixou de existir:
+
+| Rota registrada | Arquivo:linha | Página renderizada |
+| --- | --- | --- |
+| `/tributario/split-payment` | `src/routes/reformaTributariaRoutes.tsx:40` | `SplitPaymentPage` |
+| `/tributario/cashback` | `src/routes/reformaTributariaRoutes.tsx:56` | `CashbackSimuladorPage` |
+| `/tributario/conciliacao` | `src/routes/tributarioRoutes.tsx:177` | `ConciliacaoTributariaPage` |
+| `/tributario/incentivos` | `src/routes/tributarioRoutes.tsx:185` | `IncentivosFiscaisPage` |
+| `/tributario/auditoria` | `src/routes/tributarioRoutes.tsx:193` | `AuditoriaCompliancePage` |
+| `/tributario/comparativo` | `src/routes/tributarioRoutes.tsx:201` | `ComparativoRegimesPage` |
+| `/tributario/importacao-xml` | `src/routes/tributarioRoutes.tsx:217` | `ImportacaoXMLPage` |
+| `/tributario/sped` | `src/routes/tributarioRoutes.tsx:225` | `SpedExportPage` |
+| `/tributario/relatorios-contabeis` | `src/routes/tributarioRoutes.tsx:233` | `RelatoriosContabeisPage` |
+| `/tributario/per-dcomp` | `src/routes/tributarioRoutes.tsx:241` | `PerDcompPage` |
+| `/tributario/retencoes` | `src/routes/tributarioRoutes.tsx:249` | `RetencoesFontePage` |
+
+Consequência prática: URL compartilhável, deep-link e navegação por command palette funcionam para todos — **não há trabalho pendente de UI neste bloco**. Cada painel continua acessível também pela aba interna do `DashboardReformaTributaria`; a rota é adicional, nada foi removido.
+
+### Registro histórico (estado de abril/2026): painéis só por sub-tab
 
 | Componente                       | Localização atual                                      | Sugestão de exposição                                |
 | -------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- |

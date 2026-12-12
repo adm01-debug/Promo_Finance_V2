@@ -17,6 +17,7 @@ import { parseExtratoBancario, ResultadoImportacao } from '@/lib/ofx-parser';
 import { ExtratoPreviewStep } from './ExtratoPreviewStep';
 import { toast } from 'sonner';
 import { validarMagicBytes } from '@/lib/magic-bytes';
+import { lerMapeamentoExtrato } from '@/lib/conciliacao/mapeamento-extrato';
 import type { ImportarExtratoDialogProps, Step } from './ImportarExtratoDialog.types';
 import { ImportarExtratoDialogArquivoLocal } from './ImportarExtratoDialogArquivoLocal';
 import { format } from 'date-fns';
@@ -172,11 +173,8 @@ export function ImportarExtratoDialog({
             .eq('id', contaBancariaId)
             .maybeSingle();
           if (erroConta) throw erroConta;
-          const cfg = conta?.configuracoes_conciliacao as {
-            mapeamento_extrato?: Record<string, string>;
-          } | null;
-          if (cfg?.mapeamento_extrato) {
-            mapeamento = cfg.mapeamento_extrato;
+          if (conta?.configuracoes_conciliacao) {
+            mapeamento = lerMapeamentoExtrato(conta.configuracoes_conciliacao);
           }
         }
 
@@ -373,6 +371,7 @@ export function ImportarExtratoDialog({
               )}
               <ExtratoPreviewStep
                 extrato={resultado.extrato}
+                contaBancariaId={contaBancariaId}
                 avisos={resultado.avisos}
                 selectedTransacoes={selectedTransacoes}
                 onToggleTransacao={toggleTransacao}
