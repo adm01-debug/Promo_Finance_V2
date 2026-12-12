@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 import {
   PREMISSAS_PADRAO,
   calcularCenario,
@@ -159,13 +160,15 @@ describe('montarLinhasTributos', () => {
     }
   });
 
-  it('deriva a aliquota implicita de CBS/IBS do motor (cenario TCU 11,2%)', () => {
+  it('deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)', () => {
     const { linhas } = linhasDe(fontes(1_000_000, 200_000), {
       anoReferencia: 2033,
       regimeAtual: 'Lucro Presumido',
       cenarioCbs: 'tcu',
     });
-    expect(linhas.find((l) => l.tributo === 'CBS')?.aliquota).toBeCloseTo(0.112, 6);
+    // Fonte única da alíquota de referência (src/config/reforma-tributaria.ts),
+    // sobrescrevível por env — o teste segue a fonte, não um literal.
+    expect(linhas.find((l) => l.tributo === 'CBS')?.aliquota).toBeCloseTo(REF_CBS_2027 / 100, 6);
   });
 });
 
