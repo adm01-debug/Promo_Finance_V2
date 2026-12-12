@@ -231,7 +231,7 @@
 
 | Funcionalidade           | Modelo                                 | Localização                      | Status |
 | ------------------------ | -------------------------------------- | -------------------------------- | ------ |
-| EXPERT Agent             | gemini-2.5-flash + 15 tools            | `expert-agent` edge              | 🤖     |
+| EXPERT Agent             | gemini-2.5-flash + 15 ações `[ACTION]` | `expert-agent` edge              | 🤖     |
 | Copilot Tributário       | Contextual à página tributária         | `copilot-tributario`             | 🤖     |
 | Copilot Global SSE       | 4 tools (KPIs, ações, alertas, health) | `copilot-global` edge            | 🤖     |
 | Análise preditiva ML     | Previsões financeiras                  | `analise-preditiva`              | 🤖     |
