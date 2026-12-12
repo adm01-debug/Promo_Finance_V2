@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1232,
+ "migrations": 1233,
  "seeds": [],
  "avisos": [
-  "220 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "221 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -25440,7 +25440,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": "regua_cobranca_etapas"
+     "ref": null
     },
     "id": {
      "tipo": "uuid",
@@ -25527,14 +25527,14 @@
      "ref": null
     },
     "scheduled_for": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "now()",
      "ref": null
     },
     "sent_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,

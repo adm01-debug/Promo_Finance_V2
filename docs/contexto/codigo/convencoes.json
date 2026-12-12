@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "livre",
   "exemplos": [
+   "fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)",
    "feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)",
    "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300",
    "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300",
-   "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
-   "chore: registra VAPID_SUBJECT no env.manifest.json"
+   "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
