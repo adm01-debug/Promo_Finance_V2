@@ -19,9 +19,10 @@ Ambiente: **piloto / apr**, não é produção. Não há autenticação nem toke
 Sem `data`, a resposta é `400`. `data` no formato `AAAA-MM-DD` e define a
 **vigência consultada**; não é paginação.
 
-`/versao` respondeu `versaoDb = V0073`, a mesma versão das migrations do
-repositório oficial `ReceitaFederal/calculadora-rtc-regime-regular`, o que
-permite detectar divergência por número de versão antes de gravar.
+`/versao` respondeu `versaoDb = V0074` em 14/12/2026 (`V0073` em 24/11/2026), a mesma
+versão das migrations do repositório oficial
+`ReceitaFederal/calculadora-rtc-regime-regular` (tag `1.7.3`), o que permite detectar
+divergência por número de versão antes de gravar.
 
 ## Contratos antes tidos como indisponíveis
 
