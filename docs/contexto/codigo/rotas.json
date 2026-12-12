@@ -1311,6 +1311,7 @@
     "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useGateIndices",
+    "useGateSegurancaCi",
     "useHistoricoEnvios",
     "useId",
     "useInfiniteQuery",
@@ -1402,6 +1403,7 @@
     "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useGateIndices",
+    "useGateSegurancaCi",
     "useHistoricoEnvios",
     "useIsolamentoTenant",
     "useLimpezaDiaria",
@@ -1460,6 +1462,7 @@
     "catalogo_nbs",
     "catalogo_ncm",
     "centros_custo",
+    "ci_security_gate_events",
     "cnpja_cache",
     "contas_pagar",
     "cron_job_logs",
@@ -1553,7 +1556,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 221
+   "arquivos_puxados": 223
   },
   {
    "protegida": true,

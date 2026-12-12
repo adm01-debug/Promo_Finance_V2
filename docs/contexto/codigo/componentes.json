@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1091,
- "orfaos": 28,
+ "orfaos": 27,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -731,8 +731,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/GerenciadorPermissoes.tsx",
@@ -14268,7 +14268,7 @@
     "SRECommandCenter"
    ],
    "export_default": "SRECommandCenter",
-   "linhas": 174,
+   "linhas": 177,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"

@@ -11380,6 +11380,7 @@
   ],
   "src/pages/admin/SRECommandCenter.tsx": [
    "src/components/admin/DbGatesPanel.tsx",
+   "src/components/admin/GateSegurancaCiPanel.tsx",
    "src/components/admin/IsolamentoTenantPanel.tsx",
    "src/components/admin/ManutencaoBancoPanel.tsx",
    "src/components/admin/SLOPanel.tsx",

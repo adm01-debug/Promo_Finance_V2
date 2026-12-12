@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c08d05071dfa0ba121cfdf411bfe04261ed14a52` (2026-12-11T13:49:51-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ca8b135a78dac173d0c4ec02c18b10126e3b52bd` (2026-12-11T22:43:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5060 |
 | arquivos_codigo | 3269 |
-| linhas_codigo | 567996 |
+| linhas_codigo | 568157 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -122,7 +122,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 134 | 0 | 0 | 14 |
 | pages | 11 | 64 | 109 | 444 | 53 | 207 |
-| pages/admin | 0 | 16 | 25 | 156 | 18 | 82 |
+| pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
 | pages/clientes | 0 | 3 | 6 | 28 | 1 | 16 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 116 | 21 | 70 |
-| routes | 0 | 0 | 17 | 596 | 77 | 251 |
+| routes | 0 | 0 | 17 | 597 | 77 | 252 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -485,7 +485,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
-- componentes_orfaos: 28 — ex.: src/components/admin/GateSegurancaCiPanel.tsx, src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx
+- componentes_orfaos: 27 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/empresa/EmpresaActionPicker.tsx, src/components/layout/EmpresaSwitcher.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
 - env_usadas_nao_declaradas: 7 — ex.: DEV, MODE, NODE_ENV
@@ -497,8 +497,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/schema-counts.json (24)
-- scripts/integrity/baseline/expected-policies.json (17)
+- scripts/integrity/baseline/schema-counts.json (25)
+- scripts/integrity/baseline/expected-policies.json (18)
 - bun.lock (13)
 - package.json (12)
 - env.manifest.json (10)
@@ -673,6 +673,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `ca8b135` feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)
+- 2026-12-11 `46e1500` chore(db): regenera tipos Supabase após drift de schema (#907)
+- 2026-12-11 `6f4db57` chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)
 - 2026-12-11 `c08d050` infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)
 - 2026-12-11 `f7bcee3` feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011)
 - 2026-12-11 `aea7bc0` feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)
@@ -685,9 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
 - 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
 - 2026-12-10 `11b870f` chore(docs): estado real do CI e das edge functions [auto] (#892)
-- 2026-12-10 `34ecd6b` fix: remove 5 funcoes superadas que a cadeia recria e a producao nao tem (#888)
-- 2026-12-10 `cfd39e6` fix(ci): dropdown de deploy cobre todas as Edge Functions (resgate da branch de outro agente) (#885)
-- 2026-12-10 `62daf84` chore: recupera evidências do ledger QA e teste do gate de empresa_id nulo (#887)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

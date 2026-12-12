@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)",
+   "chore(db): regenera tipos Supabase após drift de schema (#907)",
+   "chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)",
    "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)",
-   "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)",
-   "feat(pagamentos): emite pagamento.efetuado com o comprovante oficial do Asaas (RB-012, lote Finance onda 1) (#895)",
-   "fix(barramento): evento de tipo sem tratamento deixa de sumir sem rastro (#898)",
-   "infra(ci): guarda permanente — has_any_role nunca volta a decidir sem is_active (E030) (#900)"
+   "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

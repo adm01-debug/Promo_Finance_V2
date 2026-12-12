@@ -6500,6 +6500,7 @@
     "empresa_id": "string | null",
     "entidade_id": "string",
     "entidade_tipo": "string",
+    "finalidade": "string",
     "id": "string",
     "mime_type": "string | null",
     "nome_arquivo": "string",
@@ -6515,8 +6516,7 @@
      "descricao",
      "uploaded_by",
      "updated_at",
-     "uploaded_por",
-     "finalidade"
+     "uploaded_por"
     ],
     "so_no_types": []
    },
@@ -17084,7 +17084,7 @@
    "colunas_types": {
     "anexo_url": "string | null",
     "aprovado_por": "string | null",
-    "avaliar_regras_duplicidade_pagar": "{ o_campos: string[]; o_conflito_id: string; o_origem: string; o_tempo_minutos: number; } | null",
+    "avaliar_regras_duplicidade_pagar": "{ o_campos: string[] o_conflito_id: string o_origem: string o_tempo_minutos: number } | null",
     "categoria": "string | null",
     "categoria_id": "string | null",
     "categoria_nome": "string | null",
@@ -23302,6 +23302,19 @@
    ],
    "fks": [],
    "criada_em": "20261216090000_eventos_publicar_sem_destino_visivel.sql",
+   "colunas_types": {
+    "chave_negocio": "string | null",
+    "criado_em": "string",
+    "evento_id": "string | null",
+    "id": "number",
+    "motivo": "string",
+    "origem": "string | null",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -36123,6 +36136,15 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+   "colunas_types": {
+    "codigo": "string",
+    "ordem": "number",
+    "rotulo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -36473,6 +36495,22 @@
     "motivo->pagamento_nao_realizado_motivos"
    ],
    "criada_em": "20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql",
+   "colunas_types": {
+    "conta_pagar_id": "string",
+    "detalhe": "string | null",
+    "empresa_id": "string",
+    "id": "string",
+    "motivo": "string",
+    "registrado_em": "string",
+    "registrado_por": "string | null",
+    "resolucao": "string | null",
+    "resolvido_em": "string | null",
+    "resolvido_por": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
