@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ca8b135a78dac173d0c4ec02c18b10126e3b52bd` (2026-12-11T22:43:21-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0` (2026-12-11T23:44:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3125), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3126), SQL (1324), Markdown (246), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5060 |
-| arquivos_codigo | 3269 |
-| linhas_codigo | 568157 |
+| arquivos_total | 5061 |
+| arquivos_codigo | 3270 |
+| linhas_codigo | 568278 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1231 |
 | cron_jobs | 37 |
-| testes | 929 |
+| testes | 930 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 246 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (862), src/pages (222), src/hooks (3)
 - hooks: src/hooks (305), src/components (28), src/pages (6)
 - servicos_logica: src/lib (329), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (625), outro (144), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (626), outro (144), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -497,8 +497,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/schema-counts.json (25)
-- scripts/integrity/baseline/expected-policies.json (18)
+- scripts/integrity/baseline/schema-counts.json (24)
+- scripts/integrity/baseline/expected-policies.json (17)
 - bun.lock (13)
 - package.json (12)
 - env.manifest.json (10)
@@ -673,6 +673,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `cbd7a95` feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)
 - 2026-12-11 `ca8b135` feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)
 - 2026-12-11 `46e1500` chore(db): regenera tipos Supabase após drift de schema (#907)
 - 2026-12-11 `6f4db57` chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)
@@ -687,7 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `97491bc` fix(venda): receptor aceita o envelope que o Champions realmente envia (order_id/total) (#897)
 - 2026-12-10 `f4ab947` fix(nfe): restaura o painel de progresso do SEFAZ removido pela #887 (#896)
 - 2026-12-10 `c47c4ec` chore(receitafederal): atualiza state de tags/CHANGELOG upstream RFB [auto] (#893)
-- 2026-12-10 `11b870f` chore(docs): estado real do CI e das edge functions [auto] (#892)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

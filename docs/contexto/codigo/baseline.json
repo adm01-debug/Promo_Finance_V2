@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ca8b135a78dac173d0c4ec02c18b10126e3b52bd",
+  "commit": "cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0",
   "branch": "main",
-  "data_commit": "2026-12-11T22:43:21-03:00",
+  "data_commit": "2026-12-11T23:44:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "cbd7a95",
+    "data": "2026-12-11",
+    "assunto": "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)"
+   },
    {
     "sha": "ca8b135",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "2ab10cc",
     "data": "2026-12-10",
     "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel tipromos-projects (#875)"
-   },
-   {
-    "sha": "ceabd8f",
-    "data": "2026-12-10",
-    "assunto": "infra: corrige gate env.manifest.json que reprovava CI todo dia (ci.yml:744)"
    }
   ],
-  "arquivos_mudados_7d": 1049,
+  "arquivos_mudados_7d": 1051,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,15 +185,15 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 59
-   },
-   {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 57
+    "mudancas": 61
    },
    {
     "pasta": "src/pages/admin",
     "mudancas": 56
+   },
+   {
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 55
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "bun.lock",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5060,
-  "arquivos_codigo": 3269,
-  "linhas_codigo": 568157,
+  "arquivos_total": 5061,
+  "arquivos_codigo": 3270,
+  "linhas_codigo": 568278,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 341,
   "migrations": 1231,
   "cron_jobs": 37,
-  "testes": 929,
+  "testes": 930,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 246
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1224,
-   "linhas": 202627
+   "arquivos": 1225,
+   "linhas": 202748
   },
   "src/config": {
    "arquivos": 3,
@@ -871,7 +871,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
-  "arquivos_acima_500_linhas": 37
+  "arquivos_acima_500_linhas": 38
  },
  "todos": [
   {

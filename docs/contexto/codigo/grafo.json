@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2357,
- "arestas": 10353,
+ "arestas": 10355,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -268,7 +268,6 @@
   "src/hooks/usePrefetchRoutes.tsx",
   "src/lib/arquitetura/escopo-empresa.ts",
   "src/lib/reforma-tributaria/totalizar.ts",
-  "src/lib/tributario/natureza-operacao.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
   "supabase/functions/bitrix24-webhook/schema.ts",
   "supabase/functions/bling-webhook/schema.ts",

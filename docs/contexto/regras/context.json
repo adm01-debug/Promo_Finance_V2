@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ca8b135a78dac173d0c4ec02c18b10126e3b52bd",
+  "sha": "cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-12 02:20 UTC",
-  "files_total": 5094,
-  "code_files": 4594,
-  "code_lines": 659015
+  "generated_at": "2026-12-12 03:43 UTC",
+  "files_total": 5095,
+  "code_files": 4595,
+  "code_lines": 659137
  },
  "version": "1.3.2",
- "facts_hash": "9f44a7be7b38f920",
+ "facts_hash": "ff3191f10b3188d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1688,
-   ".tsx": 1436,
+   ".tsx": 1437,
    ".sql": 1324,
    ".mjs": 84,
    ".py": 46,
@@ -72055,7 +72055,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 125
+    "deps_count": 128
    },
    {
     "path": "/orcamento-evento",
@@ -77657,7 +77657,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1227,
+  "components_count": 1228,
   "hooks": [
    {
     "name": "useContacts",
@@ -81346,8 +81346,8 @@
   },
   {
    "module": "src/components",
-   "files": 1224,
-   "lines": 203851,
+   "files": 1225,
+   "lines": 203973,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -147404,6 +147404,22 @@
    {
     "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
     "name": "retorno fora de 135/136/155 não aparece como aceito"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+    "name": "NovaNFeForm resolvendo CFOP pelas UFs"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+    "name": "venda interestadual usa CFOP 6102"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+    "name": "venda dentro do estado usa CFOP 5102"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+    "name": "sem as duas UFs nao resolve CFOP nenhum"
    },
    {
     "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
@@ -240675,7 +240691,7 @@
   },
   "src/components/nfe/NovaNFeForm.tsx": {
    "path": "src/components/nfe/NovaNFeForm.tsx",
-   "lines": 486,
+   "lines": 539,
    "exports": [
     "function NovaNFeForm"
    ],
@@ -240854,6 +240870,18 @@
     "lista evento com rótulo, protocolo, motivo, justificativa e data PT-BR",
     "busca por texto filtra a lista",
     "retorno fora de 135/136/155 não aparece como aceito"
+   ]
+  },
+  "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx": {
+   "path": "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "doc": "`lib/tributario/natureza-operacao` existia com teste e nenhum consumidor: a tela de NF-e gravava CFOP 5102 fixo em todo item, inclusive em venda interestadual (que e 6102). Estes testes fixam o contrato novo: o CFOP e a natureza saem das UFs do emitente e do destinatario, e sem as duas UFs nada e ch …",
+   "tests": [
+    "NovaNFeForm resolvendo CFOP pelas UFs",
+    "venda interestadual usa CFOP 6102",
+    "venda dentro do estado usa CFOP 5102",
+    "sem as duas UFs nao resolve CFOP nenhum"
    ]
   },
   "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx": {
@@ -311815,10 +311843,20 @@
   }
  },
  "git": {
-  "sha": "ca8b135a78dac173d0c4ec02c18b10126e3b52bd",
+  "sha": "cbd7a95aee852d96608fa9c85ae921bdd9a6b4e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "cbd7a95",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)",
+    "files": [
+     "src/components/nfe/NovaNFeForm.tsx",
+     "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx"
+    ]
+   },
    {
     "sha": "ca8b135",
     "date": "2026-12-11",
@@ -312220,27 +312258,6 @@
      "docs/ci/README.md",
      "docs/ci/kpi.json"
     ]
-   },
-   {
-    "sha": "bef7f3b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)",
-    "files": [
-     "src/components/aprovacoes/AuditoriaResetSenha.tsx",
-     "src/components/aprovacoes/PasswordResetApprovals.tsx",
-     "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
-     "src/components/profile/VerificacaoEmailCard.tsx",
-     "src/lib/seguranca/__tests__/tokens-conta.test.ts",
-     "src/lib/seguranca/tokens-conta-api.ts",
-     "src/lib/seguranca/tokens-conta.ts",
-     "src/pages/Aprovacoes.tsx",
-     "src/pages/MeuPerfil.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
-     "src/pages/__tests__/ResetPassword.test.tsx",
-     "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -312301,6 +312318,14 @@
     2
    ],
    [
+    "src/components/nfe/NovaNFeForm.tsx",
+    1
+   ],
+   [
+    "src/components/nfe/__tests__/nova-nfe-form-cfop-uf.test.tsx",
+    1
+   ],
+   [
     "src/pages/admin/SRECommandCenter.tsx",
     1
    ],
@@ -312314,14 +312339,6 @@
    ],
    [
     "supabase/migrations/20261214190000_agenda_eventos_despachante.sql",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContasPagarTableRow.tsx",
     1
    ]
   ]

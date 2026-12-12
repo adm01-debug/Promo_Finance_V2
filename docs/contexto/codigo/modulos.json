@@ -4950,8 +4950,8 @@
   {
    "modulo": "components/nfe",
    "arquivos": 33,
-   "testes": 6,
-   "linhas": 6572,
+   "testes": 7,
+   "linhas": 6625,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

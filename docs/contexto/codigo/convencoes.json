@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (625)",
+   "co-localizado (__tests__) (626)",
    "outro (144)",
    "co-localizado (*.test) (105)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(nfe): CFOP e natureza da operacao saem das UFs do emitente e destinatario (#912)",
    "feat(admin): liga painel do gate de privilégios de RPC no SRE Command Center (#908)",
    "chore(db): regenera tipos Supabase após drift de schema (#907)",
    "chore(gate26): baseline reflete 293 tabelas e 616 policies de producao (#905)",
-   "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)",
-   "feat(contas-pagar): pagamento manual só fecha com comprovante, não realizado com motivo e fila urgente primeiro (RB-011) — lote Finance onda 1 (#894)"
+   "infra: agenda eventos-despachante no pg_cron (barramento sem quem esvazie a fila) (#891)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
