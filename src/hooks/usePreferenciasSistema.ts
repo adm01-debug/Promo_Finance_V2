@@ -32,6 +32,38 @@ export const PREFERENCIAS_DEFAULT: PreferenciasSistema = {
 
 const KEY = 'configuracoes.sistema';
 
+async function lerPreferenciasDe(userId: string): Promise<PreferenciasSistema> {
+  const { data, error } = await supabase
+    .from('user_preferences')
+    .select('payload')
+    .eq('user_id', userId)
+    .eq('key', KEY)
+    .maybeSingle();
+  if (error) throw error;
+  if (data?.payload && typeof data.payload === 'object') {
+    return {
+      ...PREFERENCIAS_DEFAULT,
+      ...(data.payload as Partial<PreferenciasSistema>),
+    };
+  }
+  return PREFERENCIAS_DEFAULT;
+}
+
+/**
+ * Leitura somente-leitura de uma preferencia fora do formulario (dashboard):
+ * usa a mesma queryKey do formulario, entao reaproveita o cache e nao duplica
+ * a consulta. Falha de leitura cai no default — nunca bloqueia a tela.
+ */
+export function usePreferenciaAlertasFluxoCaixa(): boolean {
+  const { user } = useAuth();
+  const query = useQuery({
+    queryKey: ['user_preferences', user?.id ?? 'anon', KEY],
+    queryFn: () => lerPreferenciasDe(user!.id),
+    enabled: !!user,
+  });
+  return query.data?.alertasFluxoCaixa ?? PREFERENCIAS_DEFAULT.alertasFluxoCaixa;
+}
+
 /**
  * Preferências do painel "Configurações > Sistema" persistidas por usuário na
  * tabela user_preferences (key/value JSONB). Achado #3 do inventário: antes a
@@ -49,23 +81,7 @@ export function usePreferenciasSistema() {
   // sem exigir remontagem do formulário.
   const query = useQuery({
     queryKey: ['user_preferences', user?.id ?? 'anon', KEY],
-    queryFn: async (): Promise<PreferenciasSistema> => {
-      if (!user) return PREFERENCIAS_DEFAULT;
-      const { data, error } = await supabase
-        .from('user_preferences')
-        .select('payload')
-        .eq('user_id', user.id)
-        .eq('key', KEY)
-        .maybeSingle();
-      if (error) throw error;
-      if (data?.payload && typeof data.payload === 'object') {
-        return {
-          ...PREFERENCIAS_DEFAULT,
-          ...(data.payload as Partial<PreferenciasSistema>),
-        };
-      }
-      return PREFERENCIAS_DEFAULT;
-    },
+    queryFn: () => lerPreferenciasDe(user!.id),
     enabled: !!user,
   });
 

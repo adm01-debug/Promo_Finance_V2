@@ -21,8 +21,10 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { TabsContent } from '@/components/ui/tabs';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 import { useEstrategiasElisaoCatalogoAdmin } from '@/hooks/useEstrategiasElisaoCatalogoAdmin';
+import { resumirCatalogoElisao } from '@/hooks/useCatalogoEstrategiasElisao';
 import { CatalogoFiltros } from './CatalogoFiltros';
 import { EstrategiaDetalheDialog } from './EstrategiaDetalheDialog';
 import { EstrategiaFormDialog } from './EstrategiaFormDialog';
@@ -48,6 +50,7 @@ export function CatalogoEstrategiasTab() {
 
   const todas = useMemo(() => lista.data ?? [], [lista.data]);
   const visiveis = useMemo(() => filtrarEstrategias(todas, filtros), [todas, filtros]);
+  const cobertura = useMemo(() => resumirCatalogoElisao(todas), [todas]);
 
   const salvar = (payload: EstrategiaInsert) => {
     const fechar = { onSuccess: () => setEmEdicao(undefined) };
@@ -69,6 +72,37 @@ export function CatalogoEstrategiasTab() {
           </Button>
         )}
       </div>
+
+      {todas.length > 0 && (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground">
+                Estratégias catalogadas
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-2xl font-semibold">{cobertura.total}</CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground">
+                Avaliadas automaticamente
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-2xl font-semibold">
+              {cobertura.avaliadasPeloMotor}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs font-medium text-muted-foreground">
+                Exigem análise manual
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-2xl font-semibold">{cobertura.somenteManuais}</CardContent>
+          </Card>
+        </div>
+      )}
 
       <CatalogoFiltros filtros={filtros} onChange={setFiltros} />
 

@@ -8,7 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('copilot-global');
 
@@ -158,6 +158,10 @@ Deno.serve(
     try {
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+      // Antes era `Deno.env.get('LOVABLE_API_KEY')!`: sem o secret o header saía
+      // `Bearer undefined`, o gateway respondia 401 e a edge devolvia 500.
+      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
 
       try {
         const auth = req.headers.get('Authorization') ?? '';

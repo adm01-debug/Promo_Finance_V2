@@ -29,6 +29,7 @@ import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel'
 import { BitrixConexaoCard } from '@/components/integracoes/BitrixConexaoStatus';
 import { BitrixEstagiosPanel } from '@/components/integracoes/BitrixEstagiosPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
+import { ENDPOINTS_API } from '@/components/api/endpoints-api';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
 import { Separator } from '@/components/ui/separator';
@@ -56,12 +57,6 @@ const itemVariants = {
 
 export default function Integracoes() {
   const [tab, setTab] = useUrlTab('open-finance', INTEGRACOES_TABS);
-  const integrationStats = [
-    { label: 'Ativas', value: '4', icon: CheckCircle2, color: 'text-success' },
-    { label: 'Em Configuração', value: '2', icon: RefreshCw, color: 'text-warning' },
-    { label: 'Endpoints API', value: '54', icon: Code2, color: 'text-primary' },
-    { label: 'Requisições/24h', value: '12.4k', icon: Zap, color: 'text-accent' },
-  ];
 
   const integrations = [
     {
@@ -94,6 +89,45 @@ export default function Integracoes() {
       status: 'ativo',
       icon: Phone,
       category: 'Comunicação',
+    },
+  ];
+
+  /**
+   * Item 43 da auditoria de pendências: os quatro KPIs eram literais fixos
+   * ("Ativas: 4", "Em Configuração: 2", "Endpoints API: 54",
+   * "Requisições/24h: 12.4k") sem nenhuma fonte — nem batiam com a lista de
+   * conectores logo abaixo (3 ativos, 1 em configuração). Agora as contagens
+   * derivam da lista, os endpoints vêm de DocumentacaoAPI, e o tráfego por
+   * integração aparece como não instrumentado em vez de ser inventado.
+   */
+  const conectoresAtivos = integrations.filter((int) => int.status === 'ativo').length;
+  const conectoresEmConfiguracao = integrations.filter(
+    (int) => int.status === 'configurando'
+  ).length;
+  const integrationStats = [
+    {
+      label: 'Ativas',
+      value: String(conectoresAtivos),
+      icon: CheckCircle2,
+      color: 'text-success',
+    },
+    {
+      label: 'Em Configuração',
+      value: String(conectoresEmConfiguracao),
+      icon: RefreshCw,
+      color: 'text-warning',
+    },
+    {
+      label: 'Endpoints documentados',
+      value: String(ENDPOINTS_API.length),
+      icon: Code2,
+      color: 'text-primary',
+    },
+    {
+      label: 'Requisições/24h',
+      value: '—',
+      icon: Zap,
+      color: 'text-muted-foreground',
     },
   ];
 
@@ -140,6 +174,12 @@ export default function Integracoes() {
           </Card>
         ))}
       </motion.div>
+
+      <p className="-mt-2 text-xs text-muted-foreground">
+        Contagens derivadas dos conectores listados abaixo; endpoints são os documentados na aba API
+        &amp; Webhooks. O tráfego por integração ainda não é instrumentado — por isso
+        &quot;Requisições/24h&quot; aparece vazio.
+      </p>
 
       {/* Quick List */}
       <motion.div
