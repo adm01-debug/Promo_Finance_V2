@@ -85,7 +85,7 @@ function resumoDadosReais(
   cargaEfetiva: number,
   receitaMedia: number,
   historicoMeses: number,
-  dispersaoMensal: number,
+  dispersaoMensal: number
 ): string {
   const base =
     `Projecao de ${mesesProjetados} meses: ${brl(baseMensal)}/mes e ${brl(totalPeriodo)} no periodo, ` +
@@ -120,18 +120,14 @@ function resumoSemHistorico(mesesLidos: number, cargaIndefinida: boolean): strin
 
 export function projetarCargaTributaria(
   historico: HistoricoFaturamento[],
-  mesesProjetados: number = MESES_PROJETADOS_PADRAO,
+  mesesProjetados: number = MESES_PROJETADOS_PADRAO
 ): ProjecaoCargaTributaria {
   const meses = Math.max(1, Math.trunc(mesesProjetados));
   const linhas = historico ?? [];
-  const receitaMediaMensal = Math.round(
-    media(linhas.map((l) => Number(l.receita_bruta ?? 0))),
-  );
+  const receitaMediaMensal = Math.round(media(linhas.map((l) => Number(l.receita_bruta ?? 0))));
   const carga = cargaEfetivaDeFaturamento(linhas);
 
-  const vazio = (
-    cargaIndefinida: boolean,
-  ): ProjecaoCargaTributaria => ({
+  const vazio = (cargaIndefinida: boolean): ProjecaoCargaTributaria => ({
     origem: 'sem_historico',
     historico_meses: linhas.length,
     carga_efetiva_pct: carga,
@@ -150,20 +146,17 @@ export function projetarCargaTributaria(
 
   const baseMensal = Math.round((receitaMediaMensal * carga) / 100);
   const dispersaoMensal = Math.round(
-    desvioPadrao(linhas.map((l) => Number(l.valor_impostos ?? 0))),
+    desvioPadrao(linhas.map((l) => Number(l.valor_impostos ?? 0)))
   );
 
-  const previsaoBase: PrevisaoMesCarga[] = Array.from(
-    { length: meses },
-    (_, indice) => ({
-      mes_offset: indice + 1,
-      total_tributos: baseMensal,
-      cbs: 0,
-      ibs: 0,
-      imposto_seletivo: 0,
-      confianca_pct: 0,
-    }),
-  );
+  const previsaoBase: PrevisaoMesCarga[] = Array.from({ length: meses }, (_, indice) => ({
+    mes_offset: indice + 1,
+    total_tributos: baseMensal,
+    cbs: 0,
+    ibs: 0,
+    imposto_seletivo: 0,
+    confianca_pct: 0,
+  }));
 
   const totalPeriodo = baseMensal * meses;
   const cenarioConservadorTotal = (baseMensal + dispersaoMensal) * meses;
@@ -186,7 +179,7 @@ export function projetarCargaTributaria(
       carga,
       receitaMediaMensal,
       linhas.length,
-      dispersaoMensal,
+      dispersaoMensal
     ),
   };
 }

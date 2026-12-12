@@ -40,7 +40,7 @@ describe('residuais da transicao (calcular-tributos)', () => {
 
   it('respeita as aliquotas antigas informadas na operacao', () => {
     const r = calcularTributosReforma(
-      { ...OPERACAO,"aliquotaICMS": 12, aliquotaISS: 2, aliquotaPIS: 0, aliquotaCOFINS: 0 },
+      { ...OPERACAO, aliquotaICMS: 12, aliquotaISS: 2, aliquotaPIS: 0, aliquotaCOFINS: 0 },
       2026
     );
     expect(r.icmsResidual).toBeCloseTo(12_000, 2);

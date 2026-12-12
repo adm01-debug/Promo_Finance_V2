@@ -235,9 +235,7 @@ export function ResultadoTributos({ resultado, anoReferencia, faseAtual }: Props
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Alíquota Efetiva</span>
-                  <Badge variant="secondary">
-                    {aliquotaEfetivaPercentual.toFixed(2)}%
-                  </Badge>
+                  <Badge variant="secondary">{aliquotaEfetivaPercentual.toFixed(2)}%</Badge>
                 </div>
               </div>
 

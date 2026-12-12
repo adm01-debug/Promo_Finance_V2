@@ -22,7 +22,7 @@ Deno.test('projecao: meses futuros repetem a carga atual, sem sazonalidade nem t
   }
   assertEquals(
     projecao.previsao_base.map((m) => m.mes_offset),
-    [1, 2, 3, 4, 5, 6],
+    [1, 2, 3, 4, 5, 6]
   );
 });
 
