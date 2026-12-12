@@ -4,6 +4,27 @@
 > webhooks). Base: `main` @ `8254da0` (2026-11-22). Documento de **plano** — nada aqui foi aplicado.
 > Em conflito com este arquivo, vale `AGENTS.md`.
 
+## Status de execução — reconferência 2026-12-12 (HEAD `ca8b135a7`)
+
+> Escrito como plano em 2026-11-22. Os itens abaixo **já estão na `main`** e não devem ser reimplementados;
+> conferidos por leitura de código nesta data. As demais etapas do documento continuam como plano.
+
+| Etapa | Estado | Evidência (main @ `ca8b135a7`) |
+| --- | --- | --- |
+| E-001 · XSS na exportação | **Feito** | `src/lib/export-utils.ts:22-25` (`escapeHtml`) e `src/lib/pdf-generator/utils.ts:16-20` (popup com `DOMPurify.sanitize`) |
+| E-002 · aprovação por prefixo de id | **Feito** | `src/hooks/expert-actions/financial-actions.ts:56` (`UUID_RE`), com escopo de empresas logo abaixo |
+| E-003 · `alertas` sem empresa | **Feito** | `src/hooks/useAlertas.ts:35,41` recebem `empresaId` e filtram com `exigirEmpresa` |
+| E-004 · injeção de fórmula no CSV | **Feito** | `src/lib/export-utils.ts:31-37` (`neutralizarFormula` prefixa apóstrofo) |
+| E-017 · parcelas 1 dia antes | **Feito** | `src/hooks/useAcordosParcelamento.ts:73` usa `parseISO` em vez de `new Date('yyyy-MM-dd')` |
+| E-018 · dinheiro em float | **Feito** | `src/hooks/useAcordosParcelamento.ts:51-59` em centavos (`valueToCents` em `src/lib/currency.ts:215`) com sobra distribuída |
+| E-029 · MFA decorativo | **Feito** | `src/hooks/useNivelGarantia.ts:25,49` lê `getAuthenticatorAssuranceLevel` e detecta desafio `aal1 -> aal2` |
+| E-030 · rotas admin sem papel | **Feito** | 23 das 28 rotas de `src/routes/adminRoutes.tsx` declaram `ProtectedRoute requiredRoles={['admin']}`; as 5 restantes são `/configuracoes*` (preferências do próprio usuário), abertas de propósito — não é pendência |
+| E-042 · `refetchOnMount:false` global | **Feito** | `src/lib/queryClient.ts:109` fixa `refetchOnMount: true` |
+| E-066 · shell remonta a cada navegação | **Feito** | `src/routes/layoutRoutes.tsx:31-38` (`LayoutProtegido` monta o `MainLayout` uma vez, `<Outlet>` troca o conteúdo) e `src/App.tsx:131` |
+| E-154 · módulo único de erro HTTP | **Feito** | `supabase/functions/_shared/http-errors.ts` importado por 90 arquivos de `supabase/functions` |
+| E-005 · CSP com `'unsafe-eval'` | **Pendente** | `vercel.json:40` ainda traz `'unsafe-eval'` em `script-src`; remover exige medir num preview deploy (não medido aqui) |
+
+
 ## 0. Como este plano foi produzido
 
 | Item | Detalhe |
