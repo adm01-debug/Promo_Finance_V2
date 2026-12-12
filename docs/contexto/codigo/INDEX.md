@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e312e17b3ab1735c53b3d03b8cfc5de98b6dec8` (2026-12-12T18:47:55-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b5b7299392708a1ea6b2e21895b6adaf7da18aa` (2026-12-12T19:51:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3157), SQL (1330), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1331), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5102 |
+| arquivos_total | 5103 |
 | arquivos_codigo | 3301 |
-| linhas_codigo | 571218 |
+| linhas_codigo | 571223 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1237 |
+| migrations | 1238 |
 | cron_jobs | 38 |
 | testes | 948 |
 | workflows | 20 |
@@ -674,6 +674,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `5b5b729` fix(alertas): janela de vencimento passa a respeitar a preferencia do usuario (#917)
 - 2026-12-12 `0e312e1` fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)
 - 2026-12-12 `df3c976` fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)
 - 2026-12-12 `4ac5de3` fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)
@@ -688,7 +689,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `ab95e83` chore: aplica prettier em 5 arquivos das PRs integradas
 - 2026-12-12 `2a37c79` docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)
 - 2026-12-12 `76055fc` feat(empresa): liga o assistente de CNPJ nos formularios de despesa, receita e boleto
-- 2026-12-12 `b3bfe92` merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

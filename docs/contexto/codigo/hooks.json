@@ -6492,7 +6492,7 @@
     "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema"
    ],
-   "linhas": 199,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [
     "user_preferences"
