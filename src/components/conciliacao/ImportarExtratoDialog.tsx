@@ -58,16 +58,57 @@ export function ImportarExtratoDialog({
   const [retomada, setRetomada] = useState<{ ja: number; updatedAt: number } | null>(null);
   // Último arquivo lido: "Tentar novamente" reprocessa sem pedir de novo (N-134).
   const lastFileRef = useRef<File | null>(null);
+  // Layout de colunas da conta, carregado junto com o arquivo (item 47).
+  const [mapeamentoExtrato, setMapeamentoExtrato] = useState<Record<string, string>>({});
 
   // Transações já lidas e selecionadas: Voltar, link e fechar a aba pedem
   // confirmação (N-124).
   useUnsavedChangesGuard(open && step === 'preview');
+
+  // Grava o layout em `contas_bancarias.configuracoes_conciliacao.mapeamento_extrato`.
+  // É de lá que o parser lê o mapeamento no próximo extrato da mesma conta.
+  const salvarMapeamento = async (mapa: Record<string, string>) => {
+    if (!contaBancariaId) return;
+    const limpo = Object.fromEntries(
+      Object.entries(mapa).filter(([, v]) => typeof v === 'string' && v.trim() !== '')
+    );
+    const { data: atual, error: erroLeitura } = await supabase
+      .from('contas_bancarias')
+      .select('configuracoes_conciliacao')
+      .eq('id', contaBancariaId)
+      .maybeSingle();
+    if (erroLeitura) {
+      toast.error('Não foi possível ler a configuração da conta', {
+        description: erroLeitura.message,
+      });
+      return;
+    }
+    // Preserva o resto da configuração de conciliação (tolerâncias, alertas):
+    // sobrescrever o objeto inteiro apagaria o que a tela de configuração salvou.
+    const configAtual = (atual?.configuracoes_conciliacao ?? {}) as Record<string, unknown>;
+    const { error } = await supabase
+      .from('contas_bancarias')
+      .update({
+        configuracoes_conciliacao: {
+          ...configAtual,
+          mapeamento_extrato: limpo,
+        } as unknown as import('@/integrations/supabase/types').Json,
+      })
+      .eq('id', contaBancariaId);
+    if (error) {
+      toast.error('Erro ao salvar o layout', { description: error.message });
+      return;
+    }
+    setMapeamentoExtrato(limpo);
+    toast.success('Layout salvo: o próximo extrato desta conta já usa essas colunas');
+  };
 
   const resetState = () => {
     setStep('upload');
     setProgress(0);
     setResultado(null);
     setSelectedTransacoes(new Set());
+    setMapeamentoExtrato({});
     setCheckpointKey(null);
     setRetomada(null);
     lastFileRef.current = null;
@@ -177,6 +218,7 @@ export function ImportarExtratoDialog({
           } | null;
           if (cfg?.mapeamento_extrato) {
             mapeamento = cfg.mapeamento_extrato;
+            setMapeamentoExtrato(cfg.mapeamento_extrato);
           }
         }
 
@@ -377,6 +419,8 @@ export function ImportarExtratoDialog({
                 selectedTransacoes={selectedTransacoes}
                 onToggleTransacao={toggleTransacao}
                 onToggleAll={toggleAll}
+                mapeamentoInicial={mapeamentoExtrato}
+                onSalvarMapeamento={contaBancariaId ? salvarMapeamento : undefined}
               />
             </motion.div>
           )}

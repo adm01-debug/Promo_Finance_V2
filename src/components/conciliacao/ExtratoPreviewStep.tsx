@@ -34,6 +34,10 @@ interface Props {
   selectedTransacoes: Set<string>;
   onToggleTransacao: (id: string) => void;
   onToggleAll: () => void;
+  /** Mapeamento de colunas persistido na conta (chaves: data/valor/descricao/tipo). */
+  mapeamentoInicial?: Record<string, string>;
+  /** Grava o mapeamento na conta bancária. Sem isto o botão fica desabilitado. */
+  onSalvarMapeamento?: (mapeamento: Record<string, string>) => Promise<void>;
 }
 
 export function ExtratoPreviewStep({
@@ -42,9 +46,27 @@ export function ExtratoPreviewStep({
   selectedTransacoes,
   onToggleTransacao,
   onToggleAll,
+  mapeamentoInicial,
+  onSalvarMapeamento,
 }: Props) {
   const { currentEmpresaId } = useAuth();
   const [showMapping, setShowMapping] = useState(false);
+  const [mapeamento, setMapeamento] = useState<Record<string, string>>(
+    () => mapeamentoInicial ?? {}
+  );
+  const [salvando, setSalvando] = useState(false);
+  // Sem conta vinculada não há onde persistir: o botão informa em vez de fingir.
+  const podeSalvar = Boolean(onSalvarMapeamento);
+
+  const salvarMapeamento = async () => {
+    if (!onSalvarMapeamento) return;
+    setSalvando(true);
+    try {
+      await onSalvarMapeamento(mapeamento);
+    } finally {
+      setSalvando(false);
+    }
+  };
 
   // Buscar regras para mostrar sugestões no preview
   const { data: regras } = useQuery({
@@ -123,6 +145,8 @@ export function ExtratoPreviewStep({
                   </Label>
                   <Input
                     placeholder="Ex: Data"
+                    value={mapeamento.data ?? ''}
+                    onChange={(e) => setMapeamento((m) => ({ ...m, data: e.target.value }))}
                     className="h-8 text-xs rounded-lg bg-background/50"
                   />
                 </div>
@@ -132,6 +156,8 @@ export function ExtratoPreviewStep({
                   </Label>
                   <Input
                     placeholder="Ex: Valor"
+                    value={mapeamento.valor ?? ''}
+                    onChange={(e) => setMapeamento((m) => ({ ...m, valor: e.target.value }))}
                     className="h-8 text-xs rounded-lg bg-background/50"
                   />
                 </div>
@@ -141,6 +167,8 @@ export function ExtratoPreviewStep({
                   </Label>
                   <Input
                     placeholder="Ex: Descrição"
+                    value={mapeamento.descricao ?? ''}
+                    onChange={(e) => setMapeamento((m) => ({ ...m, descricao: e.target.value }))}
                     className="h-8 text-xs rounded-lg bg-background/50"
                   />
                 </div>
@@ -150,13 +178,26 @@ export function ExtratoPreviewStep({
                   </Label>
                   <Input
                     placeholder="Ex: Tipo"
+                    value={mapeamento.tipo ?? ''}
+                    onChange={(e) => setMapeamento((m) => ({ ...m, tipo: e.target.value }))}
                     className="h-8 text-xs rounded-lg bg-background/50"
                   />
                 </div>
               </div>
-              <div className="flex justify-end">
-                <Button size="sm" className="h-7 text-[10px] font-black rounded-lg">
-                  Salvar Layout Alpha
+              <div className="flex items-center justify-end gap-2">
+                {!podeSalvar && (
+                  <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">
+                    Vincule uma conta bancária para salvar o layout
+                  </p>
+                )}
+                <Button
+                  size="sm"
+                  onClick={salvarMapeamento}
+                  disabled={!podeSalvar || salvando}
+                  title="Salvar o layout de colunas desta conta; o próximo extrato dela já é lido com ele"
+                  className="h-7 text-[10px] font-black rounded-lg"
+                >
+                  {salvando ? 'Salvando...' : 'Salvar layout'}
                 </Button>
               </div>
             </CollapsibleContent>
