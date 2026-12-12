@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8d4267c9c` · branch `main` · 2026-12-12 14:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `279e025596` · branch `main` · 2026-12-12 14:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_comprovante_pagamento_pix` | Transferência % não existe | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `registrar_comprovante_pagamento_pix` | Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %) | `supabase/migrations/20261215110000_pagamento_efetuado_evento.sql` |
 | `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
-| … +6 linhas — lista completa em `context.json` | | |
+| … +7 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8d4267c9c9b018d7295875d6ea4f66abcd6a860` (2026-12-12T10:56:17-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `279e0255966762c49bcbedd99b34a9327c8f27da` (2026-12-12T14:43:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3157), SQL (1324), Markdown (248), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1325), Markdown (248), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5094 |
+| arquivos_total | 5095 |
 | arquivos_codigo | 3301 |
 | linhas_codigo | 571218 |
 | rotas | 134 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1231 |
+| migrations | 1232 |
 | cron_jobs | 37 |
 | testes | 948 |
 | workflows | 20 |
@@ -500,8 +500,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (24)
 - scripts/integrity/baseline/expected-policies.json (17)
 - bun.lock (13)
-- env.manifest.json (12)
 - package.json (12)
+- env.manifest.json (11)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - supabase/functions/asaas-webhook/index.ts (10)
@@ -673,6 +673,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `279e025` feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)
 - 2026-12-12 `d8d4267` Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300
 - 2026-12-12 `34c14f0` Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300
 - 2026-12-12 `6f8bdd3` Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905
@@ -687,7 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `9f1fec7` Merge remote-tracking branch 'origin/claude/feat-liga-troca-empresa-header-261215-2000' into claude/valida-lote-261215-2
 - 2026-12-12 `55861ad` Merge remote-tracking branch 'origin/claude/feat-catalogo-cobertura-motor-261215-1900' into claude/valida-lote-261215-23
 - 2026-12-12 `b13ccad` Merge remote-tracking branch 'origin/claude/fix-whatsapp-config-honesta-fmt-261215-1830' into claude/valida-lote-261215-
-- 2026-12-12 `61bdb3b` Merge remote-tracking branch 'origin/claude/fix-ui-rotulos-sem-motor-261212-0508' into claude/valida-lote-261215-2300
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

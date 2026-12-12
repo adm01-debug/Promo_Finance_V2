@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d8d4267c9c9b018d7295875d6ea4f66abcd6a860",
+  "commit": "279e0255966762c49bcbedd99b34a9327c8f27da",
   "branch": "main",
-  "data_commit": "2026-12-12T10:56:17-03:00",
+  "data_commit": "2026-12-12T14:43:41Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "279e025",
+    "data": "2026-12-12",
+    "assunto": "feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)"
+   },
    {
     "sha": "d8d4267",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "3b1f387",
     "data": "2026-12-12",
     "assunto": "Merge remote-tracking branch 'origin/claude/fix-statuspage-dados-ficticios-261215-1030' into claude/valida-lote-261215-2"
-   },
-   {
-    "sha": "a85d593",
-    "data": "2026-12-12",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-health-realtime-e-service-role-261215-1000' into claude/valida-lote-2612"
    }
   ],
-  "arquivos_mudados_7d": 1128,
+  "arquivos_mudados_7d": 1129,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "pasta": "src/components/conciliacao",
@@ -214,12 +214,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 12
+    "arquivo": "env.manifest.json",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 7
    },
@@ -294,7 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "mudancas": 6
    }
   ],
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5094,
+  "arquivos_total": 5095,
   "arquivos_codigo": 3301,
   "linhas_codigo": 571218,
   "rotas": 134,
@@ -338,7 +338,7 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1231,
+  "migrations": 1232,
   "cron_jobs": 37,
   "testes": 948,
   "workflows": 20,
