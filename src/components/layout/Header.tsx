@@ -32,6 +32,7 @@ import { LIMITE_ALERTAS_HEADER, useAlertas, useAlertasNaoLidos } from '@/hooks/u
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
+import { EmpresaSwitcher } from './EmpresaSwitcher';
 
 interface HeaderProps {
   sidebarCollapsed?: boolean;
@@ -132,11 +133,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
           </div>
 
           {empresaLabel && (
-            <div className="hidden xl:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-primary/5 border border-primary/10 shadow-sm transition-all hover:bg-primary/10 cursor-default">
-              <div className="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.5)]" />
-              <span className="text-caption text-primary truncate max-w-[200px]">
-                {empresaLabel}
-              </span>
+            <div className="hidden xl:flex items-center">
+              {/* Troca da empresa ativa. Antes o header só exibia o nome num
+                  <div> estático: não havia como mudar de empresa pela UI
+                  depois da primeira escolha. */}
+              <EmpresaSwitcher />
             </div>
           )}
         </div>

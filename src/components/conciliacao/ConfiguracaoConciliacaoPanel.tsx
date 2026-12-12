@@ -37,6 +37,8 @@ interface ConciliacaoConfig {
   periodo_tolerancia_dias: number;
   alertas_inadimplencia?: AlertaConfig;
   alertas_conciliacao?: AlertaConfig;
+  /** Layout de colunas do CSV, gravado na importação de extrato (item 47). */
+  mapeamento_extrato?: Record<string, string>;
 }
 
 export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) {
@@ -87,11 +89,22 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
   const updateConfig = useMutation({
     mutationFn: async () => {
       if (!selectedContaId) return;
+      // Reler antes de gravar: o formulário não edita `mapeamento_extrato`, e
+      // enviar o objeto inteiro apagaria o layout salvo na importação (item 47).
+      const { data: atual, error: erroLeitura } = await supabase
+        .from('contas_bancarias')
+        .select('configuracoes_conciliacao')
+        .eq('id', selectedContaId)
+        .maybeSingle();
+      if (erroLeitura) throw erroLeitura;
+      const preservado = (atual?.configuracoes_conciliacao ?? {}) as Record<string, unknown>;
       const { error } = await supabase
         .from('contas_bancarias')
         .update({
-          configuracoes_conciliacao:
-            config as unknown as import('@/integrations/supabase/types').Json,
+          configuracoes_conciliacao: {
+            ...preservado,
+            ...config,
+          } as unknown as import('@/integrations/supabase/types').Json,
         })
         .eq('id', selectedContaId);
       if (error) throw error;

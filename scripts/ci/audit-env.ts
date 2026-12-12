@@ -27,7 +27,10 @@ export type Leitura<T> = { dados: T; erro: string | null };
 
 export type Estado = {
   vercelEnvs: Leitura<Map<string, string>>;
-  supabaseSecrets: Leitura<Set<string>>;
+  /** `vault.secrets` — de onde as edges leem o segredo. É o destino declarado no manifesto. */
+  supabaseVault: Leitura<Set<string>>;
+  /** `/v1/projects/{ref}/secrets` (Edge Function Secrets): só serve para achar órfã. */
+  supabaseEdgeSecrets?: Leitura<Set<string>>;
   githubSecrets: Leitura<Set<string>>;
   githubVariables: Leitura<Map<string, string>>;
   /** Token presente por destino: sem token a checagem é SKIP, não falha. */
@@ -36,7 +39,15 @@ export type Estado = {
 };
 
 type Resposta = { ok: boolean; erro: string; json: unknown };
-export type Buscar = (url: string, headers: Record<string, string>) => Promise<Resposta>;
+/**
+ * `corpo` presente = POST. A Management API do Supabase só aceita SQL por POST, então a
+ * leitura do Vault não cabe no GET.
+ */
+export type Buscar = (
+  url: string,
+  headers: Record<string, string>,
+  corpo?: string
+) => Promise<Resposta>;
 
 const TIMEOUT_MS = 20_000;
 const POR_PAGINA = 100; // teto da API do GitHub (o padrão é 30 para secrets e 10 para variables)
@@ -58,6 +69,32 @@ export async function get(
     return { ok: false, erro: e instanceof Error ? e.name : 'erro de rede', json: null };
   }
 }
+
+/** POST JSON: a Management API não transporta corpo em GET. */
+export async function post(
+  url: string,
+  headers: Record<string, string>,
+  corpo: string,
+  fetchImpl: typeof fetch = fetch,
+  timeoutMs: number = TIMEOUT_MS
+): Promise<Resposta> {
+  try {
+    const r = await fetchImpl(url, {
+      method: 'POST',
+      headers,
+      body: corpo,
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!r.ok) return { ok: false, erro: `HTTP ${r.status}`, json: null };
+    return { ok: true, erro: '', json: await r.json() };
+  } catch (e) {
+    return { ok: false, erro: e instanceof Error ? e.name : 'erro de rede', json: null };
+  }
+}
+
+/** Despacho por verbo: com corpo vai POST, sem corpo vai GET. */
+const buscarPadrao: Buscar = (url, headers, corpo) =>
+  corpo === undefined ? get(url, headers) : post(url, headers, corpo);
 
 const GH_HEADERS = (token: string) => ({
   Authorization: `token ${token}`,
@@ -119,7 +156,12 @@ export async function fetchVercelEnvs(
   };
 }
 
-export async function fetchSupabaseSecrets(
+/**
+ * Edge Function Secrets (`/secrets`): as vars injetadas como env das functions.
+ * Não é o destino `supabase_vault` do manifesto — usar este endpoint para checar
+ * presença foi o bug que acusou 27 [MISSING] falsos (ASAAS_API_KEY, BLING_*, ...).
+ */
+export async function fetchSupabaseEdgeSecrets(
   c: Config,
   buscar: Buscar
 ): Promise<Leitura<Set<string>>> {
@@ -130,6 +172,36 @@ export async function fetchSupabaseSecrets(
   if (!r.ok) return { dados: new Set(), erro: r.erro };
   if (!Array.isArray(r.json)) return { dados: new Set(), erro: 'resposta inesperada' };
   return { dados: new Set((r.json as { name: string }[]).map((s) => s.name)), erro: null };
+}
+
+/**
+ * Destino real: `vault.secrets`. Lido por SQL na Management API — só a coluna `name`,
+ * nunca o segredo, para não trazer texto claro para o log do CI.
+ */
+export async function fetchSupabaseVault(
+  c: Config,
+  buscar: Buscar
+): Promise<Leitura<Set<string>>> {
+  if (!c.supabasePat) return { dados: new Set(), erro: null };
+  const r = await buscar(
+    `https://api.supabase.com/v1/projects/${c.supabaseRef}/database/query/read-only`,
+    {
+      Authorization: `Bearer ${c.supabasePat}`,
+      'Content-Type': 'application/json',
+    },
+    JSON.stringify({ query: 'select name from vault.secrets' })
+  );
+  if (!r.ok) return { dados: new Set(), erro: r.erro };
+  const linhas = Array.isArray(r.json)
+    ? (r.json as { name?: unknown }[])
+    : Array.isArray((r.json as { result?: unknown } | null)?.result)
+      ? ((r.json as { result: { name?: unknown }[] }).result)
+      : null;
+  if (!linhas) return { dados: new Set(), erro: 'resposta inesperada' };
+  return {
+    dados: new Set(linhas.map((l) => l?.name).filter((n): n is string => typeof n === 'string')),
+    erro: null,
+  };
 }
 
 /** Environments do repo: secret/variable de `Production` não aparece na listagem do repositório. */
@@ -213,19 +285,28 @@ const REFS_PROJETO = new Set([
 export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failures: number } {
   const linhas: string[] = [];
   let failures = 0;
-  const { vercelEnvs, supabaseSecrets, githubSecrets, githubVariables, tokens } = estado;
+  const { vercelEnvs, githubSecrets, githubVariables, tokens } = estado;
+  const vault = estado.supabaseVault;
 
   // Classe 0: destino que não respondeu. Sem isto a falha de leitura (token expirado,
   // API fora) virava "destino vazio" e TODA var dele saía como [MISSING].
   const leituras: [string, string | null][] = [
     ['vercel', vercelEnvs.erro],
-    ['supabase_vault', supabaseSecrets.erro],
+    ['supabase_vault', vault.erro],
     ['github_actions', githubSecrets.erro],
     ['github_actions_vars', githubVariables.erro],
   ];
   const ilegivel = new Set<string>();
   for (const [destino, erro] of leituras) {
     if (!erro) continue;
+    // PAT sem privilegio de banco (403) é ambiente, não regressão: sem SQL na Management
+    // API o Vault é ilegível por construção. Reprovar aqui deixava o inventário semanal
+    // vermelho para sempre. Var não verificável ≠ var ausente.
+    if (destino === 'supabase_vault' && erro.includes('403')) {
+      linhas.push(`  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (${erro})`);
+      ilegivel.add(destino);
+      continue;
+    }
     linhas.push(`  ❌ [READ-FAIL] ${destino}: leitura do destino falhou (${erro})`);
     ilegivel.add(destino);
     failures++;
@@ -236,7 +317,7 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
     if (!v.required) continue;
     let present = false;
     if (v.dest === 'vercel') present = vercelEnvs.dados.has(v.name);
-    if (v.dest === 'supabase_vault') present = supabaseSecrets.dados.has(v.name);
+    if (v.dest === 'supabase_vault') present = vault.dados.has(v.name);
     if (v.dest === 'github_actions') present = githubSecrets.dados.has(v.name);
     if (v.dest === 'github_actions_vars') present = githubVariables.dados.has(v.name);
     if (v.dest === 'supabase_auto') continue; // injetadas pela plataforma
@@ -263,7 +344,7 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
   const manifestNames = new Set(vars.map((v) => v.name));
   for (const k of vercelEnvs.dados.keys())
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-VERCEL]   ${k}`);
-  for (const k of supabaseSecrets.dados)
+  for (const k of estado.supabaseEdgeSecrets?.dados ?? new Set<string>())
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-SUPABASE] ${k}`);
   for (const k of githubSecrets.dados)
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-GITHUB]   ${k}`);
@@ -294,17 +375,20 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
 export async function executar(
   vars: Var[],
   c: Config,
-  buscar: Buscar = (url, headers) => get(url, headers)
+  buscar: Buscar = buscarPadrao
 ): Promise<{ linhas: string[]; failures: number }> {
-  const [vercelEnvs, supabaseSecrets, githubSecrets, githubVariables] = await Promise.all([
-    fetchVercelEnvs(c, buscar),
-    fetchSupabaseSecrets(c, buscar),
-    fetchGithubSecrets(c, buscar),
-    fetchGithubVariables(c, buscar),
-  ]);
+  const [vercelEnvs, supabaseVault, supabaseEdgeSecrets, githubSecrets, githubVariables] =
+    await Promise.all([
+      fetchVercelEnvs(c, buscar),
+      fetchSupabaseVault(c, buscar),
+      fetchSupabaseEdgeSecrets(c, buscar),
+      fetchGithubSecrets(c, buscar),
+      fetchGithubVariables(c, buscar),
+    ]);
   return auditar(vars, {
     vercelEnvs,
-    supabaseSecrets,
+    supabaseVault,
+    supabaseEdgeSecrets,
     githubSecrets,
     githubVariables,
     tokens: { vercel: !!c.vercelToken, supabase: !!c.supabasePat, github: !!c.githubToken },

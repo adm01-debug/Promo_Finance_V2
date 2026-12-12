@@ -26,19 +26,22 @@ export function DRETributariaPanel({ empresaId }: Props) {
     const rows: [string, string][] = [
       ['Período', dre.periodo],
       ['Receita Bruta', formatBRL(dre.receita_bruta)],
-      ['(-) CBS', formatBRL(dre.deducoes.cbs)],
-      ['(-) IBS', formatBRL(dre.deducoes.ibs)],
-      ['(-) Imposto Seletivo', formatBRL(dre.deducoes.imposto_seletivo)],
-      ['(-) PIS', formatBRL(dre.deducoes.pis)],
-      ['(-) COFINS', formatBRL(dre.deducoes.cofins)],
-      ['(-) ICMS', formatBRL(dre.deducoes.icms)],
-      ['(-) ISS', formatBRL(dre.deducoes.iss)],
+      ...(dre.decomposicao === 'por_esfera'
+        ? ([
+            ['(-) Tributos federais', formatBRL(dre.tributos_federal ?? 0)],
+            ['(-) Tributos municipais', formatBRL(dre.tributos_municipal ?? 0)],
+          ] as [string, string][])
+        : ([['(-) Tributos apurados', formatBRL(dre.deducoes.total)]] as [string, string][])),
       ['(=) Receita Líquida', formatBRL(dre.receita_liquida)],
-      ['(-) Custos', formatBRL(dre.custos)],
-      ['(=) Lucro Bruto', formatBRL(dre.lucro_bruto)],
-      ['(-) IRPJ', formatBRL(dre.irpj)],
-      ['(-) CSLL', formatBRL(dre.csll)],
-      ['(=) Lucro Líquido', formatBRL(dre.lucro_liquido)],
+      ...(dre.lucro_liquido != null
+        ? ([
+            ['(-) Custos', formatBRL(dre.custos ?? 0)],
+            ['(=) Lucro Bruto', formatBRL(dre.lucro_bruto ?? 0)],
+            ['(-) IRPJ', formatBRL(dre.irpj ?? 0)],
+            ['(-) CSLL', formatBRL(dre.csll ?? 0)],
+            ['(=) Lucro Líquido', formatBRL(dre.lucro_liquido)],
+          ] as [string, string][])
+        : ([['Custos e resultado', 'não calculados no período']] as [string, string][])),
       ['Carga Tributária %', `${dre.carga_tributaria_pct.toFixed(2)}%`],
     ];
     const csv =
@@ -77,20 +80,35 @@ export function DRETributariaPanel({ empresaId }: Props) {
         {dre && (
           <div className="space-y-1">
             <Row label="Receita Bruta" value={dre.receita_bruta} bold />
-            <Section title="Deduções fiscais (CBS/IBS/IS/PIS/COFINS/ICMS/ISS)" />
-            <Row label="(-) CBS" value={-dre.deducoes.cbs} muted />
-            <Row label="(-) IBS" value={-dre.deducoes.ibs} muted />
-            <Row label="(-) Imposto Seletivo" value={-dre.deducoes.imposto_seletivo} muted />
-            <Row label="(-) PIS" value={-dre.deducoes.pis} muted />
-            <Row label="(-) COFINS" value={-dre.deducoes.cofins} muted />
-            <Row label="(-) ICMS" value={-dre.deducoes.icms} muted />
-            <Row label="(-) ISS" value={-dre.deducoes.iss} muted />
+            <Section title="Tributos apurados na competência" />
+            {dre.decomposicao === 'por_esfera' ? (
+              <>
+                <Row label="(-) Tributos federais" value={-(dre.tributos_federal ?? 0)} muted />
+                <Row label="(-) Tributos municipais" value={-(dre.tributos_municipal ?? 0)} muted />
+              </>
+            ) : (
+              <Row label="(-) Tributos apurados" value={-dre.deducoes.total} muted />
+            )}
             <Row label="(=) Receita Líquida" value={dre.receita_liquida} bold />
-            <Row label="(-) Custos" value={-dre.custos} muted />
-            <Row label="(=) Lucro Bruto" value={dre.lucro_bruto} bold />
-            <Row label="(-) IRPJ" value={-dre.irpj} muted />
-            <Row label="(-) CSLL" value={-dre.csll} muted />
-            <Row label="(=) Lucro Líquido Tributário" value={dre.lucro_liquido} bold highlight />
+            {dre.lucro_liquido != null ? (
+              <>
+                <Row label="(-) Custos" value={-(dre.custos ?? 0)} muted />
+                <Row label="(=) Lucro Bruto" value={dre.lucro_bruto ?? 0} bold />
+                <Row label="(-) IRPJ" value={-(dre.irpj ?? 0)} muted />
+                <Row label="(-) CSLL" value={-(dre.csll ?? 0)} muted />
+                <Row
+                  label="(=) Lucro Líquido Tributário"
+                  value={dre.lucro_liquido}
+                  bold
+                  highlight
+                />
+              </>
+            ) : (
+              <p className="px-2 pt-2 text-xs text-muted-foreground">
+                Custos, lucro, IRPJ e CSLL não são calculados nesta competência: não há despesas
+                lançadas para o período.
+              </p>
+            )}
 
             <div className="mt-4 flex items-center justify-between p-3 rounded-md bg-muted">
               <span className="text-sm">Carga tributária total</span>

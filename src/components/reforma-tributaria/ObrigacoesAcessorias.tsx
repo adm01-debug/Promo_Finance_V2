@@ -1,11 +1,10 @@
 // COMPONENTE: OBRIGAÇÕES ACESSÓRIAS
 // Dashboard de compliance tributário
 
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
   Table,
   TableBody,
@@ -21,138 +20,135 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Calendar, FileText, Send, Download, Bell, Info } from 'lucide-react';
+import { toast } from 'sonner';
 import {
-  Calendar,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  FileText,
-  Send,
-  Download,
-  Bell,
-  XCircle,
-} from 'lucide-react';
-import { format, isBefore, differenceInDays } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import type { ObrigacaoStatus, StatusObrigacao } from './ObrigacoesAcessorias.types';
-import { OBRIGACOES } from './ObrigacoesAcessorias.helpers';
+  chaveItem,
+  exportarCalendarioCsv,
+  gerarCalendario,
+  type ItemCalendario,
+  type SituacaoObrigacao,
+} from '@/lib/tributario/obrigacoes';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { useEntregasObrigacoes, useRegistrarEntregaObrigacao } from '@/hooks/useEntregasObrigacoes';
+import { todayISOLocal } from '@/lib/formatters';
+import {
+  EsferaBadge,
+  ObrigacoesStatusCards,
+  StatusObrigacaoBadge,
+} from './ObrigacoesAcessorias.presenter';
+import { esferaDoOrgao, type Esfera } from './ObrigacoesAcessorias.esfera';
+
+const MESES = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];
+
+const dataBR = (iso: string) => (iso.length === 10 ? iso.split('-').reverse().join('/') : iso);
 
 export function ObrigacoesAcessorias() {
-  const hoje = useMemo(() => new Date(), []);
-  const [anoSelecionado, setAnoSelecionado] = useState(hoje.getFullYear());
-  const [mesSelecionado, setMesSelecionado] = useState(hoje.getMonth() + 1);
-  const [filtroEsfera, setFiltroEsfera] = useState<'todas' | 'federal' | 'estadual' | 'municipal'>(
-    'todas'
-  );
+  const hoje = useMemo(() => todayISOLocal(), []);
+  const [anoSelecionado, setAnoSelecionado] = useState(Number(hoje.slice(0, 4)));
+  const [mesSelecionado, setMesSelecionado] = useState(Number(hoje.slice(5, 7)));
+  const [filtroEsfera, setFiltroEsfera] = useState<'todas' | Esfera>('todas');
 
-  // Gerar status das obrigações para o período
-  const obrigacoesStatus = useMemo((): ObrigacaoStatus[] => {
-    return OBRIGACOES.filter((ob) => {
-      // Filtrar por vigência
-      if (ob.vigenciaInicio && anoSelecionado < ob.vigenciaInicio) return false;
-      // Filtrar por esfera
-      if (filtroEsfera !== 'todas' && ob.esfera !== filtroEsfera) return false;
-      // Filtrar por periodicidade
-      if (ob.periodicidade === 'anual') {
-        return ob.mesVencimento === mesSelecionado;
+  const { currentEmpresaId } = useEmpresaScope();
+
+  const referencia = `${anoSelecionado}-${String(mesSelecionado).padStart(2, '0')}`;
+  const competencias = useMemo(() => [referencia], [referencia]);
+
+  const { data: entregas = [] } = useEntregasObrigacoes(competencias);
+  const registrar = useRegistrarEntregaObrigacao();
+
+  /** Chaves "obrigacaoId:competencia" com entrega registrada (mesmo formato do motor). */
+  const entregues = useMemo(() => {
+    const set = new Set<string>();
+    for (const e of entregas) {
+      if (e.status === 'entregue' || e.status === 'dispensada') {
+        set.add(chaveItem(e.obrigacao_id, e.competencia));
       }
-      if (ob.periodicidade === 'eventual') return false;
-      return true;
-    })
-      .map((ob) => {
-        const vencimento = new Date(anoSelecionado, mesSelecionado - 1, ob.diaVencimento || 15);
-        const diasRestantes = differenceInDays(vencimento, hoje);
-
-        let status: StatusObrigacao = 'pendente';
-        if (isBefore(vencimento, hoje)) {
-          status = 'atrasada';
-        } else if (diasRestantes <= 5) {
-          status = 'em_andamento';
-        }
-
-        return {
-          codigo: ob.codigo,
-          nome: ob.nome,
-          esfera: ob.esfera,
-          competencia: `${String(mesSelecionado).padStart(2, '0')}/${anoSelecionado}`,
-          vencimento,
-          status,
-          diasRestantes,
-        };
-      })
-      .sort((a, b) => a.vencimento.getTime() - b.vencimento.getTime());
-  }, [anoSelecionado, mesSelecionado, filtroEsfera, hoje]);
-
-  // Estatísticas
-  const stats = useMemo(() => {
-    const total = obrigacoesStatus.length;
-    const pendentes = obrigacoesStatus.filter((o) => o.status === 'pendente').length;
-    const emAndamento = obrigacoesStatus.filter((o) => o.status === 'em_andamento').length;
-    const atrasadas = obrigacoesStatus.filter((o) => o.status === 'atrasada').length;
-    const transmitidas = obrigacoesStatus.filter((o) => o.status === 'transmitida').length;
-    const percentualConcluido = total > 0 ? (transmitidas / total) * 100 : 0;
-
-    return { total, pendentes, emAndamento, atrasadas, transmitidas, percentualConcluido };
-  }, [obrigacoesStatus]);
-
-  const getStatusBadge = (status: StatusObrigacao, diasRestantes: number) => {
-    switch (status) {
-      case 'transmitida':
-        return (
-          <Badge className="bg-success">
-            <CheckCircle2 className="h-3 w-3 mr-1" />
-            Transmitida
-          </Badge>
-        );
-      case 'atrasada':
-        return (
-          <Badge variant="destructive">
-            <XCircle className="h-3 w-3 mr-1" />
-            Atrasada
-          </Badge>
-        );
-      case 'em_andamento':
-        return (
-          <Badge className="bg-warning text-warning-foreground">
-            <Clock className="h-3 w-3 mr-1" />
-            {diasRestantes}d restantes
-          </Badge>
-        );
-      case 'pendente':
-        return (
-          <Badge variant="outline">
-            <Clock className="h-3 w-3 mr-1" />
-            Pendente
-          </Badge>
-        );
-      default:
-        return <Badge variant="secondary">N/A</Badge>;
     }
-  };
+    return set;
+  }, [entregas]);
 
-  const getEsferaBadge = (esfera: string) => {
-    const cores: Record<string, string> = {
-      federal: 'bg-primary',
-      estadual: 'bg-success',
-      municipal: 'bg-accent',
+  /** Calendário real: prazos do catálogo canônico, não mais dia fixo genérico. */
+  const itens = useMemo<ItemCalendario[]>(() => {
+    return gerarCalendario({
+      competencias,
+      regime: 'todos',
+      hoje,
+      entregues,
+    }).sort((a, b) => a.prazo.localeCompare(b.prazo));
+  }, [competencias, hoje, entregues]);
+
+  const itensFiltrados = useMemo(() => {
+    if (filtroEsfera === 'todas') return itens;
+    return itens.filter((i) => esferaDoOrgao(i.orgao) === filtroEsfera);
+  }, [itens, filtroEsfera]);
+
+  const stats = useMemo(() => {
+    const contar = (s: SituacaoObrigacao) => itensFiltrados.filter((i) => i.situacao === s).length;
+    const total = itensFiltrados.length;
+    const transmitidas = contar('entregue');
+    return {
+      total,
+      pendentes: contar('futura'),
+      emAndamento: contar('proxima') + contar('vence_hoje'),
+      atrasadas: contar('vencida'),
+      transmitidas,
+      percentualConcluido: total > 0 ? (transmitidas / total) * 100 : 0,
     };
-    return <Badge className={cores[esfera]}>{esfera}</Badge>;
+  }, [itensFiltrados]);
+
+  /** Marca a entrega no banco; o mesmo botão volta para pendente se o registro estiver errado. */
+  const handleRegistrar = (item: ItemCalendario) => {
+    if (!currentEmpresaId) {
+      toast.error('Selecione uma empresa para registrar a entrega.');
+      return;
+    }
+    const marcando = item.situacao !== 'entregue';
+    registrar.mutate(
+      {
+        obrigacaoId: item.obrigacaoId,
+        competencia: item.competencia,
+        prazo: item.prazo,
+        status: marcando ? 'entregue' : 'pendente',
+        dataEntrega: marcando ? hoje : null,
+      },
+      {
+        onSuccess: () =>
+          toast.success(
+            marcando
+              ? `${item.nome} ${item.competencia} registrada como entregue.`
+              : `${item.nome} ${item.competencia} voltou para pendente.`
+          ),
+      }
+    );
   };
 
-  const meses = [
-    'Janeiro',
-    'Fevereiro',
-    'Março',
-    'Abril',
-    'Maio',
-    'Junho',
-    'Julho',
-    'Agosto',
-    'Setembro',
-    'Outubro',
-    'Novembro',
-    'Dezembro',
-  ];
+  const handleExportar = () => {
+    if (itensFiltrados.length === 0) {
+      toast.error('Nenhuma obrigação para exportar neste período.');
+      return;
+    }
+    const csv = exportarCalendarioCsv(itensFiltrados);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `obrigacoes-${referencia}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="space-y-6">
@@ -166,12 +162,7 @@ export function ObrigacoesAcessorias() {
           <p className="text-sm text-muted-foreground">Calendário de compliance tributário</p>
         </div>
         <div className="flex gap-2">
-          <Select
-            value={filtroEsfera}
-            onValueChange={(v: 'todas' | 'federal' | 'estadual' | 'municipal') =>
-              setFiltroEsfera(v)
-            }
-          >
+          <Select value={filtroEsfera} onValueChange={(v: 'todas' | Esfera) => setFiltroEsfera(v)}>
             <SelectTrigger className="w-[120px]">
               <SelectValue />
             </SelectTrigger>
@@ -179,7 +170,6 @@ export function ObrigacoesAcessorias() {
               <SelectItem value="todas">Todas</SelectItem>
               <SelectItem value="federal">Federal</SelectItem>
               <SelectItem value="estadual">Estadual</SelectItem>
-              <SelectItem value="municipal">Municipal</SelectItem>
             </SelectContent>
           </Select>
           <Select
@@ -190,8 +180,8 @@ export function ObrigacoesAcessorias() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {meses.map((m, i) => (
-                <SelectItem key={i} value={String(i + 1)}>
+              {MESES.map((m, i) => (
+                <SelectItem key={m} value={String(i + 1)}>
                   {m}
                 </SelectItem>
               ))}
@@ -215,76 +205,27 @@ export function ObrigacoesAcessorias() {
         </div>
       </div>
 
-      {/* Cards de Status */}
-      <div className="grid gap-4 md:grid-cols-5">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Total</CardTitle>
-            <FileText className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-            <Progress value={stats.percentualConcluido} className="mt-2" />
-          </CardContent>
-        </Card>
+      {!currentEmpresaId && (
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertDescription>
+            Selecione uma empresa no seletor superior para registrar e consultar entregas.
+          </AlertDescription>
+        </Alert>
+      )}
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Pendentes</CardTitle>
-            <Clock className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.pendentes}</div>
-            <p className="text-xs text-muted-foreground">Aguardando envio</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-warning/20 bg-warning/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Urgentes</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-warning" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-warning">{stats.emAndamento}</div>
-            <p className="text-xs text-muted-foreground">Menos de 5 dias</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-destructive/20 bg-destructive/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Atrasadas</CardTitle>
-            <XCircle className="h-4 w-4 text-destructive" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-destructive">{stats.atrasadas}</div>
-            <p className="text-xs text-muted-foreground">Requer ação imediata</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-success/20 bg-success/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Transmitidas</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-success" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-success">{stats.transmitidas}</div>
-            <p className="text-xs text-muted-foreground">
-              {stats.percentualConcluido.toFixed(0)}% concluído
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <ObrigacoesStatusCards resumo={stats} />
 
       {/* Tabela de Obrigações */}
       <Card>
         <CardHeader>
           <CardTitle>
-            Calendário de Entregas - {meses[mesSelecionado - 1]}/{anoSelecionado}
+            Calendário de Entregas - {MESES[mesSelecionado - 1]}/{anoSelecionado}
           </CardTitle>
           <CardDescription>Obrigações ordenadas por data de vencimento</CardDescription>
         </CardHeader>
         <CardContent>
-          {obrigacoesStatus.length > 0 ? (
+          {itensFiltrados.length > 0 ? (
             <Table>
               <TableHeader>
                 <TableRow>
@@ -297,34 +238,52 @@ export function ObrigacoesAcessorias() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {obrigacoesStatus.map((ob) => (
+                {itensFiltrados.map((item) => (
                   <TableRow
-                    key={ob.codigo}
-                    className={ob.status === 'atrasada' ? 'bg-destructive/5' : ''}
+                    key={chaveItem(item.obrigacaoId, item.competencia)}
+                    className={item.situacao === 'vencida' ? 'bg-destructive/5' : ''}
                   >
                     <TableCell>
                       <div>
-                        <span className="font-medium">{ob.nome}</span>
-                        <span className="text-xs text-muted-foreground ml-2">({ob.codigo})</span>
+                        <span className="font-medium">{item.nome}</span>
+                        <span className="text-xs text-muted-foreground ml-2">
+                          ({item.baseLegal})
+                        </span>
                       </div>
                     </TableCell>
-                    <TableCell>{getEsferaBadge(ob.esfera)}</TableCell>
-                    <TableCell>{ob.competencia}</TableCell>
+                    <TableCell>
+                      <EsferaBadge orgao={item.orgao} />
+                    </TableCell>
+                    <TableCell>{item.competencia}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 text-muted-foreground" />
-                        {format(ob.vencimento, 'dd/MM/yyyy', { locale: ptBR })}
+                        {dataBR(item.prazo)}
                       </div>
                     </TableCell>
-                    <TableCell>{getStatusBadge(ob.status, ob.diasRestantes)}</TableCell>
+                    <TableCell>
+                      <StatusObrigacaoBadge item={item} />
+                    </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
-                        <Button size="sm" variant="outline">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={handleExportar}
+                          title="Exportar o calendário do período em CSV"
+                        >
                           <Download className="h-3 w-3" />
                         </Button>
                         <Button
                           size="sm"
-                          variant={ob.status === 'atrasada' ? 'destructive' : 'default'}
+                          variant={item.situacao === 'vencida' ? 'destructive' : 'default'}
+                          onClick={() => handleRegistrar(item)}
+                          disabled={registrar.isPending}
+                          title={
+                            item.situacao === 'entregue'
+                              ? 'Voltar para pendente'
+                              : 'Registrar entrega'
+                          }
                         >
                           <Send className="h-3 w-3" />
                         </Button>

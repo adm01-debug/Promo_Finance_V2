@@ -45,11 +45,17 @@ async function executeAction(admin: AdminFake, body: CallbackBody): Promise<unkn
   const p = body.payload;
   const texto = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : null);
   if (body.action === 'create_task') {
+    const activityId = typeof p.activity_id === 'number' ? p.activity_id : null;
+    const dealId = typeof p.deal_id === 'number' ? p.deal_id : null;
+    if (activityId === null || dealId === null) {
+      throw new Error('create_task: activity_id e deal_id inteiros sao obrigatorios');
+    }
     return await inserir(admin, 'bitrix24_activities', {
       activity_type: 'task',
       subject: texto(p.subject) ?? texto(p.title) ?? 'Task via n8n',
       order_id: texto(p.order_id),
-      deal_id: typeof p.deal_id === 'number' ? p.deal_id : null,
+      activity_id: activityId,
+      deal_id: dealId,
     });
   }
   if (body.action === 'create_alert') {
@@ -259,7 +265,7 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
     secret: 'segredo-correto',
     bodyResult: {
       action: 'create_task',
-      payload: { subject: 'Task via fluxo', deal_id: 4321 },
+      payload: { subject: 'Task via fluxo', activity_id: 9001, deal_id: 4321 },
     },
     insertResult: { data: { id: 'task-1' }, error: null },
   });
@@ -278,6 +284,7 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
       activity_type: 'task',
       subject: 'Task via fluxo',
       order_id: null,
+      activity_id: 9001,
       deal_id: 4321,
     },
   });
@@ -317,7 +324,7 @@ Deno.test('n8n-callback: E-179 event_id prevalece sobre o hash do corpo', async 
     secret: 'segredo-correto',
     bodyResult: {
       action: 'create_task',
-      payload: { subject: 'Tarefa', deal_id: 1 },
+      payload: { subject: 'Tarefa', activity_id: 10, deal_id: 1 },
       event_id: 'n8n-exec-123',
     },
   });
@@ -329,11 +336,17 @@ Deno.test('n8n-callback: E-179 event_id prevalece sobre o hash do corpo', async 
 Deno.test('n8n-callback: E-179 corpos diferentes não são a mesma entrega', async () => {
   const { deps, calls } = makeDeps({
     secret: 'segredo-correto',
-    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa A', deal_id: 1 } },
+    bodyResult: {
+      action: 'create_task',
+      payload: { subject: 'Tarefa A', activity_id: 10, deal_id: 1 },
+    },
   });
   const { deps: outro, calls: callsB } = makeDeps({
     secret: 'segredo-correto',
-    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa B', deal_id: 2 } },
+    bodyResult: {
+      action: 'create_task',
+      payload: { subject: 'Tarefa B', activity_id: 11, deal_id: 2 },
+    },
   });
   await createHandler(deps)(req());
   await createHandler(outro)(req());

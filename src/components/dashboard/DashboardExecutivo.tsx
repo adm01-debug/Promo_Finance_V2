@@ -33,9 +33,14 @@ import { containerVariants, itemVariants } from './DashboardExecutivo.helpers';
 import { SectionDivider } from './SectionDivider';
 import { DashboardExecutivoConteudo } from './DashboardExecutivoConteudo';
 
+// FE-01: sm e md apontavam para a MESMA classe (`2xl:col-span-1`), então
+// "Pequeno" e "Médio" no dialog de configuração davam exatamente o mesmo
+// resultado visual. O grid tem 2 colunas a partir de 2xl; md ocupa as duas
+// em telas médias (lg) e volta a 1 coluna em 2xl, abrindo um degrau real
+// entre os três tamanhos.
 const WIDGET_SIZE_CLASS: Record<DashboardWidget['size'], string> = {
   sm: '2xl:col-span-1',
-  md: '2xl:col-span-1',
+  md: 'lg:col-span-2 2xl:col-span-1',
   lg: '2xl:col-span-2',
 };
 
