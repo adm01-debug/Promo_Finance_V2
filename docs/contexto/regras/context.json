@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8e5136e643f74b37b625bd1744a157db42c9c6a",
+  "sha": "4ac5de327cd2ff96ee84affd8347e253c99a2528",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-12 16:45 UTC",
-  "files_total": 5130,
-  "code_files": 4628,
-  "code_lines": 662277
+  "generated_at": "2026-12-12 19:24 UTC",
+  "files_total": 5134,
+  "code_files": 4630,
+  "code_lines": 662338
  },
  "version": "1.3.2",
- "facts_hash": "aee038c9d78082f2",
+ "facts_hash": "475ce3ab4635e933",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1710,
    ".tsx": 1446,
-   ".sql": 1326,
+   ".sql": 1328,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -58080,6 +58080,8 @@
    "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql",
    "supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql",
    "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
+   "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
+   "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
    "supabase/migrations/20261217100000_eventos_reenviar_janela.sql",
    "supabase/migrations/20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -82983,8 +82985,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1233,
-   "lines": 99665,
+   "files": 1235,
+   "lines": 99726,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -173998,6 +174000,10 @@
    },
    {
     "file": "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
     "call": "asaas"
    }
   ],
@@ -312729,6 +312735,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql": {
+   "path": "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
+   "lines": 23
+  },
+  "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql": {
+   "path": "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
+   "lines": 38,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/migrations/20261217100000_eventos_reenviar_janela.sql": {
    "path": "supabase/migrations/20261217100000_eventos_reenviar_janela.sql",
    "lines": 51,
@@ -312968,10 +312985,30 @@
   }
  },
  "git": {
-  "sha": "b8e5136e643f74b37b625bd1744a157db42c9c6a",
+  "sha": "4ac5de327cd2ff96ee84affd8347e253c99a2528",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4ac5de3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)",
+    "files": [
+     "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
+     "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql"
+    ]
+   },
+   {
+    "sha": "25eb48b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)",
+    "files": [
+     "docs/auditoria/AUDITORIA_ESTRUTURAL_2026-12-12.md",
+     "docs/auditoria/BANCO_PRODUCAO_2026-12-12.md"
+    ]
+   },
    {
     "sha": "b8e5136",
     "date": "2026-12-12",
@@ -313195,26 +313232,28 @@
     "author": "Copilot",
     "subject": "Merge remote-tracking branch 'origin/claude/fix-analise-preditiva-score-cols-261212-2350' into claude/valida-lote-261215-2300",
     "files": []
-   },
-   {
-    "sha": "9902b86",
-    "date": "2026-12-12",
-    "author": "Copilot",
-    "subject": "Merge remote-tracking branch 'origin/claude/fix-fechamento-tributario-tabelas-261212-2300' into claude/valida-lote-261215-2300",
-    "files": []
-   },
-   {
-    "sha": "aaa82f6",
-    "date": "2026-12-12",
-    "author": "Copilot",
-    "subject": "Merge remote-tracking branch 'origin/claude/fix-dre-tributaria-real-261212-2200' into claude/valida-lote-261215-2300",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "src/components/contas-receber/ContaReceberFormFields.types.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261217090000_servico_em_slo_metrics_diarias.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
+    1
+   ],
+   [
+    "docs/auditoria/AUDITORIA_ESTRUTURAL_2026-12-12.md",
+    1
+   ],
+   [
+    "docs/auditoria/BANCO_PRODUCAO_2026-12-12.md",
+    1
    ],
    [
     "supabase/migrations/20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql",
@@ -313274,18 +313313,6 @@
    ],
    [
     "src/lib/tributario/__tests__/empresa-candidata.test.ts",
-    1
-   ],
-   [
-    "src/lib/tributario/empresa-candidata.ts",
-    1
-   ],
-   [
-    "src/pages/BoletosHeader.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
     1
    ]
   ]

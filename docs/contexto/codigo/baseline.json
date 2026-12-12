@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8e5136e643f74b37b625bd1744a157db42c9c6a",
+  "commit": "4ac5de327cd2ff96ee84affd8347e253c99a2528",
   "branch": "main",
-  "data_commit": "2026-12-12T12:38:06-03:00",
+  "data_commit": "2026-12-12T15:31:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4ac5de3",
+    "data": "2026-12-12",
+    "assunto": "fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)"
+   },
+   {
+    "sha": "25eb48b",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)"
+   },
    {
     "sha": "b8e5136",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "0b50e52",
     "data": "2026-12-12",
     "assunto": "Merge remote-tracking branch 'origin/claude/fix-matriz-conformance-desatualizada-261215-1245' into claude/valida-lote-26"
-   },
-   {
-    "sha": "4169f81",
-    "data": "2026-12-12",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-n8n-docs-contrato-261215-1145' into claude/valida-lote-261215-2300"
-   },
-   {
-    "sha": "adc4150",
-    "data": "2026-12-12",
-    "assunto": "Merge remote-tracking branch 'origin/claude/fix-ia-segredo-ausente-503-261215-1100' into claude/valida-lote-261215-2300"
    }
   ],
-  "arquivos_mudados_7d": 1130,
+  "arquivos_mudados_7d": 1134,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5096,
+  "arquivos_total": 5100,
   "arquivos_codigo": 3301,
   "linhas_codigo": 571218,
   "rotas": 134,
@@ -338,12 +338,12 @@
   "hooks": 343,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1233,
+  "migrations": 1235,
   "cron_jobs": 37,
   "testes": 948,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 248
+  "docs_md": 250
  },
  "por_pasta": {
   "docs/auditoria-20260912": {

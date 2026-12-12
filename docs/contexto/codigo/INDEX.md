@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b8e5136e643f74b37b625bd1744a157db42c9c6a` (2026-12-12T12:38:06-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ac5de327cd2ff96ee84affd8347e253c99a2528` (2026-12-12T15:31:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3157), SQL (1326), Markdown (248), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3157), SQL (1328), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5096 |
+| arquivos_total | 5100 |
 | arquivos_codigo | 3301 |
 | linhas_codigo | 571218 |
 | rotas | 134 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 343 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1233 |
+| migrations | 1235 |
 | cron_jobs | 37 |
 | testes | 948 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 248 |
+| docs_md | 250 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
@@ -669,10 +669,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (918 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/auditoria (8), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/auditoria (10), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `4ac5de3` fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)
+- 2026-12-12 `25eb48b` docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)
 - 2026-12-12 `b8e5136` fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)
 - 2026-12-12 `279e025` feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)
 - 2026-12-12 `d8d4267` Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300
@@ -686,8 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b3bfe92` merge #940 mantendo o mapeamento da #925 (superior) e o web-push/n8n da #940
 - 2026-12-12 `b86cf2f` teste corrigido da #960
 - 2026-12-12 `37f4458` Merge remote-tracking branch 'origin/claude/docs-orfaos-classificados-261215-2030' into claude/valida-lote-261215-2300
-- 2026-12-12 `9f1fec7` Merge remote-tracking branch 'origin/claude/feat-liga-troca-empresa-header-261215-2000' into claude/valida-lote-261215-2
-- 2026-12-12 `55861ad` Merge remote-tracking branch 'origin/claude/feat-catalogo-cobertura-motor-261215-1900' into claude/valida-lote-261215-23
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
