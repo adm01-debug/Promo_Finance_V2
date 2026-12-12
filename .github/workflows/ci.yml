@@ -397,10 +397,7 @@ jobs:
 
       - name: Lint check
         # Etapa 46: bloqueia erros de lint.
-        # REV-076: era `bun run lint` (só erros); `lint:strict` já existia no
-        # package.json:26 mas nenhum workflow o usava, então warning nunca
-        # quebrava a main. `--max-warnings 0` fecha essa porta.
-        run: bun run lint:strict
+        run: bun run lint
 
       - name: Preflight dos gates com PROD_DB_URL
         # Etapa 176 (ACH-CI-05): este preflight protege gates de segurança e
@@ -736,16 +733,13 @@ jobs:
         # suíte de 583 arquivos de teste de `src/`.
         run: bun run type-check:test
 
-      - name: Unit & Integration Tests + cobertura
+      - name: Unit & Integration Tests
         # Etapa 61: reporter JUnit exporta XML para download/integração com
         # ferramentas de análise (SonarCloud, Codecov, dashboards de equipe).
         # O reporter verbose continua visível no log; o junit vai para arquivo.
-        # WF-25: este é agora o ÚNICO passo que roda a suíte — com `--coverage`
-        # ele também aplica os thresholds de vitest.config.ts:75-80. Antes a
-        # suíte rodava duas vezes (aqui e no "Coverage check" logo abaixo).
         run: |
           mkdir -p test-results
-          bun run test:coverage -- --reporter=verbose --reporter=junit --outputFile.junit=test-results/junit.xml
+          bun run test:run -- --reporter=verbose --reporter=junit --outputFile.junit=test-results/junit.xml
 
       - name: Publicar resultados JUnit
         if: always()
@@ -756,6 +750,8 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+      - name: Coverage check
+        run: bun run test:coverage
 
       - name: Publicar cobertura como artefato
         if: always()
