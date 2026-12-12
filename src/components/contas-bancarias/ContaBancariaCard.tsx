@@ -31,6 +31,10 @@ import {
   FileText,
   type LucideIcon,
 } from 'lucide-react';
+import {
+  lerMapeamentoExtrato,
+  mesclarMapeamentoExtrato,
+} from '@/lib/conciliacao-extrato-mapeamento';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import type { ContaBancaria } from '@/hooks/useFinancialData';
@@ -58,19 +62,21 @@ export function ContaBancariaCard({
   onDelete,
 }: Props) {
   const [showMapping, setShowMapping] = useState(false);
-  const [mapping, setMapping] = useState<Record<string, string>>(
-    (conta as { mapeamento_extrato?: Record<string, string> }).mapeamento_extrato || {
-      data: 'Data',
-      descricao: 'Descrição',
-      valor: 'Valor',
-      tipo: 'Tipo',
-    }
+  const [mapping, setMapping] = useState<Record<string, string>>(() =>
+    lerMapeamentoExtrato(conta.configuracoes_conciliacao)
   );
 
   const saveMapping = async () => {
+    // `contas_bancarias` não tem coluna `mapeamento_extrato`: o mapeamento é
+    // gravado dentro de `configuracoes_conciliacao`, preservando o resto da config.
     const { error } = await supabase
       .from('contas_bancarias')
-      .update({ mapeamento_extrato: mapping } as never)
+      .update({
+        configuracoes_conciliacao: mesclarMapeamentoExtrato(
+          conta.configuracoes_conciliacao,
+          mapping
+        ),
+      })
       .eq('id', conta.id);
 
     if (error) toast.error('Erro ao salvar mapeamento');
