@@ -58,6 +58,10 @@ export default function StatusPage() {
 
   const todosOperacionais =
     dynamicServices.length > 0 && dynamicServices.every((s) => s.status === 'operational');
+  const servicosOperacionais = dynamicServices.filter((s) => s.status === 'operational').length;
+  const ultimaVerificacao = healthData?.timestamp
+    ? new Date(healthData.timestamp).toLocaleString('pt-BR')
+    : 'sem resposta do monitoramento';
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -162,12 +166,12 @@ export default function StatusPage() {
           <div className="space-y-4">
             <h4 className="text-xl font-bold flex items-center gap-2">
               <ShieldCheck className="h-6 w-6 text-primary" />
-              SLA Enterprise
+              Disponibilidade
             </h4>
             <p className="text-foreground/60 text-sm leading-relaxed">
-              O Promo Finance garante um tempo de atividade (uptime) de <strong>99.5%</strong>{' '}
-              mensal. Em caso de descumprimento, créditos de serviço são aplicados automaticamente
-              conforme nossa política de SLA.
+              A meta de disponibilidade do Promo Finance é de <strong>99,5% ao mês</strong>, apurada
+              pelo monitoramento desta página. Crédito por descumprimento não é automático: cada
+              incidente é avaliado no contrato vigente.
             </p>
             <Button
               variant="link"
@@ -180,14 +184,11 @@ export default function StatusPage() {
           </div>
           <div className="p-6 rounded-2xl bg-primary/5 border border-primary/20 border-dashed">
             <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-4">
-              Relatório Semanal
+              Última verificação
             </p>
-            <p className="text-sm italic text-foreground/60">
-              "A infraestrutura do Promo Finance demonstrou estabilidade absoluta na última semana,
-              com 100% de sucesso nas rotinas de conciliação neural."
-            </p>
+            <p className="text-sm text-foreground/60">{ultimaVerificacao}</p>
             <div className="mt-4 text-[10px] font-black text-primary uppercase">
-              Quantum SRE Insight
+              {servicosOperacionais} de {dynamicServices.length} serviços operacionais
             </div>
           </div>
         </div>
