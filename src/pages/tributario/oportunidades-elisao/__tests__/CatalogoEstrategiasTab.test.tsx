@@ -22,6 +22,13 @@ vi.mock('@/hooks/useEstrategiasElisaoCatalogoAdmin', () => ({
 
 import { CatalogoEstrategiasTab } from '../catalogo/CatalogoEstrategiasTab';
 
+// jsdom não implementa as APIs de ponteiro que o Radix Select usa para abrir o menu.
+Object.assign(Element.prototype, {
+  hasPointerCapture: () => false,
+  releasePointerCapture: () => {},
+  scrollIntoView: () => {},
+});
+
 const linha = (o: Partial<EstrategiaRow> = {}): EstrategiaRow => ({
   id: 'id-1',
   codigo: 'JCP',
@@ -86,6 +93,29 @@ describe('CatalogoEstrategiasTab', () => {
     expect(valorDoCard('Estratégias catalogadas')).toBe('2');
     expect(valorDoCard('Avaliadas automaticamente')).toBe('1');
     expect(valorDoCard('Exigem análise manual')).toBe('1');
+  });
+
+  it('marca em cada linha se o motor avalia sozinho ou se exige análise manual', () => {
+    mocks.lista.data = [
+      linha(),
+      linha({ id: 'id-9', codigo: 'FORA_DO_MOTOR', nome: 'Depende de análise manual' }),
+    ];
+    montar();
+    const linhaDo = (nome: string) => screen.getByText(nome).closest('tr') as HTMLElement;
+    expect(within(linhaDo('Juros sobre Capital Próprio')).getByText('Avaliada automaticamente'));
+    expect(within(linhaDo('Depende de análise manual')).getByText('Análise manual'));
+  });
+
+  it('filtra só o que exige análise manual, escondendo o que o motor cobre', async () => {
+    mocks.lista.data = [
+      linha(),
+      linha({ id: 'id-9', codigo: 'FORA_DO_MOTOR', nome: 'Depende de análise manual' }),
+    ];
+    montar();
+    await userEvent.click(screen.getByLabelText('Filtrar por cobertura do motor'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Exigem análise manual' }));
+    expect(screen.getByText('Depende de análise manual')).toBeInTheDocument();
+    expect(screen.queryByText('Juros sobre Capital Próprio')).not.toBeInTheDocument();
   });
 
   it('mostra carregando, erro com nova tentativa e vazio', async () => {
