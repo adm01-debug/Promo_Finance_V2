@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab2d32364630b2ff0de69e1e6e4ec85fcddd8aea",
+  "commit": "151aaac9ca5e6484129a2b5b305c3f1c3513897b",
   "branch": "main",
-  "data_commit": "2026-12-13T13:37:10Z",
+  "data_commit": "2026-12-13T15:10:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "151aaac",
+    "data": "2026-12-13",
+    "assunto": "fix(a11y): associa rotulos aos controles em 5 formularios (#1013)"
+   },
    {
     "sha": "ab2d323",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "b8e5136",
     "data": "2026-12-12",
     "assunto": "fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)"
-   },
-   {
-    "sha": "279e025",
-    "data": "2026-12-12",
-    "assunto": "feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)"
    }
   ],
-  "arquivos_mudados_7d": 1158,
+  "arquivos_mudados_7d": 1163,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 177
+    "mudancas": 179
    },
    {
     "pasta": "src/components/ui",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 114
+    "mudancas": 115
    },
    {
     "pasta": "src/components/contas-receber",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5118,
   "arquivos_codigo": 3310,
-  "linhas_codigo": 572252,
+  "linhas_codigo": 572327,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1239,
-   "linhas": 204267
+   "linhas": 204342
   },
   "src/config": {
    "arquivos": 3,

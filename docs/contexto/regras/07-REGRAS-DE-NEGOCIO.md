@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab2d323646` · branch `main` · 2026-12-13 15:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `151aaac9ca` · branch `main` · 2026-12-13 16:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2803,6 +2803,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `padrao-cclasstrib` | max | `src/components/bling/ProdutoCclasstribDialog.tsx` |
 | `valor` | type=number, step=0.01 | `src/components/boletos/NovoBoletoForm.tsx` |
 | `vencimento` | type=date | `src/components/boletos/NovoBoletoForm.tsx` |
+| `negativacao-valor` | type=number | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
+| `negativacao-valor-2` | type=number | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `valor-pago` | type=number, step=0.01, min=0, readOnly, disabled | `src/components/cobranca/ParcelasAcordoDialog.tsx` |
 | `etapa-offset` | type=number, step=1 | `src/components/cobranca/ReguaEtapaFormDialog.tsx` |
 | `vencimento-exemplo` | type=date | `src/components/cobranca/ReguaEtapasEditor.tsx` |
@@ -2848,11 +2850,16 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `contingencia-maximo-de-falhas-consecutivas` | max, type=number, min=1, max=20, max | `src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx` |
 | `contingencia-latencia-maxima-ms` | max, type=number, min=1000, max=30000, step=500, max | `src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx` |
 | `contingencia-tempo-de-indisponibilidade-minutos` | min, type=number, min=1, max=60 | `src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx` |
+| `pix-template-valor-padrao-r` | type=number, min=0, step=0.01 | `src/components/pix-hub/PixTemplates.tsx` |
 | `value` | type=number | `src/components/quick-create/QuickCreateModal.tsx` |
 | `valor` | type=number | `src/components/reforma-tributaria/CalculadoraTributos.tsx` |
 | `aliquota-is` | type=number, min=0, step=0.01 | `src/components/reforma-tributaria/CalculadoraTributos.tsx` |
 | `iva-faturamento` | type=number, min=0, step=0.01 | `src/components/reforma-tributaria/CalculoIvaPanel.tsx` |
 | `xml-input` | accept=.xml, multiple | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx` |
+| `incentivo-ano-inicio` | type=number | `src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx` |
+| `incentivo-ano-fim-opcional` | type=number | `src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx` |
+| `incentivo-limite-opcional` | type=number, step=0.01 | `src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx` |
+| `incentivo-limite-r-opcional` | type=number, step=0.01 | `src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx` |
 | `geo-block-codigo` | max, disabled=form.id !== null | `src/components/security/GeoBlocksSection.tsx` |
 | `geo-block-expira` | type=date, min=form.id === null ? hoje : undefined | `src/components/security/GeoBlocksSection.tsx` |
 | `sub-rate-max` | max, type=number, min=1, max=100 | `src/components/shared/SubscriptionPopover.tsx` |

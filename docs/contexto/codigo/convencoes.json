@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): associa rotulos aos controles em 5 formularios (#1013)",
    "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)",
    "docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)",
    "fix(reforma-tributaria): botão \"Exportar operações\" passa a gerar o CSV (#989)",
-   "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)",
-   "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)"
+   "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

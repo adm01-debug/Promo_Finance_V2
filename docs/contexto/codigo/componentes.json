@@ -983,7 +983,7 @@
     "SandboxBulkPanelProvedorSSO"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 256,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1247,7 +1247,7 @@
     "SSOSandboxPanelSandboxSimulacaoSSO"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 286,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -3606,7 +3606,7 @@
     "NegativacoesProtestosPanel"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 405,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAuth",
@@ -9663,7 +9663,7 @@
     "PixTemplates"
    ],
    "export_default": null,
-   "linhas": 364,
+   "linhas": 371,
    "dominio": "components/pix-hub",
    "hooks_locais": [
     "useConfirm",
@@ -10159,7 +10159,7 @@
     "IncentivosFiscaisPanel"
    ],
    "export_default": "IncentivosFiscaisPanel",
-   "linhas": 390,
+   "linhas": 398,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useIncentivosFiscais"
