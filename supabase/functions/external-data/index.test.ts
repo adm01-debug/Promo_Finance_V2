@@ -74,3 +74,41 @@ Deno.test(
     assertEquals(externos, []);
   }
 );
+
+Deno.test(
+  'external-data: consulta externa usa count planned (exact estourava o timeout do gateway)',
+  async () => {
+    const capturado: unknown[] = [];
+    const base = fakeSupabase({
+      tabelas: { user_empresas: [{ empresa_id: 'empresa-1', ativo: true }] },
+      auth: {
+        getUser: async () => ({ data: { user: { id: 'user-1' } }, error: null }),
+      },
+    });
+    const cliente = new Proxy(base.client, {
+      get(alvo, prop) {
+        if (prop !== 'from') return Reflect.get(alvo, prop);
+        return (tabela: string) => {
+          const q = (alvo as { from: (t: string) => unknown }).from(tabela);
+          const selectOriginal = (q as { select: (...a: unknown[]) => unknown }).select;
+          (q as { select: (...a: unknown[]) => unknown }).select = (...args: unknown[]) => {
+            if (tabela === 'companies') capturado.push(args[1]);
+            return selectOriginal.apply(q, args);
+          };
+          return q;
+        };
+      },
+    });
+    const handler = createHandler({
+      env: fakeEnv({
+        EXTERNAL_SUPABASE_URL: 'https://externo.exemplo',
+        EXTERNAL_SUPABASE_SERVICE_KEY: 'chave-externa',
+      }).get,
+      clientDoUsuario: () => base.client,
+      clientExterno: () => cliente,
+    });
+    const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
+    assertEquals(r.status, 200);
+    assertEquals((capturado[0] as { count?: string }).count, 'planned');
+  }
+);
