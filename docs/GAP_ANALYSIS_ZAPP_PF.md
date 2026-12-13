@@ -92,8 +92,16 @@ Somente no Promo_Finance_V2 (mais maduro, manter):
 ## 4. Ações recomendadas (ordem de impacto)
 
 1. ~~Portar `branch-hygiene-audit.yml`~~ — **feito na PR #991**.
-2. Portar `scripts/mutation/run-mapa.mjs` — mede cobertura real dos testes e
-   mostra onde a suíte passa sem exercitar regra de negócio.
+2. **Não portar** `scripts/mutation/run-mapa.mjs`: apesar do nome genérico, o
+   arquivo é específico do módulo de mapa do Zapp (alvos
+   `src/components/inbox/location-picker/**` e `src/lib/mapbox*`, mutações
+   E21-M1/E21-M3/E21-M4/F3-abort/F3-empty/F3-retry, `EQUIVALENTES_DECLARADOS`
+   próprios). Portar o arquivo não mede nada aqui. O que vale é a
+   **metodologia** — baseline obrigatório, INFRA/INCONCLUSIVO nunca contam como
+   mutante morto, sobrevivente reprova a rodada, restauração byte a byte — que
+   exige um alvo novo no Promo_Finance_V2 (candidato natural:
+   `src/lib/tributario/motor/**`, que tem suíte e regra de negócio densa). Isso é
+   trabalho novo, não recuperação de outro agente; fica registrado como tal.
 3. **Não portar** `scripts/db-audit`: são 6 MB de shell acoplados ao schema do
    Zapp (`admin-cron-jobs-rpc.test.sh`, `*_zapp*.sh`), gerariam falso positivo
    aqui. O valor real — drift de migration — já está em `schema-drift.yml`, e
