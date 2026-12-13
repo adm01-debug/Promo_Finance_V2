@@ -17,13 +17,13 @@
 
 ## 📊 Resumo executivo
 
-| Categoria                                      |    Total | Com UI exposta |                     Sem UI completa |  Cobertura |
-| ---------------------------------------------- | -------: | -------------: | ----------------------------------: | ---------: |
-| 🟢 Hooks de domínio                            |      ~95 |            ~95 |  **0** (`useBudget` integrado em dez/2026) |   **100%** |
-| 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |          **11** (módulo tributário) |  **90.0%** |
-| 🟢 Edge Functions sem painel para usuário      |       51 |             47 | **4** (cron-only restritas a admin) |  **92.2%** |
-| 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                 N/A |   **100%** |
-| **TOTAL**                                      | **~280** |       **~265** |                             **~16** | **~94.6%** |
+| Categoria                                      |    Total | Com UI exposta |                           Sem UI completa |  Cobertura |
+| ---------------------------------------------- | -------: | -------------: | ----------------------------------------: | ---------: |
+| 🟢 Hooks de domínio                            |      ~95 |            ~95 | **0** (`useBudget` integrado em dez/2026) |   **100%** |
+| 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |                **11** (módulo tributário) |  **90.0%** |
+| 🟢 Edge Functions sem painel para usuário      |       51 |             47 |       **4** (cron-only restritas a admin) |  **92.2%** |
+| 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                       N/A |   **100%** |
+| **TOTAL**                                      | **~280** |       **~265** |                                   **~16** | **~94.6%** |
 
 **Veredito:** sistema com cobertura de UI **excelente (94.6%)**. Os gaps são pontuais e majoritariamente de **exposição/descoberta** (rota, sidebar, deep-link), não de implementação.
 
@@ -50,7 +50,7 @@
 | -------------------- | ---------------------------------------------------- |
 | **Arquivo**          | `src/hooks/useBudget.ts`                             |
 | **Linhas de código** | 298                                                  |
-| **Status**           | ✅ 100% implementado · ❌ 0 componentes consumiam     |
+| **Status**           | ✅ 100% implementado · ❌ 0 componentes consumiam    |
 | **Persistência**     | `localStorage` via `useLocalStorage('budgets', ...)` |
 
 ### Capacidades já prontas no hook
@@ -81,19 +81,19 @@ Criar **`src/pages/Orcamentos.tsx`** + rota `/orcamentos`:
 
 Estes 11 painéis tributários **existem e funcionam** e, desde a reconferência de **2026-12-12**, **todos têm rota dedicada** (`ProtectedRoute` + página própria) — o gap descrito aqui deixou de existir:
 
-| Rota registrada | Arquivo:linha | Página renderizada |
-| --- | --- | --- |
-| `/tributario/split-payment` | `src/routes/reformaTributariaRoutes.tsx:40` | `SplitPaymentPage` |
-| `/tributario/cashback` | `src/routes/reformaTributariaRoutes.tsx:56` | `CashbackSimuladorPage` |
-| `/tributario/conciliacao` | `src/routes/tributarioRoutes.tsx:177` | `ConciliacaoTributariaPage` |
-| `/tributario/incentivos` | `src/routes/tributarioRoutes.tsx:185` | `IncentivosFiscaisPage` |
-| `/tributario/auditoria` | `src/routes/tributarioRoutes.tsx:193` | `AuditoriaCompliancePage` |
-| `/tributario/comparativo` | `src/routes/tributarioRoutes.tsx:201` | `ComparativoRegimesPage` |
-| `/tributario/importacao-xml` | `src/routes/tributarioRoutes.tsx:217` | `ImportacaoXMLPage` |
-| `/tributario/sped` | `src/routes/tributarioRoutes.tsx:225` | `SpedExportPage` |
-| `/tributario/relatorios-contabeis` | `src/routes/tributarioRoutes.tsx:233` | `RelatoriosContabeisPage` |
-| `/tributario/per-dcomp` | `src/routes/tributarioRoutes.tsx:241` | `PerDcompPage` |
-| `/tributario/retencoes` | `src/routes/tributarioRoutes.tsx:249` | `RetencoesFontePage` |
+| Rota registrada                    | Arquivo:linha                               | Página renderizada          |
+| ---------------------------------- | ------------------------------------------- | --------------------------- |
+| `/tributario/split-payment`        | `src/routes/reformaTributariaRoutes.tsx:40` | `SplitPaymentPage`          |
+| `/tributario/cashback`             | `src/routes/reformaTributariaRoutes.tsx:56` | `CashbackSimuladorPage`     |
+| `/tributario/conciliacao`          | `src/routes/tributarioRoutes.tsx:177`       | `ConciliacaoTributariaPage` |
+| `/tributario/incentivos`           | `src/routes/tributarioRoutes.tsx:185`       | `IncentivosFiscaisPage`     |
+| `/tributario/auditoria`            | `src/routes/tributarioRoutes.tsx:193`       | `AuditoriaCompliancePage`   |
+| `/tributario/comparativo`          | `src/routes/tributarioRoutes.tsx:201`       | `ComparativoRegimesPage`    |
+| `/tributario/importacao-xml`       | `src/routes/tributarioRoutes.tsx:217`       | `ImportacaoXMLPage`         |
+| `/tributario/sped`                 | `src/routes/tributarioRoutes.tsx:225`       | `SpedExportPage`            |
+| `/tributario/relatorios-contabeis` | `src/routes/tributarioRoutes.tsx:233`       | `RelatoriosContabeisPage`   |
+| `/tributario/per-dcomp`            | `src/routes/tributarioRoutes.tsx:241`       | `PerDcompPage`              |
+| `/tributario/retencoes`            | `src/routes/tributarioRoutes.tsx:249`       | `RetencoesFontePage`        |
 
 Consequência prática: URL compartilhável, deep-link e navegação por command palette funcionam para todos — **não há trabalho pendente de UI neste bloco**. Cada painel continua acessível também pela aba interna do `DashboardReformaTributaria`; a rota é adicional, nada foi removido.
 
@@ -203,6 +203,38 @@ GERAL               ███████████████████░
 
 ## ⚠️ Backend ausente (gap inverso: UI existe, edge function não)
 
-| Função invocada   | Onde                                            | Status                                                                                                                                                                                                                                                                                              |
-| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Função invocada   | Onde                                            | Status                                                                                                                                                                                                                                                                                                                                       |
+| ----------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-keys-manage` | `src/hooks/useApiKeys.ts` → página `/admin/api` | **Implementada no repositório em 2026-09-10; requer deploy da Edge Function.** Cria credencial de 256 bits, persiste somente SHA-256, exige admin com vínculo ativo à empresa e devolve o segredo uma única vez. A autenticação de APIs externas continua dependente de endpoint específico por integração; não existe API pública genérica. |
+
+## ⏸️ Placeholders conscientes — UI existe, dependência externa não
+
+Reconferido em **2026-12-13** varrendo `src/**/*.tsx` por `Em breve`, `TODO`, `FIXME` e
+`implementar depois`. Sobraram **quatro** pontos, todos bloqueados por terceiros — nenhum é
+trabalho de agente interrompido:
+
+| Onde                                                      | O que está desligado                                  | Por que não dá para ligar hoje                                                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/reforma-tributaria/ExportacaoSPED.tsx:42` | tipo de arquivo **EFD-IBS/CBS** (`disponivel: false`) | leiaute não publicado pela RFB; a apuração assistida (art. 46, Decreto 12.955/2026, Res. CGIBS 6/2026) substitui a EFD até 2027   |
+| `ExportacaoSPED.tsx:54`                                   | **DCTF**                                              | depende do leiaute oficial e do calendário de entrega vigente                                                                     |
+| `ExportacaoSPED.tsx:60`                                   | **PER/DCOMP**                                         | é pedido eletrônico no e-CAC; não existe API pública para gerar/transmitir                                                        |
+| `src/components/documentos/AssinaturaDigital.tsx:106`     | botão **Enviar para Assinatura** desativado           | nenhum provedor de assinatura eletrônica contratado; o botão fica `disabled` em vez de simular sucesso (auditoria 05/12, item 41) |
+
+O que **está** disponível no seletor do SPED é `EFD-Contribuições`, e ele gera o arquivo de
+verdade. Os três tipos acima aparecem com badge "Em breve" apenas para o operador saber que a
+modalidade existe no produto.
+
+### Dados faltantes que limitam a recomendação tributária
+
+O assistente de CNPJ (`EmpresaActionPicker`) está ligado em contas a pagar, contas a receber e
+boletos, mas duas colunas que o motor de recomendação sabe usar **não existem** em
+`public.empresas` (conferido no pooler de produção em 2026-12-13):
+
+- `rbt12` — não está em `empresas`. A fonte real é `regimes_simulados.rbt12`, lida por
+  `useRbt12PorEmpresa` (`src/hooks/financial/useRbt12PorEmpresa.ts:20`) e injetada nos formulários.
+  Empresa que nunca simulou regime fica sem RBT12, e então o motor não projeta o sublimite de
+  R$ 4,8M do Simples (`src/lib/tributario/recomendar-empresa.ts:102`).
+- `credito_icms` — não existe e não tem fonte. O critério de crédito acumulado
+  (`recomendar-empresa.ts:89`) fica inerte até a coluna ser criada e passar a ser preenchida.
+
+Nenhum dos dois quebra a sugestão: ela apenas decide com menos informação.
