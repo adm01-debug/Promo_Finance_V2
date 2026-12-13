@@ -5,6 +5,7 @@ export interface FiltrosCatalogo {
   categoria: string; // 'todas' | valor | 'sem'
   risco: string; // 'todos' | BAIXO | MEDIO | ALTO
   status: string; // 'todos' | 'ativas' | 'inativas'
+  cobertura: string; // 'todas' | 'motor' | 'manual'
 }
 
 export const FILTROS_INICIAIS: FiltrosCatalogo = {
@@ -12,6 +13,7 @@ export const FILTROS_INICIAIS: FiltrosCatalogo = {
   categoria: 'todas',
   risco: 'todos',
   status: 'todos',
+  cobertura: 'todas',
 };
 
 const normalizar = (t: string): string =>
