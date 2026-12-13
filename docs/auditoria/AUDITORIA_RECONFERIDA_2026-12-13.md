@@ -40,7 +40,16 @@ produção, quando o item é de banco) e comparar com a acusação. Vereditos po
 | 12  | GUIA-ANALISE-PREDITIVA — guia promete Random Forest com 87%, mas é LLM  | **Já corrigido**                        | `docs/guides/features/analise-preditiva.md:5-10` abre dizendo "modelo de linguagem (LLM), não modelo de machine learning treinado… não há treinamento, não há pesos, não há acurácia medida"                                                                                                                                                              |
 | 13  | GUIA-CONCILIACAO — guia cita Levenshtein, mas é prompt de LLM           | **Já corrigido**                        | `docs/guides/features/conciliacao-bancaria.md:122` declara "Não há Levenshtein no código: o motor determinístico usa normalização NFD + palavras-chave + `includes`"                                                                                                                                                                                      |
 
-**Placar: 1 defeito real (corrigido na PR #1001), 9 acusações refutadas, 2 já corrigidas antes desta rodada, 1 falso positivo de segurança (fail-closed).**
+| 14 | INV-7 — painel de obrigações da Reforma marca "atrasada" pelo calendário e tem botões mortos | **Confirmado, pendente** | `src/pages/tributario/ObrigacoesAcessorias.tsx:66,322` — não corrigido nesta rodada |
+| 15 | P-07 — fechamento tributário consulta `relatorios_tributarios`, que não existe | **Refutado** | `supabase/functions/executar-fechamento-tributario/index.ts:135` — a leitura é de `relatorios_tributarios_gerados`; nenhuma referência a `relatorios_tributarios` no arquivo |
+| 16 | §10 — job diário de seeds fiscais é no-op que devolve "ok" | **Confirmado, pendente** | `recarregar_seeds_fiscais` — não corrigido nesta rodada |
+| 17 | CONF-22 — ICMS, ISS, PIS e COFINS residuais como 100% da base | **Confirmado, pendente** | `src/lib/calcular-tributos.ts:82-86` — não corrigido nesta rodada |
+| 18 | RTC-48 — DRE tributária com percentuais fixos e CBS/IBS já em 2026 | **Confirmado, pendente** | `supabase/functions/gerar-dre-tributaria/index.ts:108-125` — não corrigido nesta rodada |
+| 19 | CONF-92 — simulador usa CBS 2027 de 11,2% contra 11,3% da configuração | **Confirmado, pendente** | `SimuladorCenarios` — divergência de 0,1 p.p. confirmada no código |
+| 20 | PLANO50-19 — "previsão por IA" com números inventados | **Confirmado, pendente** | `prever-carga-tributaria/index.ts:69-125` — não corrigido nesta rodada |
+| 21 | R2-TOP5 — bloqueio de conta por tentativas de login nunca dispara | **Confirmado, pendente** | `src/integrations/supabase/Auth.hooks.ts:213` — as policies recusam o insert; não corrigido nesta rodada |
+
+**Placar dos 21 verificados: 1 defeito real corrigido (PR #1001), 1 falso positivo de segurança (fail-closed, #6), 12 refutados, 2 já corrigidos antes desta rodada e 7 confirmados e ainda pendentes (14, 16, 17, 18, 19, 20, 21).**
 
 ---
 
