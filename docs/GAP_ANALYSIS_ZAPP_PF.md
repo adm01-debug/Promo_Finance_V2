@@ -70,12 +70,12 @@ Somente no Zapp_Web_V2:
 
 | Workflow | Classificação |
 | --- | --- |
-| `branch-hygiene-audit.yml` | **falta** — auditoria periódica de branches órfas (regra de zero perda) |
-| `db-guard.yml`, `db-live-guard.yml` | **falta** — guard de uso do client Supabase e drift live |
+| `branch-hygiene-audit.yml` | **portado na PR #991** — auditoria semanal de branches órfas (regra de zero perda) |
+| `db-guard.yml`, `db-live-guard.yml` | parcial — `schema-drift.yml` cobre o drift; falta só o guard de uso do client |
 | `e2e-baselines.yml`, `e2e-logado.yml`, `e2e-logado-isolado.yml` | **falta** — baselines visuais e e2e autenticado |
-| `notifica-falha-main.yml` | **falta** — notificacao de falha na main |
-| `scorecard.yml` | **falta** — scorecard de saude do repo |
-| `types-sync.yml` | **falta** — sincronizacao de tipos gerados do banco |
+| `notifica-falha-main.yml` | **falta** — notificação de falha na main |
+| `scorecard.yml` | **falta** — scorecard de saúde do repo |
+| `types-sync.yml` | **já coberto** — `schema-drift.yml` regenera os tipos e abre PR quando divergem |
 | `vercel-env-cleanup.yml` | **falta** — limpeza de env na Vercel |
 | `front-release-targets.yml` | parcial — PF não usa release targets |
 | `e2e-talkx.yml`, `talkx-status-regen.yml`, `check-talkx-pr-body.yml`, `crm-sync-worker.yml` | não-aplica |
@@ -91,11 +91,12 @@ Somente no Promo_Finance_V2 (mais maduro, manter):
 
 ## 4. Ações recomendadas (ordem de impacto)
 
-1. Portar `scripts/db-audit` e ligar `db:guard` no `ci.yml` — evita consulta
-   Supabase fora dos helpers e detecta drift de migration antes do merge.
+1. ~~Portar `branch-hygiene-audit.yml`~~ — **feito na PR #991**.
 2. Portar `scripts/mutation/run-mapa.mjs` — mede cobertura real dos testes e
    mostra onde a suíte passa sem exercitar regra de negócio.
-3. Portar `branch-hygiene-audit.yml` — auditoria semanal de branches sem PR,
-   reforçando a regra de zero perda de trabalho de agentes.
-4. Portar `types-sync.yml` — os tipos de `src/integrations/supabase/types.ts`
-   hoje dependem de regeneração manual.
+3. **Não portar** `scripts/db-audit`: são 6 MB de shell acoplados ao schema do
+   Zapp (`admin-cron-jobs-rpc.test.sh`, `*_zapp*.sh`), gerariam falso positivo
+   aqui. O valor real — drift de migration — já está em `schema-drift.yml`, e
+   o lint de RLS em `supabase-linter.yml`.
+4. ~~Portar `types-sync.yml`~~ — **já coberto** por `schema-drift.yml`, que
+   regenera `src/integrations/supabase/types.ts` e abre PR no diff.
