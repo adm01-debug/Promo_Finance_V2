@@ -1,0 +1,88 @@
+import {
+  FileText,
+  Calendar,
+  TrendingUp,
+  TrendingDown,
+  BarChart3,
+  PieChart as PieChartIcon,
+  CreditCard,
+  Users,
+  Sparkles,
+  ShieldCheck,
+  Brain,
+} from 'lucide-react';
+import type { Modelo } from '@/components/relatorios/RelatoriosModelos';
+
+export const relatoriosDisponiveis: Modelo[] = [
+  {
+    id: '1',
+    rota: '/contabilidade',
+    nome: 'DRE - Demonstrativo de Resultados',
+    categoria: 'Contábil',
+    icon: FileText,
+  },
+  {
+    id: '2',
+    rota: '/fluxo-caixa',
+    nome: 'Fluxo de Caixa Realizado',
+    categoria: 'Financeiro',
+    icon: TrendingUp,
+  },
+  {
+    id: '3',
+    rota: '/contas-receber',
+    nome: 'Contas a Receber por Vencimento',
+    categoria: 'Financeiro',
+    icon: Calendar,
+  },
+  {
+    id: '4',
+    rota: '/contas-pagar',
+    nome: 'Contas a Pagar por Fornecedor',
+    categoria: 'Financeiro',
+    icon: Users,
+  },
+  {
+    id: '5',
+    rota: '/cobrancas',
+    nome: 'Análise de Inadimplência',
+    categoria: 'Cobrança',
+    icon: TrendingDown,
+  },
+  {
+    id: '6',
+    rota: '/centro-custos',
+    nome: 'Centro de Custos Detalhado',
+    categoria: 'Gerencial',
+    icon: PieChartIcon,
+  },
+  {
+    id: '7',
+    rota: '/relatorios?tab=comparativo',
+    nome: 'Comparativo de Períodos',
+    categoria: 'Gerencial',
+    icon: BarChart3,
+  },
+  {
+    id: '8',
+    rota: '/conciliacao',
+    nome: 'Conciliação Bancária',
+    categoria: 'Financeiro',
+    icon: CreditCard,
+  },
+  {
+    id: '9',
+    rota: '/reforma-tributaria',
+    nome: 'Relatório Tributário Anual (Quantum)',
+    categoria: 'Fiscal',
+    icon: Sparkles,
+  },
+  {
+    id: '10',
+    rota: '/admin/auditoria-ia',
+    nome: 'Auditoria de Compliance IA',
+    categoria: 'Fiscal',
+    icon: ShieldCheck,
+  },
+  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
+];

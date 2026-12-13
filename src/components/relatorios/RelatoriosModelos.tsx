@@ -3,11 +3,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Eye, Download, type LucideIcon } from 'lucide-react';
 
-interface Modelo {
+export interface Modelo {
   id: string;
   nome: string;
   categoria: string;
   icon: LucideIcon;
+  /** Tela que entrega este relat?rio; sem ela o modelo ainda n?o ? ger?vel. */
+  rota?: string;
 }
 
 const itemVariants = {
@@ -15,7 +17,13 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-export function RelatoriosModelos({ modelos }: { modelos: Modelo[] }) {
+export function RelatoriosModelos({
+  modelos,
+  onAbrir,
+}: {
+  modelos: Modelo[];
+  onAbrir: (modelo: Modelo) => void;
+}) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {modelos.map((relatorio) => {
@@ -33,11 +41,11 @@ export function RelatoriosModelos({ modelos }: { modelos: Modelo[] }) {
                     <p className="text-xs text-muted-foreground mt-1">{relatorio.categoria}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => onAbrir(relatorio)}>
                       <Eye className="h-3 w-3 mr-1" />
                       Visualizar
                     </Button>
-                    <Button size="sm">
+                    <Button size="sm" onClick={() => onAbrir(relatorio)}>
                       <Download className="h-3 w-3 mr-1" />
                       Gerar
                     </Button>

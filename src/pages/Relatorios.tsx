@@ -5,22 +5,14 @@ import {
   Download,
   FileSpreadsheet,
   Filter,
-  Calendar,
-  TrendingUp,
-  TrendingDown,
   BarChart3,
-  PieChart as PieChartIcon,
   RefreshCw,
   Printer,
   Mail,
   ChevronDown,
-  CreditCard,
-  Users,
   ArrowUpDown,
   Clock,
   Sparkles,
-  Brain,
-  ShieldCheck,
 } from 'lucide-react';
 import { RelatoriosAgendados } from '@/components/relatorios/RelatoriosAgendados';
 import { RelatoriosResumosSemanais } from '@/components/relatorios/RelatoriosResumosSemanais';
@@ -52,24 +44,12 @@ import { RelatoriosVisaoGeral } from '@/components/relatorios/RelatoriosVisaoGer
 import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
-import { RelatoriosModelos } from '@/components/relatorios/RelatoriosModelos';
+import { RelatoriosModelos, type Modelo } from '@/components/relatorios/RelatoriosModelos';
+import { useNavigate } from 'react-router-dom';
+import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
-
-const relatoriosDisponiveis = [
-  { id: '1', nome: 'DRE - Demonstrativo de Resultados', categoria: 'Contábil', icon: FileText },
-  { id: '2', nome: 'Fluxo de Caixa Realizado', categoria: 'Financeiro', icon: TrendingUp },
-  { id: '3', nome: 'Contas a Receber por Vencimento', categoria: 'Financeiro', icon: Calendar },
-  { id: '4', nome: 'Contas a Pagar por Fornecedor', categoria: 'Financeiro', icon: Users },
-  { id: '5', nome: 'Análise de Inadimplência', categoria: 'Cobrança', icon: TrendingDown },
-  { id: '6', nome: 'Centro de Custos Detalhado', categoria: 'Gerencial', icon: PieChartIcon },
-  { id: '7', nome: 'Comparativo de Períodos', categoria: 'Gerencial', icon: BarChart3 },
-  { id: '8', nome: 'Conciliação Bancária', categoria: 'Financeiro', icon: CreditCard },
-  { id: '9', nome: 'Relatório Tributário Anual (Quantum)', categoria: 'Fiscal', icon: Sparkles },
-  { id: '10', nome: 'Auditoria de Compliance IA', categoria: 'Fiscal', icon: ShieldCheck },
-  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
-];
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
 const RELATORIOS_TABS = [
@@ -94,6 +74,19 @@ export default function Relatorios() {
   const [contaSelecionada, setContaSelecionada] = useState('all');
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
+
+  // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
+  const abrirModelo = (modelo: Modelo) => {
+    if (!modelo.rota) {
+      toast({
+        title: 'Relatório ainda não disponível',
+        description: `${modelo.nome} não tem tela de geração neste módulo.`,
+      });
+      return;
+    }
+    navigate(modelo.rota);
+  };
 
   const { data: empresas } = useEmpresas();
   const { data: contasBancarias } = useContasBancarias();
@@ -379,7 +372,7 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos modelos={relatoriosDisponiveis} />
+            <RelatoriosModelos modelos={relatoriosDisponiveis} onAbrir={abrirModelo} />
           </TabsContent>
 
           <TabsContent value="agendados">
