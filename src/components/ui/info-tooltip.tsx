@@ -103,7 +103,14 @@ export function FieldLabel({ label, tooltip, required, className, badge }: Field
     <div className={cn('flex items-center gap-1.5', className)}>
       <span className="text-sm font-medium">
         {label}
-        {required && <span className="text-destructive ml-0.5">*</span>}
+        {required && (
+          // O asterisco é só visual: sem o texto alternativo o leitor de tela
+          // anuncia "Valor" e omite que o campo é obrigatório (WCAG 3.3.2).
+          <span className="text-destructive ml-0.5" aria-hidden="true">
+            *
+          </span>
+        )}
+        {required && <span className="sr-only"> (obrigatório)</span>}
       </span>
       {badge && (
         <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-primary/10 text-primary">
