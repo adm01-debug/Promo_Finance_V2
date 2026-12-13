@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "292dbe8651fe056a6df23960e6af8b9f55786d32",
+  "commit": "7032b304685ca93db92a3f9b66ce9ab1508bca44",
   "branch": "main",
-  "data_commit": "2026-12-13T19:20:34Z",
+  "data_commit": "2026-12-13T20:33:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7032b30",
+    "data": "2026-12-13",
+    "assunto": "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)"
+   },
    {
     "sha": "292dbe8",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "f988ec0",
     "data": "2026-12-12",
     "assunto": "ci(deno): integration-tests deixa de rodar com --no-check (#949)"
-   },
-   {
-    "sha": "305d797",
-    "data": "2026-12-12",
-    "assunto": "fix(eventos): alinha payload de pagamento.efetuado ao contrato v1 (#955)"
    }
   ],
-  "arquivos_mudados_7d": 1175,
+  "arquivos_mudados_7d": 1178,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5125,
-  "arquivos_codigo": 3314,
-  "linhas_codigo": 572481,
+  "arquivos_total": 5126,
+  "arquivos_codigo": 3315,
+  "linhas_codigo": 572604,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 955,
+  "testes": 956,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 253
@@ -707,8 +707,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1241,
-   "linhas": 204206
+   "arquivos": 1242,
+   "linhas": 204287
   },
   "src/config": {
    "arquivos": 3,
@@ -740,7 +740,7 @@
   },
   "src/pages": {
    "arquivos": 324,
-   "linhas": 53840
+   "linhas": 53882
   },
   "src/routes": {
    "arquivos": 19,

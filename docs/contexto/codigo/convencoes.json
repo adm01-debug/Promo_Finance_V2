@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (644)",
+   "co-localizado (__tests__) (645)",
    "outro (151)",
    "co-localizado (*.test) (105)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)",
    "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)",
    "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)",
    "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)",
-   "chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)",
-   "fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)"
+   "chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

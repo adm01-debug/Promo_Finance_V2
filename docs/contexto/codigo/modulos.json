@@ -6332,8 +6332,8 @@
   {
    "modulo": "components/relatorios",
    "arquivos": 22,
-   "testes": 0,
-   "linhas": 3841,
+   "testes": 1,
+   "linhas": 3867,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11772,7 +11772,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 21252,
+   "linhas": 21294,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

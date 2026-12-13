@@ -10912,10 +10912,11 @@
   {
    "arquivo": "src/components/relatorios/RelatoriosModelos.tsx",
    "exports": [
+    "ModeloRelatorio",
     "RelatoriosModelos"
    ],
    "export_default": null,
-   "linhas": 53,
+   "linhas": 79,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [],
@@ -16183,7 +16184,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 396,
+   "linhas": 438,
    "dominio": "pages",
    "hooks_locais": [
     "useComparativoPeriodos",
