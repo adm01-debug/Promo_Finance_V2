@@ -7,6 +7,7 @@ import { BrainCircuit } from 'lucide-react';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useDadosAlertasPreditivos } from '@/hooks/useDadosAlertasPreditivos';
 
 import { motion } from 'framer-motion';
 
@@ -14,11 +15,17 @@ export default function InteligenciaOperacionalPage() {
   const { hash } = useLocation();
   // E-051: a página não tem seletor; mostra a empresa ativa.
   const { currentEmpresaId } = useAuth();
+  // #052 da auditoria do PLANO_100: o atalho da command palette e da sidebar
+  // apontam para /inteligencia#alertas-preditivos, mas só '#action-matrix' era
+  // tratado — o usuário caía no topo da página. A lista abaixo é o que a
+  // navegação realmente publica (commandPaletteNavigation.ts:242, sidebarNavGroupsData.ts:99).
+  const { data: dadosAlertas } = useDadosAlertasPreditivos();
 
   useEffect(() => {
-    if (hash !== '#action-matrix') return;
+    if (hash !== '#action-matrix' && hash !== '#alertas-preditivos') return;
+    const alvo = hash.slice(1);
     const tryScroll = () => {
-      const el = document.getElementById('action-matrix');
+      const el = document.getElementById(alvo);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return true;
@@ -77,9 +84,10 @@ export default function InteligenciaOperacionalPage() {
           className="scroll-mt-24"
         >
           <AlertasPreditivosPanel
-            saldoAtual={100000}
-            receitasPrevistas={[]}
-            despesasPrevistas={[]}
+            saldoAtual={dadosAlertas?.saldoAtual ?? 0}
+            receitasPrevistas={dadosAlertas?.receitasPrevistas ?? []}
+            despesasPrevistas={dadosAlertas?.despesasPrevistas ?? []}
+            historicoInadimplencia={dadosAlertas?.historicoInadimplencia ?? []}
             defaultExpanded={true}
           />
         </motion.div>
