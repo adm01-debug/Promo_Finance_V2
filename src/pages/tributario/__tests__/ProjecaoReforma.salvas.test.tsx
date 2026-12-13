@@ -134,7 +134,10 @@ describe('ProjecaoReforma — projeções salvas', () => {
   it('sem empresa não consulta e pede seleção', () => {
     mockUseAuth.mockReturnValue({ currentEmpresaId: null });
     renderPagina();
-    expect(screen.getByText(/Selecione uma empresa/)).toBeInTheDocument();
+    // Frase inteira: a página monta dois cards e os dois começam com
+    // "Selecione uma empresa" (ProjecaoReformaPersistencia.tsx:54 pede para
+    // salvar, ProjecoesSalvasCard.tsx:59 para ver). O alvo aqui é o segundo.
+    expect(screen.getByText(/Selecione uma empresa para ver as projeções/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Salvar projeção/ })).toBeDisabled();
     expect(db.calls).toHaveLength(0);
   });
