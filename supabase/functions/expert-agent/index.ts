@@ -151,9 +151,9 @@ export const handler = async (req: Request) => {
     }
     const { messages, context, conversationSummary } = validation.data;
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
 
-    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     // Build context-aware system prompt with memory
     let enhancedSystemPrompt = SYSTEM_PROMPT;
@@ -180,10 +180,10 @@ Baseado nos dados financeiros acima, você DEVE:
 
     const response = await withTimeout(
       (signal) =>
-        fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
