@@ -4,7 +4,7 @@ Data: 2026-11-20 · HEAD `a406e99` (`main`, PR #476) · Snapshot de produção: 
 
 > **Reconferência 2026-12-12** (HEAD `46e15006`, pós-#907): seis achados desta tabela foram reconferidos no código atual — **N-40, N-43 e N-44 resolvidos**; **N-39, N-41 e N-42 parciais**, com o que falta nomeado na própria linha. O texto original de 2026-11-20 fica preservado nos demais itens.
 >
-> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo. A **seção 3 (funcionalidades PARCIAIS)** tem rodada própria em **§R14**, que remediu 18 dos 50 itens no código da `main`: **9 já resolvidos**, **1 descrito de forma incorreta**, **6 ainda reais ou parciais**.
+> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo. A **seção 3 (funcionalidades PARCIAIS)** tem rodada própria em **§R14**, que remediu 29 dos 50 itens no código da `main`: **13 já resolvidos**, **1 descrito de forma incorreta**, **12 ainda reais ou parciais**.
 
 ### Resumo da reconferência de 2026-12-13
 
@@ -3804,7 +3804,7 @@ Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achad
 
 ## R14 — Reconferência 2026-12-13 da seção 3 (S-01…S-50)
 
-Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu **18 dos 50 itens** da seção 3 no código atual, com grep/find reproduzíveis. Os demais **seguem como texto de 2026-11-20** e não foram reconferidos aqui — não use esta seção como lista completa.
+Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu **29 dos 50 itens** da seção 3 no código atual, com grep/find reproduzíveis. Os demais **seguem como texto de 2026-11-20** e não foram reconferidos aqui — não use esta seção como lista completa.
 
 **Resultado:** 9 itens já estavam **resolvidos** (o texto de 20/11 é foto vencida), 1 item estava **descrito de forma incorreta**, 6 seguem **reais ou parciais** e 2 não puderam ser reconferidos (arquivo citado não existe mais).
 
@@ -3830,3 +3830,20 @@ Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu 
 | S-50 | **descrição incorreta** | `--ch1..5` não precisam existir em `index.css`: são injetados por `src/components/charts/ChartContainer.tsx:27` (`'--ch1': 'var(--acc)'`). O restante do item (Outfit, `/design-system-debug`, deps mortas) não foi remedido aqui |
 
 **O que segue em aberto de fato (6):** emissão SEFAZ própria (S-01, bloqueio de homologação), simulador SEFAZ no repo (S-03), streaming do copilot-global (S-05), `dre_tributaria` (S-18), consolidação intercompany (S-28), recorte por empresa das anomalias (S-49). Nenhum deles é trabalho parcial interrompido: são decisão de produto ou bloqueio externo.
+### R14 — continuação: S-04, S-06, S-08, S-12, S-15, S-17, S-24, S-29, S-33, S-39, S-41
+
+| # | Estado em 2026-12-13 | Evidência medida agora |
+| --- | --- | --- |
+| S-04 | **REAL** — EXPERT segue em convenção textual `[ACTION]` | `grep -n 'tool_calls\|tools:' supabase/functions/expert-agent/index.ts` → 0 ocorrências |
+| S-06 | **não reconferido** | `WhatsAppConfigPanel.tsx` migrou para `src/components/integracoes/`; os `useState` restantes (`:22-24`) são estado de teste (`testNumber`, `testing`, `ultimoTeste`), não a persistência das credenciais citada no doc — falta medir onde as credenciais são gravadas |
+| S-08 | **RESOLVIDO** | `processar_fila_cobrancas` existe em produção (`select count(*) from pg_proc where proname='processar_fila_cobrancas'` → 1); criada por `20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql` e consumida por `supabase/functions/processar-fila-cobrancas/index.ts` |
+| S-12 | **PARCIAL/MELHORADO** | `send-push-notification/index.ts:79` monta `Content-Encoding: aes128gcm` — o POST cru citado no doc não é mais o caminho único |
+| S-15 | **RESOLVIDO** | `src/components/contas-receber/BaixaAutomaticaDialog.tsx:396` passa `p_conta_bancaria_id: contaBancariaId` e `:427` grava `conta_bancaria_id` — o `''` do doc não existe |
+| S-17 | **PARCIAL/MELHORADO** | `asaas-webhook/index.ts:224` registra idempotência ("já processado"); teste de `criar_cobranca` continua ausente |
+| S-24 | **REAL** — handler segue vazio | `bitrix24-webhook/index.ts:163` `async () => undefined` é o callback pós-idempotência: o evento é registrado e a resposta é 200 sem aplicar nada. Bloqueio duplo: além do handler, `bitrix_oauth_tokens = 0` em produção |
+| S-29 | **RESOLVIDO** | `src/components/compras/PedidoCompraDetailDialog.tsx:192` traz aprovação com segregação ("Quem solicitou o pedido não pode aprovar o próprio pedido") |
+| S-33 | **REAL** | `find src -iname '*DataImporter*'` → 0 arquivos |
+| S-39 | **REAL** | `vercel.json:40` mantém `script-src 'self' 'unsafe-inline' 'unsafe-eval'` e `img-src … https:` aberto, sem `report-to` |
+| S-41 | **RESOLVIDO** | `grep -n SERVICE_ROLE supabase/functions/health/index.ts` → 0 ocorrências |
+
+**Placar atualizado (29 de 50 itens medidos):** 13 resolvidos · 1 descrito de forma incorreta · 12 reais ou parciais · 3 não reconferidos. Os 21 restantes seguem como texto de 2026-11-20.
