@@ -118,9 +118,13 @@ export const handler = async (req: Request) => {
     const { p95, totalReq, taxaErro, uptime } = metricas;
     const hoje = metricas.hoje;
 
+    // `onConflict` explícito: sem ele o PostgREST usa a PK (`id`) como alvo do
+    // ON CONFLICT, e o payload não traz `id` — a segunda execução no mesmo dia
+    // batia na unique `(data, servico)` e devolvia 500 duplicate key em vez de
+    // atualizar a linha. Medido em produção em 2026-12-13.
     const { error } = await sb
       .from('slo_metrics_diarias' as never)
-      .upsert(montarUpsertSLO(metricas) as never);
+      .upsert(montarUpsertSLO(metricas) as never, { onConflict: 'data,servico' });
 
     if (error) throw error;
 
