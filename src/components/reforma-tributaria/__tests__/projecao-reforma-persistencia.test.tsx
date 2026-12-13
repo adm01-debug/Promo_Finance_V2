@@ -67,8 +67,9 @@ function ano(n: number, carga = 10): ProjecaoAno {
   };
 }
 
-function montar(projecoes: ProjecaoAno[], onCarregar = vi.fn()) {
+function montar(projecoes: ProjecaoAno[], onCarregar = vi.fn(), seed?: [unknown[], unknown]) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  if (seed) qc.setQueryData(seed[0], seed[1]);
   return render(
     <QueryClientProvider client={qc}>
       <ProjecaoReformaPersistencia
@@ -179,5 +180,16 @@ describe('ProjecaoReformaPersistencia', () => {
     await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
     expect(mocks.insert).not.toHaveBeenCalled();
     expect(String(mocks.toastError.mock.calls[0][0])).toMatch(/0 a 200%/);
+  });
+
+  it('não assume o cache da lista de projeções salvas (chaves distintas)', async () => {
+    // Regressão: `useProjecoesReformaSalvas` guardava linhas cruas do banco em
+    // ['projecoes-reforma', empresaId]. Compartilhar a chave fazia este card ler
+    // um array sem `linhas`, e `salva.linhas.length` derrubava a página toda.
+    montar([ano(2026)], vi.fn(), [
+      ['projecoes-reforma', 'empresa-1'],
+      [{ id: 'x', ano: 2026, created_at: '2026-12-06T03:00:00Z' }],
+    ]);
+    expect(await screen.findByText(/Nenhum cenário salvo para esta empresa/i)).toBeInTheDocument();
   });
 });
