@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d294c7a10f6fc4cb87dad67c4a422297c0e62b4d` (2026-12-13T16:26:25Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c761df9e4f62d3e5178b4b9563582fc2547383dc` (2026-12-13T17:29:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5120 |
 | arquivos_codigo | 3312 |
-| linhas_codigo | 572479 |
+| linhas_codigo | 572542 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `c761df9` feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)
 - 2026-12-13 `d294c7a` fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)
 - 2026-12-13 `151aaac` fix(a11y): associa rotulos aos controles em 5 formularios (#1013)
 - 2026-12-13 `ab2d323` chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `7655ee0` fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)
 - 2026-12-12 `21c3433` fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)
 - 2026-12-12 `9ce9b96` fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)
-- 2026-12-12 `814c378` feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

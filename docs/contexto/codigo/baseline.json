@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
+  "commit": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
   "branch": "main",
-  "data_commit": "2026-12-13T16:26:25Z",
+  "data_commit": "2026-12-13T17:29:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c761df9",
+    "data": "2026-12-13",
+    "assunto": "feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)"
+   },
    {
     "sha": "d294c7a",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "4ac5de3",
     "data": "2026-12-12",
     "assunto": "fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)"
-   },
-   {
-    "sha": "25eb48b",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)"
    }
   ],
   "arquivos_mudados_7d": 1165,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 152
+    "mudancas": 156
    },
    {
     "pasta": "src/components/tributario",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5120,
   "arquivos_codigo": 3312,
-  "linhas_codigo": 572479,
+  "linhas_codigo": 572542,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -740,7 +740,7 @@
   },
   "src/pages": {
    "arquivos": 324,
-   "linhas": 53769
+   "linhas": 53832
   },
   "src/routes": {
    "arquivos": 19,

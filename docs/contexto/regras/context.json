@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
+  "sha": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 17:16 UTC",
+  "generated_at": "2026-12-13 17:34 UTC",
   "files_total": 5154,
   "code_files": 4650,
-  "code_lines": 664133
+  "code_lines": 664196
  },
  "version": "1.3.2",
- "facts_hash": "3d66249be5772271",
+ "facts_hash": "0e8af9e489fdffc8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82413,7 +82413,7 @@
   {
    "module": "src/pages",
    "files": 324,
-   "lines": 54093,
+   "lines": 54156,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -170487,6 +170487,14 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
     "name": "mostra a cobertura do motor: quantas estratégias ele avalia sozinho"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "marca em cada linha se o motor avalia sozinho ou se exige análise manual"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "filtra só o que exige análise manual, escondendo o que o motor cobre"
    },
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
@@ -288557,7 +288565,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
-   "lines": 205,
+   "lines": 235,
    "is_test": true,
    "calc_fns": [
     {
@@ -288570,6 +288578,8 @@
     "CatalogoEstrategiasTab",
     "lista as estratégias com risco, economia e status",
     "mostra a cobertura do motor: quantas estratégias ele avalia sozinho",
+    "marca em cada linha se o motor avalia sozinho ou se exige análise manual",
+    "filtra só o que exige análise manual, escondendo o que o motor cobre",
     "mostra carregando, erro com nova tentativa e vazio",
     "filtra pela busca e informa quando nada combina",
     "abre o detalhe com base legal, regimes e requisitos legíveis",
@@ -288653,7 +288663,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
-   "lines": 243,
+   "lines": 264,
    "exports": [
     "function CatalogoEstrategiasTab"
    ],
@@ -288663,7 +288673,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
-   "lines": 72,
+   "lines": 82,
    "exports": [
     "function CatalogoFiltros"
    ]
@@ -288693,7 +288703,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts": {
    "path": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
-   "lines": 45,
+   "lines": 47,
    "exports": [
     "interface FiltrosCatalogo",
     "const FILTROS_INICIAIS",
@@ -313644,10 +313654,22 @@
   }
  },
  "git": {
-  "sha": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
+  "sha": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c761df9",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)",
+    "files": [
+     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+    ]
+   },
    {
     "sha": "d294c7a",
     "date": "2026-12-13",
@@ -313959,13 +313981,6 @@
     "author": "adm01-debug",
     "subject": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300",
     "files": []
-   },
-   {
-    "sha": "6f8bdd3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
-    "files": []
    }
   ],
   "hot_files": [
@@ -313992,6 +314007,22 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    1
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+    1
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+    1
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+    1
    ],
    [
     "src/components/dashboard/DashboardExecutivo.tsx",
@@ -314031,22 +314062,6 @@
    ],
    [
     "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/PlanosAcaoDialog.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/PlanosAcaoPanel.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/__tests__/PlanosAcaoPanel.crud.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useInteligenciaOperacional.ts",
     1
    ]
   ]

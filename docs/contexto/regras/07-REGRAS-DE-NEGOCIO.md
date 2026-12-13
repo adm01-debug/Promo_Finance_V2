@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d294c7a10f` · branch `main` · 2026-12-13 17:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c761df9e4f` · branch `main` · 2026-12-13 17:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6169,7 +6169,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7327 testes em 735 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7329 testes em 735 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6344,6 +6344,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/fundamentacao-legal.test.ts` | 13 | buscarFundamentosLegais · indexa apenas as linhas vigentes na data de referencia · sem codigo nao consulta e devolve o vazio · escolherFundamento … |
 | `src/lib/tributario/__tests__/snapshot-normalizacao.test.ts` | 13 | normalizarParametrosSnapshot — contrato · rejeita payloads que não são objeto · rejeita snapshot sem faturamento anual finito · coage faturamento anual persistido como string numérica … |
 | `src/lib/tributario/relatorio-pdf/__tests__/charts.test.ts` | 13 | gerarGraficoComparativoBase64 · desenha uma barra por regime elegível e devolve o PNG em base64 · ignora os regimes inelegíveis · devolve null quando nenhum regime é elegível … |
+| `src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx` | 13 | CatalogoEstrategiasTab · lista as estratégias com risco, economia e status · mostra a cobertura do motor: quantas estratégias ele avalia sozinho · marca em cada linha se o motor avalia sozinho ou se exige análise manual … |
 | `src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts` | 13 | criarEstrategiaSchema · aceita um formulário válido e converte economia % para fração · rejeita código já existente (sem diferenciar caixa) · rejeita risco fora do enum, economia negativa/não numérica/acima de 100 … |
 | `supabase/functions/sync-aliquota-referencia/__tests__/montar_test.ts` | 13 | paraFracao converte pontos percentuais em fracao de 4 casas · paraFracao recusa ausencia, valor invalido e o que nao cabe em numeric(5,4) · montarUniao grava CBS nacional sem ente · montarUniao devolve null quando a aliquota nao foi publicada … |
 | `src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx` | 12 | RegrasRiscoTab · mostra a regra real com impacto, condição e data em PT-BR · persiste o liga/desliga da regra · pede confirmação antes de excluir … |
@@ -6394,7 +6395,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/icms-st-difal.difal.test.ts` | 11 | icms — DIFAL (EC 87/2015 e LC 190/2022) · aplica base dupla para consumidor final não contribuinte · aplica base única para destinatário contribuinte · base dupla é sempre maior ou igual à base única … |
 | `src/lib/tributario/calculadora/__tests__/lucro-real.test.ts` | 11 | calcularLucroReal · calcula IRPJ com adicional 10% acima de R$ 240k anual · CSLL padrão 9% · CSLL 15% quando flag financeira … |
 | `src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx` | 11 | ProjecaoReforma — projeções salvas · mostra estado vazio e consulta só a empresa ativa · mostra erro de carregamento · sem empresa não consulta e pede seleção … |
-| `src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx` | 11 | CatalogoEstrategiasTab · lista as estratégias com risco, economia e status · mostra a cobertura do motor: quantas estratégias ele avalia sozinho · mostra carregando, erro com nova tentativa e vazio … |
 | `supabase/functions/_shared/carga-tributaria.test.ts` | 11 | carga: soma receita e tributo e devolve o percentual com uma decimal · carga: tributo zero com receita positiva devolve null, nao 0% · carga: receita zero devolve null em vez de dividir por zero · carga: lista vazia devolve null … |
 | `supabase/functions/_shared/nfe/__tests__/ibscbs_test.ts` | 11 | procNFe completo extrai item com CST, cClassTrib e CBS destacada · procNFe completo extrai o grupo IS do item · procNFe completo extrai os totais do grupo · resNFe (resumo) nao produz grupo IBS/CBS nem credito … |
 | `src/__tests__/validators.test.ts` | 10 | Validators · validateCPF · should return true for valid CPF · should return false for invalid CPF … |

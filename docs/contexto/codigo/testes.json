@@ -7088,13 +7088,13 @@
   {
    "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
    "tipo": "unit",
-   "linhas": 204,
+   "linhas": 234,
    "testa": [
     "src/components/ui/tabs.tsx",
     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.contrato.test.ts",

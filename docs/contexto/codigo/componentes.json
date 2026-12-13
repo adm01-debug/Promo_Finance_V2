@@ -17099,7 +17099,7 @@
     "CatalogoEstrategiasTab"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 263,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAuth",
@@ -17116,7 +17116,7 @@
     "CatalogoFiltros"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 81,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
