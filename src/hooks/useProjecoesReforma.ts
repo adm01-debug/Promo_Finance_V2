@@ -66,7 +66,11 @@ function extrairParametros(detalhes: unknown): ParametrosProjecao | null {
 /** Último lote salvo da empresa, ou `null` se nunca houve salvamento. */
 export function useProjecaoReformaSalva(empresaId?: string) {
   return useQuery<ProjecaoSalva | null>({
-    queryKey: ['projecoes-reforma-ultimo-lote', empresaId],
+    // Prefixo 'projecoes-reforma' + sufixo 'ultimo-lote': separa esta entrada de
+    // cache da lista de useProjecoesReformaSalvas.ts (['projecoes-reforma', empresaId],
+    // que devolve o array cru de linhas), mas mantém o prefixo comum para que uma
+    // única invalidateQueries alcance as duas.
+    queryKey: ['projecoes-reforma', 'ultimo-lote', empresaId],
     queryFn: async () => {
       if (!empresaId) return null;
       const { data, error } = await supabase
@@ -178,8 +182,9 @@ export function useSalvarProjecaoReforma() {
       if (error) throw error;
       return linhas.length;
     },
-    onSuccess: (quantidade, variables) => {
-      qc.invalidateQueries({ queryKey: ['projecoes-reforma', variables.empresaId] });
+    onSuccess: (quantidade) => {
+      // Prefixo: invalida o último lote E a lista de projeções salvas.
+      qc.invalidateQueries({ queryKey: ['projecoes-reforma'] });
       toast.success(`Projeção salva (${quantidade} anos)`);
     },
     onError: (erro: unknown) => {
