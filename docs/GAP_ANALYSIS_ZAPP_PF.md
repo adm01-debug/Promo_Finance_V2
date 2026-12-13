@@ -1,0 +1,101 @@
+# GAP ANALYSIS — Zapp_Web_V2 -> Promo_Finance_V2
+
+Comparação dos ativos de engenharia (scripts, workflows e scripts npm) do
+`Zapp_Web_V2` contra o `Promo_Finance_V2`. Objetivo: recuperar ferramentas de
+CI/automação que existem no projeto irmão e ainda faltam aqui, sem importar
+nada específico do domínio WhatsApp.
+
+Dados coletados em 2026-12-19 a partir de:
+
+- `~/projetos/Zapp_Web_V2/scripts` (2223 arquivos)
+- `~/projetos/Promo_Finance_V2/scripts` (247 arquivos)
+- `.github/workflows/*.yml` de ambos
+- `scripts` de `package.json` de ambos (37 vs 52 entradas)
+
+## 1. Diretórios de scripts
+
+Presentes nos dois lados:
+
+`ai-context`, `ci`, `db`, `edge-deploy`, `graphify`, `inventario`, `maintenance`,
+`regras_negocio`, `supabase_snapshot`
+
+Só no Promo_Finance_V2 (não replicar de volta):
+
+`a11y`, `admin`, `auditoria-financeira`, `data`, `healthcheck`, `integrity`,
+`rfb`, `security`
+
+Só no Zapp_Web_V2:
+
+| Diretorio | Classificação | Observação |
+| --- | --- | --- |
+| `mutation` | **falta** | `run-mapa.mjs` gera mapa de mutacao dos testes; útil para medir cobertura real |
+| `recuperacao-branches` | **falta** | rotina de resgate de trabalho em branches órfas, alinhada a regra de zero perda |
+| `db-audit` | **falta** | `supabase-usage-guard.mjs` + `check-migration-drift.mjs`; o PF cobre parte com `schema-drift.yml` e `supabase-linter.yml`, mas não o guard de uso de client |
+| `db-tests` | **falta** | testes de banco isolados |
+| `e2e-isolated` | **falta** | execução e2e com banco isolado; o PF tem specs mas sem harness próprio |
+| `eslint` | parcial | o PF roda eslint direto no `ci.yml` com catraca `lint:strict` |
+| `qa` | **falta** | checklists automatizados de QA |
+| `ui-audit` | parcial | o PF tem `scripts/a11y` |
+| `catalog` | não-aplica | valida plano de catalogo WhatsApp |
+| `talkx` | não-aplica | domínio WhatsApp |
+| `team-chat` | não-aplica | domínio WhatsApp |
+| `tarefas` | não-aplica (verificar) | dependente de `check-promo-tarefas`, que ja existe no PF |
+| `vercel` | parcial | PF usa Vercel apenas via secrets do workflow |
+| `docs`, `ia`, `lib` | não-aplica | útilitarios internos do Zapp |
+
+## 2. Scripts npm ausentes no Promo_Finance_V2
+
+Foram adicionados nesta rodada (todos com alvo já existente no repo):
+
+- `typecheck` -> `tsc --noEmit`
+- `check:promo-tarefas` -> `node scripts/check-promo-tarefas.mjs`
+- `contexto:ia` -> `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
+- `contexto:ia:test` -> `node --test scripts/ai-context/gerar.unit.mjs`
+
+Continuam ausentes por dependerem de codigo que so existe no Zapp:
+
+| Script npm | Alvo no Zapp | Motivo para não portar agora |
+| --- | --- | --- |
+| `db:guard` | `scripts/db-audit/*` | requer portar o diretorio inteiro |
+| `implicit-any-check` | `scripts/ci/implicit-any-ratchet.mjs` | PF usa `scripts/ci/typecheck-strict-baseline.sh` |
+| `mutation:mapa` | `scripts/mutation/run-mapa.mjs` | requer portar o diretorio |
+| `test:contracts` | `vitest.contracts.config.ts` | PF tem matriz de conformidade em `scripts/ci` |
+| `graph:setup` / `graph:update` | `graphify` CLI | PF usa `scripts/graphify` + `graphify.yml` |
+| `ci:local` / `ci:local:rapido` | `scripts/ci/ci-local.mjs` | conveniência local; não bloqueia CI |
+| `test:watch` | `vitest --watch` | conveniência local |
+
+## 3. Workflows
+
+Somente no Zapp_Web_V2:
+
+| Workflow | Classificação |
+| --- | --- |
+| `branch-hygiene-audit.yml` | **falta** — auditoria periódica de branches órfas (regra de zero perda) |
+| `db-guard.yml`, `db-live-guard.yml` | **falta** — guard de uso do client Supabase e drift live |
+| `e2e-baselines.yml`, `e2e-logado.yml`, `e2e-logado-isolado.yml` | **falta** — baselines visuais e e2e autenticado |
+| `notifica-falha-main.yml` | **falta** — notificacao de falha na main |
+| `scorecard.yml` | **falta** — scorecard de saude do repo |
+| `types-sync.yml` | **falta** — sincronizacao de tipos gerados do banco |
+| `vercel-env-cleanup.yml` | **falta** — limpeza de env na Vercel |
+| `front-release-targets.yml` | parcial — PF não usa release targets |
+| `e2e-talkx.yml`, `talkx-status-regen.yml`, `check-talkx-pr-body.yml`, `crm-sync-worker.yml` | não-aplica |
+| `deploy-functions.yml` | equivalente a `functions-deploy.yml` |
+| `db-migrate.yml` | equivalente a `prod-migrate.yml` + `staging-migrate.yml` |
+| `targeted-ledger-evidence.yml` | equivalente a `migration-ledger.yml` |
+
+Somente no Promo_Finance_V2 (mais maduro, manter):
+
+`actionlint.yml`, `deno-tests.yml`, `estado-real.yml`, `inventario-estado.yml`,
+`rfb-upstream-watch.yml`, `schema-drift.yml`, `supabase-admin-ops.yml`,
+`supabase-linter.yml`, `staging-migrate.yml`, `prod-migrate.yml`
+
+## 4. Ações recomendadas (ordem de impacto)
+
+1. Portar `scripts/db-audit` e ligar `db:guard` no `ci.yml` — evita consulta
+   Supabase fora dos helpers e detecta drift de migration antes do merge.
+2. Portar `scripts/mutation/run-mapa.mjs` — mede cobertura real dos testes e
+   mostra onde a suíte passa sem exercitar regra de negócio.
+3. Portar `branch-hygiene-audit.yml` — auditoria semanal de branches sem PR,
+   reforçando a regra de zero perda de trabalho de agentes.
+4. Portar `types-sync.yml` — os tipos de `src/integrations/supabase/types.ts`
+   hoje dependem de regeneração manual.
