@@ -139,8 +139,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label>Nome do Incentivo</Label>
+                <Label htmlFor="incentivo-nome-do-incentivo">Nome do Incentivo</Label>
                 <Input
+                  id="incentivo-nome-do-incentivo"
                   value={formData.nome}
                   onChange={(e) => setFormData((prev) => ({ ...prev, nome: e.target.value }))}
                   placeholder="Ex: Redução ICMS Exportação"
@@ -148,12 +149,12 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Tipo de Incentivo</Label>
+                <Label htmlFor="incentivo-tipo-de-incentivo">Tipo de Incentivo</Label>
                 <Select
                   value={formData.tipo_incentivo}
                   onValueChange={(v) => setFormData((prev) => ({ ...prev, tipo_incentivo: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="incentivo-tipo-de-incentivo">
                     <SelectValue placeholder="Selecione o tipo" />
                   </SelectTrigger>
                   <SelectContent>
@@ -168,8 +169,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Ano Início</Label>
+                  <Label htmlFor="incentivo-ano-inicio">Ano Início</Label>
                   <Input
+                    id="incentivo-ano-inicio"
                     type="number"
                     value={formData.ano_inicio}
                     onChange={(e) =>
@@ -178,8 +180,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Ano Fim (opcional)</Label>
+                  <Label htmlFor="incentivo-ano-fim-opcional">Ano Fim (opcional)</Label>
                   <Input
+                    id="incentivo-ano-fim-opcional"
                     type="number"
                     value={formData.ano_fim || ''}
                     onChange={(e) =>
@@ -195,8 +198,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Limite % (opcional)</Label>
+                  <Label htmlFor="incentivo-limite-opcional">Limite % (opcional)</Label>
                   <Input
+                    id="incentivo-limite-opcional"
                     type="number"
                     step="0.01"
                     value={formData.limite_percentual || ''}
@@ -210,8 +214,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Limite R$ (opcional)</Label>
+                  <Label htmlFor="incentivo-limite-r-opcional">Limite R$ (opcional)</Label>
                   <Input
+                    id="incentivo-limite-r-opcional"
                     type="number"
                     step="0.01"
                     value={formData.limite_valor || ''}
@@ -227,8 +232,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Nº Processo</Label>
+                <Label htmlFor="incentivo-no-processo">Nº Processo</Label>
                 <Input
+                  id="incentivo-no-processo"
                   value={formData.numero_processo}
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, numero_processo: e.target.value }))
@@ -238,8 +244,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Ato Concessório</Label>
+                <Label htmlFor="incentivo-ato-concessorio">Ato Concessório</Label>
                 <Input
+                  id="incentivo-ato-concessorio"
                   value={formData.ato_concessorio}
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, ato_concessorio: e.target.value }))
@@ -249,8 +256,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="flex items-center justify-between">
-                <Label>Ativo</Label>
+                <Label htmlFor="incentivo-ativo">Ativo</Label>
                 <Switch
+                  id="incentivo-ativo"
                   checked={formData.ativo}
                   onCheckedChange={(v) => setFormData((prev) => ({ ...prev, ativo: v }))}
                 />
