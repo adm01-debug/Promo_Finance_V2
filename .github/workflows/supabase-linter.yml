@@ -13,7 +13,9 @@ name: Supabase Linter (RLS/GRANT gate)
 
 on:
   push:
-    branches: [main, master, develop]
+    # WF-94: o repositório não usa `master` nem `develop`; disparar nesses
+    # nomes só consumia runner.
+    branches: [main]
     paths:
       - 'supabase/migrations/**'
       - 'supabase/functions/**'
