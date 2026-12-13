@@ -96,6 +96,22 @@ Ou seja: não existe regra de negócio no banco que o código não chame, nem l�
 exista em produção sem migration. O que está vazio em produção é tabela de feature ainda não usada
 (1 empresa cadastrada, 20 títulos), não trabalho perdido.
 
+### Ressalva do item 12 fechada — medido em produção (2026-12-13)
+
+A única ressalva da tabela acima era a do item 12 (banco inalcançável na sessão anterior). Medido
+agora em `bwwbeyolnnzppeuhgkcd`, somente leitura:
+
+| Verificação | Resultado |
+| --- | --- |
+| `cnpja_check_rate_limit(uuid,integer,integer)` | existe, owner `postgres` |
+| ACL da função | `postgres=X/postgres \| service_role=X/postgres` — sem `anon` e sem `authenticated` |
+| `supabase_migrations.schema_migrations` | versão `20261117195500` registrada |
+| Tabela de apoio `public.cnpja_rate_limit` | existe |
+
+A ACL restrita não é defeito: `supabase/functions/cnpja-lookup/index.ts:168` chama a RPC pelo
+cliente `admin` (service_role), não pelo cliente do usuário. Item 12 encerrado em **código e
+produção** — esta auditoria não tem mais nenhum item com aplicação não verificada.
+
 ## 1. Motor Anti-Duplicidade: regras salvas e versionadas que nenhum motor lê (e sem motor em produção)
 
 - **Gravidade:** alta · **Esforço estimado:** medio · **Frente:** config-ignorada
