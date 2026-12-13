@@ -77,9 +77,11 @@ export function SandboxBulkPanelProvedorSSO({
   return (
     <CardContent className="space-y-3">
       <div className="space-y-2">
-        <Label className="text-xs">Provedor SSO</Label>
+        <Label htmlFor="sso-bulk-provedor-sso" className="text-xs">
+          Provedor SSO
+        </Label>
         <Select value={providerId} onValueChange={setProviderId}>
-          <SelectTrigger className="h-9">
+          <SelectTrigger id="sso-bulk-provedor-sso" className="h-9">
             <SelectValue placeholder="Selecione um provedor" />
           </SelectTrigger>
           <SelectContent>
@@ -97,10 +99,16 @@ export function SandboxBulkPanelProvedorSSO({
 
       <div className="flex items-center justify-between rounded-lg border p-2.5">
         <div>
-          <Label className="cursor-pointer text-sm">Usar configuração do provider</Label>
+          <Label
+            htmlFor="sso-bulk-usar-configuracao-do-provider"
+            className="cursor-pointer text-sm"
+          >
+            Usar configuração do provider
+          </Label>
           <p className="text-[11px] text-muted-foreground">Ignora os campos manuais abaixo.</p>
         </div>
         <Switch
+          id="sso-bulk-usar-configuracao-do-provider"
           checked={useProviderConfig}
           onCheckedChange={setUseProviderConfig}
           disabled={!providerId}
@@ -112,24 +120,33 @@ export function SandboxBulkPanelProvedorSSO({
           <p className="text-[11px] font-semibold text-muted-foreground">Configuração manual</p>
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <Label className="text-[10px]">Claim email</Label>
+              <Label htmlFor="sso-bulk-claim-email" className="text-[10px]">
+                Claim email
+              </Label>
               <Input
+                id="sso-bulk-claim-email"
                 className="h-8 text-xs"
                 value={manualEmail}
                 onChange={(e) => setManualEmail(e.target.value)}
               />
             </div>
             <div>
-              <Label className="text-[10px]">Claim nome</Label>
+              <Label htmlFor="sso-bulk-claim-nome" className="text-[10px]">
+                Claim nome
+              </Label>
               <Input
+                id="sso-bulk-claim-nome"
                 className="h-8 text-xs"
                 value={manualName}
                 onChange={(e) => setManualName(e.target.value)}
               />
             </div>
             <div>
-              <Label className="text-[10px]">Claim grupos</Label>
+              <Label htmlFor="sso-bulk-claim-grupos" className="text-[10px]">
+                Claim grupos
+              </Label>
               <Input
+                id="sso-bulk-claim-grupos"
                 className="h-8 text-xs"
                 value={manualGroups}
                 onChange={(e) => setManualGroups(e.target.value)}
@@ -138,9 +155,11 @@ export function SandboxBulkPanelProvedorSSO({
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <Label className="text-[10px]">Papel padrão</Label>
+              <Label htmlFor="sso-bulk-papel-padrao" className="text-[10px]">
+                Papel padrão
+              </Label>
               <Select value={manualRole} onValueChange={(v) => setManualRole(v as AppRole)}>
-                <SelectTrigger className="h-8 text-xs">
+                <SelectTrigger id="sso-bulk-papel-padrao" className="h-8 text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -152,8 +171,11 @@ export function SandboxBulkPanelProvedorSSO({
               </Select>
             </div>
             <div>
-              <Label className="text-[10px]">Domínios permitidos</Label>
+              <Label htmlFor="sso-bulk-dominios-permitidos" className="text-[10px]">
+                Domínios permitidos
+              </Label>
               <Input
+                id="sso-bulk-dominios-permitidos"
                 className="h-8 text-xs"
                 value={manualDomains}
                 onChange={(e) => setManualDomains(e.target.value)}
@@ -161,8 +183,11 @@ export function SandboxBulkPanelProvedorSSO({
             </div>
           </div>
           <div>
-            <Label className="text-[10px]">Mapeamentos grupo:role</Label>
+            <Label htmlFor="sso-bulk-mapeamentos-grupo-role" className="text-[10px]">
+              Mapeamentos grupo:role
+            </Label>
             <Textarea
+              id="sso-bulk-mapeamentos-grupo-role"
               rows={3}
               className="font-mono text-[11px]"
               value={manualMappings}
@@ -174,13 +199,19 @@ export function SandboxBulkPanelProvedorSSO({
 
       <div className="flex items-center justify-between rounded-lg border p-2.5">
         <div>
-          <Label className="cursor-pointer text-sm">Salvar runs no histórico</Label>
+          <Label htmlFor="sso-bulk-salvar-runs-no-historico" className="cursor-pointer text-sm">
+            Salvar runs no histórico
+          </Label>
           <p className="text-[11px] text-muted-foreground">
             Persiste cada usuário do lote em <code>sso_sandbox_runs</code> com o mesmo{' '}
             <code>batch_id</code>.
           </p>
         </div>
-        <Switch checked={persistHistory} onCheckedChange={setPersistHistory} />
+        <Switch
+          id="sso-bulk-salvar-runs-no-historico"
+          checked={persistHistory}
+          onCheckedChange={setPersistHistory}
+        />
       </div>
 
       {running && (

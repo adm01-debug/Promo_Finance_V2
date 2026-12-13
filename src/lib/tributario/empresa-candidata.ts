@@ -20,7 +20,14 @@ export interface EmpresaCadastrada {
   cnpj?: string | null;
   regime_tributario?: string | null;
   ativo?: boolean | null;
-  /** Receita bruta dos últimos 12 meses (coluna `empresas.rbt12`). */
+  /**
+   * Receita bruta dos últimos 12 meses.
+   *
+   * NÃO existe coluna em `public.empresas` (conferido em produção em
+   * 2026-12-13): a fonte real é `regimes_simulados.rbt12` via
+   * `useRbt12PorEmpresa`. O campo aqui é só o fallback que os formulários
+   * preenchem com `rbt12PorEmpresaMap[id] ?? empresa.rbt12 ?? null`.
+   */
   rbt12?: number | null;
 }
 
@@ -37,13 +44,16 @@ export function regimeTributarioValido(valor: string | null | undefined): Regime
 }
 
 /**
- * `empresas.rbt12` é `numeric NOT NULL DEFAULT 0`: zero é "nunca informado",
- * não "receita zero". Repassar 0 faria o motor projetar o sublimite do Simples
- * (`recomendar-empresa.ts:102`) como se a empresa não tivesse faturamento.
+ * RBT12 igual a zero significa "nunca informado", não "receita zero": repassar
+ * 0 faria o motor projetar o sublimite do Simples (`recomendar-empresa.ts:102`)
+ * como se a empresa não tivesse faturamento.
  *
- * `credito_icms` não existe em `public.empresas` — nenhum consumidor preenche
- * `EmpresaCandidata.creditoIcms`, então o critério de crédito acumulado
- * (`recomendar-empresa.ts:89`) fica inerte até a coluna ser criada.
+ * Duas colunas citadas pela auditoria de 2026-12 não existem em
+ * `public.empresas` (conferido no pooler de produção em 2026-12-13):
+ * `rbt12` — vem de `regimes_simulados.rbt12` (`useRbt12PorEmpresa`) — e
+ * `credito_icms`, que não tem fonte nenhuma. Sem `rbt12` cadastrado a sugestão
+ * ignora o limite de R$ 4,8M do Simples; sem `credito_icms` o critério de
+ * crédito acumulado (`recomendar-empresa.ts:89`) fica inerte.
  */
 export function rbt12Valido(valor: number | null | undefined): number | undefined {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor <= 0) return undefined;
