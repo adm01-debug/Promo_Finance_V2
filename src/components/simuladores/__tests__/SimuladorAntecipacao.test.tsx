@@ -9,6 +9,9 @@ const toastError = vi.fn();
 vi.mock('@/lib/export-utils', () => ({ exportToPDF: (...a: unknown[]) => exportToPDF(...a) }));
 vi.mock('sonner', () => ({ toast: { error: (...a: unknown[]) => toastError(...a) } }));
 
+// Mock minimo de framer-motion: repassa onClick (os cards de instituicao usam
+// motion.div) e ignora as animacoes. Regras de a11y nao se aplicam a mock.
+/* eslint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */
 vi.mock('framer-motion', () => ({
   motion: new Proxy(
     {},
