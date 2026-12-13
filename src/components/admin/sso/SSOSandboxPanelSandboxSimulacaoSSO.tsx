@@ -91,9 +91,9 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Provedor SSO</Label>
+          <Label htmlFor="sso-sim-provedor-sso">Provedor SSO</Label>
           <Select value={providerId} onValueChange={setProviderId}>
-            <SelectTrigger>
+            <SelectTrigger id="sso-sim-provedor-sso">
               <SelectValue placeholder="Selecione um provedor" />
             </SelectTrigger>
             <SelectContent>
@@ -111,13 +111,16 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
 
         <div className="flex items-center justify-between rounded-lg border p-3">
           <div>
-            <Label className="cursor-pointer">Usar configuração do provider</Label>
+            <Label htmlFor="sso-sim-usar-configuracao-do-provider" className="cursor-pointer">
+              Usar configuração do provider
+            </Label>
             <p className="text-xs text-muted-foreground">
               Quando ativo, ignora os campos manuais abaixo e usa a config real do provider
               selecionado.
             </p>
           </div>
           <Switch
+            id="sso-sim-usar-configuracao-do-provider"
             checked={useProviderConfig}
             onCheckedChange={setUseProviderConfig}
             disabled={!providerId}
@@ -126,9 +129,9 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5">
               <Target className="h-3.5 w-3.5" /> Claim em foco
-            </Label>
+            </span>
             <span className="text-xs text-muted-foreground">
               Destaca a regra usada no painel ao lado
             </span>
@@ -150,7 +153,7 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label>Claims simuladas (JSON)</Label>
+            <Label htmlFor="sso-sim-claims-simuladas-json">Claims simuladas (JSON)</Label>
             <div className="flex items-center gap-1">
               {IDP_PRESETS.filter((p) => MOCK_PRESETS[p.id]).map((p) => (
                 <Button
@@ -166,6 +169,7 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
             </div>
           </div>
           <Textarea
+            id="sso-sim-claims-simuladas-json"
             value={claimsJson}
             onChange={(e) => setClaimsJson(e.target.value)}
             rows={12}
@@ -190,24 +194,33 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
             <p className="text-xs font-semibold text-muted-foreground">Configuração manual</p>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label className="text-xs">Claim email</Label>
+                <Label htmlFor="sso-sim-claim-email" className="text-xs">
+                  Claim email
+                </Label>
                 <input
+                  id="sso-sim-claim-email"
                   className="w-full h-9 rounded-md border bg-background px-2 text-sm"
                   value={manualEmail}
                   onChange={(e) => setManualEmail(e.target.value)}
                 />
               </div>
               <div>
-                <Label className="text-xs">Claim nome</Label>
+                <Label htmlFor="sso-sim-claim-nome" className="text-xs">
+                  Claim nome
+                </Label>
                 <input
+                  id="sso-sim-claim-nome"
                   className="w-full h-9 rounded-md border bg-background px-2 text-sm"
                   value={manualName}
                   onChange={(e) => setManualName(e.target.value)}
                 />
               </div>
               <div>
-                <Label className="text-xs">Claim grupos</Label>
+                <Label htmlFor="sso-sim-claim-grupos" className="text-xs">
+                  Claim grupos
+                </Label>
                 <input
+                  id="sso-sim-claim-grupos"
                   className="w-full h-9 rounded-md border bg-background px-2 text-sm"
                   value={manualGroups}
                   onChange={(e) => setManualGroups(e.target.value)}
@@ -216,9 +229,11 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <Label className="text-xs">Papel padrão</Label>
+                <Label htmlFor="sso-sim-papel-padrao" className="text-xs">
+                  Papel padrão
+                </Label>
                 <Select value={manualRole} onValueChange={(v) => setManualRole(v as AppRole)}>
-                  <SelectTrigger className="h-9">
+                  <SelectTrigger id="sso-sim-papel-padrao" className="h-9">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -230,8 +245,11 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
                 </Select>
               </div>
               <div>
-                <Label className="text-xs">Domínios permitidos (vírgula)</Label>
+                <Label htmlFor="sso-sim-dominios-permitidos-virgula" className="text-xs">
+                  Domínios permitidos (vírgula)
+                </Label>
                 <input
+                  id="sso-sim-dominios-permitidos-virgula"
                   className="w-full h-9 rounded-md border bg-background px-2 text-sm"
                   value={manualDomains}
                   onChange={(e) => setManualDomains(e.target.value)}
@@ -240,8 +258,11 @@ export function SSOSandboxPanelSandboxSimulacaoSSO({
               </div>
             </div>
             <div>
-              <Label className="text-xs">Mapeamentos grupo:role (1 por linha)</Label>
+              <Label htmlFor="sso-sim-mapeamentos-grupo-role-1-por-linha" className="text-xs">
+                Mapeamentos grupo:role (1 por linha)
+              </Label>
               <Textarea
+                id="sso-sim-mapeamentos-grupo-role-1-por-linha"
                 rows={3}
                 className="font-mono text-xs"
                 value={manualMappings}
