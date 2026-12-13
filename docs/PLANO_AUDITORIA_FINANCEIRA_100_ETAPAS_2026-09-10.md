@@ -2,6 +2,18 @@
 
 Data: 10/09/2026. Projeto: Promo Finance V2. Base auditada: `d84a692dd13914540f9bc9d43a5317d9a65c62d9`.
 
+> **Reconferência parcial em 2026-12-13** (HEAD `292dbe865`): as etapas abaixo foram reexecutadas contra o código de hoje. Este documento **continua sendo um backlog de homologação** — as caixas seguem abertas de propósito, porque o aceite de cada uma exige execução de fluxo financeiro real com dado rastreável, não leitura de código.
+>
+> O que já está no código (evidência de que a base foi corrigida, não de que a etapa foi homologada):
+>
+> | Etapa | O que o plano pedia | Estado no código |
+> | --- | --- | --- |
+> | 004 — precisão monetária | rejeitar não finitos, regra de arredondamento, testes S07–S12 | `src/lib/currency.ts:216,272,275,338-339` rejeitam `NaN`/`Infinity`; `:223` arredonda por `Math.round((abs + EPSILON) * mult)`; coberto por `currency.test.ts` e `currency.formatacao.test.ts` |
+> | 009 — vazio vs. carregamento vs. erro | corrigir `.filter` sobre dados indefinidos em `RelatoriosContabeisTributarios` | corrigido: `apuracoes = []`, `creditos = []`, `operacoes = []` no destructuring (`RelatoriosContabeisTributarios.tsx:25-27`) |
+> | 003 — origem de cada indicador | zero só vira "indisponível" com erro real | matriz de riscos deixou de usar caixa fictício de R$ 100 mil (#1007) |
+>
+> **Nada aqui deve ser lido como "100 etapas aplicadas".** O placar de etapas técnicas verificáveis desta rodada é pequeno de propósito: o resto depende de homologação com empresa de teste segregada (etapa 002), que ainda não existe.
+
 ## Conclusão e limites do aceite
 
 O sistema possui uma base ampla e testes úteis, mas não está certificado para todas as operações financeiras. A suíte existente passou; novos cenários reproduziram falhas que ela não detectava. O plano abaixo é um backlog de correção e homologação, não uma declaração de 100 melhorias já implementadas. Todas as caixas ficam abertas até haver evidência de aceite.
