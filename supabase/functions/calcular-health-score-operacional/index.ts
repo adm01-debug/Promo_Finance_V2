@@ -217,6 +217,21 @@ serve(
         const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
         const client = createClient(url, key);
 
+        // STEP 36: só a chamada de usuário é limitada; cron interno roda 1x por dia
+        // e aplicar limite por IP bloquearia o próprio agendador.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(client, {
+            endpoint: 'calcular-health-score-operacional',
+            ip,
+            limit: 20,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
+
         const rawBody = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
         const validation = validatePayload(
           OptionalEmpresaIdSchema,
