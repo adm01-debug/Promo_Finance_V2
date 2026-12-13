@@ -251,6 +251,14 @@ const porNome = (a, b) => a.localeCompare(b);
 const SECRETS_CI_OPT_IN = new Set([
   // settings-guard.yml passa `secrets.SETTINGS_GUARD_TOKEN || github.token`
   'SETTINGS_GUARD_TOKEN',
+  // contexto.yml:261 le `secrets.SUPABASE_DB_URL || secrets.PROD_DB_URL`; sem os
+  // dois ainda compoe o DSN com SUPABASE_DB_PASSWORD + pooler da Management API
+  // e, em ultimo caso, pula o snapshot com ::warning:: e exit 0 (contexto.yml:276).
+  'SUPABASE_DB_URL',
+  // staging-migrate.sh:95 nao lista TEST_ADMIN_JWT entre os obrigatorios e passa
+  // `TEST_ADMIN_JWT="${TEST_ADMIN_JWT:-}"` (linha 207); integrity/04_endpoints.sh
+  // emite as duas assercoes como `unverified` quando ausente (linhas 83 e 91).
+  'TEST_ADMIN_JWT',
 ]);
 const ci = [...ciSet]
   .sort(porNome)
