@@ -179,7 +179,11 @@ Restrição de dado por empresa confirmada **em produção** (pooler `aws-1-us-e
 - `authenticated` tem SELECT/INSERT/UPDATE/DELETE; `anon` não tem privilégio nenhum
 - `anomalia_detection_runs` — RLS ligado, `anomalia_runs_owner_or_admin_select` (dono do run ou admin)
 
-Ou seja: um usuário `financeiro` já abre `/admin/insights-ia` e vê **apenas** as anomalias das empresas a que tem acesso. O que resta não é implementação, é **descoberta** — a rota mora sob `/admin/`, onde um financeiro não procura. Um item "Anomalias" no menu de inteligência apontando para `/admin/insights-ia` resolve; não foi feito aqui porque alterar o menu sem medir o efeito nos demais links é churn sem ganho de função.
+Ou seja: um usuário `financeiro` já abre `/admin/insights-ia` e vê **apenas** as anomalias das empresas a que tem acesso.
+
+Nem a descoberta falta: o item de menu existe — `sidebarNavGroupsData.ts` (grupo Administração › Compliance & IA) lista `{ icon: Brain, href: '/admin/insights-ia' }`, e `SidebarNavGroups.tsx:38-41` mostra o item exatamente quando `hasRole(ROUTE_META[href].requiredRoles)`, que em `lib/navigation.ts:162` é `['admin', 'financeiro']`. O financeiro vê o item na sidebar, clica e chega no painel; a rota também está na command palette.
+
+**Conclusão: não há gap.** Este item sai da lista de pendências.
 
 Ponto de atenção registrado: `useAnomaliasDetectadas` (`src/hooks/useAnomaliasDetectadas.ts:44`) **não** filtra por empresa no cliente — confia inteiramente na RLS. Se a policy for afrouxada um dia, o painel mostra tudo para quem tiver acesso.
 
