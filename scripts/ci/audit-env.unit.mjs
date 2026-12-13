@@ -236,6 +236,46 @@ test('auditar: Vault ilegível por falta de privilégio (403) é [SKIP-VAULT], n
   assert.deepEqual(r.linhas, ['  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (HTTP 403)']);
 });
 
+test('auditar: var de edge cadastrada em Edge Function Secrets conta como presente', opcoes, () => {
+  // As 51 vars `scope: edge` do manifesto saem com dest `supabase_vault`, mas o
+  // destino real é Edge Function Secrets. Checar só `vault.secrets` reprovava o
+  // inventário semanal com 23 [MISSING] de vars efetivamente cadastradas.
+  const r = mod.auditar(VARS, estado({
+    supabaseVault: leitura(new Set()),
+    supabaseEdgeSecrets: leitura(new Set(['ASAAS_API_KEY'])),
+  }));
+  assert.equal(r.failures, 0);
+  assert.deepEqual(r.linhas, []);
+});
+
+test('auditar: supabase só é [READ-FAIL] quando vault e Edge Function Secrets falham', opcoes, () => {
+  const soUmCaiu = mod.auditar(VARS, estado({
+    supabaseVault: leitura(new Set(), 'HTTP 403'),
+    supabaseEdgeSecrets: leitura(new Set(['ASAAS_API_KEY'])),
+  }));
+  assert.equal(soUmCaiu.failures, 0, 'um destino de pé já responde se a var existe');
+  assert.deepEqual(soUmCaiu.linhas, []);
+
+  const ambosCairam = mod.auditar(VARS, estado({
+    supabaseVault: leitura(new Set(), 'HTTP 500'),
+    supabaseEdgeSecrets: leitura(new Set(), 'HTTP 401'),
+  }));
+  assert.equal(ambosCairam.failures, 1);
+  assert.deepEqual(ambosCairam.linhas, [
+    '  ❌ [READ-FAIL] supabase_vault: leitura do destino falhou (vault HTTP 500; secrets HTTP 401)',
+  ]);
+
+  // 403 nos dois é PAT sem privilégio: segue [SKIP-VAULT], sem reprovar.
+  const ambos403 = mod.auditar(VARS, estado({
+    supabaseVault: leitura(new Set(), 'HTTP 403'),
+    supabaseEdgeSecrets: leitura(new Set(), 'HTTP 403'),
+  }));
+  assert.equal(ambos403.failures, 0);
+  assert.deepEqual(ambos403.linhas, [
+    '  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (vault HTTP 403; secrets HTTP 403)',
+  ]);
+});
+
 test('fetchSupabaseVault: lê `vault.secrets` por SQL (POST) e aceita lista ou { result }', opcoes, async () => {
   const { buscar, pedidos } = buscarFalso({
     [`api.supabase.com/v1/projects/${REF}/database/query/read-only`]: [
