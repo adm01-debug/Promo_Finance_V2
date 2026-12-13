@@ -10339,7 +10339,7 @@
     "OperacoesLista"
    ],
    "export_default": "OperacoesLista",
-   "linhas": 118,
+   "linhas": 164,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",

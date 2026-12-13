@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53929c2b49b0bee3f7392231372c3c2499535d6e",
+  "commit": "ce681970d20930030ce6e004e14c10c3051be737",
   "branch": "main",
-  "data_commit": "2026-12-13T05:12:59-03:00",
+  "data_commit": "2026-12-13T09:59:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce68197",
+    "data": "2026-12-13",
+    "assunto": "fix(reforma-tributaria): botão \"Exportar operações\" passa a gerar o CSV (#989)"
+   },
    {
     "sha": "53929c2",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "34c14f0",
     "data": "2026-12-12",
     "assunto": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300"
-   },
-   {
-    "sha": "6f8bdd3",
-    "data": "2026-12-12",
-    "assunto": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905"
    }
   ],
-  "arquivos_mudados_7d": 1156,
+  "arquivos_mudados_7d": 1158,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 112
+    "mudancas": 114
    },
    {
     "pasta": "src/components/contas-receber",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5117,
-  "arquivos_codigo": 3309,
-  "linhas_codigo": 572103,
+  "arquivos_total": 5118,
+  "arquivos_codigo": 3310,
+  "linhas_codigo": 572242,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 952,
+  "testes": 953,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 250
@@ -707,8 +707,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1238,
-   "linhas": 204128
+   "arquivos": 1239,
+   "linhas": 204267
   },
   "src/config": {
    "arquivos": 3,

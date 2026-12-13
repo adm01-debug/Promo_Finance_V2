@@ -6179,8 +6179,8 @@
   {
    "modulo": "components/reforma-tributaria",
    "arquivos": 72,
-   "testes": 13,
-   "linhas": 12232,
+   "testes": 14,
+   "linhas": 12278,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
