@@ -4784,13 +4784,10 @@
     "RegrasDuplicidadeTab"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 19,
    "dominio": "components/configuracoes",
    "hooks_locais": [],
-   "tabelas": [
-    "configuracoes_duplicidade",
-    "profiles"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -12674,7 +12671,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 512,
+   "usado_por": 511,
    "orfao": false
   },
   {
@@ -12723,7 +12720,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 609,
+   "usado_por": 608,
    "orfao": false
   },
   {
@@ -12764,7 +12761,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 541,
+   "usado_por": 540,
    "orfao": false
   },
   {
@@ -12799,7 +12796,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -13157,7 +13154,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 261,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -13171,7 +13168,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 202,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -13660,7 +13657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 90,
    "orfao": false
   },
   {

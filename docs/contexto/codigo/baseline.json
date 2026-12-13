@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
+  "commit": "f2488a9c536286e3ac13a875002201fe3e7a064c",
   "branch": "main",
-  "data_commit": "2026-12-13T17:29:38Z",
+  "data_commit": "2026-12-13T18:01:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f2488a9",
+    "data": "2026-12-13",
+    "assunto": "fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)"
+   },
+   {
+    "sha": "6240220",
+    "data": "2026-12-13",
+    "assunto": "docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)"
+   },
    {
     "sha": "c761df9",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "0e312e1",
     "data": "2026-12-12",
     "assunto": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)"
-   },
-   {
-    "sha": "df3c976",
-    "data": "2026-12-12",
-    "assunto": "fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)"
-   },
-   {
-    "sha": "4ac5de3",
-    "data": "2026-12-12",
-    "assunto": "fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)"
    }
   ],
-  "arquivos_mudados_7d": 1165,
+  "arquivos_mudados_7d": 1167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -152,16 +152,16 @@
     "mudancas": 179
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 166
-   },
-   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 163
    },
    {
     "pasta": "src/pages/tributario",
     "mudancas": 156
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 143
    },
    {
     "pasta": "src/components/tributario",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 96
+    "mudancas": 94
    },
    {
     "pasta": "src/components/layout",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "env.manifest.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -278,14 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Integracoes.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/styles/high-contrast.css",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5120,
+  "arquivos_total": 5121,
   "arquivos_codigo": 3312,
-  "linhas_codigo": 572542,
+  "linhas_codigo": 572254,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -343,7 +343,7 @@
   "testes": 954,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 250
+  "docs_md": 251
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1241,
-   "linhas": 204494
+   "linhas": 204206
   },
   "src/config": {
    "arquivos": 3,

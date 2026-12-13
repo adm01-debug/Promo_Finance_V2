@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3168)",
    "SQL (1337)",
-   "Markdown (250)",
+   "Markdown (251)",
    "JSON (102)",
    "JavaScript (101)",
    "Python (46)",
@@ -1058,7 +1058,7 @@
   {
    "arquivo": "docs/DB_HEALTH.md",
    "titulo": "DB_HEALTH — Painel de Saúde do Banco",
-   "linhas": 256
+   "linhas": 316
   },
   {
    "arquivo": "docs/DEPLOYMENT.md",
@@ -1144,6 +1144,11 @@
    "arquivo": "docs/N8N_WORKFLOWS.md",
    "titulo": "Integração n8n — Triagem, Tarefas e Roteamento por Score",
    "linhas": 59
+  },
+  {
+   "arquivo": "docs/ORFAOS_TRIAGEM.md",
+   "titulo": "Órfãos triados — Promo Finance V2 (2026-12-13)",
+   "linhas": 93
   },
   {
    "arquivo": "docs/PERFORMANCE.md",

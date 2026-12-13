@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c761df9e4f62d3e5178b4b9563582fc2547383dc` (2026-12-13T17:29:38Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2488a9c536286e3ac13a875002201fe3e7a064c` (2026-12-13T18:01:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3168), SQL (1337), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3168), SQL (1337), Markdown (251), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5120 |
+| arquivos_total | 5121 |
 | arquivos_codigo | 3312 |
-| linhas_codigo | 572542 |
+| linhas_codigo | 572254 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 954 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 250 |
+| docs_md | 251 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
-- docs: docs (59), (raiz) (19), .github (2)
+- docs: docs (60), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (51%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (80%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -83,7 +83,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/cobranca | 0 | 0 | 24 | 46 | 3 | 26 |
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
 | components/conciliacao | 0 | 0 | 33 | 49 | 3 | 33 |
-| components/configuracoes | 0 | 0 | 15 | 36 | 3 | 15 |
+| components/configuracoes | 0 | 0 | 15 | 36 | 3 | 14 |
 | components/contabilidade | 0 | 0 | 108 | 55 | 5 | 33 |
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 19 | 48 | 4 | 26 |
@@ -502,9 +502,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (25)
 - scripts/integrity/baseline/schema-counts.json (25)
 - scripts/integrity/baseline/expected-policies.json (16)
-- bun.lock (13)
+- bun.lock (12)
 - env.manifest.json (12)
-- package.json (12)
+- package.json (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (11)
 - .github/workflows/ci.yml (10)
 - supabase/config.toml (10)
@@ -628,7 +628,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/COMPONENTS.md` — Documentação dos Componentes UI Aprimorados (456 linhas)
 - `docs/CSP_REVISAO.md` — Revisão CSP — Content Security Policy (46 linhas)
 - `docs/DATA_MIGRATION.md` — Runbook — Migração de Dados PROD → STAGING (170 linhas)
-- `docs/DB_HEALTH.md` — DB_HEALTH — Painel de Saúde do Banco (256 linhas)
+- `docs/DB_HEALTH.md` — DB_HEALTH — Painel de Saúde do Banco (316 linhas)
 - `docs/DEPLOYMENT.md` — Deployment Guide (60 linhas)
 - `docs/DIAGRAMA_ER.md` — Diagrama ER — núcleo financeiro (155 linhas)
 - `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (120 linhas)
@@ -646,6 +646,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (199 linhas)
 - `docs/MODULARIZATION_REPORT.md` — Relatório de Modularização (>400 linhas) (41 linhas)
 - `docs/N8N_WORKFLOWS.md` — Integração n8n — Triagem, Tarefas e Roteamento por Score (59 linhas)
+- `docs/ORFAOS_TRIAGEM.md` — Órfãos triados — Promo Finance V2 (2026-12-13) (93 linhas)
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (279 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
@@ -676,6 +677,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `f2488a9` fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)
+- 2026-12-13 `6240220` docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)
 - 2026-12-13 `c761df9` feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)
 - 2026-12-13 `d294c7a` fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)
 - 2026-12-13 `151aaac` fix(a11y): associa rotulos aos controles em 5 formularios (#1013)
@@ -689,8 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b3f725e` chore(docs): estado real do CI e das edge functions [auto] (#976)
 - 2026-12-12 `9464b15` feat(tributario): liga salvamento de cenário na Projeção da Reforma (#975)
 - 2026-12-12 `7655ee0` fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)
-- 2026-12-12 `21c3433` fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)
-- 2026-12-12 `9ce9b96` fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

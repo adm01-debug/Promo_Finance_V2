@@ -2320,7 +2320,7 @@
    "modulo": "components/configuracoes",
    "arquivos": 15,
    "testes": 4,
-   "linhas": 3373,
+   "linhas": 3085,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2378,7 +2378,6 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "login_attempts",
-    "profiles",
     "push_subscriptions",
     "regras_duplicidade",
     "regras_roteamento_financeiro",
@@ -2417,9 +2416,7 @@
     "edges": [],
     "tabelas": [
      "allowed_ips",
-     "configuracoes_duplicidade",
      "login_attempts",
-     "profiles",
      "security_settings"
     ],
     "rpcs": [

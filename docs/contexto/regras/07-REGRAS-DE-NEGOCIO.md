@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c761df9e4f` · branch `main` · 2026-12-13 17:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2488a9c53` · branch `main` · 2026-12-13 18:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5635,7 +5635,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 50 | `src/components/centros-custo/CentroCustoHistorico.tsx` |
 | 1000 | `src/components/conciliacao/ConciliacaoExport.tsx` |
 | 50 | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| 1 | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
 | 20 | `src/components/configuracoes/SecuritySettings.tsx` |
 | 50 | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoQueries.ts` |
 | 1 | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
@@ -6082,11 +6081,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
 |  className= | `src/components/configuracoes/RegraDuplicidadeDialog.tsx` |
 |  className= | `src/components/configuracoes/RegraRiscoDialog.tsx` |
-| Empresa não encontrada | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
-| Erro ao salvar regras:  | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +999 linhas — lista completa em `context.json` | |
+| Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
+| ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
+| … +997 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

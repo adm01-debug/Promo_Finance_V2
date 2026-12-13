@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
+  "sha": "f2488a9c536286e3ac13a875002201fe3e7a064c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 17:34 UTC",
-  "files_total": 5154,
+  "generated_at": "2026-12-13 18:07 UTC",
+  "files_total": 5155,
   "code_files": 4650,
-  "code_lines": 664196
+  "code_lines": 663908
  },
  "version": "1.3.2",
- "facts_hash": "0e8af9e489fdffc8",
+ "facts_hash": "6e44479cb85d2546",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71631,7 +71631,6 @@
      "historico_cobranca",
      "login_attempts",
      "open_finance_consents",
-     "profiles",
      "push_subscriptions",
      "regras_conciliacao",
      "regras_duplicidade",
@@ -81525,7 +81524,7 @@
   {
    "module": "src/components",
    "files": 1241,
-   "lines": 205735,
+   "lines": 205447,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81549,7 +81548,6 @@
     "centros_custo",
     "clientes",
     "conciliacoes_parciais",
-    "configuracoes_duplicidade",
     "contas_bancarias",
     "contas_pagar",
     "contas_receber",
@@ -83951,14 +83949,7 @@
    },
    "configuracoes_duplicidade": {
     "select": [
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
      "src/hooks/financial/useRegrasDuplicidade.ts"
-    ],
-    "update": [
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
-    ],
-    "insert": [
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
     ]
    },
    "conformidade_snapshots": {
@@ -85216,7 +85207,6 @@
     "select": [
      "src/components/admin/anomalias-review-queue/conflito.ts",
      "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
      "src/hooks/AuthProvider.tsx",
      "src/hooks/useAuditoriaIA.ts",
      "src/hooks/useContasPagarLogic.ts",
@@ -86729,7 +86719,6 @@
     "ativo",
     "campos_validacao",
     "empresa_id",
-    "id",
     "tolerancia_dias",
     "versao"
    ],
@@ -94493,14 +94482,6 @@
    {
     "file": "src/components/configuracoes/RegraRiscoDialog.tsx",
     "msg": " className="
-   },
-   {
-    "file": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-    "msg": "Empresa não encontrada"
-   },
-   {
-    "file": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-    "msg": "Erro ao salvar regras: "
    },
    {
     "file": "src/components/configuracoes/RetencaoDadosPanel.tsx",
@@ -193354,10 +193335,6 @@
     "limit": "50"
    },
    {
-    "file": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-    "limit": "1"
-   },
-   {
     "file": "src/components/configuracoes/SecuritySettings.tsx",
     "limit": "20"
    },
@@ -233495,43 +233472,9 @@
   },
   "src/components/configuracoes/RegrasDuplicidadeTab.tsx": {
    "path": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-   "lines": 308,
+   "lines": 20,
    "exports": [
     "function RegrasDuplicidadeTab"
-   ],
-   "tables": [
-    {
-     "table": "configuracoes_duplicidade",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "configuracoes_duplicidade",
-     "op": "update"
-    },
-    {
-     "table": "configuracoes_duplicidade",
-     "op": "insert"
-    }
-   ],
-   "table_cols": {
-    "configuracoes_duplicidade": [
-     "ativo",
-     "id"
-    ],
-    "profiles": [
-     "empresa_id"
-    ]
-   },
-   "errors": [
-    "Empresa não encontrada",
-    "Erro ao salvar regras: "
-   ],
-   "pagination": [
-    "1"
    ]
   },
   "src/components/configuracoes/RegrasRiscoTab.tsx": {
@@ -313654,10 +313597,29 @@
   }
  },
  "git": {
-  "sha": "c761df9e4f62d3e5178b4b9563582fc2547383dc",
+  "sha": "f2488a9c536286e3ac13a875002201fe3e7a064c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f2488a9",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)",
+    "files": [
+     "docs/DB_HEALTH.md",
+     "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
+    ]
+   },
+   {
+    "sha": "6240220",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)",
+    "files": [
+     "docs/ORFAOS_TRIAGEM.md"
+    ]
+   },
    {
     "sha": "c761df9",
     "date": "2026-12-13",
@@ -313967,20 +313929,6 @@
     "files": [
      "supabase/migrations/20261217100000_eventos_reenviar_janela.sql"
     ]
-   },
-   {
-    "sha": "d8d4267",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300",
-    "files": []
-   },
-   {
-    "sha": "34c14f0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300",
-    "files": []
    }
   ],
   "hot_files": [
@@ -314007,6 +313955,18 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "docs/DB_HEALTH.md",
+    1
+   ],
+   [
+    "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
+    1
+   ],
+   [
+    "docs/ORFAOS_TRIAGEM.md",
+    1
    ],
    [
     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
@@ -314050,18 +314010,6 @@
    ],
    [
     "src/components/pix-hub/PixTemplates.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/OperacoesLista.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx",
     1
    ]
   ]
