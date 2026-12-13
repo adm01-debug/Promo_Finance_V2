@@ -94,10 +94,13 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   'eventos-inbox': /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,200}lerSegredos\s*\(/,
   // index.ts:15-19 — despachante (cópia vendor do kit) construído com o segredo
   // de cron; a comparação do `x-cron-secret` em tempo constante (`iguais()`)
-  // acontece em promo-tarefas/eventos.ts ANTES de qualquer leitura da fila, e
-  // sem `PROMO_EVENTOS_CRON_SECRET` o handler responde 500 em vez de despachar.
+  // acontece em promo-tarefas/eventos.ts ANTES de qualquer leitura da fila.
+  // PR #970 passou a resolver o segredo por `resolverSegredoCron`, que tenta a
+  // env primeiro e só então `integration_secrets.promo_eventos_cron`; sem
+  // segredo em nenhuma das duas fontes o handler continua respondendo 500 em
+  // vez de despachar, então a garantia original segue de pé.
   'eventos-despachante':
-    /criarHandlerDespachante\s*\(\s*\{[\s\S]{0,200}segredoCron:\s*Deno\.env\.get\('PROMO_EVENTOS_CRON_SECRET'\)/,
+    /criarHandlerDespachante\s*\(\s*\{[\s\S]{0,200}segredoCron:\s*(?:await\s+)?(?:\w+\(\s*)?Deno\.env\.get\('PROMO_EVENTOS_CRON_SECRET'\)/,
 };
 
 /**

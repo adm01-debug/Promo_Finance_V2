@@ -25,9 +25,11 @@
     },
     "edge/eventos-despachante": {
       "destino": "supabase/functions/eventos-despachante",
-      "hash": "c246a9b3b9f4f0c6400b8f4e6aa5cfe58b9312a1dd83f8f062df31e7bb225644",
+      "hash": "aaeaa8f985c6a2cc7ffeb809e36b0f9a329bff10bfe0f6905986c85ddfde7886",
       "arquivos": {
-        "index.ts": "51525f66781214e200a268067289562b0793ac5a5334fed900c801aba39a2857"
+        "index.ts": "3b18a45dfbdcf43aafcb6a0ab22804362fde7cf08b7dcc5dde9c7cf5bb69ad85",
+        "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d",
+        "segredo-cron_test.ts": "952fcce8fee95a417ec3bdc958d2147548bdd85ed54854cbd603d3903eefe011"
       }
     },
     "sql": {
@@ -38,5 +40,9 @@
         "promo_tarefas_modelo.sql": "a50a025b99b1977d7b7369fbd45a5da1f22134a3888c8642d1a6e7b04b29d0e4"
       }
     }
+  },
+  "extensoes_locais": {
+    "supabase/functions/eventos-despachante": "PR #970: segredo do cron resolvido do banco (integration_secrets.promo_eventos_cron) quando PROMO_EVENTOS_CRON_SECRET nao existe na Edge. Melhoria aprovada e testada localmente; deve subir para adm01-debug/Promo_Tarefas_Integra-o_Sistemas e voltar pelo vendor-sync.",
+    "supabase/functions/_shared/promo-tarefas": "Sem alteracao — hash continua o do vendor-sync."
   }
 }
