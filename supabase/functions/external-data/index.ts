@@ -245,9 +245,13 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // Measure external query time
       const queryStart = performance.now();
 
+      // `exact` força um COUNT(*) completo sobre o join a cada página. Com 1200+
+      // empresas o statement estourava o timeout do gateway (713 ocorrências em
+      // 7 dias) e a listagem voltava vazia. `planned` usa a estimativa do
+      // planner do Postgres para o total, sem varrer a tabela.
       let query = extSupabase
         .from('companies')
-        .select(selectFields, { count: 'exact' })
+        .select(selectFields, { count: 'planned' })
         .eq(filterField, true)
         .is('deleted_at', null);
 
@@ -275,7 +279,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
           duration_ms: queryDurationMs,
           query_limit: limit,
           query_offset: offset,
-          count_mode: 'exact',
+          count_mode: 'planned',
           error_message: error.message,
           user_id: userId,
           empresa_id: empresaId,
@@ -294,7 +298,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         record_count: data?.length ?? 0,
         query_limit: limit,
         query_offset: offset,
-        count_mode: 'exact',
+        count_mode: 'planned',
         user_id: userId,
         empresa_id: empresaId,
       });
