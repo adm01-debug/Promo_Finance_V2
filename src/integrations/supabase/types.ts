@@ -8224,7 +8224,7 @@ export type Database = {
           last_error?: string | null
           max_tentativas?: number
           provider?: string | null
-          scheduled_for: string
+          scheduled_for?: string
           sent_at?: string | null
           status?: string
           tentativas?: number
@@ -12509,6 +12509,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "evento_destinos"
             referencedColumns: ["nome"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_fila_saude"
+            referencedColumns: ["destino"]
           },
           {
             foreignKeyName: "outbox_entregas_evento_id_fkey"
@@ -19175,6 +19182,19 @@ export type Database = {
       }
     }
     Views: {
+      evento_fila_saude: {
+        Row: {
+          ativo: boolean | null
+          com_erro: number | null
+          destino: string | null
+          idade_minutos: number | null
+          mortos: number | null
+          pendentes: number | null
+          sem_destino: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       extratos_bancarios_importados: {
         Row: {
           arquivo_origem: string | null
@@ -20455,6 +20475,10 @@ export type Database = {
       eventos_reenfileirar: {
         Args: { p_destino: string; p_evento_id: string }
         Returns: string
+      }
+      eventos_reenviar_janela: {
+        Args: { p_ate: string; p_de: string; p_destino: string }
+        Returns: number
       }
       eventos_reprocessar_entrada: {
         Args: { p_evento_id: string }
