@@ -2,7 +2,7 @@
 
 ## Pré-requisitos
 
-- Node.js 18+
+- Node.js 22.12+ (`package.json` `engines`); Vercel roda Node 24.x
 - Bun
 - Conta Vercel (time `juca1`)
 - Projeto Supabase: `bwwbeyolnnzppeuhgkcd`
