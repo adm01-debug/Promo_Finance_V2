@@ -37,6 +37,8 @@ import type {
 } from './ElisaoFiscalTab.types';
 import { ElisaoStatCards } from './ElisaoStatCards';
 import { formatDate } from '@/lib/formatters';
+import { exportToPDF } from '@/lib/export-utils';
+import { COLUNAS_LAUDO } from './ElisaoFiscalTab.columns';
 
 export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
   const [activeTab, setActiveTab] = useState('simulador');
@@ -150,7 +152,15 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                     evidências.
                   </CardDescription>
                 </div>
-                <Button variant="outline" size="sm" className="gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                  onClick={() =>
+                    exportToPDF(auditoriaLogs, COLUNAS_LAUDO, 'Laudo de Elegibilidade de Créditos')
+                  }
+                  disabled={auditoriaLogs.length === 0}
+                >
                   <FileDown className="h-4 w-4" /> Exportar Laudo (PDF)
                 </Button>
               </CardHeader>

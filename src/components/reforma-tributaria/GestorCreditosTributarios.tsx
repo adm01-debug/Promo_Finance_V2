@@ -33,6 +33,9 @@ import {
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV } from '@/lib/export-utils';
+import { COLUNAS_EXPORT } from './GestorCreditosTributarios.columns';
+import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { NaoCumulatividadeInfoCard } from './NaoCumulatividadeInfoCard';
@@ -153,6 +156,18 @@ export function GestorCreditosTributarios({
       ? creditos
       : creditos.filter((c) => c.tipo_tributo === filtroTipo);
   }, [creditos, filtroTipo]);
+
+  const handleExportar = () => {
+    if (creditosFiltrados.length === 0) {
+      toast.error('Nenhum crédito para exportar.');
+      return;
+    }
+    exportToCSV(
+      creditosFiltrados,
+      COLUNAS_EXPORT,
+      `creditos-tributarios-${filtroTipo.toLowerCase()}-${empresaId ?? 'todas'}`
+    );
+  };
 
   /**
    * Badge fiscal do crédito. `status` é o estado operacional; a apropriação
@@ -391,7 +406,7 @@ export function GestorCreditosTributarios({
                   <TabsTrigger value="IBS">IBS</TabsTrigger>
                 </TabsList>
               </Tabs>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={handleExportar}>
                 <Download className="h-4 w-4 mr-2" />
                 Exportar
               </Button>
