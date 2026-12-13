@@ -42,6 +42,20 @@ serve(
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
         );
 
+        // STEP 36: só a chamada de usuário é limitada; o cron roda 1x por dia.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(supabase, {
+            endpoint: 'gerar-acoes-recomendadas',
+            ip,
+            limit: 10,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
+
         const rawBody = await req.json().catch(() => ({}));
         const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
