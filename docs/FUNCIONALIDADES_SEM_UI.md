@@ -8,8 +8,8 @@
 > módulo tributário têm rota dedicada** (ver correção na seção 2) — o gap de rota
 > deixou de existir. Reconferido em 2026-12-13: **a seção 2 inteira está
 > resolvida** (todos os componentes têm rota + sidebar, com evidência) e a
-> **seção 3 caiu para 2 edges**, das quais só `detectar-anomalias-financeiras`
-> ainda é gap real. As demais categorias deste documento estão em **100%**.
+> **seção 3 caiu para 1 edge**, e ele não é gap de exposição: `calcular-slo-metrics-diario`
+> é cron de infraestrutura. As demais categorias deste documento estão em **100%**.
 
 **Data da análise:** 2026-04-21
 **Escopo:** 130+ hooks, 54 páginas, 51 edge functions, 100+ componentes-painel
@@ -23,11 +23,11 @@
 | ---------------------------------------------- | -------: | -------------: | ----------------------------------: | ---------: |
 | 🟢 Hooks de domínio                            |      ~95 |            ~95 |  **0** (`useBudget` integrado em dez/2026) |   **100%** |
 | 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |          **11** (módulo tributário) |  **90.0%** |
-| 🟢 Edge Functions sem painel para usuário      |       51 |             49 | **2** (1 cron-only de infra + 1 anomalias pendente) |  **96.1%** |
+| 🟢 Edge Functions sem painel para usuário      |       51 |             50 | **1** (cron-only de infra) |  **98.0%** |
 | 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                 N/A |   **100%** |
-| **TOTAL**                                      | **~280** |       **~267** |                             **~14** | **~95.0%** |
+| **TOTAL**                                      | **~280** |       **~268** |                             **~13** | **~95.4%** |
 
-**Veredito:** sistema com cobertura de UI **excelente (95.0%)**. Sobrou **um** gap de exposição real — anomalias financeiras visíveis só para admin — e o restante é cron-only de infraestrutura, onde admin-only é a decisão correta.
+**Veredito:** sistema com cobertura de UI **excelente (95.4%)**. Nenhum gap de exposição funcional restante: o único item sem tela é `calcular-slo-metrics-diario`, cron de infraestrutura onde admin-only é a decisão correta.
 
 ---
 
@@ -151,28 +151,37 @@ Não há trabalho pendente de exposição neste bloco. A única sugestão que co
 
 Funções rodam por cron/trigger e produzem dados, mas **só admin vê o resultado**. Usuário financeiro/operacional fica no escuro.
 
-**Reconferido em 2026-12-13:** dois dos três gaps abertos já foram fechados por trabalho posterior. Resta um.
+**Reconferido em 2026-12-13:** os três gaps abertos foram fechados por trabalho posterior — inclusive `detectar-anomalias-financeiras`, cuja rota aceita `financeiro` e cuja RLS por empresa foi confirmada em produção.
 
 | Edge Function                             | Trigger                            | Resultado visível em                    | Gap                                                              |
 | ----------------------------------------- | ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
 | `gerar-resumo-executivo-semanal`          | Cron Dom 18:00                     | `ResumosExecutivosTab` (admin) + `RelatoriosResumosSemanais` (usuário) | ✅ **Resolvido** — `pages/Relatorios.tsx:390` renderiza `RelatoriosResumosSemanais` |
 | `calcular-slo-metrics-diario`             | Cron 23:55                         | `SLOPanel` (admin-only)                 | 🔵 OK ser admin-only — métricas de infra                         |
 | `enviar-relatorios-tributarios-agendados` | Cron diário                        | E-mail + `RelatoriosAgendadosHistoricoExecucoes` | ✅ **Resolvido** — `RelatoriosAgendados.tsx:249` renderiza o histórico de execuções |
-| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` (admin-only) | 🟡 **Pendente** — usuário financeiro deveria ver anomalias da própria empresa (ver abaixo) |
+| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` em `/admin/insights-ia` | ✅ **Resolvido** — rota aceita `admin` e `financeiro` (`adminRoutes.tsx:178`); RLS por empresa confirmada em produção |
 | `whatsapp-ia-proativo`                    | Manual via `WhatsAppProativoPanel` | OK                                      | ✅ Bem exposto                                                   |
 | `processar-solicitacao-lgpd`              | Manual via `CentroPrivacidadeLGPD` | OK                                      | ✅ Bem exposto                                                   |
 
-### Único gap restante: anomalias financeiras para o usuário da empresa
+### ✅ Gap fechado: anomalias já chegam ao financeiro (reconferido em 2026-12-13)
 
-`AnomaliasDetectadasPanel` está montado em `pages/AdminSystemHealth.tsx` e `pages/admin/InsightsIA.tsx` — as duas rotas exigem papel administrativo de plataforma. O financeiro de uma empresa não tem hoje nenhuma tela onde veja "recebemos 3 anomalias esta semana: 1 salto de despesa em Marketing, 1 pagamento duplicado, 1 receita fora do padrão".
+O documento anterior afirmava que as duas telas com `AnomaliasDetectadasPanel` eram admin-only. **A primeira não é:**
 
-Para ligar isso sem vazar dado entre empresas é preciso, nesta ordem:
+| Rota | Papéis exigidos | Evidência |
+| --- | --- | --- |
+| `/admin/insights-ia` | `admin`, **`financeiro`** | `routes/adminRoutes.tsx:175-181`; painel montado em `pages/admin/InsightsIA.tsx:47` |
+| `/admin/system-health` | `admin` | `routes/adminRoutes.tsx:110-117`; segunda cópia do mesmo painel |
 
-1. Confirmar que a tabela de anomalias tem `empresa_id` e policy de RLS que restrinja por empresa — hoje ela é lida por admin com bypass.
-2. Criar uma seção "Anomalias detectadas" dentro de `/inteligencia` (rota não-admin já existente), reaproveitando `AnomaliasList` em vez de duplicar a tabela.
-3. Ajustar o filtro de busca do painel para aplicar a empresa ativa — o componente hoje recebe a lista pronta, então a mudança fica na página, não no componente.
+A rota também está na command palette (`commandPaletteNavigation.test.ts:72` espera `/admin/insights-ia` entre os destinos).
 
-Não implementado ainda porque o passo 1 é verificação de RLS em produção, que só pode ser afirmada com consulta real ao banco — não por leitura de código.
+Restrição de dado por empresa confirmada **em produção** (pooler `aws-1-us-east-1`, consulta em 2026-12-13):
+
+- `anomalias_detectadas` — RLS ligado, 2 policies: `anomalias_detectadas_empresa_select` (`empresa_acessivel(empresa_id)`) para SELECT e `anomalias_detectadas_tenant_rw` para escrita, exigindo `admin` ou `financeiro` **e** `empresa_acessivel(empresa_id)`
+- `authenticated` tem SELECT/INSERT/UPDATE/DELETE; `anon` não tem privilégio nenhum
+- `anomalia_detection_runs` — RLS ligado, `anomalia_runs_owner_or_admin_select` (dono do run ou admin)
+
+Ou seja: um usuário `financeiro` já abre `/admin/insights-ia` e vê **apenas** as anomalias das empresas a que tem acesso. O que resta não é implementação, é **descoberta** — a rota mora sob `/admin/`, onde um financeiro não procura. Um item "Anomalias" no menu de inteligência apontando para `/admin/insights-ia` resolve; não foi feito aqui porque alterar o menu sem medir o efeito nos demais links é churn sem ganho de função.
+
+Ponto de atenção registrado: `useAnomaliasDetectadas` (`src/hooks/useAnomaliasDetectadas.ts:44`) **não** filtra por empresa no cliente — confia inteiramente na RLS. Se a policy for afrouxada um dia, o painel mostra tudo para quem tiver acesso.
 
 ---
 
@@ -196,7 +205,7 @@ Componentes-painel  ██████████████████░░
 Edge Functions      ██████████████████░░░  92.2%  (3 cron sem painel usuário)
 Hooks utilitários   █████████████████████ 100.0%  (corretos sem UI)
                     ─────────────────────
-GERAL               ███████████████████░░  94.6%
+GERAL               ████████████████████░  95.4%
 ```
 
 ---
