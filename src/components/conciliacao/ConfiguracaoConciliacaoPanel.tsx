@@ -146,7 +146,8 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="conciliacao-tolerancia-r">Tolerância (R$)</Label>
-                <Input id="conciliacao-tolerancia-r"
+                <Input
+                  id="conciliacao-tolerancia-r"
                   type="number"
                   step="0.01"
                   value={config.tolerancia_centavos}
@@ -160,7 +161,8 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
               </div>
               <div className="space-y-2">
                 <Label htmlFor="conciliacao-janela-de-dias">Janela de Dias</Label>
-                <Input id="conciliacao-janela-de-dias"
+                <Input
+                  id="conciliacao-janela-de-dias"
                   type="number"
                   value={config.periodo_tolerancia_dias}
                   onChange={(e) =>
@@ -216,8 +218,11 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-[10px]" htmlFor="conciliacao-threshold">Threshold (%)</Label>
-                        <Input id="conciliacao-threshold"
+                        <Label className="text-[10px]" htmlFor="conciliacao-threshold">
+                          Threshold (%)
+                        </Label>
+                        <Input
+                          id="conciliacao-threshold"
                           type="number"
                           className="h-8 text-xs"
                           value={config.alertas_inadimplencia?.threshold}
@@ -233,7 +238,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[10px]" htmlFor="conciliacao-intervalo">Intervalo</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-intervalo">
+                          Intervalo
+                        </Label>
                         <Select
                           value={config.alertas_inadimplencia?.interval}
                           onValueChange={(v) =>
@@ -283,8 +290,11 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-[10px]" htmlFor="conciliacao-acima-de-qtd">Acima de (qtd)</Label>
-                        <Input id="conciliacao-acima-de-qtd"
+                        <Label className="text-[10px]" htmlFor="conciliacao-acima-de-qtd">
+                          Acima de (qtd)
+                        </Label>
+                        <Input
+                          id="conciliacao-acima-de-qtd"
                           type="number"
                           className="h-8 text-xs"
                           value={config.alertas_conciliacao?.threshold}
@@ -300,7 +310,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[10px]" htmlFor="conciliacao-canal">Canal</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-canal">
+                          Canal
+                        </Label>
                         <Select
                           value={config.alertas_conciliacao?.channel}
                           onValueChange={(v) =>
