@@ -141,7 +141,8 @@ jobs:
               gh issue comment "$numero" --body "$corpo" >/dev/null && echo "Issue #$numero atualizada."
             else
               # `gh issue create` nao aceita --json: ele imprime a URL da issue.
-              # Com --json o comando saia 1 e o passo reprovava mesmo com a issue criada.
+              # Com --json o gh recusava a flag no parse, antes de qualquer chamada de
+              # API: nenhuma issue era criada, o stdout vinha vazio e o passo reprovava.
               numero=$(gh issue create --title "$titulo" --label "$label" --body "$corpo") \
                 || { echo "::error::Não foi possível abrir a issue de drift."; return 1; }
               echo "Issue #${numero##*/} aberta."
