@@ -94,7 +94,12 @@ describe('empresasParaCandidatas', () => {
 
   it('repassa rbt12 informado e omite o zero da coluna DEFAULT 0', () => {
     const { candidatas } = empresasParaCandidatas([
-      { id: 'e5', razao_social: 'Com RBT12', regime_tributario: 'simples_nacional', rbt12: 900_000 },
+      {
+        id: 'e5',
+        razao_social: 'Com RBT12',
+        regime_tributario: 'simples_nacional',
+        rbt12: 900_000,
+      },
       { id: 'e6', razao_social: 'Sem RBT12', regime_tributario: 'simples_nacional', rbt12: 0 },
     ]);
 
