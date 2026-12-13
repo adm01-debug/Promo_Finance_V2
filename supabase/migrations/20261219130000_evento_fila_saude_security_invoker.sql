@@ -7,4 +7,8 @@
 --
 -- Evidencia: pg_class.reloptions = NULL para public.evento_fila_saude em producao
 -- (consulta de 2026-12-13), contra `security_invoker=true` nas outras 18 views.
-alter view public.evento_fila_saude set (security_invoker = true);
+-- Em maiusculas de proposito: o passo "Verificar security_invoker das views em PROD"
+-- do prod-migrate.yml:404 monta a matriz de views conferidas com
+-- `grep -rhoE "ALTER VIEW public\.[a-z0-9_]+ SET \(security_invoker"`, que e
+-- case-sensitive. Em minusculas a view ficaria fora dessa conferencia.
+ALTER VIEW public.evento_fila_saude SET (security_invoker = true);
