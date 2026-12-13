@@ -56,7 +56,8 @@
     "automation:graph": "node scripts/automation.mjs graph",
     "automation:status": "node scripts/automation.mjs graph status",
     "automation:install-hooks": "node scripts/automation.mjs install-hooks",
-    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
+    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+    "check:branch-podaveis": "node --test scripts/ci/branch-podaveis.unit.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
