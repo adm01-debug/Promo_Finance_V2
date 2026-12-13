@@ -3780,7 +3780,7 @@ Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achad
 2. "Cron succeeded" foi usado em alguns achados (12.2/12.6) como prova de que uma Edge Function está funcionando — mas isso só confirma o enfileiramento do `net.http_post`, não a resposta HTTP real. Para os 3 crons da lacuna 3 acima, essa leitura errada teria classificado erroneamente um gap como resolvido.
 3. `docs/ci/kpi.json`: `taxa_falha_7d` do `ci.yml` subiu de 6,1% (baseline) para 15,8% (HEAD), com `custo_semana_min` caindo de 28675,2 para 5681,6 (menos execuções, proporcionalmente mais falhas). Qualquer afirmação de "CI estável" em `prod-readiness.md`/`CHANGELOG.md` nesta janela deve ser confrontada com esse número — não investigado a fundo nesta rodada.
 
-## Rechecagem em produção — COV-001..004 (2026-12-19)
+## Rechecagem em produção — COV-001..004 (2026-12-13)
 
 O achado sistêmico dos COV-001..004 acima ("migration no ledger, objeto
 ausente no banco") foi **resolvido**. Consulta direta ao pooler de produção

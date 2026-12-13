@@ -5,7 +5,7 @@ Comparação dos ativos de engenharia (scripts, workflows e scripts npm) do
 CI/automação que existem no projeto irmão e ainda faltam aqui, sem importar
 nada específico do domínio WhatsApp.
 
-Dados coletados em 2026-12-19 a partir de:
+Dados coletados em 2026-12-13 a partir de:
 
 - `~/projetos/Zapp_Web_V2/scripts` (2223 arquivos)
 - `~/projetos/Promo_Finance_V2/scripts` (247 arquivos)

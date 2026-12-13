@@ -457,7 +457,7 @@ Acesse `/showcase` para ver todos os componentes em ação!
 
 ---
 
-## Componentes em `src/components/ui` sem consumidor (2026-12-19)
+## Componentes em `src/components/ui` sem consumidor (2026-12-13)
 
 Inventário por grep de import (`components/ui/<nome>`), excluindo o próprio
 arquivo. Nenhum destes é usado hoje; **não foram removidos** porque vários são
