@@ -53,6 +53,7 @@ import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
 import { RelatoriosModelos } from '@/components/relatorios/RelatoriosModelos';
+import { useNavigate } from 'react-router-dom';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
@@ -71,6 +72,26 @@ const relatoriosDisponiveis = [
   { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
 ];
 
+// Cada modelo abre a tela que realmente produz aquele relatório. Antes disso os
+// botões "Visualizar" e "Gerar" eram decorativos — o card prometia abrir e não abria.
+const destinoDosModelos: Record<string, { tipo: 'rota'; valor: string } | { tipo: 'aba'; valor: string }> = {
+  '1': { tipo: 'rota', valor: '/demonstrativos' },
+  '2': { tipo: 'rota', valor: '/fluxo-caixa' },
+  '3': { tipo: 'rota', valor: '/contas-receber' },
+  '4': { tipo: 'rota', valor: '/contas-pagar' },
+  '5': { tipo: 'rota', valor: '/cobrancas' },
+  '6': { tipo: 'rota', valor: '/centro-custos' },
+  '7': { tipo: 'aba', valor: 'comparativo' },
+  '8': { tipo: 'rota', valor: '/conciliacao' },
+  '9': { tipo: 'rota', valor: '/reforma-tributaria' },
+  '10': { tipo: 'rota', valor: '/tributario/auditoria' },
+  '11': { tipo: 'rota', valor: '/inteligencia' },
+};
+
+// Só os modelos cuja exportação existe de fato nesta página. Os demais dizem isso
+// na interface em vez de fingir que geraram um arquivo.
+const MODELOS_EXPORTAVEIS = ['2'];
+
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
 const RELATORIOS_TABS = [
   'visao-geral',
@@ -84,6 +105,7 @@ const RELATORIOS_TABS = [
 
 export default function Relatorios() {
   const [tab, setTab] = useUrlTab('visao-geral', RELATORIOS_TABS);
+  const navigate = useNavigate();
   const [periodoInicio, setPeriodoInicio] = useState(() => {
     const d = new Date();
     d.setMonth(d.getMonth() - 6);
@@ -198,6 +220,18 @@ export default function Relatorios() {
   const handleRefresh = () => {
     refetchKpis();
     toast({ title: 'Atualizando dados', description: 'Os relatórios estão sendo recarregados.' });
+  };
+
+  const handleVisualizarModelo = (modelo: { id: string }) => {
+    const destino = destinoDosModelos[modelo.id];
+    if (!destino) return;
+    if (destino.tipo === 'aba') setTab(destino.valor as (typeof RELATORIOS_TABS)[number]);
+    else navigate(destino.valor);
+  };
+
+  const handleGerarModelo = (modelo: { id: string }) => {
+    if (!MODELOS_EXPORTAVEIS.includes(modelo.id)) return;
+    void handleExport('pdf');
   };
 
   const totalReceitas = kpis?.totalReceitas || 0;
@@ -379,7 +413,12 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos modelos={relatoriosDisponiveis} />
+            <RelatoriosModelos
+              modelos={relatoriosDisponiveis}
+              onVisualizar={handleVisualizarModelo}
+              onGerar={handleGerarModelo}
+              exportaveis={MODELOS_EXPORTAVEIS}
+            />
           </TabsContent>
 
           <TabsContent value="agendados">
