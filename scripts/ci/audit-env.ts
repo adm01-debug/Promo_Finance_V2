@@ -287,12 +287,33 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
   let failures = 0;
   const { vercelEnvs, githubSecrets, githubVariables, tokens } = estado;
   const vault = estado.supabaseVault;
+  // O manifesto chama `supabase_vault` o destino das vars de `scope: edge`
+  // (generate-env-manifest.mjs:214), mas elas moram em Edge Function Secrets
+  // (`/v1/projects/{ref}/secrets`); `vault.secrets` guarda apenas 9 nomes usados
+  // por funções SQL. Checar só o vault acusava 23 vars cadastradas como [MISSING].
+  const edgeSecrets = estado.supabaseEdgeSecrets;
+  // Só é ilegível quando NENHUM dos dois respondeu: um destino de pé já responde
+  // "a var existe?". `undefined` = endpoint não consultado, então vale o vault.
+  const erroSupabase =
+    vault.erro === null
+      ? null
+      : edgeSecrets === undefined
+        ? vault.erro
+        : edgeSecrets.erro === null
+          ? null
+          : `vault ${vault.erro}; secrets ${edgeSecrets.erro}`;
+  // PAT sem privilégio (403) em TODO destino supabase é ambiente, não regressão.
+  // Um 403 só no vault, com Edge Function Secrets de pé, nem chega aqui.
+  const supabase403 =
+    erroSupabase !== null &&
+    vault.erro?.includes('403') === true &&
+    (edgeSecrets === undefined || edgeSecrets.erro?.includes('403') === true);
 
   // Classe 0: destino que não respondeu. Sem isto a falha de leitura (token expirado,
   // API fora) virava "destino vazio" e TODA var dele saía como [MISSING].
   const leituras: [string, string | null][] = [
     ['vercel', vercelEnvs.erro],
-    ['supabase_vault', vault.erro],
+    ['supabase_vault', erroSupabase],
     ['github_actions', githubSecrets.erro],
     ['github_actions_vars', githubVariables.erro],
   ];
@@ -302,7 +323,7 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
     // PAT sem privilegio de banco (403) é ambiente, não regressão: sem SQL na Management
     // API o Vault é ilegível por construção. Reprovar aqui deixava o inventário semanal
     // vermelho para sempre. Var não verificável ≠ var ausente.
-    if (destino === 'supabase_vault' && erro.includes('403')) {
+    if (destino === 'supabase_vault' && supabase403) {
       linhas.push(`  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (${erro})`);
       ilegivel.add(destino);
       continue;
@@ -317,7 +338,8 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
     if (!v.required) continue;
     let present = false;
     if (v.dest === 'vercel') present = vercelEnvs.dados.has(v.name);
-    if (v.dest === 'supabase_vault') present = vault.dados.has(v.name);
+    if (v.dest === 'supabase_vault')
+      present = vault.dados.has(v.name) || (edgeSecrets?.dados.has(v.name) ?? false);
     if (v.dest === 'github_actions') present = githubSecrets.dados.has(v.name);
     if (v.dest === 'github_actions_vars') present = githubVariables.dados.has(v.name);
     if (v.dest === 'supabase_auto') continue; // injetadas pela plataforma
@@ -344,7 +366,7 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
   const manifestNames = new Set(vars.map((v) => v.name));
   for (const k of vercelEnvs.dados.keys())
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-VERCEL]   ${k}`);
-  for (const k of estado.supabaseEdgeSecrets?.dados ?? new Set<string>())
+  for (const k of edgeSecrets?.dados ?? new Set<string>())
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-SUPABASE] ${k}`);
   for (const k of githubSecrets.dados)
     if (!manifestNames.has(k)) linhas.push(`  ⚠️  [ORPHAN-GITHUB]   ${k}`);
