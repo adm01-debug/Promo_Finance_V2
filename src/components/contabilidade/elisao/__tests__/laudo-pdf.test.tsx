@@ -21,7 +21,7 @@ const linhas: Record<string, unknown[]> = {
       elisao_regras_creditos: { tipo_credito: 'CBS' },
       metodologia_applied: 'Creditamento integral',
       valor_credito_calculado: 1500,
-      status_validacao: 'elegivel',
+      status_aprovacao: 'aprovado',
     },
   ],
 };
@@ -66,7 +66,7 @@ describe('ElisaoFiscalTab - laudo de elegibilidade em PDF', () => {
 
   it('exporta o laudo com os logs de auditoria', async () => {
     renderTab();
-    await userEvent.click(screen.getByRole('tab', { name: /cr\u00e9ditos/i }));
+    await userEvent.click(screen.getByRole('tab', { name: /créditos/i }));
 
     const botao = await screen.findByRole('button', { name: /exportar laudo/i });
     await waitFor(() => expect(botao).toBeEnabled());
@@ -80,10 +80,10 @@ describe('ElisaoFiscalTab - laudo de elegibilidade em PDF', () => {
     expect(String(titulo)).toContain('Laudo');
   });
 
-  it('sem logs de auditoria o bot\u00e3o fica indispon\u00edvel', async () => {
+  it('sem logs de auditoria o botão fica indisponível', async () => {
     linhas.elisao_creditos_auditoria = [];
     renderTab();
-    await userEvent.click(screen.getByRole('tab', { name: /cr\u00e9ditos/i }));
+    await userEvent.click(screen.getByRole('tab', { name: /créditos/i }));
 
     const botao = await screen.findByRole('button', { name: /exportar laudo/i });
     expect(botao).toBeDisabled();
