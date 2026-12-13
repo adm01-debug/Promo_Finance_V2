@@ -32,6 +32,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { containerVariants, itemVariants } from './DashboardExecutivo.helpers';
 import { SectionDivider } from './SectionDivider';
 import { DashboardExecutivoConteudo } from './DashboardExecutivoConteudo';
+import { exportarResumoDashboard } from './dashboard-executivo-export';
 
 // FE-01: sm e md apontavam para a MESMA classe (`2xl:col-span-1`), então
 // "Pequeno" e "Médio" no dialog de configuração davam exatamente o mesmo
@@ -322,12 +323,18 @@ export const DashboardExecutivo = () => {
                       Exporte trilhas de auditoria completas para conciliações bancárias impecáveis.
                     </p>
                     <div className="flex items-center gap-2 pt-2">
-                      <Button className="premium-button">Gerar PDF</Button>
+                      <Button
+                        className="premium-button"
+                        onClick={() => exportarResumoDashboard(metrics, duplicateStats, 'pdf')}
+                      >
+                        Gerar PDF
+                      </Button>
 
                       <Button
                         variant="ghost"
                         size="sm"
                         className="premium-button bg-transparent border-black/5 text-muted-foreground hover:text-foreground"
+                        onClick={() => exportarResumoDashboard(metrics, duplicateStats, 'csv')}
                       >
                         Outros formatos
                       </Button>
