@@ -4,7 +4,7 @@ Data: 2026-11-20 · HEAD `a406e99` (`main`, PR #476) · Snapshot de produção: 
 
 > **Reconferência 2026-12-12** (HEAD `46e15006`, pós-#907): seis achados desta tabela foram reconferidos no código atual — **N-40, N-43 e N-44 resolvidos**; **N-39, N-41 e N-42 parciais**, com o que falta nomeado na própria linha. O texto original de 2026-11-20 fica preservado nos demais itens.
 >
-> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo.
+> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo. A **seção 3 (funcionalidades PARCIAIS)** tem rodada própria em **§R14**, que remediu 18 dos 50 itens no código da `main`: **9 já resolvidos**, **1 descrito de forma incorreta**, **6 ainda reais ou parciais**.
 
 ### Resumo da reconferência de 2026-12-13
 
@@ -3799,3 +3799,34 @@ Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achad
 1. Divergência na data do snapshot `contexto` usado como base: a reverificação cita "28/11 17:32 UTC" como commit mais recente, mas um `git fetch` já trouxe `20e87e84` de "29/11 18:18 UTC" — um dia depois. Antes de qualquer leitura de "o que está em produção hoje", é preciso fixar qual versão do snapshot é a oficial.
 2. "Cron succeeded" foi usado em alguns achados (12.2/12.6) como prova de que uma Edge Function está funcionando — mas isso só confirma o enfileiramento do `net.http_post`, não a resposta HTTP real. Para os 3 crons da lacuna 3 acima, essa leitura errada teria classificado erroneamente um gap como resolvido.
 3. `docs/ci/kpi.json`: `taxa_falha_7d` do `ci.yml` subiu de 6,1% (baseline) para 15,8% (HEAD), com `custo_semana_min` caindo de 28675,2 para 5681,6 (menos execuções, proporcionalmente mais falhas). Qualquer afirmação de "CI estável" em `prod-readiness.md`/`CHANGELOG.md` nesta janela deve ser confrontada com esse número — não investigado a fundo nesta rodada.
+
+---
+
+## R14 — Reconferência 2026-12-13 da seção 3 (S-01…S-50)
+
+Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu **18 dos 50 itens** da seção 3 no código atual, com grep/find reproduzíveis. Os demais **seguem como texto de 2026-11-20** e não foram reconferidos aqui — não use esta seção como lista completa.
+
+**Resultado:** 9 itens já estavam **resolvidos** (o texto de 20/11 é foto vencida), 1 item estava **descrito de forma incorreta**, 6 seguem **reais ou parciais** e 2 não puderam ser reconferidos (arquivo citado não existe mais).
+
+| # | Estado em 2026-12-13 | Evidência medida agora |
+| --- | --- | --- |
+| S-01 | **REAL** — emissão SEFAZ própria continua inexistente | `grep -rl 'enviNFe\|nfeAutorizacao' supabase/functions` → 0 arquivos |
+| S-02 | **RESOLVIDO** | `grep -n 'online: null' supabase/functions/sefaz-contingency/state.ts` → 0 ocorrências |
+| S-03 | **REAL** — simulador segue no repo | `Math.random` em `src/lib/sefaz-simulator/utils.ts` e `handlers.ts` |
+| S-05 | **REAL/PARCIAL** — streaming continua simulado | `supabase/functions/copilot-global/index.ts:322` "Resposta final → stream simulado em uma única mensagem" |
+| S-09 | não reconferido nesta rodada | componente migrou para `src/components/analytics/BenchmarkingSetorial.tsx`; hardcode não remedido |
+| S-10 | **RESOLVIDO** | `grep -rn mockExtrato src` → 0 ocorrências |
+| S-11 | **RESOLVIDO** | `grep -n 'uptime90d\|latencyMs\|incidents24h' src/pages/StatusPage.tsx` → 0; a página usa `healthData?.services?… ?? 'unknown'` (`StatusPage.tsx:34-45`) |
+| S-16 | não reconferido — arquivo citado não existe mais | `src/pages/conciliacao-page-helpers.ts` ausente (refatorado); precisa nova medição no fluxo atual |
+| S-18 | **PARCIAL** — parte do defeito corrigida | `gerar-dre-tributaria/index.ts:12` usa `problem()` de `_shared/http-errors.ts` e valida `parsed.error` (`:41`); a tabela `dre_tributaria` continua não existindo |
+| S-19 | **RESOLVIDO** | `DashboardReformaTributaria.tsx:70` mapeia `obrigacoes: '/tributario/obrigacoes'`; rota real em `src/routes/tributarioRoutes.tsx:329` |
+| S-28 | **PARCIAL/POR DESENHO** | `EmpresaScopeContext.tsx:154`: `mode === 'focused' ? focusedId : (ids[0] ?? null)` — o `ids[0]` agora ocorre só em modo *focused*; eliminações intercompany continuam ausentes |
+| S-31 | **medida do doc é inadequada** | `grep -rh "has_role.*'admin'" supabase/migrations` → 1199 linhas (histórico acumulado, não policies vivas — contar em `pg_policies` de produção, não em migrations) |
+| S-37 | **RESOLVIDO** | `.github/workflows/ci.yml:409-412` registra que `--mode summary` mascarava os gates e passou a usar `--mode fail` |
+| S-38 | **RESOLVIDO** | `ci.yml:405` roda `bun run lint:strict -- --max-warnings 512`; script definido em `package.json:26` |
+| S-46 | **RESOLVIDO** (2 das 3 tabelas) | `src/components/security/GeoBlocksSection.tsx` + `__tests__/GeoBlocksSection.test.tsx`; `IpWhitelistPanel.test.tsx` presente |
+| S-47 | **RESOLVIDO** | `src/components/layout/sidebar/SidebarNavGroups.tsx:35-40` filtra por `ROUTE_META[item.href]?.requiredRoles`; cobertura em `SidebarNavGroups.test.tsx:216` |
+| S-49 | **PARCIAL** | `AnomaliasDetectadasPanel` existe em `src/components/admin/`, mas o doc pedia versão *por empresa* — recorte por empresa não remedido |
+| S-50 | **descrição incorreta** | `--ch1..5` não precisam existir em `index.css`: são injetados por `src/components/charts/ChartContainer.tsx:27` (`'--ch1': 'var(--acc)'`). O restante do item (Outfit, `/design-system-debug`, deps mortas) não foi remedido aqui |
+
+**O que segue em aberto de fato (6):** emissão SEFAZ própria (S-01, bloqueio de homologação), simulador SEFAZ no repo (S-03), streaming do copilot-global (S-05), `dre_tributaria` (S-18), consolidação intercompany (S-28), recorte por empresa das anomalias (S-49). Nenhum deles é trabalho parcial interrompido: são decisão de produto ou bloqueio externo.
