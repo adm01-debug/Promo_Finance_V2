@@ -66,7 +66,7 @@ function extrairParametros(detalhes: unknown): ParametrosProjecao | null {
 /** Último lote salvo da empresa, ou `null` se nunca houve salvamento. */
 export function useProjecaoReformaSalva(empresaId?: string) {
   return useQuery<ProjecaoSalva | null>({
-    queryKey: ['projecoes-reforma', empresaId],
+    queryKey: ['projecoes-reforma-ultimo-lote', empresaId],
     queryFn: async () => {
       if (!empresaId) return null;
       const { data, error } = await supabase
