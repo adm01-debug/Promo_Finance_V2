@@ -20,6 +20,7 @@ import { ProjecoesSalvasCard } from '@/components/tributario/projecao-reforma/Pr
 import { TrendingUp, AlertTriangle, ScrollText } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { projetarReforma, type ParametrosProjecao } from '@/lib/tributario/projecao-reforma';
+import { ProjecaoReformaPersistencia } from '@/components/reforma-tributaria/ProjecaoReformaPersistencia';
 import {
   ResponsiveContainer,
   LineChart,
@@ -215,6 +216,15 @@ export default function ProjecaoReforma() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Cenário salvo — fecha o fluxo de `projecoes_reforma` */}
+      <ProjecaoReformaPersistencia
+        parametros={params}
+        cargaAtual={projecao.cargaAtual}
+        projecoes={projecao.projecoes}
+        economiaAcumulada={projecao.economiaAcumulada}
+        onCarregarParametros={setParams}
+      />
 
       {/* Alertas */}
       {projecao.picoTributario.variacaoVsAtual > 1 && (
