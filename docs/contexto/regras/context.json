@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "27e2f2eba9c890211c93e51e0fa151679cd21663",
+  "sha": "ab2d32364630b2ff0de69e1e6e4ec85fcddd8aea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 14:45 UTC",
+  "generated_at": "2026-12-13 15:42 UTC",
   "files_total": 5152,
   "code_files": 4648,
-  "code_lines": 663894
+  "code_lines": 663904
  },
  "version": "1.3.2",
- "facts_hash": "1a3adf98c09aad92",
+ "facts_hash": "7283268b1c6f080b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82205,7 +82205,7 @@
   {
    "module": "src/lib",
    "files": 592,
-   "lines": 83373,
+   "lines": 83383,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -100893,6 +100893,10 @@
    {
     "file": "src/lib/tributario/empresa-candidata.ts",
     "text": "nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como"
+   },
+   {
+    "file": "src/lib/tributario/empresa-candidata.ts",
+    "text": "ignora o limite de R$ 4,8M do Simples; sem `credito_icms` o critério de"
    },
    {
     "file": "src/lib/tributario/encargos-folha.ts",
@@ -275911,7 +275915,7 @@
   },
   "src/lib/tributario/empresa-candidata.ts": {
    "path": "src/lib/tributario/empresa-candidata.ts",
-   "lines": 71,
+   "lines": 81,
    "exports": [
     "const AVISO_REGIME_AUSENTE",
     "interface EmpresaCadastrada",
@@ -275927,7 +275931,8 @@
     }
    ],
    "rule_comments": [
-    "nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como"
+    "nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como",
+    "ignora o limite de R$ 4,8M do Simples; sem `credito_icms` o critério de"
    ],
    "doc": "Converte empresas cadastradas em candidatas do motor `recomendarEmpresa`. O motor exige um regime tributário e assume Lucro Real quando não recebe nenhum. Regime ausente não pode ser inventado: a empresa é pontuada como Lucro Real, mas a escolha mostra um aviso para o operador saber que a sugestão f …"
   },
@@ -313500,10 +313505,20 @@
   }
  },
  "git": {
-  "sha": "27e2f2eba9c890211c93e51e0fa151679cd21663",
+  "sha": "ab2d32364630b2ff0de69e1e6e4ec85fcddd8aea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ab2d323",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)",
+    "files": [
+     "docs/FUNCIONALIDADES_SEM_UI.md",
+     "src/lib/tributario/empresa-candidata.ts"
+    ]
+   },
    {
     "sha": "27e2f2e",
     "date": "2026-12-13",
@@ -313806,22 +313821,17 @@
     "files": [
      "src/components/contas-receber/ContaReceberFormFields.types.ts"
     ]
-   },
-   {
-    "sha": "ab95e83",
-    "date": "2026-12-12",
-    "author": "Copilot App",
-    "subject": "chore: aplica prettier em 5 arquivos das PRs integradas",
-    "files": [
-     "src/components/reforma-tributaria/ResultadoTributos.tsx",
-     "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
-     "supabase/functions/_shared/previsao-carga.ts",
-     "supabase/functions/_shared/previsao-carga_test.ts",
-     "supabase/functions/prever-carga-tributaria/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/FUNCIONALIDADES_SEM_UI.md",
+    2
+   ],
+   [
+    "src/lib/tributario/empresa-candidata.ts",
+    2
+   ],
    [
     "env.manifest.json",
     2
@@ -313845,10 +313855,6 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
-   ],
-   [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
-    1
    ],
    [
     "src/components/reforma-tributaria/OperacoesLista.tsx",
@@ -313896,10 +313902,6 @@
    ],
    [
     ".github/workflows/schema-drift.yml",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
     1
    ]
   ]

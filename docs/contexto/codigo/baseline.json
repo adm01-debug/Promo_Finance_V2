@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "27e2f2eba9c890211c93e51e0fa151679cd21663",
+  "commit": "ab2d32364630b2ff0de69e1e6e4ec85fcddd8aea",
   "branch": "main",
-  "data_commit": "2026-12-13T11:43:56Z",
+  "data_commit": "2026-12-13T13:37:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab2d323",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)"
+   },
    {
     "sha": "27e2f2e",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "279e025",
     "data": "2026-12-12",
     "assunto": "feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)"
-   },
-   {
-    "sha": "d8d4267",
-    "data": "2026-12-12",
-    "assunto": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300"
    }
   ],
   "arquivos_mudados_7d": 1158,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 261
+    "mudancas": 262
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 164
+    "mudancas": 163
    },
    {
     "pasta": "src/pages/tributario",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5118,
   "arquivos_codigo": 3310,
-  "linhas_codigo": 572242,
+  "linhas_codigo": 572252,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -732,7 +732,7 @@
   },
   "src/lib": {
    "arquivos": 592,
-   "linhas": 82781
+   "linhas": 82791
   },
   "src/main.tsx": {
    "arquivos": 1,

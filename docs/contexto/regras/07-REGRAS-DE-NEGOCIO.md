@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `27e2f2eba9` · branch `main` · 2026-12-13 14:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab2d323646` · branch `main` · 2026-12-13 15:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -7086,4 +7086,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | leitura/escrita e aplicamos as guardas de negócio do motor puro | `src/hooks/useOrganizacoes.ts` |
 | do usuário no servidor — o cliente nunca decide sobre permissão. | `src/hooks/useOverlayRejeicoesAuditoria.ts` |
 | Snapshot anterior para auditoria (apenas em UPDATE) | `src/hooks/usePlanoContas.ts` |
-| … +831 linhas — lista completa em `context.json` | |
+| … +832 linhas — lista completa em `context.json` | |
