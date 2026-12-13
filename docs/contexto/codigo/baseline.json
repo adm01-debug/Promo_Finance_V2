@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2488a9c536286e3ac13a875002201fe3e7a064c",
+  "commit": "292dbe8651fe056a6df23960e6af8b9f55786d32",
   "branch": "main",
-  "data_commit": "2026-12-13T18:01:04Z",
+  "data_commit": "2026-12-13T19:20:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "292dbe8",
+    "data": "2026-12-13",
+    "assunto": "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)"
+   },
+   {
+    "sha": "82b0df2",
+    "data": "2026-12-13",
+    "assunto": "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)"
+   },
+   {
+    "sha": "b9950cc",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)"
+   },
+   {
+    "sha": "97ab701",
+    "data": "2026-12-13",
+    "assunto": "chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)"
+   },
    {
     "sha": "f2488a9",
     "data": "2026-12-13",
@@ -111,29 +131,9 @@
     "sha": "305d797",
     "data": "2026-12-12",
     "assunto": "fix(eventos): alinha payload de pagamento.efetuado ao contrato v1 (#955)"
-   },
-   {
-    "sha": "1480bbd",
-    "data": "2026-12-12",
-    "assunto": "chore(integrity): baseline alinhado ao banco apos o lote de migrations (#967)"
-   },
-   {
-    "sha": "492a1b8",
-    "data": "2026-12-12",
-    "assunto": "fix(db): cron de seeds fiscais passa a chamar a recarga de verdade (#936)"
-   },
-   {
-    "sha": "5b5b729",
-    "data": "2026-12-12",
-    "assunto": "fix(alertas): janela de vencimento passa a respeitar a preferencia do usuario (#917)"
-   },
-   {
-    "sha": "0e312e1",
-    "data": "2026-12-12",
-    "assunto": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)"
    }
   ],
-  "arquivos_mudados_7d": 1167,
+  "arquivos_mudados_7d": 1175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 185
+    "mudancas": 183
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 179
+    "mudancas": 178
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/nfe",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 16
+    "mudancas": 14
    },
    {
     "arquivo": "bun.lock",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/styles/high-contrast.css",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
    }
   ],
@@ -326,24 +326,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5121,
-  "arquivos_codigo": 3312,
-  "linhas_codigo": 572254,
+  "arquivos_total": 5125,
+  "arquivos_codigo": 3314,
+  "linhas_codigo": 572481,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
   "componentes": 1094,
-  "hooks": 344,
+  "hooks": 345,
   "edge_functions": 123,
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 954,
+  "testes": 955,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 251
+  "docs_md": 253
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -719,8 +719,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 470,
-   "linhas": 67954
+   "arquivos": 472,
+   "linhas": 68173
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "src/pages": {
    "arquivos": 324,
-   "linhas": 53832
+   "linhas": 53840
   },
   "src/routes": {
    "arquivos": 19,

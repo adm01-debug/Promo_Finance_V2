@@ -15912,10 +15912,11 @@
     "InteligenciaOperacionalPage"
    ],
    "export_default": "InteligenciaOperacionalPage",
-   "linhas": 104,
+   "linhas": 112,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useDadosAlertasPreditivos"
    ],
    "tabelas": [],
    "edges": [],

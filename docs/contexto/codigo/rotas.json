@@ -7263,6 +7263,7 @@
     "useContext",
     "useCreateMeta",
     "useCreatePlanoAcao",
+    "useDadosAlertasPreditivos",
     "useDeleteMeta",
     "useDeletePlanoAcao",
     "useEffect",
@@ -7293,6 +7294,7 @@
     "useAuth",
     "useCreateMeta",
     "useCreatePlanoAcao",
+    "useDadosAlertasPreditivos",
     "useDeleteMeta",
     "useDeletePlanoAcao",
     "useHealthScoreOperacional",
@@ -7308,6 +7310,9 @@
    ],
    "tabelas": [
     "acoes_recomendadas",
+    "contas_bancarias",
+    "contas_pagar",
+    "contas_receber",
     "frontend_error_logs",
     "frontend_performance_logs",
     "health_scores_operacionais",
@@ -7330,7 +7335,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

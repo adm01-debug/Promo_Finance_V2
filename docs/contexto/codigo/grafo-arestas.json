@@ -8361,6 +8361,12 @@
   "src/hooks/useDRETributaria.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useDadosAlertasPreditivos.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/financeiro/status-titulo.ts"
+  ],
   "src/hooks/useDashboardConfig.ts": [
    "src/hooks/useAuth.tsx"
   ],
@@ -11050,7 +11056,8 @@
    "src/components/dashboard/HealthScoreCard.tsx",
    "src/components/dashboard/MetasFinanceirasPanel.tsx",
    "src/components/dashboard/PlanosAcaoPanel.tsx",
-   "src/hooks/useAuth.tsx"
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useDadosAlertasPreditivos.ts"
   ],
   "src/pages/MetasFinanceiras.tsx": [
    "src/components/dashboard/MetasFinanceirasPanel.tsx",

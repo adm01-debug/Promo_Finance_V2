@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 344,
+ "total": 345,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2231,7 +2231,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -3870,6 +3870,31 @@
     "src/components/custom-fields/CustomFieldsPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useDadosAlertasPreditivos.ts",
+   "hooks_exportados": [
+    "useDadosAlertasPreditivos"
+   ],
+   "linhas": 142,
+   "dominio": "hooks",
+   "tabelas": [
+    "contas_bancarias",
+    "contas_pagar",
+    "contas_receber"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/InteligenciaOperacional.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDashboardConfig.ts",

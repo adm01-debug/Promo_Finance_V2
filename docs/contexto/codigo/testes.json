@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 954,
+ "total": 955,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 853
+  "unit": 854
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 643
+   "arquivos": 644
   },
   {
    "padrao": "outro",
@@ -3444,6 +3444,15 @@
    "linhas": 164,
    "testa": [
     "src/hooks/useCreditosTributarios.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDadosAlertasPreditivos.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/hooks/useDadosAlertasPreditivos.ts"
    ],
    "casos": 5
   },
@@ -9125,6 +9134,7 @@
   "src/hooks/useCreditosTributarios.ts": 3,
   "src/hooks/useCronJobLogs.ts": 1,
   "src/hooks/useCustomFields.ts": 1,
+  "src/hooks/useDadosAlertasPreditivos.ts": 1,
   "src/hooks/useDashboardConfig.ts": 1,
   "src/hooks/useDashboardMetrics.ts": 2,
   "src/hooks/useDebounce.ts": 2,

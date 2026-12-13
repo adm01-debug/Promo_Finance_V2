@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2488a9c536286e3ac13a875002201fe3e7a064c` (2026-12-13T18:01:04Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `292dbe8651fe056a6df23960e6af8b9f55786d32` (2026-12-13T19:20:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3168), SQL (1337), Markdown (251), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3170), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5121 |
-| arquivos_codigo | 3312 |
-| linhas_codigo | 572254 |
+| arquivos_total | 5125 |
+| arquivos_codigo | 3314 |
+| linhas_codigo | 572481 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 142 |
 | componentes | 1094 |
-| hooks | 344 |
+| hooks | 345 |
 | edge_functions | 123 |
 | tabelas | 341 |
 | migrations | 1244 |
 | cron_jobs | 40 |
-| testes | 954 |
+| testes | 955 |
 | workflows | 20 |
 | scripts | 135 |
-| docs_md | 251 |
+| docs_md | 253 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
 - componentes: src/components (865), src/pages (222), src/hooks (3)
-- hooks: src/hooks (306), src/components (28), src/pages (6)
+- hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (643), outro (151), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (644), outro (151), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 291 | 576 | 65 | 229 |
+| hooks | 0 | 0 | 292 | 577 | 65 | 229 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 92 | 15 | 4 | 11 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 136 | 0 | 0 | 14 |
-| pages | 11 | 64 | 109 | 449 | 53 | 209 |
+| pages | 11 | 64 | 109 | 450 | 53 | 209 |
 | pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 118 | 21 | 70 |
-| routes | 0 | 0 | 17 | 603 | 77 | 252 |
+| routes | 0 | 0 | 17 | 604 | 77 | 252 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -500,8 +500,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/schema-counts.json (25)
-- scripts/integrity/baseline/expected-policies.json (16)
+- scripts/integrity/baseline/schema-counts.json (23)
+- scripts/integrity/baseline/expected-policies.json (14)
 - bun.lock (12)
 - env.manifest.json (12)
 - package.json (11)
@@ -617,7 +617,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ADR-001-LALAMOVE-FORA-DE-ESCOPO.md` — ADR-001 — Exclusão do módulo de logística/Lalamove (56 linhas)
 - `docs/ADR-002-FUNCOES-ESSENCIAIS-PROMO-FINANCE.md` — ADR-002 — Funções essenciais do Promo Finance V2 (56 linhas)
 - `docs/ADR-003-PAPEIS-POR-EMPRESA.md` — ADR-003 — Modelo de papéis e escopo de empresa (129 linhas)
-- `docs/ARCHITECTURE.md` — Arquitetura — Promo Finance (101 linhas)
+- `docs/ARCHITECTURE.md` — Arquitetura — Promo Finance (103 linhas)
 - `docs/ARCHITECTURE_GRAPH.md` — Grafo de Arquitetura — Promo Finance V2 (387 linhas)
 - `docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md` — Auditoria financeiro-funcional — evidências de 10/09/2026 (156 linhas)
 - `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` — Auditoria exaustiva — Planejado × Executado (Promo Finance V2) (1382 linhas)
@@ -631,7 +631,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DB_HEALTH.md` — DB_HEALTH — Painel de Saúde do Banco (316 linhas)
 - `docs/DEPLOYMENT.md` — Deployment Guide (60 linhas)
 - `docs/DIAGRAMA_ER.md` — Diagrama ER — núcleo financeiro (155 linhas)
-- `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (120 linhas)
+- `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (129 linhas)
 - `docs/FUNCIONALIDADES_SEM_UI.md` — 🔍 Funcionalidades sem UI completa — Promo Finance (285 linhas)
 - `docs/FUNCIONALIDADES_SISTEMA.md` — 📋 Funcionalidades do Sistema — Promo Finance (359 linhas)
 - `docs/GAPS_ENTERPRISE.md` — 🌐 Análise de Gaps Enterprise — Promo Finance (325 linhas)
@@ -673,10 +673,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (918 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/auditoria (10), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/auditoria (12), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `292dbe8` fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)
+- 2026-12-13 `82b0df2` docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)
+- 2026-12-13 `b9950cc` docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)
+- 2026-12-13 `97ab701` chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)
 - 2026-12-13 `f2488a9` fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)
 - 2026-12-13 `6240220` docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)
 - 2026-12-13 `c761df9` feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)
@@ -688,10 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `53929c2` feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)
 - 2026-12-13 `ba5623c` fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)
 - 2026-12-13 `970da8d` fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#9
-- 2026-12-12 `7157ded` fix(ci): audit-env aceita var de edge cadastrada em Edge Function Secrets (#973)
-- 2026-12-12 `b3f725e` chore(docs): estado real do CI e das edge functions [auto] (#976)
-- 2026-12-12 `9464b15` feat(tributario): liga salvamento de cenário na Projeção da Reforma (#975)
-- 2026-12-12 `7655ee0` fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

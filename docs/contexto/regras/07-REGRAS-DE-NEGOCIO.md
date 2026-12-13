@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2488a9c53` · branch `main` · 2026-12-13 18:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `292dbe8651` · branch `main` · 2026-12-13 19:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5086,6 +5086,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MAX_AGENDAMENTO_MS` | `2` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `MIN_REF_VIDEO` | `8` | `src/hooks/useChavesPixFornecedor.ts` |
 | `LIMITE_LINHAS` | `600` | `src/hooks/useCronJobLogs.ts` |
+| `JANELA_PREVISAO_DIAS` | `90` | `src/hooks/useDadosAlertasPreditivos.ts` |
+| `SEM_ENTIDADE` | `'Não informado'` | `src/hooks/useDadosAlertasPreditivos.ts` |
 | `FILTRO_TODOS` | `'all'` | `src/hooks/useEventosSeguranca.ts` |
 | `LIMITE_TIPOS` | `1000` | `src/hooks/useEventosSeguranca.ts` |
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
@@ -5317,9 +5319,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ISS_ALIQUOTA_MINIMA` | `0.02` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `ISS_ALIQUOTA_MAXIMA` | `0.05` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `CSRF_PIS` | `0.0065` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| `CSRF_COFINS` | `0.03` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| `CSRF_CSLL` | `0.01` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +198 linhas — lista completa em `context.json` | | |
+| … +200 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5421,6 +5421,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const startOfPrevMonth = startOfMonth(subMonths(today, 1));` | `src/hooks/useContasReceberLogic.calculos.ts` |
 | `return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useCronJobLogs.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useDRETributaria.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useDadosAlertasPreditivos.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDashboardTributario.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDemonstrativosContabeis.ts` |
 | `const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useDigestEnviosLog.ts` |
@@ -6168,7 +6169,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7329 testes em 735 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7335 testes em 736 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6472,7 +6473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx` | 8 | ProjecaoReformaPersistencia · sem cenário salvo, avisa que não há nenhum · salva uma linha por ano com o mapeamento das colunas · lê apenas o lote mais recente … |
-| … +435 linhas — lista completa em `context.json` | | |
+| … +436 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7049,6 +7050,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Aplicar desconto (#12) | `src/hooks/useContasReceberLogic.ts` |
 | recebido/pago (só estorno para parcial) e 'cancelado' é terminal. Pular | `src/hooks/useContasReceberLogic.ts` |
 | destacado, mas o crédito é apenas informativo. | `src/hooks/useCreditosTributarios.ts` |
+| Inadimplência já materializada: título em aberto com vencimento no passado. | `src/hooks/useDadosAlertasPreditivos.ts` |
+| janela e atraso acumulado (vencimento até o limite, sem piso). | `src/hooks/useDadosAlertasPreditivos.ts` |
 | * Debounce um valor - atualiza apenas após o delay | `src/hooks/useDebounce.ts` |
 | * Throttle uma função - executa no máximo uma vez por intervalo | `src/hooks/useDebounce.ts` |
 | * Hook para input numérico com validação debounced | `src/hooks/useDebounce.ts` |
@@ -7094,6 +7097,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | , nota:notas_fiscais_ocr(*), regra:elisao_regras_creditos(*)') | `src/hooks/useOportunidadesElisao.ts` |
 | Auto-validação de consistência | `src/hooks/useOportunidadesElisao.ts` |
 | leitura/escrita e aplicamos as guardas de negócio do motor puro | `src/hooks/useOrganizacoes.ts` |
-| do usuário no servidor — o cliente nunca decide sobre permissão. | `src/hooks/useOverlayRejeicoesAuditoria.ts` |
-| Snapshot anterior para auditoria (apenas em UPDATE) | `src/hooks/usePlanoContas.ts` |
-| … +832 linhas — lista completa em `context.json` | |
+| … +834 linhas — lista completa em `context.json` | |

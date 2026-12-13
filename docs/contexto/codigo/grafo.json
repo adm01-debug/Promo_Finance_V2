@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2375,
- "arestas": 10412,
+ "nos": 2376,
+ "arestas": 10417,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 378
+   "importado_por": 379
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 173
+   "importado_por": 174
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -150,7 +150,7 @@
   },
   {
    "arquivo": "src/lib/escopoEmpresa.ts",
-   "importado_por": 38
+   "importado_por": 39
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
