@@ -95,6 +95,20 @@ export function useUpdatePlanoAcao() {
   });
 }
 
+export function useDeletePlanoAcao() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('planos_acao').delete().eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['planos-acao'] });
+      toast.success('Plano de ação excluído!');
+    },
+  });
+}
+
 export function useKPIsOperacionais() {
   return useQuery({
     queryKey: ['kpis-operacionais'],
