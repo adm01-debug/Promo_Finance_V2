@@ -74,7 +74,10 @@ const relatoriosDisponiveis = [
 
 // Cada modelo abre a tela que realmente produz aquele relatório. Antes disso os
 // botões "Visualizar" e "Gerar" eram decorativos — o card prometia abrir e não abria.
-const destinoDosModelos: Record<string, { tipo: 'rota'; valor: string } | { tipo: 'aba'; valor: string }> = {
+const destinoDosModelos: Record<
+  string,
+  { tipo: 'rota'; valor: string } | { tipo: 'aba'; valor: string }
+> = {
   '1': { tipo: 'rota', valor: '/demonstrativos' },
   '2': { tipo: 'rota', valor: '/fluxo-caixa' },
   '3': { tipo: 'rota', valor: '/contas-receber' },
