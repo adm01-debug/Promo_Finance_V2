@@ -248,32 +248,36 @@ export function PixTemplates() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label>Nome do Template *</Label>
+              <Label htmlFor="pix-template-nome-do-template">Nome do Template *</Label>
               <Input
+                id="pix-template-nome-do-template"
                 placeholder="Ex: Fornecedor de Som"
                 value={form.nome}
                 onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
               />
             </div>
             <div>
-              <Label>Nome do Favorecido *</Label>
+              <Label htmlFor="pix-template-nome-do-favorecido">Nome do Favorecido *</Label>
               <Input
+                id="pix-template-nome-do-favorecido"
                 placeholder="Nome completo"
                 value={form.favorecido_nome}
                 onChange={(e) => setForm((f) => ({ ...f, favorecido_nome: e.target.value }))}
               />
             </div>
             <div>
-              <Label>CPF/CNPJ do Favorecido</Label>
+              <Label htmlFor="pix-template-cpf-cnpj-do-favorecido">CPF/CNPJ do Favorecido</Label>
               <Input
+                id="pix-template-cpf-cnpj-do-favorecido"
                 placeholder="Opcional"
                 value={form.favorecido_cpf_cnpj}
                 onChange={(e) => setForm((f) => ({ ...f, favorecido_cpf_cnpj: e.target.value }))}
               />
             </div>
             <div>
-              <Label>Cidade do Favorecido *</Label>
+              <Label htmlFor="pix-template-cidade-do-favorecido">Cidade do Favorecido *</Label>
               <Input
+                id="pix-template-cidade-do-favorecido"
                 placeholder="Ex: São Paulo"
                 value={form.cidade}
                 onChange={(e) => setForm((f) => ({ ...f, cidade: e.target.value }))}
@@ -281,12 +285,12 @@ export function PixTemplates() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Tipo de Chave *</Label>
+                <Label htmlFor="pix-template-tipo-de-chave">Tipo de Chave *</Label>
                 <Select
                   value={form.tipo_chave_pix}
                   onValueChange={(v) => setForm((f) => ({ ...f, tipo_chave_pix: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="pix-template-tipo-de-chave">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -299,8 +303,9 @@ export function PixTemplates() {
                 </Select>
               </div>
               <div>
-                <Label>Chave PIX *</Label>
+                <Label htmlFor="pix-template-chave-pix">Chave PIX *</Label>
                 <Input
+                  id="pix-template-chave-pix"
                   placeholder="Chave"
                   value={form.chave_pix}
                   onChange={(e) => setForm((f) => ({ ...f, chave_pix: e.target.value }))}
@@ -309,8 +314,9 @@ export function PixTemplates() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Valor Padrão (R$)</Label>
+                <Label htmlFor="pix-template-valor-padrao-r">Valor Padrão (R$)</Label>
                 <Input
+                  id="pix-template-valor-padrao-r"
                   type="number"
                   min={0}
                   step={0.01}
@@ -321,12 +327,12 @@ export function PixTemplates() {
                 />
               </div>
               <div>
-                <Label>Empresa</Label>
+                <Label htmlFor="pix-template-empresa">Empresa</Label>
                 <Select
                   value={form.empresa_id}
                   onValueChange={(v) => setForm((f) => ({ ...f, empresa_id: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="pix-template-empresa">
                     <SelectValue placeholder="Opcional" />
                   </SelectTrigger>
                   <SelectContent>
@@ -340,8 +346,9 @@ export function PixTemplates() {
               </div>
             </div>
             <div>
-              <Label>Categoria / Evento</Label>
+              <Label htmlFor="pix-template-categoria-evento">Categoria / Evento</Label>
               <Input
+                id="pix-template-categoria-evento"
                 placeholder="Ex: Shows, Infraestrutura"
                 value={form.categoria}
                 onChange={(e) => setForm((f) => ({ ...f, categoria: e.target.value }))}
