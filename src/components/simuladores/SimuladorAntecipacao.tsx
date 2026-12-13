@@ -30,6 +30,8 @@ import {
   type SimulacaoResultado,
 } from './simulador-antecipacao.config';
 import { calcularSimulacaoAntecipacao } from './simulador-antecipacao.utils';
+import { exportToPDF, type ExportColumn } from '@/lib/export-utils';
+import { toast } from 'sonner';
 import { RecebivelItem, MelhorOpcaoCard } from './SimuladorAntecipacaoParts';
 
 export function SimuladorAntecipacao() {
@@ -105,6 +107,46 @@ export function SimuladorAntecipacao() {
   }, [taxaPersonalizada, calcularSimulacao]);
 
   const melhorOpcao = simulacoesInstituicoes[0];
+
+  const COLUNAS_SIMULACAO: ExportColumn<SimulacaoResultado>[] = [
+    { key: 'instituicao.nome', header: 'Instituição' },
+    { key: 'instituicao.taxaMensal', header: 'Taxa mensal (%)' },
+    { key: 'valorBruto', header: 'Valor bruto', formatter: (v) => formatCurrency(Number(v)) },
+    {
+      key: 'taxaTotal',
+      header: 'Custo da antecipação',
+      formatter: (v) => formatCurrency(Number(v)),
+    },
+    { key: 'valorLiquido', header: 'Valor líquido', formatter: (v) => formatCurrency(Number(v)) },
+    { key: 'diasMedio', header: 'Prazo médio (dias)' },
+  ];
+
+  const exportarRelatorio = () => {
+    if (simulacoesInstituicoes.length === 0) {
+      toast.error('Selecione ao menos um recebível para simular');
+      return;
+    }
+    exportToPDF(
+      simulacoesInstituicoes,
+      COLUNAS_SIMULACAO,
+      `Simulação de Antecipação - ${format(parseDateOnly(dataAntecipacao), 'dd/MM/yyyy')}`
+    );
+  };
+
+  const anteciparSelecionada = () => {
+    const escolhida = simulacoesInstituicoes.find(
+      (s) => s.instituicao.id === instituicaoSelecionada
+    );
+    if (!escolhida) {
+      toast.error('Escolha uma instituição para gerar a proposta');
+      return;
+    }
+    exportToPDF(
+      [escolhida],
+      COLUNAS_SIMULACAO,
+      `Proposta de Antecipação - ${escolhida.instituicao.nome}`
+    );
+  };
 
   return (
     <motion.div
@@ -285,8 +327,11 @@ export function SimuladorAntecipacao() {
                     </div>
 
                     {instituicaoSelecionada && (
-                      <Button className="w-full h-16 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-lg gap-3 shadow-xl shadow-primary/20 transition-all hover:translate-y-[-2px]">
-                        Execute Capital Infusion <ArrowRight className="h-5 w-5" />
+                      <Button
+                        onClick={anteciparSelecionada}
+                        className="w-full h-16 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-lg gap-3 shadow-xl shadow-primary/20 transition-all hover:translate-y-[-2px]"
+                      >
+                        Gerar Proposta de Antecipação <ArrowRight className="h-5 w-5" />
                       </Button>
                     )}
                   </TabsContent>
@@ -385,9 +430,10 @@ export function SimuladorAntecipacao() {
 
                     <Button
                       variant="outline"
+                      onClick={exportarRelatorio}
                       className="w-full h-14 rounded-2xl border-line-2 bg-card/5 font-black uppercase tracking-widest text-xs hover:bg-card/10"
                     >
-                      Export Neural Simulation Report
+                      Exportar Relatório da Simulação
                     </Button>
                   </TabsContent>
                 </Tabs>
