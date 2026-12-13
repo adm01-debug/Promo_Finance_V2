@@ -4398,6 +4398,7 @@
    "src/components/dashboard/StatusContasPieChart.tsx",
    "src/components/dashboard/TopCentrosCustoChart.tsx",
    "src/components/dashboard/TopClientesLeaderboard.tsx",
+   "src/components/dashboard/dashboard-executivo-export.ts",
    "src/components/ui/button.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useDashboardConfig.ts",
@@ -4511,6 +4512,10 @@
    "src/components/ui/rank-badge.utils.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/dashboard-executivo-export.ts": [
+   "src/lib/export-utils.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/dashboard/previsao-ia/PrevisaoIAAlertas.tsx": [
    "src/components/ui/badge.tsx",

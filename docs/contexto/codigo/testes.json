@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 953,
+ "total": 954,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 852
+  "unit": 853
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 642
+   "arquivos": 643
   },
   {
    "padrao": "outro",
@@ -1791,6 +1791,16 @@
     "src/components/dashboard/AlertasPreditivosPanel.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/dashboard/dashboard-executivo-export.ts",
+    "src/lib/export-utils.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx",
@@ -8913,6 +8923,7 @@
   "src/components/dashboard/DashboardExecutivo.tsx": 1,
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
   "src/components/dashboard/PlanosAcaoPanel.tsx": 1,
+  "src/components/dashboard/dashboard-executivo-export.ts": 1,
   "src/components/effects/BlurText.tsx": 1,
   "src/components/empresa/EmpresaActionPicker.tsx": 1,
   "src/components/empresa/EmpresaScopeBar.tsx": 1,
@@ -9242,7 +9253,7 @@
   "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 4,
   "src/lib/error-tracking.ts": 2,
-  "src/lib/export-utils.ts": 1,
+  "src/lib/export-utils.ts": 2,
   "src/lib/filterHydrationTelemetry.ts": 1,
   "src/lib/financeiro/conciliacao-extrato.ts": 1,
   "src/lib/financeiro/divergencias-pendentes.ts": 1,

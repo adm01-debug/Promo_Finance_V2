@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2374,
- "arestas": 10417,
+ "nos": 2375,
+ "arestas": 10420,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 401
+   "importado_por": 402
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",

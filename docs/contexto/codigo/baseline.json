@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "151aaac9ca5e6484129a2b5b305c3f1c3513897b",
+  "commit": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
   "branch": "main",
-  "data_commit": "2026-12-13T15:10:10Z",
+  "data_commit": "2026-12-13T16:26:25Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d294c7a",
+    "data": "2026-12-13",
+    "assunto": "fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)"
+   },
    {
     "sha": "151aaac",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "25eb48b",
     "data": "2026-12-12",
     "assunto": "docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)"
-   },
-   {
-    "sha": "b8e5136",
-    "data": "2026-12-12",
-    "assunto": "fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)"
    }
   ],
-  "arquivos_mudados_7d": 1163,
+  "arquivos_mudados_7d": 1165,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -192,8 +192,8 @@
     "mudancas": 61
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 56
+    "pasta": "src/components/dashboard",
+    "mudancas": 58
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5118,
-  "arquivos_codigo": 3310,
-  "linhas_codigo": 572327,
+  "arquivos_total": 5120,
+  "arquivos_codigo": 3312,
+  "linhas_codigo": 572479,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 953,
+  "testes": 954,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 250
@@ -707,8 +707,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1239,
-   "linhas": 204342
+   "arquivos": 1241,
+   "linhas": 204494
   },
   "src/config": {
    "arquivos": 3,

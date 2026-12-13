@@ -7161,7 +7161,7 @@
     "DashboardExecutivo"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 391,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",

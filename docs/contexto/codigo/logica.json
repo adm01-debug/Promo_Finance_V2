@@ -3020,18 +3020,19 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/admin",
     "components/asaas",
     "components/compliance",
+    "components/dashboard",
     "components/reforma-tributaria",
     "components/ui",
     "pages",
     "pages/admin",
     "pages/tributario"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -3322,7 +3323,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 393,
+   "usado_por": 394,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",

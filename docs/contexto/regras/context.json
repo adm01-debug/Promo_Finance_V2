@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "151aaac9ca5e6484129a2b5b305c3f1c3513897b",
+  "sha": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 16:28 UTC",
-  "files_total": 5152,
-  "code_files": 4648,
-  "code_lines": 663979
+  "generated_at": "2026-12-13 17:16 UTC",
+  "files_total": 5154,
+  "code_files": 4650,
+  "code_lines": 664133
  },
  "version": "1.3.2",
- "facts_hash": "65335ad33566e9a5",
+ "facts_hash": "3d66249be5772271",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1715,
+   ".ts": 1717,
    ".tsx": 1450,
    ".sql": 1337,
    ".mjs": 84,
@@ -71117,7 +71117,7 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 129
+    "deps_count": 132
    },
    {
     "path": "/admin/edge-health",
@@ -77823,7 +77823,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1242,
+  "components_count": 1244,
   "hooks": [
    {
     "name": "useContacts",
@@ -81524,8 +81524,8 @@
   },
   {
    "module": "src/components",
-   "files": 1239,
-   "lines": 205581,
+   "files": 1241,
+   "lines": 205735,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -91852,6 +91852,11 @@
     "file": "src/components/contas-receber/BaixaAutomaticaDialog.types.ts",
     "name": "Step",
     "values": "upload | processing | preview | success | error"
+   },
+   {
+    "file": "src/components/dashboard/dashboard-executivo-export.ts",
+    "name": "FormatoResumoDashboard",
+    "values": "pdf | csv"
    },
    {
     "file": "src/components/layout/transitions/types.ts",
@@ -138062,6 +138067,12 @@
     "body": "return ( <motion.div variants={itemVariants}> <Card className=\"h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]\"> <CardHeader className=\"pb-4 p-6 sm:p-8 md:p-10\"> <CardTitle className=\"text-lg sm:text-xl md:text-2xl font-black tracking-tighter flex items-center gap-4\"> <div className=\"h-12 w-12 rounded-[1rem] bg-secondary/10 flex items-center justify-center shrink-0 shadow-2xl shadow-secondary/10\"> <L …"
    },
    {
+    "file": "src/components/dashboard/dashboard-executivo-export.ts",
+    "name": "kpisDoDashboard",
+    "params": "metrics: MetricsParaExportacao, bloqueios?: BloqueiosParaExportacao",
+    "body": "return [ { indicador: 'Saldo total em contas', valor: numero(metrics.saldoTotal), formato: 'moeda' }, { indicador: 'Receitas do mês', valor: numero(metrics.receitasMes), formato: 'moeda' }, { indicador: 'Despesas do mês', valor: numero(metrics.despesasMes), formato: 'moeda' }, { indicador: 'Total a receber', valor: numero(metrics.totalReceber), formato: 'moeda' }, { indicador: 'Total a pagar', valor: numero(metrics.totalPagar), formato: 'moeda' }, { indicador: 'Recebimentos vencidos', valor: num …"
+   },
+   {
     "file": "src/components/demonstrativos/ContasNaoClassificadasDialog.tsx",
     "name": "aplicarSugestoes",
     "params": "",
@@ -146992,6 +147003,26 @@
    {
     "file": "src/components/dashboard/__tests__/PlanosAcaoPanel.crud.test.tsx",
     "name": "exclui o plano só depois da confirmação"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    "name": "dashboard-executivo-export"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    "name": "monta os KPIs com zero quando o dado nao veio"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    "name": "soma bloqueios por duplicidade no resumo"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    "name": "formata moeda e numero na coluna Valor"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    "name": "encaminha para PDF ou CSV conforme o formato"
    },
    {
     "file": "src/components/effects/__tests__/BlurText.test.tsx",
@@ -237925,7 +237956,7 @@
   },
   "src/components/dashboard/DashboardExecutivo.tsx": {
    "path": "src/components/dashboard/DashboardExecutivo.tsx",
-   "lines": 385,
+   "lines": 392,
    "exports": [
     "const DashboardExecutivo"
    ],
@@ -238231,6 +238262,33 @@
     "transition={{ delay: index * 0.04 }}"
    ]
   },
+  "src/components/dashboard/dashboard-executivo-export.ts": {
+   "path": "src/components/dashboard/dashboard-executivo-export.ts",
+   "lines": 104,
+   "exports": [
+    "interface KpiDashboard",
+    "interface MetricsParaExportacao",
+    "interface BloqueiosParaExportacao",
+    "function kpisDoDashboard",
+    "const COLUNAS_KPI_DASHBOARD",
+    "type FormatoResumoDashboard",
+    "function exportarResumoDashboard"
+   ],
+   "enums": [
+    {
+     "name": "FormatoResumoDashboard",
+     "values": "pdf | csv"
+    }
+   ],
+   "doc": "Exportação do card \"Relatórios & Conciliação\" do dashboard executivo. Os botões existiam sem `onClick` desde a criação do card. O resumo exportado usa os mesmos KPIs já calculados por `useDashboardMetrics`, no mesmo escopo de empresa do filtro — nada é recalculado aqui.",
+   "calc_fns": [
+    {
+     "name": "kpisDoDashboard",
+     "params": "metrics: MetricsParaExportacao, bloqueios?: BloqueiosParaExportacao",
+     "body": "return [ { indicador: 'Saldo total em contas', valor: numero(metrics.saldoTotal), formato: 'moeda' }, { indicador: 'Receitas do mês', valor: numero(metrics.receitasMes), formato: 'moeda' }, { indicador: 'Despesas do mês', valor: numero(metrics.despesasMes), formato: 'moeda' }, { indicador: 'Total a receber', valor: numero(metrics.totalReceber), formato: 'moeda' }, { indicador: 'Total a pagar', valor: numero(metrics.totalPagar), formato: 'moeda' }, { indicador: 'Recebimentos vencidos', valor: num …"
+    }
+   ]
+  },
   "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx": {
    "path": "src/components/dashboard/__tests__/AlertasPreditivosPanel.preferencia.test.tsx",
    "lines": 54,
@@ -238273,6 +238331,18 @@
     "cria o plano com prioridade e prazo informados",
     "não cria plano sem título",
     "exclui o plano só depois da confirmação"
+   ]
+  },
+  "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts": {
+   "path": "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "dashboard-executivo-export",
+    "monta os KPIs com zero quando o dado nao veio",
+    "soma bloqueios por duplicidade no resumo",
+    "formata moeda e numero na coluna Valor",
+    "encaminha para PDF ou CSV conforme o formato"
    ]
   },
   "src/components/dashboard/previsao-ia/PrevisaoIAAlertas.tsx": {
@@ -313574,10 +313644,21 @@
   }
  },
  "git": {
-  "sha": "151aaac9ca5e6484129a2b5b305c3f1c3513897b",
+  "sha": "d294c7a10f6fc4cb87dad67c4a422297c0e62b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d294c7a",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)",
+    "files": [
+     "src/components/dashboard/DashboardExecutivo.tsx",
+     "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+     "src/components/dashboard/dashboard-executivo-export.ts"
+    ]
+   },
    {
     "sha": "151aaac",
     "date": "2026-12-13",
@@ -313885,15 +313966,6 @@
     "author": "adm01-debug",
     "subject": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905",
     "files": []
-   },
-   {
-    "sha": "6103a25",
-    "date": "2026-12-12",
-    "author": "Copilot App",
-    "subject": "chore: registra VAPID_SUBJECT no env.manifest.json",
-    "files": [
-     "env.manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -313903,10 +313975,6 @@
    ],
    [
     "src/lib/tributario/empresa-candidata.ts",
-    2
-   ],
-   [
-    "env.manifest.json",
     2
    ],
    [
@@ -313924,6 +313992,18 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "src/components/dashboard/DashboardExecutivo.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
+    1
+   ],
+   [
+    "src/components/dashboard/dashboard-executivo-export.ts",
+    1
    ],
    [
     "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx",
@@ -313967,14 +314047,6 @@
    ],
    [
     "src/hooks/useInteligenciaOperacional.ts",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "supabase/functions/external-data/index.test.ts",
     1
    ]
   ]

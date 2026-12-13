@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `151aaac9ca` · branch `main` · 2026-12-13 16:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d294c7a10f` · branch `main` · 2026-12-13 17:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1734,6 +1734,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ValidacaoFilter | all \| com_erros \| com_avisos \| sem_alertas | `src/components/contabilidade/sped-ecf-historico/HistoricoFilters.tsx` |
 | DivergTone | success \| warning \| destructive \| info | `src/components/contabilidade/sped-ecf-wizard/types.ts` |
 | Step | upload \| processing \| preview \| success \| error | `src/components/contas-receber/BaixaAutomaticaDialog.types.ts` |
+| FormatoResumoDashboard | pdf \| csv | `src/components/dashboard/dashboard-executivo-export.ts` |
 | TransitionName | fade \| blur-rise \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| scale \| none | `src/components/layout/transitions/types.ts` |
 | EasingPreset | anticipate \| easeOut \| easeInOut \| spring | `src/components/layout/transitions/types.ts` |
 | BackButtonPlacement | header \| breadcrumb \| page | `src/components/navigation/BackButton.tsx` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UFS | 'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO', | `src/pages/tributario/consulta-rapida/ufs.ts` |
 | RISCOS | 'BAIXO', 'MEDIO', 'ALTO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
 | CATEGORIAS | 'EXPORTACAO', 'INCENTIVO', 'JUDICIAL', 'OPERACIONAL', 'SOCIETARIO', | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| REGIMES | 'MEI', 'SIMPLES', 'PRESUMIDO', 'REAL', 'ARBITRADO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| … +54 linhas — lista completa em `context.json` | | |
+| … +55 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3177,6 +3177,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **SaldoPorBancoCard({ contasBancariasFiltradas, saldoTotal, }: SaldoPorBancoCardProps)** — `src/components/dashboard/SaldoPorBancoCard.tsx`
   ```
   return ( <motion.div variants={itemVariants}> <Card className="h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]"> <CardHeader className="pb-4 p-6 sm:p-8 md:p-10"> <CardTitle className="text-lg sm:text-xl md:text-2xl font-black tracking-tighter flex items-center gap-4"> <div className="h-12 w-12 rounded-[1rem] bg-secondary/10 flex items-center justify-center shrink-0 shadow-2xl shadow-secondary/10"> <L …
+  ```
+- **kpisDoDashboard(metrics: MetricsParaExportacao, bloqueios?: BloqueiosParaExportacao)** — `src/components/dashboard/dashboard-executivo-export.ts`
+  ```
+  return [ { indicador: 'Saldo total em contas', valor: numero(metrics.saldoTotal), formato: 'moeda' }, { indicador: 'Receitas do mês', valor: numero(metrics.receitasMes), formato: 'moeda' }, { indicador: 'Despesas do mês', valor: numero(metrics.despesasMes), formato: 'moeda' }, { indicador: 'Total a receber', valor: numero(metrics.totalReceber), formato: 'moeda' }, { indicador: 'Total a pagar', valor: numero(metrics.totalPagar), formato: 'moeda' }, { indicador: 'Recebimentos vencidos', valor: num …
   ```
 - **aplicarSugestoes()** — `src/components/demonstrativos/ContasNaoClassificadasDialog.tsx`
   ```
@@ -6165,7 +6169,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7322 testes em 734 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7327 testes em 735 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6469,7 +6473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx` | 8 | ProjecaoReformaPersistencia · sem cenário salvo, avisa que não há nenhum · salva uma linha por ano com o mapeamento das colunas · lê apenas o lote mais recente … |
-| … +434 linhas — lista completa em `context.json` | | |
+| … +435 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

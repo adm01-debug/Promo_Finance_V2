@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `151aaac9ca5e6484129a2b5b305c3f1c3513897b` (2026-12-13T15:10:10Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d294c7a10f6fc4cb87dad67c4a422297c0e62b4d` (2026-12-13T16:26:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3166), SQL (1337), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3168), SQL (1337), Markdown (250), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5118 |
-| arquivos_codigo | 3310 |
-| linhas_codigo | 572327 |
+| arquivos_total | 5120 |
+| arquivos_codigo | 3312 |
+| linhas_codigo | 572479 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1244 |
 | cron_jobs | 40 |
-| testes | 953 |
+| testes | 954 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 250 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (865), src/pages (222), src/hooks (3)
 - hooks: src/hooks (306), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (642), outro (151), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (643), outro (151), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -88,7 +88,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 19 | 48 | 4 | 26 |
 | components/contas-receber | 0 | 0 | 40 | 47 | 4 | 31 |
-| components/dashboard | 0 | 0 | 27 | 98 | 9 | 45 |
+| components/dashboard | 0 | 0 | 28 | 98 | 9 | 45 |
 | components/demonstrativos | 0 | 0 | 9 | 27 | 1 | 17 |
 | components/empresas | 0 | 0 | 9 | 25 | 0 | 14 |
 | components/expert | 0 | 0 | 7 | 13 | 2 | 13 |
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `d294c7a` fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)
 - 2026-12-13 `151aaac` fix(a11y): associa rotulos aos controles em 5 formularios (#1013)
 - 2026-12-13 `ab2d323` chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)
 - 2026-12-13 `27e2f2e` docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `21c3433` fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)
 - 2026-12-12 `9ce9b96` fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)
 - 2026-12-12 `814c378` feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)
-- 2026-12-12 `022584e` ci: catraca de warning no lint, suite Vitest uma vez so e linter sem master/develop (#968)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
