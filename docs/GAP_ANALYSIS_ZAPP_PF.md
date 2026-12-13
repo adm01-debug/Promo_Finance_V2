@@ -28,20 +28,20 @@ Só no Zapp_Web_V2:
 
 | Diretorio | Classificação | Observação |
 | --- | --- | --- |
-| `mutation` | **falta** | `run-mapa.mjs` gera mapa de mutacao dos testes; útil para medir cobertura real |
-| `recuperacao-branches` | **falta** | rotina de resgate de trabalho em branches órfas, alinhada a regra de zero perda |
+| `mutation` | **falta** | `run-mapa.mjs` gera mapa de mutação dos testes; útil para medir cobertura real |
+| `recuperacao-branches` | **falta** | rotina de resgate de trabalho em branches órfãs, alinhada à regra de zero perda |
 | `db-audit` | **falta** | `supabase-usage-guard.mjs` + `check-migration-drift.mjs`; o PF cobre parte com `schema-drift.yml` e `supabase-linter.yml`, mas não o guard de uso de client |
 | `db-tests` | **falta** | testes de banco isolados |
 | `e2e-isolated` | **falta** | execução e2e com banco isolado; o PF tem specs mas sem harness próprio |
 | `eslint` | parcial | o PF roda eslint direto no `ci.yml` com catraca `lint:strict` |
 | `qa` | **falta** | checklists automatizados de QA |
 | `ui-audit` | parcial | o PF tem `scripts/a11y` |
-| `catalog` | não-aplica | valida plano de catalogo WhatsApp |
+| `catalog` | não-aplica | valida plano de catálogo WhatsApp |
 | `talkx` | não-aplica | domínio WhatsApp |
 | `team-chat` | não-aplica | domínio WhatsApp |
-| `tarefas` | não-aplica (verificar) | dependente de `check-promo-tarefas`, que ja existe no PF |
+| `tarefas` | não-aplica (verificar) | dependente de `check-promo-tarefas`, que já existe no PF |
 | `vercel` | parcial | PF usa Vercel apenas via secrets do workflow |
-| `docs`, `ia`, `lib` | não-aplica | útilitarios internos do Zapp |
+| `docs`, `ia`, `lib` | não-aplica | utilitários internos do Zapp |
 
 ## 2. Scripts npm ausentes no Promo_Finance_V2
 
@@ -52,13 +52,13 @@ Foram adicionados nesta rodada (todos com alvo já existente no repo):
 - `contexto:ia` -> `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
 - `contexto:ia:test` -> `node --test scripts/ai-context/gerar.unit.mjs`
 
-Continuam ausentes por dependerem de codigo que so existe no Zapp:
+Continuam ausentes por dependerem de código que só existe no Zapp:
 
 | Script npm | Alvo no Zapp | Motivo para não portar agora |
 | --- | --- | --- |
-| `db:guard` | `scripts/db-audit/*` | requer portar o diretorio inteiro |
+| `db:guard` | `scripts/db-audit/*` | requer portar o diretório inteiro |
 | `implicit-any-check` | `scripts/ci/implicit-any-ratchet.mjs` | PF usa `scripts/ci/typecheck-strict-baseline.sh` |
-| `mutation:mapa` | `scripts/mutation/run-mapa.mjs` | requer portar o diretorio |
+| `mutation:mapa` | `scripts/mutation/run-mapa.mjs` | requer portar o diretório |
 | `test:contracts` | `vitest.contracts.config.ts` | PF tem matriz de conformidade em `scripts/ci` |
 | `graph:setup` / `graph:update` | `graphify` CLI | PF usa `scripts/graphify` + `graphify.yml` |
 | `ci:local` / `ci:local:rapido` | `scripts/ci/ci-local.mjs` | conveniência local; não bloqueia CI |

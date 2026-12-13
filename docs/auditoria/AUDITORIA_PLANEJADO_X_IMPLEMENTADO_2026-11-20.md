@@ -3779,3 +3779,26 @@ Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achad
 1. Divergência na data do snapshot `contexto` usado como base: a reverificação cita "28/11 17:32 UTC" como commit mais recente, mas um `git fetch` já trouxe `20e87e84` de "29/11 18:18 UTC" — um dia depois. Antes de qualquer leitura de "o que está em produção hoje", é preciso fixar qual versão do snapshot é a oficial.
 2. "Cron succeeded" foi usado em alguns achados (12.2/12.6) como prova de que uma Edge Function está funcionando — mas isso só confirma o enfileiramento do `net.http_post`, não a resposta HTTP real. Para os 3 crons da lacuna 3 acima, essa leitura errada teria classificado erroneamente um gap como resolvido.
 3. `docs/ci/kpi.json`: `taxa_falha_7d` do `ci.yml` subiu de 6,1% (baseline) para 15,8% (HEAD), com `custo_semana_min` caindo de 28675,2 para 5681,6 (menos execuções, proporcionalmente mais falhas). Qualquer afirmação de "CI estável" em `prod-readiness.md`/`CHANGELOG.md` nesta janela deve ser confrontada com esse número — não investigado a fundo nesta rodada.
+
+## Rechecagem em produção — COV-001..004 (2026-12-19)
+
+O achado sistêmico dos COV-001..004 acima ("migration no ledger, objeto
+ausente no banco") foi **resolvido**. Consulta direta ao pooler de produção
+(projeto `bwwbeyolnnzppeuhgkcd`) confirmou, função por função:
+
+| Item | Objeto | Estado em produção |
+| --- | --- | --- |
+| COV-001 | `fn_revoke_orphan_saved_filter_subscriptions` + `can_access_saved_filter` | existem; triggers `trg_revoke_orphan_subs_saved_filters` em `saved_filters` e `trg_revoke_orphan_subs_user_empresas` em `user_empresas` |
+| COV-002 | `fn_audit_tributario` | existe; 22 tabelas com trigger `trg_audit_*`, incluindo as 4 previstas (`apuracoes_tributarias`, `regime_decision_cache`, `verificacoes_conformidade`, `relatorios_tributarios_agendados`) |
+| COV-003 | `validate_user_anomalia_preferences` | existe; trigger `trg_validate_user_anomalia_preferences` em `user_anomalia_preferences` |
+| COV-004 | `validate_saved_filter_subscription_rules` | existe; trigger `trg_validate_saved_filter_subscription_rules` em `saved_filter_subscriptions` |
+
+As migrations que fecharam o gap: `20261130040000_valida_preferencias_anomalia.sql`,
+`20261130041500_valida_saved_filter_subscription_rules.sql`,
+`20261130043000_revoga_assinaturas_filtro_orfas.sql`,
+`20261130044500_trilha_auditoria_tributaria.sql` e
+`20261209170000_fix_audit_tributario_cast.sql` (corrige o cast da trilha).
+
+**Pendência menor do mesmo bloco:** COV-005 (view `vw_notification_history_duplicates`
+removida de propósito) e COV-009 (mapa do repo desatualizado) seguem como
+divergência documental, sem efeito funcional.
