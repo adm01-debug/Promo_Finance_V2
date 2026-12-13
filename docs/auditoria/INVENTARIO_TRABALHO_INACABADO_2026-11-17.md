@@ -66,6 +66,36 @@ seja refeita.
 | 16  | resolvido           | `src/lib/conciliacao-page-helpers.ts:277` persiste com `confirmarConciliacao.mutateAsync` antes de marcar (`:288-310`) e o `catch` (`:311-345`) re-checa `conciliada` no banco antes de reverter.                                                                                  |
 | 17  | resolvido — PR #922 | `supabase/migrations/20261216100000_cron_slo_metrics_diario.sql` agenda `calcular-slo-metrics-diario` às 23:55 e `supabase/config.toml` passa a função para `verify_jwt = false`.                                                                                                  |
 
+### Conferência no banco de produção — 2026-12-13
+
+A reconferência acima foi feita lendo código; o item 12 ficou marcado como **NÃO VERIFICADO**
+porque o ambiente dela não alcançava o banco. Conferido agora contra o pooler
+`bwwbeyolnnzppeuhgkcd`:
+
+| O que | Consulta | Resultado |
+| --- | --- | --- |
+| `cnpja_check_rate_limit` (item 12) | `select proname from pg_proc where proname in (...)` | **existe** — junto de `avaliar_regras_duplicidade_pagar` e `registrar_recebimento_titulo` |
+| `calcular-slo-metrics-diario` (item 17) | `select jobname, schedule, active from cron.job` | **`55 23 * * *`, `active = t`** |
+| `enviar-relatorios-tributarios` (item 8) | idem | **`5 * * * *`, `active = t`** |
+
+Nenhum dos três está só no repositório: estão aplicados e ativos em produção.
+
+### Varredura de órfãos no banco — 2026-12-13
+
+Complemento à auditoria estrutural de 12/12 (que cobriu edges, telas, componentes e branches):
+contei os objetos de `public` e cruzei contra o repositório inteiro.
+
+- **293 tabelas** em `public`.
+- **269 funções** em `public` — **0 sem menção** em `src/`, `supabase/` ou `docs/`.
+- **235 funções que não são de trigger** (as demais 34 são `returns trigger`, chamadas pelo próprio
+  banco) — **todas 235 têm chamador** em `src/**` ou `supabase/functions/**`. Zero RPC órfã.
+- A única `returns trigger` sem gatilho anexado é `update_conta_status`; as outras 33 estão ligadas a
+  pelo menos um `pg_trigger`.
+
+Ou seja: não existe regra de negócio no banco que o código não chame, nem lógica de backend que só
+exista em produção sem migration. O que está vazio em produção é tabela de feature ainda não usada
+(1 empresa cadastrada, 20 títulos), não trabalho perdido.
+
 ## 1. Motor Anti-Duplicidade: regras salvas e versionadas que nenhum motor lê (e sem motor em produção)
 
 - **Gravidade:** alta · **Esforço estimado:** medio · **Frente:** config-ignorada
