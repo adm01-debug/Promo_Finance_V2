@@ -13,7 +13,12 @@ export interface ContaReceberFormValues {
   conta_bancaria_id?: string;
   vendedor_id?: string;
   tipo_cobranca?:
-    'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
+    | 'boleto'
+    | 'pix'
+    | 'cartao_credito'
+    | 'cartao_debito'
+    | 'transferencia'
+    | 'dinheiro';
   numero_documento?: string;
   codigo_barras?: string;
   chave_pix?: string;

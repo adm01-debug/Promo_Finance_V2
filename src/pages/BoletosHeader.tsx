@@ -29,7 +29,8 @@ interface BoletosHeaderProps {
       }[]
     | undefined;
   contasBancarias:
-    { banco: string; agencia: string; conta: string; empresa_id: string; id: string }[] | undefined;
+    | { banco: string; agencia: string; conta: string; empresa_id: string; id: string }[]
+    | undefined;
   createBoleto: import('@tanstack/react-query').UseMutateFunction<
     {
       agencia: string | null;
