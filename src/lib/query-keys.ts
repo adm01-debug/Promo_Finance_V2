@@ -35,6 +35,8 @@ export const queryKeys = {
     full: () => ['empresas', 'full'] as const,
     /** Cadastro de empresas (inclui inativas quando pedido). */
     gestao: (includeInactive?: boolean) => ['empresas', 'gestao', !!includeInactive] as const,
+    /** RBT12 mais recente por empresa, derivado de `regimes_simulados`. */
+    rbt12: () => ['empresas', 'rbt12'] as const,
   },
 
   centrosCusto: {

@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils';
 import { CategorizacaoIABadge } from './CategorizacaoIABadge';
 import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
+import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
 
 const tipoCobrancaOptions = [
   { value: 'boleto', label: 'Boleto', icon: Banknote },
@@ -46,6 +47,7 @@ interface Props {
     cnpj?: string | null;
     regime_tributario?: string | null;
     ativo?: boolean | null;
+    rbt12?: number | null;
   }>;
   centrosCusto: Array<{ id: string; codigo: string; nome: string }>;
   contasBancarias: Array<{ id: string; banco: string; agencia: string; conta: string }>;
@@ -59,9 +61,16 @@ export function ContaPagarFormFields({
   contasBancarias,
   categorias = [],
 }: Props) {
+  const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
   const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
-    () => empresasParaCandidatas(empresas),
-    [empresas]
+    () =>
+      empresasParaCandidatas(
+        empresas.map((empresa) => ({
+          ...empresa,
+          rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
+        }))
+      ),
+    [empresas, rbt12PorEmpresaMap]
   );
 
   const empresaIdAtual = form.watch('empresa_id');
