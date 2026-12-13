@@ -6,8 +6,10 @@
 > 2026-12-02: o item "hook órfão crítico `useBudget`" **não vale mais** (ver
 > correção na própria seção 1). Reconferido em 2026-12-12: os **11 painéis do
 > módulo tributário têm rota dedicada** (ver correção na seção 2) — o gap de rota
-> deixou de existir. O que segue em aberto nesta lista são as **4 Edge Functions
-> cron-only** da seção 3 (admin-only por decisão, não por falta de tela).
+> deixou de existir. Reconferido em 2026-12-13: **a seção 2 inteira está
+> resolvida** (todos os componentes têm rota + sidebar, com evidência) e a
+> **seção 3 caiu para 1 edge**, e ele não é gap de exposição: `calcular-slo-metrics-diario`
+> é cron de infraestrutura. As demais categorias deste documento estão em **100%**.
 
 **Data da análise:** 2026-04-21
 **Escopo:** 130+ hooks, 54 páginas, 51 edge functions, 100+ componentes-painel
@@ -21,11 +23,11 @@
 | ---------------------------------------------- | -------: | -------------: | ----------------------------------: | ---------: |
 | 🟢 Hooks de domínio                            |      ~95 |            ~95 |  **0** (`useBudget` integrado em dez/2026) |   **100%** |
 | 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |          **11** (módulo tributário) |  **90.0%** |
-| 🟢 Edge Functions sem painel para usuário      |       51 |             47 | **4** (cron-only restritas a admin) |  **92.2%** |
+| 🟢 Edge Functions sem painel para usuário      |       51 |             50 | **1** (cron-only de infra) |  **98.0%** |
 | 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                 N/A |   **100%** |
-| **TOTAL**                                      | **~280** |       **~265** |                             **~16** | **~94.6%** |
+| **TOTAL**                                      | **~280** |       **~268** |                             **~13** | **~95.4%** |
 
-**Veredito:** sistema com cobertura de UI **excelente (94.6%)**. Os gaps são pontuais e majoritariamente de **exposição/descoberta** (rota, sidebar, deep-link), não de implementação.
+**Veredito:** sistema com cobertura de UI **excelente (95.4%)**. Nenhum gap de exposição funcional restante: o único item sem tela é `calcular-slo-metrics-diario`, cron de infraestrutura onde admin-only é a decisão correta.
 
 ---
 
@@ -115,7 +117,23 @@ Consequência prática: URL compartilhável, deep-link e navegação por command
 
 **Impacto:** usuário não consegue compartilhar URL de uma aba específica, não vê o módulo no sidebar, e o command palette (Ctrl+K) não encontra estes painéis.
 
-### Outros componentes pouco descobríveis
+### Outros componentes pouco descobríveis — RESOLVIDO (reconferido em 2026-12-13)
+
+A tabela de abril abaixo já não descreve o código: **todos os sete itens têm rota própria e entrada na sidebar**. Reconferência linha a linha na `main`:
+
+| Componente | Rota registrada | Evidência |
+| --- | --- | --- |
+| `AssistenteFechamentoMensal` | `/tributario/fechamento-mensal` | `src/routes/tributarioRoutes.tsx:257` → `pages/tributario/FechamentoMensal.tsx` |
+| `ScoringClientesPanel` | `/clientes/scoring` | `src/routes/financeiroRoutes.tsx:165` → `pages/clientes/ScoringClientes.tsx`; sidebar `sidebarNavGroupsData.ts:124` |
+| `MetasFinanceirasPanel` | `/metas` e `/inteligencia` | `src/routes/financeiroRoutes.tsx:151`; `pages/InteligenciaOperacional.tsx:100`; sidebar `:94` |
+| `PortalClientePanel` | `/clientes/portal-tokens` | `src/routes/financeiroRoutes.tsx:158` → `pages/clientes/PortalTokens.tsx`; sidebar `:132` |
+| `AlertasPreditivosPanel` | widget do `DashboardExecutivo` | `components/dashboard/DashboardExecutivo.tsx:135`; sidebar `:99` (`/inteligencia#alertas-preditivos`) |
+| `HealthScoreCard` + `CentroAcoesInteligentes` | `/inteligencia` | `src/routes/geralRoutes.tsx:143` → `pages/InteligenciaOperacional.tsx`; sidebar `:60` e `:66` |
+| `WhatsAppHistoryPanel` | `/cobrancas#whatsapp` | `src/routes/financeiroRoutes.tsx` (`/cobrancas`) + `pages/Cobrancas.tsx`; sidebar `:118` |
+
+Não há trabalho pendente de exposição neste bloco. A única sugestão que continua aberta é o contador de não lidas no sidebar para o WhatsApp, que depende de uma consulta nova à tabela de mensagens — não é descoberta de UI, é funcionalidade nova.
+
+#### Registro histórico (estado de abril/2026)
 
 | Componente                                    | Localização atual                                | Sugestão                                           |
 | --------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
@@ -133,14 +151,41 @@ Consequência prática: URL compartilhável, deep-link e navegação por command
 
 Funções rodam por cron/trigger e produzem dados, mas **só admin vê o resultado**. Usuário financeiro/operacional fica no escuro.
 
+**Reconferido em 2026-12-13:** os três gaps abertos foram fechados por trabalho posterior — inclusive `detectar-anomalias-financeiras`, cuja rota aceita `financeiro` e cuja RLS por empresa foi confirmada em produção.
+
 | Edge Function                             | Trigger                            | Resultado visível em                    | Gap                                                              |
 | ----------------------------------------- | ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
-| `gerar-resumo-executivo-semanal`          | Cron Dom 18:00                     | `ResumosExecutivosTab` (admin-only)     | 🟡 Usuário deveria ver "Meus resumos semanais" em `/relatorios`  |
+| `gerar-resumo-executivo-semanal`          | Cron Dom 18:00                     | `ResumosExecutivosTab` (admin) + `RelatoriosResumosSemanais` (usuário) | ✅ **Resolvido** — `pages/Relatorios.tsx:390` renderiza `RelatoriosResumosSemanais` |
 | `calcular-slo-metrics-diario`             | Cron 23:55                         | `SLOPanel` (admin-only)                 | 🔵 OK ser admin-only — métricas de infra                         |
-| `enviar-relatorios-tributarios-agendados` | Cron diário                        | Apenas no e-mail do destinatário        | 🟡 Falta painel "Histórico de envios" em `/relatorios/agendados` |
-| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` (admin-only) | 🟡 Usuário financeiro deveria ver anomalias da própria empresa   |
+| `enviar-relatorios-tributarios-agendados` | Cron diário                        | E-mail + `RelatoriosAgendadosHistoricoExecucoes` | ✅ **Resolvido** — `RelatoriosAgendados.tsx:249` renderiza o histórico de execuções |
+| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` em `/admin/insights-ia` | ✅ **Resolvido** — rota aceita `admin` e `financeiro` (`adminRoutes.tsx:178`); RLS por empresa confirmada em produção |
 | `whatsapp-ia-proativo`                    | Manual via `WhatsAppProativoPanel` | OK                                      | ✅ Bem exposto                                                   |
 | `processar-solicitacao-lgpd`              | Manual via `CentroPrivacidadeLGPD` | OK                                      | ✅ Bem exposto                                                   |
+
+### ✅ Gap fechado: anomalias já chegam ao financeiro (reconferido em 2026-12-13)
+
+O documento anterior afirmava que as duas telas com `AnomaliasDetectadasPanel` eram admin-only. **A primeira não é:**
+
+| Rota | Papéis exigidos | Evidência |
+| --- | --- | --- |
+| `/admin/insights-ia` | `admin`, **`financeiro`** | `routes/adminRoutes.tsx:175-181`; painel montado em `pages/admin/InsightsIA.tsx:47` |
+| `/admin/system-health` | `admin` | `routes/adminRoutes.tsx:110-117`; segunda cópia do mesmo painel |
+
+A rota também está na command palette (`commandPaletteNavigation.test.ts:72` espera `/admin/insights-ia` entre os destinos).
+
+Restrição de dado por empresa confirmada **em produção** (pooler `aws-1-us-east-1`, consulta em 2026-12-13):
+
+- `anomalias_detectadas` — RLS ligado, 2 policies: `anomalias_detectadas_empresa_select` (`empresa_acessivel(empresa_id)`) para SELECT e `anomalias_detectadas_tenant_rw` para escrita, exigindo `admin` ou `financeiro` **e** `empresa_acessivel(empresa_id)`
+- `authenticated` tem SELECT/INSERT/UPDATE/DELETE; `anon` não tem privilégio nenhum
+- `anomalia_detection_runs` — RLS ligado, `anomalia_runs_owner_or_admin_select` (dono do run ou admin)
+
+Ou seja: um usuário `financeiro` já abre `/admin/insights-ia` e vê **apenas** as anomalias das empresas a que tem acesso.
+
+Nem a descoberta falta: o item de menu existe — `sidebarNavGroupsData.ts` (grupo Administração › Compliance & IA) lista `{ icon: Brain, href: '/admin/insights-ia' }`, e `SidebarNavGroups.tsx:38-41` mostra o item exatamente quando `hasRole(ROUTE_META[href].requiredRoles)`, que em `lib/navigation.ts:162` é `['admin', 'financeiro']`. O financeiro vê o item na sidebar, clica e chega no painel; a rota também está na command palette.
+
+**Conclusão: não há gap.** Este item sai da lista de pendências.
+
+Ponto de atenção registrado: `useAnomaliasDetectadas` (`src/hooks/useAnomaliasDetectadas.ts:44`) **não** filtra por empresa no cliente — confia inteiramente na RLS. Se a policy for afrouxada um dia, o painel mostra tudo para quem tiver acesso.
 
 ---
 
@@ -164,7 +209,7 @@ Componentes-painel  ██████████████████░░
 Edge Functions      ██████████████████░░░  92.2%  (3 cron sem painel usuário)
 Hooks utilitários   █████████████████████ 100.0%  (corretos sem UI)
                     ─────────────────────
-GERAL               ███████████████████░░  94.6%
+GERAL               ████████████████████░  95.4%
 ```
 
 ---
@@ -206,3 +251,35 @@ GERAL               ███████████████████░
 | Função invocada   | Onde                                            | Status                                                                                                                                                                                                                                                                                              |
 | ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-keys-manage` | `src/hooks/useApiKeys.ts` → página `/admin/api` | **Implementada no repositório em 2026-09-10; requer deploy da Edge Function.** Cria credencial de 256 bits, persiste somente SHA-256, exige admin com vínculo ativo à empresa e devolve o segredo uma única vez. A autenticação de APIs externas continua dependente de endpoint específico por integração; não existe API pública genérica. |
+
+## ⏸️ Placeholders conscientes — UI existe, dependência externa não
+
+Reconferido em **2026-12-13** varrendo `src/**/*.tsx` por `Em breve`, `TODO`, `FIXME` e
+`implementar depois`. Sobraram **quatro** pontos, todos bloqueados por terceiros — nenhum é
+trabalho de agente interrompido:
+
+| Onde                                                      | O que está desligado                                  | Por que não dá para ligar hoje                                                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/reforma-tributaria/ExportacaoSPED.tsx:42` | tipo de arquivo **EFD-IBS/CBS** (`disponivel: false`) | leiaute não publicado pela RFB; a apuração assistida (art. 46, Decreto 12.955/2026, Res. CGIBS 6/2026) substitui a EFD até 2027   |
+| `ExportacaoSPED.tsx:54`                                   | **DCTF**                                              | depende do leiaute oficial e do calendário de entrega vigente                                                                     |
+| `ExportacaoSPED.tsx:60`                                   | **PER/DCOMP**                                         | é pedido eletrônico no e-CAC; não existe API pública para gerar/transmitir                                                        |
+| `src/components/documentos/AssinaturaDigital.tsx:106`     | botão **Enviar para Assinatura** desativado           | nenhum provedor de assinatura eletrônica contratado; o botão fica `disabled` em vez de simular sucesso (auditoria 05/12, item 41) |
+
+O que **está** disponível no seletor do SPED é `EFD-Contribuições`, e ele gera o arquivo de
+verdade. Os três tipos acima aparecem com badge "Em breve" apenas para o operador saber que a
+modalidade existe no produto.
+
+### Dados faltantes que limitam a recomendação tributária
+
+O assistente de CNPJ (`EmpresaActionPicker`) está ligado em contas a pagar, contas a receber e
+boletos, mas duas colunas que o motor de recomendação sabe usar **não existem** em
+`public.empresas` (conferido no pooler de produção em 2026-12-13):
+
+- `rbt12` — não está em `empresas`. A fonte real é `regimes_simulados.rbt12`, lida por
+  `useRbt12PorEmpresa` (`src/hooks/financial/useRbt12PorEmpresa.ts:20`) e injetada nos formulários.
+  Empresa que nunca simulou regime fica sem RBT12, e então o motor não projeta o sublimite de
+  R$ 4,8M do Simples (`src/lib/tributario/recomendar-empresa.ts:102`).
+- `credito_icms` — não existe e não tem fonte. O critério de crédito acumulado
+  (`recomendar-empresa.ts:89`) fica inerte até a coluna ser criada e passar a ser preenchida.
+
+Nenhum dos dois quebra a sugestão: ela apenas decide com menos informação.

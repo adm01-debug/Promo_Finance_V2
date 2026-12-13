@@ -24,7 +24,10 @@ import { TabsContent } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
 import { useEstrategiasElisaoCatalogoAdmin } from '@/hooks/useEstrategiasElisaoCatalogoAdmin';
-import { resumirCatalogoElisao } from '@/hooks/useCatalogoEstrategiasElisao';
+import {
+  CODIGOS_AVALIADOS_PELO_MOTOR,
+  resumirCatalogoElisao,
+} from '@/hooks/useCatalogoEstrategiasElisao';
 import { CatalogoFiltros } from './CatalogoFiltros';
 import { EstrategiaDetalheDialog } from './EstrategiaDetalheDialog';
 import { EstrategiaFormDialog } from './EstrategiaFormDialog';
@@ -40,6 +43,9 @@ import { formatarEconomia, riscoBadgeClasse } from './catalogo-visual';
 /** `undefined` = diálogo fechado; `null` = criando; linha = editando. */
 type EmEdicao = EstrategiaRow | null | undefined;
 
+const avaliadaPeloMotor = (codigo: string): boolean =>
+  CODIGOS_AVALIADOS_PELO_MOTOR.includes(codigo);
+
 export function CatalogoEstrategiasTab() {
   const { isAdminGlobal } = useAuth();
   const { lista, criar, atualizar, alternarAtivo, excluir } = useEstrategiasElisaoCatalogoAdmin();
@@ -49,7 +55,13 @@ export function CatalogoEstrategiasTab() {
   const [aExcluir, setAExcluir] = useState<EstrategiaRow | null>(null);
 
   const todas = useMemo(() => lista.data ?? [], [lista.data]);
-  const visiveis = useMemo(() => filtrarEstrategias(todas, filtros), [todas, filtros]);
+  const visiveis = useMemo(() => {
+    const filtradas = filtrarEstrategias(todas, filtros);
+    if (filtros.cobertura === 'todas') return filtradas;
+    return filtradas.filter((e) =>
+      filtros.cobertura === 'motor' ? avaliadaPeloMotor(e.codigo) : !avaliadaPeloMotor(e.codigo)
+    );
+  }, [todas, filtros]);
   const cobertura = useMemo(() => resumirCatalogoElisao(todas), [todas]);
 
   const salvar = (payload: EstrategiaInsert) => {
@@ -133,6 +145,7 @@ export function CatalogoEstrategiasTab() {
                 <TableHead>Categoria</TableHead>
                 <TableHead>Risco</TableHead>
                 <TableHead className="text-right">Economia</TableHead>
+                <TableHead>Cobertura</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -150,6 +163,14 @@ export function CatalogoEstrategiasTab() {
                   </TableCell>
                   <TableCell className="text-right">
                     {formatarEconomia(e.economia_estimada_percentual)}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={avaliadaPeloMotor(e.codigo) ? 'default' : 'secondary'}
+                      className="text-[10px]"
+                    >
+                      {avaliadaPeloMotor(e.codigo) ? 'Avaliada automaticamente' : 'Análise manual'}
+                    </Badge>
                   </TableCell>
                   <TableCell>
                     <Badge variant={e.ativo ? 'default' : 'secondary'}>
