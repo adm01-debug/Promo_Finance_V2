@@ -203,9 +203,9 @@ export function SimuladorAntecipacao() {
                 className="w-full h-14 rounded-2xl border-line-2 bg-card/5 font-black uppercase tracking-widest text-xs hover:bg-card/10 transition-all gap-2"
               >
                 {recebivelSelecionados.length === recebiveis.length ? (
-                  <>Purge Selection ({recebiveis.length})</>
+                  <>Limpar Seleção ({recebiveis.length})</>
                 ) : (
-                  <>Engage All Assets ({recebiveis.length})</>
+                  <>Selecionar Todos os Recebíveis ({recebiveis.length})</>
                 )}
               </Button>
             </div>
@@ -258,14 +258,14 @@ export function SimuladorAntecipacao() {
                       className="flex-1 h-12 rounded-xl data-[state=active]:bg-card data-[state=active]:text-primary font-black text-xs gap-2 uppercase tracking-widest"
                     >
                       <Building2 className="h-4 w-4" />
-                      Institutional Matrix
+                      Matriz de Instituições
                     </TabsTrigger>
                     <TabsTrigger
                       value="personalizado"
                       className="flex-1 h-12 rounded-xl data-[state=active]:bg-card data-[state=active]:text-primary font-black text-xs gap-2 uppercase tracking-widest"
                     >
                       <Calculator className="h-4 w-4" />
-                      Neural Override
+                      Taxa Personalizada
                     </TabsTrigger>
                   </TabsList>
 
@@ -342,7 +342,7 @@ export function SimuladorAntecipacao() {
                         <div className="flex items-center justify-between">
                           <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                             <Percent className="h-4 w-4 text-primary" />
-                            Neural Override Fee
+                            Taxa Personalizada
                           </Label>
                           <span className="text-2xl font-black tracking-tighter text-primary">
                             {taxaPersonalizada.toFixed(2)}%
@@ -368,23 +368,23 @@ export function SimuladorAntecipacao() {
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
                           {
-                            label: 'Gross Exposure',
+                            label: 'Exposição Bruta',
                             value: formatCurrency(simulacaoPersonalizada.valorBruto),
                             color: 'text-foreground',
                           },
                           {
-                            label: 'Neural Deduction',
+                            label: 'Deságio Aplicado',
                             value: `-${formatCurrency(simulacaoPersonalizada.taxaTotal)}`,
                             color: 'text-destructive',
                           },
                           {
-                            label: 'Projected Liquidity',
+                            label: 'Liquidez Projetada',
                             value: formatCurrency(simulacaoPersonalizada.valorLiquido),
                             color: 'text-success',
                           },
                           {
-                            label: 'Average Horizon',
-                            value: `${simulacaoPersonalizada.diasMedio} Days`,
+                            label: 'Prazo Médio',
+                            value: `${simulacaoPersonalizada.diasMedio} dias`,
                             color: 'text-primary',
                           },
                         ].map((stat, i) => (
@@ -414,11 +414,9 @@ export function SimuladorAntecipacao() {
                             <CheckCircle2 className="h-5 w-5 text-success" />
                           </div>
                           <div>
-                            <p className="text-sm font-black tracking-tight">
-                              Strategy Efficiency Gain
-                            </p>
+                            <p className="text-sm font-black tracking-tight">Ganho de Eficiência</p>
                             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 italic">
-                              vs. Standard Debt Instruments
+                              vs. instrumentos de dívida padrão
                             </p>
                           </div>
                         </div>

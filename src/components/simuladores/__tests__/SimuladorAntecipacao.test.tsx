@@ -46,8 +46,8 @@ describe('SimuladorAntecipacao botoes', () => {
     const user = userEvent.setup();
     render(<SimuladorAntecipacao />);
 
-    await user.click(screen.getByRole('button', { name: /Engage All Assets/i }));
-    await user.click(screen.getByRole('tab', { name: /Neural Override/i }));
+    await user.click(screen.getByRole('button', { name: /Selecionar Todos os Receb/i }));
+    await user.click(screen.getByRole('tab', { name: /Taxa Personalizada/i }));
     await user.click(screen.getByRole('button', { name: /Exportar Relatório da Simulação/i }));
 
     expect(exportToPDF).toHaveBeenCalledTimes(1);
@@ -61,7 +61,7 @@ describe('SimuladorAntecipacao botoes', () => {
     const user = userEvent.setup();
     render(<SimuladorAntecipacao />);
 
-    await user.click(screen.getByRole('button', { name: /Engage All Assets/i }));
+    await user.click(screen.getByRole('button', { name: /Selecionar Todos os Receb/i }));
     await user.click(screen.getAllByText(/Banco Digital/i)[0]);
     await user.click(screen.getByRole('button', { name: /Gerar Proposta de Antecipação/i }));
 
