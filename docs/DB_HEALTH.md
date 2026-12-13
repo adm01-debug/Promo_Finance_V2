@@ -187,22 +187,51 @@ outra forma de auth no código. Esperar **0** aqui é alarme falso.
 A auditoria tem dois passos, e o resultado é uma lista de **candidatos à
 revisão**, não uma contagem de defeitos:
 
+O padrão do `grep` precisa cobrir **todos** os helpers de guard, não só os três
+originais: `exigirInternaOuUsuario` e `exigirInternaOuUsuarioComPapel` existem em
+`_shared/auth-guard.ts` e não casam com `exigirUsuario`. A versão curta dava 44
+"sem guard" (falso positivo em massa); a versão abaixo, medida em 2026-12-13, dá
+**27**.
+
 ```bash
-# Passo 1 — funções sem nenhuma autenticação no código:
-grep -rL 'exigirUsuario\|exigirPapel\|exigirChamadaInterna\|authorizeHmacOrSharedSecret\|auth\.getUser\|CRON_SECRET\|INTERNAL_' \
-  supabase/functions/*/index.ts
-# Medido em 2026-11-17: 40
+cd supabase/functions
+P='exigirUsuario|exigirPapel|exigirChamadaInterna|exigirInternaOuUsuario|exigirInternaOuUsuarioComPapel|authorizeHmacOrSharedSecret|auth\.getUser|CRON_SECRET|INTERNAL_|segredosIguais|x-mcp-secret|verifySignature|hmac'
+# Passo 1 — funções sem padrão de auth reconhecível (123 funções ao todo):
+grep -rLE "$P" */index.ts          # medido em 2026-12-13: 27
 
 # Passo 2 — cruzar com verify_jwt: a plataforma recusa a requisição antes do
 # código rodar quando verify_jwt está ligado, então só é candidato quem não tem
 # guard no código E tem verify_jwt = false no supabase/config.toml.
-# Medido em 2026-11-17: 21 candidatos
+# Medido em 2026-12-13: 15 candidatos
 ```
 
-Os 21 candidatos precisam de justificativa individual — vários são públicos de
-propósito (webhooks que validam a própria assinatura, endpoints de SSO que o IdP
-chama sem sessão, `get-vapid-key`, que devolve chave pública). O invariante útil
-não é "zero funções na lista": é "nenhum candidato sem justificativa escrita".
+Os 15 candidatos (sem guard + `verify_jwt = false`), todos justificados na revisão de 2026-12-13:
+
+| Função                                 | Por que está fora do padrão                                          |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| `bling-webhook`                        | `authenticateWebhook` de `_shared/webhook-auth.ts`                   |
+| `ci-security-gate-log`                 | `x-ci-gate-secret` + `timingSafeEqual`                               |
+| `scim-server`                          | Bearer token SCIM com `expires_at` (`index.ts:1088-1098`)            |
+| `sso-callback`, `sso-logout`           | validam o JWT do usuário recém-autenticado antes de agir             |
+| `sso-initiate`                         | discovery OIDC público, sem leitura nem escrita de dado de cliente   |
+| `cnpja-lookup`, `gerar-pdf-tributario` | conferem o JWT recebido antes de consultar/gerar                     |
+| `gerar-alertas-dispatcher`             | repassa o `Authorization` recebido; os destinos exigem auth própria  |
+| `enviar-bitrix24-tributario`           | integração desligada; responde `respostaIntegracaoDesativada`        |
+| `validar-token-contador`               | pública por desenho (valida JWT de contador com chave própria)       |
+| `validate-ip-geo`                      | pré-login, sem sessão por definição                                  |
+| `whatsapp-webhook`                     | HMAC/`x-webhook-token` via helper (comentário em `index.ts:132-134`) |
+| `eventos-inbox`                        | HMAC em `_shared/promo-tarefas/eventos.ts`                           |
+| `get-vapid-key`                        | devolve chave pública                                                |
+
+As demais 12 funções da lista de 27 têm `verify_jwt = true`, o que já barra a
+requisição na plataforma: `conciliacao-proxy`, `convidar-contador`,
+`get-mapbox-token`, `log-sped-bitrix24`, `nfe-vinculo-proxy`, `projecao-reforma`,
+`relatorio-diario-anomalias`, `sincronizar-anomalia-bitrix24`,
+`sso-generate-metadata`, `sso-test-login`, `sso-validate-config`,
+`whatsapp-ai-analyzer`.
+
+O invariante útil não é "zero funções na lista": é "nenhum candidato sem
+justificativa escrita".
 
 ---
 
@@ -219,6 +248,37 @@ Números medidos antes da execução do PLANO_50 (baseline ~2026-09-01).
 | Migrations aplicadas       | ~500           | schema_migrations                                 |
 | Cron jobs com falha/24h    | 1+ (Step 09)   | cron.job_run_details                              |
 | Edge Functions sem guard   | ~15            | auditoria manual                                  |
+
+---
+
+## Baseline medido — 2026-12-13 (produção `bwwbeyolnnzppeuhgkcd`)
+
+Medição real das 6 queries desta página, executadas via pooler (`aws-1-us-east-1:6543`).
+
+| #   | Métrica                    | Medido                               | Meta | Situação                                                                   |
+| --- | -------------------------- | ------------------------------------ | ---- | -------------------------------------------------------------------------- |
+| 1   | FK sem índice              | **1**                                | 0    | ⚠️ `notas_fiscais_ocr.conta_pagar_id → contas_pagar` (tabela com 3 linhas) |
+| 2   | Índices sem uso            | **833** (13 em tabelas >1000 linhas) | < 10 | ⚠️ Métrica mal calibrada — ver nota abaixo                                 |
+| 3   | Views sem security_invoker | **0**                                | 0    | ✅                                                                         |
+| 4   | Tabelas RLS sem policy     | **7**                                | 0    | ✅ Por design — tabelas internas do barramento, 0 referências no front     |
+| 5   | Migrations aplicadas       | **1244**                             | 573+ | ✅ (última: `20261219130000`)                                              |
+| 6   | Cron jobs com falha/24h    | **0**                                | 0    | ✅                                                                         |
+
+Contexto da medição: `pg_stat_database.stats_reset = nunca` (estatísticas acumuladas desde a criação do banco, não zeradas por restart), `public` com 293 tabelas.
+
+### Nota sobre a métrica 2 (índices sem uso)
+
+833 índices com `idx_scan = 0` **não é regressão**: o banco tem 293 tabelas, a maioria com dezenas de linhas, e índices de tabela pequena nunca são escolhidos pelo planner. Dos 833, apenas **13** estão em tabelas com mais de 1.000 linhas, e **nenhum deles é índice de domínio**:
+
+- `frontend_performance_logs_pkey`, `slow_query_alerts_pkey`, `query_telemetry_pkey` — PKs de tabelas de telemetria (mantidas por constraint, não por scan).
+- `refresh_tokens_*`, `sessions_*`, `mfa_amr_claims.amr_id_pk` — índices internos do GoTrue (auth), não gerenciados por este repositório.
+- `schema_migrations_idempotency_key_key` — unique de controle de migrations.
+
+Conclusão: a meta `< 10` é inalcançável e enganosa enquanto contar tabela pequena. Métrica substituta recomendada: **índices sem uso em tabelas com >1.000 linhas e fora do schema `auth`** → hoje **3** (as PKs de telemetria), todas legítimas.
+
+### Nota sobre a métrica 4 (RLS sem policy)
+
+As 7 tabelas são `evento_destinos`, `evento_inbox`, `evento_inbox_erros`, `evento_publicacao_falha`, `outbox`, `outbox_entregas` e `webhook_nonce`. RLS ligado **sem policy** = acesso negado para `anon` e `authenticated`, liberado apenas para `service_role` — exatamente o desenho esperado para o barramento de eventos e o registro de nonces de webhook. Verificado: `grep -rl "from('<tabela>')" src/` retorna **0 arquivos** para todas as 7, e `outbox`/`evento_inbox` estão vazias em produção. Não abrir policy nelas sem necessidade de leitura pelo browser.
 
 ---
 
