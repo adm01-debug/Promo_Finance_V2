@@ -1,22 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { QuickCreateModal } from '@/components/quick-create/QuickCreateModal';
+import { useQuickCreate } from '@/components/quick-create/QuickCreateModal.hooks';
 
 interface QuickCreateButtonProps {
   collapsed: boolean;
 }
 
 export function QuickCreateButton({ collapsed }: QuickCreateButtonProps) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useQuickCreate();
 
   useEffect(() => {
     const handleQuickCreate = () => setOpen(true);
     window.addEventListener('quick-create-open', handleQuickCreate);
     return () => window.removeEventListener('quick-create-open', handleQuickCreate);
-  }, []);
+  }, [setOpen]);
 
   const button = (
     <motion.button
