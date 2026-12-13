@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { parseCurrencyInput } from '@/lib/formatters';
 import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
+import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
 
 interface NovoBoletoFormProps {
   onClose: () => void;
@@ -28,6 +29,7 @@ interface NovoBoletoFormProps {
         nome_fantasia?: string | null;
         regime_tributario?: string | null;
         ativo?: boolean | null;
+        rbt12?: number | null;
       }>
     | undefined;
   contasBancarias:
@@ -56,9 +58,16 @@ export function NovoBoletoForm({
     conta_pagar_id: '',
   });
 
+  const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
   const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
-    () => empresasParaCandidatas(empresas ?? []),
-    [empresas]
+    () =>
+      empresasParaCandidatas(
+        (empresas ?? []).map((empresa) => ({
+          ...empresa,
+          rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
+        }))
+      ),
+    [empresas, rbt12PorEmpresaMap]
   );
 
   const searchParams = new URLSearchParams(window.location.search);

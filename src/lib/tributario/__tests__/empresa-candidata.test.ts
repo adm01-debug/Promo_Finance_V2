@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AVISO_REGIME_AUSENTE,
   empresasParaCandidatas,
+  rbt12Valido,
   regimeTributarioValido,
 } from '../empresa-candidata';
 
@@ -17,6 +18,25 @@ describe('regimeTributarioValido', () => {
     expect(regimeTributarioValido(undefined)).toBeNull();
     expect(regimeTributarioValido('')).toBeNull();
     expect(regimeTributarioValido('Lucro Real')).toBeNull();
+  });
+});
+
+describe('rbt12Valido', () => {
+  it('repassa receita positiva e finita', () => {
+    expect(rbt12Valido(1_200_000)).toBe(1_200_000);
+    expect(rbt12Valido(0.01)).toBe(0.01);
+  });
+
+  it('trata zero como ausente: a coluna é NOT NULL DEFAULT 0', () => {
+    expect(rbt12Valido(0)).toBeUndefined();
+  });
+
+  it('rejeita nulo, negativo, infinito e NaN', () => {
+    expect(rbt12Valido(null)).toBeUndefined();
+    expect(rbt12Valido(undefined)).toBeUndefined();
+    expect(rbt12Valido(-500)).toBeUndefined();
+    expect(rbt12Valido(Number.POSITIVE_INFINITY)).toBeUndefined();
+    expect(rbt12Valido(Number.NaN)).toBeUndefined();
   });
 });
 
@@ -70,6 +90,21 @@ describe('empresasParaCandidatas', () => {
     }));
 
     expect(empresasParaCandidatas(entradas).candidatas).toHaveLength(5);
+  });
+
+  it('repassa rbt12 informado e omite o zero da coluna DEFAULT 0', () => {
+    const { candidatas } = empresasParaCandidatas([
+      {
+        id: 'e5',
+        razao_social: 'Com RBT12',
+        regime_tributario: 'simples_nacional',
+        rbt12: 900_000,
+      },
+      { id: 'e6', razao_social: 'Sem RBT12', regime_tributario: 'simples_nacional', rbt12: 0 },
+    ]);
+
+    expect(candidatas[0].rbt12).toBe(900_000);
+    expect(candidatas[1].rbt12).toBeUndefined();
   });
 
   it('lista vazia devolve candidatas vazias e nenhum aviso', () => {

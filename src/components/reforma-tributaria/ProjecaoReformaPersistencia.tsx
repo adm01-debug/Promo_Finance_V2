@@ -34,6 +34,10 @@ export function ProjecaoReformaPersistencia({
   const { currentEmpresaId } = useAuth();
   const { data: salva, isLoading, error } = useProjecaoReformaSalva(currentEmpresaId || undefined);
   const salvar = useSalvarProjecaoReforma();
+  // O resultado do hook chega pelo cache do React Query: qualquer valor fora do
+  // formato esperado (ex.: lista crua do banco) cai no estado vazio em vez de
+  // derrubar a página inteira com `salva.linhas` indefinido.
+  const linhas = Array.isArray(salva?.linhas) ? salva.linhas : [];
 
   return (
     <Card>
@@ -51,7 +55,9 @@ export function ProjecaoReformaPersistencia({
         {!currentEmpresaId ? (
           <Alert variant="error">
             <AlertCircle className="h-4 w-4" />
-            <AlertDescription>Selecione uma empresa para salvar a projeção.</AlertDescription>
+            <AlertDescription>
+              Escolha uma empresa no seletor superior para salvar a projeção.
+            </AlertDescription>
           </Alert>
         ) : isLoading ? (
           <div className="space-y-2" data-testid="cenario-salvo-carregando">
@@ -66,17 +72,17 @@ export function ProjecaoReformaPersistencia({
               {error instanceof Error ? `: ${error.message}` : '.'}
             </AlertDescription>
           </Alert>
-        ) : salva ? (
+        ) : salva && linhas.length > 0 ? (
           <div className="space-y-1 text-sm">
             <p>
               Último salvamento:{' '}
               <span className="font-medium">{new Date(salva.salvoEm).toLocaleString('pt-BR')}</span>{' '}
-              · {salva.linhas.length} anos
+              · {linhas.length} anos
             </p>
             <p className="text-muted-foreground">
               Carga atual {salva.cargaAtual?.toFixed(2) ?? '—'}% · carga em{' '}
-              {salva.linhas[salva.linhas.length - 1]?.ano ?? '—'}{' '}
-              {salva.cargaProjetadaIva?.toFixed(2) ?? '—'}% · impacto{' '}
+              {linhas[linhas.length - 1]?.ano ?? '—'} {salva.cargaProjetadaIva?.toFixed(2) ?? '—'}%
+              · impacto{' '}
               {salva.impactoPercentual != null
                 ? `${salva.impactoPercentual > 0 ? '+' : ''}${salva.impactoPercentual.toFixed(2)} p.p.`
                 : '—'}

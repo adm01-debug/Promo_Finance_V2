@@ -38,12 +38,19 @@ describe('cópia vendor do despachante de eventos', () => {
 
   it('autentica pelo x-cron-secret do kit, montando o handler do despachante', () => {
     expect(FONTE).toMatch(/criarHandlerDespachante\s*\(/);
-    expect(FONTE).toMatch(/segredoCron:\s*Deno\.env\.get\('PROMO_EVENTOS_CRON_SECRET'\)/);
+    // #970: o segredo pode vir de `resolverSegredoCron` (env primeiro, banco
+    // depois); o que o contrato exige é que a fonte primária continue sendo a
+    // env e que a resolução seja a última coisa antes do handler.
+    expect(FONTE).toMatch(
+      /segredoCron:\s*(?:await\s+)?(?:\w+\(\s*)?Deno\.env\.get\('PROMO_EVENTOS_CRON_SECRET'\)/
+    );
   });
 
   it('usa a fila do banco pelas RPCs do kit, não SQL solto', () => {
     expect(FONTE).toMatch(/criarFilaSupabase\s*\(/);
-    expect(FONTE).not.toMatch(/\.from\(/);
+    // A fila continua só por RPC. Única exceção reconhecida: `integration_secrets`,
+    // que #970 usa para o fallback do segredo do cron — mesma fonte que o cron lê.
+    expect(FONTE).not.toMatch(/\.from\((?!'integration_secrets')/);
   });
 
   it('config.toml registra a função com verify_jwt=false e a justificativa do cron', () => {

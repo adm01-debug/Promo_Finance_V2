@@ -292,22 +292,24 @@ export function auditar(vars: Var[], estado: Estado): { linhas: string[]; failur
   // (`/v1/projects/{ref}/secrets`); `vault.secrets` guarda apenas 9 nomes usados
   // por funções SQL. Checar só o vault acusava 23 vars cadastradas como [MISSING].
   const edgeSecrets = estado.supabaseEdgeSecrets;
-  // Só é ilegível quando NENHUM dos dois respondeu: um destino de pé já responde
-  // "a var existe?". `undefined` = endpoint não consultado, então vale o vault.
+  // A presença é a UNIÃO dos dois cofres, então a união só é confiável se os dois
+  // tiverem respondido: falha em qualquer um dos consultados deixa a presença
+  // indeterminada (`leitura falhada ≠ destino vazio`, cabeçalho deste arquivo).
+  // `undefined` = endpoint não consultado, e aí vale só o vault, como antes.
   const erroSupabase =
-    vault.erro === null
-      ? null
-      : edgeSecrets === undefined
+    vault.erro && edgeSecrets?.erro
+      ? `vault ${vault.erro}; secrets ${edgeSecrets.erro}`
+      : vault.erro
         ? vault.erro
-        : edgeSecrets.erro === null
-          ? null
-          : `vault ${vault.erro}; secrets ${edgeSecrets.erro}`;
-  // PAT sem privilégio (403) em TODO destino supabase é ambiente, não regressão.
-  // Um 403 só no vault, com Edge Function Secrets de pé, nem chega aqui.
+        : edgeSecrets?.erro
+          ? `secrets ${edgeSecrets.erro}`
+          : null;
+  // PAT sem privilégio (403) é ambiente, não regressão: vira [SKIP-VAULT], que não
+  // reprova. Qualquer outra falha (401, 500, rede) segue reprovando como [READ-FAIL].
   const supabase403 =
     erroSupabase !== null &&
-    vault.erro?.includes('403') === true &&
-    (edgeSecrets === undefined || edgeSecrets.erro?.includes('403') === true);
+    (vault.erro === null || vault.erro.includes('403')) &&
+    (edgeSecrets?.erro == null || edgeSecrets.erro.includes('403'));
 
   // Classe 0: destino que não respondeu. Sem isto a falha de leitura (token expirado,
   // API fora) virava "destino vazio" e TODA var dele saía como [MISSING].

@@ -25,6 +25,7 @@ interface BoletosHeaderProps {
         nome_fantasia?: string | null;
         regime_tributario?: string | null;
         ativo?: boolean | null;
+        rbt12?: number | null;
       }[]
     | undefined;
   contasBancarias:

@@ -248,13 +248,28 @@ test('auditar: var de edge cadastrada em Edge Function Secrets conta como presen
   assert.deepEqual(r.linhas, []);
 });
 
-test('auditar: supabase só é [READ-FAIL] quando vault e Edge Function Secrets falham', opcoes, () => {
-  const soUmCaiu = mod.auditar(VARS, estado({
-    supabaseVault: leitura(new Set(), 'HTTP 403'),
-    supabaseEdgeSecrets: leitura(new Set(['ASAAS_API_KEY'])),
+test('auditar: falha de leitura em QUALQUER cofre supabase não vira [MISSING] falso', opcoes, () => {
+  // O furo: com o vault de pé e o /secrets caído, a presença passava a ser
+  // decidida só pelo vault e as 51 vars de edge saíam como [MISSING] falso.
+  const muitas = Array.from({ length: 30 }, (_, i) => ({ name: `EDGE_${i}`, scope: 'edge', required: true, dest: 'supabase_vault' }));
+  const soSecretsCaiu = mod.auditar(muitas, estado({
+    supabaseVault: leitura(new Set(['anon_key'])),
+    supabaseEdgeSecrets: leitura(new Set(), 'HTTP 500'),
   }));
-  assert.equal(soUmCaiu.failures, 0, 'um destino de pé já responde se a var existe');
-  assert.deepEqual(soUmCaiu.linhas, []);
+  assert.equal(soSecretsCaiu.failures, 1, 'antes: 30 [MISSING] para um /secrets fora do ar');
+  assert.deepEqual(soSecretsCaiu.linhas.filter((l) => !l.includes('[ORPHAN-')), [
+    '  ❌ [READ-FAIL] supabase_vault: leitura do destino falhou (secrets HTTP 500)',
+  ]);
+
+  // 403 em qualquer um dos cofres é PAT sem privilégio: [SKIP-VAULT], sem reprovar.
+  const soSecrets403 = mod.auditar(VARS, estado({
+    supabaseVault: leitura(new Set()),
+    supabaseEdgeSecrets: leitura(new Set(), 'HTTP 403'),
+  }));
+  assert.equal(soSecrets403.failures, 0);
+  assert.deepEqual(soSecrets403.linhas, [
+    '  ⚠️  [SKIP-VAULT] supabase_vault sem verificação (secrets HTTP 403)',
+  ]);
 
   const ambosCairam = mod.auditar(VARS, estado({
     supabaseVault: leitura(new Set(), 'HTTP 500'),
@@ -265,7 +280,6 @@ test('auditar: supabase só é [READ-FAIL] quando vault e Edge Function Secrets 
     '  ❌ [READ-FAIL] supabase_vault: leitura do destino falhou (vault HTTP 500; secrets HTTP 401)',
   ]);
 
-  // 403 nos dois é PAT sem privilégio: segue [SKIP-VAULT], sem reprovar.
   const ambos403 = mod.auditar(VARS, estado({
     supabaseVault: leitura(new Set(), 'HTTP 403'),
     supabaseEdgeSecrets: leitura(new Set(), 'HTTP 403'),

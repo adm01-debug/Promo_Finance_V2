@@ -20,6 +20,8 @@ export interface EmpresaCadastrada {
   cnpj?: string | null;
   regime_tributario?: string | null;
   ativo?: boolean | null;
+  /** Receita bruta dos últimos 12 meses (coluna `empresas.rbt12`). */
+  rbt12?: number | null;
 }
 
 export interface CandidatasDoFormulario {
@@ -34,6 +36,20 @@ export function regimeTributarioValido(valor: string | null | undefined): Regime
   return REGIMES.includes(valor as RegimeTributario) ? (valor as RegimeTributario) : null;
 }
 
+/**
+ * `empresas.rbt12` é `numeric NOT NULL DEFAULT 0`: zero é "nunca informado",
+ * não "receita zero". Repassar 0 faria o motor projetar o sublimite do Simples
+ * (`recomendar-empresa.ts:102`) como se a empresa não tivesse faturamento.
+ *
+ * `credito_icms` não existe em `public.empresas` — nenhum consumidor preenche
+ * `EmpresaCandidata.creditoIcms`, então o critério de crédito acumulado
+ * (`recomendar-empresa.ts:89`) fica inerte até a coluna ser criada.
+ */
+export function rbt12Valido(valor: number | null | undefined): number | undefined {
+  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor <= 0) return undefined;
+  return valor;
+}
+
 export function empresasParaCandidatas(
   empresas: readonly EmpresaCadastrada[]
 ): CandidatasDoFormulario {
@@ -46,6 +62,7 @@ export function empresasParaCandidatas(
       nome: empresa.nome_fantasia || empresa.razao_social,
       cnpj: empresa.cnpj ?? '',
       regime: regime ?? 'lucro_real',
+      rbt12: rbt12Valido(empresa.rbt12),
       ativa: empresa.ativo ?? true,
     };
   });
