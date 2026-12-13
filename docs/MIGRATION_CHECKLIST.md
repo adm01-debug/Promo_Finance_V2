@@ -4,6 +4,8 @@ Guia operacional passo a passo para replicar **schema + segurança + performance
 
 Última atualização: 2026-07-21
 
+> **Nota de 2026-12-13:** este checklist é um **procedimento reutilizável**, não um registro de trabalho pendente. A migração concreta que ele descrevia (origem `lszcmoymovkpckehlagr` → destino `bwwbeyolnnzppeuhgkcd`) **já foi concluída** e o projeto de origem está desligado — ver a nota no topo de [`migracao/PLANO-CORRECAO-60-ETAPAS.md`](migracao/PLANO-CORRECAO-60-ETAPAS.md). As caixas abaixo ficam desmarcadas de propósito: marcar "concluído" aqui daria a impressão falsa de que existe uma migração em andamento. Se um dia houver outra migração entre projetos, o texto serve como roteiro e as caixas passam a valer para ela.
+
 ---
 
 ## Escopo
