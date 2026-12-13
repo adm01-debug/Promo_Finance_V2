@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce681970d20930030ce6e004e14c10c3051be737",
+  "commit": "27e2f2eba9c890211c93e51e0fa151679cd21663",
   "branch": "main",
-  "data_commit": "2026-12-13T09:59:42Z",
+  "data_commit": "2026-12-13T11:43:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "27e2f2e",
+    "data": "2026-12-13",
+    "assunto": "docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)"
+   },
    {
     "sha": "ce68197",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "d8d4267",
     "data": "2026-12-12",
     "assunto": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300"
-   },
-   {
-    "sha": "34c14f0",
-    "data": "2026-12-12",
-    "assunto": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300"
    }
   ],
   "arquivos_mudados_7d": 1158,

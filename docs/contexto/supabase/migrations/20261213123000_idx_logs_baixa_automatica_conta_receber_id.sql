@@ -1,0 +1,33 @@
+-- ============================================================================
+-- Índice da FK logs_baixa_automatica.conta_receber_id
+-- ----------------------------------------------------------------------------
+-- Problema: o step "Gate — FK nova nasce com índice (replay)" reprova o replay
+-- das migrations com:
+--   rls.fk_sem_indice  1  0  fail  logs_baixa_automatica.conta_receber_id
+--
+-- A constraint `logs_baixa_automatica_conta_receber_id_fkey` é criada em
+-- supabase/migrations/20261209160000_a7_colunas_inexistentes.sql:210 e nenhuma
+-- migration cria índice na coluna: 20261209099000_indices_fk_replay.sql cobre
+-- 14 FKs e deixou esta de fora.
+--
+-- Medido em produção em 2026-12-06 (projeto bwwbeyolnnzppeuhgkcd):
+--   - a coluna conta_receber_id existe;
+--   - tem 0 índices (pg_index sobre a coluna);
+--   - a tabela não tem nenhuma constraint de FK (pg_constraint contype='f' → 0
+--     linhas), isto é, produção está atrás das migrations neste ponto.
+-- O índice é correto nos dois cenários: sem ele, cada verificação da FK e cada
+-- busca de log por título varre a tabela inteira.
+--
+-- CREATE INDEX simples, sem CONCURRENTLY: o gateway transacional do Supabase
+-- recusa CONCURRENTLY (AGENTS.md §4).
+-- IF NOT EXISTS: idempotente, sem efeito onde o índice já existir.
+--
+-- ATENÇÃO ao aplicar em produção: o Gate #26 compara
+-- scripts/integrity/baseline/schema-counts.json com a produção ao vivo. Hoje
+-- produção tem 768 índices e o baseline da `main` diz 766 (já divergente, vem
+-- de antes desta migration). Depois de aplicar este índice, produção fica com
+-- 769 e o baseline precisa ser regerado com scripts/integrity/dump-baseline.sh.
+-- ============================================================================
+
+CREATE INDEX IF NOT EXISTS idx_logs_baixa_automatica_conta_receber_id
+  ON public.logs_baixa_automatica (conta_receber_id)

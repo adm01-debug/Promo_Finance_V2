@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ce681970d20930030ce6e004e14c10c3051be737",
+  "sha": "27e2f2eba9c890211c93e51e0fa151679cd21663",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 11:44 UTC",
+  "generated_at": "2026-12-13 14:45 UTC",
   "files_total": 5152,
   "code_files": 4648,
   "code_lines": 663894
@@ -313500,10 +313500,19 @@
   }
  },
  "git": {
-  "sha": "ce681970d20930030ce6e004e14c10c3051be737",
+  "sha": "27e2f2eba9c890211c93e51e0fa151679cd21663",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "27e2f2e",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)",
+    "files": [
+     "docs/FUNCIONALIDADES_SEM_UI.md"
+    ]
+   },
    {
     "sha": "ce68197",
     "date": "2026-12-13",
@@ -313810,15 +313819,6 @@
      "supabase/functions/_shared/previsao-carga_test.ts",
      "supabase/functions/prever-carga-tributaria/index.ts"
     ]
-   },
-   {
-    "sha": "2a37c79",
-    "date": "2026-12-12",
-    "author": "Claude",
-    "subject": "docs(tributario): dados que faltam na recomendacao de CNPJ (rbt12, credito ICMS, margem)",
-    "files": [
-     "docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md"
-    ]
    }
   ],
   "hot_files": [
@@ -313845,6 +313845,10 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "docs/FUNCIONALIDADES_SEM_UI.md",
+    1
    ],
    [
     "src/components/reforma-tributaria/OperacoesLista.tsx",
@@ -313896,10 +313900,6 @@
    ],
    [
     ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "scripts/generate-env-manifest.mjs",
     1
    ]
   ]
