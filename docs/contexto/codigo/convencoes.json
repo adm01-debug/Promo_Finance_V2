@@ -1,0 +1,87 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (131)"
+  ],
+  "componentes": [
+   "src/components (865)",
+   "src/pages (222)",
+   "src/hooks (3)"
+  ],
+  "hooks": [
+   "src/hooks (306)",
+   "src/components (28)",
+   "src/pages (6)"
+  ],
+  "servicos_logica": [
+   "src/lib (333)",
+   "scripts/graphify (7)",
+   "src/integrations (3)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (641)",
+   "outro (151)",
+   "co-localizado (*.test) (105)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/integrity (23)",
+   "scripts/security (21)",
+   "scripts/ci (19)"
+  ],
+  "docs": [
+   "docs (59)",
+   "(raiz) (19)",
+   ".github (2)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (91%)",
+  "hooks": "use + PascalCase",
+  "servicos": "kebab-case (51%)",
+  "edge_functions": "kebab-case (99%)",
+  "tabelas": "snake_case (80%)"
+ },
+ "barrels_index": 42,
+ "extensao_componentes": [
+  ".tsx (1094)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/",
+   "~/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits (observado)",
+  "exemplos": [
+   "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)",
+   "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)",
+   "fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#986)",
+   "fix(ci): audit-env aceita var de edge cadastrada em Edge Function Secrets (#973)",
+   "chore(docs): estado real do CI e das edge functions [auto] (#976)"
+  ]
+ },
+ "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+ "codeowners": ".github/CODEOWNERS",
+ "contributing": "CONTRIBUTING.md",
+ "instrucoes_agentes": [
+  ".claude/CLAUDE.md",
+  ".github/copilot-instructions.md",
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": null,
+  "tsconfigs": [
+   "tsconfig.e2e.json",
+   "tsconfig.json",
+   "tsconfig.node.json",
+   "tsconfig.test.json"
+  ]
+ }
+}

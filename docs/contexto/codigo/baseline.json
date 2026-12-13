@@ -1,0 +1,1241 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "git": {
+  "commit": "53929c2b49b0bee3f7392231372c3c2499535d6e",
+  "branch": "main",
+  "data_commit": "2026-12-13T05:12:59-03:00",
+  "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
+  "ultimos_commits": [
+   {
+    "sha": "53929c2",
+    "data": "2026-12-13",
+    "assunto": "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)"
+   },
+   {
+    "sha": "ba5623c",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)"
+   },
+   {
+    "sha": "970da8d",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#9"
+   },
+   {
+    "sha": "7157ded",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): audit-env aceita var de edge cadastrada em Edge Function Secrets (#973)"
+   },
+   {
+    "sha": "b3f725e",
+    "data": "2026-12-12",
+    "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#976)"
+   },
+   {
+    "sha": "9464b15",
+    "data": "2026-12-12",
+    "assunto": "feat(tributario): liga salvamento de cenário na Projeção da Reforma (#975)"
+   },
+   {
+    "sha": "7655ee0",
+    "data": "2026-12-12",
+    "assunto": "fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)"
+   },
+   {
+    "sha": "21c3433",
+    "data": "2026-12-12",
+    "assunto": "fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)"
+   },
+   {
+    "sha": "9ce9b96",
+    "data": "2026-12-12",
+    "assunto": "fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)"
+   },
+   {
+    "sha": "814c378",
+    "data": "2026-12-12",
+    "assunto": "feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)"
+   },
+   {
+    "sha": "022584e",
+    "data": "2026-12-12",
+    "assunto": "ci: catraca de warning no lint, suite Vitest uma vez so e linter sem master/develop (#968)"
+   },
+   {
+    "sha": "f988ec0",
+    "data": "2026-12-12",
+    "assunto": "ci(deno): integration-tests deixa de rodar com --no-check (#949)"
+   },
+   {
+    "sha": "305d797",
+    "data": "2026-12-12",
+    "assunto": "fix(eventos): alinha payload de pagamento.efetuado ao contrato v1 (#955)"
+   },
+   {
+    "sha": "1480bbd",
+    "data": "2026-12-12",
+    "assunto": "chore(integrity): baseline alinhado ao banco apos o lote de migrations (#967)"
+   },
+   {
+    "sha": "492a1b8",
+    "data": "2026-12-12",
+    "assunto": "fix(db): cron de seeds fiscais passa a chamar a recarga de verdade (#936)"
+   },
+   {
+    "sha": "5b5b729",
+    "data": "2026-12-12",
+    "assunto": "fix(alertas): janela de vencimento passa a respeitar a preferencia do usuario (#917)"
+   },
+   {
+    "sha": "0e312e1",
+    "data": "2026-12-12",
+    "assunto": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)"
+   },
+   {
+    "sha": "df3c976",
+    "data": "2026-12-12",
+    "assunto": "fix(db): policy de leitura dos alertas do vigia para admin (DDL, regra 8) (#910)"
+   },
+   {
+    "sha": "4ac5de3",
+    "data": "2026-12-12",
+    "assunto": "fix(db): resgata DDL de PRs fechadas sem merge (coluna servico e trigger de boleto) (#906)"
+   },
+   {
+    "sha": "25eb48b",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): integra 8 branches de outros agentes e publica levantamento estrutural/banco de 2026-12-12 (#965)"
+   },
+   {
+    "sha": "b8e5136",
+    "data": "2026-12-12",
+    "assunto": "fix(db): processar_fila_cobrancas volta a funcionar no schema vivo (scheduled_for) (#964)"
+   },
+   {
+    "sha": "279e025",
+    "data": "2026-12-12",
+    "assunto": "feat(eventos): Finance ganha o eventos_reenviar_janela que o Supply já tem (#909)"
+   },
+   {
+    "sha": "d8d4267",
+    "data": "2026-12-12",
+    "assunto": "Merge pull request #961 from adm01-debug/claude/feat-integracao-lote-33prs-261215-2300"
+   },
+   {
+    "sha": "34c14f0",
+    "data": "2026-12-12",
+    "assunto": "Merge branch 'main' into claude/feat-integracao-lote-33prs-261215-2300"
+   },
+   {
+    "sha": "6f8bdd3",
+    "data": "2026-12-12",
+    "assunto": "Merge pull request #962 from adm01-debug/claude/feat-assistente-cnpj-formularios-261212-0905"
+   }
+  ],
+  "arquivos_mudados_7d": 1156,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/lib/tributario",
+    "mudancas": 261
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 197
+   },
+   {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 185
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 177
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 166
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 164
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 152
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 138
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 125
+   },
+   {
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 112
+   },
+   {
+    "pasta": "src/components/contas-receber",
+    "mudancas": 96
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 76
+   },
+   {
+    "pasta": "src/components/conciliacao",
+    "mudancas": 65
+   },
+   {
+    "pasta": "src/components/nfe",
+    "mudancas": 61
+   },
+   {
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 56
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 25
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "env.manifest.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/security/test-privilege-baseline.sql",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/query-keys.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "mudancas": 6
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 309
+   },
+   {
+    "autor": "Claude",
+    "commits": 70
+   },
+   {
+    "autor": "Copilot",
+    "commits": 65
+   },
+   {
+    "autor": "Copilot App",
+    "commits": 6
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 4
+   },
+   {
+    "autor": "validacao",
+    "commits": 2
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 5117,
+  "arquivos_codigo": 3309,
+  "linhas_codigo": 572103,
+  "rotas": 134,
+  "rotas_http_backend": 25,
+  "vistas_por_id": 0,
+  "itens_menu": 31,
+  "modulos": 142,
+  "componentes": 1094,
+  "hooks": 344,
+  "edge_functions": 123,
+  "tabelas": 341,
+  "migrations": 1244,
+  "cron_jobs": 40,
+  "testes": 952,
+  "workflows": 20,
+  "scripts": 135,
+  "docs_md": 250
+ },
+ "por_pasta": {
+  "docs/auditoria-20260912": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "e2e/alertas-preditivos.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/aprovacoes.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/auth": {
+   "arquivos": 5,
+   "linhas": 507
+  },
+  "e2e/auth-visual.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 121
+  },
+  "e2e/calculadora-tributaria.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 30
+  },
+  "e2e/conciliacao.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 144
+  },
+  "e2e/contas-pagar.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 289
+  },
+  "e2e/dashboard.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "e2e/error-states.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 69
+  },
+  "e2e/financeiro": {
+   "arquivos": 2,
+   "linhas": 322
+  },
+  "e2e/fixtures": {
+   "arquivos": 4,
+   "linhas": 836
+  },
+  "e2e/fixtures.ts": {
+   "arquivos": 1,
+   "linhas": 349
+  },
+  "e2e/importacao-xml.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/lgpd-privacidade.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/navegacao-voltar.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "e2e/nfe-fluxo-falhas.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 146
+  },
+  "e2e/nfe-fluxo.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 155
+  },
+  "e2e/onboarding-tributario.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/proxies-sessao-expirada.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 173
+  },
+  "e2e/regua-cobranca.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "e2e/relatorios.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 314
+  },
+  "e2e/rt-ponta-a-ponta.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 57
+  },
+  "e2e/sefaz-observabilidade.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "e2e/sped-wizard.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/split-payment.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 23
+  },
+  "e2e/sre-command-center.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/system": {
+   "arquivos": 1,
+   "linhas": 27
+  },
+  "e2e/tributario-dashboard.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 8
+  },
+  "e2e/visual-theme-autenticado.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 133
+  },
+  "e2e/visual-theme.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 132
+  },
+  "eslint-rules/icon-button-needs-label.js": {
+   "arquivos": 1,
+   "linhas": 139
+  },
+  "eslint-rules/no-date-only-constructor.js": {
+   "arquivos": 1,
+   "linhas": 76
+  },
+  "eslint-rules/no-floating-supabase-write.js": {
+   "arquivos": 1,
+   "linhas": 156
+  },
+  "eslint-rules/no-literal-query-key.js": {
+   "arquivos": 1,
+   "linhas": 67
+  },
+  "eslint-rules/no-locale-sem-idioma.js": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "eslint-rules/no-raw-white-alpha.js": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "eslint-rules/no-unchecked-supabase-result.js": {
+   "arquivos": 1,
+   "linhas": 240
+  },
+  "eslint-rules/no-unescaped-postgrest-or.js": {
+   "arquivos": 1,
+   "linhas": 81
+  },
+  "eslint-rules/query-handles-error.js": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 354
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 162
+  },
+  "playwright.critical.config.ts": {
+   "arquivos": 1,
+   "linhas": 58
+  },
+  "playwright.destructive.config.ts": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "playwright.financeiro.config.ts": {
+   "arquivos": 1,
+   "linhas": 129
+  },
+  "postcss.config.js": {
+   "arquivos": 1,
+   "linhas": 6
+  },
+  "public/sw-push.js": {
+   "arquivos": 1,
+   "linhas": 47
+  },
+  "public/sw.js": {
+   "arquivos": 1,
+   "linhas": 253
+  },
+  "scripts/a11y": {
+   "arquivos": 2,
+   "linhas": 135
+  },
+  "scripts/admin": {
+   "arquivos": 3,
+   "linhas": 996
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1899
+  },
+  "scripts/auditoria-financeira": {
+   "arquivos": 4,
+   "linhas": 269
+  },
+  "scripts/automation.mjs": {
+   "arquivos": 1,
+   "linhas": 1198
+  },
+  "scripts/automation.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 916
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 88
+  },
+  "scripts/ci": {
+   "arquivos": 30,
+   "linhas": 8306
+  },
+  "scripts/data": {
+   "arquivos": 3,
+   "linhas": 1060
+  },
+  "scripts/edge-deploy": {
+   "arquivos": 16,
+   "linhas": 2980
+  },
+  "scripts/generate-design-audit.js": {
+   "arquivos": 1,
+   "linhas": 59
+  },
+  "scripts/generate-design-audit.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/generate-env-manifest.mjs": {
+   "arquivos": 1,
+   "linhas": 368
+  },
+  "scripts/generate-env-manifest.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 456
+  },
+  "scripts/generate-simulation-report.ts": {
+   "arquivos": 1,
+   "linhas": 77
+  },
+  "scripts/gerar-grafo-arquitetura.ts": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/graphify": {
+   "arquivos": 17,
+   "linhas": 3557
+  },
+  "scripts/graphify-local.mjs": {
+   "arquivos": 1,
+   "linhas": 1244
+  },
+  "scripts/graphify-local.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 968
+  },
+  "scripts/healthcheck": {
+   "arquivos": 3,
+   "linhas": 745
+  },
+  "scripts/integrity": {
+   "arquivos": 2,
+   "linhas": 877
+  },
+  "scripts/inventario": {
+   "arquivos": 6,
+   "linhas": 2523
+  },
+  "scripts/maintenance": {
+   "arquivos": 4,
+   "linhas": 3055
+  },
+  "scripts/mcp-phd-suite.mjs": {
+   "arquivos": 1,
+   "linhas": 1001
+  },
+  "scripts/mcp-phd-suite.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 289
+  },
+  "scripts/regras_negocio": {
+   "arquivos": 4,
+   "linhas": 4397
+  },
+  "scripts/rfb": {
+   "arquivos": 2,
+   "linhas": 391
+  },
+  "scripts/run-scenarios.ts": {
+   "arquivos": 1,
+   "linhas": 79
+  },
+  "scripts/scripts-ts.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 327
+  },
+  "scripts/security": {
+   "arquivos": 20,
+   "linhas": 6294
+  },
+  "scripts/simular-observabilidade-digest.ts": {
+   "arquivos": 1,
+   "linhas": 139
+  },
+  "scripts/simular-preferencias-digest.ts": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/simular-projecao-conformidade.ts": {
+   "arquivos": 1,
+   "linhas": 222
+  },
+  "scripts/stress-test.ts": {
+   "arquivos": 1,
+   "linhas": 112
+  },
+  "scripts/supabase_snapshot": {
+   "arquivos": 2,
+   "linhas": 3542
+  },
+  "scripts/test_check_external_secret_isolation.py": {
+   "arquivos": 1,
+   "linhas": 148
+  },
+  "scripts/test_migrate_cron_jobs.py": {
+   "arquivos": 1,
+   "linhas": 468
+  },
+  "scripts/test_migrate_functions.py": {
+   "arquivos": 1,
+   "linhas": 491
+  },
+  "scripts/test_staging_migrate.py": {
+   "arquivos": 1,
+   "linhas": 377
+  },
+  "scripts/test_validate_all.py": {
+   "arquivos": 1,
+   "linhas": 244
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 170
+  },
+  "src/__tests__": {
+   "arquivos": 3,
+   "linhas": 190
+  },
+  "src/components": {
+   "arquivos": 1238,
+   "linhas": 204128
+  },
+  "src/config": {
+   "arquivos": 3,
+   "linhas": 188
+  },
+  "src/contexts": {
+   "arquivos": 5,
+   "linhas": 712
+  },
+  "src/hooks": {
+   "arquivos": 470,
+   "linhas": 67954
+  },
+  "src/i18n.ts": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "src/integrations": {
+   "arquivos": 3,
+   "linhas": 22341
+  },
+  "src/lib": {
+   "arquivos": 592,
+   "linhas": 82781
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 68
+  },
+  "src/pages": {
+   "arquivos": 324,
+   "linhas": 53769
+  },
+  "src/routes": {
+   "arquivos": 19,
+   "linhas": 1697
+  },
+  "src/test": {
+   "arquivos": 28,
+   "linhas": 2742
+  },
+  "src/types": {
+   "arquivos": 17,
+   "linhas": 1096
+  },
+  "supabase/functions": {
+   "arquivos": 398,
+   "linhas": 75786
+  },
+  "supabase/tests": {
+   "arquivos": 2,
+   "linhas": 1249
+  },
+  "tailwind.config.ts": {
+   "arquivos": 1,
+   "linhas": 147
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 144
+  },
+  "vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 89
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "linhas": 22205
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linhas": 2389
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1925
+  },
+  {
+   "arquivo": "supabase/functions/asaas-proxy/index.ts",
+   "linhas": 1517
+  },
+  {
+   "arquivo": "supabase/functions/sso-callback/index.ts",
+   "linhas": 1251
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 1244
+  },
+  {
+   "arquivo": "supabase/functions/scim-server/index.ts",
+   "linhas": 1219
+  },
+  {
+   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+   "linhas": 1204
+  },
+  {
+   "arquivo": "scripts/automation.mjs",
+   "linhas": 1198
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+   "linhas": 1157
+  },
+  {
+   "arquivo": "supabase/functions/bling-proxy/index.ts",
+   "linhas": 1134
+  },
+  {
+   "arquivo": "supabase/functions/_shared/sql-write-guard.ts",
+   "linhas": 1063
+  },
+  {
+   "arquivo": "scripts/mcp-phd-suite.mjs",
+   "linhas": 1001
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 989
+  },
+  {
+   "arquivo": "supabase/functions/_shared/tributario-logic.ts",
+   "linhas": 960
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
+   "linhas": 902
+  },
+  {
+   "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+   "linhas": 843
+  },
+  {
+   "arquivo": "scripts/ci/github-settings-guard.mjs",
+   "linhas": 829
+  },
+  {
+   "arquivo": "scripts/maintenance/lib.mjs",
+   "linhas": 811
+  },
+  {
+   "arquivo": "scripts/maintenance/run.mjs",
+   "linhas": 802
+  },
+  {
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "linhas": 733
+  },
+  {
+   "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
+   "linhas": 690
+  },
+  {
+   "arquivo": "supabase/functions/credito-analise/index.ts",
+   "linhas": 686
+  },
+  {
+   "arquivo": "supabase/functions/gerar-alertas-tributarios/index.ts",
+   "linhas": 637
+  },
+  {
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "linhas": 619
+  }
+ ],
+ "qualidade": {
+  "any": 414,
+  "console_log": 250,
+  "ts_ignore": 2,
+  "eslint_disable": 1,
+  "todos": 11,
+  "arquivos_acima_500_linhas": 38
+ },
+ "todos": [
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 248,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 282,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "scripts/auditoria-financeira/inventario.mjs",
+   "linha": 43,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|em breve/,tipagem:/@ts-nocheck/,simulacao:/mock|simulad/i,limite:/\\.limit\\(/}))"
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+   "linha": 2,
+   "tipo": "TODO",
+   "texto": "caminho."
+  },
+  {
+   "arquivo": "src/hooks/__tests__/colunasReligadas.test.tsx",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "\"coluna não"
+  },
+  {
+   "arquivo": "src/hooks/useFluxoCaixa.ts",
+   "linha": 34,
+   "tipo": "TODO",
+   "texto": "o"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract_matrix_test.ts",
+   "linha": 117,
+   "tipo": "TODO",
+   "texto": "campo o schema rejeita com 422', async () => {"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/credito/regras.ts",
+   "linha": 104,
+   "tipo": "XXX",
+   "texto": ".XXX/XXXX-XX) — o cadastro de clientes grava assim. */"
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
+   "linha": 269,
+   "tipo": "TODO",
+   "texto": "acesso de usuário precisa do"
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linha": 650,
+   "tipo": "TODO",
+   "texto": "\", \"http\", \"import\")) and \"://\" not in c:"
+  },
+  {
+   "arquivo": "scripts/security/test_gates_shell.py",
+   "linha": 115,
+   "tipo": "TODO",
+   "texto": "validatePayload(S, b)\\n */\\nconst b = await req.json();\\n\","
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [
+   "Apuração IBS/CBS -> apuracao",
+   "Auditoria -> auditoria",
+   "Calculadora -> calculadora",
+   "Cashback -> cashback",
+   "Cenários -> simulador",
+   "Comparativo -> comparativo",
+   "Créditos -> creditos",
+   "Cronograma -> cronograma",
+   "Dashboard -> visao-geral",
+   "Fechamento Mensal -> fechamento-mensal",
+   "Importar XML -> importacao-xml",
+   "Incentivos Fiscais -> incentivos",
+   "IRPJ/CSLL -> irpj-csll",
+   "Métricas -> metricas",
+   "Obrigações -> obrigacoes",
+   "Operações -> operacoes",
+   "PER/DCOMP -> per-dcomp",
+   "Retenções -> retencoes",
+   "SPED -> exportacao",
+   "Split Payment -> split-payment"
+  ],
+  "edges_orfas": [
+   "calculo-iva",
+   "get-mapbox-token",
+   "n8n-dispatch",
+   "projecao-reforma",
+   "relatorio-diario-anomalias",
+   "simular-presumido",
+   "simular-real",
+   "simular-simples"
+  ],
+  "edges_chamadas_sem_pasta": [
+   "receive-credit-decision"
+  ],
+  "tabelas_sem_rls": [],
+  "tabelas_usadas_sem_definicao": [
+   "companies"
+  ],
+  "tabelas_com_drift_migration_vs_types": [
+   "acessos_suspeitos",
+   "acoes_recomendadas",
+   "alertas_preditivos",
+   "alertas_tributarios",
+   "allowed_countries",
+   "anexos_financeiros",
+   "anomalia_detection_runs",
+   "anomalia_toast_eventos",
+   "anomalias_detectadas",
+   "api_keys",
+   "aprovacao_comentarios",
+   "apuracoes_irpj_csll",
+   "asaas_audit_trail",
+   "asaas_config",
+   "asaas_customers",
+   "asaas_payments",
+   "asaas_reconciliation_suggestions",
+   "asaas_sync_queue",
+   "asaas_transfers",
+   "auditoria_financeira",
+   "auditoria_tributaria",
+   "benchmarks_setoriais",
+   "bitrix24_activities",
+   "bitrix24_stage_mappings",
+   "bitrix_field_mappings",
+   "bitrix_oauth_tokens",
+   "bitrix_sync_logs",
+   "bitrix_webhook_events",
+   "bling_sync_logs",
+   "bling_tokens",
+   "bling_webhook_events",
+   "blocked_ips",
+   "bloqueios_duplicidade",
+   "boletos",
+   "catalogos_tributarios_health_history",
+   "categorias",
+   "centros_custo",
+   "clientes",
+   "cnpja_cache",
+   "conciliacoes",
+   "conciliacoes_parciais",
+   "configuracoes_aprovacao",
+   "configuracoes_duplicidade",
+   "contas_bancarias",
+   "contas_pagar",
+   "contas_receber",
+   "contratos",
+   "convites_contador",
+   "creditos_tributarios",
+   "cron_job_logs",
+   "darfs",
+   "divergencias_conciliacao",
+   "edge_function_logs",
+   "elisao_alertas",
+   "elisao_creditos_auditoria",
+   "elisao_regras_creditos",
+   "elisao_simulacoes_regime",
+   "elisao_tarefas_acionaveis",
+   "email_verifications",
+   "empresas",
+   "eventos_contabilizacao_log",
+   "evidencias_pacotes",
+   "execucoes_cobranca",
+   "extrato_bancario",
+   "faturamento_mensal",
+   "fechamentos_tributarios",
+   "fila_cobrancas",
+   "fluxos_aprovacao_niveis",
+   "folha_pagamento",
+   "formas_pagamento",
+   "fornecedores",
+   "frontend_error_alert_state",
+   "frontend_error_logs_2026_05",
+   "frontend_error_logs_2026_06",
+   "frontend_error_logs_2026_07",
+   "frontend_error_logs_2026_08",
+   "frontend_error_logs_2026_09",
+   "frontend_error_logs_2026_10",
+   "frontend_error_logs_default",
+   "frontend_error_silence_digest_log",
+   "historico_analises_preditivas",
+   "historico_cobranca",
+   "historico_cobranca_whatsapp",
+   "historico_cobrancas_boletos",
+   "historico_score_saude",
+   "index_usage_snapshots",
+   "indices_uso_excecoes",
+   "kpis_operacionais",
+   "logs_baixa_automatica",
+   "logs_conciliacao_retroativa",
+   "metas_financeiras",
+   "mfa_sessions",
+   "movimentacoes",
+   "negativacoes",
+   "new_device_alerts",
+   "notas_fiscais",
+   "notas_fiscais_ocr",
+   "open_finance_consents",
+   "operacoes_icms",
+   "operacoes_tributaveis",
+   "oportunidades_elisao",
+   "organizacoes",
+   "overlay_rejeicoes_auditoria",
+   "pagamentos_recorrentes",
+   "parcelas_acordo",
+   "partidas_contabeis",
+   "password_reset_requests",
+   "pedidos_compra",
+   "permissions",
+   "planos_acao",
+   "portal_cliente_acessos",
+   "portal_cliente_tokens",
+   "prejuizos_fiscais",
+   "profiles",
+   "projecoes_reforma",
+   "protestos",
+   "rate_limit_logs",
+   "recomendacoes_metas_ia",
+   "regime_decision_cache",
+   "regimes_especiais_empresa",
+   "regimes_simulados",
+   "regras_conciliacao",
+   "regras_roteamento_financeiro",
+   "regua_cobranca",
+   "regua_cobranca_status",
+   "resumos_executivos_semanais",
+   "retencoes_fonte",
+   "saved_filter_subscriptions",
+   "scim_operations_log",
+   "scim_setup_checklist",
+   "security_alerts",
+   "simulacao_tributos_detalhados",
+   "simulacoes",
+   "slo_metrics_diarias",
+   "solicitacoes_aprovacao",
+   "sped_contabil_arquivos",
+   "sso_login_attempts",
+   "sso_role_mappings",
+   "sso_sandbox_runs",
+   "sso_user_groups",
+   "tax_audit_trail",
+   "templates_cobranca",
+   "transacoes_bancarias",
+   "transferencias",
+   "user_devices",
+   "user_onboarding_progress",
+   "user_preferences",
+   "user_roles",
+   "vendedores",
+   "verificacoes_conformidade",
+   "webauthn_challenges",
+   "webhooks_log",
+   "whatsapp_conversas"
+  ],
+  "rpcs_sem_definicao": [
+   "get_cron_run_history",
+   "pg_try_advisory_lock",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
+  ],
+  "componentes_orfaos": [
+   "src/components/contabilidade/sped-ecd-atoms.tsx",
+   "src/components/nfe/SefazStatusPanel.tsx",
+   "src/components/reforma-tributaria/KPIComparativo.tsx",
+   "src/components/ui/chart.tsx",
+   "src/components/ui/collapse.tsx",
+   "src/components/ui/context-menu.tsx",
+   "src/components/ui/data-grid.tsx",
+   "src/components/ui/data-table.tsx",
+   "src/components/ui/drawer.tsx",
+   "src/components/ui/dropdown.tsx",
+   "src/components/ui/file-upload.tsx",
+   "src/components/ui/hover-card.tsx",
+   "src/components/ui/modal.tsx",
+   "src/components/ui/navigation-menu.tsx",
+   "src/components/ui/pagination.tsx",
+   "src/components/ui/radio.tsx",
+   "src/components/ui/resizable-panels.tsx",
+   "src/components/ui/resizable.tsx",
+   "src/components/ui/search-input.tsx",
+   "src/components/ui/sidebar.tsx",
+   "src/components/ui/status-badge.tsx",
+   "src/components/ui/tree-view.tsx",
+   "src/components/ui/wizard.tsx",
+   "src/hooks/usePrefetchRoutes.tsx"
+  ],
+  "componentes_com_nome_duplicado": [
+   "Accordion",
+   "AccordionItem",
+   "Alertas",
+   "AnimatedCounter",
+   "BalancoView",
+   "BenchmarkingSetorial",
+   "CategorizacaoIABadge",
+   "ChartContainer",
+   "Column",
+   "ComparativoRegimes",
+   "ContasPagarFilters",
+   "EmptyState",
+   "FAQAccordion",
+   "FieldLabel",
+   "FiltersBar",
+   "InfoTooltip",
+   "InsightsIA",
+   "KpiCard",
+   "KpiChip",
+   "LoadingSkeleton",
+   "MemoriaTable",
+   "MetaField",
+   "NumberField",
+   "ObrigacoesAcessorias",
+   "QueueHistoryDialog",
+   "RadioGroup",
+   "SearchInput",
+   "Skeleton",
+   "SortDirection",
+   "StatCard",
+   "StatsCards",
+   "StatusBadge",
+   "Step",
+   "StepPills",
+   "TransferenciaDialog"
+  ],
+  "scripts_orfaos": [
+   "scripts/db/test-vw-fluxo-caixa.sql",
+   "scripts/integrity/17_drift_132_138_142.sql",
+   "scripts/integrity/17_drift_20260508200043.sql"
+  ],
+  "env_usadas_nao_declaradas": [
+   "DEV",
+   "MODE",
+   "NODE_ENV",
+   "SCENARIOS_COUNT",
+   "TZ",
+   "VITE_",
+   "VITE_QUALQUER"
+  ],
+  "ciclos_de_import": 7,
+  "possiveis_segredos_no_codigo": []
+ },
+ "erros_do_gerador": []
+}

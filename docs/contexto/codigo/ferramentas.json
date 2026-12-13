@@ -1,0 +1,2582 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "stack": {
+  "linguagens": [
+   "TypeScript (3165)",
+   "SQL (1337)",
+   "Markdown (250)",
+   "JSON (102)",
+   "JavaScript (101)",
+   "Python (46)",
+   "Shell (29)",
+   "YAML (26)"
+  ],
+  "linguagem_principal": "TypeScript",
+  "framework": "React",
+  "backend_http": [],
+  "bundler": "Vite",
+  "roteador": "react-router",
+  "banco": "Supabase",
+  "testes": [
+   "vitest",
+   "playwright"
+  ],
+  "ui": [
+   "tailwind",
+   "radix/shadcn"
+  ],
+  "estado": [
+   "react-query"
+  ],
+  "gerenciador_pacotes": "bun",
+  "node": ">=22.12.0",
+  "python": null,
+  "deploy": [
+   "vercel"
+  ],
+  "monorepo": null,
+  "pastas_fonte": [
+   "src"
+  ]
+ },
+ "workspaces": [],
+ "package": {
+  "nome": "promo-finance",
+  "versao": "2.0.0",
+  "scripts": {
+   "automation:check": "node scripts/automation.mjs check --ref HEAD",
+   "automation:doctor": "node scripts/automation.mjs doctor",
+   "automation:graph": "node scripts/automation.mjs graph",
+   "automation:heal": "node scripts/automation.mjs heal --ref origin/main",
+   "automation:install-hooks": "node scripts/automation.mjs install-hooks",
+   "automation:nightly": "node scripts/automation.mjs nightly --ref origin/main",
+   "automation:status": "node scripts/automation.mjs graph status",
+   "automation:test": "node scripts/automation.mjs test",
+   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+   "build": "vite build",
+   "build-storybook": "storybook build",
+   "build:dev": "vite build --mode development",
+   "build:types": "tsc && vite build",
+   "db:migrate": "supabase db push",
+   "db:reset": "supabase db reset",
+   "db:seed": "supabase db seed",
+   "dev": "vite",
+   "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"supabase/functions/**/*.ts\"",
+   "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"supabase/functions/**/*.ts\"",
+   "graphify:analyze": "python3 scripts/graphify/run.py analyze",
+   "graphify:benchmark": "python3 scripts/graphify/benchmark.py",
+   "graphify:code-references": "python3 scripts/graphify/code_references.py",
+   "graphify:edge-inventory": "python3 scripts/graphify/edge_inventory.py",
+   "graphify:inventory": "python3 scripts/graphify/run.py inventory",
+   "graphify:pilot": "python3 scripts/graphify/run.py pilot",
+   "graphify:quality": "python3 scripts/graphify/graph_quality.py",
+   "graphify:sql-inventory": "python3 scripts/graphify/sql_inventory.py",
+   "graphify:test": "python3 -m unittest discover -s scripts/graphify -p 'test_*.py' -v",
+   "lint": "cross-env ESLINT_USE_FLAT_CONFIG=true eslint . --report-unused-disable-directives",
+   "lint:fix": "cross-env ESLINT_USE_FLAT_CONFIG=true eslint . --fix",
+   "lint:strict": "cross-env ESLINT_USE_FLAT_CONFIG=true eslint . --report-unused-disable-directives --max-warnings 0",
+   "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
+   "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",
+   "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
+   "prepare": "husky",
+   "preview": "vite preview",
+   "scan:secrets": "gitleaks git --no-banner --redact --baseline-path .gitleaks-baseline.json",
+   "scan:secrets:tree": "gitleaks dir . --no-banner --redact --baseline-path .gitleaks-baseline.json",
+   "storybook": "storybook dev -p 6006",
+   "test": "vitest",
+   "test:changed": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitest run --changed origin/main --passWithNoTests",
+   "test:coverage": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitest run --coverage",
+   "test:e2e": "playwright test",
+   "test:e2e:report": "playwright show-report",
+   "test:e2e:ui": "playwright test --ui",
+   "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
+   "test:run": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitest run",
+   "test:ui": "vitest --ui",
+   "type-check": "tsc --noEmit",
+   "type-check:e2e": "tsc -p tsconfig.e2e.json",
+   "type-check:strict": "bash scripts/ci/typecheck-strict-baseline.sh",
+   "type-check:test": "tsc -p tsconfig.test.json"
+  },
+  "dependencias": 75,
+  "dev_dependencias": 39,
+  "principais": {
+   "@supabase/supabase-js": "^2.38.4",
+   "@tanstack/react-query": "^5.14.2",
+   "@tanstack/react-virtual": "^3.14.4",
+   "date-fns": "^4.4.0",
+   "framer-motion": "^15.0.1",
+   "i18next": "^27.1.1",
+   "i18next-browser-languagedetector": "^8.3.1",
+   "next-themes": "^0.4.6",
+   "react": "^19.3.1",
+   "react-day-picker": "^10.0.2",
+   "react-dom": "^19.3.1",
+   "react-hook-form": "^7.92.0",
+   "react-i18next": "^18.0.3",
+   "react-joyride": "^3.2.0",
+   "react-markdown": "^10.1.0",
+   "react-resizable-panels": "^4.7.1",
+   "react-router-dom": "^7.18.7",
+   "react-window": "^2.5.4",
+   "recharts": "^3.11.3",
+   "tailwindcss-animate": "^1.0.7",
+   "vitest-axe": "^0.1.0",
+   "zod": "^4.6.7"
+  },
+  "engines": {
+   "node": ">=22.12.0"
+  },
+  "packageManager": "bun@1.3.11"
+ },
+ "python": {
+  "dependencias": [
+   "psycopg"
+  ]
+ },
+ "configs": [
+  ".github/CODEOWNERS",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/dependabot.yml",
+  ".husky/pre-commit",
+  ".husky/pre-push",
+  ".prettierrc",
+  "ai-context.config.json",
+  "components.json",
+  "deno.json",
+  "eslint.config.js",
+  "package.json",
+  "playwright.config.ts",
+  "postcss.config.js",
+  "supabase/config.toml",
+  "tailwind.config.ts",
+  "tsconfig.e2e.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "tsconfig.test.json",
+  "vercel.json",
+  "vite.config.ts",
+  "vitest.config.ts"
+ ],
+ "workflows": [
+  {
+   "arquivo": ".github/workflows/actionlint.yml",
+   "nome": "Workflow Linter (actionlint + zizmor)",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "lint-workflows"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/auto-update-pr-branch.yml",
+   "nome": "Auto Update PR Branches",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch",
+    "workflow_run"
+   ],
+   "crons": [
+    "11,41 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "update-behind-branches"
+   ],
+   "permissoes": [],
+   "scripts_usados": [
+    "scripts/ci/fila-merge.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/automation-local.yml",
+   "nome": "Automação local",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "contracts"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/automation.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/ci.yml",
+   "nome": "CI Pipeline",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "secret-scan",
+    "quality-gate",
+    "e2e-critical",
+    "e2e-destructive",
+    "e2e-financeiro",
+    "e2e-quarantine",
+    "migrations-replay",
+    "post-merge-audit"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-external-secret-isolation.sh",
+    "scripts/ci/check-baseline-drift.sh",
+    "scripts/ci/check-chave-invalidada.mjs",
+    "scripts/ci/check-chave-invalidada.unit.mjs",
+    "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-colunas-select.mjs",
+    "scripts/ci/check-colunas-select.unit.mjs",
+    "scripts/ci/check-lockfile-privado.mjs",
+    "scripts/ci/check-papel-vocabulario.mjs",
+    "scripts/ci/check-papel-vocabulario.unit.mjs",
+    "scripts/ci/listar-specs-quarentena.ts",
+    "scripts/ci/require-env.sh",
+    "scripts/db/replay-migrations.sh",
+    "scripts/generate-env-manifest.mjs",
+    "scripts/integrity/02_rls.sql",
+    "scripts/integrity/07_exec_grants.sql",
+    "scripts/integrity/14_retencao.sql",
+    "scripts/integrity/16_isolamento_empresa.sql",
+    "scripts/integrity/17_fk_sem_indice.sql",
+    "scripts/integrity/17_tenant_empresa_id.sql",
+    "scripts/integrity/18_drift_indices.sql",
+    "scripts/security/export-function-privileges.sh",
+    "scripts/security/migration-ddl-silenciado.mjs",
+    "scripts/security/test-canonical-db-gates.test.mjs",
+    "scripts/security/test-functions-deploy-opcoes.mjs",
+    "scripts/security/test-functions-deploy.sh",
+    "scripts/security/test-index-drift.mjs",
+    "scripts/security/test-index-drift.test.mjs",
+    "scripts/security/test-lint-function-repairs.mjs",
+    "scripts/security/test-migration-ddl-silenciado.test.mjs",
+    "scripts/security/test-migration-replay-safety.sh",
+    "scripts/security/test-observability-privileges.sql",
+    "scripts/security/test-rpc-runtime.ts",
+    "scripts/security/test-security-definer-invocation.sql",
+    "scripts/security/test-supabase-config.py",
+    "scripts/security/zod-coverage.sh"
+   ],
+   "npm_scripts": [
+    "build",
+    "lint:strict",
+    "test:coverage",
+    "test:run",
+    "type-check",
+    "type-check:e2e",
+    "type-check:strict",
+    "type-check:test"
+   ],
+   "secrets": [
+    "CI_GATE_LOG_SECRET",
+    "E2E_NONADMIN_EMAIL",
+    "E2E_NONADMIN_PASSWORD",
+    "E2E_USER_EMAIL",
+    "E2E_USER_PASSWORD",
+    "PROD_DB_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "github/codeql-action/upload-sarif"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/codeql.yml",
+   "nome": "CodeQL Analysis",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule"
+   ],
+   "crons": [
+    "17 3 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "analyze"
+   ],
+   "permissoes": [
+    "contents: read",
+    "security-events: write # publicar SARIF no Code Scanning",
+    "actions: read # obrigatório em repos privados para CodeQL completar"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "github/codeql-action/analyze",
+    "github/codeql-action/autobuild",
+    "github/codeql-action/init"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/contexto.yml",
+   "nome": "Contexto para agentes de IA (10 min)",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "7 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "testes",
+    "gate",
+    "codigo",
+    "banco",
+    "regras",
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ai-context/cenarios.mjs",
+    "scripts/ai-context/gerar.mjs",
+    "scripts/ai-context/gerar.unit.mjs",
+    "scripts/regras_negocio/generate.py",
+    "scripts/regras_negocio/indice.py",
+    "scripts/regras_negocio/test_generate.py",
+    "scripts/supabase_snapshot/snapshot.py",
+    "scripts/supabase_snapshot/test_snapshot.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "PROD_DB_URL",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_PASSWORD",
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/deno-tests.yml",
+   "nome": "Deno Edge Function Tests",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "unit-tests",
+    "integration-tests"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/deno-check-functions.sh",
+    "scripts/ci/require-env.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/cache",
+    "actions/checkout",
+    "denoland/setup-deno"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/dependency-review.yml",
+   "nome": "Dependency Review",
+   "gatilhos": [
+    "pull_request"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "dependency-review"
+   ],
+   "permissoes": [
+    "contents: read",
+    "pull-requests: write  # permite que a action comente na PR"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/dependency-review-action"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/estado-real.yml",
+   "nome": "Estado real (CI e edge functions)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "38 11 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/actions-kpi.mjs",
+    "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "scripts/ci/render-workflow-docs.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/functions-deploy.yml",
+   "nome": "Deploy controlado de Edge Function",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "deploy"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/require-env.sh",
+    "scripts/migrate-functions.sh",
+    "scripts/security/test-functions-deploy.sh",
+    "scripts/security/test-supabase-config.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/graphify.yml",
+   "nome": "Graphify — mapas privados",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "validacoes",
+    "perfis"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/graphify/code_references.py",
+    "scripts/graphify/edge_inventory.py",
+    "scripts/graphify/graph_quality.py",
+    "scripts/graphify/run.py",
+    "scripts/graphify/sql_inventory.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-python"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/inventario-estado.yml",
+   "nome": "Inventário do estado real (semanal)",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 9 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "testes",
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/audit-env.ts",
+    "scripts/inventario/gerar-banco.mjs",
+    "scripts/inventario/gerar-repo.mjs",
+    "scripts/inventario/gerar-rotas.mjs",
+    "scripts/inventario/inventario.unit.mjs",
+    "scripts/inventario/mudou-conteudo.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "denoland/setup-deno"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/migration-ledger.yml",
+   "nome": "Migration Ledger Check",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "ledger"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_PASSWORD"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/prod-migrate.yml",
+   "nome": "prod-migrate",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "check-secrets",
+    "migrate"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "PROD_DB_URL",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_PASSWORD",
+    "outputs"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "oven-sh/setup-bun",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/rfb-upstream-watch.yml",
+   "nome": "Vigilância de versões RFB (upstream watch)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 9 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "verificar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/schema-drift.yml",
+   "nome": "Schema drift (types + migrations)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 6 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "types-drift",
+    "migration-parity"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "PROD_DB_URL",
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/settings-guard.yml",
+   "nome": "Settings Guard",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "19 7 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "guard"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/github-settings-guard.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "SETTINGS_GUARD_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/staging-migrate.yml",
+   "nome": "staging-migrate",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "check-secrets",
+    "migrate"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/staging-migrate.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "PROD_DB_URL",
+    "STAGING_ANON_KEY",
+    "STAGING_DB_URL",
+    "STAGING_PROJECT_REF",
+    "SUPABASE_ACCESS_TOKEN",
+    "TEST_ADMIN_JWT",
+    "outputs"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "oven-sh/setup-bun",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/supabase-admin-ops.yml",
+   "nome": "Ops administrativas do Supabase canônico",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "ops"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/admin/supabase_admin_ops.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/supabase-linter.yml",
+   "nome": "Supabase Linter (RLS/GRANT gate)",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "supabase-linter"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/require-env.sh",
+    "scripts/security/check-view-replay-order.mjs",
+    "scripts/security/test-canonical-db-gates.mjs",
+    "scripts/security/test-canonical-db-gates.test.mjs",
+    "scripts/security/test-lint-function-repairs.mjs",
+    "scripts/security/test-migration-replay-safety.sh",
+    "scripts/security/test-supabase-config.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_PASSWORD"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "supabase/setup-cli"
+   ]
+  }
+ ],
+ "hooks_git": [
+  {
+   "arquivo": ".husky/pre-commit",
+   "comandos": [
+    "node node_modules/lint-staged/bin/lint-staged.js",
+    "if command -v gitleaks >/dev/null 2>&1; then",
+    "  echo \"[pre-commit] gitleaks (staged)...\"",
+    "  gitleaks git --staged --no-banner --redact --baseline-path .gitleaks-baseline.json || {",
+    "    echo \"[pre-commit] Segredo detectado no que você está commitando.\""
+   ]
+  },
+  {
+   "arquivo": ".husky/pre-push",
+   "comandos": [
+    "echo \"[pre-push] type-check...\"",
+    "node node_modules/typescript/bin/tsc --noEmit || {",
+    "  echo \"[pre-push] type-check falhou. Use --no-verify para forçar.\"",
+    "  exit 1",
+    "}"
+   ]
+  }
+ ],
+ "docs_raiz": [
+  {
+   "arquivo": ".github/PULL_REQUEST_TEMPLATE.md",
+   "titulo": null,
+   "linhas": 21
+  },
+  {
+   "arquivo": ".github/copilot-instructions.md",
+   "titulo": null,
+   "linhas": 1
+  },
+  {
+   "arquivo": "AGENTS.md",
+   "titulo": "AGENTS.md — Promo_Finance_V2",
+   "linhas": 79
+  },
+  {
+   "arquivo": "AI_RULES.md",
+   "titulo": "AI_RULES",
+   "linhas": 78
+  },
+  {
+   "arquivo": "AUDITORIA.md",
+   "titulo": "AUDITORIA — Promo Finance V2",
+   "linhas": 647
+  },
+  {
+   "arquivo": "CHANGELOG.md",
+   "titulo": "Changelog",
+   "linhas": 123
+  },
+  {
+   "arquivo": "CLAUDE.md",
+   "titulo": null,
+   "linhas": 1
+  },
+  {
+   "arquivo": "CONTRIBUTING.md",
+   "titulo": "🤝 Guia de Contribuição",
+   "linhas": 285
+  },
+  {
+   "arquivo": "ESTADO_ATUAL.md",
+   "titulo": "ESTADO ATUAL DO SISTEMA — Promo Finance v2",
+   "linhas": 778
+  },
+  {
+   "arquivo": "EXECAO_RESTYLE_METRONIC_V9.md",
+   "titulo": "EXCEÇÃO FORMAL: Epic de Restyle Metronic v9",
+   "linhas": 118
+  },
+  {
+   "arquivo": "EXECAO_VELA_DARK.md",
+   "titulo": "EXCEÇÃO FORMAL: Epic de Restyle Vela-dark",
+   "linhas": 137
+  },
+  {
+   "arquivo": "HANDOFF_VELA_DARK.md",
+   "titulo": "HANDOFF — Epic Vela-dark Promo_Finance_V2",
+   "linhas": 227
+  },
+  {
+   "arquivo": "PENDENCIAS.md",
+   "titulo": "PENDÊNCIAS — Promo Finance V2",
+   "linhas": 310
+  },
+  {
+   "arquivo": "PLANO_100.md",
+   "titulo": null,
+   "linhas": 560
+  },
+  {
+   "arquivo": "PLANO_50.md",
+   "titulo": "PLANO_50 — 50 etapas de melhoria e correção",
+   "linhas": 484
+  },
+  {
+   "arquivo": "README.md",
+   "titulo": "Promo Finance",
+   "linhas": 65
+  },
+  {
+   "arquivo": "RELATORIO_ACEITE_VELA_DARK.md",
+   "titulo": "RELATÓRIO DE ACEITE — Epic Vela-dark · Promo_Finance_V2",
+   "linhas": 100
+  },
+  {
+   "arquivo": "RELATORIO_CI.md",
+   "titulo": "RELATÓRIO CI — Promo Finance V2",
+   "linhas": 342
+  },
+  {
+   "arquivo": "RELATORIO_IMPLEMENTACAO_EXAUSTIVO.md",
+   "titulo": "RELATÓRIO DE IMPLEMENTAÇÃO EXAUSTIVO — Epic Vela-dark",
+   "linhas": 180
+  },
+  {
+   "arquivo": "SECURITY.md",
+   "titulo": "Política de Segurança — Promo Finance V2",
+   "linhas": 50
+  },
+  {
+   "arquivo": "SECURITY_RULES.md",
+   "titulo": "SECURITY_RULES",
+   "linhas": 103
+  },
+  {
+   "arquivo": "docs/ACCESSIBILITY.md",
+   "titulo": "♿ Guia de Acessibilidade - Promo Finance",
+   "linhas": 310
+  },
+  {
+   "arquivo": "docs/ADR-001-LALAMOVE-FORA-DE-ESCOPO.md",
+   "titulo": "ADR-001 — Exclusão do módulo de logística/Lalamove",
+   "linhas": 56
+  },
+  {
+   "arquivo": "docs/ADR-002-FUNCOES-ESSENCIAIS-PROMO-FINANCE.md",
+   "titulo": "ADR-002 — Funções essenciais do Promo Finance V2",
+   "linhas": 56
+  },
+  {
+   "arquivo": "docs/ADR-003-PAPEIS-POR-EMPRESA.md",
+   "titulo": "ADR-003 — Modelo de papéis e escopo de empresa",
+   "linhas": 129
+  },
+  {
+   "arquivo": "docs/ARCHITECTURE.md",
+   "titulo": "Arquitetura — Promo Finance",
+   "linhas": 101
+  },
+  {
+   "arquivo": "docs/ARCHITECTURE_GRAPH.md",
+   "titulo": "Grafo de Arquitetura — Promo Finance V2",
+   "linhas": 387
+  },
+  {
+   "arquivo": "docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md",
+   "titulo": "Auditoria financeiro-funcional — evidências de 10/09/2026",
+   "linhas": 156
+  },
+  {
+   "arquivo": "docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md",
+   "titulo": "Auditoria exaustiva — Planejado × Executado (Promo Finance V2)",
+   "linhas": 1382
+  },
+  {
+   "arquivo": "docs/AUDITORIA_SINCRONIA_2026-09-17.md",
+   "titulo": "Auditoria de Sincronia — Local ↔ GitHub ↔ Banco (2026-09-17)",
+   "linhas": 79
+  },
+  {
+   "arquivo": "docs/AUDITORIA_TECNICA_EXAUSTIVA_2026-09-02_R2_LIVE.md",
+   "titulo": "Auditoria Técnica Exaustiva R2 (validação live) — Promo Finance V2",
+   "linhas": 323
+  },
+  {
+   "arquivo": "docs/AUDITORIA_UX_NAVEGACAO.md",
+   "titulo": "Auditoria de UX e Navegabilidade — Promo_Finance_V2",
+   "linhas": 794
+  },
+  {
+   "arquivo": "docs/AUTOMACAO_LOCAL.md",
+   "titulo": "Automação local — Promo_Finance_V2",
+   "linhas": 177
+  },
+  {
+   "arquivo": "docs/COMPONENTS.md",
+   "titulo": "Documentação dos Componentes UI Aprimorados",
+   "linhas": 456
+  },
+  {
+   "arquivo": "docs/CSP_REVISAO.md",
+   "titulo": "Revisão CSP — Content Security Policy",
+   "linhas": 46
+  },
+  {
+   "arquivo": "docs/DATA_MIGRATION.md",
+   "titulo": "Runbook — Migração de Dados PROD → STAGING",
+   "linhas": 170
+  },
+  {
+   "arquivo": "docs/DB_HEALTH.md",
+   "titulo": "DB_HEALTH — Painel de Saúde do Banco",
+   "linhas": 256
+  },
+  {
+   "arquivo": "docs/DEPLOYMENT.md",
+   "titulo": "Deployment Guide",
+   "linhas": 60
+  },
+  {
+   "arquivo": "docs/DIAGRAMA_ER.md",
+   "titulo": "Diagrama ER — núcleo financeiro",
+   "linhas": 155
+  },
+  {
+   "arquivo": "docs/EDGE_FUNCTIONS_CATALOG.md",
+   "titulo": "Catálogo de Edge Functions",
+   "linhas": 120
+  },
+  {
+   "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+   "titulo": "🔍 Funcionalidades sem UI completa — Promo Finance",
+   "linhas": 208
+  },
+  {
+   "arquivo": "docs/FUNCIONALIDADES_SISTEMA.md",
+   "titulo": "📋 Funcionalidades do Sistema — Promo Finance",
+   "linhas": 359
+  },
+  {
+   "arquivo": "docs/GAPS_ENTERPRISE.md",
+   "titulo": "🌐 Análise de Gaps Enterprise — Promo Finance",
+   "linhas": 325
+  },
+  {
+   "arquivo": "docs/GETTING-STARTED.md",
+   "titulo": "Getting Started - Promo Finance",
+   "linhas": 45
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
+   "titulo": "Graphify no Promo Finance V2 — implementação em 50 etapas",
+   "linhas": 403
+  },
+  {
+   "arquivo": "docs/GRAPHIFY_VALIDACAO_2026-09-11.md",
+   "titulo": "Validação Graphify e catálogo canônico — 11/09/2026",
+   "linhas": 202
+  },
+  {
+   "arquivo": "docs/HEALTHCHECK.md",
+   "titulo": "Healthcheck pós-corte",
+   "linhas": 68
+  },
+  {
+   "arquivo": "docs/INVENTARIO_FUNCIONALIDADES.md",
+   "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
+   "linhas": 586
+  },
+  {
+   "arquivo": "docs/INVENTARIO_REPOSITORIO.md",
+   "titulo": "📋 INVENTÁRIO COMPLETO DO PROJETO FINANCEIRO",
+   "linhas": 181
+  },
+  {
+   "arquivo": "docs/MATRIZ_PAPEIS.md",
+   "titulo": "Matriz papel × rota × acesso a dados",
+   "linhas": 104
+  },
+  {
+   "arquivo": "docs/MIGRATIONS_ADR.md",
+   "titulo": "ADR — Migrations Consolidadas (356 migrations)",
+   "linhas": 79
+  },
+  {
+   "arquivo": "docs/MIGRATION_CHECKLIST.md",
+   "titulo": "Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase",
+   "linhas": 199
+  },
+  {
+   "arquivo": "docs/MODULARIZATION_REPORT.md",
+   "titulo": "Relatório de Modularização (>400 linhas)",
+   "linhas": 41
+  },
+  {
+   "arquivo": "docs/N8N_WORKFLOWS.md",
+   "titulo": "Integração n8n — Triagem, Tarefas e Roteamento por Score",
+   "linhas": 59
+  },
+  {
+   "arquivo": "docs/PERFORMANCE.md",
+   "titulo": "⚡ Guia de Performance - Promo Finance",
+   "linhas": 279
+  },
+  {
+   "arquivo": "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+   "titulo": "Auditoria funcional e financeira — plano de melhorias em 100 etapas",
+   "linhas": 160
+  },
+  {
+   "arquivo": "docs/PLANO_EXCELENCIA_10_10.md",
+   "titulo": "Plano de Excelência 10/10 — Promo Finance",
+   "linhas": 72
+  },
+  {
+   "arquivo": "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
+   "titulo": "Plano Front-End — 190 etapas de correção e melhoria (2026-11-22)",
+   "linhas": 1410
+  },
+  {
+   "arquivo": "docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md",
+   "titulo": "Plano de Melhorias e Correções — 50 Etapas",
+   "linhas": 741
+  },
+  {
+   "arquivo": "docs/PLANO_RTC_RECEITAFEDERAL_100_ETAPAS.md",
+   "titulo": "PLANO — Incorporação do RTC (Regime Tributário de Caixa) ao módulo tributário do Promo_Finance_V2",
+   "linhas": 176
+  },
+  {
+   "arquivo": "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
+   "titulo": "Plano UX de Navegação — 200 etapas (2026-11-22)",
+   "linhas": 1395
+  },
+  {
+   "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_2026-09-27.md",
+   "titulo": "Plano de correções e melhorias — GitHub Workflows (100 etapas)",
+   "linhas": 192
+  },
+  {
+   "arquivo": "docs/QA_EXHAUSTIVE_REPORT.md",
+   "titulo": "Relatório QA Exaustivo — 2026-07-22",
+   "linhas": 68
+  },
+  {
+   "arquivo": "docs/QA_VALIDATION_REPORT.md",
+   "titulo": "QA Validation Report — Auditoria Exaustiva",
+   "linhas": 123
+  },
+  {
+   "arquivo": "docs/REAUDITORIA_FINAL.md",
+   "titulo": "Re-Auditoria Final — Plano 50 Etapas",
+   "linhas": 141
+  },
+  {
+   "arquivo": "docs/RECONCILIACAO_ONLINE_2026-08-31.md",
+   "titulo": "Reconciliação online — 2026-08-31",
+   "linhas": 137
+  },
+  {
+   "arquivo": "docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md",
+   "titulo": "Estratégia para 5 migrations só no remoto",
+   "linhas": 43
+  },
+  {
+   "arquivo": "docs/REVISAO_PLANO_IMPLEMENTACOES_2026-09-12.md",
+   "titulo": "Revisão do plano e das implementações — 12/09/2026",
+   "linhas": 579
+  },
+  {
+   "arquivo": "docs/RLS_MATRIZ_NEGATIVA.md",
+   "titulo": "Matriz RLS negativa — o que o banco DEVE negar",
+   "linhas": 137
+  },
+  {
+   "arquivo": "docs/RUNBOOK.md",
+   "titulo": "Runbook Operacional — Promo Finance",
+   "linhas": 234
+  },
+  {
+   "arquivo": "docs/SCENARIOS.md",
+   "titulo": "Scenario Harness",
+   "linhas": 102
+  },
+  {
+   "arquivo": "docs/SECURITY.md",
+   "titulo": "Segurança",
+   "linhas": 57
+  },
+  {
+   "arquivo": "docs/SECURITY_DEFINER_ATTESTATION.md",
+   "titulo": "SECURITY DEFINER — Attestation & Justificativas",
+   "linhas": 257
+  },
+  {
+   "arquivo": "docs/STAGING_MIGRATION.md",
+   "titulo": "Runbook — Migração para Staging",
+   "linhas": 137
+  },
+  {
+   "arquivo": "docs/TESTING.md",
+   "titulo": "Guia de Testes",
+   "linhas": 67
+  },
+  {
+   "arquivo": "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
+   "titulo": "Validação Exaustiva R2 — 2026-09-03",
+   "linhas": 182
+  },
+  {
+   "arquivo": "docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md",
+   "titulo": "Validação de segurança dos gateways — 2026-08-27",
+   "linhas": 49
+  },
+  {
+   "arquivo": "docs/contract-conformance-summary.md",
+   "titulo": "Conformidade de Contratos — Edge Functions",
+   "linhas": 134
+  },
+  {
+   "arquivo": "docs/prod-readiness.md",
+   "titulo": "Prontidão para produção — Promo_Finance_V2",
+   "linhas": 918
+  },
+  {
+   "arquivo": "docs/testing-architecture.md",
+   "titulo": "Freight Quest Testing Architecture",
+   "linhas": 38
+  }
+ ],
+ "docs_em_subpastas": [
+  {
+   "pasta": "docs/archive",
+   "arquivos_md": 16
+  },
+  {
+   "pasta": "docs/agentes",
+   "arquivos_md": 13
+  },
+  {
+   "pasta": "docs/receitafederal",
+   "arquivos_md": 11
+  },
+  {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 10
+  },
+  {
+   "pasta": "docs/guides",
+   "arquivos_md": 9
+  },
+  {
+   "pasta": "docs/qa",
+   "arquivos_md": 8
+  },
+  {
+   "pasta": "docs/execucao-cline",
+   "arquivos_md": 5
+  },
+  {
+   "pasta": "docs/runbooks",
+   "arquivos_md": 5
+  },
+  {
+   "pasta": "docs/adr",
+   "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/auditoria-financeira-20260910",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/ci",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/contexto",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/migracao",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/api",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/auditoria-20260912",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/contratos",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/evidencias",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/tributario",
+   "arquivos_md": 1
+  }
+ ],
+ "changelog_topo": "[Unreleased]",
+ "env": {
+  "declaradas_no_env_example": [
+   "APP_BASE_URL",
+   "APP_PUBLIC_URL",
+   "ASAAS_API_KEY",
+   "ASAAS_WEBHOOK_TOKEN",
+   "BITRIX24_ACCESS_TOKEN",
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "BITRIX24_DOMAIN",
+   "BLING_CLIENT_ID",
+   "BLING_CLIENT_SECRET",
+   "CI_GATE_LOG_SECRET",
+   "CNPJA_API_KEY",
+   "CRON_DISPATCH_SECRET",
+   "DENO_TESTING",
+   "EXTERNAL_SUPABASE_SERVICE_KEY",
+   "EXTERNAL_SUPABASE_URL",
+   "INTEGRACOES_DESATIVADAS",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "N8N_DISPATCH_SECRET",
+   "NFE_CERT_MASTER_KEY",
+   "OPENAI_API_KEY",
+   "OPEN_FINANCE_CLIENT_ID",
+   "OPEN_FINANCE_REDIRECT_URI",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PUBLIC_APP_URL",
+   "REGUA_CRON_SECRET",
+   "RESEND_API_KEY",
+   "RESEND_FROM",
+   "SCHEMA_COMPARE_EXTERNAL_SERVICE_ROLE_KEY",
+   "SCHEMA_COMPARE_EXTERNAL_URL",
+   "SEFAZ_CRON_SECRET",
+   "SLACK_WEBHOOK_URL",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_DB_URL",
+   "SUPABASE_JWT_SECRET",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "VAPID_PRIVATE_KEY",
+   "VAPID_PUBLIC_KEY",
+   "VITE_BLING_CLIENT_ID",
+   "VITE_RT_REF_CBS",
+   "VITE_RT_REF_IBS",
+   "VITE_SENTRY_DSN",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY",
+   "VITE_ZAPP_URL"
+  ],
+  "usadas_no_front": [
+   "DEV",
+   "MODE",
+   "NODE_ENV",
+   "SCENARIOS_COUNT",
+   "TZ",
+   "VITE_",
+   "VITE_BLING_CLIENT_ID",
+   "VITE_QUALQUER",
+   "VITE_RT_REF_CBS",
+   "VITE_RT_REF_IBS",
+   "VITE_SENTRY_DSN",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY",
+   "VITE_ZAPP_URL"
+  ],
+  "usadas_nas_edges": [
+   "ALERTS_EMAIL_FROM",
+   "ALERTS_EMAIL_TO",
+   "ALLOWED_ORIGINS",
+   "APP_BASE_URL",
+   "APP_PUBLIC_URL",
+   "ASAAS_API_KEY",
+   "ASAAS_WEBHOOK_TOKEN",
+   "BITRIX24_ACCESS_TOKEN",
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "BITRIX24_DOMAIN",
+   "BLING_CLIENT_ID",
+   "BLING_CLIENT_SECRET",
+   "CHAMPIONS_CREDITO_CALLBACK_SECRET",
+   "CHAMPIONS_CREDITO_CALLBACK_URL",
+   "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
+   "CNPJA_API_KEY",
+   "CRON_DISPATCH_SECRET",
+   "DENO_TESTING",
+   "EDGE_FUNCTION_NAME",
+   "EDGE_SENTRY_DSN",
+   "HARNESS_X",
+   "INTEGRACOES_DESATIVADAS",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "MFA_ADMIN_ENFORCED",
+   "N8N_DISPATCH_SECRET",
+   "NFE_CERT_MASTER_KEY",
+   "NFE_CERT_MASTER_KEY_PREV",
+   "OPENAI_API_KEY",
+   "OPEN_FINANCE_CLIENT_ID",
+   "OPEN_FINANCE_REDIRECT_URI",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PUBLIC_APP_URL",
+   "REGUA_CRON_SECRET",
+   "RESEND_API_KEY",
+   "RESEND_FROM",
+   "SCHEMA_COMPARE_EXTERNAL_SERVICE_ROLE_KEY",
+   "SCHEMA_COMPARE_EXTERNAL_URL",
+   "SEFAZ_CRON_SECRET",
+   "SENTRY_DSN",
+   "SENTRY_ENVIRONMENT",
+   "SLACK_WEBHOOK_URL",
+   "SMS_PROVIDER",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_DB_URL",
+   "SUPABASE_FUNCTION_NAME",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TWILIO_ACCOUNT_SID",
+   "TWILIO_AUTH_TOKEN",
+   "TWILIO_FROM",
+   "UPDATE_GOLDEN",
+   "VAPID_PRIVATE_KEY",
+   "VAPID_PUBLIC_KEY",
+   "VAPID_SUBJECT",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "WEBHOOK_AUTH_LEGADO",
+   "ZENVIA_FROM",
+   "ZENVIA_TOKEN"
+  ],
+  "usadas_no_python": [
+   "AI_CONTEXT_INDEX",
+   "AI_CONTEXT_MODEL",
+   "AI_CONTEXT_PROFILE",
+   "AI_CONTEXT_SCHEMA_SNAPSHOT",
+   "ANTHROPIC_API_KEY",
+   "CODE_SCAN_DIRS",
+   "DELETE_TEST_USERS",
+   "GEN_TYPES",
+   "HOME",
+   "INVENTARIO_PG_PORTA",
+   "INVENTARIO_PG_USUARIO",
+   "PATH",
+   "PF_TEST_PG_URL",
+   "PGDUMP",
+   "PGDUMP_SCHEMAS",
+   "PG_EFEMERO_DIR",
+   "PG_EFEMERO_PORTA",
+   "REPO_ROOT",
+   "SECURITY_SQL_TEST_DSN",
+   "SNAPSHOT_DIR",
+   "SNAPSHOT_EXCLUDE_SCHEMAS",
+   "SNAPSHOT_INCLUDE_SCHEMAS",
+   "SNAPSHOT_TEST_DSN",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_SNAPSHOT_PUBLICACAO"
+  ],
+  "usadas_mas_nao_declaradas": [
+   "DEV",
+   "MODE",
+   "NODE_ENV",
+   "SCENARIOS_COUNT",
+   "TZ",
+   "VITE_",
+   "VITE_QUALQUER"
+  ],
+  "secrets_em_workflows": [
+   "CI_GATE_LOG_SECRET",
+   "E2E_NONADMIN_EMAIL",
+   "E2E_NONADMIN_PASSWORD",
+   "E2E_USER_EMAIL",
+   "E2E_USER_PASSWORD",
+   "GITHUB_TOKEN",
+   "PROD_DB_URL",
+   "SETTINGS_GUARD_TOKEN",
+   "STAGING_ANON_KEY",
+   "STAGING_DB_URL",
+   "STAGING_PROJECT_REF",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_DB_PASSWORD",
+   "SUPABASE_DB_URL",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TEST_ADMIN_JWT",
+   "VITE_SUPABASE_PROJECT_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "outputs"
+  ]
+ },
+ "deploy": {
+  "alvos": [
+   "vercel"
+  ],
+  "dockerfiles": [],
+  "compose": [],
+  "vercel": {
+   "framework": "vite",
+   "build": "npm run build",
+   "rewrites": 1,
+   "redirects": 1,
+   "headers": 2,
+   "ignore_command": null,
+   "crons": []
+  }
+ },
+ "integracoes": {
+  "sdks": [
+   {
+    "pacote": "i18next",
+    "servico": "i18next",
+    "versao": "^27.1.1"
+   },
+   {
+    "pacote": "react-i18next",
+    "servico": "i18next",
+    "versao": "^18.0.3"
+   },
+   {
+    "pacote": "@tanstack/react-query",
+    "servico": "react-query",
+    "versao": "^5.14.2"
+   },
+   {
+    "pacote": "@sentry/react",
+    "servico": "Sentry",
+    "versao": "^11.9.0"
+   },
+   {
+    "pacote": "@supabase/supabase-js",
+    "servico": "Supabase",
+    "versao": "^2.38.4"
+   },
+   {
+    "pacote": "zod",
+    "servico": "zod",
+    "versao": "^4.6.7"
+   }
+  ],
+  "hosts_externos": [
+   {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 17
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 14
+   },
+   {
+    "host": "test.supabase.co",
+    "arquivos": 12
+   },
+   {
+    "host": "www.portalfiscal.inf.br",
+    "arquivos": 12
+   },
+   {
+    "host": "app.promo-finance.com",
+    "arquivos": 10
+   },
+   {
+    "host": "api.supabase.com",
+    "arquivos": 7
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 7
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 7
+   },
+   {
+    "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
+    "arquivos": 6
+   },
+   {
+    "host": "api.asaas.com",
+    "arquivos": 5
+   },
+   {
+    "host": "app.test",
+    "arquivos": 5
+   },
+   {
+    "host": "exemplo.test",
+    "arquivos": 5
+   },
+   {
+    "host": "wa.me",
+    "arquivos": 5
+   },
+   {
+    "host": "x.test",
+    "arquivos": 5
+   },
+   {
+    "host": "idp.acme",
+    "arquivos": 4
+   },
+   {
+    "host": "www1.nfe.fazenda.gov.br",
+    "arquivos": 3
+   },
+   {
+    "host": "api.bling.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "api.cnpja.com",
+    "arquivos": 2
+   },
+   {
+    "host": "api.vercel.com",
+    "arquivos": 2
+   },
+   {
+    "host": "app.local",
+    "arquivos": 2
+   },
+   {
+    "host": "app.promofinance.test",
+    "arquivos": 2
+   },
+   {
+    "host": "bwwbeyolnnzppeuhgkcd.functions.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "developer.okta.com",
+    "arquivos": 2
+   },
+   {
+    "host": "docs.lovable.dev",
+    "arquivos": 2
+   },
+   {
+    "host": "edge-smoke.invalid",
+    "arquivos": 2
+   },
+   {
+    "host": "edge.test",
+    "arquivos": 2
+   },
+   {
+    "host": "evil.example",
+    "arquivos": 2
+   },
+   {
+    "host": "fake.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "hom.nfe.fazenda.gov.br",
+    "arquivos": 2
+   },
+   {
+    "host": "idp.test",
+    "arquivos": 2
+   },
+   {
+    "host": "ipapi.co",
+    "arquivos": 2
+   },
+   {
+    "host": "learn.microsoft.com",
+    "arquivos": 2
+   },
+   {
+    "host": "lszcmoymovkpckehlagr.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "n8n.exemplo.com",
+    "arquivos": 2
+   },
+   {
+    "host": "phishing.example",
+    "arquivos": 2
+   },
+   {
+    "host": "piloto-cbs.tributos.gov.br",
+    "arquivos": 2
+   },
+   {
+    "host": "proj.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "worker.example.dev",
+    "arquivos": 2
+   },
+   {
+    "host": "www.asaas.com",
+    "arquivos": 2
+   },
+   {
+    "host": "www.bling.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "x.com",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 2
+   },
+   {
+    "host": "a.png",
+    "arquivos": 1
+   },
+   {
+    "host": "abc123.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "accounts.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.github.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "api.gitlab.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.openai.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.promobrindes.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.qualquer-coisa.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.twilio.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.x.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.zenvia.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "app.png",
+    "arquivos": 1
+   },
+   {
+    "host": "app.promo.test",
+    "arquivos": 1
+   },
+   {
+    "host": "asaas.com.evil.example",
+    "arquivos": 1
+   },
+   {
+    "host": "atacante.test",
+    "arquivos": 1
+   },
+   {
+    "host": "auth-test.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "banco.bradesco",
+    "arquivos": 1
+   },
+   {
+    "host": "bwwbeyolnnzpckehlagr.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "ci.local",
+    "arquivos": 1
+   },
+   {
+    "host": "connector-gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "demo.example",
+    "arquivos": 1
+   },
+   {
+    "host": "destino-recusado.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "developers.facebook.com",
+    "arquivos": 1
+   },
+   {
+    "host": "developers.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "developers.onelogin.com",
+    "arquivos": 1
+   },
+   {
+    "host": "e2eoffline0000000000.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "edge.internal",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.example.net",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.test",
+    "arquivos": 1
+   },
+   {
+    "host": "evilasaas.com",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "existing.png",
+    "arquivos": 1
+   },
+   {
+    "host": "externo.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "fcm.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "fn.local",
+    "arquivos": 1
+   },
+   {
+    "host": "fn.test",
+    "arquivos": 1
+   },
+   {
+    "host": "hooks.slack.com",
+    "arquivos": 1
+   },
+   {
+    "host": "hooks.slack.test",
+    "arquivos": 1
+   },
+   {
+    "host": "idp.com",
+    "arquivos": 1
+   },
+   {
+    "host": "ipwho.is",
+    "arquivos": 1
+   },
+   {
+    "host": "jumpcloud.com",
+    "arquivos": 1
+   },
+   {
+    "host": "kept.png",
+    "arquivos": 1
+   },
+   {
+    "host": "lh3.googleusercontent.com",
+    "arquivos": 1
+   },
+   {
+    "host": "login.idp.com",
+    "arquivos": 1
+   },
+   {
+    "host": "login.microsoftonline.com",
+    "arquivos": 1
+   },
+   {
+    "host": "maintenance.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "new.png",
+    "arquivos": 1
+   },
+   {
+    "host": "nfe-homologacao.svrs.rs.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "nfe.svrs.rs.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "nubank.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "old.png",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.bancointer.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.bb.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.bradesco.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.c6bank.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.caixa.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbanking.santander.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "openbankingbrasil.org.br",
+    "arquivos": 1
+   },
+   {
+    "host": "origem-fora-da-allowlist.test",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "outroprojetoqualquer.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "precedencia.invalido",
+    "arquivos": 1
+   },
+   {
+    "host": "prev.png",
+    "arquivos": 1
+   },
+   {
+    "host": "preview.promo-finance.com",
+    "arquivos": 1
+   },
+   {
+    "host": "primary.png",
+    "arquivos": 1
+   },
+   {
+    "host": "prod-global-webapp-proxy.nubank.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "production.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "production.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "project-promofinance-harmony.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "promo-finance-v2.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "registry.npmjs.org",
+    "arquivos": 1
+   },
+   {
+    "host": "sandbox.asaas.com",
+    "arquivos": 1
+   },
+   {
+    "host": "secondary.png",
+    "arquivos": 1
+   },
+   {
+    "host": "secure.api.itau",
+    "arquivos": 1
+   },
+   {
+    "host": "static.bancointer.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "stgref.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "storage.exemplo.invalido",
+    "arquivos": 1
+   },
+   {
+    "host": "supabase.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "supabase.local",
+    "arquivos": 1
+   },
+   {
+    "host": "supabase.test",
+    "arquivos": 1
+   },
+   {
+    "host": "tarefas.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "tracker.example",
+    "arquivos": 1
+   },
+   {
+    "host": "usyxfpqlsspldubptrdl.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "w.example.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "worker.exemplo.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "www.bb.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.c6bank.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.caixa.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.itau.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.santander.com.br",
+    "arquivos": 1
+   }
+  ],
+  "env_de_integracao": [
+   "ASAAS_API_KEY",
+   "ASAAS_WEBHOOK_TOKEN",
+   "BITRIX24_ACCESS_TOKEN",
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "BLING_CLIENT_ID",
+   "BLING_CLIENT_SECRET",
+   "CHAMPIONS_CREDITO_CALLBACK_SECRET",
+   "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
+   "CI_GATE_LOG_SECRET",
+   "CNPJA_API_KEY",
+   "CRON_DISPATCH_SECRET",
+   "EDGE_SENTRY_DSN",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "N8N_DISPATCH_SECRET",
+   "OPENAI_API_KEY",
+   "OPEN_FINANCE_CLIENT_ID",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "REGUA_CRON_SECRET",
+   "RESEND_API_KEY",
+   "RESEND_FROM",
+   "SEFAZ_CRON_SECRET",
+   "SENTRY_DSN",
+   "SENTRY_ENVIRONMENT",
+   "SLACK_WEBHOOK_URL",
+   "SUPABASE_JWT_SECRET",
+   "TWILIO_ACCOUNT_SID",
+   "TWILIO_AUTH_TOKEN",
+   "TWILIO_FROM",
+   "VITE_BLING_CLIENT_ID",
+   "VITE_SENTRY_DSN",
+   "WEBHOOK_AUTH_LEGADO",
+   "ZENVIA_TOKEN"
+  ],
+  "webhooks_recebidos": [
+   "analise-fluxo-ia",
+   "analyze-document",
+   "api-keys-manage",
+   "asaas-proxy",
+   "asaas-webhook",
+   "benchmarking-setorial",
+   "bitrix24-webhook",
+   "bling-proxy",
+   "bling-webhook",
+   "calcular-slo-metrics-diario",
+   "categorizar-despesa",
+   "ci-security-gate-log",
+   "cnpja-lookup",
+   "compare-schemas",
+   "convidar-usuario",
+   "credito-analise",
+   "credito-solicitacao",
+   "decidir-regime",
+   "digest-silenciamentos-erro",
+   "enviar-alerta-email",
+   "enviar-bitrix24-tributario",
+   "enviar-relatorios-tributarios-agendados",
+   "enviar-sms-cobranca",
+   "eventos-despachante",
+   "eventos-inbox",
+   "executar-analise-preditiva",
+   "executar-regua-cobranca",
+   "executar-relatorios",
+   "expert-agent",
+   "external-data",
+   "gerar-alertas",
+   "gerar-alertas-dispatcher",
+   "gerar-alertas-tributarios",
+   "gerar-dre-tributaria",
+   "gerar-heatmap-tributario",
+   "gerar-pdf-tributario",
+   "gerar-relatorio-anual",
+   "get-vapid-key",
+   "guardar-xml-nfe-autorizada",
+   "health",
+   "insights-relatorio",
+   "mcp-query",
+   "monitor-health",
+   "monitorar-erros-frontend",
+   "n8n-callback",
+   "notify-performance-alert",
+   "prever-carga-tributaria",
+   "receber-venda-aprovada",
+   "reprocessar-creditos-ibscbs",
+   "scim-server",
+   "sefaz-dfe-dispatcher",
+   "sefaz-dfe-puxar",
+   "send-device-alert",
+   "send-push-notification",
+   "sincronizar-espelho-fontes",
+   "sso-callback",
+   "sso-initiate",
+   "sso-logout",
+   "sync-aliquota-referencia",
+   "sync-catalogo-cclasstrib",
+   "sync-catalogo-ncm-nbs",
+   "sync-fundamentacao-legal",
+   "validar-token-contador",
+   "validate-ip-geo",
+   "webhook-replay",
+   "webhook-retry-worker",
+   "whatsapp-ia-proativo",
+   "whatsapp-webhook"
+  ],
+  "realtime": [
+   "${config.channel}-${Math.random().toString(36).slice(2, 8)}",
+   "alertas-realtime-${Math.random().toString(36).slice(2, 8)}",
+   "alertas-tributarios-realtime-${Math.random().toString(36).slice(2, 8)}",
+   "anomalia_detection_runs_changes-${Math.random().toString(36).slice(2, 8)}",
+   "anomalias-realtime-${Math.random().toString(36).slice(2, 8)}",
+   "aprovacoes-pendentes-realtime",
+   "audit-logs-toast-stream-${Math.random().toString(36).slice(2, 8)}",
+   "baixa-failures-${Math.random().toString(36).slice(2, 8)}",
+   "hc-${table}-${RUN_ID}",
+   "notification-history:${user.id}-${Math.random().toString(36).slice(2, 8)}",
+   "performance-alerts-realtime-${Math.random().toString(36).slice(2, 8)}",
+   "reforma-tributaria-realtime-${empresaId ?? ",
+   "regua-failures-${Math.random().toString(36).slice(2, 8)}",
+   "saved-filter-permissions-${user.id}-${Math.random().toString(36).slice(2, 8)}",
+   "security-alerts-realtime-${Math.random().toString(36).slice(2, 8)}",
+   "user-anomalia-preferences:${user.id}-${Math.random().toString(36).slice(2, 8)}",
+   "webhook-logs-realtime-${Math.random().toString(36).slice(2, 8)}"
+  ]
+ },
+ "permissoes": {
+  "papeis_no_codigo": [
+   {
+    "papel": "admin",
+    "ocorrencias": 49
+   },
+   {
+    "papel": "alert",
+    "ocorrencias": 45
+   },
+   {
+    "papel": "status",
+    "ocorrencias": 28
+   },
+   {
+    "papel": "user",
+    "ocorrencias": 24
+   },
+   {
+    "papel": "system",
+    "ocorrencias": 19
+   },
+   {
+    "papel": "financeiro",
+    "ocorrencias": 16
+   },
+   {
+    "papel": "visualizador",
+    "ocorrencias": 10
+   },
+   {
+    "papel": "list",
+    "ocorrencias": 8
+   },
+   {
+    "papel": "presentation",
+    "ocorrencias": 8
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "AMBOS",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "ORIGEM",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "assistant",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "group",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "img",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "progressbar",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "region",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "DESTINO",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "anon",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "authenticated",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "button",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "combobox",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "contador_readonly",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "manager",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "operacional",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "RESPONSAVEL",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "MEMBRO",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "admins",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "agent",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "checkbox",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "cliente",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "contador",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "editor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "link",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "listitem",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "note",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "papel_inexistente",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "radiogroup",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "root",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "separator",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "service_role",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sup",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "tool",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "treeitem",
+    "ocorrencias": 1
+   }
+  ],
+  "enums_de_papel": [
+   {
+    "enum": "app_role",
+    "valores": [
+     "admin",
+     "financeiro",
+     "operacional",
+     "visualizador",
+     "financeiro",
+     "operacional",
+     "visualizador",
+     "financeiro",
+     "operacional",
+     "visualizador",
+     "contador",
+     "viewer",
+     "manager",
+     "operator",
+     "viewer"
+    ]
+   },
+   {
+    "enum": "org_papel",
+    "valores": [
+     "RESPONSAVEL",
+     "ADMIN",
+     "MEMBRO",
+     "LEITOR"
+    ]
+   }
+  ],
+  "rpcs_de_autorizacao": [
+   "has_role",
+   "is_country_allowed_for_login",
+   "is_country_blocked",
+   "is_ip_allowed_for_login",
+   "is_ip_blocked",
+   "is_user_locked",
+   "totais_contas_pagar",
+   "totais_contas_receber"
+  ],
+  "guards": [
+   "src/components/auth/EmpresaGuard.tsx",
+   "src/components/auth/ProtectedRoute.tsx",
+   "src/components/navigation/UnsavedGuardProvider.tsx",
+   "src/routes/layoutRoutes.tsx"
+  ],
+  "rotas_protegidas": 124,
+  "rotas_publicas": [
+   "/__especimes",
+   "/*",
+   "/auth",
+   "/auth/corporate",
+   "/contador/:token",
+   "/convite/:token",
+   "/design-system-debug",
+   "/reset-password",
+   "/status",
+   "/theme-diagnostics"
+  ],
+  "menu_com_papeis": [],
+  "tabelas_sem_rls": []
+ },
+ "feature_flags": {
+  "total": 5,
+  "flags": [
+   {
+    "flag": "ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS",
+    "arquivos": 3
+   },
+   {
+    "flag": "ENABLE_PRODUCTION_SIMULATION_AUDIT",
+    "arquivos": 2
+   },
+   {
+    "flag": "FEATURE_X",
+    "arquivos": 1
+   },
+   {
+    "flag": "nova-tela",
+    "arquivos": 1
+   },
+   {
+    "flag": "novo-inbox",
+    "arquivos": 1
+   }
+  ],
+  "tabelas_de_flag": [
+   "TestFlagsDeEscopo",
+   "security_settings"
+  ]
+ },
+ "providers": {
+  "entrada": "src/main.tsx",
+  "providers": [
+   "AuthProvider",
+   "BrowserRouter",
+   "ErrorBoundary",
+   "KeyboardShortcutsProvider",
+   "QueryClientProvider",
+   "ThemeProvider",
+   "TooltipProvider",
+   "TransitionProvider",
+   "UnsavedGuardProvider"
+  ]
+ },
+ "i18n": {
+  "arquivos": 0,
+  "idiomas": [],
+  "lib": [
+   "i18next"
+  ]
+ }
+}

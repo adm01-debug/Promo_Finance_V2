@@ -1,0 +1,379 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "nos": 2374,
+ "arestas": 10416,
+ "hubs": [
+  {
+   "arquivo": "src/components/ui/button.tsx",
+   "importado_por": 611
+  },
+  {
+   "arquivo": "src/components/ui/card.tsx",
+   "importado_por": 542
+  },
+  {
+   "arquivo": "src/components/ui/badge.tsx",
+   "importado_por": 513
+  },
+  {
+   "arquivo": "src/lib/formatters.ts",
+   "importado_por": 401
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 379
+  },
+  {
+   "arquivo": "src/lib/utils.ts",
+   "importado_por": 310
+  },
+  {
+   "arquivo": "src/components/ui/input.tsx",
+   "importado_por": 265
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 206
+  },
+  {
+   "arquivo": "src/components/ui/label.tsx",
+   "importado_por": 203
+  },
+  {
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 174
+  },
+  {
+   "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 173
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 170
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 158
+  },
+  {
+   "arquivo": "supabase/functions/_shared/edge-observability.ts",
+   "importado_por": 122
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 120
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 115
+  },
+  {
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 102
+  },
+  {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 100
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 91
+  },
+  {
+   "arquivo": "supabase/functions/_shared/observability.ts",
+   "importado_por": 90
+  },
+  {
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
+   "importado_por": 89
+  },
+  {
+   "arquivo": "src/components/ui/progress.tsx",
+   "importado_por": 80
+  },
+  {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 75
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 74
+  },
+  {
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "importado_por": 73
+  },
+  {
+   "arquivo": "supabase/functions/_shared/validation.ts",
+   "importado_por": 73
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 61
+  },
+  {
+   "arquivo": "supabase/functions/_shared/erros.ts",
+   "importado_por": 61
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 57
+  },
+  {
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 57
+  },
+  {
+   "arquivo": "src/hooks/useFinancialData.ts",
+   "importado_por": 55
+  },
+  {
+   "arquivo": "src/components/layout/PageHeader.tsx",
+   "importado_por": 51
+  },
+  {
+   "arquivo": "src/components/ui/separator.tsx",
+   "importado_por": 48
+  },
+  {
+   "arquivo": "src/lib/supabase-dynamic.ts",
+   "importado_por": 48
+  },
+  {
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 45
+  },
+  {
+   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "importado_por": 44
+  },
+  {
+   "arquivo": "src/lib/escopoEmpresa.ts",
+   "importado_por": 38
+  },
+  {
+   "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/contexts/useEmpresaScope.ts",
+   "importado_por": 34
+  },
+  {
+   "arquivo": "src/lib/tributario/types.ts",
+   "importado_por": 34
+  }
+ ],
+ "ciclos": {
+  "total": 7,
+  "maiores": [
+   {
+    "tamanho": 7,
+    "arquivos": [
+     "src/lib/tributario/apuracao.ts",
+     "src/lib/tributario/encargos-folha.ts",
+     "src/lib/tributario/motor/base.ts",
+     "src/lib/tributario/motor/lucro.ts",
+     "src/lib/tributario/motor/simples.ts",
+     "src/lib/tributario/parametros.ts",
+     "src/lib/tributario/shared-logic.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/shared/ColumnVisibilityMenu.tsx",
+     "src/components/shared/ColumnVisibilityMenu.utils.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/ui/rank-badge.tsx",
+     "src/components/ui/rank-badge.utils.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/hooks/anomaliaPreferencesValidation.ts",
+     "src/hooks/useAnomaliaPreferences.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/hooks/useConciliacaoIA.ts",
+     "src/hooks/useHistoricoConciliacaoIA.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/integrations/supabase/client.ts",
+     "src/lib/telemetry.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/pages/Contabilidade.helpers.ts",
+     "src/pages/Contabilidade.types.ts"
+    ]
+   }
+  ]
+ },
+ "orfaos": [
+  "docs/auditoria-20260912/reproduzir-lacunas.cjs",
+  "public/sw-push.js",
+  "public/sw.js",
+  "src/components/auth/PermissionGate.hoc.tsx",
+  "src/components/contabilidade/sped-ecd-atoms.tsx",
+  "src/components/layout/page-transition.constants.ts",
+  "src/components/nfe/SefazStatusPanel.tsx",
+  "src/components/quick-create/QuickCreateModal.hooks.tsx",
+  "src/components/reforma-tributaria/KPIComparativo.tsx",
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
+  "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
+  "src/components/tributario/calculadora/schemas.ts",
+  "src/components/ui/action-button.hooks.ts",
+  "src/components/ui/chart.tsx",
+  "src/components/ui/collapse.tsx",
+  "src/components/ui/command.hooks.ts",
+  "src/components/ui/confirmation-dialog.hooks.tsx",
+  "src/components/ui/context-menu.tsx",
+  "src/components/ui/data-grid.tsx",
+  "src/components/ui/data-table.tsx",
+  "src/components/ui/drawer.tsx",
+  "src/components/ui/dropdown.tsx",
+  "src/components/ui/file-upload.tsx",
+  "src/components/ui/hover-card.tsx",
+  "src/components/ui/lazy-load.utils.tsx",
+  "src/components/ui/modal.tsx",
+  "src/components/ui/navigation-menu.tsx",
+  "src/components/ui/pagination.tsx",
+  "src/components/ui/radio.tsx",
+  "src/components/ui/resizable-panels.tsx",
+  "src/components/ui/resizable.tsx",
+  "src/components/ui/search-input.tsx",
+  "src/components/ui/sidebar.tsx",
+  "src/components/ui/sonner.tsx",
+  "src/components/ui/status-badge.tsx",
+  "src/components/ui/tree-view.tsx",
+  "src/components/ui/wizard.tsx",
+  "src/hooks/useCancelamentoNFe.ts",
+  "src/hooks/useGlobalFilterSync.ts",
+  "src/hooks/usePrefetchRoutes.tsx",
+  "src/lib/arquitetura/escopo-empresa.ts",
+  "supabase/functions/asaas-proxy/test_plan.ts",
+  "supabase/functions/bitrix24-webhook/schema.ts",
+  "supabase/functions/bling-webhook/schema.ts",
+  "supabase/functions/external-data/validate_contract.ts",
+  "supabase/functions/sso-test-login/mocks.ts",
+  "supabase/functions/whatsapp-webhook/schema.ts"
+ ],
+ "modulos_mais_acoplados": [
+  {
+   "modulo": "lib",
+   "depende_de": 13,
+   "importado_por": 95
+  },
+  {
+   "modulo": "hooks",
+   "depende_de": 31,
+   "importado_por": 74
+  },
+  {
+   "modulo": "components/ui",
+   "depende_de": 4,
+   "importado_por": 84
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 74,
+   "importado_por": 3
+  },
+  {
+   "modulo": "integrations/supabase",
+   "depende_de": 2,
+   "importado_por": 57
+  },
+  {
+   "modulo": "components/admin",
+   "depende_de": 13,
+   "importado_por": 8
+  },
+  {
+   "modulo": "components/layout",
+   "depende_de": 14,
+   "importado_por": 7
+  },
+  {
+   "modulo": "lib/tributario",
+   "depende_de": 4,
+   "importado_por": 16
+  },
+  {
+   "modulo": "components/navigation",
+   "depende_de": 4,
+   "importado_por": 15
+  },
+  {
+   "modulo": "components/contas-receber",
+   "depende_de": 15,
+   "importado_por": 3
+  },
+  {
+   "modulo": "components/contas-pagar",
+   "depende_de": 15,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/contabilidade",
+   "depende_de": 15,
+   "importado_por": 1
+  },
+  {
+   "modulo": "pages/admin",
+   "depende_de": 14,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/reforma-tributaria",
+   "depende_de": 11,
+   "importado_por": 3
+  },
+  {
+   "modulo": "contexts",
+   "depende_de": 2,
+   "importado_por": 12
+  },
+  {
+   "modulo": "components/conciliacao",
+   "depende_de": 9,
+   "importado_por": 4
+  },
+  {
+   "modulo": "config",
+   "depende_de": 0,
+   "importado_por": 13
+  },
+  {
+   "modulo": "hooks/financial",
+   "depende_de": 6,
+   "importado_por": 7
+  },
+  {
+   "modulo": "pages/tributario",
+   "depende_de": 11,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/auth",
+   "depende_de": 9,
+   "importado_por": 3
+  }
+ ],
+ "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
+}
