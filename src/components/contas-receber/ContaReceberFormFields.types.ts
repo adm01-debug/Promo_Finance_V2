@@ -40,6 +40,7 @@ export interface EmpresaOption {
   cnpj?: string | null;
   regime_tributario?: string | null;
   ativo?: boolean | null;
+  rbt12?: number | null;
 }
 
 export interface CentroCustoOption {
