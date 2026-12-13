@@ -39,6 +39,7 @@ import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { NaoCumulatividadeInfoCard } from './NaoCumulatividadeInfoCard';
+import { CreditoManualDialog } from './CreditoManualDialog';
 
 /** Etapa 44/48/88: só é apropriável o crédito com efeito tributário e vindo do XML. */
 const ehApropriavel = (c: { efeito_tributario?: boolean | null; origem?: string | null }) =>
@@ -60,6 +61,7 @@ export function GestorCreditosTributarios({
   const { creditos, isLoading } = useCreditosTributarios(empresaId);
 
   const [filtroTipo, setFiltroTipo] = useState<'todos' | 'CBS' | 'IBS'>('todos');
+  const [creditoManualOpen, setCreditoManualOpen] = useState(false);
 
   // Resumo calculado dos créditos reais
   const resumo = useMemo(() => {
@@ -470,7 +472,7 @@ export function GestorCreditosTributarios({
               <p className="text-sm mb-4">
                 Os créditos serão gerados automaticamente a partir das NF-e de compra
               </p>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => setCreditoManualOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Registrar Crédito Manual
               </Button>
@@ -478,6 +480,12 @@ export function GestorCreditosTributarios({
           )}
         </CardContent>
       </Card>
+
+      <CreditoManualDialog
+        open={creditoManualOpen}
+        onOpenChange={setCreditoManualOpen}
+        empresaId={empresaId}
+      />
 
       {/* Informações sobre Não-Cumulatividade */}
       <NaoCumulatividadeInfoCard />
