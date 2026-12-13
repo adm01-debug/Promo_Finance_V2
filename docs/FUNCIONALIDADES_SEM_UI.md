@@ -6,8 +6,10 @@
 > 2026-12-02: o item "hook órfão crítico `useBudget`" **não vale mais** (ver
 > correção na própria seção 1). Reconferido em 2026-12-12: os **11 painéis do
 > módulo tributário têm rota dedicada** (ver correção na seção 2) — o gap de rota
-> deixou de existir. O que segue em aberto nesta lista são as **4 Edge Functions
-> cron-only** da seção 3 (admin-only por decisão, não por falta de tela).
+> deixou de existir. Reconferido em 2026-12-13: **a seção 2 inteira está
+> resolvida** (todos os componentes têm rota + sidebar, com evidência) e a
+> **seção 3 caiu para 2 edges**, das quais só `detectar-anomalias-financeiras`
+> ainda é gap real. As demais categorias deste documento estão em **100%**.
 
 **Data da análise:** 2026-04-21
 **Escopo:** 130+ hooks, 54 páginas, 51 edge functions, 100+ componentes-painel
@@ -21,11 +23,11 @@
 | ---------------------------------------------- | -------: | -------------: | ----------------------------------: | ---------: |
 | 🟢 Hooks de domínio                            |      ~95 |            ~95 |  **0** (`useBudget` integrado em dez/2026) |   **100%** |
 | 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |          **11** (módulo tributário) |  **90.0%** |
-| 🟢 Edge Functions sem painel para usuário      |       51 |             47 | **4** (cron-only restritas a admin) |  **92.2%** |
+| 🟢 Edge Functions sem painel para usuário      |       51 |             49 | **2** (1 cron-only de infra + 1 anomalias pendente) |  **96.1%** |
 | 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                 N/A |   **100%** |
-| **TOTAL**                                      | **~280** |       **~265** |                             **~16** | **~94.6%** |
+| **TOTAL**                                      | **~280** |       **~267** |                             **~14** | **~95.0%** |
 
-**Veredito:** sistema com cobertura de UI **excelente (94.6%)**. Os gaps são pontuais e majoritariamente de **exposição/descoberta** (rota, sidebar, deep-link), não de implementação.
+**Veredito:** sistema com cobertura de UI **excelente (95.0%)**. Sobrou **um** gap de exposição real — anomalias financeiras visíveis só para admin — e o restante é cron-only de infraestrutura, onde admin-only é a decisão correta.
 
 ---
 
@@ -115,7 +117,23 @@ Consequência prática: URL compartilhável, deep-link e navegação por command
 
 **Impacto:** usuário não consegue compartilhar URL de uma aba específica, não vê o módulo no sidebar, e o command palette (Ctrl+K) não encontra estes painéis.
 
-### Outros componentes pouco descobríveis
+### Outros componentes pouco descobríveis — RESOLVIDO (reconferido em 2026-12-13)
+
+A tabela de abril abaixo já não descreve o código: **todos os sete itens têm rota própria e entrada na sidebar**. Reconferência linha a linha na `main`:
+
+| Componente | Rota registrada | Evidência |
+| --- | --- | --- |
+| `AssistenteFechamentoMensal` | `/tributario/fechamento-mensal` | `src/routes/tributarioRoutes.tsx:257` → `pages/tributario/FechamentoMensal.tsx` |
+| `ScoringClientesPanel` | `/clientes/scoring` | `src/routes/financeiroRoutes.tsx:165` → `pages/clientes/ScoringClientes.tsx`; sidebar `sidebarNavGroupsData.ts:124` |
+| `MetasFinanceirasPanel` | `/metas` e `/inteligencia` | `src/routes/financeiroRoutes.tsx:151`; `pages/InteligenciaOperacional.tsx:100`; sidebar `:94` |
+| `PortalClientePanel` | `/clientes/portal-tokens` | `src/routes/financeiroRoutes.tsx:158` → `pages/clientes/PortalTokens.tsx`; sidebar `:132` |
+| `AlertasPreditivosPanel` | widget do `DashboardExecutivo` | `components/dashboard/DashboardExecutivo.tsx:135`; sidebar `:99` (`/inteligencia#alertas-preditivos`) |
+| `HealthScoreCard` + `CentroAcoesInteligentes` | `/inteligencia` | `src/routes/geralRoutes.tsx:143` → `pages/InteligenciaOperacional.tsx`; sidebar `:60` e `:66` |
+| `WhatsAppHistoryPanel` | `/cobrancas#whatsapp` | `src/routes/financeiroRoutes.tsx` (`/cobrancas`) + `pages/Cobrancas.tsx`; sidebar `:118` |
+
+Não há trabalho pendente de exposição neste bloco. A única sugestão que continua aberta é o contador de não lidas no sidebar para o WhatsApp, que depende de uma consulta nova à tabela de mensagens — não é descoberta de UI, é funcionalidade nova.
+
+#### Registro histórico (estado de abril/2026)
 
 | Componente                                    | Localização atual                                | Sugestão                                           |
 | --------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
@@ -133,14 +151,28 @@ Consequência prática: URL compartilhável, deep-link e navegação por command
 
 Funções rodam por cron/trigger e produzem dados, mas **só admin vê o resultado**. Usuário financeiro/operacional fica no escuro.
 
+**Reconferido em 2026-12-13:** dois dos três gaps abertos já foram fechados por trabalho posterior. Resta um.
+
 | Edge Function                             | Trigger                            | Resultado visível em                    | Gap                                                              |
 | ----------------------------------------- | ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
-| `gerar-resumo-executivo-semanal`          | Cron Dom 18:00                     | `ResumosExecutivosTab` (admin-only)     | 🟡 Usuário deveria ver "Meus resumos semanais" em `/relatorios`  |
+| `gerar-resumo-executivo-semanal`          | Cron Dom 18:00                     | `ResumosExecutivosTab` (admin) + `RelatoriosResumosSemanais` (usuário) | ✅ **Resolvido** — `pages/Relatorios.tsx:390` renderiza `RelatoriosResumosSemanais` |
 | `calcular-slo-metrics-diario`             | Cron 23:55                         | `SLOPanel` (admin-only)                 | 🔵 OK ser admin-only — métricas de infra                         |
-| `enviar-relatorios-tributarios-agendados` | Cron diário                        | Apenas no e-mail do destinatário        | 🟡 Falta painel "Histórico de envios" em `/relatorios/agendados` |
-| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` (admin-only) | 🟡 Usuário financeiro deveria ver anomalias da própria empresa   |
+| `enviar-relatorios-tributarios-agendados` | Cron diário                        | E-mail + `RelatoriosAgendadosHistoricoExecucoes` | ✅ **Resolvido** — `RelatoriosAgendados.tsx:249` renderiza o histórico de execuções |
+| `detectar-anomalias-financeiras`          | Cron \*/30min                      | `AnomaliasDetectadasPanel` (admin-only) | 🟡 **Pendente** — usuário financeiro deveria ver anomalias da própria empresa (ver abaixo) |
 | `whatsapp-ia-proativo`                    | Manual via `WhatsAppProativoPanel` | OK                                      | ✅ Bem exposto                                                   |
 | `processar-solicitacao-lgpd`              | Manual via `CentroPrivacidadeLGPD` | OK                                      | ✅ Bem exposto                                                   |
+
+### Único gap restante: anomalias financeiras para o usuário da empresa
+
+`AnomaliasDetectadasPanel` está montado em `pages/AdminSystemHealth.tsx` e `pages/admin/InsightsIA.tsx` — as duas rotas exigem papel administrativo de plataforma. O financeiro de uma empresa não tem hoje nenhuma tela onde veja "recebemos 3 anomalias esta semana: 1 salto de despesa em Marketing, 1 pagamento duplicado, 1 receita fora do padrão".
+
+Para ligar isso sem vazar dado entre empresas é preciso, nesta ordem:
+
+1. Confirmar que a tabela de anomalias tem `empresa_id` e policy de RLS que restrinja por empresa — hoje ela é lida por admin com bypass.
+2. Criar uma seção "Anomalias detectadas" dentro de `/inteligencia` (rota não-admin já existente), reaproveitando `AnomaliasList` em vez de duplicar a tabela.
+3. Ajustar o filtro de busca do painel para aplicar a empresa ativa — o componente hoje recebe a lista pronta, então a mudança fica na página, não no componente.
+
+Não implementado ainda porque o passo 1 é verificação de RLS em produção, que só pode ser afirmada com consulta real ao banco — não por leitura de código.
 
 ---
 
