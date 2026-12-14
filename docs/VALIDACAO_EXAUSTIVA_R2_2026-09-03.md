@@ -180,3 +180,30 @@ _Auditoria realizada em: 2026-09-03_
 _Branch: claude/auditoria-tecnica-sistema-9c0mnw_  
 _Nota anterior (PR #57): 5.8/10_  
 _Nota pós esta PR: estimado 7.2/10 (gaps P1 fechados, P0 inexistente, 3 bugs frontend corrigidos)_
+
+---
+
+## 8. Reconferência de 2026-12-13 — matriz de risco residual remedida
+
+Os sete itens da matriz (§6) e as seis ações imediatas (§7) foram remedidos contra a `main`, o código e o banco de produção (`bwwbeyolnnzppeuhgkcd`). O texto acima fica preservado como registro da fotografia de 2026-09-03; o estado real em 2026-12-13 é:
+
+| ID | Estado em 2026-09-03 | Estado medido em 2026-12-13 | Evidência |
+| --- | --- | --- | --- |
+| G1 | Aberto | Fechado | `supabase/functions/sso-initiate/index.ts:127` devolve 429 acima da cota |
+| G2 | Aberto, dependia de decisão de design | Decidido e documentado no próprio código | `external-data/index.ts:153-169` — exige vínculo ativo em `user_empresas`; `empresa_id` serve a auditoria, não a filtro de linha, porque o banco externo não é particionado por empresa |
+| G3 | Aberto | Fechado | `validate-ip-geo/index.ts` limita a 30 requisições por minuto por IP; o `email_informado` bruto é metadado de log, nunca usado em autorização |
+| G4 | Aberto (P1) | Fechado | `src/pages/Auth.hooks.ts:212` passou a usar `is_user_locked` (booleano, executável por `anon` e `authenticated` em produção) e mostra "Sua conta está temporariamente bloqueada..."; `get_lockout_details` segue restrita a `service_role` e não é mais chamada pelo front |
+| M1 | 15 migrations pendentes | Fechado | `schema_migrations` tem 1244 versões para 1244 arquivos de migration |
+| B2 | Aberto | Fechado | `src/hooks/financial/useContasPagar.ts:44,68` substituiu o `.limit(1000)` por laço de páginas; as RPCs de soma não foram necessárias |
+| B4 | Aberto | Fechado | `grep -rl "@ts-nocheck" src` devolve 0 arquivos |
+
+Ações imediatas (§7), uma a uma:
+
+1. PAT rotacionado e migrations aplicadas — feito (1244/1244).
+2. Aplicar 15 migrations — nada pendente.
+3. `USING(true)` residuais — 0 tabelas sem RLS e 0 policies citando rótulos mortos de papel.
+4. RPCs `sum_contas_receber`/`sum_contas_pagar` — dispensadas; a paginação nos hooks resolveu o truncamento.
+5. Regenerar `types.ts` e remover `@ts-nocheck` — feito, 0 ocorrências.
+6. Arquitetura de `external-data` — decidida e documentada.
+
+Nada nesta seção continua pendente de decisão do dono.
