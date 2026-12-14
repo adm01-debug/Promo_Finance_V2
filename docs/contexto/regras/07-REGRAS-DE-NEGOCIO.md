@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86ede6e572` · branch `main` · 2026-12-14 07:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a03ea50f48` · branch `main` · 2026-12-14 08:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6174,7 +6174,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7360 testes em 743 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7365 testes em 744 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6478,7 +6478,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx` | 8 | ProjecaoReformaPersistencia · sem cenário salvo, avisa que não há nenhum · salva uma linha por ano com o mapeamento das colunas · lê apenas o lote mais recente … |
-| … +443 linhas — lista completa em `context.json` | | |
+| … +444 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

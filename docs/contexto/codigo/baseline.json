@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "86ede6e572c4e2101d15579fcc111f8bfd2d2f4a",
+  "commit": "a03ea50f48782bec62c7e2a731f8f6a45b9f60d6",
   "branch": "main",
-  "data_commit": "2026-12-14T07:40:32Z",
+  "data_commit": "2026-12-14T08:12:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a03ea50",
+    "data": "2026-12-14",
+    "assunto": "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)"
+   },
    {
     "sha": "86ede6e",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "ce68197",
     "data": "2026-12-13",
     "assunto": "fix(reforma-tributaria): botão \"Exportar operações\" passa a gerar o CSV (#989)"
-   },
-   {
-    "sha": "53929c2",
-    "data": "2026-12-13",
-    "assunto": "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)"
    }
   ],
-  "arquivos_mudados_7d": 1172,
+  "arquivos_mudados_7d": 1170,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 197
+    "mudancas": 199
    },
    {
     "pasta": "src/components/contabilidade",
@@ -218,11 +218,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5132,
-  "arquivos_codigo": 3321,
-  "linhas_codigo": 573272,
+  "arquivos_total": 5133,
+  "arquivos_codigo": 3322,
+  "linhas_codigo": 573403,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 962,
+  "testes": 963,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 253
@@ -755,8 +755,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 398,
-   "linhas": 75876
+   "arquivos": 399,
+   "linhas": 76007
   },
   "supabase/tests": {
    "arquivos": 2,

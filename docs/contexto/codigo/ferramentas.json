@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3177)",
+   "TypeScript (3178)",
    "SQL (1337)",
    "Markdown (253)",
    "JSON (102)",
@@ -1862,6 +1862,10 @@
    },
    {
     "host": "connector-gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "db.exemplo",
     "arquivos": 1
    },
    {

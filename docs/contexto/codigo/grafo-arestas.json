@@ -13589,6 +13589,7 @@
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/gerar-alertas-dispatcher/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",

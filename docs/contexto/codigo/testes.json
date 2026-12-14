@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 962,
+ "total": 963,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 860
+  "unit": 861
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 105
+   "arquivos": 106
   },
   {
    "padrao": "e2e/",
@@ -7574,7 +7574,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 143,
    "testa": [],
    "casos": 2
   },
@@ -8204,6 +8204,15 @@
     "supabase/functions/_shared/validation.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/gerar-alertas-dispatcher/index.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "supabase/functions/gerar-alertas-dispatcher/index.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/gerar-alertas-tributarios/__tests__/alertas_rt_test.ts",
@@ -9649,6 +9658,7 @@
   "supabase/functions/executar-regua-cobranca/index.ts": 3,
   "supabase/functions/exportar-sped-contribuicoes/layout.ts": 2,
   "supabase/functions/external-data/index.ts": 1,
+  "supabase/functions/gerar-alertas-dispatcher/index.ts": 1,
   "supabase/functions/gerar-alertas-tributarios/index.ts": 4,
   "supabase/functions/gerar-heatmap-tributario/index.ts": 1,
   "supabase/functions/gerar-pdf-tributario/memoria-calculo.ts": 1,
@@ -10026,7 +10036,6 @@
    "expert-agent",
    "gerar-acoes-recomendadas",
    "gerar-alertas",
-   "gerar-alertas-dispatcher",
    "gerar-dre-tributaria",
    "gerar-pacote-evidencias",
    "gerar-relatorio-anual",

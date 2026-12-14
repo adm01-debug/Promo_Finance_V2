@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `86ede6e572c4e2101d15579fcc111f8bfd2d2f4a` (2026-12-14T07:40:32Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a03ea50f48782bec62c7e2a731f8f6a45b9f60d6` (2026-12-14T08:12:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3177), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3178), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5132 |
-| arquivos_codigo | 3321 |
-| linhas_codigo | 573272 |
+| arquivos_total | 5133 |
+| arquivos_codigo | 3322 |
+| linhas_codigo | 573403 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1244 |
 | cron_jobs | 40 |
-| testes | 962 |
+| testes | 963 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 253 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (865), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (651), outro (151), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (651), outro (151), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -504,8 +504,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (12)
 - env.manifest.json (12)
 - scripts/integrity/baseline/expected-policies.json (12)
+- supabase/functions/_shared/testing/contracts.registry.ts (12)
 - package.json (11)
-- supabase/functions/_shared/testing/contracts.registry.ts (11)
 - .github/workflows/ci.yml (10)
 - supabase/config.toml (10)
 - src/integrations/supabase/types.ts (9)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `a03ea50` fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)
 - 2026-12-14 `86ede6e` fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)
 - 2026-12-14 `e463f58` fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)
 - 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `7032b30` fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)
 - 2026-12-13 `292dbe8` fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)
 - 2026-12-13 `82b0df2` docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)
-- 2026-12-13 `b9950cc` docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

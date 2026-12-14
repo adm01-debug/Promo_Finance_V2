@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2376,
- "arestas": 10424,
+ "arestas": 10425,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -97,11 +97,11 @@
    "importado_por": 75
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 74
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "importado_por": 75
   },
   {
-   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 74
   },
   {
