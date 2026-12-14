@@ -229,6 +229,14 @@
       "reason": "DEC-01/RB-009: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
+      "id": "promo-tarefas-ledger",
+      "kind": "legacy",
+      "files": ["scripts/check-migrations.mjs"],
+      "manual": ["node", "scripts/check-migrations.mjs"],
+      "triggers": ["manual"],
+      "reason": "Cópia do kit promo-tarefas (vendor-sync): confere o ledger de migrations (supabase/migrations/ledger.json). O Finance ainda não tem ledger.json, então a operação é só manual — nenhum workflow a chama. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ac9e14a43aebfb27",
       "kind": "legacy",
       "files": [

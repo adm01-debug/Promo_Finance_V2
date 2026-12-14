@@ -27,6 +27,7 @@ import {
   evaluateRequiredMigrations,
   hasTrueDisjunction,
   pendingPrMigrations,
+  pendingPrTables,
   queryReadOnlyCatalog,
   readEnv,
   runCanonicalDbGates,
@@ -116,6 +117,44 @@ test("evaluateLiteralTruePolicies exige allowlist exata sem extras nem ausência
   ]);
 
   assert.throws(() => evaluateLiteralTruePolicies(actual), /extras:|ausentes:/);
+});
+
+test("evaluateLiteralTruePolicies tolera policy literal-true de tabela criada pelo próprio PR", () => {
+  // Mesmo deadlock das migrations: a tabela só existe no canônico depois do
+  // merge, então a allowlist da policy nova virava "ausentes" no próprio PR.
+  const allowlist = [
+    { tableName: "tarefa_feriados", policyName: "tarefa_feriados_ler", cmd: "SELECT", rolesCsv: "authenticated" },
+  ];
+  const rows = [{ tableName: "tarefas", policyName: "tarefas_ler", cmd: "SELECT", rolesCsv: "authenticated" }];
+
+  const pendente = evaluateLiteralTruePolicies(rows.slice(1), allowlist, new Set(["tarefa_feriados"]));
+  assert.equal(pendente.checked, 1);
+  assert.equal(pendente.pendingFromPr, 1);
+
+  // Sem a tabela pendente do PR a ausência continua reprovando.
+  assert.throws(() => evaluateLiteralTruePolicies(rows.slice(1), allowlist), /ausentes: tarefa_feriados\.tarefa_feriados_ler/);
+});
+
+test("pendingPrTables lê o create table das migrations adicionadas pelo PR", () => {
+  const runGit = (args) => {
+    if (args[0] === "diff") return "supabase/migrations/20261222100000_promo_tarefas.sql\n";
+    if (args[0] === "show")
+      return [
+        "-- comentário qualquer",
+        "create table if not exists public.tarefa_feriados (",
+        "  data date primary key",
+        ");",
+        'create table public."tarefa_motivos_cancelamento" (id uuid);',
+      ].join("\n");
+    throw new Error(`git inesperado: ${args.join(" ")}`);
+  };
+
+  const tabelas = pendingPrTables({ GITHUB_BASE_REF: "main" }, runGit);
+  assert.deepEqual([...tabelas].sort(), ["tarefa_feriados", "tarefa_motivos_cancelamento"]);
+});
+
+test("pendingPrTables é vazio fora de um PR", () => {
+  assert.equal(pendingPrTables({}, () => "").size, 0);
 });
 
 test("evaluateInlineTenantPolicies reprova subconsulta inline a user_empresas fora da allowlist", () => {
