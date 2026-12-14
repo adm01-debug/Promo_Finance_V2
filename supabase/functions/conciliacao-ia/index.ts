@@ -139,9 +139,9 @@ serve(
           );
         }
 
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
         // Segredo ausente é falha do servidor (503 nomeando o segredo).
-        if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+        if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
         log.info(
           `Analisando ${transacoes.length} transações contra ${lancamentos.length} lançamentos`
@@ -184,11 +184,11 @@ ${JSON.stringify(historicoFeedback, null, 2)}`
 Encontre os melhores matches e retorne o JSON conforme especificado.`;
 
         const { response: aiResp, text: aiText } = await fetchComTimeout(
-          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          'https://openrouter.ai/api/v1/chat/completions',
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({

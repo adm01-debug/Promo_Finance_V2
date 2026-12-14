@@ -72,9 +72,9 @@ export const handler = async (req: Request): Promise<Response> => {
     const dados = validation.data;
     log.info('Dados validados para análise:', { context: { args: [dados] } });
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY não configurada');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY não configurada');
     }
 
     const prompt = `Você é um CFO especialista em análise financeira. Analise os seguintes dados de fluxo de caixa e forneça insights acionáveis.
@@ -100,11 +100,11 @@ REGRAS:
 5. Sugira ações concretas`;
 
     const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      'https://openrouter.ai/api/v1/chat/completions',
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({

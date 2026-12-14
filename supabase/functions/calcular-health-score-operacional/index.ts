@@ -165,11 +165,11 @@ async function calcularEmpresa(client: ReturnType<typeof createClient>, empresaI
 }
 
 async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
-  const apiKey = Deno.env.get('LOVABLE_API_KEY');
+  const apiKey = Deno.env.get('OPENROUTER_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
     const { response: resp, text: respText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      'https://openrouter.ai/api/v1/chat/completions',
       {
         method: 'POST',
         headers: {
