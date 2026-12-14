@@ -53,8 +53,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
-| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = user_active_filters.user_id) AND ((p.empresa_id IS NULL) OR empresa_acessivel(p.empresa_id)))))))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.id = user_active_filters.user_id) AND ((p.empresa_id IS NULL) OR empresa_acessivel(p.empresa_id)))))))` |
 
 ### `user_active_filters_owner`
 

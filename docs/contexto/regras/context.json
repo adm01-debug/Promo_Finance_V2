@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
+  "sha": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 19:42 UTC",
-  "files_total": 5211,
-  "code_files": 4691,
-  "code_lines": 668336
+  "generated_at": "2026-12-14 21:36 UTC",
+  "files_total": 5212,
+  "code_files": 4692,
+  "code_lines": 668345
  },
  "version": "1.3.2",
- "facts_hash": "66a9e805d691a40d",
+ "facts_hash": "c219edf312407b53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
   "languages": {
    ".ts": 1728,
    ".tsx": 1477,
-   ".sql": 1339,
+   ".sql": 1340,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -56412,6 +56412,14 @@
     "src": "supabase/migrations/20261216090000_eventos_publicar_sem_destino_visivel.sql"
    },
    {
+    "name": "idx_notas_fiscais_ocr_conta_pagar_id",
+    "table": "notas_fiscais_ocr",
+    "columns": "conta_pagar_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -58126,6 +58134,7 @@
    "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql",
    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
    "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
+   "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -83129,8 +83138,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1246,
-   "lines": 100397,
+   "files": 1247,
+   "lines": 100406,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -314799,6 +314808,10 @@
    "path": "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
    "lines": 9
   },
+  "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql": {
+   "path": "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
+   "lines": 9
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -315028,10 +315041,19 @@
   }
  },
  "git": {
-  "sha": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
+  "sha": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "33be65d",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)",
+    "files": [
+     "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql"
+    ]
+   },
    {
     "sha": "74fcd7e",
     "date": "2026-12-14",
@@ -315438,17 +315460,6 @@
      "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
      "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
     ]
-   },
-   {
-    "sha": "d294c7a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)",
-    "files": [
-     "src/components/dashboard/DashboardExecutivo.tsx",
-     "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
-     "src/components/dashboard/dashboard-executivo-export.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315509,6 +315520,10 @@
     2
    ],
    [
+    "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
     1
    ],
@@ -315526,10 +315541,6 @@
    ],
    [
     "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Cobrancas.tsx",
     1
    ]
   ]

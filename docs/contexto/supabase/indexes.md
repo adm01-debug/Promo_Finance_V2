@@ -561,6 +561,7 @@ Uso e tamanho em `stats.md`.
 | public.notas_fiscais | notas_fiscais_pkey | btree | id | sim | sim |  |
 | public.notas_fiscais_itens | notas_fiscais_itens_nota_item_uk | btree | nota_fiscal_id, n_item | sim | sim |  |
 | public.notas_fiscais_itens | notas_fiscais_itens_pkey | btree | id | sim | sim |  |
+| public.notas_fiscais_ocr | idx_notas_fiscais_ocr_conta_pagar_id | btree | conta_pagar_id | não | sim |  |
 | public.notas_fiscais_ocr | idx_notas_fiscais_ocr_criado_por | btree | criado_por, created_at | não | sim |  |
 | public.notas_fiscais_ocr | idx_notas_fiscais_ocr_empresa_id | btree | empresa_id | não | sim |  |
 | public.notas_fiscais_ocr | notas_fiscais_ocr_pkey | btree | id | sim | sim |  |

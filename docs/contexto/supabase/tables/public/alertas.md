@@ -59,7 +59,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| USING | `((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
 
 ### `Owner manage alertas`

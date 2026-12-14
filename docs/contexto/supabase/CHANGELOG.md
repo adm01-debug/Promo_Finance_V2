@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 21:44 UTC
+
+- **functions** alterado (3): `public.empresa_acessivel(_empresa_id uuid)`, `public.gate_25_policies_sem_tenant()`, `public.has_role(_user_id uuid, _role app_role)`
+- **indexes** adicionado (1): `public.idx_notas_fiscais_ocr_conta_pagar_id`
+- **lints** removido (2): `fk_without_index:public.notas_fiscais_ocr.notas_fiscais_ocr_conta_pagar_id_fkey`, `policy_auth_fn_not_wrapped:public.vendas_recebidas.Financeiro le vendas recebidas`
+- **migrations** adicionado (2): `20261219140000_gate25_fecha_3_gaps_producao`, `20261219150000_fk_notas_fiscais_ocr_conta_pagar`
+- **policies (RLS)** alterado (3): `public.alertas.Admins podem ver alertas do vigia de saude`, `public.user_active_filters.admins_all_user_active_filters`, `public.vendas_recebidas.Financeiro le vendas recebidas`
+
 ## 2026-12-14 10:39 UTC
 
 - **colunas** adicionado (1): `public.elisao_tarefas_acionaveis.checklist`

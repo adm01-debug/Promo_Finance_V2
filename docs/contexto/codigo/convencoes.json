@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)",
    "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)",
    "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)",
    "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)",
-   "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)",
-   "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)"
+   "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

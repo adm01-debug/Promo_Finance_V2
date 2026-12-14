@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1246,
+ "migrations": 1247,
  "seeds": [],
  "avisos": [
   "221 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -34087,6 +34087,11 @@
     {
      "nome": "idx_nf_ocr_empresa",
      "colunas": "empresa_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_notas_fiscais_ocr_conta_pagar_id",
+     "colunas": "conta_pagar_id",
      "unico": false
     },
     {

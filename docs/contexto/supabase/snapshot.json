@@ -78953,7 +78953,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 110,
+          "code_total_files": 111,
           "cron": [],
           "db": [
             "public.cadastrar_chave_pix_fornecedor",
@@ -80783,9 +80783,13 @@
             {
               "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.get_db_gate_findings",
@@ -83145,7 +83149,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 225,
+          "code_total_files": 226,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -101401,6 +101405,20 @@
       },
       {
         "columns": [
+          "conta_pagar_id"
+        ],
+        "definition": "CREATE INDEX idx_notas_fiscais_ocr_conta_pagar_id ON public.notas_fiscais_ocr USING btree (conta_pagar_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_notas_fiscais_ocr_conta_pagar_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "notas_fiscais_ocr"
+      },
+      {
+        "columns": [
           "criado_por",
           "created_at"
         ],
@@ -106061,12 +106079,6 @@
       {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['conta_pagar_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.notas_fiscais_ocr.notas_fiscais_ocr_conta_pagar_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['conta_pagar_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.pagamentos_nao_realizados.pagamentos_nao_realizados_conta_pagar_id_fkey",
         "severity": "BAIXA"
       },
@@ -106878,12 +106890,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_preferences.preferencias_sistema_update_own",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.vendas_recebidas.Financeiro le vendas recebidas",
         "severity": "BAIXA"
       },
       {
@@ -113991,10 +113997,22 @@
         "version": "20261219130000"
       },
       {
+        "name": "gate25_fecha_3_gaps_producao",
+        "statements": 4,
+        "statements_sha": "def6852f2214688d",
+        "version": "20261219140000"
+      },
+      {
         "name": "elisao_tarefas_checklist",
         "statements": 2,
         "statements_sha": "db95be0d013fdc02",
         "version": "20261219140200"
+      },
+      {
+        "name": "fk_notas_fiscais_ocr_conta_pagar",
+        "statements": 1,
+        "statements_sha": "da474353b858d3b7",
+        "version": "20261219150000"
       }
     ],
     "policies": [
@@ -114103,7 +114121,7 @@
         ],
         "schema": "public",
         "table": "alertas",
-        "using": "((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "using": "((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -120740,8 +120758,8 @@
         ],
         "schema": "public",
         "table": "user_active_filters",
-        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
-        "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = user_active_filters.user_id) AND ((p.empresa_id IS NULL) OR empresa_acessivel(p.empresa_id)))))))",
+        "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = user_active_filters.user_id) AND ((p.empresa_id IS NULL) OR empresa_acessivel(p.empresa_id)))))))"
       },
       {
         "cmd": "ALL",
@@ -121124,7 +121142,7 @@
         ],
         "schema": "public",
         "table": "vendas_recebidas",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'financeiro'::app_role))",
+        "using": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)) AND (EXISTS ( SELECT 1\n   FROM contas_receber cr\n  WHERE ((cr.id = vendas_recebidas.conta_receber_id) AND ((cr.empresa_id IS NULL) OR empresa_acessivel(cr.empresa_id))))))",
         "with_check": null
       },
       {

@@ -55,6 +55,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_notas_fiscais_ocr_conta_pagar_id | btree | conta_pagar_id | não | sim |  | `CREATE INDEX idx_notas_fiscais_ocr_conta_pagar_id ON public.notas_fiscais_ocr USING btree (conta_pagar_id)` |
 | idx_notas_fiscais_ocr_criado_por | btree | criado_por, created_at | não | sim |  | `CREATE INDEX idx_notas_fiscais_ocr_criado_por ON public.notas_fiscais_ocr USING btree (criado_por, created_at DESC)` |
 | idx_notas_fiscais_ocr_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_notas_fiscais_ocr_empresa_id ON public.notas_fiscais_ocr USING btree (empresa_id)` |
 | notas_fiscais_ocr_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notas_fiscais_ocr_pkey ON public.notas_fiscais_ocr USING btree (id)` |

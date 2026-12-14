@@ -1248,4 +1248,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219120100 | [cron_slo_com_authorization](migrations/20261219120100_cron_slo_com_authorization.sql) | 0 |
 | 20261219120200 | [cron_conformidade_com_authorization](migrations/20261219120200_cron_conformidade_com_authorization.sql) | 0 |
 | 20261219130000 | [evento_fila_saude_security_invoker](migrations/20261219130000_evento_fila_saude_security_invoker.sql) | 1 |
+| 20261219140000 | [gate25_fecha_3_gaps_producao](migrations/20261219140000_gate25_fecha_3_gaps_producao.sql) | 4 |
 | 20261219140200 | [elisao_tarefas_checklist](migrations/20261219140200_elisao_tarefas_checklist.sql) | 2 |
+| 20261219150000 | [fk_notas_fiscais_ocr_conta_pagar](migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql) | 1 |

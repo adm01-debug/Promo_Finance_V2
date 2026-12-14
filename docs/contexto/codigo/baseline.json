@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
+  "commit": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
   "branch": "main",
-  "data_commit": "2026-12-14T18:59:52Z",
+  "data_commit": "2026-12-14T20:15:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "33be65d",
+    "data": "2026-12-14",
+    "assunto": "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)"
+   },
    {
     "sha": "74fcd7e",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "82b0df2",
     "data": "2026-12-13",
     "assunto": "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)"
-   },
-   {
-    "sha": "b9950cc",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)"
    }
   ],
-  "arquivos_mudados_7d": 1081,
+  "arquivos_mudados_7d": 1082,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/conciliacao",
@@ -301,15 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 314
-   },
-   {
-    "autor": "Claude",
-    "commits": 65
+    "commits": 315
    },
    {
     "autor": "Copilot",
     "commits": 65
+   },
+   {
+    "autor": "Claude",
+    "commits": 64
    },
    {
     "autor": "Copilot App",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5177,
+  "arquivos_total": 5178,
   "arquivos_codigo": 3351,
   "linhas_codigo": 576519,
   "rotas": 134,
@@ -338,7 +338,7 @@
   "hooks": 345,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1246,
+  "migrations": 1247,
   "cron_jobs": 40,
   "testes": 981,
   "workflows": 20,
