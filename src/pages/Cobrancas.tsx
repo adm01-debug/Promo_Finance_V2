@@ -31,6 +31,7 @@ import {
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { NegociacaoIA } from '@/components/cobranca/NegociacaoIA';
 import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaStatusPanel } from '@/components/cobranca/ReguaStatusPanel';
 import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { FilaCobrancasPanel } from '@/components/cobranca/FilaCobrancasPanel';
 import { NegativacoesProtestosPanel } from '@/components/cobranca/NegativacoesProtestosPanel';
@@ -207,6 +208,7 @@ export default function Cobrancas() {
         <TabsContent value="regua">
           <div className="space-y-6">
             <ReguaCobrancaConfig />
+            <ReguaStatusPanel />
             <ReguaEtapasEditor />
           </div>
         </TabsContent>
