@@ -126,7 +126,10 @@ Tom: executivo, direto, em português brasileiro. Máximo 600 palavras.`;
     'https://openrouter.ai/api/v1/chat/completions',
     {
       method: 'POST',
-      headers: { Authorization: `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
         model: 'openai/gpt-5-mini',
         messages: [
