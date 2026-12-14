@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ENDPOINTS_API } from './endpoints-api';
 
@@ -47,10 +48,12 @@ export function DocumentacaoAPI() {
         <div className="p-4 rounded-lg bg-muted/50 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Key className="h-4 w-4" />
-            <span className="font-mono text-sm">API Key: ••••••••••••</span>
+            <span className="text-sm text-muted-foreground">
+              As chaves são geradas, copiadas e revogadas na administração de chaves de API.
+            </span>
           </div>
-          <Button variant="outline" size="sm">
-            Gerar Nova Chave
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/admin/api">Gerenciar Chaves</Link>
           </Button>
         </div>
 
