@@ -44,17 +44,12 @@ import { RelatoriosVisaoGeral } from '@/components/relatorios/RelatoriosVisaoGer
 import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
-import {
-  RelatoriosModelos,
-  type ModeloRelatorio,
-} from '@/components/relatorios/RelatoriosModelos';
+import { RelatoriosModelos, type ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
 import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { useNavigate } from 'react-router-dom';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
-
-
 
 // Só os modelos cuja exportação existe de fato nesta página. Os demais dizem isso
 // na interface em vez de fingir que geraram um arquivo.
