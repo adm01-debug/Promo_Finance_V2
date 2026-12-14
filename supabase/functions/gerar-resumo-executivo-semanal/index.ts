@@ -37,7 +37,7 @@ interface KPIs {
 
 async function gerarResumoEmpresa(
   supabase: any,
-  LOVABLE_API_KEY: string,
+  OPENROUTER_API_KEY: string,
   empresaId: string,
   semanaInicio: string,
   semanaFim: string
@@ -123,10 +123,13 @@ Dados da semana ${semanaInicio} a ${semanaFim}:
 Tom: executivo, direto, em português brasileiro. Máximo 600 palavras.`;
 
   const { response: aiResp, text: aiText } = await fetchComTimeout(
-    'https://ai.gateway.lovable.dev/v1/chat/completions',
+    'https://openrouter.ai/api/v1/chat/completions',
     {
       method: 'POST',
-      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
         model: 'openai/gpt-5-mini',
         messages: [
@@ -163,7 +166,7 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
         const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
@@ -223,7 +226,7 @@ serve(
           try {
             const { kpis, resumoMd } = await gerarResumoEmpresa(
               supabase,
-              LOVABLE_API_KEY,
+              OPENROUTER_API_KEY,
               emp.id,
               sIni,
               sFim
