@@ -30,7 +30,7 @@ interface ResultadoEmpresa {
 async function analisarEmpresa(
   supabase: SupabaseClient,
   empresaId: string,
-  LOVABLE_API_KEY: string,
+  OPENROUTER_API_KEY: string,
   requestId: string
 ): Promise<ResultadoEmpresa> {
   // Buscar dados financeiros para análise
@@ -190,15 +190,15 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
   log.info('[executar-analise-preditiva] Chamando IA...');
 
   const { response: aiResp, text: aiText } = await fetchComTimeout(
-    'https://ai.gateway.lovable.dev/v1/chat/completions',
+    'https://openrouter.ai/api/v1/chat/completions',
     {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-3-flash-preview',
         messages: [
           {
             role: 'system',
@@ -409,9 +409,9 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     log.info('[executar-analise-preditiva] Iniciando análise preditiva agendada...');
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY is not configured');
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -433,7 +433,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const falhas: { empresa_id: string; erro: string }[] = [];
     for (const empresaId of empresaIds) {
       try {
-        resultados.push(await analisarEmpresa(supabase, empresaId, LOVABLE_API_KEY, requestId));
+        resultados.push(await analisarEmpresa(supabase, empresaId, OPENROUTER_API_KEY, requestId));
       } catch (erro) {
         const msg = erro instanceof Error ? erro.message : 'Erro desconhecido';
         log.error(`[executar-analise-preditiva] Falha na empresa ${empresaId}:`, {
