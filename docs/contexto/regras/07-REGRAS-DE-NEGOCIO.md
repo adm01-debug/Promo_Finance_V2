@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e463f58fb2` · branch `main` · 2026-12-14 07:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86ede6e572` · branch `main` · 2026-12-14 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1879,6 +1879,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StatusConvite | PENDENTE \| UTILIZADO \| EXPIRADO | `src/lib/organizacoes/convites.ts` |
 | MotivoRecusaConvite | CONVITE_INEXISTENTE \| CONVITE_UTILIZADO \| CONVITE_EXPIRADO \| EMAIL_DIVERGENTE | `src/lib/organizacoes/convites.ts` |
 | OrigemValor | lei \| simulado | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
+| AliquotaAntiga | ICMS \| ISS \| PIS \| COFINS | `src/lib/reforma-tributaria/types.ts` |
 | MOTIVOS_CONTINGENCIA | 'SEFAZ indisponível - manutenção programada', 'SEFAZ indisponível - problemas técnicos', 'Problemas de conectividade local', 'Timeout na comunicação com SEFAZ', 'Erro de certificado digital', 'Falha no webservice da SEFAZ', 'Contingência preventiva - evento especial', 'Outro motivo', | `src/lib/sefaz-contingency/constants.ts` |
 | ContingencyMode | normal \| SCAN \| DPEC \| FSDA \| SVCAN \| SVCRS \| offline | `src/lib/sefaz-contingency/types.ts` |
 | StatusToken | ativo \| expirado \| usado | `src/lib/seguranca/tokens-conta.ts` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DivergenceDirection | in-sync \| remote-newer \| local-newer \| remote-only \| local-only \| none \| unknown | `src/pages/configuracoes/filtros-salvos/types.ts` |
 | UFS | 'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO', | `src/pages/tributario/consulta-rapida/ufs.ts` |
 | RISCOS | 'BAIXO', 'MEDIO', 'ALTO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| CATEGORIAS | 'EXPORTACAO', 'INCENTIVO', 'JUDICIAL', 'OPERACIONAL', 'SOCIETARIO', | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| … +55 linhas — lista completa em `context.json` | | |
+| … +56 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4819,8 +4819,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const isRejecting = offsetX < -SWIPE_THRESHOLD * 0.5;` | `src/components/pix-hub/AprovacaoRapidaMobile.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/quick-create/QuickCreateModal.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/reforma-tributaria/AlertasTributarios.tsx` |
+| `Em branco usa o padrão: ICMS 18%, ISS 5%, PIS 1,65% e COFINS 7,6%.` | `src/components/reforma-tributaria/CalculadoraTributos.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/reforma-tributaria/CronogramaTransicao.tsx` |
 | `transition={{ delay: 0.3 + i * 0.1 }}` | `src/components/reforma-tributaria/ProgressoMigracao.tsx` |
+| `O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então` | `src/components/reforma-tributaria/ResultadoTributos.tsx` |
 | `Limite de compensação: 30% do lucro real` | `src/components/reforma-tributaria/irpj-csll/IRPJCSLLCalculadora.tsx` |
 | `Alíquota: {(aliquotaIRPJ * 100).toFixed(0)}% + 10% adicional` | `src/components/reforma-tributaria/irpj-csll/IRPJCSLLResumoCards.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/components/relatorios/InsightsIA.tsx` |
@@ -5014,9 +5016,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irpjBase = lucroReal * 0.15;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisCredito = baseCreditos * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisDebito = baseNormalPisCofins * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| `if (baseCreditos < receitaLiquida * 0.3)` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
-| … +200 linhas — lista completa em `context.json` | |
+| … +202 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6174,7 +6174,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7352 testes em 741 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7360 testes em 743 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6478,7 +6478,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx` | 8 | ProjecaoReformaPersistencia · sem cenário salvo, avisa que não há nenhum · salva uma linha por ano com o mapeamento das colunas · lê apenas o lote mais recente … |
-| … +441 linhas — lista completa em `context.json` | | |
+| … +443 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6952,6 +6952,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | a mensagem de cada regra para o usuário conferir com o contador. | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx` |
 | A validação só roda na gravação: na prévia a ausência de alertas não | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx` |
 | CBS/IBS compensável não entra, então a % não pode incluir esses valores. | `src/components/reforma-tributaria/ResultadoTributos.tsx` |
+| Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */} | `src/components/reforma-tributaria/ResultadoTributos.tsx` |
 | * Apenas colunas visíveis (já filtradas pelo chamador) */ | `src/components/shared/ViewExportButton.tsx` |
 | o nominal: a convenção líquida é a regra do projeto e este arquivo era | `src/components/tesouraria/ProjectedCashFlowChart.tsx` |
 | Preview, validação e UPSERT em lote | `src/components/tributario/CsvImportDialog.tsx` |
@@ -7101,5 +7102,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Dados do painel de observabilidade do banco (somente admin). | `src/hooks/useObservabilidadeBanco.ts` |
 | (seletor do HistoricoTab -> atualizarStatus), e apagar por id apenas | `src/hooks/useOportunidadesElisao.ts` |
 | , nota:notas_fiscais_ocr(*), regra:elisao_regras_creditos(*)') | `src/hooks/useOportunidadesElisao.ts` |
-| Auto-validação de consistência | `src/hooks/useOportunidadesElisao.ts` |
-| … +837 linhas — lista completa em `context.json` | |
+| … +838 linhas — lista completa em `context.json` | |

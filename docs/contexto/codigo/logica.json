@@ -4908,7 +4908,7 @@
     "calcularTributosReforma"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 178,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4921,7 +4921,7 @@
    "usado_por_modulos": [
     "lib"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -5060,6 +5060,7 @@
    "arquivo": "src/lib/reforma-tributaria/types.ts",
    "camada": "lib",
    "exports": [
+    "AliquotaAntiga",
     "DadosCredito",
     "DadosOperacao",
     "DadosSimulacao",
@@ -5069,7 +5070,7 @@
     "ResultadoSimulacao"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 173,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5084,7 +5085,7 @@
     "lib/contabilidade",
     "lib/reforma-tributaria"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (649)",
+   "co-localizado (__tests__) (651)",
    "outro (151)",
    "co-localizado (*.test) (105)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)",
    "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)",
    "fix(ui): botões de API saem do vazio e ganham destino real (#1010)",
    "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)",
-   "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)",
-   "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)"
+   "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

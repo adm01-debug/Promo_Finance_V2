@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e463f58fb22fc4939da9ef6bd8e978f528571275",
+  "sha": "86ede6e572c4e2101d15579fcc111f8bfd2d2f4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 07:34 UTC",
-  "files_total": 5164,
-  "code_files": 4657,
-  "code_lines": 664727
+  "generated_at": "2026-12-14 07:59 UTC",
+  "files_total": 5166,
+  "code_files": 4659,
+  "code_lines": 664935
  },
  "version": "1.3.2",
- "facts_hash": "249c14c55d84175f",
+ "facts_hash": "2cb4b95d3bced24f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1721,
-   ".tsx": 1453,
+   ".ts": 1722,
+   ".tsx": 1454,
    ".sql": 1337,
    ".mjs": 84,
    ".py": 46,
@@ -77828,7 +77828,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1248,
+  "components_count": 1249,
   "hooks": [
    {
     "name": "useContacts",
@@ -81533,8 +81533,8 @@
   },
   {
    "module": "src/components",
-   "files": 1245,
-   "lines": 205837,
+   "files": 1246,
+   "lines": 205970,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82212,8 +82212,8 @@
   },
   {
    "module": "src/lib",
-   "files": 593,
-   "lines": 83451,
+   "files": 594,
+   "lines": 83526,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -92606,6 +92606,11 @@
     "values": "lei | simulado"
    },
    {
+    "file": "src/lib/reforma-tributaria/types.ts",
+    "name": "AliquotaAntiga",
+    "values": "ICMS | ISS | PIS | COFINS"
+   },
+   {
     "file": "src/lib/sefaz-contingency/constants.ts",
     "name": "MOTIVOS_CONTINGENCIA",
     "values": "'SEFAZ indisponível - manutenção programada', 'SEFAZ indisponível - problemas técnicos', 'Problemas de conectividade local', 'Timeout na comunicação com SEFAZ', 'Erro de certificado digital', 'Falha no webservice da SEFAZ', 'Contingência preventiva - evento especial', 'Outro motivo',"
@@ -99436,6 +99441,10 @@
    {
     "file": "src/components/reforma-tributaria/ResultadoTributos.tsx",
     "text": "CBS/IBS compensável não entra, então a % não pode incluir esses valores."
+   },
+   {
+    "file": "src/components/reforma-tributaria/ResultadoTributos.tsx",
+    "text": "Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */}"
    },
    {
     "file": "src/components/shared/ViewExportButton.tsx",
@@ -142108,12 +142117,20 @@
     "line": "transition={{ delay: index * 0.05 }}"
    },
    {
+    "file": "src/components/reforma-tributaria/CalculadoraTributos.tsx",
+    "line": "Em branco usa o padrão: ICMS 18%, ISS 5%, PIS 1,65% e COFINS 7,6%."
+   },
+   {
     "file": "src/components/reforma-tributaria/CronogramaTransicao.tsx",
     "line": "transition={{ delay: index * 0.1 }}"
    },
    {
     "file": "src/components/reforma-tributaria/ProgressoMigracao.tsx",
     "line": "transition={{ delay: 0.3 + i * 0.1 }}"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ResultadoTributos.tsx",
+    "line": "O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então"
    },
    {
     "file": "src/components/reforma-tributaria/irpj-csll/IRPJCSLLCalculadora.tsx",
@@ -148440,6 +148457,18 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/AnimatedCounter.test.tsx",
     "name": "renderiza prefix + suffix juntos"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+    "name": "CalculadoraTributos — alíquotas antigas"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+    "name": "avisa quando o formulário não informa alíquota alguma"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+    "name": "informar as quatro alíquotas remove o aviso do resultado"
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
@@ -162720,6 +162749,26 @@
    {
     "file": "src/lib/pdf-generator/__tests__/conciliacao.test.ts",
     "name": "gera tabela vazia sem quebrar quando dados vazios"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    "name": "aliquotas presumidas (achado 9 do ADR-003)"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    "name": "sinaliza as quatro aliquotas quando a operacao nao informa nenhuma"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    "name": "nao sinaliza nada quando todas as aliquotas vem da operacao"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    "name": "sinaliza apenas a aliquota faltante"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    "name": "mantem o valor apurado igual ao padrao (sinaliza sem alterar calculo)"
    },
    {
     "file": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
@@ -243202,7 +243251,7 @@
   },
   "src/components/reforma-tributaria/CalculadoraTributos.tsx": {
    "path": "src/components/reforma-tributaria/CalculadoraTributos.tsx",
-   "lines": 308,
+   "lines": 374,
    "exports": [
     "function CalculadoraTributos"
    ],
@@ -243223,6 +243272,9 @@
      "params": "",
      "body": "const { anoReferencia, calcularTributos, regimesEspeciais, impostosSeletivos, faseAtual } = useReformaTributaria(); // Estado do formulário const [valorOperacao, setValorOperacao] = useState<number>(10000); const [tipoOperacao, setTipoOperacao] = useState<TipoOperacao>('venda'); const [ufOrigem, setUfOrigem] = useState('SP'); const [ufDestino, setUfDestino] = useState('RJ'); const [cfop, setCfop] = useState('5102'); const [ncm, setNcm] = useState(''); const [regimeEspecial, setRegimeEspecial] = …"
     }
+   ],
+   "percents": [
+    "Em branco usa o padrão: ICMS 18%, ISS 5%, PIS 1,65% e COFINS 7,6%."
    ]
   },
   "src/components/reforma-tributaria/CalculoIvaPanel.tsx": {
@@ -243904,12 +243956,16 @@
   },
   "src/components/reforma-tributaria/ResultadoTributos.tsx": {
    "path": "src/components/reforma-tributaria/ResultadoTributos.tsx",
-   "lines": 294,
+   "lines": 313,
    "exports": [
     "function ResultadoTributos"
    ],
    "rule_comments": [
-    "CBS/IBS compensável não entra, então a % não pode incluir esses valores."
+    "CBS/IBS compensável não entra, então a % não pode incluir esses valores.",
+    "Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */}"
+   ],
+   "percents": [
+    "O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então"
    ]
   },
   "src/components/reforma-tributaria/RetencoesFonte.helpers.ts": {
@@ -244012,6 +244068,17 @@
     "mantém tabular-nums com className adicional",
     "Props combinadas",
     "renderiza prefix + suffix juntos"
+   ]
+  },
+  "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "doc": "Testes — CalculadoraTributos (alíquotas ICMS/ISS/PIS/COFINS) Achado 9 do ADR-003: o motor presumia as alíquotas antigas em silêncio porque a tela não oferecia os campos. O resultado passou a avisar quais foram presumidas; estes testes cobrem a outra ponta — o formulário informa de fato as alíquotas …",
+   "tests": [
+    "CalculadoraTributos — alíquotas antigas",
+    "avisa quando o formulário não informa alíquota alguma",
+    "informar as quatro alíquotas remove o aviso do resultado"
    ]
   },
   "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx": {
@@ -274949,7 +275016,7 @@
   },
   "src/lib/reforma-tributaria/calcular-tributos.ts": {
    "path": "src/lib/reforma-tributaria/calcular-tributos.ts",
-   "lines": 160,
+   "lines": 179,
    "exports": [
     "function calcularTributosReforma"
    ],
@@ -275066,18 +275133,37 @@
   },
   "src/lib/reforma-tributaria/types.ts": {
    "path": "src/lib/reforma-tributaria/types.ts",
-   "lines": 164,
+   "lines": 174,
    "exports": [
     "interface DadosOperacao",
     "interface ResultadoIsencao",
     "interface ResultadoCalculo",
+    "type AliquotaAntiga",
     "interface DadosCredito",
     "interface ResultadoCredito",
     "interface DadosSimulacao",
     "interface ResultadoSimulacao"
    ],
+   "enums": [
+    {
+     "name": "AliquotaAntiga",
+     "values": "ICMS | ISS | PIS | COFINS"
+    }
+   ],
    "rule_comments": [
     "Neste caso NÃO compõem a carga tributária efetiva — apenas informativo."
+   ]
+  },
+  "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts": {
+   "path": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "aliquotas presumidas (achado 9 do ADR-003)",
+    "sinaliza as quatro aliquotas quando a operacao nao informa nenhuma",
+    "nao sinaliza nada quando todas as aliquotas vem da operacao",
+    "sinaliza apenas a aliquota faltante",
+    "mantem o valor apurado igual ao padrao (sinaliza sem alterar calculo)"
    ]
   },
   "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts": {
@@ -314105,10 +314191,24 @@
   }
  },
  "git": {
-  "sha": "e463f58fb22fc4939da9ef6bd8e978f528571275",
+  "sha": "86ede6e572c4e2101d15579fcc111f8bfd2d2f4a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "86ede6e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)",
+    "files": [
+     "src/components/reforma-tributaria/CalculadoraTributos.tsx",
+     "src/components/reforma-tributaria/ResultadoTributos.tsx",
+     "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+     "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+     "src/lib/reforma-tributaria/calcular-tributos.ts",
+     "src/lib/reforma-tributaria/types.ts"
+    ]
+   },
    {
     "sha": "e463f58",
     "date": "2026-12-14",
@@ -314455,15 +314555,6 @@
     "files": [
      "src/pages/tributario/ProjecaoReforma.tsx"
     ]
-   },
-   {
-    "sha": "7655ee0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)",
-    "files": [
-     "supabase/migrations/20261219120200_cron_conformidade_com_authorization.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -314504,6 +314595,30 @@
     2
    ],
    [
+    "src/components/reforma-tributaria/CalculadoraTributos.tsx",
+    1
+   ],
+   [
+    "src/components/reforma-tributaria/ResultadoTributos.tsx",
+    1
+   ],
+   [
+    "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/calcular-tributos.ts",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/types.ts",
+    1
+   ],
+   [
     "src/components/api/DocumentacaoAPI.tsx",
     1
    ],
@@ -314521,30 +314636,6 @@
    ],
    [
     "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
-    1
-   ],
-   [
-    "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-    1
-   ],
-   [
-    "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
-    1
-   ],
-   [
-    "docs/REAUDITORIA_FINAL.md",
-    1
-   ],
-   [
-    "src/components/asaas/CobrancaCardForm.tsx",
-    1
-   ],
-   [
-    "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
     1
    ]
   ]

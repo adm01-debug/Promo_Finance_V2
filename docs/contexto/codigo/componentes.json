@@ -9853,7 +9853,7 @@
     "CalculadoraTributos"
    ],
    "export_default": "CalculadoraTributos",
-   "linhas": 307,
+   "linhas": 373,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useReformaTributaria"
@@ -10522,7 +10522,7 @@
     "ResultadoTributos"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 312,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [],
    "tabelas": [],

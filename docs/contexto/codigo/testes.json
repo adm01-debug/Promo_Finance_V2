@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 960,
+ "total": 962,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 858
+  "unit": 860
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 649
+   "arquivos": 651
   },
   {
    "padrao": "outro",
@@ -2313,6 +2313,16 @@
     "src/components/reforma-tributaria/AnimatedCounter.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/reforma-tributaria/CalculadoraTributos.tsx",
+    "src/lib/reforma-tributaria/calcular-tributos.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
@@ -5547,6 +5557,16 @@
     "src/lib/queryClient.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/reforma-tributaria/__tests__/calcular-tributos.aliquotas-padrao.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/lib/reforma-tributaria/calcular-tributos.ts",
+    "src/lib/reforma-tributaria/types.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/reforma-tributaria/__tests__/calcular-tributos.residuais.test.ts",
@@ -9038,6 +9058,7 @@
   "src/components/quick-create/QuickCreateModal.tsx": 1,
   "src/components/reforma-tributaria/AlertasTributarios.tsx": 1,
   "src/components/reforma-tributaria/AnimatedCounter.tsx": 1,
+  "src/components/reforma-tributaria/CalculadoraTributos.tsx": 1,
   "src/components/reforma-tributaria/CalculoIvaPanel.tsx": 1,
   "src/components/reforma-tributaria/EmptyStateTributario.tsx": 1,
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": 1,
@@ -9352,11 +9373,11 @@
   "src/lib/queryClient.ts": 6,
   "src/lib/reforma-tributaria-calculator.ts": 1,
   "src/lib/reforma-tributaria/arredondamento.ts": 1,
-  "src/lib/reforma-tributaria/calcular-tributos.ts": 2,
+  "src/lib/reforma-tributaria/calcular-tributos.ts": 4,
   "src/lib/reforma-tributaria/cronograma-oficial.ts": 2,
   "src/lib/reforma-tributaria/simulador.ts": 1,
   "src/lib/reforma-tributaria/totalizar.ts": 1,
-  "src/lib/reforma-tributaria/types.ts": 2,
+  "src/lib/reforma-tributaria/types.ts": 3,
   "src/lib/safe-markdown.ts": 1,
   "src/lib/scrollMemory.ts": 3,
   "src/lib/secure-random.ts": 1,

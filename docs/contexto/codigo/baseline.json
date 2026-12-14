@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e463f58fb22fc4939da9ef6bd8e978f528571275",
+  "commit": "86ede6e572c4e2101d15579fcc111f8bfd2d2f4a",
   "branch": "main",
-  "data_commit": "2026-12-14T06:56:38Z",
+  "data_commit": "2026-12-14T07:40:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "86ede6e",
+    "data": "2026-12-14",
+    "assunto": "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)"
+   },
    {
     "sha": "e463f58",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "53929c2",
     "data": "2026-12-13",
     "assunto": "feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)"
-   },
-   {
-    "sha": "ba5623c",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)"
    }
   ],
   "arquivos_mudados_7d": 1172,
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 126
+    "mudancas": 123
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 115
+    "mudancas": 118
    },
    {
     "pasta": "src/components/contas-receber",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5130,
-  "arquivos_codigo": 3319,
-  "linhas_codigo": 573066,
+  "arquivos_total": 5132,
+  "arquivos_codigo": 3321,
+  "linhas_codigo": 573272,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 960,
+  "testes": 962,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 253
@@ -707,8 +707,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1245,
-   "linhas": 204592
+   "arquivos": 1246,
+   "linhas": 204724
   },
   "src/config": {
    "arquivos": 3,
@@ -731,8 +731,8 @@
    "linhas": 22341
   },
   "src/lib": {
-   "arquivos": 593,
-   "linhas": 82858
+   "arquivos": 594,
+   "linhas": 82932
   },
   "src/main.tsx": {
    "arquivos": 1,
