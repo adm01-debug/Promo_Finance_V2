@@ -302,8 +302,8 @@ Deno.serve(
       // AI Justification logic kept...
       let justificativaIA = null;
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (LOVABLE_API_KEY) {
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        if (OPENROUTER_API_KEY) {
           const prompt = `Analise os cenários tributários abaixo e forneça uma recomendação executiva curta (máx 3 frases) em português:
         ${JSON.stringify(resultado.cenarios)}
         
@@ -311,15 +311,15 @@ Deno.serve(
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
           const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            'https://openrouter.ai/api/v1/chat/completions',
             {
               method: 'POST',
               headers: {
-                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                model: 'google/gemini-2.0-flash-exp',
+                model: 'google/gemini-3-flash-preview',
                 messages: [
                   { role: 'system', content: 'Você é um consultor tributário sênior.' },
                   { role: 'user', content: prompt },

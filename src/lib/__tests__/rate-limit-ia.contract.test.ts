@@ -19,7 +19,7 @@ import { join } from 'node:path';
  * chamador único e confiável).
  */
 const DIR = join(process.cwd(), 'supabase/functions');
-const ENDPOINT_IA = /ai\.gateway\.lovable\.dev|api\.openai\.com/;
+const ENDPOINT_IA = /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
