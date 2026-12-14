@@ -5771,6 +5771,7 @@
   ],
   "src/components/providers/DataPrefetcher.tsx": [
    "src/hooks/useOptimizedQueries.ts",
+   "src/hooks/usePreferenciasSistema.ts",
    "src/hooks/usePrefetchRoutes.ts"
   ],
   "src/components/providers/NavigationTracker.tsx": [

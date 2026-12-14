@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8c3b94ce2` · branch `main` · 2026-12-14 12:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a47bb7c2b2` · branch `main` · 2026-12-14 15:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6183,7 +6183,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7418 testes em 758 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7430 testes em 760 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6458,6 +6458,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts · registra o listener de keydown UMA única vez mesmo com re-renders · remove o listener de keydown no unmount · Alt+D navega para o dashboard … |
 | `src/lib/__tests__/custom-field-values.test.ts` | 9 | validarValorCampo · vazio opcional vira null; vazio obrigatório é erro · texto aceita até 500 caracteres e apara espaços · número aceita vírgula decimal e rejeita lixo … |
 | `src/lib/__tests__/export-utils.seguranca.test.ts` | 9 | escapeHtml · escapa caracteres que abrem HTML · exportToCSV · neutraliza fórmulas vindas de texto (CSV injection) … |
+| `src/lib/__tests__/formatters.preferencias.test.ts` | 9 | formatDate — formato escolhido em Configurações → Sistema · mantém dd/MM/yyyy quando nada foi escolhido · usa yyyy-MM-dd quando a preferência é essa · usa MM/dd/yyyy quando a preferência é essa … |
 | `src/lib/__tests__/paginar-postgrest.test.ts` | 9 | paginarTudo · le tudo quando cabe numa pagina · le todas as paginas quando o total passa de uma · servidor que devolve menos que a janela: avanca pelo RECEBIDO … |
 | `src/lib/__tests__/regua-cobranca-mensagem.test.ts` | 9 | executar-regua-cobranca — texto da cobrança · substitui as variáveis do catálogo no corpo e no assunto · mantém o texto quando o assunto não tem variável · normaliza os dias de gatilho (inteiros, faixa, sem repetição, ordenado) … |
 | `src/lib/__tests__/sefaz-contingency-state.test.ts` | 9 | sefaz-contingency :: state · activateContingency salva modo, motivo e activatedAt · deactivateContingency reseta modo e contadores · registerCommunicationFailure ativa offline após 3 falhas … |
@@ -6486,8 +6487,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
-| `src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx` | 8 | ProjecaoReformaPersistencia · sem cenário salvo, avisa que não há nenhum · salva uma linha por ano com o mapeamento das colunas · lê apenas o lote mais recente … |
-| … +458 linhas — lista completa em `context.json` | | |
+| … +460 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

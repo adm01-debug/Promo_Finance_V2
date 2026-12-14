@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d8c3b94ce20656d711634d1c91cc58df75308933",
+  "sha": "a47bb7c2b27e126f82f1c6ba316a653fa68333d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 12:53 UTC",
-  "files_total": 5205,
-  "code_files": 4685,
-  "code_lines": 667550
+  "generated_at": "2026-12-14 15:18 UTC",
+  "files_total": 5207,
+  "code_files": 4687,
+  "code_lines": 667753
  },
  "version": "1.3.2",
- "facts_hash": "1030bd8e0189ffe9",
+ "facts_hash": "c5c35bd6fa3193fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,8 +345,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1727,
-   ".tsx": 1473,
+   ".ts": 1728,
+   ".tsx": 1474,
    ".sql": 1338,
    ".mjs": 84,
    ".py": 46,
@@ -79738,6 +79738,10 @@
     "file": "src/hooks/usePreferenciasSistema.ts"
    },
    {
+    "name": "useSincronizarPreferenciasRegionais",
+    "file": "src/hooks/usePreferenciasSistema.ts"
+   },
+   {
     "name": "usePreferenciasSistema",
     "file": "src/hooks/usePreferenciasSistema.ts"
    },
@@ -81564,7 +81568,7 @@
   {
    "module": "src/components",
    "files": 1268,
-   "lines": 208295,
+   "lines": 208304,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81856,8 +81860,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 472,
-   "lines": 68681,
+   "files": 473,
+   "lines": 68761,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82243,8 +82247,8 @@
   },
   {
    "module": "src/lib",
-   "files": 594,
-   "lines": 83526,
+   "files": 595,
+   "lines": 83640,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -154621,6 +154625,18 @@
     "name": "falha ao abrir a sessão não altera o resultado do lote"
    },
    {
+    "file": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+    "name": "useSincronizarPreferenciasRegionais"
+   },
+   {
+    "file": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+    "name": "espelha formato de data e fuso para os formatadores síncronos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+    "name": "não explode quando o storage está indisponível"
+   },
+   {
     "file": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
     "name": "useSsoDomainResolver"
    },
@@ -157451,6 +157467,42 @@
    {
     "file": "src/lib/__tests__/format-filter-value.test.ts",
     "name": "strings longas são truncadas com reticência"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "formatDate — formato escolhido em Configurações → Sistema"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "mantém dd/MM/yyyy quando nada foi escolhido"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "usa yyyy-MM-dd quando a preferência é essa"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "usa MM/dd/yyyy quando a preferência é essa"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "o parâmetro explícito vence a preferência"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "preferência corrompida cai no padrão em vez de quebrar a tela"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "formatDateTime — fuso escolhido"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "converte timestamp com offset para o fuso configurado"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.preferencias.test.ts",
+    "name": "não desloca data sem offset (meia-noite local permanece no mesmo dia)"
    },
    {
     "file": "src/lib/__tests__/formatters.test.ts",
@@ -243608,7 +243660,7 @@
   },
   "src/components/providers/DataPrefetcher.tsx": {
    "path": "src/components/providers/DataPrefetcher.tsx",
-   "lines": 17,
+   "lines": 26,
    "exports": [
     "function DataPrefetcher"
    ],
@@ -259713,11 +259765,12 @@
   },
   "src/hooks/usePreferenciasSistema.ts": {
    "path": "src/hooks/usePreferenciasSistema.ts",
-   "lines": 205,
+   "lines": 229,
    "exports": [
     "interface PreferenciasSistema",
     "const PREFERENCIAS_DEFAULT",
     "function usePreferenciaAlertasFluxoCaixa",
+    "function useSincronizarPreferenciasRegionais",
     "function usePreferenciasSistema"
    ],
    "tables": [
@@ -259743,6 +259796,7 @@
    ],
    "hooks": [
     "usePreferenciaAlertasFluxoCaixa",
+    "useSincronizarPreferenciasRegionais",
     "usePreferenciasSistema"
    ]
   },
@@ -265747,6 +265801,16 @@
     "falha ao abrir a sessão não altera o resultado do lote"
    ]
   },
+  "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx": {
+   "path": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "useSincronizarPreferenciasRegionais",
+    "espelha formato de data e fuso para os formatadores síncronos",
+    "não explode quando o storage está indisponível"
+   ]
+  },
   "src/hooks/__tests__/useSsoDomainResolver.test.tsx": {
    "path": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
    "lines": 81,
@@ -268307,13 +268371,13 @@
   },
   "src/lib/formatters.ts": {
    "path": "src/lib/formatters.ts",
-   "lines": 346,
+   "lines": 386,
    "exports": [
     "const toLocalDate",
     "const parseDateOnly",
     "const formatCurrency",
     "const formatCurrencyCompact",
-    "const formatDate",
+    "function formatDate",
     "const formatDateShort",
     "const formatDateTime",
     "const formatPercentage",
@@ -271094,6 +271158,22 @@
     "objetos range (from/to, start/end, dataInicio/dataFim)",
     "objetos com label/nome usam o label",
     "strings longas são truncadas com reticência"
+   ]
+  },
+  "src/lib/__tests__/formatters.preferencias.test.ts": {
+   "path": "src/lib/__tests__/formatters.preferencias.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "formatDate — formato escolhido em Configurações → Sistema",
+    "mantém dd/MM/yyyy quando nada foi escolhido",
+    "usa yyyy-MM-dd quando a preferência é essa",
+    "usa MM/dd/yyyy quando a preferência é essa",
+    "o parâmetro explícito vence a preferência",
+    "preferência corrompida cai no padrão em vez de quebrar a tela",
+    "formatDateTime — fuso escolhido",
+    "converte timestamp com offset para o fuso configurado",
+    "não desloca data sem offset (meia-noite local permanece no mesmo dia)"
    ]
   },
   "src/lib/__tests__/formatters.test.ts": {
@@ -314823,10 +314903,23 @@
   }
  },
  "git": {
-  "sha": "d8c3b94ce20656d711634d1c91cc58df75308933",
+  "sha": "a47bb7c2b27e126f82f1c6ba316a653fa68333d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a47bb7c",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)",
+    "files": [
+     "src/components/providers/DataPrefetcher.tsx",
+     "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+     "src/hooks/usePreferenciasSistema.ts",
+     "src/lib/__tests__/formatters.preferencias.test.ts",
+     "src/lib/formatters.ts"
+    ]
+   },
    {
     "sha": "d8c3b94",
     "date": "2026-12-14",
@@ -315233,16 +315326,6 @@
     "files": [
      "docs/FUNCIONALIDADES_SEM_UI.md"
     ]
-   },
-   {
-    "sha": "ce68197",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(reforma-tributaria): botão \"Exportar operações\" passa a gerar o CSV (#989)",
-    "files": [
-     "src/components/reforma-tributaria/OperacoesLista.tsx",
-     "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315307,23 +315390,23 @@
     2
    ],
    [
-    "src/components/cobranca/FilaCobrancasPanel.tsx",
+    "src/components/providers/DataPrefetcher.tsx",
     1
    ],
    [
-    "src/components/cobranca/__tests__/FilaCobrancasPanel.execucoes-regua.test.tsx",
+    "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
     1
    ],
    [
-    "src/hooks/useReguaCobranca.ts",
+    "src/hooks/usePreferenciasSistema.ts",
     1
    ],
    [
-    "docs/COMPONENTS.md",
+    "src/lib/__tests__/formatters.preferencias.test.ts",
     1
    ],
    [
-    "docs/GAP_ANALYSIS_ZAPP_PF.md",
+    "src/lib/formatters.ts",
     1
    ]
   ]

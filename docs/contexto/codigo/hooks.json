@@ -6546,9 +6546,10 @@
    "arquivo": "src/hooks/usePreferenciasSistema.ts",
    "hooks_exportados": [
     "usePreferenciaAlertasFluxoCaixa",
-    "usePreferenciasSistema"
+    "usePreferenciasSistema",
+    "useSincronizarPreferenciasRegionais"
    ],
-   "linhas": 204,
+   "linhas": 228,
    "dominio": "hooks",
    "tabelas": [
     "user_preferences"
@@ -6563,12 +6564,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/dashboard/AlertasPreditivosPanel.tsx",
+    "src/components/providers/DataPrefetcher.tsx",
     "src/pages/Configuracoes.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePrefersReducedMotion.ts",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 977,
+ "total": 979,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 875
+  "unit": 877
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 665
+   "arquivos": 667
   },
   {
    "padrao": "outro",
@@ -4089,6 +4089,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/usePreferenciasSistema.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
    "tipo": "unit",
    "linhas": 80,
@@ -4738,6 +4747,15 @@
     "src/lib/format-filter-value.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/__tests__/formatters.preferencias.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/lib/formatters.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/formatters.test.ts",
@@ -9401,7 +9419,7 @@
   "src/hooks/usePerDcomp.ts": 2,
   "src/hooks/usePixTemplates.ts": 1,
   "src/hooks/usePlanoContas.ts": 4,
-  "src/hooks/usePreferenciasSistema.ts": 1,
+  "src/hooks/usePreferenciasSistema.ts": 2,
   "src/hooks/usePrefersReducedMotion.ts": 1,
   "src/hooks/useProcessarNFOCR.ts": 2,
   "src/hooks/useProdutoCclasstribPadrao.ts": 1,
@@ -9491,7 +9509,7 @@
   "src/lib/financeiro/divergencias-pendentes.ts": 1,
   "src/lib/financeiro/status-titulo.ts": 1,
   "src/lib/format-filter-value.ts": 1,
-  "src/lib/formatters.ts": 8,
+  "src/lib/formatters.ts": 9,
   "src/lib/import-checkpoint.ts": 3,
   "src/lib/ip-mask.ts": 1,
   "src/lib/ip-whitelist-schema.ts": 1,

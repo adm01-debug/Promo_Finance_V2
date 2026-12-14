@@ -3317,7 +3317,7 @@
     "truncate"
    ],
    "export_default": null,
-   "linhas": 345,
+   "linhas": 385,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3391,7 +3391,7 @@
     "pages/clientes",
     "pages/tributario"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
