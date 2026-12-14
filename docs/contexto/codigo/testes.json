@@ -4457,7 +4457,7 @@
   {
    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
    "tipo": "unit",
-   "linhas": 238,
+   "linhas": 244,
    "testa": [],
    "casos": 6
   },

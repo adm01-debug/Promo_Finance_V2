@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c629b278b428789df08a5b0a94974d71cc6453c6",
+  "commit": "e463f58fb22fc4939da9ef6bd8e978f528571275",
   "branch": "main",
-  "data_commit": "2026-12-14T06:20:29Z",
+  "data_commit": "2026-12-14T06:56:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e463f58",
+    "data": "2026-12-14",
+    "assunto": "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)"
+   },
    {
     "sha": "c629b27",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "ba5623c",
     "data": "2026-12-13",
     "assunto": "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)"
-   },
-   {
-    "sha": "970da8d",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#9"
    }
   ],
-  "arquivos_mudados_7d": 1175,
+  "arquivos_mudados_7d": 1172,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5130,
   "arquivos_codigo": 3319,
-  "linhas_codigo": 573060,
+  "linhas_codigo": 573066,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -732,7 +732,7 @@
   },
   "src/lib": {
    "arquivos": 593,
-   "linhas": 82852
+   "linhas": 82858
   },
   "src/main.tsx": {
    "arquivos": 1,

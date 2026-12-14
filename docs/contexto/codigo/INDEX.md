@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c629b278b428789df08a5b0a94974d71cc6453c6` (2026-12-14T06:20:29Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e463f58fb22fc4939da9ef6bd8e978f528571275` (2026-12-14T06:56:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5130 |
 | arquivos_codigo | 3319 |
-| linhas_codigo | 573060 |
+| linhas_codigo | 573066 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `e463f58` fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)
 - 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
 - 2026-12-14 `7c90b6e` fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)
 - 2026-12-14 `825e612` fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `82b0df2` docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)
 - 2026-12-13 `b9950cc` docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)
 - 2026-12-13 `97ab701` chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)
-- 2026-12-13 `f2488a9` fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

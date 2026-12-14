@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c629b278b428789df08a5b0a94974d71cc6453c6",
+  "sha": "e463f58fb22fc4939da9ef6bd8e978f528571275",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 07:03 UTC",
+  "generated_at": "2026-12-14 07:34 UTC",
   "files_total": 5164,
   "code_files": 4657,
-  "code_lines": 664721
+  "code_lines": 664727
  },
  "version": "1.3.2",
- "facts_hash": "f9817243c9bda160",
+ "facts_hash": "249c14c55d84175f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82213,7 +82213,7 @@
   {
    "module": "src/lib",
    "files": 593,
-   "lines": 83445,
+   "lines": 83451,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -269743,7 +269743,7 @@
   },
   "src/lib/__tests__/edge-functions.security.test.ts": {
    "path": "src/lib/__tests__/edge-functions.security.test.ts",
-   "lines": 239,
+   "lines": 245,
    "is_test": true,
    "errors": [
     ": /exigirUsuario\\s*\\(/,\n  "
@@ -314105,10 +314105,19 @@
   }
  },
  "git": {
-  "sha": "c629b278b428789df08a5b0a94974d71cc6453c6",
+  "sha": "e463f58fb22fc4939da9ef6bd8e978f528571275",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e463f58",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)",
+    "files": [
+     "src/lib/__tests__/edge-functions.security.test.ts"
+    ]
+   },
    {
     "sha": "c629b27",
     "date": "2026-12-14",
@@ -314455,20 +314464,13 @@
     "files": [
      "supabase/migrations/20261219120200_cron_conformidade_com_authorization.sql"
     ]
-   },
-   {
-    "sha": "21c3433",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)",
-    "files": [
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/functions/eventos-despachante/segredo-cron.ts",
-     "supabase/functions/eventos-despachante/segredo-cron_test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/lib/__tests__/edge-functions.security.test.ts",
+    2
+   ],
    [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     2
@@ -314543,10 +314545,6 @@
    ],
    [
     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
     1
    ]
   ]
