@@ -534,9 +534,7 @@ export interface LinhaAlerta {
 }
 
 export type DecisaoAlerta =
-  | { acao: 'ignorar' }
-  | { acao: 'escalar'; id: string }
-  | { acao: 'criar' };
+  { acao: 'ignorar' } | { acao: 'escalar'; id: string } | { acao: 'criar' };
 
 /**
  * Decide o que fazer com um alerta recem-gerado a partir das linhas recentes da
