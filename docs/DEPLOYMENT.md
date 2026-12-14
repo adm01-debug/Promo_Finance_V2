@@ -51,6 +51,27 @@ Secrets das edge functions vivem no vault:
 
 Inventory completo em `.env.example` (seção EDGE FUNCTIONS).
 
+### O deploy de função NÃO é automático (e isso já custou 68 versões paradas)
+
+`functions-deploy.yml` só roda por `workflow_dispatch`, uma função por vez
+(`scripts/migrate-functions.sh --only <fn>`). Merge na `main` **não** publica
+edge function: o código novo fica no repositório e a produção continua na versão
+antiga, sem aviso.
+
+Medição de 2026-12-14: 68 das 123 funções ativas rodavam o build de 2026-12-01,
+enquanto a `main` já tinha correções mescladas e verdes — inclusive
+`external-data` com 1.466 erros em 7 dias (`count: 'exact'` estourando o
+statement timeout, corrigido na #987 e nunca publicado). O lote foi publicado
+com `scripts/migrate-functions.sh` (68/68 OK, `STOP_ON_FAIL=1`), e desde então
+não houve erro de edge function nem cron falho.
+
+O schema de produção estava em dia na mesma data: 1.244 migrations aplicadas
+para 1.244 no repositório, sem diferença de versão — o atraso era só de código.
+
+Antes de publicar lote, rode o mesmo pré-check do workflow:
+`bash scripts/security/test-functions-deploy.sh` e
+`python3 scripts/security/test-supabase-config.py`.
+
 ## GitHub Actions
 
 Secrets necessários para o CI (`.github/workflows/README.md`):
