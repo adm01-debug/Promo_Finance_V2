@@ -268,14 +268,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -315,14 +315,14 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -355,14 +355,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -539,14 +539,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -766,14 +766,14 @@
     "has_role"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -870,14 +870,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -1066,14 +1066,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -1312,7 +1312,7 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1320,7 +1320,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "contract-validator.ts",
@@ -1357,7 +1357,7 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1365,7 +1365,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -1484,7 +1484,7 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1492,7 +1492,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "correlation.ts",
@@ -1963,7 +1963,7 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1972,7 +1972,7 @@
     "send-push-notification"
    ],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -2140,14 +2140,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -2276,14 +2276,14 @@
     "detectar_duplicidades_financeiras"
    ],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -2639,7 +2639,7 @@
    "nome": "gerar-resumo-executivo-semanal",
    "entrada": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
    "arquivos": 1,
-   "linhas": 314,
+   "linhas": 317,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2654,7 +2654,7 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "RESEND_API_KEY",
     "RESEND_FROM",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2663,8 +2663,8 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev",
-    "api.resend.com"
+    "api.resend.com",
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -3011,14 +3011,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -3709,14 +3709,14 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "cors.ts",
@@ -5193,14 +5193,14 @@
    ],
    "rpcs": [],
    "env": [
-    "LOVABLE_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "ai.gateway.lovable.dev",
+    "openrouter.ai",
     "wa.me"
    ],
    "usa_shared": [

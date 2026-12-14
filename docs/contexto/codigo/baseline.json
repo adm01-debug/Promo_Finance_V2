@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a03ea50f48782bec62c7e2a731f8f6a45b9f60d6",
+  "commit": "9e1b6f227dddf540728bdecf0d80b5ec65f4decc",
   "branch": "main",
-  "data_commit": "2026-12-14T08:12:10Z",
+  "data_commit": "2026-12-14T06:15:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e1b6f2",
+    "data": "2026-12-14",
+    "assunto": "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)"
+   },
+   {
+    "sha": "5a90a68",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)"
+   },
    {
     "sha": "a03ea50",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "ab2d323",
     "data": "2026-12-13",
     "assunto": "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)"
-   },
-   {
-    "sha": "27e2f2e",
-    "data": "2026-12-13",
-    "assunto": "docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)"
-   },
-   {
-    "sha": "ce68197",
-    "data": "2026-12-13",
-    "assunto": "fix(reforma-tributaria): botão \"Exportar operações\" passa a gerar o CSV (#989)"
    }
   ],
-  "arquivos_mudados_7d": 1170,
+  "arquivos_mudados_7d": 1167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 145
+    "mudancas": 144
    },
    {
     "pasta": "src/components/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 123
+    "mudancas": 124
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 77
+    "mudancas": 75
    },
    {
     "pasta": "src/components/conciliacao",
@@ -206,11 +206,11 @@
     "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 12
+    "arquivo": "env.manifest.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5133,
   "arquivos_codigo": 3322,
-  "linhas_codigo": 573403,
+  "linhas_codigo": 573406,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 399,
-   "linhas": 76007
+   "linhas": 76010
   },
   "supabase/tests": {
    "arquivos": 2,

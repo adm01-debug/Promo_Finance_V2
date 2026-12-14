@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a03ea50f48` · branch `main` · 2026-12-14 08:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e1b6f227d` · branch `main` · 2026-12-14 09:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4577,7 +4577,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **gerarInsightsIA(score: Record<string, number>)** — `supabase/functions/calcular-health-score-operacional/index.ts`
   ```
-  const apiKey = Deno.env.get('LOVABLE_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout( 'https://ai.gateway.lovable.dev/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ model: 'google/gemini-2.5-flash', messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdo …
+  const apiKey = Deno.env.get('OPENROUTER_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout( 'https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ model: 'google/gemini-3-flash-preview', messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em ma …
   ```
 - **aplicarLimite(alvo: Analise, limite: number)** — `supabase/functions/credito-analise/index.ts`
   ```
@@ -4643,7 +4643,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const url = Deno.env.get('SUPABASE_URL'); const anonKey = Deno.env.get('SUPABASE_ANON_KEY'); if (!url || !anonKey) { console.warn('⚠️ Ambiente local incompleto. Pulando validação de contrato real.'); return; } console.log('🧪 Iniciando validação de contrato: external-data...'); try { const supabase = createClient(url, anonKey); // Testa o comportamento de fallback (sem auth real ou sem config externa) const { data, error } = await supabase.functions.invoke('external-data', { method: 'GET', query_ …
   ```
-- **gerarResumoEmpresa(supabase: any, LOVABLE_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string)** — `supabase/functions/gerar-resumo-executivo-semanal/index.ts`
+- **gerarResumoEmpresa(supabase: any, OPENROUTER_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string)** — `supabase/functions/gerar-resumo-executivo-semanal/index.ts`
   ```
   // semanaFimExclusive = dia seguinte a semanaFim, para incluir o dia // inteiro de semanaFim nos filtros de created_at (timestamptz). const semanaFimExclusive = new Date(semanaFim + 'T00:00:00Z'); semanaFimExclusive.setUTCDate(semanaFimExclusive.getUTCDate() + 1); const semanaFimExclusiveIso = semanaFimExclusive.toISOString(); // Agrega KPIs últimos 7 dias const { data: receitas, error: errReceitas } = await supabase .from('contas_receber') .select('valor') .eq('empresa_id', empresaId) .gte('dat …
   ```

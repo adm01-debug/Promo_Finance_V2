@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)",
+   "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)",
    "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)",
    "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)",
-   "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)",
-   "fix(ui): botões de API saem do vazio e ganham destino real (#1010)",
-   "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)"
+   "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
