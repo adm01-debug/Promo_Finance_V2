@@ -4,11 +4,15 @@
 > navegabilidade: botão "Voltar", histórico, trilha de navegação, transições, consistência,
 > acessibilidade, fluxos multi-etapas, métricas e integração com busca, modais e multi-aba.
 > Documento de **plano**: nada aqui foi aplicado. Em conflito com este arquivo, vale `AGENTS.md`.
-## Status de execução — reconferência 2026-12-12 (HEAD `ca8b135a7`)
+## Status de execução — reconferência 2026-12-12 (HEAD `ca8b135a7`), ampliada em 2026-12-14 (HEAD `2aec09d45`)
 
 > Written as a plan on 2026-11-22; **a maior parte já está na `main`**. Antes de executar qualquer etapa deste
 > documento, confira a tabela abaixo — sem isso o agente reimplementa o que já existe. As linhas abaixo foram
 > conferidas por leitura de código nesta data; o resto do documento continua como plano.
+>
+> Em 2026-12-14 foram reconferidas as cinco etapas **P0** (N-001 a N-005): **todas fechadas**. O documento
+> continuava dizendo "pendente" para N-002, N-003, N-004 e N-005, que já estavam na `main` desde antes — quem
+> lesse só a tabela implementaria de novo.
 
 A premissa do §0 também envelheceu: "0 rota aninhada (`<Outlet>`)" e "89 páginas montam `<MainLayout>`" não valem
 mais — hoje existe casca única em `src/routes/layoutRoutes.tsx`.
@@ -24,6 +28,10 @@ mais — hoje existe casca única em `src/routes/layoutRoutes.tsx`.
 | N-001 · Voltar do 404 | **Feito** | `src/pages/NotFound.tsx:13` liga `useKeyboardNavigation()` e `:6` usa o `BackButton` compartilhado, que se oculta fora do app (`src/components/navigation/BackButton.tsx`) |
 | N-177 · Ctrl+K com dono único | **Feito** | `src/components/command-palette/CommandPalette.tsx:38` é o único listener de `Ctrl/Cmd+K` |
 | N-066 · nome acessível no Menu | **Feito** | `src/components/layout/sidebar/MobileBottomNav.tsx:98` `aria-label` com a contagem de aprovações (comentário `:90-93` sobre `sr-only` dentro do botão) |
+| N-002 · deep link anônimo perde o destino | **Feito** | `src/components/auth/ProtectedRoute.tsx:58` navega para `/auth?redirect=${destino}`, com `destino` montado em `:54-57`; o destino é revalidado por `redirectPosLogin()` (`Auth.hooks.ts`), que já rejeita `//` e `\` |
+| N-003 · 19 rotas sem shell | **Feito (confirmado de novo)** | `src/App.tsx:117` abre `<Route element={<LayoutProtegido />}>` e `:132` chama `tributarioRoutes()` dentro dela — as 38 rotas tributárias herdam sidebar, breadcrumb e Voltar pela casca, mesmo sem `LayoutProtegido` aparecer dentro de `tributarioRoutes.tsx` |
+| N-004 · rotas de diagnóstico em produção | **Feito** | `src/App.tsx:107,109,111` gateiam `/design-system-debug`, `/__especimes` e `/theme-diagnostics` com `import.meta.env.DEV`. `/status` segue pública **por decisão registrada no código** (`:102-105`): o `health` anônimo devolve o mesmo status agregado que o logado veria, então esconder não protege nada |
+| N-005 · E2E de 404 com rótulo/rota inexistentes | **Feito** | `e2e/error-states.e2e.ts:20` navega para `/contas-receber` (rota real, sem o prefixo `/dashboard`); o teste de Voltar (`:56-61`) passou a usar `'Voltar para Dashboard'`, que é o rótulo que o `useSmartBack` realmente rende |
 
 
 
