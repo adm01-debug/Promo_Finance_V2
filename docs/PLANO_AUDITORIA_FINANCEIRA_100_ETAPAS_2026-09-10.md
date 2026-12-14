@@ -12,6 +12,38 @@ Data: 10/09/2026. Projeto: Promo Finance V2. Base auditada: `d84a692dd13914540f9
 > | 009 — vazio vs. carregamento vs. erro | corrigir `.filter` sobre dados indefinidos em `RelatoriosContabeisTributarios` | corrigido: `apuracoes = []`, `creditos = []`, `operacoes = []` no destructuring (`RelatoriosContabeisTributarios.tsx:25-27`) |
 > | 003 — origem de cada indicador | zero só vira "indisponível" com erro real | matriz de riscos deixou de usar caixa fictício de R$ 100 mil (#1007) |
 >
+> **Reconferência de 2026-12-14** (HEAD `2aec09d45`): segunda rodada, etapa por etapa, só com
+> evidência medida no código e no banco. O placar subiu de 3 para 18 etapas com causa raiz corrigida no
+> código — e esta rodada **encontrou dois defeitos ainda abertos**, que viraram PR.
+>
+> | Etapa | O plano pedia | Estado medido hoje |
+> | --- | --- | --- |
+> | 003 origem dos indicadores | zero só vira "indisponível" com erro real | caixa fictício de R$ 100 mil removido da matriz de riscos (#1007) |
+> | 004 precisão monetária | rejeitar não finitos, arredondamento, S07–S12 | `src/lib/currency.ts:216,272,275,338-339` rejeitam `NaN`/`Infinity`; `:223` arredonda por `Math.round((abs + EPSILON) * mult)` |
+> | 009 vazio × carregando × erro | `.filter` sobre dados indefinidos | `RelatoriosContabeisTributarios.tsx:25-27` faz destructuring com `[]` |
+> | 017 filtros depois da paginação | filtrar/ordenar no servidor | `src/hooks/financial/useContasPagar.ts:42-50,65` lê páginas com `count: 'exact'` e ordena por `id` |
+> | 018 totais cortados em 1.000 | idem para receber | `src/hooks/financial/useContasReceber.ts:33-41,56` |
+> | 026 scores de crédito fictícios | remover Serasa/Boa Vista aleatórios | **parcial**: `src/pages/Cobrancas.tsx:331-338` usa `devedor.score` real, sem gerador aleatório, mas `(devedor.score ?? 0)` pinta de vermelho um devedor **sem** score em vez de dizer "indisponível" |
+> | 029 fallback de inadimplência | não estimar quando falta dado | `useContasReceberLogic.calculos.ts:67` registra em comentário a remoção do `\|\| totalRecebidoMes * 0.95` |
+> | 031 valor monetário de OFX/CSV/XLSX | não perder ordem de grandeza | `src/lib/ofx-parser/utils.ts:88` `parseValorMonetario` unifica CSV+XLSX e lança em valor inválido (bug "1.234,56" → 1.234 documentado em `:80`) |
+> | 042 contratos de transferência | os dois `TransferenciaDialog` com as mesmas regras | **aberto → PR #1047**: o da Tesouraria não recusava saldo insuficiente e o banco também não barra saldo negativo (o gatilho só valida titularidade) |
+> | 044 filtros de movimentações | conta bancária precisa filtrar e gravar | `src/hooks/useFinancialOperations.ts:65` filtra `conta_bancaria_id`; `:124-127` mapeia para `conta_origem_id` |
+> | 046 cenários reproduzíveis | registrar seed e distribuição | **aberto → PR #1046**: o seed era decorativo (`void seed`) e o sorteio era uniforme, não normal; agora mulberry32 com seed real exposta na tela |
+> | 049 residuais no gráfico de tesouraria | somar residual e incluir parcial | `src/components/tesouraria/ProjectedCashFlowChart.tsx:38-62` inclui `parcial` e usa `valor - valor_pago` |
+> | 051 instrumentos de pagamento fictícios | remover geradores aleatórios de `useBoletos` | sem `Math.random`; `useBoletos.validation.test.ts` cobre |
+> | 059 métricas de canal estimadas | remover multiplicadores arbitrários | `getMetricsCanal` sem taxa fixa/multiplicador |
+> | 070 transmitir apuração | não gravar evidência fiscal falsa | `src/hooks/useApuracoesTributarias.ts:372` `transmitirApuracao` **lança `Error`** em vez de marcar `transmitido` |
+> | 072 dados inválidos no balancete | `Number(x) \|\| 0` não pode mascarar corrupção | `src/lib/contabil/balancete-utils.ts:66` documenta o achado F09 e rejeita |
+> | 079 exportações e demonstrativos | handler que só exibe toast | 0 handlers `onClick={() => toast(...)}`; exportação real em `src/lib/export-contabil/`, `exportarComparativoTemporalCsv`, PDF da simulação e PNG do heatmap |
+> | 082 convite de usuário | convite persistido e enviado | `supabase/functions/convidar-usuario/index.ts:150` usa `inviteUserByEmail` |
+> | 083 gestão de chaves API | contrato `api-keys-manage` implementado ou desabilitado | `supabase/functions/api-keys-manage/index.ts` + teste + `src/hooks/useApiKeys.ts:43` |
+>
+> **O que continua aberto de verdade.** As 18 etapas acima têm causa raiz corrigida no código, mas **duas
+> delas têm a correção em PR, não na `main`** (042 e 046) e **uma está parcial** (026). As outras ~82 etapas
+> seguem sem aceite, e o motivo é o mesmo da rodada anterior: o aceite delas exige executar fluxo financeiro
+> real numa empresa de teste segregada (etapa 002), que ainda não existe. Nenhuma caixa foi marcada aqui;
+> o placar é de causa corrigida, não de homologação.
+
 > **Nada aqui deve ser lido como "100 etapas aplicadas".** O placar de etapas técnicas verificáveis desta rodada é pequeno de propósito: o resto depende de homologação com empresa de teste segregada (etapa 002), que ainda não existe.
 
 ## Conclusão e limites do aceite
