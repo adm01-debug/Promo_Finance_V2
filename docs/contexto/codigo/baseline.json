@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
+  "commit": "0bace0602a60d080e87bc190086bf5499b2f8a64",
   "branch": "main",
-  "data_commit": "2026-12-14T20:15:58Z",
+  "data_commit": "2026-12-14T21:37:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0bace06",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)"
+   },
    {
     "sha": "33be65d",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "292dbe8",
     "data": "2026-12-13",
     "assunto": "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)"
-   },
-   {
-    "sha": "82b0df2",
-    "data": "2026-12-13",
-    "assunto": "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)"
    }
   ],
   "arquivos_mudados_7d": 1082,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 163
+    "mudancas": 162
    },
    {
     "pasta": "src/pages/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 143
+    "mudancas": 142
    },
    {
     "pasta": "src/components/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": "src/components/conciliacao",
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "env.manifest.json",
-    "mudancas": 13
+    "mudancas": 20
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "env.manifest.json",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 315
+    "commits": 316
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 64
+    "commits": 63
    },
    {
     "autor": "Copilot App",

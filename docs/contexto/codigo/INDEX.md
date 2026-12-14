@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33be65d80aa84f784bb8e740aa2ce0b1d4393484` (2026-12-14T20:15:58Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0bace0602a60d080e87bc190086bf5499b2f8a64` (2026-12-14T21:37:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -500,9 +500,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (26)
-- scripts/integrity/baseline/schema-counts.json (19)
-- env.manifest.json (13)
+- scripts/integrity/baseline/schema-counts.json (20)
 - bun.lock (12)
+- env.manifest.json (12)
 - package.json (12)
 - scripts/integrity/baseline/expected-policies.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `0bace06` fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)
 - 2026-12-14 `33be65d` fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)
 - 2026-12-14 `74fcd7e` fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)
 - 2026-12-14 `695a6e6` feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `86ede6e` fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)
 - 2026-12-14 `e463f58` fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)
 - 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
-- 2026-12-14 `7c90b6e` fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
+  "sha": "0bace0602a60d080e87bc190086bf5499b2f8a64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 21:36 UTC",
+  "generated_at": "2026-12-14 23:01 UTC",
   "files_total": 5212,
   "code_files": 4692,
   "code_lines": 668345
@@ -315041,10 +315041,19 @@
   }
  },
  "git": {
-  "sha": "33be65d80aa84f784bb8e740aa2ce0b1d4393484",
+  "sha": "0bace0602a60d080e87bc190086bf5499b2f8a64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0bace06",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "33be65d",
     "date": "2026-12-14",
@@ -315448,18 +315457,6 @@
     "files": [
      "docs/ORFAOS_TRIAGEM.md"
     ]
-   },
-   {
-    "sha": "c761df9",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)",
-    "files": [
-     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315520,6 +315517,10 @@
     2
    ],
    [
+    "scripts/integrity/baseline/schema-counts.json",
+    1
+   ],
+   [
     "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
     1
    ],
@@ -315537,10 +315538,6 @@
    ],
    [
     "src/components/cobranca/ReguaStatusPanel.tsx",
-    1
-   ],
-   [
-    "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
     1
    ]
   ]
