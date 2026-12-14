@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ce6c919b6` · branch `main` · 2026-12-14 04:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99cd820f81` · branch `main` · 2026-12-14 05:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2788,6 +2788,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `aprovadores` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | `aud-de` | type=date | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
 | `aud-ate` | type=date | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
+| `cobranca-cartao-email` | type=email | `src/components/asaas/CobrancaCardForm.tsx` |
 | `asaas-config-limite-de-tentativas` | type=number | `src/components/asaas/tabs/ConfigTab.tsx` |
 | `asaas-config-intervalo-inicial-minutos` | min, type=number | `src/components/asaas/tabs/ConfigTab.tsx` |
 | `asaas-config-multiplicador-backoff` | type=number, step=0.5 | `src/components/asaas/tabs/ConfigTab.tsx` |
@@ -2811,6 +2812,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `dr-inicio` | type=date | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
 | `dr-fim` | type=date | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
 | `data-recebimento` | type=date | `src/components/compras/ConferenciaRecebimento.tsx` |
+| `conciliacao-tolerancia-r` | type=number, step=0.01 | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
+| `conciliacao-janela-de-dias` | type=number | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
+| `conciliacao-threshold` | type=number | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
+| `conciliacao-acima-de-qtd` | type=number | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | `ofx-file-upload` | accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls | `src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx` |
 | `regra-dup-tempo` | type=number, min=TEMPO_BLOQUEIO_MIN_MINUTOS, max=TEMPO_BLOQUEIO_MAX_MINUTOS | `src/components/configuracoes/RegraDuplicidadeDialog.tsx` |
 | `regra-prioridade` | type=number, min=0 | `src/components/configuracoes/RegraRoteamentoDialog.tsx` |

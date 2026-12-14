@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)",
    "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)",
    "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)",
    "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)",
-   "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#1017)",
-   "chore(docs): estado real do CI e das edge functions [auto] (#994)"
+   "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#1017)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

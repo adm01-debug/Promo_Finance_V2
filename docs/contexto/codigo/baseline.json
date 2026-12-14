@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0ce6c919b670b28e8ffd64af9b9897de112bc75f",
+  "commit": "99cd820f8182370bd48d3374a6cfb05b5c827844",
   "branch": "main",
-  "data_commit": "2026-12-14T03:30:06Z",
+  "data_commit": "2026-12-14T04:22:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "99cd820",
+    "data": "2026-12-14",
+    "assunto": "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)"
+   },
    {
     "sha": "0ce6c91",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "9464b15",
     "data": "2026-12-12",
     "assunto": "feat(tributario): liga salvamento de cenário na Projeção da Reforma (#975)"
-   },
-   {
-    "sha": "7655ee0",
-    "data": "2026-12-12",
-    "assunto": "fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)"
    }
   ],
-  "arquivos_mudados_7d": 1183,
+  "arquivos_mudados_7d": 1179,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "src/components/nfe",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5127,
   "arquivos_codigo": 3316,
-  "linhas_codigo": 572768,
+  "linhas_codigo": 572816,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1242,
-   "linhas": 204300
+   "linhas": 204348
   },
   "src/config": {
    "arquivos": 3,
