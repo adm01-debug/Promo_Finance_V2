@@ -2383,7 +2383,7 @@
    "nome": "gerar-alertas-tributarios",
    "entrada": "supabase/functions/gerar-alertas-tributarios/index.ts",
    "arquivos": 1,
-   "linhas": 637,
+   "linhas": 655,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2678,6 +2678,7 @@
     "resilience.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/relatorios/RelatoriosResumosSemanais.tsx",
     "src/hooks/useResumosExecutivos.ts"
    ],
    "chamada_por_edges": [],
@@ -3571,7 +3572,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "overlay-rejeicoes-auditoria",

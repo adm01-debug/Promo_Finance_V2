@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75cddfab869a5718affe174eec432bd8b9388614",
+  "sha": "52e9f16d620128d1a03deaddb877026f53117a7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 10:37 UTC",
-  "files_total": 5180,
-  "code_files": 4661,
-  "code_lines": 665099
+  "generated_at": "2026-12-14 10:50 UTC",
+  "files_total": 5204,
+  "code_files": 4684,
+  "code_lines": 667295
  },
  "version": "1.3.2",
- "facts_hash": "8894e7751fb8056c",
+ "facts_hash": "b75da0da3ca4ee4f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -154,7 +154,11 @@
    "automation:graph": "node scripts/automation.mjs graph",
    "automation:status": "node scripts/automation.mjs graph status",
    "automation:install-hooks": "node scripts/automation.mjs install-hooks",
-   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
+   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+   "typecheck": "tsc --noEmit",
+   "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
+   "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
+   "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs"
   },
   "infra": [
    {
@@ -341,9 +345,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1723,
-   ".tsx": 1454,
-   ".sql": 1337,
+   ".ts": 1727,
+   ".tsx": 1472,
+   ".sql": 1338,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -17346,6 +17350,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260728154640_2b62d1ef-e8c2-4812-a8bd-7bf2e02354cf.sql"
+     },
+     {
+      "name": "checklist",
+      "type": "jsonb not null default '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql"
      },
      {
       "name": "data_vencimento",
@@ -58113,6 +58124,7 @@
    "supabase/migrations/20261219120100_cron_slo_com_authorization.sql",
    "supabase/migrations/20261219120200_cron_conformidade_com_authorization.sql",
    "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql",
+   "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -70308,7 +70320,8 @@
    "column:anexos_financeiros.finalidade": "RB-011: documento (padrão) ou comprovante_pagamento. Só o servidor (upload-anexo, service_role) grava comprovante_pagamento.",
    "table:pagamentos_nao_realizados": "RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta.",
    "column:asaas_transfers.comprovante_storage_path": "RB-012: caminho do comprovante oficial do Asaas no bucket privado comprovantes-financeiro.",
-   "column:asaas_transfers.pagamento_efetuado_evento_id": "RB-012: evento_id do pagamento.efetuado publicado para esta transferência (null = ainda não publicado)."
+   "column:asaas_transfers.pagamento_efetuado_evento_id": "RB-012: evento_id do pagamento.efetuado publicado para esta transferência (null = ainda não publicado).",
+   "column:elisao_tarefas_acionaveis.checklist": "Itens de execucao da tarefa: [{ \"texto\": \"...\", \"done\": false }]"
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -71043,7 +71056,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 26
    },
    {
     "path": "",
@@ -71730,7 +71743,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 257
+    "deps_count": 263
    },
    {
     "path": "/contador/:token",
@@ -72086,7 +72099,7 @@
      "analise-fluxo-ia"
     ],
     "rpc_transitive": [],
-    "deps_count": 50
+    "deps_count": 52
    },
    {
     "path": "/fornecedores",
@@ -72354,7 +72367,7 @@
      "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 160
+    "deps_count": 163
    },
    {
     "path": "/relatorios",
@@ -72380,12 +72393,13 @@
     ],
     "invokes_transitive": [
      "executar-relatorios",
+     "gerar-resumo-executivo-semanal",
      "insights-relatorio"
     ],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "/reset-password",
@@ -76824,6 +76838,13 @@
    },
    {
     "path": "/contabilidade",
+    "component": "DreView",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx"
+   },
+   {
+    "path": "/contabilidade",
     "component": "Contabilidade",
     "guard": "ProtectedRoute",
     "roles": [],
@@ -77828,7 +77849,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1249,
+  "components_count": 1270,
   "hooks": [
    {
     "name": "useContacts",
@@ -81536,8 +81557,8 @@
   },
   {
    "module": "src/components",
-   "files": 1246,
-   "lines": 205970,
+   "files": 1267,
+   "lines": 208076,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82423,8 +82444,8 @@
   },
   {
    "module": "src/pages",
-   "files": 324,
-   "lines": 54206,
+   "files": 325,
+   "lines": 54269,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -82809,7 +82830,7 @@
   {
    "module": "supabase/functions",
    "files": 399,
-   "lines": 76409,
+   "lines": 76427,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83096,8 +83117,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1244,
-   "lines": 100273,
+   "files": 1245,
+   "lines": 100282,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -84271,6 +84292,7 @@
      "src/hooks/useOportunidadesElisao.ts"
     ],
     "update": [
+     "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
      "src/hooks/useOportunidadesElisao.ts",
      "src/hooks/useRegrasCreditosElisao.ts"
     ]
@@ -84297,11 +84319,15 @@
      "src/hooks/useOportunidadesElisao.ts",
      "supabase/functions/bitrix24-sync/index.ts"
     ],
+    "update": [
+     "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
+     "supabase/functions/bitrix24-sync/index.ts"
+    ],
+    "ref": [
+     "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx"
+    ],
     "insert": [
      "src/hooks/useOportunidadesElisao.ts"
-    ],
-    "update": [
-     "supabase/functions/bitrix24-sync/index.ts"
     ]
    },
    "email_verifications": {
@@ -88892,6 +88918,7 @@
     "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts"
    ],
    "gerar-resumo-executivo-semanal": [
+    "src/components/relatorios/RelatoriosResumosSemanais.tsx",
     "src/hooks/useResumosExecutivos.ts"
    ],
    "gerar-resumo-financeiro-diario": [
@@ -91310,6 +91337,16 @@
     "rules": "type=number, step=0.01"
    },
    {
+    "file": "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+    "field": "tarefa-valor",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+    "field": "tarefa-prazo",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/contabilidade/indices/IndicesToolbar.tsx",
     "field": "idx-inicio",
     "rules": "type=date"
@@ -91472,6 +91509,21 @@
    {
     "file": "src/components/reforma-tributaria/CalculoIvaPanel.tsx",
     "field": "iva-faturamento",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+    "field": "credito-data",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+    "field": "credito-base",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+    "field": "credito-aliquota",
     "rules": "type=number, min=0, step=0.01"
    },
    {
@@ -95312,6 +95364,10 @@
     "msg": "Selecione uma empresa"
    },
    {
+    "file": "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+    "msg": "Nenhum crédito para exportar."
+   },
+   {
     "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
     "msg": ";\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from "
    },
@@ -95346,6 +95402,14 @@
    {
     "file": "src/components/relatorios/RelatoriosAgendados.tsx",
     "msg": "Erro ao executar"
+   },
+   {
+    "file": "src/components/relatorios/RelatoriosResumosSemanais.tsx",
+    "msg": "Permita pop-ups para gerar o PDF"
+   },
+   {
+    "file": "src/components/relatorios/RelatoriosResumosSemanais.tsx",
+    "msg": "Resumo sem empresa vinculada."
    },
    {
     "file": "src/components/relatorios/VisualizarRelatorioDialog.tsx",
@@ -95406,6 +95470,14 @@
    {
     "file": "src/components/shared/saved-filters-bar/ShareFilterDialog.tsx",
     "msg": "\n            className="
+   },
+   {
+    "file": "src/components/simuladores/SimuladorAntecipacao.tsx",
+    "msg": "Escolha uma instituição para gerar a proposta"
+   },
+   {
+    "file": "src/components/simuladores/SimuladorAntecipacao.tsx",
+    "msg": "Selecione ao menos um recebível para simular"
    },
    {
     "file": "src/components/theme/ThemeContext.ts",
@@ -99094,6 +99166,14 @@
    {
     "file": "src/components/auth/MFASettings.tsx",
     "text": "E-056: erro de consulta não pode virar \"nenhuma sessão ativa\". */}"
+   },
+   {
+    "file": "src/components/auth/PermissionGate.hoc.tsx",
+    "text": "* HOC de permissão para componentes que só devem montar para quem tem a"
+   },
+   {
+    "file": "src/components/auth/PermissionGate.hoc.tsx",
+    "text": "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
    },
    {
     "file": "src/components/auth/PermissionGate.tsx",
@@ -102838,6 +102918,10 @@
    {
     "file": "supabase/functions/gerar-alertas/index.ts",
     "text": "0.7; // Alerta quando atinge 70% do limite"
+   },
+   {
+    "file": "supabase/functions/gerar-alertas-tributarios/index.ts",
+    "text": "uma consulta travada so morria no limite da Edge Function. `withRetry` aplica"
    },
    {
     "file": "supabase/functions/gerar-alertas-tributarios/index.ts",
@@ -110944,6 +111028,11 @@
    },
    {
     "table": "elisao_tarefas_acionaveis",
+    "column": "checklist",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "elisao_tarefas_acionaveis",
     "column": "tipo",
     "rule": "obrigatório"
    },
@@ -118395,6 +118484,16 @@
     "value": "0.3"
    },
    {
+    "file": "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+    "name": "COR_ATUAL",
+    "value": "'#64748b'"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+    "name": "COR_SIMULADA",
+    "value": "'#10b981'"
+   },
+   {
     "file": "src/components/contabilidade/indices/exporters.ts",
     "name": "TITULO",
     "value": "'ÍNDICES ECONÔMICO-FINANCEIROS'"
@@ -124283,6 +124382,36 @@
     "file": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     "field": "status",
     "value": "done",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+    "field": "status",
+    "value": "aprovado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+    "field": "status",
+    "value": "aprovado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+    "field": "status",
+    "value": "rejeitado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+    "field": "status",
+    "value": "aprovado",
     "kind": "compara"
    },
    {
@@ -133550,90 +133679,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "aba",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "aba",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "rota",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/Relatorios.tsx",
-    "field": "tipo",
-    "value": "aba",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/ResetPassword.tsx",
     "field": "type",
     "value": "spring",
@@ -138128,6 +138173,12 @@
     "name": "invalidateRegras",
     "params": "",
     "body": "qc.invalidateQueries({ queryKey: ['regras_contab', empresaId] });"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+    "name": "ValidarNotasDialog",
+    "params": "{ ncm, empresaId, logs, onOpenChange }: Props",
+    "body": "const queryClient = useQueryClient(); const notas = useMemo(() => (ncm ? logs.filter((l) => l.ncm === ncm) : []), [logs, ncm]); const decidir = useMutation({ mutationFn: async ({ id, status }: { id: string; status: 'aprovado' | 'rejeitado' }) => { const { error } = await supabase .from('elisao_creditos_auditoria') .update({ status_aprovacao: status, data_aprovacao: new Date().toISOString() }) .eq('id', id); if (error) throw error; }, onSuccess: (_d, variavel) => { toast.success(variavel.status = …"
    },
    {
     "file": "src/components/contabilidade/sped-ecf-historico/ValidacoesDialog.tsx",
@@ -144976,6 +145027,14 @@
     "name": "erro de leitura não vira "
    },
    {
+    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    "name": "withPermission"
+   },
+   {
+    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    "name": "envolve o componente no PermissionGate com a permissao informada"
+   },
+   {
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
     "name": "ProtectedRoute + n?vel de garantia"
    },
@@ -145990,6 +146049,90 @@
    {
     "file": "src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts",
     "name": "réplica tem as mesmas chaves do ContabilizarEventoSchema da Edge"
+   },
+   {
+    "file": "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx",
+    "name": "DreView - corrigir contas sem centro de resultado"
+   },
+   {
+    "file": "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx",
+    "name": "navega para a aba Plano de Contas"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
+    "name": "ElisaoDashboardCharts"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
+    "name": "renderiza os dois gráficos quando há simulações"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
+    "name": "mostra estado vazio sem simulações"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+    "name": "GerenciarTarefaElisaoDialog"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+    "name": "mostra o progresso real do checklist"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+    "name": "alterna um item e salva o checklist atualizado"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+    "name": "inclui um novo item no checklist"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+    "name": "NovaTarefaElisaoDialog"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+    "name": "mantém o botão desabilitado sem título"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+    "name": "cria a tarefa com checklist padrão"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+    "name": "não fecha e mantém o formulário quando o insert falha"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+    "name": "ValidarNotasDialog"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+    "name": "lista apenas as notas do NCM selecionado"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+    "name": "aprova a nota pendente gravando status_aprovacao"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+    "name": "desabilita a ação quando a nota já está aprovada"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+    "name": "avisa quando não há notas para o NCM"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
+    "name": "ElisaoFiscalTab - laudo de elegibilidade em PDF"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
+    "name": "exporta o laudo com os logs de auditoria"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
+    "name": "sem logs de auditoria o botão fica indisponível"
    },
    {
     "file": "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
@@ -147568,6 +147711,14 @@
     "name": "avisa que nada é importado para a conciliação"
    },
    {
+    "file": "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx",
+    "name": "OpenFinanceConsentList - acoes sem provedor homologado"
+   },
+   {
+    "file": "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx",
+    "name": "deixa Saldos e Extrato indisponiveis em vez de botoes mortos"
+   },
+   {
     "file": "src/components/layout/Header.test.tsx",
     "name": "Header - nomes acessíveis (E-091)"
    },
@@ -148460,6 +148611,18 @@
     "name": "renderiza prefix + suffix juntos"
    },
    {
+    "file": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+    "name": "ApuracaoMensal - download da apuracao"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+    "name": "baixa o CSV da apuracao da linha"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+    "name": "sem apuracoes nao oferece download"
+   },
+   {
     "file": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
     "name": "CalculadoraTributos — alíquotas antigas"
    },
@@ -148486,6 +148649,26 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
     "name": "mostra o erro da edge function sem apagar o formulário"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+    "name": "CreditoManualDialog"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+    "name": "calcula o credito a partir da base e da aliquota"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+    "name": "mantem Registrar desabilitado sem base e aliquota"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+    "name": "envia o credito manual com competencia derivada da data"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+    "name": "nao envia sem empresa selecionada"
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/EmptyStateTributario.test.tsx",
@@ -148618,6 +148801,14 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
     "name": "sem empresa informada continua usando a primeira da lista"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
+    "name": "Exportar gera CSV dos créditos filtrados"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
+    "name": "Exportar sem créditos não gera arquivo e avisa"
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/GlossarioTooltip.test.tsx",
@@ -149072,6 +149263,22 @@
     "name": "salvar recarrega o último lote e a lista de salvas (invalidação por prefixo)"
    },
    {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "RelatoriosModelos - acoes do card"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "Visualizar entrega o modelo (com a rota) para quem sabe abrir"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "Gerar so chama o exportador quando o modelo esta na lista de exportaveis"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "modelo sem tela de destino ainda chega ao handler"
+   },
+   {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
     "name": "RelatoriosModelos"
    },
@@ -149090,6 +149297,26 @@
    {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
     "name": "sem handler de navegação o botão "
+   },
+   {
+    "file": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+    "name": "RelatoriosResumosSemanais - ações do resumo"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+    "name": "PDF abre aba com o conteúdo do resumo e manda imprimir"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+    "name": "PDF sem permissão de pop-up avisa e não imprime"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+    "name": "Reenviar chama a edge para a empresa do resumo"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+    "name": "Reenviar mostra o erro da edge"
    },
    {
     "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
@@ -149182,6 +149409,18 @@
    {
     "file": "src/components/shared/saved-filters-bar/__tests__/SavePresetDialog.test.tsx",
     "name": "foca o nome do preset ao abrir"
+   },
+   {
+    "file": "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+    "name": "SimuladorAntecipacao botoes"
+   },
+   {
+    "file": "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+    "name": "exporta o relatorio das instituicoes comparadas"
+   },
+   {
+    "file": "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+    "name": "exporta a proposta da instituicao escolhida"
    },
    {
     "file": "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx",
@@ -173484,6 +173723,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/components/relatorios/RelatoriosResumosSemanais.tsx",
+    "call": "invoke("
+   },
+   {
     "file": "src/components/shared/SubscriptionPopover.tsx",
     "call": "notifyEmail"
    },
@@ -196313,6 +196556,7 @@
       "compara:supabase/functions/credito-analise/index.ts",
       "compara:supabase/functions/receber-venda-aprovada/index.ts",
       "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
+      "escreve:src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
       "escreve:src/components/contas-receber/ContaReceberForm.tsx",
       "escreve:src/components/documentos/AssinaturaDigital.tsx",
       "escreve:src/components/reforma-tributaria/RetencoesFonte.tsx",
@@ -196365,6 +196609,7 @@
       "compara:src/components/aprovacoes/HistoricoAprovacoes.tsx",
       "compara:src/components/clientes/AnaliseCreditoPanel.tsx",
       "compara:src/components/compras/PedidoCompraDetailDialog.tsx",
+      "compara:src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
       "compara:src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
       "compara:src/hooks/useContasPagarLogic.calculos.ts",
       "compara:src/hooks/useOportunidadesElisao.ts",
@@ -196372,6 +196617,7 @@
       "compara:supabase/functions/credito-analise/index.ts",
       "compara:supabase/functions/verificar-conformidade-fiscal/index.ts",
       "escreve:src/components/aprovacoes/PasswordResetApprovals.tsx",
+      "escreve:src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
       "escreve:src/hooks/useConformidadeFiscal.ts",
       "escreve:src/hooks/useOportunidadesElisao.ts",
       "escreve:src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
@@ -196389,6 +196635,7 @@
       "compara:src/hooks/useContasPagarLogic.calculos.ts",
       "compara:src/pages/Contabilidade.tsx",
       "escreve:src/components/aprovacoes/PasswordResetApprovals.tsx",
+      "escreve:src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
       "escreve:src/hooks/useAprovacoes.ts",
       "escreve:src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx"
      ],
@@ -198164,13 +198411,6 @@
       "escreve:src/lib/tributario/obrigacoes/types.ts",
       "escreve:supabase/functions/_shared/obrigacoes/catalogo.ts",
       "escreve:supabase/functions/_shared/obrigacoes/types.ts"
-     ],
-     "rota": [
-      "escreve:src/pages/Relatorios.tsx"
-     ],
-     "aba": [
-      "compara:src/pages/Relatorios.tsx",
-      "escreve:src/pages/Relatorios.tsx"
      ],
      "fornecedor": [
       "escreve:supabase/functions/_shared/eventos-supply_test.ts"
@@ -229934,9 +230174,13 @@
   },
   "src/components/auth/PermissionGate.hoc.tsx": {
    "path": "src/components/auth/PermissionGate.hoc.tsx",
-   "lines": 17,
+   "lines": 21,
    "exports": [
     "function withPermission"
+   ],
+   "rule_comments": [
+    "* HOC de permissão para componentes que só devem montar para quem tem a",
+    "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
    ]
   },
   "src/components/auth/PermissionGate.tsx": {
@@ -230050,6 +230294,15 @@
     "sem registros: explica quando a verificação aparece",
     "mostra sessão ativa com prazo e as expiradas em ",
     "erro de leitura não vira "
+   ]
+  },
+  "src/components/auth/__tests__/PermissionGate.hoc.test.tsx": {
+   "path": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "withPermission",
+    "envolve o componente no PermissionGate com a permissao informada"
    ]
   },
   "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
@@ -235154,10 +235407,13 @@
   },
   "src/components/contabilidade/dre-balanco/DreView.tsx": {
    "path": "src/components/contabilidade/dre-balanco/DreView.tsx",
-   "lines": 268,
+   "lines": 271,
    "exports": [
     "interface DreViewProps",
     "function DreView"
+   ],
+   "navigates": [
+    "/contabilidade?tab=plano"
    ],
    "errors": [
     ";\nimport { Badge } from "
@@ -235246,9 +235502,51 @@
     }
    ]
   },
+  "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx": {
+   "path": "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/contabilidade",
+     "component": "DreView",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "DreView - corrigir contas sem centro de resultado",
+    "navega para a aba Plano de Contas"
+   ]
+  },
+  "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx": {
+   "path": "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+   "lines": 127,
+   "exports": [
+    "function ElisaoDashboardCharts"
+   ],
+   "params": [
+    {
+     "name": "COR_ATUAL",
+     "value": "'#64748b'"
+    },
+    {
+     "name": "COR_SIMULADA",
+     "value": "'#10b981'"
+    }
+   ]
+  },
+  "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts": {
+   "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts",
+   "lines": 32,
+   "exports": [
+    "const ROTULO_STATUS",
+    "const COLUNAS_LAUDO"
+   ]
+  },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "lines": 382,
+   "lines": 416,
    "exports": [
     "function ElisaoFiscalTab"
    ],
@@ -235287,11 +235585,12 @@
   },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
-   "lines": 85,
+   "lines": 91,
    "exports": [
     "type DetalhesSimulacaoElisao",
     "type SimulacaoElisao",
     "type AuditoriaLogElisao",
+    "type ItemChecklistElisao",
     "type TarefaElisao",
     "interface ElisaoTabProps"
    ]
@@ -235302,6 +235601,24 @@
    "exports": [
     "function ElisaoStatCards"
    ]
+  },
+  "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx": {
+   "path": "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
+   "lines": 188,
+   "exports": [
+    "function GerenciarTarefaElisaoDialog"
+   ],
+   "tables": [
+    {
+     "table": "elisao_tarefas_acionaveis",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "elisao_tarefas_acionaveis": [
+     "id"
+    ]
+   }
   },
   "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx": {
    "path": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
@@ -235345,6 +235662,36 @@
     "V com folha abaixo de 28% e ao Anexo III a partir de 28%. Desligue para atividades"
    ]
   },
+  "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx": {
+   "path": "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+   "lines": 168,
+   "exports": [
+    "function NovaTarefaElisaoDialog"
+   ],
+   "tables": [
+    {
+     "table": "elisao_tarefas_acionaveis",
+     "op": "ref"
+    }
+   ],
+   "html_constraints": [
+    {
+     "field": "tarefa-valor",
+     "rules": "type=number, min=0, step=0.01"
+    },
+    {
+     "field": "tarefa-prazo",
+     "rules": "type=date"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/components/contabilidade/elisao/SimuladorTab.tsx": {
    "path": "src/components/contabilidade/elisao/SimuladorTab.tsx",
    "lines": 232,
@@ -235363,6 +235710,107 @@
    ],
    "rule_comments": [
     "* Detalhe por tributo de um cenário: lê `simulacao_tributos_detalhados`, somente leitura. */"
+   ]
+  },
+  "src/components/contabilidade/elisao/ValidarNotasDialog.tsx": {
+   "path": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+   "lines": 134,
+   "exports": [
+    "function ValidarNotasDialog"
+   ],
+   "tables": [
+    {
+     "table": "elisao_creditos_auditoria",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "elisao_creditos_auditoria": [
+     "id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejeitado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "ValidarNotasDialog",
+     "params": "{ ncm, empresaId, logs, onOpenChange }: Props",
+     "body": "const queryClient = useQueryClient(); const notas = useMemo(() => (ncm ? logs.filter((l) => l.ncm === ncm) : []), [logs, ncm]); const decidir = useMutation({ mutationFn: async ({ id, status }: { id: string; status: 'aprovado' | 'rejeitado' }) => { const { error } = await supabase .from('elisao_creditos_auditoria') .update({ status_aprovacao: status, data_aprovacao: new Date().toISOString() }) .eq('id', id); if (error) throw error; }, onSuccess: (_d, variavel) => { toast.success(variavel.status = …"
+    }
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "ElisaoDashboardCharts",
+    "renderiza os dois gráficos quando há simulações",
+    "mostra estado vazio sem simulações"
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "GerenciarTarefaElisaoDialog",
+    "mostra o progresso real do checklist",
+    "alterna um item e salva o checklist atualizado",
+    "inclui um novo item no checklist"
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "NovaTarefaElisaoDialog",
+    "mantém o botão desabilitado sem título",
+    "cria a tarefa com checklist padrão",
+    "não fecha e mantém o formulário quando o insert falha"
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "ValidarNotasDialog",
+    "lista apenas as notas do NCM selecionado",
+    "aprova a nota pendente gravando status_aprovacao",
+    "desabilita a ação quando a nota já está aprovada",
+    "avisa quando não há notas para o NCM"
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "ElisaoFiscalTab - laudo de elegibilidade em PDF",
+    "exporta o laudo com os logs de auditoria",
+    "sem logs de auditoria o botão fica indisponível"
    ]
   },
   "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx": {
@@ -241083,7 +241531,7 @@
   },
   "src/components/integracoes/open-finance/OpenFinanceConsentList.tsx": {
    "path": "src/components/integracoes/open-finance/OpenFinanceConsentList.tsx",
-   "lines": 158,
+   "lines": 170,
    "exports": [
     "interface OpenFinanceConsent",
     "function OpenFinanceConsentList"
@@ -241117,6 +241565,15 @@
    "exports": [
     "interface ContaBancariaOpenFinance",
     "function OpenFinanceImportDialog"
+   ]
+  },
+  "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx": {
+   "path": "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "OpenFinanceConsentList - acoes sem provedor homologado",
+    "deixa Saldos e Extrato indisponiveis em vez de botoes mortos"
    ]
   },
   "src/components/layout/EmpresaSwitcher.tsx": {
@@ -241332,7 +241789,7 @@
   },
   "src/components/layout/sidebar/QuickCreateButton.tsx": {
    "path": "src/components/layout/sidebar/QuickCreateButton.tsx",
-   "lines": 55,
+   "lines": 56,
    "exports": [
     "function QuickCreateButton"
    ]
@@ -243195,6 +243652,13 @@
    ],
    "doc": "ANIMATED COUNTER - Contagem animada de valores"
   },
+  "src/components/reforma-tributaria/ApuracaoMensal.columns.ts": {
+   "path": "src/components/reforma-tributaria/ApuracaoMensal.columns.ts",
+   "lines": 25,
+   "exports": [
+    "const COLUNAS_APURACAO"
+   ]
+  },
   "src/components/reforma-tributaria/ApuracaoMensal.helpers.ts": {
    "path": "src/components/reforma-tributaria/ApuracaoMensal.helpers.ts",
    "lines": 15,
@@ -243204,7 +243668,7 @@
   },
   "src/components/reforma-tributaria/ApuracaoMensal.tsx": {
    "path": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-   "lines": 383,
+   "lines": 394,
    "exports": [
     "function ApuracaoMensal"
    ],
@@ -243385,6 +243849,27 @@
    ],
    "doc": "COMPONENTE: CONCILIAÇÃO TRIBUTÁRIA AUTOMÁTICA"
   },
+  "src/components/reforma-tributaria/CreditoManualDialog.tsx": {
+   "path": "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+   "lines": 238,
+   "exports": [
+    "function CreditoManualDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "credito-data",
+     "rules": "type=date"
+    },
+    {
+     "field": "credito-base",
+     "rules": "type=number, min=0, step=0.01"
+    },
+    {
+     "field": "credito-aliquota",
+     "rules": "type=number, min=0, step=0.01"
+    }
+   ]
+  },
   "src/components/reforma-tributaria/CronogramaTransicao.tsx": {
    "path": "src/components/reforma-tributaria/CronogramaTransicao.tsx",
    "lines": 344,
@@ -243540,11 +244025,21 @@
    ],
    "doc": "COMPONENTE: EXPORTAÇÃO SPED/EFD Geração de arquivos oficiais"
   },
+  "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts": {
+   "path": "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts",
+   "lines": 32,
+   "exports": [
+    "const COLUNAS_EXPORT"
+   ]
+  },
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": {
    "path": "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-   "lines": 474,
+   "lines": 497,
    "exports": [
     "function GestorCreditosTributarios"
+   ],
+   "errors": [
+    "Nenhum crédito para exportar."
    ],
    "status_values": [
     {
@@ -244095,6 +244590,16 @@
     "renderiza prefix + suffix juntos"
    ]
   },
+  "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "ApuracaoMensal - download da apuracao",
+    "baixa o CSV da apuracao da linha",
+    "sem apuracoes nao oferece download"
+   ]
+  },
   "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
    "lines": 48,
@@ -244116,6 +244621,18 @@
     "começa no estado vazio, com o botão desabilitado até haver faturamento",
     "envia faturamento, ano e setor para a edge function e mostra CBS, IBS e total",
     "mostra o erro da edge function sem apagar o formulário"
+   ]
+  },
+  "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "CreditoManualDialog",
+    "calcula o credito a partir da base e da aliquota",
+    "mantem Registrar desabilitado sem base e aliquota",
+    "envia o credito manual com competencia derivada da data",
+    "nao envia sem empresa selecionada"
    ]
   },
   "src/components/reforma-tributaria/__tests__/EmptyStateTributario.test.tsx": {
@@ -244155,7 +244672,7 @@
   },
   "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
-   "lines": 105,
+   "lines": 143,
    "is_test": true,
    "rule_comments": [
     "valor que o usuário não pode apropriar."
@@ -244165,7 +244682,9 @@
     "crédito informativo não exibe saldo disponível na linha",
     "crédito apropriável exibe o saldo na linha",
     "busca os créditos da empresa informada pelo painel, não da primeira da lista",
-    "sem empresa informada continua usando a primeira da lista"
+    "sem empresa informada continua usando a primeira da lista",
+    "Exportar gera CSV dos créditos filtrados",
+    "Exportar sem créditos não gera arquivo e avisa"
    ]
   },
   "src/components/reforma-tributaria/__tests__/GlossarioTooltip.test.tsx": {
@@ -244853,7 +245372,7 @@
   },
   "src/components/relatorios/RelatoriosModelos.tsx": {
    "path": "src/components/relatorios/RelatoriosModelos.tsx",
-   "lines": 80,
+   "lines": 82,
    "exports": [
     "interface ModeloRelatorio",
     "function RelatoriosModelos"
@@ -244861,9 +245380,19 @@
   },
   "src/components/relatorios/RelatoriosResumosSemanais.tsx": {
    "path": "src/components/relatorios/RelatoriosResumosSemanais.tsx",
-   "lines": 158,
+   "lines": 214,
    "exports": [
     "function RelatoriosResumosSemanais"
+   ],
+   "invokes": [
+    "gerar-resumo-executivo-semanal"
+   ],
+   "errors": [
+    "Permita pop-ups para gerar o PDF",
+    "Resumo sem empresa vinculada."
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/relatorios/RelatoriosVisaoGeral.tsx": {
@@ -244928,6 +245457,17 @@
     "const ESTILO_TOOLTIP_RELATORIOS"
    ]
   },
+  "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx": {
+   "path": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "RelatoriosModelos - acoes do card",
+    "Visualizar entrega o modelo (com a rota) para quem sabe abrir",
+    "Gerar so chama o exportador quando o modelo esta na lista de exportaveis",
+    "modelo sem tela de destino ainda chega ao handler"
+   ]
+  },
   "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx": {
    "path": "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
    "lines": 56,
@@ -244939,6 +245479,18 @@
     "habilita ",
     "não deixa o botão ",
     "sem handler de navegação o botão "
+   ]
+  },
+  "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx": {
+   "path": "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "tests": [
+    "RelatoriosResumosSemanais - ações do resumo",
+    "PDF abre aba com o conteúdo do resumo e manda imprimir",
+    "PDF sem permissão de pop-up avisa e não imprime",
+    "Reenviar chama a edge para a empresa do resumo",
+    "Reenviar mostra o erro da edge"
    ]
   },
   "src/components/relatorios/agendados/AgendamentoCard.tsx": {
@@ -245361,7 +245913,7 @@
   },
   "src/components/simuladores/SimuladorAntecipacao.tsx": {
    "path": "src/components/simuladores/SimuladorAntecipacao.tsx",
-   "lines": 402,
+   "lines": 446,
    "exports": [
     "function SimuladorAntecipacao"
    ],
@@ -245381,6 +245933,10 @@
      "valor"
     ]
    },
+   "errors": [
+    "Escolha uma instituição para gerar a proposta",
+    "Selecione ao menos um recebível para simular"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -245428,6 +245984,19 @@
      "params": "params: { taxa: number; recebiveis: RecebiveisDisponiveis[]; recebivelSelecionados: string[]; dataAntecipacao: string; }",
      "body": "const { taxa, recebiveis, recebivelSelecionados, dataAntecipacao } = params; const selecionados = recebiveis.filter((r) => recebivelSelecionados.includes(r.id)); if (selecionados.length === 0) return null; const valorBruto = selecionados.reduce((sum, r) => sum + r.valor, 0); const hoje = new Date(dataAntecipacao); let taxaTotal = 0; let diasPonderados = 0; selecionados.forEach((r) => { const diasAntecipados = differenceInDays(parseDateOnly(r.data_vencimento), hoje); const taxaProRata = (taxa / 1 …"
     }
+   ]
+  },
+  "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx": {
+   "path": "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "rule_comments": [
+    "Mock minimo de framer-motion: repassa onClick (os cards de instituicao usam"
+   ],
+   "tests": [
+    "SimuladorAntecipacao botoes",
+    "exporta o relatorio das instituicoes comparadas",
+    "exporta a proposta da instituicao escolhida"
    ]
   },
   "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx": {
@@ -285638,86 +286207,21 @@
    ],
    "doc": "PÁGINA: REFORMA TRIBUTÁRIA Módulo contábil para empresas Lucro Real"
   },
+  "src/pages/Relatorios.catalogo.ts": {
+   "path": "src/pages/Relatorios.catalogo.ts",
+   "lines": 97,
+   "exports": [
+    "const relatoriosDisponiveis"
+   ]
+  },
   "src/pages/Relatorios.tsx": {
    "path": "src/pages/Relatorios.tsx",
-   "lines": 439,
+   "lines": 405,
    "exports": [
     "function Relatorios"
    ],
    "errors": [
     "Erro ao exportar"
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "aba",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "aba",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "rota",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "aba",
-     "kind": "compara"
-    }
    ]
   },
   "src/pages/ResetPassword.tsx": {
@@ -300761,7 +301265,7 @@
   },
   "supabase/functions/gerar-alertas-tributarios/index.ts": {
    "path": "supabase/functions/gerar-alertas-tributarios/index.ts",
-   "lines": 638,
+   "lines": 656,
    "exports": [
     "const handler",
     "interface LinhaAlerta",
@@ -300954,6 +301458,7 @@
     }
    ],
    "rule_comments": [
+    "uma consulta travada so morria no limite da Edge Function. `withRetry` aplica",
     "Regime NAO pode ter default: `?? 'simples_nacional'` fazia o cron",
     "5 dias antes do vencimento escondia o 'critica' de 2 dias e o usuario",
     "fumaca provar que a inicializacao responde, e nao apenas a funcao interna:"
@@ -314008,6 +314513,10 @@
    "lines": 15,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql": {
+   "path": "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
+   "lines": 9
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -314237,10 +314746,59 @@
   }
  },
  "git": {
-  "sha": "75cddfab869a5718affe174eec432bd8b9388614",
+  "sha": "52e9f16d620128d1a03deaddb877026f53117a7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "52e9f16",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)",
+    "files": [
+     "docs/COMPONENTS.md",
+     "docs/GAP_ANALYSIS_ZAPP_PF.md",
+     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+     "package.json",
+     "src/components/auth/PermissionGate.hoc.tsx",
+     "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+     "src/components/contabilidade/dre-balanco/DreView.tsx",
+     "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx",
+     "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+     "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
+     "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+     "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+     "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
+     "src/components/integracoes/open-finance/OpenFinanceConsentList.tsx",
+     "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx",
+     "src/components/layout/sidebar/QuickCreateButton.tsx",
+     "src/components/reforma-tributaria/ApuracaoMensal.columns.ts",
+     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+     "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+     "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts",
+     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+     "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+     "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
+     "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
+     "src/components/relatorios/RelatoriosModelos.tsx",
+     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
+     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+     "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
+     "src/components/simuladores/SimuladorAntecipacao.tsx",
+     "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+     "src/pages/Relatorios.catalogo.ts",
+     "src/pages/Relatorios.tsx",
+     "supabase/functions/gerar-alertas-tributarios/index.ts",
+     "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql"
+    ]
+   },
    {
     "sha": "75cddfa",
     "date": "2026-12-14",
@@ -314609,23 +315167,24 @@
      "src/components/dashboard/__tests__/PlanosAcaoPanel.crud.test.tsx",
      "src/hooks/useInteligenciaOperacional.ts"
     ]
-   },
-   {
-    "sha": "ba5623c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "supabase/functions/external-data/index.test.ts",
-     "supabase/functions/external-data/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
+    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+    3
+   ],
+   [
     "docs/FUNCIONALIDADES_SEM_UI.md",
     3
+   ],
+   [
+    "src/components/relatorios/RelatoriosModelos.tsx",
+    2
+   ],
+   [
+    "src/pages/Relatorios.tsx",
+    2
    ],
    [
     "docs/DEPLOYMENT.md",
@@ -314672,35 +315231,23 @@
     2
    ],
    [
-    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-    2
-   ],
-   [
-    "docs/PLANO_EXCELENCIA_10_10.md",
+    "docs/COMPONENTS.md",
     1
    ],
    [
-    "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
+    "docs/GAP_ANALYSIS_ZAPP_PF.md",
     1
    ],
    [
-    "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
+    "package.json",
     1
    ],
    [
-    "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-15.md",
+    "src/components/auth/PermissionGate.hoc.tsx",
     1
    ],
    [
-    "docs/auditoria/atualizacao-2026-12-14/RESUMO.md",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
+    "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
     1
    ]
   ]

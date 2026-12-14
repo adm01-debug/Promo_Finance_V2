@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75cddfab869a5718affe174eec432bd8b9388614",
+  "commit": "52e9f16d620128d1a03deaddb877026f53117a7d",
   "branch": "main",
-  "data_commit": "2026-12-14T07:03:40-03:00",
+  "data_commit": "2026-12-14T10:37:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "52e9f16",
+    "data": "2026-12-14",
+    "assunto": "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)"
+   },
    {
     "sha": "75cddfa",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "d294c7a",
     "data": "2026-12-13",
     "assunto": "fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)"
-   },
-   {
-    "sha": "151aaac",
-    "data": "2026-12-13",
-    "assunto": "fix(a11y): associa rotulos aos controles em 5 formularios (#1013)"
    }
   ],
-  "arquivos_mudados_7d": 1181,
+  "arquivos_mudados_7d": 1215,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 183
+    "mudancas": 197
    },
    {
     "pasta": "src/components/admin",
@@ -161,19 +161,19 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 144
+    "mudancas": 143
    },
    {
     "pasta": "src/components/tributario",
     "mudancas": 138
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 124
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 126
    },
    {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 118
+    "pasta": "src/lib/__tests__",
+    "mudancas": 124
    },
    {
     "pasta": "src/components/contas-receber",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/conciliacao",
@@ -214,16 +214,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -326,24 +326,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5146,
-  "arquivos_codigo": 3323,
-  "linhas_codigo": 573434,
+  "arquivos_total": 5170,
+  "arquivos_codigo": 3345,
+  "linhas_codigo": 575599,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1094,
+  "componentes": 1099,
   "hooks": 345,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1244,
+  "migrations": 1245,
   "cron_jobs": 40,
-  "testes": 963,
+  "testes": 976,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 255
+  "docs_md": 256
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1246,
-   "linhas": 204724
+   "arquivos": 1267,
+   "linhas": 206809
   },
   "src/config": {
    "arquivos": 3,
@@ -743,8 +743,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 324,
-   "linhas": 53882
+   "arquivos": 325,
+   "linhas": 53944
   },
   "src/routes": {
    "arquivos": 19,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 399,
-   "linhas": 76010
+   "linhas": 76028
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -874,7 +874,7 @@
   },
   {
    "arquivo": "supabase/functions/gerar-alertas-tributarios/index.ts",
-   "linhas": 637
+   "linhas": 655
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",

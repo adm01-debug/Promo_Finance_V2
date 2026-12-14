@@ -3361,17 +3361,32 @@
    "src/lib/jspdf-lazy.ts",
    "src/lib/pdf-layout.ts"
   ],
+  "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx": [
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+   "src/components/ui/card.tsx"
+  ],
+  "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts": [
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+   "src/lib/export-utils.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": [
+   "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts",
    "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
    "src/components/contabilidade/elisao/ElisaoStatCards.tsx",
+   "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
    "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
+   "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
    "src/components/contabilidade/elisao/SimuladorTab.tsx",
+   "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/lib/export-utils.ts",
    "src/lib/formatters.ts",
    "src/lib/supabase-dynamic.ts"
   ],
@@ -3379,6 +3394,16 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx"
+  ],
+  "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx": [
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/supabase-dynamic.ts"
   ],
   "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -3399,6 +3424,14 @@
    "src/lib/utils.ts",
    "src/types/reforma-tributaria.ts"
   ],
+  "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/supabase-dynamic.ts"
+  ],
   "src/components/contabilidade/elisao/SimuladorTab.tsx": [
    "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
    "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
@@ -3417,6 +3450,16 @@
    "src/hooks/useTributosDetalhadosSimulacao.ts",
    "src/lib/contabilidade/simulacao-regimes.ts",
    "src/lib/contabilidade/tributos-detalhados.ts"
+  ],
+  "src/components/contabilidade/elisao/ValidarNotasDialog.tsx": [
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts",
+   "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/table.tsx",
+   "src/lib/formatters.ts",
+   "src/lib/supabase-dynamic.ts"
   ],
   "src/components/contabilidade/import-lancamentos-csv/PreviewStep.tsx": [
    "src/components/ui/accordion.tsx",
@@ -5243,6 +5286,7 @@
    "src/components/ui/sheet.tsx"
   ],
   "src/components/layout/sidebar/QuickCreateButton.tsx": [
+   "src/components/quick-create/QuickCreateModal.hooks.tsx",
    "src/components/quick-create/QuickCreateModal.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
@@ -5767,7 +5811,14 @@
   "src/components/reforma-tributaria/AnimatedCounter.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/reforma-tributaria/ApuracaoMensal.columns.ts": [
+   "src/components/reforma-tributaria/ApuracaoMensal.helpers.ts",
+   "src/hooks/useApuracoesTributarias.ts",
+   "src/lib/export-utils.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/reforma-tributaria/ApuracaoMensal.tsx": [
+   "src/components/reforma-tributaria/ApuracaoMensal.columns.ts",
    "src/components/reforma-tributaria/ApuracaoMensal.helpers.ts",
    "src/components/reforma-tributaria/ApuracaoMensalKPICards.tsx",
    "src/components/reforma-tributaria/apuracao/ApuracaoDetalheCard.tsx",
@@ -5780,6 +5831,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/useApuracoesTributarias.ts",
    "src/hooks/useEmpresas.ts",
+   "src/lib/export-utils.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/reforma-tributaria/ApuracaoMensalKPICards.tsx": [
@@ -5860,6 +5912,15 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useConciliacaoTributaria.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/reforma-tributaria/CreditoManualDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useCreditosTributarios.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/reforma-tributaria/CronogramaTransicao.tsx": [
@@ -5966,7 +6027,14 @@
    "src/lib/logger.ts",
    "src/lib/sped-generator.ts"
   ],
+  "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts": [
+   "src/hooks/useCreditosTributarios.ts",
+   "src/lib/export-utils.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": [
+   "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+   "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts",
    "src/components/reforma-tributaria/NaoCumulatividadeInfoCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5977,6 +6045,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useCreditosTributarios.ts",
    "src/hooks/useEmpresas.ts",
+   "src/lib/export-utils.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/reforma-tributaria/GlossarioTooltip.tsx": [
@@ -6411,7 +6480,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useRelatoriosData.ts"
+   "src/hooks/useRelatoriosData.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/export-utils.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/relatorios/RelatoriosVisaoGeral.tsx": [
    "src/components/relatorios/RelatoriosInadimplenciaCard.tsx",
@@ -6695,6 +6767,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/export-utils.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -11192,6 +11265,9 @@
   "src/pages/ReformaTributaria.tsx": [
    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx"
   ],
+  "src/pages/Relatorios.catalogo.ts": [
+   "src/components/relatorios/RelatoriosModelos.tsx"
+  ],
   "src/pages/Relatorios.tsx": [
    "src/components/layout/PageHeader.tsx",
    "src/components/relatorios/ExportRelatorioAvancadoPDF.tsx",
@@ -11212,7 +11288,8 @@
    "src/hooks/useRelatoriosData.ts",
    "src/hooks/useUrlTab.ts",
    "src/lib/formatters.ts",
-   "src/lib/pdf-generator.ts"
+   "src/lib/pdf-generator.ts",
+   "src/pages/Relatorios.catalogo.ts"
   ],
   "src/pages/ResetPassword.tsx": [
    "src/components/navigation/BackButton.tsx",

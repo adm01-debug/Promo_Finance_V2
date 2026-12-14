@@ -456,8 +456,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/layout/sidebar/QuickCreateButton.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -1903,8 +1905,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
+    "src/components/reforma-tributaria/ApuracaoMensal.columns.ts",
     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
     "src/components/reforma-tributaria/ApuracaoMensalKPICards.tsx",
     "src/components/reforma-tributaria/DashboardMetricasTributarias.helpers.ts",
@@ -1914,7 +1917,7 @@
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
     "src/components/reforma-tributaria/apuracao/ApuracaoDetalheCard.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAsaas.helpers.ts",
@@ -3778,12 +3781,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx",
+    "src/components/reforma-tributaria/CreditoManualDialog.tsx",
     "src/components/reforma-tributaria/DashboardMetricasTributarias.helpers.ts",
     "src/components/reforma-tributaria/DashboardMetricasTributarias.tsx",
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts",
     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
     "src/components/reforma-tributaria/PerDcompPanel.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",

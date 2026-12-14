@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1094,
+ "total": 1099,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -5126,7 +5126,7 @@
     "DreViewProps"
    ],
    "export_default": null,
-   "linhas": 267,
+   "linhas": 270,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [],
@@ -5171,12 +5171,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
+   "exports": [
+    "ElisaoDashboardCharts"
+   ],
+   "export_default": null,
+   "linhas": 126,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
    "exports": [
     "ElisaoFiscalTab"
    ],
    "export_default": null,
-   "linhas": 381,
+   "linhas": 415,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [
@@ -5203,6 +5217,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
+   "exports": [
+    "GerenciarTarefaElisaoDialog"
+   ],
+   "export_default": null,
+   "linhas": 187,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [],
+   "tabelas": [
+    "elisao_tarefas_acionaveis"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
    "exports": [
     "NovaSimulacaoElisaoDialog"
@@ -5216,6 +5246,22 @@
    "tabelas": [
     "elisao_simulacoes_regime",
     "simulacao_tributos_detalhados"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
+   "exports": [
+    "NovaTarefaElisaoDialog"
+   ],
+   "export_default": null,
+   "linhas": 167,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [],
+   "tabelas": [
+    "elisao_tarefas_acionaveis"
    ],
    "edges": [],
    "usado_por": 1,
@@ -5247,6 +5293,22 @@
     "useTributosDetalhadosSimulacao"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
+   "exports": [
+    "ValidarNotasDialog"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [],
+   "tabelas": [
+    "elisao_creditos_auditoria"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -8648,7 +8710,7 @@
     "OpenFinanceConsentList"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 169,
    "dominio": "components/integracoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -8896,9 +8958,11 @@
     "QuickCreateButton"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 55,
    "dominio": "components/layout",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useQuickCreate"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -9806,7 +9870,7 @@
     "ApuracaoMensal"
    ],
    "export_default": "ApuracaoMensal",
-   "linhas": 382,
+   "linhas": 393,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",
@@ -9943,6 +10007,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/CreditoManualDialog.tsx",
+   "exports": [
+    "CreditoManualDialog"
+   ],
+   "export_default": null,
+   "linhas": 237,
+   "dominio": "components/reforma-tributaria",
+   "hooks_locais": [
+    "useCreditosTributarios"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -10095,7 +10175,7 @@
     "GestorCreditosTributarios"
    ],
    "export_default": "GestorCreditosTributarios",
-   "linhas": 473,
+   "linhas": 496,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",
@@ -10916,12 +10996,12 @@
     "RelatoriosModelos"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 81,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -10930,13 +11010,15 @@
     "RelatoriosResumosSemanais"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 213,
    "dominio": "components/relatorios",
    "hooks_locais": [
     "useResumosSemanais"
    ],
    "tabelas": [],
-   "edges": [],
+   "edges": [
+    "gerar-resumo-executivo-semanal"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -11381,7 +11463,7 @@
     "SimuladorAntecipacao"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 445,
    "dominio": "components/simuladores",
    "hooks_locais": [
     "useAuth"
@@ -12672,7 +12754,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 511,
+   "usado_por": 513,
    "orfao": false
   },
   {
@@ -12721,7 +12803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 608,
+   "usado_por": 612,
    "orfao": false
   },
   {
@@ -12762,7 +12844,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 540,
+   "usado_por": 541,
    "orfao": false
   },
   {
@@ -12958,7 +13040,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 167,
+   "usado_por": 171,
    "orfao": false
   },
   {
@@ -13155,7 +13237,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 260,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -13169,7 +13251,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 201,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -13501,7 +13583,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 206,
+   "usado_por": 209,
    "orfao": false
   },
   {
@@ -13693,7 +13775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -16184,7 +16266,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 438,
+   "linhas": 404,
    "dominio": "pages",
    "hooks_locais": [
     "useComparativoPeriodos",

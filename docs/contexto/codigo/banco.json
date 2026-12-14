@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1244,
+ "migrations": 1245,
  "seeds": [],
  "avisos": [
   "221 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -20486,7 +20486,7 @@
      "valor_credito"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "tr_registrar_decisao_elisao",
@@ -20957,9 +20957,9 @@
     },
     "checklist": {
      "tipo": "jsonb",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "'[]'",
+     "default": "'[]'::jsonb",
      "ref": null
     },
     "created_at": {
@@ -21099,7 +21099,7 @@
      "tipo"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "bitrix24-sync"
    ],

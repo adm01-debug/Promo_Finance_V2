@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2377,
- "arestas": 10425,
+ "nos": 2386,
+ "arestas": 10484,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 610
+   "importado_por": 614
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 541
+   "importado_por": 542
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 512
+   "importado_por": 514
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 402
+   "importado_por": 407
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 379
+   "importado_por": 380
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,15 +30,19 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 264
+   "importado_por": 267
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 206
+   "importado_por": 209
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 202
+   "importado_por": 205
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 174
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -49,12 +53,8 @@
    "importado_por": 174
   },
   {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 170
-  },
-  {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 158
+   "importado_por": 159
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -133,11 +133,11 @@
    "importado_por": 51
   },
   {
-   "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 48
+   "arquivo": "src/lib/supabase-dynamic.ts",
+   "importado_por": 51
   },
   {
-   "arquivo": "src/lib/supabase-dynamic.ts",
+   "arquivo": "src/components/ui/separator.tsx",
    "importado_por": 48
   },
   {
@@ -233,7 +233,6 @@
   "src/components/contabilidade/sped-ecd-atoms.tsx",
   "src/components/layout/page-transition.constants.ts",
   "src/components/nfe/SefazStatusPanel.tsx",
-  "src/components/quick-create/QuickCreateModal.hooks.tsx",
   "src/components/reforma-tributaria/KPIComparativo.tsx",
   "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
   "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",

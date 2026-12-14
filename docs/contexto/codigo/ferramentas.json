@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3178)",
-   "SQL (1337)",
-   "Markdown (255)",
+   "TypeScript (3200)",
+   "SQL (1338)",
+   "Markdown (256)",
    "JSON (103)",
    "JavaScript (102)",
    "Python (46)",
@@ -58,6 +58,9 @@
    "build-storybook": "storybook build",
    "build:dev": "vite build --mode development",
    "build:types": "tsc && vite build",
+   "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
+   "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
+   "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
    "db:migrate": "supabase db push",
    "db:reset": "supabase db reset",
    "db:seed": "supabase db seed",
@@ -96,7 +99,8 @@
    "type-check": "tsc --noEmit",
    "type-check:e2e": "tsc -p tsconfig.e2e.json",
    "type-check:strict": "bash scripts/ci/typecheck-strict-baseline.sh",
-   "type-check:test": "tsc -p tsconfig.test.json"
+   "type-check:test": "tsc -p tsconfig.test.json",
+   "typecheck": "tsc --noEmit"
   },
   "dependencias": 75,
   "dev_dependencias": 39,
@@ -1043,7 +1047,7 @@
   {
    "arquivo": "docs/COMPONENTS.md",
    "titulo": "Documentação dos Componentes UI Aprimorados",
-   "linhas": 456
+   "linhas": 499
   },
   {
    "arquivo": "docs/CSP_REVISAO.md",
@@ -1089,6 +1093,11 @@
    "arquivo": "docs/GAPS_ENTERPRISE.md",
    "titulo": "🌐 Análise de Gaps Enterprise — Promo Finance",
    "linhas": 325
+  },
+  {
+   "arquivo": "docs/GAP_ANALYSIS_ZAPP_PF.md",
+   "titulo": "GAP ANALYSIS — Zapp_Web_V2 -> Promo_Finance_V2",
+   "linhas": 110
   },
   {
    "arquivo": "docs/GETTING-STARTED.md",

@@ -950,8 +950,8 @@
   {
    "modulo": "components/auth",
    "arquivos": 15,
-   "testes": 6,
-   "linhas": 2495,
+   "testes": 7,
+   "linhas": 2499,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2452,13 +2452,13 @@
   },
   {
    "modulo": "components/contabilidade",
-   "arquivos": 108,
-   "testes": 11,
-   "linhas": 18333,
+   "arquivos": 113,
+   "testes": 17,
+   "linhas": 19020,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 77,
+   "componentes": 81,
    "hooks_locais": [
     "useAuditoriaCFC",
     "useAuditoriaLancamentos",
@@ -2647,6 +2647,7 @@
     "framer-motion",
     "jspdf",
     "lucide-react",
+    "react-router-dom",
     "recharts",
     "sonner"
    ]
@@ -4659,8 +4660,8 @@
   {
    "modulo": "components/integracoes",
    "arquivos": 10,
-   "testes": 6,
-   "linhas": 2275,
+   "testes": 7,
+   "linhas": 2287,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4751,7 +4752,7 @@
    "modulo": "components/layout",
    "arquivos": 29,
    "testes": 11,
-   "linhas": 2683,
+   "linhas": 2684,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4779,6 +4780,7 @@
     "usePageTransition",
     "usePersistedState",
     "usePrefersReducedMotion",
+    "useQuickCreate",
     "useRealtimeAlertas",
     "useRealtimeAnomalias",
     "useRecentItems",
@@ -5887,6 +5889,7 @@
     "expert-agent",
     "external-data",
     "gerar-acoes-recomendadas",
+    "gerar-resumo-executivo-semanal",
     "get-vapid-key",
     "guardar-xml-nfe-autorizada",
     "insights-relatorio",
@@ -6177,13 +6180,13 @@
   },
   {
    "modulo": "components/reforma-tributaria",
-   "arquivos": 72,
-   "testes": 15,
-   "linhas": 12371,
+   "arquivos": 75,
+   "testes": 17,
+   "linhas": 12697,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 59,
+   "componentes": 60,
    "hooks_locais": [
     "useAlertasTributarios",
     "useAllEmpresas",
@@ -6334,8 +6337,8 @@
   {
    "modulo": "components/relatorios",
    "arquivos": 22,
-   "testes": 1,
-   "linhas": 3867,
+   "testes": 3,
+   "linhas": 3925,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6377,6 +6380,7 @@
    "edges": [
     "executar-relatorios",
     "external-data",
+    "gerar-resumo-executivo-semanal",
     "insights-relatorio"
    ],
    "tabelas": [
@@ -6425,6 +6429,7 @@
    "diretos": {
     "edges": [
      "executar-relatorios",
+     "gerar-resumo-executivo-semanal",
      "insights-relatorio"
     ],
     "tabelas": [
@@ -6690,8 +6695,8 @@
   {
    "modulo": "components/simuladores",
    "arquivos": 4,
-   "testes": 0,
-   "linhas": 652,
+   "testes": 1,
+   "linhas": 696,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6745,7 +6750,8 @@
     "@tanstack/react-query",
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -11772,9 +11778,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 109,
+   "arquivos": 110,
    "testes": 1,
-   "linhas": 21294,
+   "linhas": 21356,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -14812,6 +14818,7 @@
     "useProtestos",
     "usePushNotifications",
     "useQueuedMessage",
+    "useQuickCreate",
     "useQuickDateFilter",
     "useRamosAtividade",
     "useRascunhoFormulario",

@@ -55,7 +55,9 @@
     "AI_CONTEXT_PUBLICACAO",
     "AI_CONTEXT_ROOT"
    ],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "contexto:ia"
+   ],
    "workflows": [
     "contexto.yml"
    ],
@@ -137,7 +139,9 @@
    "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
    "linhas": 88,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:promo-tarefas"
+   ],
    "workflows": [],
    "orfao": false
   },

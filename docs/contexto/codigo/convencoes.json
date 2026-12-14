@@ -6,7 +6,7 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (865)",
+   "src/components (870)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (651)",
+   "co-localizado (__tests__) (664)",
    "outro (151)",
    "co-localizado (*.test) (106)"
   ],
@@ -33,7 +33,7 @@
    "scripts/ci (19)"
   ],
   "docs": [
-   "docs (60)",
+   "docs (61)",
    "(raiz) (19)",
    ".github (2)"
   ]
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1094)"
+  ".tsx (1099)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)",
    "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
    "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)",
    "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)",
-   "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)",
-   "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)"
+   "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

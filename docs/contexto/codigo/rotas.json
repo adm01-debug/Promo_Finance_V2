@@ -4936,6 +4936,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "usePlanoContaHistory",
     "usePlanoContas",
     "usePreValidacaoSped",
@@ -5089,7 +5090,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 278
+   "arquivos_puxados": 284
   },
   {
    "protegida": false,
@@ -6997,7 +6998,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -8319,7 +8320,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 199
   },
   {
    "protegida": true,
@@ -8481,7 +8482,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 199
   },
   {
    "protegida": true,
@@ -8607,6 +8608,7 @@
    "edges": [
     "executar-relatorios",
     "external-data",
+    "gerar-resumo-executivo-semanal",
     "insights-relatorio"
    ],
    "canais_realtime": [],
@@ -8617,7 +8619,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 106
   },
   {
    "protegida": false,
@@ -8827,7 +8829,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
