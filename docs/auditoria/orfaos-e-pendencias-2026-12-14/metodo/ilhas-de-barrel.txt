@@ -1,0 +1,13 @@
+src/i18n.ts	1
+src/lib/sefaz-contingency/xml.ts	1
+src/lib/brazilian-validators/bank.ts	1
+src/lib/brazilian-validators/cep.ts	2
+src/lib/brazilian-validators/documento.ts	2
+src/lib/brazilian-validators/pix.ts	1
+src/lib/sefaz-simulator/handlers.ts	1
+src/lib/tributario/fator-r.ts	3
+src/lib/tributario/rbt12.ts	2
+src/types/reforma-tributaria/cashback.ts	1
+src/types/reforma-tributaria/obrigacoes.ts	1
+src/types/reforma-tributaria/plano-contas.ts	1
+src/lib/tributario/obrigacoes/digest.ts	7
