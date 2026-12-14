@@ -1,9 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { GestorCreditosTributarios } from '../GestorCreditosTributarios';
 
-const { mockUseCreditos, mockEmpresas } = vi.hoisted(() => ({
+const { mockUseCreditos, mockEmpresas, mockExportCSV, mockToastError } = vi.hoisted(() => ({
   mockUseCreditos: vi.fn(),
+  mockExportCSV: vi.fn(),
+  mockToastError: vi.fn(),
   // Lista viva: o mock de `useAllEmpresas` devolve este objeto, então cada teste
   // pode trocar as empresas sem remontar o módulo.
   mockEmpresas: { data: [] as { id: string; nome: string }[] },
@@ -18,6 +21,8 @@ vi.mock('@/hooks/useEmpresas', () => ({
 vi.mock('../NaoCumulatividadeInfoCard', () => ({
   NaoCumulatividadeInfoCard: () => null,
 }));
+vi.mock('@/lib/export-utils', () => ({ exportToCSV: mockExportCSV }));
+vi.mock('sonner', () => ({ toast: { error: mockToastError, success: vi.fn() } }));
 
 const credito = (over: Record<string, unknown> = {}) => ({
   id: 'c1',
@@ -38,8 +43,12 @@ const credito = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+// O Gestor monta o CreditoManualDialog mesmo fechado, e o dialog le
+// `criarCredito` do hook: sem o stub ele quebra o render da tela inteira.
+const criarCredito = { mutate: vi.fn(), isPending: false };
+
 const monta = (lista: Record<string, unknown>[]) =>
-  mockUseCreditos.mockReturnValue({ creditos: lista, isLoading: false });
+  mockUseCreditos.mockReturnValue({ creditos: lista, isLoading: false, criarCredito });
 
 describe('GestorCreditosTributarios - coluna Disponível (etapa 48/88)', () => {
   beforeEach(() => {
@@ -100,5 +109,29 @@ describe('GestorCreditosTributarios - coluna Disponível (etapa 48/88)', () => {
     render(<GestorCreditosTributarios />);
 
     expect(mockUseCreditos).toHaveBeenCalledWith('emp-alfa');
+  });
+
+  it('Exportar gera CSV dos créditos filtrados', async () => {
+    monta([credito()]);
+    render(<GestorCreditosTributarios />);
+
+    await userEvent.click(screen.getByRole('button', { name: /exportar/i }));
+
+    expect(mockExportCSV).toHaveBeenCalledTimes(1);
+    const [linhas, colunas, nomeArquivo] = mockExportCSV.mock.calls[0];
+    expect(linhas).toHaveLength(1);
+    expect(linhas[0].id).toBe('c1');
+    expect(colunas.map((c: { header: string }) => c.header)).toContain('Valor Total');
+    expect(String(nomeArquivo)).toContain('creditos-tributarios');
+  });
+
+  it('Exportar sem créditos não gera arquivo e avisa', async () => {
+    monta([]);
+    render(<GestorCreditosTributarios />);
+
+    await userEvent.click(screen.getByRole('button', { name: /exportar/i }));
+
+    expect(mockExportCSV).not.toHaveBeenCalled();
+    expect(mockToastError).toHaveBeenCalled();
   });
 });
