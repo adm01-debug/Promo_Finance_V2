@@ -22,7 +22,11 @@
 | E-042 · `refetchOnMount:false` global | **Feito** | `src/lib/queryClient.ts:109` fixa `refetchOnMount: true` |
 | E-066 · shell remonta a cada navegação | **Feito** | `src/routes/layoutRoutes.tsx:31-38` (`LayoutProtegido` monta o `MainLayout` uma vez, `<Outlet>` troca o conteúdo) e `src/App.tsx:131` |
 | E-154 · módulo único de erro HTTP | **Feito** | `supabase/functions/_shared/http-errors.ts` importado por 90 arquivos de `supabase/functions` |
-| E-005 · CSP com `'unsafe-eval'` | **Pendente** | `vercel.json:40` ainda traz `'unsafe-eval'` em `script-src`; remover exige medir num preview deploy (não medido aqui) |
+| E-005 · CSP com `'unsafe-eval'` | **Pendente, com fix pronto (PR #1039)** | `vercel.json:40` ainda traz `'unsafe-eval'`. Medido em 2026-12-14: `eval(`/`new Function(` em `src/` = **0**; `vite build` real gerou 40+ chunks e a varredura de `dist/assets/*.js` deu **0** arquivos com `new Function(` e **0** com `eval(`. A única origem candidata era `dompurify` 3.5.0 aninhado no `jspdf`, e só no build CJS (`purify.cov.cjs.js`) — o ESM que o Vite consome (`purify.es.mjs`) tem **0**. Remover `'unsafe-inline'` é etapa separada (hash do IIFE de tema em `index.html:48`) |
+| E-006 · helper `openExternal` | **Feito** | `src/lib/open-external.ts` é a porta única: `:44` abre com `'noopener,noreferrer'` e `:57` usa `window.open('', '_blank')` só onde é preciso referência para navegar depois. Sobraram 14 ocorrências de `window.open` em `src/` e **todas** são comentários, o próprio helper ou `vi.fn()` de teste — nenhum chamador cru |
+| E-007 · escape/markdown triplicado | **Feito** | `src/lib/safe-markdown.ts` (+ `__tests__/safe-markdown.test.ts`) são o dono único. `ui/rich-text-editor.tsx` **não existe mais** em `src/` e `git grep rich-text-editor` não retorna importador — o editor morto foi removido, não ficou órfão |
+| E-008 · source maps e tagger em produção | **Feito** | `vite.config.ts:131` `sourcemap: sentryAtivo ? 'hidden' : false` e `:53,55` só ligam `dyadComponentTagger()`/`componentTagger()` em `mode === 'development'`. Provado por build real: `dist/assets/*.map` = **0 arquivos** e `dist/index.html` com **0** ocorrências de `data-dyad` |
+| E-009 · rotas de debug em produção | **Feito** | `src/App.tsx:107,109,111` gateiam `/design-system-debug`, `/__especimes` e `/theme-diagnostics` com `import.meta.env.DEV` — em build de produção caem no `NotFound`. `/status` é exceção deliberada, justificada em `:102-105` |
 
 
 ## 0. Como este plano foi produzido
