@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "99cd820f8182370bd48d3374a6cfb05b5c827844",
+  "sha": "825e6125cdf141699d7f94cf2ae7d4934af0c3a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 05:11 UTC",
-  "files_total": 5161,
-  "code_files": 4654,
-  "code_lines": 664474
+  "generated_at": "2026-12-14 05:52 UTC",
+  "files_total": 5162,
+  "code_files": 4655,
+  "code_lines": 664545
  },
  "version": "1.3.2",
- "facts_hash": "fccbdfa3049d6592",
+ "facts_hash": "d0d5410da0da8ffa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1720,
+   ".ts": 1721,
    ".tsx": 1451,
    ".sql": 1337,
    ".mjs": 84,
@@ -77828,7 +77828,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1245,
+  "components_count": 1246,
   "hooks": [
    {
     "name": "useContacts",
@@ -81533,8 +81533,8 @@
   },
   {
    "module": "src/components",
-   "files": 1242,
-   "lines": 205590,
+   "files": 1243,
+   "lines": 205661,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -99340,6 +99340,10 @@
    {
     "file": "src/components/fluxo-caixa/ResumosCenarios.tsx",
     "text": "Saldo Mínimo */}"
+   },
+   {
+    "file": "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
+    "text": "A semente entra na simulação (não apenas como gatilho de recálculo):"
    },
    {
     "file": "src/components/fornecedores/ChavePixFornecedorDialogs.tsx",
@@ -142033,7 +142037,7 @@
    },
    {
     "file": "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-    "line": "intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90."
+    "line": "intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90. A"
    },
    {
     "file": "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
@@ -147312,6 +147316,22 @@
    {
     "file": "src/components/financeiro/cobranca/__tests__/WhatsAppHistoryIA.somente-leitura.test.tsx",
     "name": "com permitirEnvio o campo volta (para quando houver provedor)"
+   },
+   {
+    "file": "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+    "name": "executarMonteCarlo — reprodutibilidade (etapa 046)"
+   },
+   {
+    "file": "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+    "name": "a mesma semente reproduz exatamente o mesmo resultado"
+   },
+   {
+    "file": "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+    "name": "sementes diferentes produzem cenários diferentes"
+   },
+   {
+    "file": "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+    "name": "mantém os percentis ordenados e o cenário sem projeções vazio"
    },
    {
     "file": "src/components/fornecedores/__tests__/FornecedorForm.user-id.test.tsx",
@@ -240073,17 +240093,32 @@
   },
   "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx": {
    "path": "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-   "lines": 365,
+   "lines": 392,
    "exports": [
+    "function executarMonteCarlo",
     "function SimulacaoMonteCarlo"
+   ],
+   "rule_comments": [
+    "A semente entra na simulação (não apenas como gatilho de recálculo):"
    ],
    "percents": [
     "// Calcular variabilidade histórica (simulando com +/- 20% de variação)",
     "1.000 simulações com variação de ±20% nas receitas e ±15% nas despesas. O",
-    "intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90.",
+    "intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90. A",
     "percentil10.push(saldosDia[Math.floor(numSimulacoes * 0.1)]);",
     "percentil50.push(saldosDia[Math.floor(numSimulacoes * 0.5)]);",
     "percentil90.push(saldosDia[Math.floor(numSimulacoes * 0.9)]);"
+   ]
+  },
+  "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts": {
+   "path": "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "executarMonteCarlo — reprodutibilidade (etapa 046)",
+    "a mesma semente reproduz exatamente o mesmo resultado",
+    "sementes diferentes produzem cenários diferentes",
+    "mantém os percentis ordenados e o cenário sem projeções vazio"
    ]
   },
   "src/components/fornecedores/ChavePixFornecedorCard.tsx": {
@@ -314019,10 +314054,20 @@
   }
  },
  "git": {
-  "sha": "99cd820f8182370bd48d3374a6cfb05b5c827844",
+  "sha": "825e6125cdf141699d7f94cf2ae7d4934af0c3a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "825e612",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)",
+    "files": [
+     "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
+     "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts"
+    ]
+   },
    {
     "sha": "99cd820",
     "date": "2026-12-14",
@@ -314368,16 +314413,6 @@
     "files": [
      "supabase/migrations/20261217110000_evento_fila_saude.sql"
     ]
-   },
-   {
-    "sha": "022584e",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "ci: catraca de warning no lint, suite Vitest uma vez so e linter sem master/develop (#968)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/supabase-linter.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -314412,6 +314447,14 @@
    [
     "scripts/ci/audit-env.unit.mjs",
     2
+   ],
+   [
+    "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
+    1
+   ],
+   [
+    "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts",
+    1
    ],
    [
     "docs/REAUDITORIA_FINAL.md",
@@ -314451,14 +314494,6 @@
    ],
    [
     "docs/archive/analise-prs/validacao-exaustiva.md",
-    1
-   ],
-   [
-    "docs/auditoria/INVENTARIO_TRABALHO_INACABADO_2026-11-17.md",
-    1
-   ],
-   [
-    "docs/execucao-cline/baseline-lote-a.md",
     1
    ]
   ]

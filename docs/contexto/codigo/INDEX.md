@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `99cd820f8182370bd48d3374a6cfb05b5c827844` (2026-12-14T04:22:09Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `825e6125cdf141699d7f94cf2ae7d4934af0c3a9` (2026-12-14T05:06:07Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3172), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3173), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5127 |
-| arquivos_codigo | 3316 |
-| linhas_codigo | 572816 |
+| arquivos_total | 5128 |
+| arquivos_codigo | 3317 |
+| linhas_codigo | 572886 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1244 |
 | cron_jobs | 40 |
-| testes | 957 |
+| testes | 958 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 253 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (865), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (646), outro (151), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (647), outro (151), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `825e612` fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)
 - 2026-12-14 `99cd820` fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)
 - 2026-12-14 `0ce6c91` feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)
 - 2026-12-13 `786aad6` docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `f2488a9` fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)
 - 2026-12-13 `6240220` docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)
 - 2026-12-13 `c761df9` feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)
-- 2026-12-13 `d294c7a` fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

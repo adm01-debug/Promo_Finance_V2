@@ -8191,7 +8191,7 @@
     "SimulacaoMonteCarlo"
    ],
    "export_default": null,
-   "linhas": 364,
+   "linhas": 391,
    "dominio": "components/fluxo-caixa",
    "hooks_locais": [],
    "tabelas": [],
