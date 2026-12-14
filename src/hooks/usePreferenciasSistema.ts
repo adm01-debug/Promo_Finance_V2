@@ -64,6 +64,30 @@ export function usePreferenciaAlertasFluxoCaixa(): boolean {
   return query.data?.alertasFluxoCaixa ?? PREFERENCIAS_DEFAULT.alertasFluxoCaixa;
 }
 
+/** Chave de `localStorage` lida por `src/lib/formatters.ts`. */
+const REGIONAL_STORAGE_KEY = 'promo:regional';
+
+/**
+ * Espelha formato de data e fuso em `localStorage` para os formatadores
+ * síncronos (`formatDate`/`formatDateTime`). `formatters.ts` não é contexto
+ * React: lê do storage onde este componente já está montado.
+ */
+export function useSincronizarPreferenciasRegionais(p: {
+  formatoData?: string;
+  fusoHorario?: string;
+}): void {
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        REGIONAL_STORAGE_KEY,
+        JSON.stringify({ formatoData: p.formatoData, fusoHorario: p.fusoHorario })
+      );
+    } catch {
+      /* storage indisponível — formatadores usam o padrão pt-BR */
+    }
+  }, [p.formatoData, p.fusoHorario]);
+}
+
 /**
  * Preferências do painel "Configurações > Sistema" persistidas por usuário na
  * tabela user_preferences (key/value JSONB). Achado #3 do inventário: antes a
