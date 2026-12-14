@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -69,6 +69,18 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
 
   const mutation = useMutation({
     mutationFn: async (data: TransferenciaFormData) => {
+      // A mesma transferência existe em dois diálogos (aqui e em
+      // contas-bancarias/). O de lá recusa saldo insuficiente; este não
+      // recusava, e o banco também não barra saldo negativo (o gatilho de
+      // saldo só valida titularidade da conta). Transferir acima do saldo
+      // pela Tesouraria deixava a conta negativa sem nenhum aviso.
+      const origem = contas.find((c) => c.id === data.conta_origem_id);
+      if (origem && data.valor > (origem.saldo_atual ?? 0)) {
+        throw new Error(
+          `Saldo insuficiente na conta de origem (disponível ${formatCurrency(origem.saldo_atual ?? 0)})`
+        );
+      }
+
       const { error } = await supabase.from('transferencias').insert({
         empresa_id: data.empresa_id,
         conta_origem_id: data.conta_origem_id,
@@ -85,6 +97,11 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
       qc.invalidateQueries({ queryKey: ['transferencias'] });
       qc.invalidateQueries({ queryKey: ['contas-bancarias'] });
       qc.invalidateQueries({ queryKey: ['movimentacoes'] });
+      // O hook irmão (useCreateTransferencia) já invalida estes dois; sem eles
+      // o dashboard e as views de saldo continuavam com o valor anterior à
+      // transferência até um reload manual.
+      qc.invalidateQueries({ queryKey: ['views'] });
+      qc.invalidateQueries({ queryKey: ['promo-finance', 'dashboard'] });
       toast.success('Transferência realizada com sucesso');
       onOpenChange(false);
       form.reset();
