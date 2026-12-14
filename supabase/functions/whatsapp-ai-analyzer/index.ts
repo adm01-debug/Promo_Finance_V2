@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
+import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
@@ -22,10 +23,32 @@ serve(
     }
 
     try {
+      // Antes esta função era um proxy aberto para o gateway de IA com client
+      // service-role: qualquer JWT válido do app a invocava e gastava a chave
+      // (docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md, etapa 048).
+      // `exigirChamadaInterna` aceita a service_role key, então webhooks de
+      // banco continuam funcionando sem header novo.
+      const guard = await exigirInternaOuUsuario(req, 'whatsapp-ai-analyzer');
+      if (!guard.ok) return guard.resposta;
+
       const supabaseClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
       );
+
+      // STEP 36: só a chamada de usuário é limitada; a interna roda por evento.
+      if (guard.dados.origem === 'usuario') {
+        const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+        const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+        const rl = await checkRateLimit(supabaseClient, {
+          endpoint: 'whatsapp-ai-analyzer',
+          ip,
+          limit: 10,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+      }
 
       const rawBody = await req.json().catch(() => ({}));
       const validation = await validateContract(WhatsappAnalyzerBodySchema, rawBody, req);
