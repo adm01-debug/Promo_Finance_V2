@@ -3,6 +3,26 @@
 Data: 2026-11-20 · HEAD `a406e99` (`main`, PR #476) · Snapshot de produção: branch `contexto` (coleta 2026-11-20 02:21Z, banco `bwwbeyolnnzppeuhgkcd`).
 
 > **Reconferência 2026-12-12** (HEAD `46e15006`, pós-#907): seis achados desta tabela foram reconferidos no código atual — **N-40, N-43 e N-44 resolvidos**; **N-39, N-41 e N-42 parciais**, com o que falta nomeado na própria linha. O texto original de 2026-11-20 fica preservado nos demais itens.
+>
+> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo.
+
+### Resumo da reconferência de 2026-12-13
+
+| Item | O que o doc afirmava | Estado real em 2026-12-13 | Evidência |
+| --- | --- | --- | --- |
+| COV-001 | `can_access_saved_filter` e `fn_revoke_orphan_saved_filter_subscriptions` ausentes em produção | **Existem** | `pg_proc` retorna ambas; criadas por `supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql` |
+| COV-002 | `fn_audit_tributario` ausente, triggers de auditoria inexistentes | **Existem** — função + `trg_audit_apuracoes_tributarias` | `supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql`; confirmado em `pg_proc`/`pg_trigger` |
+| COV-003 | `validate_user_anomalia_preferences` ausente, validação só client-side | **Existe** — função + `trg_validate_user_anomalia_preferences` | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
+| COV-004 | `validate_saved_filter_subscription_rules` ausente, limites sem CHECK | **Existe** — função + `trg_validate_saved_filter_subscription_rules` | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
+| N-12 / split Pix (Asaas) | `asaas-proxy` descarta o campo `split` ao montar o payload | **Aplicado** — `normalizarSplit(data.split)` valida e o resultado entra em `payload.split` | `supabase/functions/asaas-proxy/index.ts:468-470`, `import { normalizarSplit } from './split.ts'` na linha 20 |
+| N-11 | WebAuthn sem edge functions; `WebAuthnManager.tsx:140` "temporariamente indisponível" | **Fluxo implementado** — `webauthn-registro`, `webauthn-autenticacao`, `mfa-sessoes` + hardening de GRANTs | `supabase/functions/webauthn-*`, `mfa-sessoes`; `supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql` |
+| Backup / PITR | "a verificar se habilitado" | **PITR ativo** no banco — `archive_mode=on`, `archive_command` com `wal-g wal-push` | `pg_settings` + `pg_ls_waldir()`; detalhe em `docs/SECURITY.md` |
+
+**O que segue pendente** (confirmado nesta rodada, não é falso positivo):
+- **CSP** — `vercel.json` ainda serve `'unsafe-eval'` em `script-src` e `img-src ... https:` aberto, sem `report-uri`.
+- **Hooks acima de 400 linhas** — `useContasPagarLogic.ts` (554), `useConciliacaoPage.ts` (470), `useAsaas.ts` (398).
+- **`docs/contexto/regras/manual/regras.md`** — só existe o template; o dono precisa preencher.
+- **Restore de backup testado** — continua não testado; o PITR estar ativo no banco não substitui o teste de restauração.
 
 
 ## 0. Escopo e método
@@ -2311,7 +2331,7 @@ HEAD `a406e99` (2026-11-20). Clone raso (50 commits; raiz = `ece50dc4` #424, 17/
 | docs/GETTING-STARTED.md | Integração "Banco (Open Finance)" oferecida como opcional | **PARCIAL / falso hoje** | #425: `open-finance/index.ts:54` recusa toda ação com 503 "não homologado"; botão `disabled` em `ImportarExtratoDialogArquivoLocal.tsx:133` | Remover/avisar no guia |
 | docs/GETTING-STARTED.md | "Chat (canto inferior direito)" e `suporte@promo-finance.com` | **NÃO VERIFICADO** | grep `crisp|intercom|tawk|ChatWidget` em src/index.html → só falsos positivos (Tesouraria); e-mail não aparece no código | Confirmar com o dono |
 | docs/MODULARIZATION_REPORT.md | "Status: 2 de 40+ concluídos" / Fase 1 restantes pendentes | **DESATUALIZADO (Fase 1 concluída)** | barrels de 5 linhas: `src/lib/brazilian-validators.ts`, `src/lib/sefaz-simulator.ts`, `src/lib/tributario/relatorio-pdf.ts`, `src/types/reforma-tributaria.ts` + diretórios homônimos + `src/lib/__tests__/{brazilian-validators,sefaz-simulator,relatorio-pdf,reforma-tributaria-types}.regression.test.ts` | Atualizar status |
-| docs/MODULARIZATION_REPORT.md | Fase 2 hooks (>400 linhas) | **PENDENTE** | `useContasPagarLogic.ts` 473, `useConciliacaoPage.ts` 457, `useAsaas.ts` 406 ainda monolíticos; `useDemonstrativosContabeis.ts` 314 (abaixo da meta); `useReviewQueue.ts` não existe (renomeado/removido — `ls src/hooks \| grep -i review` → 0) | Fases 2–6: 54 arquivos `.ts/.tsx` (não-teste) com >400 linhas em `src/{pages,components,hooks,lib}` |
+| docs/MODULARIZATION_REPORT.md | Fase 2 hooks (>400 linhas) | **PENDENTE — medido 12 hooks, não 3** (2026-12-13) | Reconferido na `main`: **12** hooks acima de 400 linhas — `useImportacaoXMLNFe` 690, `useAprovacoes` 559, `useContasPagarLogic` 554, `useContasReceberLogic` 488, `useConciliacaoPage` 470, `useAcordosParcelamento` 470, `useCreditosTributarios` 446, `useRelatoriosData` 434, `useOperacoesTributaveis` 433, `useBlingNFe` 428, `useScoringClientes` 414, `useApuracoesTributarias` 401. Total de arquivos `.ts/.tsx` não-teste com >400 linhas: **86**. Números do documento original (473/457/406) estavam defasados | Fases 2–6: modularização é decisão de arquitetura do dono (Regra 8), não tarefa autoexecutável |
 | docs/INVENTARIO_REPOSITORIO.md | Hooks listados inexistentes | **DESATUALIZADO** | faltam `useCRUD`, `useNotifications`, `useExportData`, `useImportData` (`ls src/hooks/<nome>.ts*` → não existe; há `usePushNotifications.ts`, `useExportarSped.ts`) | Regenerar inventário |
 | docs/INVENTARIO_REPOSITORIO.md | Componentes listados inexistentes | **DESATUALIZADO** | faltam `BulkActionsBar`, `DataImporter`, `SearchInput`, `SavedFiltersDropdown`, `AdvancedFilters`, `ExportDropdown` (find → 0; existe `src/components/shared/SavedFiltersBar.tsx`) | Idem |
 | docs/INVENTARIO_REPOSITORIO.md | "15 arquivos e2e", "40+ migrações", "React 18", "Lovable Cloud" | **DESATUALIZADO** | `e2e/` 28 arquivos; `supabase/migrations/` 1048 arquivos; `package.json:120` `"react": "^19.3.1"` (#474); Supabase Cloud direto | Idem |

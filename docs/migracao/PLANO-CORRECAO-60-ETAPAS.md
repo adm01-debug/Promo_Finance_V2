@@ -6,6 +6,18 @@
 **Destino (canônico, alvo do go-live):** `bwwbeyolnnzppeuhgkcd`
 **Executor:** Claude via MCP (VPS `claude-code` + `Bun.SQL`, GitHub, Cloudflare). Única entrada humana necessária: `SUPABASE_ACCESS_TOKEN` (sbp_…) para redeploy de edge functions (E15–E18).
 
+> ## ⚠ Documento histórico — não executar
+>
+> **Encerrado em 2026-12-13.** Este plano descreve a migração de `lszcmoymovkpckehlagr` (Lovable Cloud) para `bwwbeyolnnzppeuhgkcd`. **Essa migração já aconteceu e o projeto de origem está desligado.**
+>
+> Evidências:
+> - O front aponta só para `bwwbeyolnnzppeuhgkcd` (`src/config/env.ts:14,30`); não há nenhuma referência de runtime a `lszcmoymovkpckehlagr`.
+> - O único uso restante do nome é histórico: o relato em `.gitleaks-baseline.json:61` de que `notify_performance_alert_trigger` fazia POST para o projeto morto e foi corrigido ("já aplicado no banco destino"), e o `preconnect` do `index.html`, também corrigido.
+> - O executor declarado (VPS `claude-code`) **foi desativado** — nenhuma etapa daqui pode rodar no ambiente descrito.
+> - `docs/migracao/ESTADO-CUTOVER.md`, que a E02 manda produzir, nunca foi criado.
+>
+> **Consequência prática:** as 61 caixas em aberto **não são backlog**. O que era objetivo real deste plano (segurança, edge functions, cron, convergência de schema, ledger) foi verificado por outros caminhos e está registrado em [`docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md`](../auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md) e [`docs/REAUDITORIA_FINAL.md`](../REAUDITORIA_FINAL.md). O restante é fotografia de um estado que não existe mais.
+
 ---
 
 ## Como usar este documento
