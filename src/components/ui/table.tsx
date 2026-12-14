@@ -70,6 +70,10 @@ const TableHead = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <th
     ref={ref}
+    // Cabeçalho de coluna por padrão: sem `scope` o leitor de tela não associa
+    // a célula ao título da coluna (WCAG 1.3.1). Uma tabela com cabeçalho de
+    // linha passa `scope="row"` e o override vence por vir depois.
+    scope="col"
     className={cn(
       'h-14 px-6 text-left align-middle text-caption whitespace-nowrap',
       '[&:has([role=checkbox])]:pr-0',

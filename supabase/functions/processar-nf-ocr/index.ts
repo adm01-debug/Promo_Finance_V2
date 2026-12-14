@@ -80,6 +80,18 @@ serve(
           return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
 
+        // STEP 36: OCR de nota é chamada de visão (cara) — limite apertado.
+        const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+        const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+        const rl = await checkRateLimit(supabase, {
+          endpoint: 'processar-nf-ocr',
+          ip,
+          limit: 10,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
         const rawJson = await req.json().catch(() => ({}));
         const OcrSchema = z
           .object({

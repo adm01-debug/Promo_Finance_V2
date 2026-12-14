@@ -147,6 +147,18 @@ Deno.serve(
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
       );
 
+      // STEP 36: decisão de regime chama IA e é cara por chamada.
+      const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+      const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+      const rl = await checkRateLimit(sb, {
+        endpoint: 'decidir-regime',
+        ip,
+        limit: 30,
+        windowSeconds: 60,
+        userAgent: req.headers.get('user-agent'),
+      });
+      if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
       const raw = await req.json().catch(() => ({}));
       const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');

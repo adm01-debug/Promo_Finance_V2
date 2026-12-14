@@ -44,3 +44,43 @@ curl -sI https://app.promo-finance.com | grep -i content-security-policy
 Header secundários já presentes no mesmo bloco: `X-Frame-Options`,
 `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` —
 coerentes com a CSP; sem ação pendente.
+
+---
+
+## Reconferência de 2026-12-13
+
+Medido no código e em produção, para separar o que é risco real do que é hipótese:
+
+### Passo 1 — `'unsafe-eval'`: seguro remover
+
+Buscas no código da `main` (`292dbe865`):
+
+| Verificação | Resultado |
+| --- | --- |
+| `new Function(` ou `eval(` em `src/` (fora de teste) | **0 ocorrências** |
+| `@sentry/react` instalado | sim (`package.json:92`), **mas sem `eval`** — o SDK moderno usa `Function` só quando o transporte de debug está ligado |
+| Mapbox | a CSP libera `api.mapbox.com` em `connect-src`, mas **nenhum código em `src/` usa mapbox** |
+
+Nada no bundle atual justifica `'unsafe-eval'`. Ele é folga herdada do template Lovable.
+
+### Passo 2 — `img-src https:`: não há evidência para estreitar
+
+O `img-src ... https:` aceita imagem de qualquer origem. **Não foi possível medir** quais
+hosts externos o app realmente carrega: erro de CSP **não** chega ao `frontend_error_logs`
+(o navegador não dispara `window.onerror` nem `unhandledrejection` para violação de CSP),
+então a ausência de registro não prova ausência de uso. Nos 13.404 erros registrados em 60
+dias há **0** ocorrências de CSP — evidência fraca, como explicado.
+
+**Consequência:** estreitar `img-src` exige observar o navegador real com `report-to`
+ligado. Não é mudança segura "no escuro".
+
+### Passo 4 — hoje é pré-requisito dos passos 1–3
+
+Sem `report-to` não existe como medir. O caminho barato é apontar `report-to` para uma edge
+function que grave em `frontend_error_logs`, deixar rodar e depois endurecer.
+
+### Por que nada disso foi aplicado aqui
+
+Mexer em CSP de produção é mudança de segurança com efeito direto em toda a aplicação. A
+remoção de `'unsafe-eval'` tem evidência técnica suficiente, mas o aceite depende de um
+deploy e de observar sessão real — não de leitura de código. Fica como decisão do dono.
