@@ -97,7 +97,17 @@ export interface ResultadoCalculo {
   faseTransicao: FaseTransicao;
   anoCalculo: number;
   detalhamento: string[];
+
+  /**
+   * Alíquotas antigas (ICMS/ISS/PIS/COFINS) que o chamador não informou e que
+   * caíram no padrão do motor. Vazio = todas as alíquotas vieram da operação.
+   * Sem este sinal, o resultado não distingue "18% porque é do produto" de
+   * "18% porque ninguém informou" — e o tributo apurado sai errado em silêncio.
+   */
+  aliquotasPadrao: AliquotaAntiga[];
 }
+
+export type AliquotaAntiga = 'ICMS' | 'ISS' | 'PIS' | 'COFINS';
 
 export interface DadosCredito {
   valorAquisicao: number;
