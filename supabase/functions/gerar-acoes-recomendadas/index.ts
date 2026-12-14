@@ -36,7 +36,7 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -165,15 +165,15 @@ Retorne JSON puro (sem markdown):
 Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne array vazio.`;
 
             const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-              'https://ai.gateway.lovable.dev/v1/chat/completions',
+              'https://openrouter.ai/api/v1/chat/completions',
               {
                 method: 'POST',
                 headers: {
-                  Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                  Authorization: `Bearer ${OPENROUTER_API_KEY}`,
                   'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                  model: 'google/gemini-2.5-flash',
+                  model: 'google/gemini-3-flash-preview',
                   messages: [
                     {
                       role: 'system',
