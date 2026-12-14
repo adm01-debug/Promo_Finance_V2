@@ -44,7 +44,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'exportar-sped-contribuicoes',
   'gerar-acoes-recomendadas',
   'gerar-alertas',
-  'gerar-alertas-dispatcher',
   'gerar-dre-tributaria',
   'gerar-heatmap-tributario',
   'gerar-pacote-evidencias',
