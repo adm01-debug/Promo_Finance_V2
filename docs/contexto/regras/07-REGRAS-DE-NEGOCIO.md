@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a47bb7c2b2` · branch `main` · 2026-12-14 15:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8012b2a1f0` · branch `main` · 2026-12-14 17:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1560,7 +1560,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `completed` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>`supabase/functions/asaas-proxy/index.ts`<br>`supabase/functions/detectar-anomalias-financeiras/index.ts`<br>`supabase/functions/webhook-simulator/index.ts` |
 | `status` | `completo` | compara, escreve | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/WorkflowVisualizer.tsx` |
 | `status` | `conciliada` | compara | `src/components/conciliacao/ConciliacaoExport.tsx` |
-| `status` | `concluido` | compara | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/dashboard/PlanosAcaoPanel.tsx`<br>`src/components/reforma-tributaria/CronogramaTransicao.tsx` |
+| `status` | `concluido` | compara | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/dashboard/PlanosAcaoPanel.tsx`<br>`src/components/reforma-tributaria/CronogramaTransicao.tsx` |
 | `status` | `configurando` | compara, escreve | `src/pages/Integracoes.tsx` |
 | `status` | `confirmada` | compara, escreve, filtra | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/atalhos.ts`<br>`src/components/admin/anomalias-review-queue/conflito.ts`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>… +2 |
 | `status` | `confirmado` | compara, escreve | `src/components/contabilidade/LancamentosTabConteudo.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
@@ -1587,7 +1587,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `empty` | compara, escreve | `src/pages/configuracoes/filtros-salvos/Badges.tsx`<br>`src/pages/configuracoes/filtros-salvos/helpers.ts` |
 | `status` | `entregue` | compara | `src/components/admin/barramento/FilaSaidaBarramento.tsx`<br>`src/components/reforma-tributaria/ObrigacoesAcessorias.tsx`<br>`src/hooks/useEntregasObrigacoes.ts`<br>`src/lib/tributario/obrigacoes/conformidade.ts`<br>`src/pages/tributario/ObrigacoesAcessorias.tsx`<br>… +1 |
 | `status` | `enviado` | compara, escreve | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/contas-receber/DrawerCobrancasTab.tsx`<br>`src/components/contas-receber/EnviarCobrancaDialog.tsx`<br>`src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx`<br>… +7 |
-| `status` | `erro` | compara, escreve | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>`src/components/reforma-tributaria/ImportacaoXMLPanel.tsx`<br>… +12 |
+| `status` | `erro` | compara, escreve | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>… +13 |
 | `status` | `error` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>`src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx`<br>… +13 |
 | `status` | `estornado` | compara, escreve | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx`<br>`src/hooks/useCreditosTributarios.ts` |
 | `status` | `estouro` | compara | `src/components/orcamento/OrcamentoCardsView.tsx`<br>`src/pages/OrcamentoEvento.tsx` |
@@ -1595,7 +1595,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `expirado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx`<br>`src/lib/seguranca/tokens-conta.ts` |
 | `status` | `extra` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
 | `status` | `failed` | compara, escreve | `src/components/admin/CronJobsStatus.tsx`<br>`src/components/admin/WebhookSimulator.tsx`<br>`src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/components/asaas/WebhooksLogPanel.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>… +4 |
-| `status` | `falha` | compara | `src/hooks/useFinancialAlerts.tsx` |
+| `status` | `falha` | compara | `src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/hooks/useFinancialAlerts.tsx` |
 | `status` | `falhou` | escreve | `supabase/functions/enviar-sms-cobranca/index.ts`<br>`supabase/functions/processar-fila-cobrancas/index.ts` |
 | `status` | `falso_positivo` | compara, escreve | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>`supabase/functions/relatorio-diario-anomalias/index.ts` |
 | `status` | `fechada` | compara | `supabase/functions/verificar-conformidade-fiscal/index.ts` |
@@ -6183,7 +6183,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7430 testes em 760 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7436 testes em 761 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6487,7 +6487,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
-| … +460 linhas — lista completa em `context.json` | | |
+| … +461 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

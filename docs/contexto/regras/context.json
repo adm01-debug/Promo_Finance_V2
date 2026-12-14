@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a47bb7c2b27e126f82f1c6ba316a653fa68333d8",
+  "sha": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 15:18 UTC",
-  "files_total": 5207,
-  "code_files": 4687,
-  "code_lines": 667753
+  "generated_at": "2026-12-14 17:26 UTC",
+  "files_total": 5209,
+  "code_files": 4689,
+  "code_lines": 668091
  },
  "version": "1.3.2",
- "facts_hash": "c5c35bd6fa3193fb",
+ "facts_hash": "b983ab37d8045f55",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,7 +346,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1728,
-   ".tsx": 1474,
+   ".tsx": 1476,
    ".sql": 1338,
    ".mjs": 84,
    ".py": 46,
@@ -71554,7 +71554,7 @@
      "registrar_auditoria_config",
      "registrar_evento_cobranca"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "/compras",
@@ -77851,7 +77851,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1271,
+  "components_count": 1273,
   "hooks": [
    {
     "name": "useContacts",
@@ -81567,8 +81567,8 @@
   },
   {
    "module": "src/components",
-   "files": 1268,
-   "lines": 208304,
+   "files": 1270,
+   "lines": 208640,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82456,7 +82456,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54269,
+   "lines": 54271,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -123091,6 +123091,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/cobranca/ReguaStatusPanel.tsx",
+    "field": "status",
+    "value": "falha",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/cobranca/ReguaStatusPanel.tsx",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/cobranca/ReguaStatusPanel.tsx",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/cobranca/ReguaStatusPanel.tsx",
+    "field": "status",
+    "value": "concluido",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/cobranca/WhatsAppProativoPanel.tsx",
     "field": "tipo",
     "value": "vencimento",
@@ -145603,6 +145627,30 @@
    {
     "file": "src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx",
     "name": "estado vazio quando a régua não tem etapas"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "ReguaStatusPanel"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "mostra etapa, próximo disparo e status de cada título da régua"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "soma o valor em aberto das contas vencidas e mostra os dias de atraso"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "lista os disparos com cliente, canal e a mensagem de erro real"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "explica o vazio de cada bloco em vez de sumir com o painel"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "mostra erro de consulta sem quebrar os outros blocos"
    },
    {
     "file": "src/components/cobranca/previsao/__tests__/risco.test.ts",
@@ -196808,12 +196856,14 @@
      ],
      "concluido": [
       "compara:src/components/bling/BlingWebhooksPanel.tsx",
+      "compara:src/components/cobranca/ReguaStatusPanel.tsx",
       "compara:src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
       "compara:src/components/dashboard/PlanosAcaoPanel.tsx",
       "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx"
      ],
      "erro": [
       "compara:src/components/bling/BlingWebhooksPanel.tsx",
+      "compara:src/components/cobranca/ReguaStatusPanel.tsx",
       "compara:src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
       "compara:src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx",
       "compara:src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx",
@@ -196910,6 +196960,7 @@
      ],
      "sucesso": [
       "compara:src/components/cobranca/FilaCobrancasPanel.tsx",
+      "compara:src/components/cobranca/ReguaStatusPanel.tsx",
       "compara:src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx",
       "compara:src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx",
       "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
@@ -196937,6 +196988,10 @@
       "escreve:src/hooks/useAcordosParcelamento.types.ts",
       "escreve:src/hooks/useContratos.ts",
       "escreve:src/pages/Integracoes.tsx"
+     ],
+     "falha": [
+      "compara:src/components/cobranca/ReguaStatusPanel.tsx",
+      "compara:src/hooks/useFinancialAlerts.tsx"
      ],
      "gerado": [
       "compara:src/components/contabilidade/sped-contabil/SpedKpiCards.tsx",
@@ -197339,9 +197394,6 @@
      "em_revisao": [
       "escreve:src/hooks/useFechamentoTributario.ts",
       "escreve:supabase/functions/executar-fechamento-tributario/index.ts"
-     ],
-     "falha": [
-      "compara:src/hooks/useFinancialAlerts.tsx"
      ],
      "identificada": [
       "escreve:src/hooks/useOportunidadesElisao.ts",
@@ -231902,6 +231954,35 @@
     ";\nimport { Badge } from "
    ]
   },
+  "src/components/cobranca/ReguaStatusPanel.tsx": {
+   "path": "src/components/cobranca/ReguaStatusPanel.tsx",
+   "lines": 195,
+   "exports": [
+    "const ReguaStatusPanel"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "falha",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "concluido",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/cobranca/WhatsAppHistoryPanel.tsx": {
    "path": "src/components/cobranca/WhatsAppHistoryPanel.tsx",
    "lines": 161,
@@ -232129,6 +232210,20 @@
     "para quem não é admin esconde edição e mantém a simulação",
     "sem empresa selecionada pede a seleção",
     "estado vazio quando a régua não tem etapas"
+   ]
+  },
+  "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx": {
+   "path": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "doc": "Painel de status da régua: título por etapa, contas vencidas e o que o executor realmente disparou. As três consultas existiam sem consumidor.",
+   "tests": [
+    "ReguaStatusPanel",
+    "mostra etapa, próximo disparo e status de cada título da régua",
+    "soma o valor em aberto das contas vencidas e mostra os dias de atraso",
+    "lista os disparos com cliente, canal e a mensagem de erro real",
+    "explica o vazio de cada bloco em vez de sumir com o painel",
+    "mostra erro de consulta sem quebrar os outros blocos"
    ]
   },
   "src/components/cobranca/previsao/PrevisaoClienteCard.tsx": {
@@ -285317,7 +285412,7 @@
   },
   "src/pages/Cobrancas.tsx": {
    "path": "src/pages/Cobrancas.tsx",
-   "lines": 419,
+   "lines": 421,
    "exports": [
     "function Cobrancas"
    ],
@@ -314903,10 +314998,21 @@
   }
  },
  "git": {
-  "sha": "a47bb7c2b27e126f82f1c6ba316a653fa68333d8",
+  "sha": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8012b2a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)",
+    "files": [
+     "src/components/cobranca/ReguaStatusPanel.tsx",
+     "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+     "src/pages/Cobrancas.tsx"
+    ]
+   },
    {
     "sha": "a47bb7c",
     "date": "2026-12-14",
@@ -315317,24 +315423,11 @@
      "docs/FUNCIONALIDADES_SEM_UI.md",
      "src/lib/tributario/empresa-candidata.ts"
     ]
-   },
-   {
-    "sha": "27e2f2e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)",
-    "files": [
-     "docs/FUNCIONALIDADES_SEM_UI.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-    3
-   ],
-   [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
     3
    ],
    [
@@ -315347,6 +315440,10 @@
    ],
    [
     "docs/DEPLOYMENT.md",
+    2
+   ],
+   [
+    "docs/FUNCIONALIDADES_SEM_UI.md",
     2
    ],
    [
@@ -315390,23 +315487,23 @@
     2
    ],
    [
+    "src/components/cobranca/ReguaStatusPanel.tsx",
+    1
+   ],
+   [
+    "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    1
+   ],
+   [
+    "src/pages/Cobrancas.tsx",
+    1
+   ],
+   [
     "src/components/providers/DataPrefetcher.tsx",
     1
    ],
    [
     "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePreferenciasSistema.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/formatters.preferencias.test.ts",
-    1
-   ],
-   [
-    "src/lib/formatters.ts",
     1
    ]
   ]

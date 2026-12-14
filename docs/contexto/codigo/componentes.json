@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1099,
+ "total": 1100,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -3815,6 +3815,25 @@
     "useContasParaSimulacao",
     "useHistoricoReguaEtapas",
     "useSimularEtapaRegua"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ReguaStatusPanel.tsx",
+   "exports": [
+    "ReguaStatusPanel"
+   ],
+   "export_default": null,
+   "linhas": 194,
+   "dominio": "components/cobranca",
+   "hooks_locais": [
+    "useAuth",
+    "useContasVencidas",
+    "useExecucoesReguaCobranca",
+    "useReguaCobrancaStatus"
    ],
    "tabelas": [],
    "edges": [],
@@ -12756,7 +12775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 513,
+   "usado_por": 514,
    "orfao": false
   },
   {
@@ -12846,7 +12865,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 541,
+   "usado_por": 542,
    "orfao": false
   },
   {
@@ -13684,7 +13703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -15167,7 +15186,7 @@
     "Cobrancas"
    ],
    "export_default": "Cobrancas",
-   "linhas": 418,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
     "useAgingData",

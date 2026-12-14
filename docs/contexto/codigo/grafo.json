@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2386,
- "arestas": 10485,
+ "nos": 2387,
+ "arestas": 10493,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,15 +10,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 542
+   "importado_por": 543
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 514
+   "importado_por": 515
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 408
+   "importado_por": 409
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -41,15 +41,15 @@
    "importado_por": 205
   },
   {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 174
-  },
-  {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 174
+   "importado_por": 175
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 175
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 174
   },
   {

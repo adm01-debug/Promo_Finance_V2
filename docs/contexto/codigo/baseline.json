@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a47bb7c2b27e126f82f1c6ba316a653fa68333d8",
+  "commit": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
   "branch": "main",
-  "data_commit": "2026-12-14T13:29:18Z",
+  "data_commit": "2026-12-14T14:50:01Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8012b2a",
+    "data": "2026-12-14",
+    "assunto": "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)"
+   },
    {
     "sha": "a47bb7c",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "f2488a9",
     "data": "2026-12-13",
     "assunto": "fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)"
-   },
-   {
-    "sha": "6240220",
-    "data": "2026-12-13",
-    "assunto": "docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)"
    }
   ],
-  "arquivos_mudados_7d": 1135,
+  "arquivos_mudados_7d": 1078,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -294,18 +294,18 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Integracoes.tsx",
+    "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 311
+    "commits": 312
    },
    {
     "autor": "Claude",
-    "commits": 68
+    "commits": 67
    },
    {
     "autor": "Copilot",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5173,
-  "arquivos_codigo": 3348,
-  "linhas_codigo": 576054,
+  "arquivos_total": 5175,
+  "arquivos_codigo": 3350,
+  "linhas_codigo": 576390,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
-  "componentes": 1099,
+  "componentes": 1100,
   "hooks": 345,
   "edge_functions": 123,
   "tabelas": 341,
   "migrations": 1245,
   "cron_jobs": 40,
-  "testes": 979,
+  "testes": 980,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1268,
-   "linhas": 207036
+   "arquivos": 1270,
+   "linhas": 207370
   },
   "src/config": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53944
+   "linhas": 53946
   },
   "src/routes": {
    "arquivos": 19,

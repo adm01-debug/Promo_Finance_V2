@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a47bb7c2b27e126f82f1c6ba316a653fa68333d8` (2026-12-14T13:29:18Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277` (2026-12-14T14:50:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3203), SQL (1338), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3205), SQL (1338), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5173 |
-| arquivos_codigo | 3348 |
-| linhas_codigo | 576054 |
+| arquivos_total | 5175 |
+| arquivos_codigo | 3350 |
+| linhas_codigo | 576390 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 142 |
-| componentes | 1099 |
+| componentes | 1100 |
 | hooks | 345 |
 | edge_functions | 123 |
 | tabelas | 341 |
 | migrations | 1245 |
 | cron_jobs | 40 |
-| testes | 979 |
+| testes | 980 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (870), src/pages (222), src/hooks (3)
+- componentes: src/components (871), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (667), outro (151), co-localizado (*.test) (106)
+- testes: co-localizado (__tests__) (668), outro (151), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/bling | 0 | 0 | 14 | 44 | 2 | 22 |
 | components/boletos | 0 | 0 | 5 | 7 | 0 | 8 |
 | components/clientes | 0 | 0 | 7 | 38 | 2 | 19 |
-| components/cobranca | 0 | 0 | 24 | 47 | 3 | 27 |
+| components/cobranca | 0 | 0 | 25 | 54 | 3 | 28 |
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
 | components/conciliacao | 0 | 0 | 33 | 49 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 3 | 14 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `8012b2a` feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)
 - 2026-12-14 `a47bb7c` fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)
 - 2026-12-14 `d8c3b94` fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)
 - 2026-12-14 `52e9f16` fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `825e612` fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)
 - 2026-12-14 `99cd820` fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)
 - 2026-12-14 `0ce6c91` feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)
-- 2026-12-13 `786aad6` docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -6,7 +6,7 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (870)",
+   "src/components (871)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (667)",
+   "co-localizado (__tests__) (668)",
    "outro (151)",
    "co-localizado (*.test) (106)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1099)"
+  ".tsx (1100)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)",
    "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)",
    "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)",
    "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)",
-   "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
-   "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)"
+   "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

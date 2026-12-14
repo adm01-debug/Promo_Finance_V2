@@ -2184,6 +2184,15 @@
    "src/hooks/useReguaEtapas.ts",
    "src/lib/cobranca/reguaEtapas.ts"
   ],
+  "src/components/cobranca/ReguaStatusPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useCobrancas.ts",
+   "src/hooks/useReguaCobranca.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/cobranca/WhatsAppHistoryPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -10622,6 +10631,7 @@
    "src/components/cobranca/ReguaCobrancaConfig.tsx",
    "src/components/cobranca/ReguaCobrancaVisual.tsx",
    "src/components/cobranca/ReguaEtapasEditor.tsx",
+   "src/components/cobranca/ReguaStatusPanel.tsx",
    "src/components/cobranca/WhatsAppHistoryPanel.tsx",
    "src/components/cobranca/WhatsAppProativoPanel.tsx",
    "src/components/ui/badge.tsx",

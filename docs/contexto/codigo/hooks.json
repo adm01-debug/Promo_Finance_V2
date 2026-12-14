@@ -2234,7 +2234,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 169,
+   "usado_por": 170,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2257,6 +2257,7 @@
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
     "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "src/components/cobranca/ReguaStatusPanel.tsx",
     "src/components/command-palette/CommandPalette.tsx",
     "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
@@ -2264,8 +2265,7 @@
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
-    "src/components/conciliacao/SessoesConciliacaoPanel.tsx"
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -3100,8 +3100,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/cobranca/ReguaStatusPanel.tsx",
     "src/hooks/useDashboardMetrics.ts",
     "src/pages/Cobrancas.tsx"
    ],
@@ -7274,11 +7275,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
-    "src/components/cobranca/ReguaEtapasEditor.tsx"
+    "src/components/cobranca/ReguaEtapasEditor.tsx",
+    "src/components/cobranca/ReguaStatusPanel.tsx"
    ],
    "coberto_por_testes": 3
   },
