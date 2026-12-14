@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-catalogo-cclasstrib |
 | status | ACTIVE |
-| versão | 8 |
+| versão | 11 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-catalogo-cclasstrib/index.ts |
 | import_map |  |

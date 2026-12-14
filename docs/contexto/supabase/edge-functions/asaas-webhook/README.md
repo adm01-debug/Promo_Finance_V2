@@ -4,9 +4,9 @@
 |---|---|
 | nome | asaas-webhook |
 | status | ACTIVE |
-| versão | 171 |
+| versão | 175 |
 | verify_jwt | não |
-| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/asaas-webhook/index.ts |
+| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/asaas-webhook/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/asaas-webhook |
 | fonte no repo | `supabase/functions/asaas-webhook/` |

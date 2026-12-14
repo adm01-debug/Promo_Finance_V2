@@ -4,7 +4,7 @@
 |---|---|
 | nome | webauthn-autenticacao |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 5 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-autenticacao/index.ts |
 | import_map |  |

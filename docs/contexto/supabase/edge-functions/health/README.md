@@ -4,9 +4,9 @@
 |---|---|
 | nome | health |
 | status | ACTIVE |
-| versão | 164 |
+| versão | 168 |
 | verify_jwt | não |
-| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/health/index.ts |
+| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/health/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/health |
 | fonte no repo | `supabase/functions/health/` |
