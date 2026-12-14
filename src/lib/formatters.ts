@@ -59,16 +59,54 @@ export const formatCurrencyCompact = (value: number | null | undefined): string 
   return formatCurrency(v);
 };
 
-export const formatDate = (date: Date | string | null | undefined): string => {
+/**
+ * Preferências regionais aplicadas na formatação. São gravadas em
+ * Configurações → Sistema (`user_preferences` key `configuracoes.sistema`) e
+ * sincronizadas para `localStorage` por `useSincronizarPreferencias`; sem isso
+ * o usuário trocava formato de data e fuso e nada mudava em tela.
+ */
+const REGIONAL_KEY = 'promo:regional';
+
+interface RegionalPrefs {
+  formatoData?: string;
+  fusoHorario?: string;
+}
+
+function lerRegional(): RegionalPrefs {
+  try {
+    const raw = localStorage.getItem(REGIONAL_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as RegionalPrefs;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function formatDate(
+  date: Date | string | null | undefined,
+  formato?: string
+): string {
   if (!date) return '-';
   const d = toLocalDate(date);
   if (isNaN(d.getTime())) return '-';
+  const pattern = formato ?? lerRegional().formatoData ?? 'dd/MM/yyyy';
+  if (pattern === 'yyyy-MM-dd') {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  if (pattern === 'MM/dd/yyyy') {
+    return new Intl.DateTimeFormat('en-US', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(d);
+  }
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   }).format(d);
-};
+}
 
 export const formatDateShort = (date: Date | string | null | undefined): string => {
   if (!date) return '-';
@@ -84,12 +122,17 @@ export const formatDateTime = (date: Date | string | null | undefined): string =
   if (!date) return '-';
   const d = toLocalDate(date);
   if (isNaN(d.getTime())) return '-';
+  // O fuso escolhido vale para timestamps que já trazem offset (`...Z`,
+  // `...+00:00`). Datas sem fuso são lidas como hora local (`toLocalDate`) e
+  // reformatá-las em outro fuso voltaria o dia — o bug que `toLocalDate` evita.
+  const carregaFuso = typeof date === 'string' && /(Z|[+-]\d{2}:?\d{2})$/.test(date);
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: carregaFuso ? lerRegional().fusoHorario || undefined : undefined,
   }).format(d);
 };
 
