@@ -30,7 +30,7 @@ const CopilotGlobalBodySchema = z.object({
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
 
 const ROLES_PERMITIDOS = new Set(['admin', 'financeiro', 'visualizador']);
 
@@ -159,9 +159,9 @@ Deno.serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-      // Antes era `Deno.env.get('LOVABLE_API_KEY')!`: sem o secret o header saía
+      // Antes era `Deno.env.get('OPENROUTER_API_KEY')!`: sem o secret o header saía
       // `Bearer undefined`, o gateway respondia 401 e a edge devolvia 500.
-      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
       try {
         const auth = req.headers.get('Authorization') ?? '';
@@ -246,15 +246,15 @@ Deno.serve(
         let workingMessages = fullMessages;
         for (let iter = 0; iter < 3; iter++) {
           const { response: resp, text: respText } = await fetchComTimeout(
-            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            'https://openrouter.ai/api/v1/chat/completions',
             {
               method: 'POST',
               headers: {
-                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                model: 'google/gemini-2.5-flash',
+                model: 'google/gemini-3-flash-preview',
                 messages: workingMessages,
                 tools: TOOLS,
                 stream: false,

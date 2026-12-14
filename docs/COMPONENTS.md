@@ -454,3 +454,46 @@ const { open, setOpen } = useCommandMenu(); // Atalho ⌘K automático
 ## 📚 Exemplos Completos
 
 Acesse `/showcase` para ver todos os componentes em ação!
+
+---
+
+## Componentes em `src/components/ui` sem consumidor (2026-12-13)
+
+Inventário por grep de import (`components/ui/<nome>`), excluindo o próprio
+arquivo. Nenhum destes é usado hoje; **não foram removidos** porque vários são
+código autoral (não-shadcn) e podem ser reaproveitados em telas futuras.
+
+### Primitivos Radix/shadcn (biblioteca base, sem uso)
+
+`chart`, `collapse`, `context-menu`, `drawer`, `hover-card`, `navigation-menu`,
+`radio`, `resizable`, `resizable-panels`, `sidebar`, `sonner`
+
+> `sonner` reexporta `toast`; o app importa `toast` direto de `sonner`, por isso
+> o wrapper aparece como orfao. `chart` e um wrapper de `recharts` que as telas
+> substituiram por `recharts` direto.
+
+### Componentes autorais (trabalho de agente não ligado)
+
+| Componente | Linhas | Uso previsto |
+| --- | ---: | --- |
+| `data-grid` | 420 | grade com filtros/ordenação/paginação |
+| `tree-view` | 437 | árvore hierárquica (plano de contas, centros de custo) |
+| `wizard` | 401 | fluxo multi-etapas genérico |
+| `collapse` | 367 | painéis colapsáveis animados |
+| `data-table` | 343 | tabela com ordenação e seleção |
+| `dropdown` | 306 | menu dropdown próprio (há `dropdown-menu` do Radix em uso) |
+| `context-menu` | 294 | menu de contexto enriquecido |
+| `lazy-load` | 243 | carregamento progressivo com skeleton |
+| `status-badge` | 233 | badge animado por status |
+| `modal` | 197 | modal próprio (há `dialog` do Radix em uso) |
+| `search-input` | 191 | input de busca com debounce |
+
+Total: ~3.400 linhas. Adoção recomendada, por impacto e menor risco:
+
+1. `tree-view` no Plano de Contas (`/contabilidade?tab=plano`) para a hierarquia
+   de contas, hoje renderizada como lista plana.
+2. `status-badge` nos badges de status repetidos em contas a pagar/receber e
+   elisão fiscal (substitui `Badge` + `cn()` copiado).
+3. `search-input` nas listas que hoje têm `Input` + debounce manual.
+4. `data-table` / `data-grid` apenas se houver tabela nova; as listas atuais já
+   usam `Table` + `SortableHeader`.

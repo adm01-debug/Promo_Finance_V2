@@ -54,10 +54,10 @@ export const handler = async (req: Request): Promise<Response> => {
 
     const { fileName, fileType, fileContent } = validation.data;
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
     // Segredo ausente é falha do servidor (503 nomeando o segredo), não 500
     // genérico: o operador precisa saber o que falta no ambiente.
-    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     // fileName vem do cliente e pode conter PII em texto livre — fora do
     // evento persistido; o tipo MIME já diz o que precisamos saber.
@@ -155,15 +155,15 @@ ${textContent}
     }
 
     const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      'https://openrouter.ai/api/v1/chat/completions',
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: isImage ? 'google/gemini-2.5-flash' : 'google/gemini-2.5-flash',
+          model: isImage ? 'google/gemini-3-flash-preview' : 'google/gemini-3-flash-preview',
           messages,
         }),
       }
