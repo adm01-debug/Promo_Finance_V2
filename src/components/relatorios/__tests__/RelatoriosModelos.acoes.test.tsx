@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { FileText, Brain } from 'lucide-react';
-import { RelatoriosModelos, type Modelo } from '../RelatoriosModelos';
+import { RelatoriosModelos, type ModeloRelatorio } from '../RelatoriosModelos';
 
 vi.mock('framer-motion', () => ({
   motion: new Proxy(
@@ -16,7 +16,7 @@ vi.mock('framer-motion', () => ({
   ),
 }));
 
-const modelo = (over: Partial<Modelo> = {}): Modelo => ({
+const modelo = (over: Partial<ModeloRelatorio> = {}): ModeloRelatorio => ({
   id: '1',
   nome: 'DRE - Demonstrativo de Resultados',
   categoria: 'Contabil',

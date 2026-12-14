@@ -5,22 +5,14 @@ import {
   Download,
   FileSpreadsheet,
   Filter,
-  Calendar,
-  TrendingUp,
-  TrendingDown,
   BarChart3,
-  PieChart as PieChartIcon,
   RefreshCw,
   Printer,
   Mail,
   ChevronDown,
-  CreditCard,
-  Users,
   ArrowUpDown,
   Clock,
   Sparkles,
-  Brain,
-  ShieldCheck,
 } from 'lucide-react';
 import { RelatoriosAgendados } from '@/components/relatorios/RelatoriosAgendados';
 import { RelatoriosResumosSemanais } from '@/components/relatorios/RelatoriosResumosSemanais';
@@ -52,44 +44,17 @@ import { RelatoriosVisaoGeral } from '@/components/relatorios/RelatoriosVisaoGer
 import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
-import { RelatoriosModelos } from '@/components/relatorios/RelatoriosModelos';
+import {
+  RelatoriosModelos,
+  type ModeloRelatorio,
+} from '@/components/relatorios/RelatoriosModelos';
+import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { useNavigate } from 'react-router-dom';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
 
-const relatoriosDisponiveis = [
-  { id: '1', nome: 'DRE - Demonstrativo de Resultados', categoria: 'Contábil', icon: FileText },
-  { id: '2', nome: 'Fluxo de Caixa Realizado', categoria: 'Financeiro', icon: TrendingUp },
-  { id: '3', nome: 'Contas a Receber por Vencimento', categoria: 'Financeiro', icon: Calendar },
-  { id: '4', nome: 'Contas a Pagar por Fornecedor', categoria: 'Financeiro', icon: Users },
-  { id: '5', nome: 'Análise de Inadimplência', categoria: 'Cobrança', icon: TrendingDown },
-  { id: '6', nome: 'Centro de Custos Detalhado', categoria: 'Gerencial', icon: PieChartIcon },
-  { id: '7', nome: 'Comparativo de Períodos', categoria: 'Gerencial', icon: BarChart3 },
-  { id: '8', nome: 'Conciliação Bancária', categoria: 'Financeiro', icon: CreditCard },
-  { id: '9', nome: 'Relatório Tributário Anual (Quantum)', categoria: 'Fiscal', icon: Sparkles },
-  { id: '10', nome: 'Auditoria de Compliance IA', categoria: 'Fiscal', icon: ShieldCheck },
-  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
-];
 
-// Cada modelo abre a tela que realmente produz aquele relatório. Antes disso os
-// botões "Visualizar" e "Gerar" eram decorativos — o card prometia abrir e não abria.
-const destinoDosModelos: Record<
-  string,
-  { tipo: 'rota'; valor: string } | { tipo: 'aba'; valor: string }
-> = {
-  '1': { tipo: 'rota', valor: '/demonstrativos' },
-  '2': { tipo: 'rota', valor: '/fluxo-caixa' },
-  '3': { tipo: 'rota', valor: '/contas-receber' },
-  '4': { tipo: 'rota', valor: '/contas-pagar' },
-  '5': { tipo: 'rota', valor: '/cobrancas' },
-  '6': { tipo: 'rota', valor: '/centro-custos' },
-  '7': { tipo: 'aba', valor: 'comparativo' },
-  '8': { tipo: 'rota', valor: '/conciliacao' },
-  '9': { tipo: 'rota', valor: '/reforma-tributaria' },
-  '10': { tipo: 'rota', valor: '/tributario/auditoria' },
-  '11': { tipo: 'rota', valor: '/inteligencia' },
-};
 
 // Só os modelos cuja exportação existe de fato nesta página. Os demais dizem isso
 // na interface em vez de fingir que geraram um arquivo.
@@ -225,11 +190,17 @@ export default function Relatorios() {
     toast({ title: 'Atualizando dados', description: 'Os relatórios estão sendo recarregados.' });
   };
 
-  const handleVisualizarModelo = (modelo: { id: string }) => {
-    const destino = destinoDosModelos[modelo.id];
-    if (!destino) return;
-    if (destino.tipo === 'aba') setTab(destino.valor as (typeof RELATORIOS_TABS)[number]);
-    else navigate(destino.valor);
+  const handleVisualizarModelo = (modelo: ModeloRelatorio) => {
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
+    if (!modelo.rota) return;
+    const [caminho, query] = modelo.rota.split('?');
+    const aba = new URLSearchParams(query).get('tab');
+    if (aba) setTab(aba as (typeof RELATORIOS_TABS)[number]);
+    navigate(caminho);
   };
 
   const handleGerarModelo = (modelo: { id: string }) => {
