@@ -33,9 +33,13 @@ import {
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV } from '@/lib/export-utils';
+import { COLUNAS_EXPORT } from './GestorCreditosTributarios.columns';
+import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { NaoCumulatividadeInfoCard } from './NaoCumulatividadeInfoCard';
+import { CreditoManualDialog } from './CreditoManualDialog';
 
 /** Etapa 44/48/88: só é apropriável o crédito com efeito tributário e vindo do XML. */
 const ehApropriavel = (c: { efeito_tributario?: boolean | null; origem?: string | null }) =>
@@ -57,6 +61,7 @@ export function GestorCreditosTributarios({
   const { creditos, isLoading } = useCreditosTributarios(empresaId);
 
   const [filtroTipo, setFiltroTipo] = useState<'todos' | 'CBS' | 'IBS'>('todos');
+  const [creditoManualOpen, setCreditoManualOpen] = useState(false);
 
   // Resumo calculado dos créditos reais
   const resumo = useMemo(() => {
@@ -153,6 +158,18 @@ export function GestorCreditosTributarios({
       ? creditos
       : creditos.filter((c) => c.tipo_tributo === filtroTipo);
   }, [creditos, filtroTipo]);
+
+  const handleExportar = () => {
+    if (creditosFiltrados.length === 0) {
+      toast.error('Nenhum crédito para exportar.');
+      return;
+    }
+    exportToCSV(
+      creditosFiltrados,
+      COLUNAS_EXPORT,
+      `creditos-tributarios-${filtroTipo.toLowerCase()}-${empresaId ?? 'todas'}`
+    );
+  };
 
   /**
    * Badge fiscal do crédito. `status` é o estado operacional; a apropriação
@@ -391,7 +408,7 @@ export function GestorCreditosTributarios({
                   <TabsTrigger value="IBS">IBS</TabsTrigger>
                 </TabsList>
               </Tabs>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={handleExportar}>
                 <Download className="h-4 w-4 mr-2" />
                 Exportar
               </Button>
@@ -455,7 +472,7 @@ export function GestorCreditosTributarios({
               <p className="text-sm mb-4">
                 Os créditos serão gerados automaticamente a partir das NF-e de compra
               </p>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => setCreditoManualOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Registrar Crédito Manual
               </Button>
@@ -463,6 +480,12 @@ export function GestorCreditosTributarios({
           )}
         </CardContent>
       </Card>
+
+      <CreditoManualDialog
+        open={creditoManualOpen}
+        onOpenChange={setCreditoManualOpen}
+        empresaId={empresaId}
+      />
 
       {/* Informações sobre Não-Cumulatividade */}
       <NaoCumulatividadeInfoCard />

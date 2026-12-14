@@ -18,6 +18,11 @@ vi.mock('@/hooks/useEmpresas', () => ({
 vi.mock('../NaoCumulatividadeInfoCard', () => ({
   NaoCumulatividadeInfoCard: () => null,
 }));
+// O diálogo de crédito manual usa um hook próprio; aqui ele não é o assunto do
+// teste e montar um segundo consumo do hook mascararia a asserção das linhas.
+vi.mock('../CreditoManualDialog', () => ({
+  CreditoManualDialog: () => null,
+}));
 
 const credito = (over: Record<string, unknown> = {}) => ({
   id: 'c1',
