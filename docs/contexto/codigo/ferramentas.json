@@ -5,11 +5,11 @@
   "linguagens": [
    "TypeScript (3178)",
    "SQL (1337)",
-   "Markdown (253)",
-   "JSON (102)",
-   "JavaScript (101)",
+   "Markdown (255)",
+   "JSON (103)",
+   "JavaScript (102)",
    "Python (46)",
-   "Shell (29)",
+   "Shell (30)",
    "YAML (26)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1063,7 +1063,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "Deployment Guide",
-   "linhas": 60
+   "linhas": 81
   },
   {
    "arquivo": "docs/DIAGRAMA_ER.md",
@@ -1158,7 +1158,7 @@
   {
    "arquivo": "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
    "titulo": "Auditoria funcional e financeira — plano de melhorias em 100 etapas",
-   "linhas": 172
+   "linhas": 204
   },
   {
    "arquivo": "docs/PLANO_EXCELENCIA_10_10.md",
@@ -1168,7 +1168,7 @@
   {
    "arquivo": "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
    "titulo": "Plano Front-End — 190 etapas de correção e melhoria (2026-11-22)",
-   "linhas": 1410
+   "linhas": 1414
   },
   {
    "arquivo": "docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md",
@@ -1183,7 +1183,7 @@
   {
    "arquivo": "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
    "titulo": "Plano UX de Navegação — 200 etapas (2026-11-22)",
-   "linhas": 1395
+   "linhas": 1403
   },
   {
    "arquivo": "docs/PLANO_WORKFLOWS_100_ETAPAS_2026-09-27.md",
@@ -1287,12 +1287,12 @@
    "arquivos_md": 16
   },
   {
-   "pasta": "docs/agentes",
-   "arquivos_md": 13
+   "pasta": "docs/auditoria",
+   "arquivos_md": 14
   },
   {
-   "pasta": "docs/auditoria",
-   "arquivos_md": 12
+   "pasta": "docs/agentes",
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/receitafederal",

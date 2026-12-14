@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 10:39 UTC
+
+- **colunas** adicionado (1): `public.elisao_tarefas_acionaveis.checklist`
+- **migrations** adicionado (1): `20261219140200_elisao_tarefas_checklist`
+
 ## 2026-12-14 08:38 UTC
 
 - **config: auth_config** alterado (1): `auth_config`

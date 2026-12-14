@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e1b6f227dddf540728bdecf0d80b5ec65f4decc",
+  "sha": "75cddfab869a5718affe174eec432bd8b9388614",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 09:25 UTC",
-  "files_total": 5167,
-  "code_files": 4660,
-  "code_lines": 665070
+  "generated_at": "2026-12-14 10:37 UTC",
+  "files_total": 5180,
+  "code_files": 4661,
+  "code_lines": 665099
  },
  "version": "1.3.2",
- "facts_hash": "912a2b0aaf39c848",
+ "facts_hash": "8894e7751fb8056c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
-   ".cjs": 1
+   ".cjs": 2
   },
   "monorepo_packages": [],
   "supabase_config": {
@@ -81061,19 +81061,21 @@
   },
   {
    "module": "docs",
-   "files": 35,
-   "lines": 969,
+   "files": 36,
+   "lines": 998,
    "tables": [],
    "exports": [],
    "docs": [
     "reproduzir-lacunas.cjs: Reprodução diagnóstica offline: detectar estes comportamentos NÃO aprova produção. Executa o código-fonte com dependências estritamente simuladas e sem rede/banco."
    ],
    "deps": [
+    "fs",
     "node:assert",
     "node:fs",
     "node:module",
     "node:path",
-    "node:vm"
+    "node:vm",
+    "typescript"
    ],
    "imports_modules": [],
    "file_list": [
@@ -81111,6 +81113,7 @@
     "docs/archive/sql/scripts/solicitacoes_lgpd.sql",
     "docs/archive/sql/scripts/tabelas_ausentes_r5.sql",
     "docs/archive/sql/scripts/views_corrigidas.sql",
+    "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
     "docs/auditoria-20260912/reproduzir-lacunas.cjs"
    ]
   },
@@ -219913,6 +219916,10 @@
    "path": "docs/archive/sql/scripts/views_corrigidas.sql",
    "lines": 165
   },
+  "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs": {
+   "path": "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
+   "lines": 29
+  },
   "docs/auditoria-20260912/reproduzir-lacunas.cjs": {
    "path": "docs/auditoria-20260912/reproduzir-lacunas.cjs",
    "lines": 92,
@@ -314230,10 +314237,39 @@
   }
  },
  "git": {
-  "sha": "9e1b6f227dddf540728bdecf0d80b5ec65f4decc",
+  "sha": "75cddfab869a5718affe174eec432bd8b9388614",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "75cddfa",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
+    "files": [
+     "docs/DEPLOYMENT.md",
+     "docs/FUNCIONALIDADES_SEM_UI.md",
+     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+     "docs/PLANO_EXCELENCIA_10_10.md",
+     "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
+     "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
+     "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-15.md",
+     "docs/auditoria/atualizacao-2026-12-14/RESUMO.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/evidencia-grep-orfaos.txt",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/itens-213.csv",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/confirm.sh",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/ilhas-de-barrel.txt",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/knip-inalcancaveis-nao-teste.txt",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/knip.json",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/rotas-registradas-e-referencias.txt",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/orfaos.csv",
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/rotas-sem-menu.csv",
+     "docs/receitafederal/README.md"
+    ]
+   },
    {
     "sha": "9e1b6f2",
     "date": "2026-12-14",
@@ -314584,52 +314620,23 @@
      "supabase/functions/external-data/index.test.ts",
      "supabase/functions/external-data/index.ts"
     ]
-   },
-   {
-    "sha": "970da8d",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#986)",
-    "files": [
-     ".github/workflows/estado-real.yml",
-     ".github/workflows/rfb-upstream-watch.yml",
-     ".github/workflows/schema-drift.yml",
-     ".promo-tarefas.lock",
-     "env.manifest.json",
-     "scripts/ci/audit-env.ts",
-     "scripts/ci/audit-env.unit.mjs",
-     "scripts/generate-env-manifest.mjs",
-     "scripts/integrity/baseline/schema-counts.json",
-     "src/components/boletos/NovoBoletoForm.tsx",
-     "src/components/conciliacao/__tests__/RelatorioImportacaoDialog.test.tsx",
-     "src/components/contas-pagar/ContaPagarFormFields.tsx",
-     "src/components/contas-receber/ContaReceberFormFields.tsx",
-     "src/components/contas-receber/ContaReceberFormFields.types.ts",
-     "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
-     "src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx",
-     "src/hooks/financial/useRbt12PorEmpresa.ts",
-     "src/hooks/useProjecoesReforma.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/edge-functions.security.test.ts",
-     "src/lib/query-keys.ts",
-     "src/lib/tributario/__tests__/empresa-candidata.test.ts",
-     "src/lib/tributario/__tests__/rbt12-por-empresa.test.ts",
-     "src/lib/tributario/empresa-candidata.ts",
-     "src/lib/tributario/rbt12-por-empresa.ts",
-     "src/pages/BoletosHeader.tsx",
-     "src/pages/Conciliacao.tsx",
-     "src/test/vendor/eventos-despachante.contract.test.ts",
-     "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/ARCHITECTURE.md",
+    "docs/FUNCIONALIDADES_SEM_UI.md",
+    3
+   ],
+   [
+    "docs/DEPLOYMENT.md",
     2
    ],
    [
-    "env.manifest.json",
+    "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+    2
+   ],
+   [
+    "docs/ARCHITECTURE.md",
     2
    ],
    [
@@ -314665,43 +314672,35 @@
     2
    ],
    [
-    "src/lib/__tests__/edge-functions.security.test.ts",
-    2
-   ],
-   [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     2
    ],
    [
-    "src/components/contas-pagar/ContaPagarFormFields.tsx",
-    2
-   ],
-   [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
-    2
-   ],
-   [
-    "src/lib/tributario/empresa-candidata.ts",
-    2
-   ],
-   [
-    ".env.example",
+    "docs/PLANO_EXCELENCIA_10_10.md",
     1
    ],
    [
-    "docs/RUNBOOK.md",
+    "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
     1
    ],
    [
-    "docs/STAGING_MIGRATION.md",
+    "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
     1
    ],
    [
-    "scripts/README.md",
+    "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-15.md",
     1
    ],
    [
-    "scripts/migrate-functions.sh",
+    "docs/auditoria/atualizacao-2026-12-14/RESUMO.md",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    1
+   ],
+   [
+    "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
     1
    ]
   ]

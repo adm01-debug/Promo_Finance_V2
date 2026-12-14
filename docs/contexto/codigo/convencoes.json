@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
    "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)",
    "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)",
    "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)",
-   "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)",
-   "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)"
+   "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

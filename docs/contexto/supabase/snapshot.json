@@ -19754,6 +19754,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Itens de execucao da tarefa: [{ \"texto\": \"...\", \"done\": false }]",
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "checklist",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "type": "jsonb"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.email_verifications. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -113976,6 +113989,12 @@
         "statements": 1,
         "statements_sha": "ac8860189ddbf3d3",
         "version": "20261219130000"
+      },
+      {
+        "name": "elisao_tarefas_checklist",
+        "statements": 2,
+        "statements_sha": "db95be0d013fdc02",
+        "version": "20261219140200"
       }
     ],
     "policies": [

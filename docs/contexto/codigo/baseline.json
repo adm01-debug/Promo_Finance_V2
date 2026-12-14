@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e1b6f227dddf540728bdecf0d80b5ec65f4decc",
+  "commit": "75cddfab869a5718affe174eec432bd8b9388614",
   "branch": "main",
-  "data_commit": "2026-12-14T06:15:46-03:00",
+  "data_commit": "2026-12-14T07:03:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "75cddfa",
+    "data": "2026-12-14",
+    "assunto": "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)"
+   },
    {
     "sha": "9e1b6f2",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "151aaac",
     "data": "2026-12-13",
     "assunto": "fix(a11y): associa rotulos aos controles em 5 formularios (#1013)"
-   },
-   {
-    "sha": "ab2d323",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)"
    }
   ],
-  "arquivos_mudados_7d": 1167,
+  "arquivos_mudados_7d": 1181,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 75
+    "mudancas": 71
    },
    {
     "pasta": "src/components/conciliacao",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/query-keys.ts",
     "mudancas": 7
    },
@@ -278,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 6
    },
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Integracoes.tsx",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5133,
-  "arquivos_codigo": 3322,
-  "linhas_codigo": 573406,
+  "arquivos_total": 5146,
+  "arquivos_codigo": 3323,
+  "linhas_codigo": 573434,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -343,9 +343,13 @@
   "testes": 963,
   "workflows": 20,
   "scripts": 135,
-  "docs_md": 253
+  "docs_md": 255
  },
  "por_pasta": {
+  "docs/auditoria": {
+   "arquivos": 1,
+   "linhas": 28
+  },
   "docs/auditoria-20260912": {
    "arquivos": 1,
    "linhas": 91
@@ -879,7 +883,7 @@
  ],
  "qualidade": {
   "any": 414,
-  "console_log": 250,
+  "console_log": 251,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
