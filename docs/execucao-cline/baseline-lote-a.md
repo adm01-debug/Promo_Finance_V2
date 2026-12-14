@@ -76,10 +76,23 @@ parcial — 2743 de 2799 arquivos — e foi substituído por grep confiável):
 
 - [x] **Lote A** — baseline capturado (este documento).
 - [ ] **PR #1** — `chore(security): remover migrate-helper + eliminar credenciais embedded` (F1 + F2).
+
 - [ ] PRs seguintes conforme MATRIZ_DECISOES / plano (Lote B: testes de
       `webhook-retry-worker`, mapeamento ADR-002, auditoria de requisitos, etc.).
 - [ ] **Fora do repo (ação do dono):** rotação das credenciais expostas (F1/F2) e
       avaliação da anon key (F3) — apenas nomes das variáveis, nunca valores.
+
+> **Reconferência de 2026-12-13 (`main` `7032b3046`):** o Lote A está concluído e o único
+> item de código que ele pedia — a PR #1 — **já foi entregue**:
+>
+> - `supabase/functions/migrate-helper/` **não existe mais** (removido).
+> - `grep -rnE "eyJhbGciOi|postgresql://[a-z]+:[A-Za-z0-9]" supabase/functions --include='*.ts'`
+>   → **0 ocorrências** fora de testes. Nenhuma credencial embutida nas edges.
+>
+> Resta **um item fora do repositório**, e ele não é executável por agente: a rotação das
+> credenciais que ficaram expostas no `migrate-helper` antes da remoção. Apagar o arquivo
+> não invalida a chave; só o dono rotaciona em Supabase → Settings → API.
+
 
 ---
 
