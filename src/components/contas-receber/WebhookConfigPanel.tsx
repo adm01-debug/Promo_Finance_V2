@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -220,8 +221,9 @@ export function WebhookConfigPanel() {
       <Button
         variant="ghost"
         className="w-full text-xs font-black uppercase tracking-widest opacity-40 hover:opacity-100 transition-opacity"
+        asChild
       >
-        Ver documentação completa da API
+        <Link to="/admin/api">Ver documentação completa da API</Link>
       </Button>
     </div>
   );

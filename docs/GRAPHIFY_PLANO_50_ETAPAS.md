@@ -12,6 +12,23 @@ certificação de que o sistema inteiro está correto ou implantado.**
 
 Esta entrega implementa a fundação, um piloto AST reproduzível de cinco arquivos e
 onze perfis adicionais, incluindo seis domínios financeiros.
+
+> **Estado medido em 2026-12-13:** **40 etapas `[x]` de 50**. As 11 restantes são
+> backlog de **ferramenta de auditoria**, não da aplicação — nenhuma delas é
+> funcionalidade do sistema financeiro e nenhuma bloqueia deploy ou operação. Todas
+> dependem da execução do Graphify contra o banco canônico (etapas encadeadas 020→025,
+> 030, 038→045, 046→050):
+>
+> `023` comparar origem/destino · `024` ligar referências de código a objetos SQL ·
+> `025` dependências indiretas · `035` MCP local opcional · `040` testar upgrades ·
+> `044` atualização e retenção · `045` integrar à revisão de mudanças ·
+> `046` cobertura por módulo · `047` privacidade e fronteiras de confiança ·
+> `048` utilidade antes/depois · `050` aceitação operacional.
+>
+> O binário `graphify` existe (`~/.local/bin/graphify`), mas o pacote Python
+> `graphifyy` não está importável no `python3` do ambiente atual — por isso as etapas
+> que exigem execução do grafo não podem ser fechadas só no repositório.
+
 As 50 etapas abaixo constituem o roteiro completo de expansão. `[x]` significa
 critério local desta etapa atendido; `[ ]` significa pendente, parcial ou dependente
 de autorização, conforme descrito. Não significa 50 etapas concluídas, deploy ou

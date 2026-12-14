@@ -98,7 +98,7 @@ Secrets em produção **não** vivem em arquivos `.env` — ficam no vault do Lo
 
 | Secret | Escopo | Cadência | Como rotacionar |
 |---|---|---|---|
-| `LOVABLE_API_KEY` | AI Gateway (todas Edge Functions de IA) | 90 dias ou incidente | `lovable_api_key--rotate_lovable_api_key` (managed — nunca via `update_secret`) |
+| `OPENROUTER_API_KEY` | Gateway de IA (17 Edge Functions de IA) | 90 dias ou incidente | Dashboard OpenRouter -> Keys -> Create Key -> `supabase secrets set OPENROUTER_API_KEY=...` -> confirmar a funcao de IA respondendo -> so entao revogar a chave antiga |
 | `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Injetados automaticamente | Não rotacionar manualmente | Gerenciados pela conexão Cloud |
 | `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY` | Proxy CRM externo | 180 dias | Gerar nova service_role no projeto externo → `update_secret` no vault |
 | `RESEND_API_KEY` | Envio de email transacional/relatórios | 180 dias | Dashboard Resend → API Keys → Create → revogar antiga → `update_secret` |
