@@ -189,6 +189,42 @@ export function useExecucoesCobranca(empresaId?: string) {
   });
 }
 
+// EXECUÇÕES DA RÉGUA (o log real do executor `executar-regua-cobranca`)
+//
+// O executor automático grava em `execucoes_regua_cobranca`; a tabela legada
+// `execucoes_cobranca` só recebia a fila antiga (`fila_cobrancas`) e está vazia
+// desde 2026-07-28. Sem esta consulta a tela "Log de Disparos" mostrava sempre
+// "Nenhum disparo registrado" mesmo com a régua enviando cobranças.
+export interface ExecucaoReguaCobranca {
+  id: string;
+  empresa_id: string;
+  conta_receber_id: string | null;
+  etapa: string;
+  canal: string | null;
+  status: string;
+  mensagem_erro: string | null;
+  created_at: string;
+  contas_receber?: { clientes?: { nome?: string | null } | null } | null;
+}
+
+export function useExecucoesReguaCobranca(empresaId?: string) {
+  return useQuery({
+    queryKey: ['execucoes-regua-cobranca', empresaId],
+    enabled: !!empresaId,
+    queryFn: async () => {
+      let query = supabase
+        .from('execucoes_regua_cobranca')
+        .select('*, contas_receber(clientes(nome))')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (empresaId) query = query.eq('empresa_id', empresaId);
+      const { data, error } = await query;
+      if (error) throw error;
+      return (data || []) as unknown as ExecucaoReguaCobranca[];
+    },
+  });
+}
+
 // PROCESSAR RÉGUA (RPC)
 export function useProcessarRegua() {
   const qc = useQueryClient();
