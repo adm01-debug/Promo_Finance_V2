@@ -265,7 +265,7 @@ Deno.test(
     assertEquals(response.status, 200);
     assertEquals(
       (await response.json()).whatsapp_link,
-      'https://wa.me/5511999999999?text=mensagem%20de%20teste'
+      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999999999&origem=finance&texto=mensagem+de+teste'
     );
     // A allowlist CORS devolve a origem primária para requisições sem Origin
     assertEquals(
@@ -819,7 +819,7 @@ Deno.test(
     assertEquals(body.numero, '5511987654321');
     assertEquals(
       body.whatsapp_link,
-      'https://wa.me/5511987654321?text=cobran%C3%A7a%20automatizada'
+      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511987654321&origem=finance&texto=cobran%C3%A7a+automatizada'
     );
     assertEquals(calls.ai, 0);
   }
