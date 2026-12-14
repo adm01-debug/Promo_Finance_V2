@@ -25,10 +25,10 @@ serve(
         return new Response(null, { headers: corsHeaders });
       }
 
-      const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
       // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
       // qualquer leitura de dados ou custo de IA.
-      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
       try {
         // `verify_jwt = true` prova apenas que existe *algum* JWT válido — não diz
@@ -266,15 +266,15 @@ IMPORTANTE:
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
         const { response: aiResp, text: aiText } = await fetchComTimeout(
-          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          'https://openrouter.ai/api/v1/chat/completions',
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
+              model: 'google/gemini-3-flash-preview',
               messages: [
                 {
                   role: 'system',
