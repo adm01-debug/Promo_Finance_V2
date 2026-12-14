@@ -44,8 +44,40 @@ via de cálculo, conforme **ADR-004**.
 Fases 0-5, 8, 9 e 10 do plano foram executadas. As fases 6-7 foram descartadas
 por **ADR-004** (não há calculadora remota; motor local é a única via).
 
+## Reconferência 2026-12-14 — os 9 achados do ADR-003, um a um
+
+Cada achado foi reaberto contra o código da `main` (não contra o que o ADR
+declarava) e contra o banco de produção.
+
+| # | Achado do ADR-003 | Estado | Evidência |
+|---|---|---|---|
+| 1 | CBS 8,8% fixa no código | corrigido | `reforma-tributaria.ts:3` importa `obterLinhaCronograma` de `@/lib/reforma-tributaria/cronograma-oficial`; não existe mais literal `8.8` |
+| 2 | soma de tributo novo + antigo em 2026 | corrigido | `calcular-tributos.ts:143-145` expõe `cbsIbsCompensavel`; `ResultadoTributos.tsx:35,70,84,103,133,228` excluem CBS/IBS da carga efetiva quando o flag é `true` |
+| 3 | split IBS fixo em 75/25 | corrigido | `calcular-tributos.ts:75-77` usa a proporção real UF/(UF+Município), 50/50 quando não há base |
+| 4 | split payment ativo em 2026 | corrigido | `calcular-tributos.ts:110-113` `valorSplitPaymentCBS = 0`, com a justificativa dos arts. 31-35 (ato conjunto CMN/BACEN) |
+| 5 | CFOP de exportação por 1º dígito | corrigido | `regras.ts:85-115` usa `Set` explícito com os CFOPs reais (7101, 7102, 7103, 7105, 7106, 7127, 7129, 7201…7667, 7930) |
+| 6 | alíquota-base de IS fabricada | corrigido | `types/reforma-tributaria/imposto-seletivo.ts:5` — sem `aliquotaBase`/`aliquotaMaxima` até a regulamentação |
+| 7 | regimes especiais sem lastro legal | corrigido | `regimes.ts` — `fundamentoLegal: 'Art. 446 a 460 LC 214/2025'`, `origem: 'lei'`, imobiliário com redução 50%, ZFM 100/100 até 2073 |
+| 8 | crédito reduzido pelo regime do comprador | corrigido | `creditos.ts` (etapa 27) — crédito pelas alíquotas do ano da **aquisição**; regime especial reduz a saída do fornecedor, não o crédito do tomador |
+| 9 | alíquotas antigas (ICMS/ISS/PIS/COFINS) fixas | **parcial** | `calcular-tributos.ts:87-90` passaram a ser *defaults* sobrescrevíveis pelo chamador (`?? 18`, `?? 5`, `?? 1.65`, `?? 7.6`), mas a queda no default continua **silenciosa** — falta sinalizar no resultado que a alíquota não foi informada |
+
+### DANFSE — descopado com prova, não é backlog executável
+
+O plano previa renderização de DANFSE. Não existe, e nunca existiu neste
+repositório, nenhum insumo para renderizá-la:
+
+- `git log --all -- "*danfse*"` → **zero arquivos e zero branches**, inclusive
+  branches não mescladas;
+- nenhuma Edge Function de NFS-e (`supabase/functions/*nfse*` → vazio);
+- menções a NFS-e em `src/` são apenas tipos (`types/reforma-tributaria/creditos.ts`,
+  `operacoes.ts`) e entrada de command palette — nenhum documento fiscal gerado.
+
+Sem nota de serviço emitida, DANFSE é dependência de produto inexistente, não
+etapa pendente de código. Reabrir exige antes decidir emitir NFS-e.
+
 ## Encerramento (etapa 100)
 
-- ADR-003: auditoria do motor de RT (21/11/2026) — achados resolvidos no plano
+- ADR-003: auditoria do motor de RT (21/11/2026) — achados resolvidos no plano;
+  reconferência item a item em 2026-12-14 (tabela acima)
 - `CHANGELOG.md`: seção `[Unreleased]` documenta as etapas 88-96
 - `VERSOES_RFB.md`: tags em uso (leiaute NF-e 4.00; NT 2025.002-RTC v1.51+)
