@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3",
+  "sha": "c629b278b428789df08a5b0a94974d71cc6453c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 06:26 UTC",
-  "files_total": 5163,
-  "code_files": 4656,
-  "code_lines": 664671
+  "generated_at": "2026-12-14 07:03 UTC",
+  "files_total": 5164,
+  "code_files": 4657,
+  "code_lines": 664721
  },
  "version": "1.3.2",
- "facts_hash": "d10c9e9836d21bc7",
+ "facts_hash": "f9817243c9bda160",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1721,
-   ".tsx": 1452,
+   ".tsx": 1453,
    ".sql": 1337,
    ".mjs": 84,
    ".py": 46,
@@ -77828,7 +77828,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1247,
+  "components_count": 1248,
   "hooks": [
    {
     "name": "useContacts",
@@ -81533,8 +81533,8 @@
   },
   {
    "module": "src/components",
-   "files": 1244,
-   "lines": 205787,
+   "files": 1245,
+   "lines": 205837,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -146868,6 +146868,18 @@
    {
     "file": "src/components/contas-receber/__tests__/WebhookDlqPanel.test.tsx",
     "name": "falha do reprocessamento aparece na tela, nao so no toast"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+    "name": "Ações de API e webhook têm destino real"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+    "name": "Documentação da API leva à administração de chaves"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+    "name": "Webhook de baixa automática leva para a administração de chaves"
    },
    {
     "file": "src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx",
@@ -228818,7 +228830,7 @@
   },
   "src/components/api/DocumentacaoAPI.tsx": {
    "path": "src/components/api/DocumentacaoAPI.tsx",
-   "lines": 116,
+   "lines": 119,
    "exports": [
     "function DocumentacaoAPI"
    ],
@@ -237405,7 +237417,7 @@
   },
   "src/components/contas-receber/WebhookConfigPanel.tsx": {
    "path": "src/components/contas-receber/WebhookConfigPanel.tsx",
-   "lines": 229,
+   "lines": 231,
    "exports": [
     "function WebhookConfigPanel"
    ],
@@ -237784,6 +237796,17 @@
    ],
    "side_effects": [
     "asaas"
+   ]
+  },
+  "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx": {
+   "path": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "doc": "Etapa 198 / ACH-UI-05: botões de ação que não faziam nada. Aqui os dois ganharam destino real: a chave de API agora aponta para a administração de chaves e a documentação do webhook aponta para a aba de documentação da API.",
+   "tests": [
+    "Ações de API e webhook têm destino real",
+    "Documentação da API leva à administração de chaves",
+    "Webhook de baixa automática leva para a administração de chaves"
    ]
   },
   "src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx": {
@@ -314082,10 +314105,21 @@
   }
  },
  "git": {
-  "sha": "7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3",
+  "sha": "c629b278b428789df08a5b0a94974d71cc6453c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c629b27",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ui): botões de API saem do vazio e ganham destino real (#1010)",
+    "files": [
+     "src/components/api/DocumentacaoAPI.tsx",
+     "src/components/contas-receber/WebhookConfigPanel.tsx",
+     "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx"
+    ]
+   },
    {
     "sha": "7c90b6e",
     "date": "2026-12-14",
@@ -314432,16 +314466,6 @@
      "supabase/functions/eventos-despachante/segredo-cron.ts",
      "supabase/functions/eventos-despachante/segredo-cron_test.ts"
     ]
-   },
-   {
-    "sha": "9ce9b96",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)",
-    "files": [
-     "supabase/functions/calcular-slo-metrics-diario/index.ts",
-     "supabase/migrations/20261219120100_cron_slo_com_authorization.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -314478,6 +314502,18 @@
     2
    ],
    [
+    "src/components/api/DocumentacaoAPI.tsx",
+    1
+   ],
+   [
+    "src/components/contas-receber/WebhookConfigPanel.tsx",
+    1
+   ],
+   [
+    "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+    1
+   ],
+   [
     "src/components/financeiro/TransferenciaDialog.tsx",
     1
    ],
@@ -314511,18 +314547,6 @@
    ],
    [
     "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-    1
-   ],
-   [
-    "docs/ARCHITECTURE_GRAPH.md",
-    1
-   ],
-   [
-    "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
-    1
-   ],
-   [
-    "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
     1
    ]
   ]

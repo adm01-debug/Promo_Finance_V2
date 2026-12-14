@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3` (2026-12-14T05:52:13Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c629b278b428789df08a5b0a94974d71cc6453c6` (2026-12-14T06:20:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3174), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3175), SQL (1337), Markdown (253), JSON (102), JavaScript (101), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5129 |
-| arquivos_codigo | 3318 |
-| linhas_codigo | 573011 |
+| arquivos_total | 5130 |
+| arquivos_codigo | 3319 |
+| linhas_codigo | 573060 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1244 |
 | cron_jobs | 40 |
-| testes | 959 |
+| testes | 960 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 253 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (865), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (648), outro (151), co-localizado (*.test) (105)
+- testes: co-localizado (__tests__) (649), outro (151), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
 - 2026-12-14 `7c90b6e` fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)
 - 2026-12-14 `825e612` fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)
 - 2026-12-14 `99cd820` fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `b9950cc` docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)
 - 2026-12-13 `97ab701` chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)
 - 2026-12-13 `f2488a9` fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)
-- 2026-12-13 `6240220` docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

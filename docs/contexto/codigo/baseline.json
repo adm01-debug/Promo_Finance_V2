@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3",
+  "commit": "c629b278b428789df08a5b0a94974d71cc6453c6",
   "branch": "main",
-  "data_commit": "2026-12-14T05:52:13Z",
+  "data_commit": "2026-12-14T06:20:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c629b27",
+    "data": "2026-12-14",
+    "assunto": "fix(ui): botões de API saem do vazio e ganham destino real (#1010)"
+   },
    {
     "sha": "7c90b6e",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "970da8d",
     "data": "2026-12-13",
     "assunto": "fix(ci): destrava a main — projeções salvas, contratos do despachante, Gate #26 e 6 PRs de outros agentes absorvidas (#9"
-   },
-   {
-    "sha": "7157ded",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): audit-env aceita var de edge cadastrada em Edge Function Secrets (#973)"
    }
   ],
-  "arquivos_mudados_7d": 1176,
+  "arquivos_mudados_7d": 1175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/components/conciliacao",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5129,
-  "arquivos_codigo": 3318,
-  "linhas_codigo": 573011,
+  "arquivos_total": 5130,
+  "arquivos_codigo": 3319,
+  "linhas_codigo": 573060,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 959,
+  "testes": 960,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 253
@@ -707,8 +707,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1244,
-   "linhas": 204543
+   "arquivos": 1245,
+   "linhas": 204592
   },
   "src/config": {
    "arquivos": 3,

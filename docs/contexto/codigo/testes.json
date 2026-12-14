@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 959,
+ "total": 960,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 857
+  "unit": 858
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 648
+   "arquivos": 649
   },
   {
    "padrao": "outro",
@@ -1653,6 +1653,16 @@
    "linhas": 100,
    "testa": [
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/components/api/DocumentacaoAPI.tsx",
+    "src/components/contas-receber/WebhookConfigPanel.tsx"
    ],
    "casos": 2
   },
@@ -8881,6 +8891,7 @@
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
+  "src/components/api/DocumentacaoAPI.tsx": 1,
   "src/components/api/endpoints-api.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
@@ -8958,6 +8969,7 @@
   "src/components/contas-receber/DrawerDetailsTab.tsx": 1,
   "src/components/contas-receber/EnviarCobrancaDialog.tsx": 1,
   "src/components/contas-receber/VincularManualmenteDialog.tsx": 1,
+  "src/components/contas-receber/WebhookConfigPanel.tsx": 1,
   "src/components/contas-receber/WebhookDlqPanel.tsx": 1,
   "src/components/custom-fields/CamposPersonalizados.tsx": 1,
   "src/components/custom-fields/CustomFieldsPanel.tsx": 1,
