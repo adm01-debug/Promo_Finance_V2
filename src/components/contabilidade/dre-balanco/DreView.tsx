@@ -8,6 +8,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -98,6 +99,7 @@ function LinhaRow({ linha, index, tone, tooltip, onClick }: LinhaRowProps) {
 }
 
 export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewProps) {
+  const navigate = useNavigate();
   const receitas = dre.linhas.filter((l) => l.tipo === 'receita' && l.nivel > 0);
   const despesas = dre.linhas.filter((l) => l.tipo === 'despesa');
   const custosTotais = dre.receitaBruta - dre.lucroLiquido;
@@ -255,6 +257,7 @@ export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewPr
                 variant="link"
                 size="sm"
                 className="h-auto p-0 text-[10px] font-black uppercase tracking-widest text-warning mt-2 flex items-center gap-1"
+                onClick={() => navigate('/contabilidade?tab=plano')}
               >
                 Corrigir no Plano de Contas <ChevronRight className="h-3 w-3" />
               </Button>
