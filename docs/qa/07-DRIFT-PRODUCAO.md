@@ -6,6 +6,36 @@ Medido em 2026-12-07 contra o projeto `bwwbeyolnnzppeuhgkcd` pela Management API
 deixou de ser risco teorico: ha funcao chamada por tela de producao que nao
 existe no banco.
 
+## 0. Estado remedido em 2026-12-13: deriva zerada
+
+Medicao direta no projeto `bwwbeyolnnzppeuhgkcd` em 2026-12-13:
+
+- `supabase_migrations.schema_migrations`: **1244 linhas, `max(version) = 20261219130000`**.
+- `supabase/migrations/` em `origin/main` (`5d5c6378e`): **1244 arquivos**.
+- **Zero pendentes**: `comm -23` entre as versoes dos arquivos e as versoes registradas sai
+  vazio nos dois sentidos.
+
+Tudo o que as secoes 1 a 4 deste arquivo descrevem como ausente **existe hoje no banco**:
+
+| Secao | Item | Estado em 2026-12-13 |
+|---|---|---|
+| 2 | `registrar_pagamento_titulo`, `registrar_recebimento_titulo`, `processar_fila_cobrancas`, `r2top5_limpa_tentativas` | 4/4 presentes em `pg_proc` |
+| 3 | `contas_receber.bitrix_exportado_em`, `bling_tokens.invalidado_em`, `contas_pagar.idempotency_key` | 3/3 presentes |
+| 3 | `vw_frontend_performance_24h`, `vw_fluxo_caixa_diario` | 2/2 presentes |
+| 3 | indice de `login_attempts.created_at` | `idx_login_attempts_created_at` presente |
+| 5 | gate #31 (`gate_31_tenant_sem_indice()`) | 0 linhas |
+
+A conclusao operacional da secao 5 — **"o passo 1 so pode rodar depois do merge da PR #807"** —
+esta **obsoleta**: a #807 foi fechada sem merge e o conteudo dela entrou pela #838
+(`814c0ea21 feat: resgate da #807`). Nao ha nada represado esperando aquela PR.
+
+O que continua valendo deste arquivo: o mecanismo do input `reparar_versoes` do
+`prod-migrate.yml` (secao 1) e o registro historico das medicoes de 2026-12-07.
+
+Um unico gap sobreviveu na area de RLS e esta fechado pela
+`20261219140000_gate25_fecha_3_gaps_producao.sql`: o gate #25 reportava 3 policies sem escopo
+de empresa (a `20261217120000` recriou a policy de `alertas` sem o escopo que a
+`20261213110000` tinha aplicado). Ver a secao 6.
 ## 1. O ledger nao descreve o banco
 
 `schema_migrations` tem 1124 linhas e `max(version) = 20261208100000`, mas
@@ -97,3 +127,25 @@ Consequencia para a sequencia da secao 4: **o passo 1 so pode rodar depois do
 merge da PR #807**. O `prod-migrate.yml` exige `github.ref == 'refs/heads/main'`
 e as 73 migrations restantes nao estao na `main` — rodar hoje lista 6 pendentes e
 deixa as 73 de fora.
+
+## 6. Gate #25 — 3 policies sem escopo de empresa (fechado em 2026-12-19)
+
+`gate_25_policies_sem_tenant()` em producao devolvia 3 linhas, nao 0 como a secao 5
+registrou em 2026-12-14:
+
+| Tabela | Policy | Comando | Vinculo |
+|---|---|---|---|
+| `alertas` | `Admins podem ver alertas do vigia de saude` | SELECT | direto |
+| `user_active_filters` | `admins_all_user_active_filters` | ALL | por FK (`user_id -> profiles`) |
+| `vendas_recebidas` | `Financeiro le vendas recebidas` | SELECT | por FK (`conta_receber_id -> contas_receber`) |
+
+A de `alertas` e regressao: `20261217120000_rls_admin_le_alertas_vigia_saude.sql` faz DROP +
+CREATE sem o `empresa_acessivel` que a `20261213110000` tinha aplicado. Ela passou porque o
+gate #25 do CI roda contra um schema minimo sintetico (`scripts/security/test_gates_sql.py`),
+nunca contra a cadeia de migrations aplicada.
+
+`20261219140000_gate25_fecha_3_gaps_producao.sql` fecha as tres por `ALTER POLICY` e aborta a
+aplicacao se `gate_25_policies_sem_tenant()` ainda reprovar. Prova em cluster descartavel
+(Postgres 16): com as policies de producao, o admin da empresa A lia vigia, venda e filtro da
+empresa B; depois da migration le zero das tres, continua lendo as da propria empresa, a linha
+de sistema (`empresa_id NULL`) e o usuario sem empresa.
