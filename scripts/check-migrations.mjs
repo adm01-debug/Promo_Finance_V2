@@ -94,11 +94,14 @@ function projectIdDoConfig(caminho) {
 }
 
 const caminhoLedger = argumento('ledger', 'supabase/migrations/ledger.json');
-if (!fs.existsSync(caminhoLedger)) {
+let ledger;
+try {
+  ledger = JSON.parse(fs.readFileSync(caminhoLedger, 'utf8'));
+} catch (e) {
+  if (e.code !== 'ENOENT') throw e;
   console.error(`ERRO ledger_ausente ${caminhoLedger}`);
   process.exit(1);
 }
-const ledger = JSON.parse(fs.readFileSync(caminhoLedger, 'utf8'));
 const dirLedger = path.dirname(path.resolve(caminhoLedger));
 const dirMigrations = argumento('migrations')
   ? path.resolve(argumento('migrations'))
@@ -155,9 +158,13 @@ for (const arquivo of noDisco) {
 for (const m of ledger.migrations ?? []) {
   if (!m.aplicada_em) continue;
   const caminho = path.join(dirMigrations, m.arquivo);
-  const obtido = fs.existsSync(caminho)
-    ? sha256(fs.readFileSync(caminho, 'utf8'))
-    : 'ausente';
+  let obtido;
+  try {
+    obtido = sha256(fs.readFileSync(caminho, 'utf8'));
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    obtido = 'ausente';
+  }
   if (m.sha256 !== obtido) {
     erros.push(`migration_imutavel ${m.arquivo} sha esperado=${m.sha256 ?? 'ausente'} obtido=${obtido}`);
   }
@@ -177,7 +184,9 @@ if (process.argv.includes('--registrar')) {
     });
   }
   ledger.migrations = atualizadas;
-  fs.writeFileSync(caminhoLedger, `${JSON.stringify(ledger, null, 2)}\n`);
+  const tmpLedger = `${caminhoLedger}.tmp`;
+  fs.writeFileSync(tmpLedger, `${JSON.stringify(ledger, null, 2)}\n`);
+  fs.renameSync(tmpLedger, caminhoLedger);
   const sobrou = erros.filter((e) => !e.startsWith('migration_fora_do_ledger'));
   for (const e of sobrou) console.error(`ERRO ${e}`);
   console.log(`check-migrations: ledger regravado com ${atualizadas.length} migration(s)`);
