@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 976,
+ "total": 977,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 874
+  "unit": 875
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 664
+   "arquivos": 665
   },
   {
    "padrao": "outro",
@@ -1313,6 +1313,15 @@
     "src/components/cobranca/CustomerDeepScore.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/cobranca/__tests__/FilaCobrancasPanel.execucoes-regua.test.tsx",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/components/cobranca/FilaCobrancasPanel.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/cobranca/__tests__/MetricasPorCanal.test.tsx",
@@ -9062,6 +9071,7 @@
   "src/components/clientes/RiscoCreditoCard.tsx": 1,
   "src/components/cobranca/AcordosAtivosPanel.tsx": 1,
   "src/components/cobranca/CustomerDeepScore.tsx": 1,
+  "src/components/cobranca/FilaCobrancasPanel.tsx": 1,
   "src/components/cobranca/MetricasPorCanal.tsx": 1,
   "src/components/cobranca/ParcelasAcordoDialog.tsx": 1,
   "src/components/cobranca/PrevisaoInadimplencia.tsx": 2,

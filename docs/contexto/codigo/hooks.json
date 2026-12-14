@@ -7241,6 +7241,7 @@
     "useCriarTemplate",
     "useExcluirTemplate",
     "useExecucoesCobranca",
+    "useExecucoesReguaCobranca",
     "useFilaCobrancas",
     "useProcessarFila",
     "useProcessarRegua",
@@ -7249,10 +7250,11 @@
     "useUpdateReguaCobranca",
     "useUpdateTemplate"
    ],
-   "linhas": 288,
+   "linhas": 324,
    "dominio": "hooks",
    "tabelas": [
     "execucoes_cobranca",
+    "execucoes_regua_cobranca",
     "fila_cobrancas",
     "regua_cobranca",
     "templates_cobranca"

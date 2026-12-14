@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (664)",
+   "co-localizado (__tests__) (665)",
    "outro (151)",
    "co-localizado (*.test) (106)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)",
    "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)",
    "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
    "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)",
-   "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)",
-   "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)"
+   "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

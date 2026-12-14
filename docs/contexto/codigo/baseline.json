@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52e9f16d620128d1a03deaddb877026f53117a7d",
+  "commit": "d8c3b94ce20656d711634d1c91cc58df75308933",
   "branch": "main",
-  "data_commit": "2026-12-14T10:37:44Z",
+  "data_commit": "2026-12-14T09:17:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d8c3b94",
+    "data": "2026-12-14",
+    "assunto": "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)"
+   },
    {
     "sha": "52e9f16",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "c761df9",
     "data": "2026-12-13",
     "assunto": "feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)"
-   },
-   {
-    "sha": "d294c7a",
-    "data": "2026-12-13",
-    "assunto": "fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)"
    }
   ],
-  "arquivos_mudados_7d": 1215,
+  "arquivos_mudados_7d": 1165,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 262
+    "mudancas": 261
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/conciliacao",
@@ -290,22 +290,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 309
+    "commits": 310
    },
    {
     "autor": "Claude",
-    "commits": 70
+    "commits": 69
    },
    {
     "autor": "Copilot",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5170,
-  "arquivos_codigo": 3345,
-  "linhas_codigo": 575599,
+  "arquivos_total": 5171,
+  "arquivos_codigo": 3346,
+  "linhas_codigo": 575853,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1245,
   "cron_jobs": 40,
-  "testes": 976,
+  "testes": 977,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1267,
-   "linhas": 206809
+   "arquivos": 1268,
+   "linhas": 207027
   },
   "src/config": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/hooks": {
    "arquivos": 472,
-   "linhas": 68173
+   "linhas": 68209
   },
   "src/i18n.ts": {
    "arquivos": 1,

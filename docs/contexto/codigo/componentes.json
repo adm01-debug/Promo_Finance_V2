@@ -3570,15 +3570,17 @@
     "FilaCobrancasPanel"
    ],
    "export_default": null,
-   "linhas": 235,
+   "linhas": 324,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAuth",
     "useExecucoesCobranca",
+    "useExecucoesReguaCobranca",
     "useFilaCobrancas",
     "useMetricasCobranca",
     "useProcessarFila",
-    "useProcessarRegua"
+    "useProcessarRegua",
+    "useReguaCobranca"
    ],
    "tabelas": [],
    "edges": [],
