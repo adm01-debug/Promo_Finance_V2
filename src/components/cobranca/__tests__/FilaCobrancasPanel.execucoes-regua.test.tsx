@@ -121,7 +121,9 @@ describe('FilaCobrancasPanel — log da régua automática', () => {
   it('explica o vazio apontando a automação desligada', () => {
     abrirLog();
     expect(
-      screen.getByText(/Nenhum disparo da régua automática — a cobrança automática está desligada\./)
+      screen.getByText(
+        /Nenhum disparo da régua automática — a cobrança automática está desligada\./
+      )
     ).toBeInTheDocument();
   });
 });

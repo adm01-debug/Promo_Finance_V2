@@ -278,47 +278,45 @@ export function FilaCobrancasPanel() {
           {/* Fila legada: `fila_cobrancas` + `execucoes_cobranca` só recebem
               disparo manual ("Disparar Fila"). Fica listada abaixo para não
               perder o histórico de 2026-07. */}
-          {loadingExec ? (
-            Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-16" />)
-          ) : (
-            execucoes &&
-            execucoes.length > 0 && (
-              <div className="space-y-2 pt-2">
-                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                  Fila manual (histórico)
-                </p>
-                {execucoes.map((exec) => (
-                  <div
-                    key={exec.id}
-                    className="flex items-center justify-between p-3 rounded-lg border"
-                  >
-                    <div>
-                      <p className="font-medium text-sm">{exec.cliente_nome}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {exec.etapa} • {exec.canal} • {exec.destinatario}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge
-                        variant={exec.status === 'enviado' ? 'default' : 'destructive'}
-                        className="capitalize text-[10px]"
-                      >
-                        {exec.status}
-                      </Badge>
-                      {exec.provider && (
-                        <Badge variant="outline" className="text-[10px]">
-                          {exec.provider}
+          {loadingExec
+            ? Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-16" />)
+            : execucoes &&
+              execucoes.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                    Fila manual (histórico)
+                  </p>
+                  {execucoes.map((exec) => (
+                    <div
+                      key={exec.id}
+                      className="flex items-center justify-between p-3 rounded-lg border"
+                    >
+                      <div>
+                        <p className="font-medium text-sm">{exec.cliente_nome}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {exec.etapa} • {exec.canal} • {exec.destinatario}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge
+                          variant={exec.status === 'enviado' ? 'default' : 'destructive'}
+                          className="capitalize text-[10px]"
+                        >
+                          {exec.status}
                         </Badge>
-                      )}
-                      <span className="text-[10px] text-muted-foreground">
-                        {formatDate(exec.created_at)}
-                      </span>
+                        {exec.provider && (
+                          <Badge variant="outline" className="text-[10px]">
+                            {exec.provider}
+                          </Badge>
+                        )}
+                        <span className="text-[10px] text-muted-foreground">
+                          {formatDate(exec.created_at)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            )
-          )}
+                  ))}
+                </div>
+              )}
         </TabsContent>
       </Tabs>
     </div>
