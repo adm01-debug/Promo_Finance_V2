@@ -52,8 +52,8 @@ export function ResultadoTributos({ resultado, anoReferencia, faseAtual }: Props
               <strong className="text-foreground">
                 Alíquota de {resultado.aliquotasPadrao.join(', ')} não informada.
               </strong>{' '}
-              O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então os
-              tributos antigos abaixo não refletem a alíquota real da operação.
+              O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então
+              os tributos antigos abaixo não refletem a alíquota real da operação.
             </p>
             <p>
               Informe as alíquotas do produto/serviço para apurar o valor correto antes de usar este
