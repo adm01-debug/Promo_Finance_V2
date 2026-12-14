@@ -28,6 +28,10 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { NovaSimulacaoElisaoDialog } from './NovaSimulacaoElisaoDialog';
+import { NovaTarefaElisaoDialog } from './NovaTarefaElisaoDialog';
+import { GerenciarTarefaElisaoDialog } from './GerenciarTarefaElisaoDialog';
+import { ValidarNotasDialog } from './ValidarNotasDialog';
+import { ElisaoDashboardCharts } from './ElisaoDashboardCharts';
 import { SimuladorTab } from './SimuladorTab';
 import type {
   ElisaoTabProps,
@@ -37,10 +41,15 @@ import type {
 } from './ElisaoFiscalTab.types';
 import { ElisaoStatCards } from './ElisaoStatCards';
 import { formatDate } from '@/lib/formatters';
+import { exportToPDF } from '@/lib/export-utils';
+import { COLUNAS_LAUDO, ROTULO_STATUS } from './ElisaoFiscalTab.columns';
 
 export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
   const [activeTab, setActiveTab] = useState('simulador');
   const [isSimModalOpen, setIsSimModalOpen] = useState(false);
+  const [isNovaTarefaOpen, setIsNovaTarefaOpen] = useState(false);
+  const [tarefaEmGestao, setTarefaEmGestao] = useState<TarefaElisao | null>(null);
+  const [ncmEmValidacao, setNcmEmValidacao] = useState<string | null>(null);
   // Queries
   const { data: simulacoes = [] } = useQuery({
     queryKey: ['elisao_simulacoes', empresaId],
@@ -150,7 +159,15 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                     evidências.
                   </CardDescription>
                 </div>
-                <Button variant="outline" size="sm" className="gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                  onClick={() =>
+                    exportToPDF(auditoriaLogs, COLUNAS_LAUDO, 'Laudo de Elegibilidade de Créditos')
+                  }
+                  disabled={auditoriaLogs.length === 0}
+                >
                   <FileDown className="h-4 w-4" /> Exportar Laudo (PDF)
                 </Button>
               </CardHeader>
@@ -210,12 +227,14 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                             <TableCell>
                               <Badge
                                 className={
-                                  log.status_validacao === 'elegivel'
+                                  log.status_aprovacao === 'aprovado'
                                     ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-amber-100 text-amber-800'
+                                    : log.status_aprovacao === 'rejeitado'
+                                      ? 'bg-rose-100 text-rose-800'
+                                      : 'bg-amber-100 text-amber-800'
                                 }
                               >
-                                {log.status_validacao}
+                                {ROTULO_STATUS[log.status_aprovacao ?? 'pendente'] ?? 'Pendente'}
                               </Badge>
                             </TableCell>
                           </TableRow>
@@ -249,7 +268,14 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                       <Badge variant="outline" className="text-[9px] font-mono">
                         NCM {op.ncm_relacionado}
                       </Badge>
-                      <Button variant="ghost" size="sm" className="h-6 text-[10px] gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-6 text-[10px] gap-1"
+                        onClick={() => setNcmEmValidacao(op.ncm_relacionado ?? null)}
+                        disabled={!op.ncm_relacionado}
+                        aria-label={`Validar notas do NCM ${op.ncm_relacionado ?? ''}`}
+                      >
                         Validar Notas <ChevronRight className="h-3 w-3" />
                       </Button>
                     </div>
@@ -269,7 +295,7 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                 Transforme oportunidades em tarefas reais com prazos e responsáveis.
               </p>
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setIsNovaTarefaOpen(true)}>
               <Plus className="h-4 w-4" /> Nova Tarefa
             </Button>
           </div>
@@ -336,6 +362,8 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                         variant="ghost"
                         size="sm"
                         className="h-7 text-xs px-2 group-hover:bg-primary/10"
+                        onClick={() => setTarefaEmGestao(task)}
+                        aria-label={`Gerenciar tarefa ${task.titulo ?? ''}`}
                       >
                         Gerenciar
                       </Button>
@@ -349,24 +377,7 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
 
         {/* Tab content: Dashboard */}
         <TabsContent value="dashboard" className="pt-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Distribuição de Carga por Regime</CardTitle>
-              </CardHeader>
-              <CardContent className="h-48 flex items-center justify-center text-muted-foreground italic">
-                [Gráfico de barras: Simples vs Presumido vs Real]
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Histórico de Gap Fiscal</CardTitle>
-              </CardHeader>
-              <CardContent className="h-48 flex items-center justify-center text-muted-foreground italic">
-                [Gráfico de linha: Evolução da economia mensal]
-              </CardContent>
-            </Card>
-          </div>
+          <ElisaoDashboardCharts simulacoes={simulacoes} />
         </TabsContent>
       </Tabs>
 
@@ -375,6 +386,29 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
         open={isSimModalOpen}
         onOpenChange={setIsSimModalOpen}
         empresaId={empresaId}
+      />
+
+      <NovaTarefaElisaoDialog
+        open={isNovaTarefaOpen}
+        onOpenChange={setIsNovaTarefaOpen}
+        empresaId={empresaId}
+      />
+
+      <GerenciarTarefaElisaoDialog
+        tarefa={tarefaEmGestao}
+        empresaId={empresaId}
+        onOpenChange={(aberto) => {
+          if (!aberto) setTarefaEmGestao(null);
+        }}
+      />
+
+      <ValidarNotasDialog
+        ncm={ncmEmValidacao}
+        empresaId={empresaId}
+        logs={auditoriaLogs}
+        onOpenChange={(aberto) => {
+          if (!aberto) setNcmEmValidacao(null);
+        }}
       />
     </div>
   );
