@@ -49,12 +49,32 @@ function log(level: LogLevel, event: string, ctx: Record<string, unknown> = {}) 
   loggers[LEVEL_FN[level]](event, { context: ctx });
 }
 
+// Corrida contra timeout: o supabase-js nao aceita AbortSignal nas queries, entao
+// uma consulta travada so morria no limite da Edge Function. `withRetry` aplica
+// este teto a cada tentativa.
+const TIMEOUT_QUERY_MS = 15_000;
+function comTimeout<T>(op: () => PromiseLike<T>, timeoutMs = TIMEOUT_QUERY_MS): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const id = setTimeout(() => reject(new Error(`Query excedeu ${timeoutMs}ms`)), timeoutMs);
+    Promise.resolve(op()).then(
+      (valor) => {
+        clearTimeout(id);
+        resolve(valor);
+      },
+      (erro) => {
+        clearTimeout(id);
+        reject(erro);
+      }
+    );
+  });
+}
+
 // ─── Retry com exponential backoff (3 tentativas: 500ms, 1s, 2s) ─────────────
 async function withRetry<T>(op: () => PromiseLike<T>, label: string, maxAttempts = 3): Promise<T> {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      return await op();
+      return await comTimeout(op);
     } catch (e) {
       lastErr = e;
       const delay = 250 * Math.pow(2, attempt); // 500, 1000, 2000
@@ -514,9 +534,7 @@ export interface LinhaAlerta {
 }
 
 export type DecisaoAlerta =
-  | { acao: 'ignorar' }
-  | { acao: 'escalar'; id: string }
-  | { acao: 'criar' };
+  { acao: 'ignorar' } | { acao: 'escalar'; id: string } | { acao: 'criar' };
 
 /**
  * Decide o que fazer com um alerta recem-gerado a partir das linhas recentes da

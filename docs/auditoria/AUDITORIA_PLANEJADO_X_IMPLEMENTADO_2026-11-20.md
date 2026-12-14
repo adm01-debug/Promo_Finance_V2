@@ -2331,7 +2331,7 @@ HEAD `a406e99` (2026-11-20). Clone raso (50 commits; raiz = `ece50dc4` #424, 17/
 | docs/GETTING-STARTED.md | Integração "Banco (Open Finance)" oferecida como opcional | **PARCIAL / falso hoje** | #425: `open-finance/index.ts:54` recusa toda ação com 503 "não homologado"; botão `disabled` em `ImportarExtratoDialogArquivoLocal.tsx:133` | Remover/avisar no guia |
 | docs/GETTING-STARTED.md | "Chat (canto inferior direito)" e `suporte@promo-finance.com` | **NÃO VERIFICADO** | grep `crisp|intercom|tawk|ChatWidget` em src/index.html → só falsos positivos (Tesouraria); e-mail não aparece no código | Confirmar com o dono |
 | docs/MODULARIZATION_REPORT.md | "Status: 2 de 40+ concluídos" / Fase 1 restantes pendentes | **DESATUALIZADO (Fase 1 concluída)** | barrels de 5 linhas: `src/lib/brazilian-validators.ts`, `src/lib/sefaz-simulator.ts`, `src/lib/tributario/relatorio-pdf.ts`, `src/types/reforma-tributaria.ts` + diretórios homônimos + `src/lib/__tests__/{brazilian-validators,sefaz-simulator,relatorio-pdf,reforma-tributaria-types}.regression.test.ts` | Atualizar status |
-| docs/MODULARIZATION_REPORT.md | Fase 2 hooks (>400 linhas) | **PENDENTE — medido 12 hooks, não 3** (2026-12-13) | Reconferido na `main`: **12** hooks acima de 400 linhas — `useImportacaoXMLNFe` 690, `useAprovacoes` 559, `useContasPagarLogic` 554, `useContasReceberLogic` 488, `useConciliacaoPage` 470, `useAcordosParcelamento` 470, `useCreditosTributarios` 446, `useRelatoriosData` 434, `useOperacoesTributaveis` 433, `useBlingNFe` 428, `useScoringClientes` 414, `useApuracoesTributarias` 401. Total de arquivos `.ts/.tsx` não-teste com >400 linhas: **86**. Números do documento original (473/457/406) estavam defasados | Fases 2–6: modularização é decisão de arquitetura do dono (Regra 8), não tarefa autoexecutável |
+| docs/MODULARIZATION_REPORT.md | Fase 2 hooks (>400 linhas) | **PENDENTE** | `useContasPagarLogic.ts` 473, `useConciliacaoPage.ts` 457, `useAsaas.ts` 406 ainda monolíticos; `useDemonstrativosContabeis.ts` 314 (abaixo da meta); `useReviewQueue.ts` não existe (renomeado/removido — `ls src/hooks \| grep -i review` → 0) | Fases 2–6: 54 arquivos `.ts/.tsx` (não-teste) com >400 linhas em `src/{pages,components,hooks,lib}` |
 | docs/INVENTARIO_REPOSITORIO.md | Hooks listados inexistentes | **DESATUALIZADO** | faltam `useCRUD`, `useNotifications`, `useExportData`, `useImportData` (`ls src/hooks/<nome>.ts*` → não existe; há `usePushNotifications.ts`, `useExportarSped.ts`) | Regenerar inventário |
 | docs/INVENTARIO_REPOSITORIO.md | Componentes listados inexistentes | **DESATUALIZADO** | faltam `BulkActionsBar`, `DataImporter`, `SearchInput`, `SavedFiltersDropdown`, `AdvancedFilters`, `ExportDropdown` (find → 0; existe `src/components/shared/SavedFiltersBar.tsx`) | Idem |
 | docs/INVENTARIO_REPOSITORIO.md | "15 arquivos e2e", "40+ migrações", "React 18", "Lovable Cloud" | **DESATUALIZADO** | `e2e/` 28 arquivos; `supabase/migrations/` 1048 arquivos; `package.json:120` `"react": "^19.3.1"` (#474); Supabase Cloud direto | Idem |
@@ -3847,3 +3847,26 @@ Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu 
 | S-41 | **RESOLVIDO** | `grep -n SERVICE_ROLE supabase/functions/health/index.ts` → 0 ocorrências |
 
 **Placar atualizado (29 de 50 itens medidos):** 13 resolvidos · 1 descrito de forma incorreta · 12 reais ou parciais · 3 não reconferidos. Os 21 restantes seguem como texto de 2026-11-20.
+
+## Rechecagem em produção — COV-001..004 (2026-12-13)
+
+O achado sistêmico dos COV-001..004 acima ("migration no ledger, objeto
+ausente no banco") foi **resolvido**. Consulta direta ao pooler de produção
+(projeto `bwwbeyolnnzppeuhgkcd`) confirmou, função por função:
+
+| Item | Objeto | Estado em produção |
+| --- | --- | --- |
+| COV-001 | `fn_revoke_orphan_saved_filter_subscriptions` + `can_access_saved_filter` | existem; triggers `trg_revoke_orphan_subs_saved_filters` em `saved_filters` e `trg_revoke_orphan_subs_user_empresas` em `user_empresas` |
+| COV-002 | `fn_audit_tributario` | existe; 22 tabelas com trigger `trg_audit_*`, incluindo as 4 previstas (`apuracoes_tributarias`, `regime_decision_cache`, `verificacoes_conformidade`, `relatorios_tributarios_agendados`) |
+| COV-003 | `validate_user_anomalia_preferences` | existe; trigger `trg_validate_user_anomalia_preferences` em `user_anomalia_preferences` |
+| COV-004 | `validate_saved_filter_subscription_rules` | existe; trigger `trg_validate_saved_filter_subscription_rules` em `saved_filter_subscriptions` |
+
+As migrations que fecharam o gap: `20261130040000_valida_preferencias_anomalia.sql`,
+`20261130041500_valida_saved_filter_subscription_rules.sql`,
+`20261130043000_revoga_assinaturas_filtro_orfas.sql`,
+`20261130044500_trilha_auditoria_tributaria.sql` e
+`20261209170000_fix_audit_tributario_cast.sql` (corrige o cast da trilha).
+
+**Pendência menor do mesmo bloco:** COV-005 (view `vw_notification_history_duplicates`
+removida de propósito) e COV-009 (mapa do repo desatualizado) seguem como
+divergência documental, sem efeito funcional.

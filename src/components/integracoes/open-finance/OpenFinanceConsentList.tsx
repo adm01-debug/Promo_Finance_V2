@@ -102,11 +102,23 @@ export function OpenFinanceConsentList({
             <div className="flex items-center gap-2">
               {consent.status === 'authorized' && (
                 <>
-                  <Button variant="outline" size="sm" className="gap-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1"
+                    disabled
+                    title="Requer provedor de Open Finance homologado"
+                  >
                     <Wallet className="h-4 w-4" />
                     Saldos
                   </Button>
-                  <Button variant="outline" size="sm" className="gap-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1"
+                    disabled
+                    title="Requer provedor de Open Finance homologado"
+                  >
                     <ArrowRightLeft className="h-4 w-4" />
                     Extrato
                   </Button>
