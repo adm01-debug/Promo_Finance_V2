@@ -1,5 +1,25 @@
 # Validação Exaustiva — Síntese Consolidada
 
+> **Reconferência de 2026-12-13 (`main` `7032b3046` + banco de produção `bwwbeyolnnzppeuhgkcd`):**
+> este documento é de 07/11 e **todos** os itens que ele marcava como `CONFIRMADO E PENDENTE`
+> foram resolvidos depois. Medições, não leitura de documento:
+>
+> | Item de 07/11 | Estado em 13/12 | Evidência medida |
+> | --- | --- | --- |
+> | #240 função `monitor-health` não deployada | **RESOLVIDO** | `supabase/functions/monitor-health/index.ts` + `index.test.ts` no repo |
+> | #240 migration `monitor_health_cron` não aplicada | **RESOLVIDO** | cron `monitor-health-check` ativo em prod; 47 jobs no total (não 31) |
+> | #240 segredo `monitor_health_cron` ausente | **RESOLVIDO** | presente em `integration_secrets` (coluna `nome`) |
+> | #235 steps 15/16 (FK indexes) | **RESOLVIDO** | 312 FKs de coluna única, **311 com índice**; a única sem (`notas_fiscais_ocr.conta_pagar_id`) tem 3 linhas e 64 kB |
+> | #235 migrations 20300/20400 não rastreadas | **RESOLVIDO** | `20261101120300_fk_indexes_contas.sql` e `20261101120400_fk_indexes_outras.sql` versionados |
+> | #243 arquivo `20261101140000` com typos | **RESOLVIDO** | arquivo presente, sem `IF EXISTpublic`/`psblic.`; o DROP agressivo de 406 índices foi compensado por `20261117225000_indices_recuperados_da_445.sql` (44 índices recriados) |
+> | #234 QoS `*/30` | **SUPERADO** | a régua roda por cron próprio; o total de jobs virou 47, não 31 |
+> | `admin_global` no guard `asaas-proxy` e `SECURITY_RULES.md` | **RESOLVIDO** | `grep` nos dois arquivos: **0 ocorrências**; `fn_transferencia_movimentacao` cita `admin_global` só em comentário e checa `has_role(auth.uid(), 'admin')`; a menção em `20261101120500` está dentro de bloco `/* */` |
+> | 4 configs Sentry pendentes | **RESOLVIDO** | `sentry.ts:3-5` documenta `SENTRY_DSN`/`EDGE_SENTRY_DSN`; `vite.config.ts:48,65,72-73` gateia source maps por `SENTRY_AUTH_TOKEN`+`SENTRY_ORG`+`SENTRY_PROJECT` |
+>
+> **Nenhum item deste documento continua pendente.** O texto abaixo fica como registro histórico
+> da validação de 07/11 — não é backlog.
+
+
 > Consolidator: sessão de consolidação da validação exaustiva.
 > Data: 2026-11-07 (deploy produção sha `c3efb8d9`).
 > Fontes: 4 relatórios de validação (crons, DDL/migrations, Sentry, frontend) cruzados com `analise-prs/auditorias-anteriores.md`.
