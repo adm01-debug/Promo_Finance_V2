@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "913b9e4b49faa52d7c76001522439662eb3c9825",
+  "commit": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
   "branch": "main",
-  "data_commit": "2026-12-13T22:39:10Z",
+  "data_commit": "2026-12-13T23:59:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2aec09d",
+    "data": "2026-12-13",
+    "assunto": "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)"
+   },
    {
     "sha": "913b9e4",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "9ce9b96",
     "data": "2026-12-12",
     "assunto": "fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)"
-   },
-   {
-    "sha": "814c378",
-    "data": "2026-12-12",
-    "assunto": "feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)"
    }
   ],
-  "arquivos_mudados_7d": 1176,
+  "arquivos_mudados_7d": 1178,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 125
+    "mudancas": 126
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Integracoes.tsx",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5126,
-  "arquivos_codigo": 3315,
-  "linhas_codigo": 572617,
+  "arquivos_total": 5127,
+  "arquivos_codigo": 3316,
+  "linhas_codigo": 572768,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1244,
   "cron_jobs": 40,
-  "testes": 956,
+  "testes": 957,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 253
@@ -731,8 +731,8 @@
    "linhas": 22341
   },
   "src/lib": {
-   "arquivos": 592,
-   "linhas": 82791
+   "arquivos": 593,
+   "linhas": 82852
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 398,
-   "linhas": 75786
+   "linhas": 75876
   },
   "supabase/tests": {
    "arquivos": 2,

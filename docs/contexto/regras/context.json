@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "913b9e4b49faa52d7c76001522439662eb3c9825",
+  "sha": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 23:41 UTC",
-  "files_total": 5160,
-  "code_files": 4653,
-  "code_lines": 664274
+  "generated_at": "2026-12-14 01:01 UTC",
+  "files_total": 5161,
+  "code_files": 4654,
+  "code_lines": 664426
  },
  "version": "1.3.2",
- "facts_hash": "6f956803fbf0939a",
+ "facts_hash": "029a76833ed4cbe3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1719,
+   ".ts": 1720,
    ".tsx": 1451,
    ".sql": 1337,
    ".mjs": 84,
@@ -75996,7 +75996,10 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "edge_function_logs",
-     "historico_cobranca_whatsapp"
+     "historico_cobranca_whatsapp",
+     "integration_secrets",
+     "user_empresas",
+     "user_roles"
     ],
     "env": [
      "OPENAI_API_KEY",
@@ -82209,8 +82212,8 @@
   },
   {
    "module": "src/lib",
-   "files": 592,
-   "lines": 83383,
+   "files": 593,
+   "lines": 83445,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82803,7 +82806,7 @@
   {
    "module": "supabase/functions",
    "files": 398,
-   "lines": 76184,
+   "lines": 76274,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -102530,6 +102533,10 @@
     "text": "* O schema continua em `_shared/validation.ts` porque a matriz de contrato"
    },
    {
+    "file": "supabase/functions/calcular-health-score-operacional/index.ts",
+    "text": "e aplicar limite por IP bloquearia o próprio agendador."
+   },
+   {
     "file": "supabase/functions/categorizar-despesa/index.ts",
     "text": "Rate limit: 30 req/min por IP (endpoint de IA com custo)"
    },
@@ -102976,6 +102983,10 @@
    {
     "file": "supabase/functions/processar-fila-cobrancas/index.ts",
     "text": "A RPC apenas reserva (FOR UPDATE SKIP LOCKED); sem mudança de status,"
+   },
+   {
+    "file": "supabase/functions/processar-nf-ocr/index.ts",
+    "text": "STEP 36: OCR de nota é chamada de visão (cara) — limite apertado."
    },
    {
     "file": "supabase/functions/processar-nf-ocr/index.ts",
@@ -158960,6 +158971,14 @@
    {
     "file": "src/lib/__tests__/queryClient.retry.test.ts",
     "name": "repete erro de rede/servidor até 3 vezes"
+   },
+   {
+    "file": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    "name": "rate limit nas edges que chamam IA"
+   },
+   {
+    "file": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    "name": "detecta as edges de IA (proteção contra regex silenciosamente quebrada)"
    },
    {
     "file": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
@@ -270949,6 +270968,20 @@
     "repete erro de rede/servidor até 3 vezes"
    ]
   },
+  "src/lib/__tests__/rate-limit-ia.contract.test.ts": {
+   "path": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "rule_comments": [
+    "* Contrato do rate limit nas edges que chamam IA externa.",
+    "gerar-acoes-recomendadas) não tinham limite nenhum, e whatsapp-ai-analyzer",
+    "nasce reprovada até declarar uma das duas saídas legítimas, (a) rate limit,"
+   ],
+   "tests": [
+    "rate limit nas edges que chamam IA",
+    "detecta as edges de IA (proteção contra regex silenciosamente quebrada)"
+   ]
+  },
   "src/lib/__tests__/reforma-tributaria-calculator.test.ts": {
    "path": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
    "lines": 276,
@@ -296565,7 +296598,7 @@
   },
   "supabase/functions/calcular-health-score-operacional/index.ts": {
    "path": "supabase/functions/calcular-health-score-operacional/index.ts",
-   "lines": 319,
+   "lines": 334,
    "tables": [
     {
      "table": "apuracoes_tributarias",
@@ -296688,6 +296721,9 @@
      "value": "aberta",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "e aplicar limite por IP bloquearia o próprio agendador."
    ],
    "calc_fns": [
     {
@@ -298133,7 +298169,7 @@
   },
   "supabase/functions/decidir-regime/index.ts": {
    "path": "supabase/functions/decidir-regime/index.ts",
-   "lines": 379,
+   "lines": 391,
    "tables": [
     {
      "table": "empresas",
@@ -300148,7 +300184,7 @@
   },
   "supabase/functions/gerar-acoes-recomendadas/index.ts": {
    "path": "supabase/functions/gerar-acoes-recomendadas/index.ts",
-   "lines": 238,
+   "lines": 252,
    "tables": [
     {
      "table": "empresas",
@@ -301083,7 +301119,7 @@
   },
   "supabase/functions/gerar-resumo-executivo-semanal/index.ts": {
    "path": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-   "lines": 301,
+   "lines": 315,
    "tables": [
     {
      "table": "contas_receber",
@@ -303364,7 +303400,7 @@
   },
   "supabase/functions/processar-nf-ocr/index.ts": {
    "path": "supabase/functions/processar-nf-ocr/index.ts",
-   "lines": 195,
+   "lines": 207,
    "tables": [
     {
      "table": "notas_fiscais_ocr",
@@ -303524,6 +303560,7 @@
     }
    ],
    "rule_comments": [
+    "STEP 36: OCR de nota é chamada de visão (cara) — limite apertado.",
     "o limite da plataforma — o registro fica preso em 'processando'."
    ],
    "uses_service_role": true
@@ -307360,7 +307397,7 @@
   },
   "supabase/functions/whatsapp-ai-analyzer/index.ts": {
    "path": "supabase/functions/whatsapp-ai-analyzer/index.ts",
-   "lines": 91,
+   "lines": 114,
    "tables": [
     {
      "table": "historico_cobranca_whatsapp",
@@ -313933,10 +313970,26 @@
   }
  },
  "git": {
-  "sha": "913b9e4b49faa52d7c76001522439662eb3c9825",
+  "sha": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2aec09d",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)",
+    "files": [
+     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+     "src/lib/arquitetura/grafo-observado.json",
+     "supabase/functions/calcular-health-score-operacional/index.ts",
+     "supabase/functions/decidir-regime/index.ts",
+     "supabase/functions/gerar-acoes-recomendadas/index.ts",
+     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+     "supabase/functions/processar-nf-ocr/index.ts",
+     "supabase/functions/whatsapp-ai-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "913b9e4",
     "date": "2026-12-13",
@@ -314264,15 +314317,6 @@
      "scripts/integrity/baseline/expected-crons.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "492a1b8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): cron de seeds fiscais passa a chamar a recarga de verdade (#936)",
-    "files": [
-     "supabase/migrations/20261218100000_cron_recarregar_seeds_fiscais_real.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -314309,6 +314353,38 @@
     2
    ],
    [
+    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    1
+   ],
+   [
+    "src/lib/arquitetura/grafo-observado.json",
+    1
+   ],
+   [
+    "supabase/functions/calcular-health-score-operacional/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/decidir-regime/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-nf-ocr/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-ai-analyzer/index.ts",
+    1
+   ],
+   [
     "docs/CSP_REVISAO.md",
     1
    ],
@@ -314322,38 +314398,6 @@
    ],
    [
     "docs/SECURITY.md",
-    1
-   ],
-   [
-    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-    1
-   ],
-   [
-    "docs/migracao/PLANO-CORRECAO-60-ETAPAS.md",
-    1
-   ],
-   [
-    "src/components/ui/info-tooltip.tsx",
-    1
-   ],
-   [
-    "src/components/ui/table.tsx",
-    1
-   ],
-   [
-    "src/components/relatorios/RelatoriosModelos.tsx",
-    1
-   ],
-   [
-    "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Relatorios.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDadosAlertasPreditivos.test.ts",
     1
    ]
   ]

@@ -745,7 +745,7 @@
    "nome": "calcular-health-score-operacional",
    "entrada": "supabase/functions/calcular-health-score-operacional/index.ts",
    "arquivos": 1,
-   "linhas": 318,
+   "linhas": 333,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -782,6 +782,7 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "validation.ts"
    ],
@@ -1469,7 +1470,7 @@
    "nome": "decidir-regime",
    "entrada": "supabase/functions/decidir-regime/index.ts",
    "arquivos": 1,
-   "linhas": 378,
+   "linhas": 390,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1499,6 +1500,7 @@
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "tributario-logic.ts",
     "validation.ts"
@@ -2256,7 +2258,7 @@
    "nome": "gerar-acoes-recomendadas",
    "entrada": "supabase/functions/gerar-acoes-recomendadas/index.ts",
    "arquivos": 1,
-   "linhas": 237,
+   "linhas": 251,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2291,6 +2293,7 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
+    "rate-limit.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [
@@ -2638,7 +2641,7 @@
    "nome": "gerar-resumo-executivo-semanal",
    "entrada": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
    "arquivos": 1,
-   "linhas": 300,
+   "linhas": 314,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2673,6 +2676,7 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
+    "rate-limit.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [
@@ -3697,7 +3701,7 @@
    "nome": "processar-nf-ocr",
    "entrada": "supabase/functions/processar-nf-ocr/index.ts",
    "arquivos": 2,
-   "linhas": 223,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3722,6 +3726,7 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "validation.ts"
    ],
@@ -5140,7 +5145,7 @@
    "nome": "whatsapp-ai-analyzer",
    "entrada": "supabase/functions/whatsapp-ai-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 90,
+   "linhas": 113,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5160,10 +5165,12 @@
     "api.openai.com"
    ],
    "usa_shared": [
+    "auth-guard.ts",
     "contract-validator.ts",
     "cors.ts",
     "edge-observability.ts",
-    "http-errors.ts"
+    "http-errors.ts",
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

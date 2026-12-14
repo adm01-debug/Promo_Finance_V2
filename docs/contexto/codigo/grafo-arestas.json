@@ -13236,6 +13236,7 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -13410,6 +13411,7 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/tributario-logic.ts",
    "supabase/functions/_shared/validation.ts"
@@ -13583,6 +13585,7 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/gerar-alertas-dispatcher/index.ts": [
@@ -13660,6 +13663,7 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/gerar-resumo-financeiro-diario/index.ts": [
@@ -13916,6 +13920,7 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/processar-nf-ocr/payload.ts"
@@ -14293,10 +14298,12 @@
    "supabase/functions/_shared/webhook-auth.ts"
   ],
   "supabase/functions/whatsapp-ai-analyzer/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/http-errors.ts"
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/whatsapp-ia-proativo/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

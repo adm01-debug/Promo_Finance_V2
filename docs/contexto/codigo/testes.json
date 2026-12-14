@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 956,
+ "total": 957,
  "por_tipo": {
-  "contrato": 14,
+  "contrato": 15,
   "e2e": 39,
   "pytest": 31,
   "unit": 855
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 645
+   "arquivos": 646
   },
   {
    "padrao": "outro",
@@ -4852,6 +4852,13 @@
     "src/lib/queryClient.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 61,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
