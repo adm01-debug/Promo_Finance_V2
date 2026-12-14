@@ -110,7 +110,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['external-data', 'none', 'jwt', false],
   ['gerar-acoes-recomendadas', 'json', 'jwt', true],
   ['gerar-alertas', 'json', 'secret', false],
-  ['gerar-alertas-dispatcher', 'text', 'jwt', false],
+  ['gerar-alertas-dispatcher', 'text', 'secret', false], // exigirChamadaInterna: cron/serviço
   ['gerar-alertas-tributarios', 'none', 'secret', false],
   ['gerar-dre-tributaria', 'json', 'jwt', false],
   ['gerar-heatmap-tributario', 'json', 'jwt', false],
