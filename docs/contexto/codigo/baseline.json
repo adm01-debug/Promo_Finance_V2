@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7032b304685ca93db92a3f9b66ce9ab1508bca44",
+  "commit": "913b9e4b49faa52d7c76001522439662eb3c9825",
   "branch": "main",
-  "data_commit": "2026-12-13T20:33:27Z",
+  "data_commit": "2026-12-13T22:39:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "913b9e4",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#101"
+   },
+   {
+    "sha": "5d5c637",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#994)"
+   },
    {
     "sha": "7032b30",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "814c378",
     "data": "2026-12-12",
     "assunto": "feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)"
-   },
-   {
-    "sha": "022584e",
-    "data": "2026-12-12",
-    "assunto": "ci: catraca de warning no lint, suite Vitest uma vez so e linter sem master/develop (#968)"
-   },
-   {
-    "sha": "f988ec0",
-    "data": "2026-12-12",
-    "assunto": "ci(deno): integration-tests deixa de rodar com --no-check (#949)"
    }
   ],
-  "arquivos_mudados_7d": 1178,
+  "arquivos_mudados_7d": 1176,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 143
+    "mudancas": 145
    },
    {
     "pasta": "src/components/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -278,6 +278,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/ci/kpi.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 6
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/pages/Integracoes.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/styles/high-contrast.css",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
    }
   ],
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5126,
   "arquivos_codigo": 3315,
-  "linhas_codigo": 572604,
+  "linhas_codigo": 572617,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1242,
-   "linhas": 204287
+   "linhas": 204300
   },
   "src/config": {
    "arquivos": 3,

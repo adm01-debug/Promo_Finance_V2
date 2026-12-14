@@ -1048,7 +1048,7 @@
   {
    "arquivo": "docs/CSP_REVISAO.md",
    "titulo": "Revisão CSP — Content Security Policy",
-   "linhas": 46
+   "linhas": 86
   },
   {
    "arquivo": "docs/DATA_MIGRATION.md",
@@ -1133,7 +1133,7 @@
   {
    "arquivo": "docs/MIGRATION_CHECKLIST.md",
    "titulo": "Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase",
-   "linhas": 199
+   "linhas": 201
   },
   {
    "arquivo": "docs/MODULARIZATION_REPORT.md",
@@ -1158,7 +1158,7 @@
   {
    "arquivo": "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
    "titulo": "Auditoria funcional e financeira — plano de melhorias em 100 etapas",
-   "linhas": 160
+   "linhas": 172
   },
   {
    "arquivo": "docs/PLANO_EXCELENCIA_10_10.md",
@@ -1238,7 +1238,7 @@
   {
    "arquivo": "docs/SECURITY.md",
    "titulo": "Segurança",
-   "linhas": 57
+   "linhas": 74
   },
   {
    "arquivo": "docs/SECURITY_DEFINER_ATTESTATION.md",

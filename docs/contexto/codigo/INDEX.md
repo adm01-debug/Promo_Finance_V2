@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7032b304685ca93db92a3f9b66ce9ab1508bca44` (2026-12-13T20:33:27Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `913b9e4b49faa52d7c76001522439662eb3c9825` (2026-12-13T22:39:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5126 |
 | arquivos_codigo | 3315 |
-| linhas_codigo | 572604 |
+| linhas_codigo | 572617 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -500,7 +500,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (25)
-- scripts/integrity/baseline/schema-counts.json (23)
+- scripts/integrity/baseline/schema-counts.json (22)
 - scripts/integrity/baseline/expected-policies.json (14)
 - bun.lock (12)
 - env.manifest.json (12)
@@ -626,7 +626,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_UX_NAVEGACAO.md` — Auditoria de UX e Navegabilidade — Promo_Finance_V2 (794 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Finance_V2 (177 linhas)
 - `docs/COMPONENTS.md` — Documentação dos Componentes UI Aprimorados (456 linhas)
-- `docs/CSP_REVISAO.md` — Revisão CSP — Content Security Policy (46 linhas)
+- `docs/CSP_REVISAO.md` — Revisão CSP — Content Security Policy (86 linhas)
 - `docs/DATA_MIGRATION.md` — Runbook — Migração de Dados PROD → STAGING (170 linhas)
 - `docs/DB_HEALTH.md` — DB_HEALTH — Painel de Saúde do Banco (316 linhas)
 - `docs/DEPLOYMENT.md` — Deployment Guide (60 linhas)
@@ -643,12 +643,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/INVENTARIO_REPOSITORIO.md` — 📋 INVENTÁRIO COMPLETO DO PROJETO FINANCEIRO (181 linhas)
 - `docs/MATRIZ_PAPEIS.md` — Matriz papel × rota × acesso a dados (104 linhas)
 - `docs/MIGRATIONS_ADR.md` — ADR — Migrations Consolidadas (356 migrations) (79 linhas)
-- `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (199 linhas)
+- `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (201 linhas)
 - `docs/MODULARIZATION_REPORT.md` — Relatório de Modularização (>400 linhas) (41 linhas)
 - `docs/N8N_WORKFLOWS.md` — Integração n8n — Triagem, Tarefas e Roteamento por Score (59 linhas)
 - `docs/ORFAOS_TRIAGEM.md` — Órfãos triados — Promo Finance V2 (2026-12-13) (93 linhas)
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (279 linhas)
-- `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
+- `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (172 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
 - `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1410 linhas)
 - `docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md` — Plano de Melhorias e Correções — 50 Etapas (741 linhas)
@@ -664,7 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RLS_MATRIZ_NEGATIVA.md` — Matriz RLS negativa — o que o banco DEVE negar (137 linhas)
 - `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (234 linhas)
 - `docs/SCENARIOS.md` — Scenario Harness (102 linhas)
-- `docs/SECURITY.md` — Segurança (57 linhas)
+- `docs/SECURITY.md` — Segurança (74 linhas)
 - `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (257 linhas)
 - `docs/STAGING_MIGRATION.md` — Runbook — Migração para Staging (137 linhas)
 - `docs/TESTING.md` — Guia de Testes (67 linhas)
@@ -677,6 +677,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `913b9e4` docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#101
+- 2026-12-13 `5d5c637` chore(docs): estado real do CI e das edge functions [auto] (#994)
 - 2026-12-13 `7032b30` fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)
 - 2026-12-13 `292dbe8` fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)
 - 2026-12-13 `82b0df2` docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)
@@ -690,8 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `ab2d323` chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)
 - 2026-12-13 `27e2f2e` docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)
 - 2026-12-13 `ce68197` fix(reforma-tributaria): botão "Exportar operações" passa a gerar o CSV (#989)
-- 2026-12-13 `53929c2` feat(planos-acao): botões de criar e excluir plano passam a funcionar (#988)
-- 2026-12-13 `ba5623c` fix(edge): listagem de clientes/fornecedores para de estourar timeout (count planned) (#987)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

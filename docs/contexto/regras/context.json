@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7032b304685ca93db92a3f9b66ce9ab1508bca44",
+  "sha": "913b9e4b49faa52d7c76001522439662eb3c9825",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-13 20:55 UTC",
+  "generated_at": "2026-12-13 23:41 UTC",
   "files_total": 5160,
   "code_files": 4653,
-  "code_lines": 664261
+  "code_lines": 664274
  },
  "version": "1.3.2",
- "facts_hash": "572e562f523723eb",
+ "facts_hash": "6f956803fbf0939a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81531,7 +81531,7 @@
   {
    "module": "src/components",
    "files": 1242,
-   "lines": 205529,
+   "lines": 205542,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -236123,7 +236123,7 @@
   },
   "src/components/contas-pagar/ContaPagarFormFields.tsx": {
    "path": "src/components/contas-pagar/ContaPagarFormFields.tsx",
-   "lines": 396,
+   "lines": 398,
    "exports": [
     "function ContaPagarFormFields"
    ],
@@ -247388,7 +247388,7 @@
   },
   "src/components/ui/info-tooltip.tsx": {
    "path": "src/components/ui/info-tooltip.tsx",
-   "lines": 233,
+   "lines": 240,
    "exports": [
     "function InfoTooltip",
     "function FieldLabel",
@@ -247842,7 +247842,7 @@
   },
   "src/components/ui/table.tsx": {
    "path": "src/components/ui/table.tsx",
-   "lines": 112
+   "lines": 116
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
@@ -313933,10 +313933,37 @@
   }
  },
  "git": {
-  "sha": "7032b304685ca93db92a3f9b66ce9ab1508bca44",
+  "sha": "913b9e4b49faa52d7c76001522439662eb3c9825",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "913b9e4",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#1017)",
+    "files": [
+     "docs/CSP_REVISAO.md",
+     "docs/MIGRATION_CHECKLIST.md",
+     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+     "docs/SECURITY.md",
+     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+     "docs/migracao/PLANO-CORRECAO-60-ETAPAS.md",
+     "src/components/contas-pagar/ContaPagarFormFields.tsx",
+     "src/components/ui/info-tooltip.tsx",
+     "src/components/ui/table.tsx"
+    ]
+   },
+   {
+    "sha": "5d5c637",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): estado real do CI e das edge functions [auto] (#994)",
+    "files": [
+     "docs/ci/README.md",
+     "docs/ci/kpi.json"
+    ]
+   },
    {
     "sha": "7032b30",
     "date": "2026-12-13",
@@ -314246,31 +314273,21 @@
     "files": [
      "supabase/migrations/20261218100000_cron_recarregar_seeds_fiscais_real.sql"
     ]
-   },
-   {
-    "sha": "5b5b729",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): janela de vencimento passa a respeitar a preferencia do usuario (#917)",
-    "files": [
-     "src/hooks/usePreferenciasSistema.ts",
-     "supabase/migrations/20261217130000_alerta_vencimento_respeita_preferencia.sql"
-    ]
-   },
-   {
-    "sha": "0e312e1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(slo): agenda o snapshot diario de SLO que o painel prometia as 23:55 (#922)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "supabase/config.toml",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/migrations/20261216100000_cron_slo_metrics_diario.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/contas-pagar/ContaPagarFormFields.tsx",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
+    "docs/ci/kpi.json",
+    2
+   ],
    [
     "docs/FUNCIONALIDADES_SEM_UI.md",
     2
@@ -314292,8 +314309,36 @@
     2
    ],
    [
-    "scripts/integrity/baseline/expected-crons.json",
-    2
+    "docs/CSP_REVISAO.md",
+    1
+   ],
+   [
+    "docs/MIGRATION_CHECKLIST.md",
+    1
+   ],
+   [
+    "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+    1
+   ],
+   [
+    "docs/SECURITY.md",
+    1
+   ],
+   [
+    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+    1
+   ],
+   [
+    "docs/migracao/PLANO-CORRECAO-60-ETAPAS.md",
+    1
+   ],
+   [
+    "src/components/ui/info-tooltip.tsx",
+    1
+   ],
+   [
+    "src/components/ui/table.tsx",
+    1
    ],
    [
     "src/components/relatorios/RelatoriosModelos.tsx",
@@ -314309,46 +314354,6 @@
    ],
    [
     "src/hooks/__tests__/useDadosAlertasPreditivos.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useDadosAlertasPreditivos.ts",
-    1
-   ],
-   [
-    "src/pages/InteligenciaOperacional.tsx",
-    1
-   ],
-   [
-    "docs/ARCHITECTURE.md",
-    1
-   ],
-   [
-    "docs/DEPLOYMENT.md",
-    1
-   ],
-   [
-    "docs/EDGE_FUNCTIONS_CATALOG.md",
-    1
-   ],
-   [
-    "docs/auditoria/AUDITORIA_20_DIMENSOES_RECONFERIDA_2026-12-13.md",
-    1
-   ],
-   [
-    "docs/auditoria/AUDITORIA_RECONFERIDA_2026-12-13.md",
-    1
-   ],
-   [
-    "docs/DB_HEALTH.md",
-    1
-   ],
-   [
-    "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-    1
-   ],
-   [
-    "docs/ORFAOS_TRIAGEM.md",
     1
    ]
   ]

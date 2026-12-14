@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#1017)",
+   "chore(docs): estado real do CI e das edge functions [auto] (#994)",
    "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)",
    "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)",
-   "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)",
-   "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)",
-   "chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)"
+   "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

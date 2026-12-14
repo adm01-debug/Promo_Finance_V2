@@ -6236,7 +6236,7 @@
     "ContaPagarFormFields"
    ],
    "export_default": null,
-   "linhas": 395,
+   "linhas": 397,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useRbt12PorEmpresa"
@@ -13129,7 +13129,7 @@
     "QuickHelpCard"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 239,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -13688,7 +13688,7 @@
     "TableRow"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 115,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
