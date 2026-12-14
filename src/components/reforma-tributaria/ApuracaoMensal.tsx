@@ -43,8 +43,11 @@ import {
 import { useApuracoesTributarias, ApuracaoTributaria } from '@/hooks/useApuracoesTributarias';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV } from '@/lib/export-utils';
+import { COLUNAS_APURACAO } from './ApuracaoMensal.columns';
 import { ApuracaoDetalheCard } from './apuracao/ApuracaoDetalheCard';
 import { meses } from './ApuracaoMensal.helpers';
+
 import { ApuracaoMensalKPICards } from './ApuracaoMensalKPICards';
 
 interface ApuracaoMensalProps {
@@ -351,7 +354,15 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                             <Send className="h-3 w-3" />
                           </Button>
                         )}
-                        <Button size="sm" variant="ghost">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-label={`Baixar apuração de ${meses[ap.mes - 1]}/${ap.ano}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            exportToCSV([ap], COLUNAS_APURACAO, `apuracao-${ap.ano}-${ap.mes}`);
+                          }}
+                        >
                           <Download className="h-3 w-3" />
                         </Button>
                       </div>
