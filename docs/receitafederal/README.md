@@ -59,7 +59,7 @@ declarava) e contra o banco de produção.
 | 6 | alíquota-base de IS fabricada | corrigido | `types/reforma-tributaria/imposto-seletivo.ts:5` — sem `aliquotaBase`/`aliquotaMaxima` até a regulamentação |
 | 7 | regimes especiais sem lastro legal | corrigido | `regimes.ts` — `fundamentoLegal: 'Art. 446 a 460 LC 214/2025'`, `origem: 'lei'`, imobiliário com redução 50%, ZFM 100/100 até 2073 |
 | 8 | crédito reduzido pelo regime do comprador | corrigido | `creditos.ts` (etapa 27) — crédito pelas alíquotas do ano da **aquisição**; regime especial reduz a saída do fornecedor, não o crédito do tomador |
-| 9 | alíquotas antigas (ICMS/ISS/PIS/COFINS) fixas | **parcial** | `calcular-tributos.ts:87-90` passaram a ser *defaults* sobrescrevíveis pelo chamador (`?? 18`, `?? 5`, `?? 1.65`, `?? 7.6`), mas a queda no default continua **silenciosa** — falta sinalizar no resultado que a alíquota não foi informada |
+| 9 | alíquotas antigas (ICMS/ISS/PIS/COFINS) fixas | **parcial** | `calcular-tributos.ts:87-90` passaram a ser *defaults* sobrescrevíveis (`?? 18`, `?? 5`, `?? 1.65`, `?? 7.6`). A queda no default **deixou de ser silenciosa** em 2026-12-14: o resultado agora expõe `aliquotasPadrao` e o `detalhamento` avisa, com banner no topo de `ResultadoTributos` (PR #1049). Resta o outro lado: `CalculadoraTributos.tsx:66-79` não oferece campo para informar as alíquotas, então 100% dos cálculos da tela continuam usando o padrão — agora avisado, não escondido |
 
 ### DANFSE — descopado com prova, não é backlog executável
 
