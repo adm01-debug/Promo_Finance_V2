@@ -2030,7 +2030,7 @@
   {
    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
    "tipo": "unit",
-   "linhas": 321,
+   "linhas": 309,
    "testa": [
     "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "src/components/layout/sidebar/mobileBottomNavItems.ts",

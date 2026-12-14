@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
+  "sha": "0ce6c919b670b28e8ffd64af9b9897de112bc75f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 01:01 UTC",
+  "generated_at": "2026-12-14 04:24 UTC",
   "files_total": 5161,
   "code_files": 4654,
   "code_lines": 664426
@@ -241138,7 +241138,7 @@
   },
   "src/components/layout/sidebar/SidebarNavGroups.test.tsx": {
    "path": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-   "lines": 322,
+   "lines": 310,
    "is_test": true,
    "navigates": [
     "/pagamentos-recorrentes",
@@ -241203,7 +241203,7 @@
   },
   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts": {
    "path": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "lines": 142,
+   "lines": 154,
    "exports": [
     "const fiscalNavGroup"
    ]
@@ -313970,10 +313970,39 @@
   }
  },
  "git": {
-  "sha": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
+  "sha": "0ce6c919b670b28e8ffd64af9b9897de112bc75f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0ce6c91",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)",
+    "files": [
+     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
+     "src/components/layout/sidebar/sidebarFiscalNavGroup.ts"
+    ]
+   },
+   {
+    "sha": "786aad6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)",
+    "files": [
+     "docs/ARCHITECTURE_GRAPH.md",
+     "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
+     "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
+     "docs/archive/PLANO_CORRECAO_MELHORIAS_50_ETAPAS.md",
+     "docs/archive/analise-prs/validacao-exaustiva.md",
+     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+     "docs/auditoria/INVENTARIO_TRABALHO_INACABADO_2026-11-17.md",
+     "docs/execucao-cline/baseline-lote-a.md",
+     "docs/prod-readiness.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/07-DRIFT-PRODUCAO.md"
+    ]
+   },
    {
     "sha": "2aec09d",
     "date": "2026-12-13",
@@ -314298,28 +314327,13 @@
     "files": [
      ".github/workflows/deno-tests.yml"
     ]
-   },
-   {
-    "sha": "305d797",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): alinha payload de pagamento.efetuado ao contrato v1 (#955)",
-    "files": [
-     "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-    ]
-   },
-   {
-    "sha": "1480bbd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(integrity): baseline alinhado ao banco apos o lote de migrations (#967)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
+    2
+   ],
    [
     "src/components/contas-pagar/ContaPagarFormFields.tsx",
     2
@@ -314349,55 +314363,51 @@
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
-    2
-   ],
-   [
-    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
     1
    ],
    [
-    "src/lib/arquitetura/grafo-observado.json",
+    "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
     1
    ],
    [
-    "supabase/functions/calcular-health-score-operacional/index.ts",
+    "docs/ARCHITECTURE_GRAPH.md",
     1
    ],
    [
-    "supabase/functions/decidir-regime/index.ts",
+    "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
     1
    ],
    [
-    "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
     1
    ],
    [
-    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+    "docs/archive/PLANO_CORRECAO_MELHORIAS_50_ETAPAS.md",
     1
    ],
    [
-    "supabase/functions/processar-nf-ocr/index.ts",
+    "docs/archive/analise-prs/validacao-exaustiva.md",
     1
    ],
    [
-    "supabase/functions/whatsapp-ai-analyzer/index.ts",
+    "docs/auditoria/INVENTARIO_TRABALHO_INACABADO_2026-11-17.md",
     1
    ],
    [
-    "docs/CSP_REVISAO.md",
+    "docs/execucao-cline/baseline-lote-a.md",
     1
    ],
    [
-    "docs/MIGRATION_CHECKLIST.md",
+    "docs/prod-readiness.md",
     1
    ],
    [
-    "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+    "docs/qa/05-PROGRESSO.md",
     1
    ],
    [
-    "docs/SECURITY.md",
+    "docs/qa/07-DRIFT-PRODUCAO.md",
     1
    ]
   ]

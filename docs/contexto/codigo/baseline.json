@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2aec09d45e59e3ce0dd0569ad5e023af532a57c7",
+  "commit": "0ce6c919b670b28e8ffd64af9b9897de112bc75f",
   "branch": "main",
-  "data_commit": "2026-12-13T23:59:09Z",
+  "data_commit": "2026-12-14T03:30:06Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ce6c91",
+    "data": "2026-12-14",
+    "assunto": "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)"
+   },
+   {
+    "sha": "786aad6",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)"
+   },
    {
     "sha": "2aec09d",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "7655ee0",
     "data": "2026-12-12",
     "assunto": "fix(cron): snapshot de conformidade passa pelo gateway com Authorization (#971)"
-   },
-   {
-    "sha": "21c3433",
-    "data": "2026-12-12",
-    "assunto": "fix(eventos): despachante aceita o segredo do cron vindo do banco (#970)"
-   },
-   {
-    "sha": "9ce9b96",
-    "data": "2026-12-12",
-    "assunto": "fix(slo): cron do snapshot passa pelo gateway e upsert nao colide em (data, servico) (#969)"
    }
   ],
-  "arquivos_mudados_7d": 1178,
+  "arquivos_mudados_7d": 1183,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "pasta": "src/components/conciliacao",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/security/test-privilege-baseline.sql",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "docs/ci/kpi.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/security/test-privilege-baseline.sql",
     "mudancas": 6
    },
    {

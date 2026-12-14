@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2aec09d45e59e3ce0dd0569ad5e023af532a57c7` (2026-12-13T23:59:09Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0ce6c919b670b28e8ffd64af9b9897de112bc75f` (2026-12-14T03:30:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -499,7 +499,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (25)
+- docs/qa/05-PROGRESSO.md (26)
 - scripts/integrity/baseline/schema-counts.json (21)
 - scripts/integrity/baseline/expected-policies.json (14)
 - bun.lock (12)
@@ -513,7 +513,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- scripts/security/test-privilege-baseline.sql (7)
+- src/components/configuracoes/SistemaTab.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -618,7 +618,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ADR-002-FUNCOES-ESSENCIAIS-PROMO-FINANCE.md` — ADR-002 — Funções essenciais do Promo Finance V2 (56 linhas)
 - `docs/ADR-003-PAPEIS-POR-EMPRESA.md` — ADR-003 — Modelo de papéis e escopo de empresa (129 linhas)
 - `docs/ARCHITECTURE.md` — Arquitetura — Promo Finance (103 linhas)
-- `docs/ARCHITECTURE_GRAPH.md` — Grafo de Arquitetura — Promo Finance V2 (387 linhas)
+- `docs/ARCHITECTURE_GRAPH.md` — Grafo de Arquitetura — Promo Finance V2 (399 linhas)
 - `docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md` — Auditoria financeiro-funcional — evidências de 10/09/2026 (156 linhas)
 - `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` — Auditoria exaustiva — Planejado × Executado (Promo Finance V2) (1382 linhas)
 - `docs/AUDITORIA_SINCRONIA_2026-09-17.md` — Auditoria de Sincronia — Local ↔ GitHub ↔ Banco (2026-09-17) (79 linhas)
@@ -636,7 +636,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/FUNCIONALIDADES_SISTEMA.md` — 📋 Funcionalidades do Sistema — Promo Finance (359 linhas)
 - `docs/GAPS_ENTERPRISE.md` — 🌐 Análise de Gaps Enterprise — Promo Finance (325 linhas)
 - `docs/GETTING-STARTED.md` — Getting Started - Promo Finance (45 linhas)
-- `docs/GRAPHIFY_PLANO_50_ETAPAS.md` — Graphify no Promo Finance V2 — implementação em 50 etapas (403 linhas)
+- `docs/GRAPHIFY_PLANO_50_ETAPAS.md` — Graphify no Promo Finance V2 — implementação em 50 etapas (420 linhas)
 - `docs/GRAPHIFY_VALIDACAO_2026-09-11.md` — Validação Graphify e catálogo canônico — 11/09/2026 (202 linhas)
 - `docs/HEALTHCHECK.md` — Healthcheck pós-corte (68 linhas)
 - `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (586 linhas)
@@ -668,15 +668,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (257 linhas)
 - `docs/STAGING_MIGRATION.md` — Runbook — Migração para Staging (137 linhas)
 - `docs/TESTING.md` — Guia de Testes (67 linhas)
-- `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (182 linhas)
+- `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (209 linhas)
 - `docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md` — Validação de segurança dos gateways — 2026-08-27 (49 linhas)
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
-- `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (918 linhas)
+- `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
 - subpastas de docs/: docs/archive (16), docs/agentes (13), docs/auditoria (12), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `0ce6c91` feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)
+- 2026-12-13 `786aad6` docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)
 - 2026-12-13 `2aec09d` fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)
 - 2026-12-13 `913b9e4` docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#101
 - 2026-12-13 `5d5c637` chore(docs): estado real do CI e das edge functions [auto] (#994)
@@ -690,8 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `c761df9` feat(elisao): devolve ao catalogo o selo de cobertura do motor e o filtro de analise manual (#996)
 - 2026-12-13 `d294c7a` fix(dashboard): liga os botoes Gerar PDF e Outros formatos do card de relatorios (#992)
 - 2026-12-13 `151aaac` fix(a11y): associa rotulos aos controles em 5 formularios (#1013)
-- 2026-12-13 `ab2d323` chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)
-- 2026-12-13 `27e2f2e` docs(funcionalidades): reconfere seções 2 e 3 do inventário de UI e registra os gaps já fechados (#997)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

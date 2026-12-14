@@ -1008,7 +1008,7 @@
   {
    "arquivo": "docs/ARCHITECTURE_GRAPH.md",
    "titulo": "Grafo de Arquitetura — Promo Finance V2",
-   "linhas": 387
+   "linhas": 399
   },
   {
    "arquivo": "docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md",
@@ -1098,7 +1098,7 @@
   {
    "arquivo": "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
    "titulo": "Graphify no Promo Finance V2 — implementação em 50 etapas",
-   "linhas": 403
+   "linhas": 420
   },
   {
    "arquivo": "docs/GRAPHIFY_VALIDACAO_2026-09-11.md",
@@ -1258,7 +1258,7 @@
   {
    "arquivo": "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
    "titulo": "Validação Exaustiva R2 — 2026-09-03",
-   "linhas": 182
+   "linhas": 209
   },
   {
    "arquivo": "docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md",
@@ -1273,7 +1273,7 @@
   {
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prontidão para produção — Promo_Finance_V2",
-   "linhas": 918
+   "linhas": 941
   },
   {
    "arquivo": "docs/testing-architecture.md",
