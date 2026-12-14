@@ -10,21 +10,18 @@ aparece no próprio teste está sem uso em produção.
 
 ## Perdido — funcionalidade que não existia na UI
 
-| Arquivo                                                 | Linhas | Como foi recuperado                                                                                     |
-| ------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| `pages/tributario/oportunidades-elisao/CatalogoTab.tsx` | 240    | KPIs de cobertura do motor portados para a aba em uso (`catalogo/CatalogoEstrategiasTab.tsx`) — PR #957 |
-| `components/layout/EmpresaSwitcher.tsx`                 | 278    | Ligado no `Header` (troca da empresa ativa, busca, guarda de formulário sujo) — PR #958                 |
+| Arquivo                                                 | Linhas | Como foi recuperado                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pages/tributario/oportunidades-elisao/CatalogoTab.tsx` | 240    | KPIs de cobertura do motor portados para a aba em uso (`catalogo/CatalogoEstrategiasTab.tsx`) — PR #957                                                                                                                                                                                                                                                                                                                   |
+| `components/layout/EmpresaSwitcher.tsx`                 | 278    | Ligado no `Header` (troca da empresa ativa, busca, guarda de formulário sujo) — PR #958                                                                                                                                                                                                                                                                                                                                   |
+| `components/empresa/EmpresaActionPicker.tsx`            | 170    | Ligado nos três formulários de criação que escolhem o CNPJ da operação: `ContaPagarFormFields.tsx:85`, `ContaReceberFormFields.tsx:88` e `NovoBoletoForm.tsx:206` (import em `:28`, `:4` e `:18`). A recomendação tributária de `lib/tributario/recomendar-empresa` passou a aparecer no próprio momento da escolha, e o formulário continua recebendo as candidatas por prop — a fonte de dados do lançamento não mudou. |
 
-Os dois casos têm a mesma assinatura: componente completo, coberto por teste, sem ninguém montando. No
+Os três casos têm a mesma assinatura: componente completo, coberto por teste, sem ninguém montando. No
 primeiro, as duas telas usavam o mesmo `TabsContent value="catalogo"`, então a saída foi trazer os KPIs para
 a aba existente em vez de abrir uma segunda aba. No segundo, o `EmpresaScopeBar` que já estava no header
-resolve outro problema (quais empresas **consolidam nos dados**), não a empresa **do contexto**.
-
-## Perdido — recuperação pendente de decisão
-
-| Arquivo                                      | Linhas | Por que não foi ligado ainda                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| -------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/empresa/EmpresaActionPicker.tsx` | 170    | Escolhe o CNPJ de uma operação com recomendação tributária (`lib/tributario/recomendar-empresa`, já testado). O destino natural é o campo "Empresa" de `ContaPagarFormFields.tsx:58`. Porém o picker lê as candidatas de `useEmpresaScope()` (empresas do **escopo de visualização**), enquanto o formulário usa a prop `empresas` — trocar o `Select` mudaria a fonte de dados num formulário de despesa, com risco de o usuário não ver a empresa que precisa lançar. Não é um "ligar e pronto". |
+resolve outro problema (quais empresas **consolidam nos dados**), não a empresa **do contexto** — o
+`EmpresaSwitcher` cobre essa. No terceiro, o receio de trocar a fonte de dados não se confirmou: o picker
+recebe as candidatas por prop justamente para não depender do escopo de visualização do header.
 
 ## Bloqueado — fluxo desligado de propósito
 
