@@ -83,10 +83,7 @@ function lerRegional(): RegionalPrefs {
   }
 }
 
-export function formatDate(
-  date: Date | string | null | undefined,
-  formato?: string
-): string {
+export function formatDate(date: Date | string | null | undefined, formato?: string): string {
   if (!date) return '-';
   const d = toLocalDate(date);
   if (isNaN(d.getTime())) return '-';
