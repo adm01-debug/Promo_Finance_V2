@@ -229,8 +229,8 @@ Shared utilities em `_shared/`:
 | Função | Guard | Estado |
 |--------|-------|--------|
 | `analise-fluxo-ia` | verify_jwt | Completo |
-| `analise-preditiva` | verify_jwt (cross-tenant — Etapa 3 PENDENTE) | Crítico |
-| `executar-analise-preditiva` | exigirChamadaInterna | Parcial (mistura tenants — Etapa 8) |
+| `analise-preditiva` | verify_jwt (Etapa 3 concluída — ver nota abaixo) | Completo |
+| `executar-analise-preditiva` | exigirChamadaInterna (`verify_jwt = false` + guard) | Completo |
 | `detectar-anomalias-financeiras` | verify_jwt | Completo |
 | `copilot-global` | verify_jwt + validatePayload (.max() aplicado) | Completo |
 | `expert-agent` | verify_jwt + validatePayload (.max() aplicado) | Completo |
@@ -286,7 +286,19 @@ Shared utilities em `_shared/`:
 | `ci-security-gate-log` | verify_jwt | Completo |
 | `mcp-query` | verify_jwt + sql-policy | Completo |
 | `external-data` | verify_jwt | Completo (EXTERNAL_SUPABASE_SERVICE_ROLE_KEY isolada) |
-| `compare-schemas` | verify_jwt | Limpo (key exposta removida — Etapa 1 PENDENTE rotação) |
+| `compare-schemas` | verify_jwt = false + `exigirUsuario` (getUser no header) | Limpo (key exposta removida — rotação segue fora do repo) |
+
+> **Reconferência de 2026-12-13 (`main` `7032b3046`):** os dois marcadores "PENDENTE" desta
+> seção foram fechados no código:
+>
+> - `analise-preditiva`: `supabase/config.toml` declara `verify_jwt = true` — a exposição
+>   cross-tenant da Etapa 3 não existe mais.
+> - `compare-schemas`: `verify_jwt = false` de propósito, com guard `exigirUsuario`, que
+>   resolve o JWT via `getUser` antes da chamada paga ao LLM.
+> - `migrate-helper` (origem das credenciais do Lote A) foi **removido** do repositório.
+>
+> O que continua fora do alcance de agente é só a **rotação** das chaves que ficaram
+> expostas antes da remoção — apagar o arquivo não invalida a chave.
 
 ---
 
