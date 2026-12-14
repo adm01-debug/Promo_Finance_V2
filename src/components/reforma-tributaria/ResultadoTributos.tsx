@@ -43,6 +43,25 @@ export function ResultadoTributos({ resultado, anoReferencia, faseAtual }: Props
 
   return (
     <div className="space-y-4">
+      {/* Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */}
+      {resultado.aliquotasPadrao.length > 0 && (
+        <div className="p-3 bg-warning/10 rounded-lg border border-warning/30 flex items-start gap-2">
+          <AlertTriangle className="h-4 w-4 text-warning mt-0.5 flex-shrink-0" />
+          <div className="text-xs text-muted-foreground space-y-1">
+            <p>
+              <strong className="text-foreground">
+                Alíquota de {resultado.aliquotasPadrao.join(', ')} não informada.
+              </strong>{' '}
+              O cálculo usou o padrão do motor — ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6% —, então os
+              tributos antigos abaixo não refletem a alíquota real da operação.
+            </p>
+            <p>
+              Informe as alíquotas do produto/serviço para apurar o valor correto antes de usar este
+              resultado em decisão fiscal.
+            </p>
+          </div>
+        </div>
+      )}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
