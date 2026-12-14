@@ -8,6 +8,8 @@ export interface ModeloRelatorio {
   nome: string;
   categoria: string;
   icon: LucideIcon;
+  /** Tela que entrega este relatório; sem ela o modelo ainda não é gerável. */
+  rota?: string;
 }
 
 const itemVariants = {
