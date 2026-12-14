@@ -51,6 +51,20 @@ const UFS_BRASIL = [
   'TO',
 ];
 
+const ALIQUOTAS_CAMPOS = [
+  { chave: 'ICMS', rotulo: 'ICMS (%)', padrao: '18' },
+  { chave: 'ISS', rotulo: 'ISS (%)', padrao: '5' },
+  { chave: 'PIS', rotulo: 'PIS (%)', padrao: '1,65' },
+  { chave: 'COFINS', rotulo: 'COFINS (%)', padrao: '7,6' },
+] as const;
+
+function numeroOuUndefined(valor: string): number | undefined {
+  const normalizado = valor.trim().replace(',', '.');
+  if (!normalizado) return undefined;
+  const numero = Number(normalizado);
+  return Number.isFinite(numero) && numero >= 0 ? numero : undefined;
+}
+
 export function CalculadoraTributos() {
   const { anoReferencia, calcularTributos, regimesEspeciais, impostosSeletivos, faseAtual } =
     useReformaTributaria();
@@ -66,6 +80,8 @@ export function CalculadoraTributos() {
   const [categoriaIS, setCategoriaIS] = useState<CategoriaIS | undefined>();
   const [aliquotaISCustomizada, setAliquotaISCustomizada] = useState<number>(0);
   const [isExportacao, setIsExportacao] = useState(false);
+  // Em branco significa "usar o padrão do motor", que sinaliza o que presumiu.
+  const [aliquotas, setAliquotas] = useState({ ICMS: '', ISS: '', PIS: '', COFINS: '' });
 
   // Cálculo em tempo real
   const resultado = useMemo(() => {
@@ -80,6 +96,10 @@ export function CalculadoraTributos() {
       categoriaIS,
       aliquotaISCustomizada: categoriaIS ? aliquotaISCustomizada : undefined,
       isExportacao,
+      aliquotaICMS: numeroOuUndefined(aliquotas.ICMS),
+      aliquotaISS: numeroOuUndefined(aliquotas.ISS),
+      aliquotaPIS: numeroOuUndefined(aliquotas.PIS),
+      aliquotaCOFINS: numeroOuUndefined(aliquotas.COFINS),
     };
     return calcularTributos(dados);
   }, [
@@ -93,6 +113,7 @@ export function CalculadoraTributos() {
     categoriaIS,
     aliquotaISCustomizada,
     isExportacao,
+    aliquotas,
     calcularTributos,
   ]);
 
@@ -194,6 +215,51 @@ export function CalculadoraTributos() {
                 maxLength={8}
                 placeholder="00000000"
               />
+            </div>
+          </div>
+
+          {/* Alíquotas dos tributos atuais */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium leading-none">
+                Alíquotas dos tributos atuais
+              </span>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="h-4 w-4 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-sm">
+                    <p>
+                      ICMS, ISS, PIS e COFINS são usados no cálculo do período de transição. Em
+                      branco, o sistema usa o padrão nacional e avisa no resultado quais alíquotas
+                      foram presumidas.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Em branco usa o padrão: ICMS 18%, ISS 5%, PIS 1,65% e COFINS 7,6%.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              {ALIQUOTAS_CAMPOS.map((campo) => (
+                <div key={campo.chave} className="space-y-2">
+                  <Label htmlFor={`aliquota-${campo.chave}`}>{campo.rotulo}</Label>
+                  <Input
+                    id={`aliquota-${campo.chave}`}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    inputMode="decimal"
+                    placeholder={campo.padrao}
+                    value={aliquotas[campo.chave]}
+                    onChange={(e) =>
+                      setAliquotas((atual) => ({ ...atual, [campo.chave]: e.target.value }))
+                    }
+                  />
+                </div>
+              ))}
             </div>
           </div>
 
