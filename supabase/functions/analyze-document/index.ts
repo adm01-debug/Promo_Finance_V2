@@ -163,7 +163,7 @@ ${textContent}
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: isImage ? 'google/gemini-2.5-flash' : 'google/gemini-2.5-flash',
+          model: isImage ? 'google/gemini-3-flash-preview' : 'google/gemini-3-flash-preview',
           messages,
         }),
       }
