@@ -187,6 +187,7 @@ export function ContaPagarFormFields({
                 <FileText className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Textarea
                   {...field}
+                  aria-required="true"
                   placeholder="Descrição da despesa"
                   className="pl-10 min-h-[80px]"
                 />
@@ -214,6 +215,7 @@ export function ContaPagarFormFields({
                     type="number"
                     step="0.01"
                     min="0"
+                    aria-required="true"
                     {...field}
                     onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
                     placeholder="0,00"
