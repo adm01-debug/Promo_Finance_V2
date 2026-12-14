@@ -403,6 +403,9 @@ function snapshotSao() {
       grantee: entry.grantee,
       privilege_type: entry.privilegeType,
     })),
+    publicTables: [...new Set(ALLOWED_LITERAL_TRUE_POLICIES.map((entry) => entry.tableName))].map(
+      (tablename) => ({ tablename }),
+    ),
   };
 }
 
@@ -705,6 +708,23 @@ test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async (
   await assert.rejects(() => runCanonicalDbGates({ env: {}, fetchImpl: buildFetchMock(snapshotSao()) }), /SUPABASE_ACCESS_TOKEN ausente/);
 });
 
+test("gate live tolera policy literal-true de tabela que ainda não existe no canônico", async () => {
+  // Regressão do PR #1043: o CI faz checkout raso (fetch-depth 1), `origin/main`
+  // não existe e `pendingPrTables` volta vazio — o gate acusava "ausentes" a
+  // policy de toda tabela criada pelo PR e bloqueava qualquer policy nova.
+  const pendente = ALLOWED_LITERAL_TRUE_POLICIES[0].tableName;
+  const s = snapshotSao();
+  const semAPolicy = { ...s, literalTruePolicies: s.literalTruePolicies.slice(1) };
+  await assert.rejects(
+    () => runCanonicalDbGates({ env: ENV_OK, fetchImpl: buildFetchMock(semAPolicy) }),
+    /ausentes:/,
+  );
+
+  const tabelaAusente = { ...semAPolicy, publicTables: s.publicTables.filter((row) => row.tablename !== pendente) };
+  const summary = await runCanonicalDbGates({ env: ENV_OK, fetchImpl: buildFetchMock(tabelaAusente) });
+  assert.equal(summary.literalTruePolicies.pendingFromPr, 1);
+});
+
 test("execução direta roda o gate mesmo quando o script é chamado por symlink", () => {
   // Regressão: por um caminho com symlink a detecção de "execução direta"
   // falhava e o gate live saía 0 sem consultar nada.
@@ -756,6 +776,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes("pg_catalog.btrim(COALESCE(qual, ''))")) {
       return jsonResponse(payloads.literalTruePolicies);
+    }
+    if (query.includes("public-tables")) {
+      return jsonResponse(payloads.publicTables ?? []);
     }
     if (query.includes("acl.privilege_type IN ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE')")) {
       return jsonResponse(payloads.anonWriteGrants);

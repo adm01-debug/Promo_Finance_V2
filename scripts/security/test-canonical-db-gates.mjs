@@ -1098,6 +1098,35 @@ export async function runCanonicalDbGates({
     `,
   });
 
+  // `pendingPrTables` depende de `origin/<base>`, ref que não existe no
+  // checkout raso do CI (fetch-depth 1) — sem ele o gate acusava "ausentes" a
+  // policy de toda tabela que o PR cria e nenhum PR conseguia adicionar policy
+  // literal-true. A existência da tabela no canônico é prova direta e não
+  // depende de git.
+  const publicTableRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: 'public-tables',
+    sql: `
+      /* public-tables */
+      SELECT c.relname AS tablename
+      FROM pg_catalog.pg_class AS c
+      JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relkind IN ('r', 'p')
+      ORDER BY tablename;
+    `,
+  });
+
+  const tabelasNoCanonico = new Set(publicTableRows.map((row) => String(row.tablename)));
+  const tabelasPendentes = new Set([
+    ...pendingPrTables(env),
+    ...ALLOWED_LITERAL_TRUE_POLICIES.map((entry) => String(entry.tableName)).filter(
+      (tableName) => !tabelasNoCanonico.has(tableName)
+    ),
+  ]);
+
   const summary = {
     projectRef,
     migrations: evaluateRequiredMigrations(
@@ -1115,7 +1144,7 @@ export async function runCanonicalDbGates({
         rolesCsv: row.roles_csv,
       })),
       ALLOWED_LITERAL_TRUE_POLICIES,
-      pendingPrTables(env)
+      tabelasPendentes
     ),
     nullEmpresaPolicies: evaluateNullEmpresaPolicies(
       nullEmpresaPolicyRows.map((row) => ({
