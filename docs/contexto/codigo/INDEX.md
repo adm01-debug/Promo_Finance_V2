@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277` (2026-12-14T14:50:01Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `74fcd7ee47c614dd7d35bd57c1dc978218753c1b` (2026-12-14T18:59:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3205), SQL (1338), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3206), SQL (1339), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5175 |
-| arquivos_codigo | 3350 |
-| linhas_codigo | 576390 |
+| arquivos_total | 5177 |
+| arquivos_codigo | 3351 |
+| linhas_codigo | 576519 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 345 |
 | edge_functions | 123 |
 | tabelas | 341 |
-| migrations | 1245 |
+| migrations | 1246 |
 | cron_jobs | 40 |
-| testes | 980 |
+| testes | 981 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (871), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (668), outro (151), co-localizado (*.test) (106)
+- testes: co-localizado (__tests__) (669), outro (151), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 128 | 127 | 14 | 71 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
-| components/aprovacoes | 0 | 0 | 7 | 20 | 0 | 9 |
+| components/aprovacoes | 0 | 0 | 7 | 21 | 0 | 9 |
 | components/asaas | 0 | 0 | 28 | 13 | 3 | 16 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
 | components/auth | 0 | 0 | 15 | 16 | 6 | 9 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 292 | 579 | 65 | 230 |
+| hooks | 0 | 0 | 292 | 580 | 65 | 230 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 92 | 15 | 4 | 11 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 136 | 0 | 0 | 14 |
-| pages | 11 | 64 | 110 | 452 | 53 | 210 |
+| pages | 11 | 64 | 110 | 453 | 53 | 210 |
 | pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 118 | 21 | 70 |
-| routes | 0 | 0 | 17 | 607 | 77 | 253 |
+| routes | 0 | 0 | 17 | 608 | 77 | 253 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -513,7 +513,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- src/components/configuracoes/SistemaTab.tsx (7)
+- src/lib/query-keys.ts (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -682,6 +682,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `74fcd7e` fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)
+- 2026-12-14 `695a6e6` feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)
 - 2026-12-14 `8012b2a` feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)
 - 2026-12-14 `a47bb7c` fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)
 - 2026-12-14 `d8c3b94` fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)
@@ -695,8 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
 - 2026-12-14 `7c90b6e` fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)
 - 2026-12-14 `825e612` fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)
-- 2026-12-14 `99cd820` fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)
-- 2026-12-14 `0ce6c91` feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

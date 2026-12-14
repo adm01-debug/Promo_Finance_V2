@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
+  "sha": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 17:26 UTC",
-  "files_total": 5209,
-  "code_files": 4689,
-  "code_lines": 668091
+  "generated_at": "2026-12-14 19:42 UTC",
+  "files_total": 5211,
+  "code_files": 4691,
+  "code_lines": 668336
  },
  "version": "1.3.2",
- "facts_hash": "b983ab37d8045f55",
+ "facts_hash": "66a9e805d691a40d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,8 +346,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1728,
-   ".tsx": 1476,
-   ".sql": 1338,
+   ".tsx": 1477,
+   ".sql": 1339,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -38476,9 +38476,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = user_active_filters.user_id AND (p.empresa_id IS NULL OR empresa_acessivel(p.empresa_id)) ))",
+    "check": "user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = user_active_filters.user_id AND (p.empresa_id IS NULL OR empresa_acessivel(p.empresa_id)) ))",
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "user_active_filters_owner",
@@ -40846,9 +40846,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role)) AND EXISTS ( SELECT 1 FROM public.contas_receber cr WHERE cr.id = vendas_recebidas.conta_receber_id AND (cr.empresa_id IS NULL OR empresa_acessivel(cr.empresa_id)) )",
     "check": "",
-    "src": "supabase/migrations/20261213121000_sales_outbox_recebimento.sql"
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "alert_configurations_tenant_delete",
@@ -41016,9 +41016,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "tipo = 'monitor_health' AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "using": "tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20261217120000_rls_admin_le_alertas_vigia_saude.sql"
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -58124,6 +58124,7 @@
    "supabase/migrations/20261219120100_cron_slo_com_authorization.sql",
    "supabase/migrations/20261219120200_cron_conformidade_com_authorization.sql",
    "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql",
+   "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
    "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -77851,7 +77852,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1273,
+  "components_count": 1274,
   "hooks": [
    {
     "name": "useContacts",
@@ -81567,8 +81568,8 @@
   },
   {
    "module": "src/components",
-   "files": 1270,
-   "lines": 208640,
+   "files": 1271,
+   "lines": 208770,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -83128,8 +83129,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1245,
-   "lines": 100282,
+   "files": 1246,
+   "lines": 100397,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -145017,6 +145018,18 @@
     "name": "estado de erro"
    },
    {
+    "file": "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
+    "name": "ConfiguracaoAprovacaoCard — edição de nível sequencial"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
+    "name": "abre o nível existente preenchido e salva pelo update"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
+    "name": "nome alterado vai no update, não cria um nível novo"
+   },
+   {
     "file": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
     "name": "FilaTab — exportação da fila"
    },
@@ -180984,9 +180997,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = user_active_filters.user_id AND (p.empresa_id IS NULL OR empresa_acessivel(p.empresa_id)) ))",
+    "check": "user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE p.id = user_active_filters.user_id AND (p.empresa_id IS NULL OR empresa_acessivel(p.empresa_id)) ))",
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "user_active_filters_owner",
@@ -183354,9 +183367,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role)) AND EXISTS ( SELECT 1 FROM public.contas_receber cr WHERE cr.id = vendas_recebidas.conta_receber_id AND (cr.empresa_id IS NULL OR empresa_acessivel(cr.empresa_id)) )",
     "check": "",
-    "src": "supabase/migrations/20261213121000_sales_outbox_recebimento.sql"
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "alert_configurations_tenant_delete",
@@ -183524,9 +183537,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "tipo = 'monitor_health' AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "using": "tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20261217120000_rls_admin_le_alertas_vigia_saude.sql"
+    "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -199120,7 +199133,7 @@
      "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
      "authenticated: ( auth.uid() = user_id OR ( user_id IS NULL AND public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro': …",
      "authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id)",
-     "authenticated: tipo = 'monitor_health' AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(emp …"
     ],
     "INSERT": [
      "authenticated: ((( SELECT auth.uid() AS uid) = user_id) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))",
@@ -203310,25 +203323,25 @@
     "rls": "enabled",
     "SELECT": [
      "public: user_id = auth.uid()",
-     "authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles …",
      "authenticated: (user_id = (SELECT auth.uid()))",
      "authenticated: (user_id = (SELECT auth.uid()))"
     ],
     "INSERT": [
      "public: user_id = auth.uid()",
-     "authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles …",
      "authenticated: (user_id = (SELECT auth.uid()))",
      "authenticated: (user_id = (SELECT auth.uid()))"
     ],
     "UPDATE": [
      "public: user_id = auth.uid()",
-     "authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles …",
      "authenticated: (user_id = (SELECT auth.uid()))",
      "authenticated: (user_id = (SELECT auth.uid()))"
     ],
     "DELETE": [
      "public: user_id = auth.uid()",
-     "authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: user_id = (SELECT auth.uid()) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS ( SELECT 1 FROM public.profiles …",
      "authenticated: (user_id = (SELECT auth.uid()))",
      "authenticated: (user_id = (SELECT auth.uid()))"
     ]
@@ -203535,7 +203548,7 @@
    "vendas_recebidas": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role)) AND EXISTS ( SELE …"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -204212,6 +204225,7 @@
    "supabase/migrations/20261217130000_alerta_vencimento_respeita_preferencia.sql",
    "supabase/migrations/20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql",
    "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql",
+   "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -229362,7 +229376,7 @@
   },
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": {
    "path": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
-   "lines": 381,
+   "lines": 413,
    "exports": [
     "const ConfiguracaoAprovacaoCard"
    ],
@@ -229518,6 +229532,17 @@
     "lista emissão, situação e só o final do hash",
     "estado vazio",
     "estado de erro"
+   ]
+  },
+  "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx": {
+   "path": "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "doc": "Governança de aprovação: o nível sequencial precisa ser editável — antes só dava para excluir e recriar (useUpdateFluxoNivel não tinha consumidor).",
+   "tests": [
+    "ConfiguracaoAprovacaoCard — edição de nível sequencial",
+    "abre o nível existente preenchido e salva pelo update",
+    "nome alterado vai no update, não cria um nível novo"
    ]
   },
   "src/components/asaas/AntecipacaoDialog.tsx": {
@@ -314765,6 +314790,11 @@
    "lines": 15,
    "uses_service_role": true
   },
+  "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql": {
+   "path": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
+   "lines": 115,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql": {
    "path": "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
    "lines": 9
@@ -314998,10 +315028,29 @@
   }
  },
  "git": {
-  "sha": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
+  "sha": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "74fcd7e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)",
+    "files": [
+     "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
+    ]
+   },
+   {
+    "sha": "695a6e6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)",
+    "files": [
+     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+     "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx"
+    ]
+   },
    {
     "sha": "8012b2a",
     "date": "2026-12-14",
@@ -315400,29 +315449,6 @@
      "src/components/dashboard/__tests__/dashboard-executivo-export.test.ts",
      "src/components/dashboard/dashboard-executivo-export.ts"
     ]
-   },
-   {
-    "sha": "151aaac",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): associa rotulos aos controles em 5 formularios (#1013)",
-    "files": [
-     "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx",
-     "src/components/admin/sso/sandbox/SandboxBulkPanelProvedorSSO.tsx",
-     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
-     "src/components/pix-hub/PixTemplates.tsx",
-     "src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx"
-    ]
-   },
-   {
-    "sha": "ab2d323",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra os gaps conscientes do SPED/assinatura e corrige o comentario de rbt12 (#995)",
-    "files": [
-     "docs/FUNCIONALIDADES_SEM_UI.md",
-     "src/lib/tributario/empresa-candidata.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315440,10 +315466,6 @@
    ],
    [
     "docs/DEPLOYMENT.md",
-    2
-   ],
-   [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
     2
    ],
    [
@@ -315487,6 +315509,18 @@
     2
    ],
    [
+    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
+    1
+   ],
+   [
+    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+    1
+   ],
+   [
+    "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
+    1
+   ],
+   [
     "src/components/cobranca/ReguaStatusPanel.tsx",
     1
    ],
@@ -315496,14 +315530,6 @@
    ],
    [
     "src/pages/Cobrancas.tsx",
-    1
-   ],
-   [
-    "src/components/providers/DataPrefetcher.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
     1
    ]
   ]

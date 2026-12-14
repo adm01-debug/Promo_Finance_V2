@@ -2302,6 +2302,7 @@
     "useTemVinculoAtivo",
     "useTransform",
     "useUpdateConfiguracaoAprovacao",
+    "useUpdateFluxoNivel",
     "useUserEmpresas"
    ],
    "hooks_locais": [
@@ -2324,6 +2325,7 @@
     "useSoundFeedback",
     "useTemVinculoAtivo",
     "useUpdateConfiguracaoAprovacao",
+    "useUpdateFluxoNivel",
     "useUserEmpresas"
    ],
    "tabelas": [

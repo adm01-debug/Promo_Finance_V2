@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8012b2a1f0cb19cf5b5f8b3ba16e5ed4a78eb277",
+  "commit": "74fcd7ee47c614dd7d35bd57c1dc978218753c1b",
   "branch": "main",
-  "data_commit": "2026-12-14T14:50:01Z",
+  "data_commit": "2026-12-14T18:59:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "74fcd7e",
+    "data": "2026-12-14",
+    "assunto": "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)"
+   },
+   {
+    "sha": "695a6e6",
+    "data": "2026-12-14",
+    "assunto": "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)"
+   },
    {
     "sha": "8012b2a",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "b9950cc",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)"
-   },
-   {
-    "sha": "97ab701",
-    "data": "2026-12-13",
-    "assunto": "chore(db-health): registra baseline medido em 2026-12-13 e recalibra as métricas 2 e 4 (#1000)"
-   },
-   {
-    "sha": "f2488a9",
-    "data": "2026-12-13",
-    "assunto": "fix(configuracoes): remove o motor de duplicidade que nenhuma função do banco lê (#1001)"
    }
   ],
-  "arquivos_mudados_7d": 1078,
+  "arquivos_mudados_7d": 1081,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 178
+    "mudancas": 177
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/query-keys.ts",
     "mudancas": 7
    },
@@ -290,6 +286,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    },
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 312
+    "commits": 314
    },
    {
     "autor": "Claude",
-    "commits": 67
+    "commits": 65
    },
    {
     "autor": "Copilot",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5175,
-  "arquivos_codigo": 3350,
-  "linhas_codigo": 576390,
+  "arquivos_total": 5177,
+  "arquivos_codigo": 3351,
+  "linhas_codigo": 576519,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,9 +338,9 @@
   "hooks": 345,
   "edge_functions": 123,
   "tabelas": 341,
-  "migrations": 1245,
+  "migrations": 1246,
   "cron_jobs": 40,
-  "testes": 980,
+  "testes": 981,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1270,
-   "linhas": 207370
+   "arquivos": 1271,
+   "linhas": 207499
   },
   "src/config": {
    "arquivos": 3,
