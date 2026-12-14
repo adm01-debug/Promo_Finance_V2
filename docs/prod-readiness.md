@@ -14,8 +14,31 @@
 >   `transacoes_bancarias_financeiro_insert` e `..._update`. A outra metade do achado — `empresa_id` ausente no
 >   formulário — também está fechada: `PedidoCompraForm.tsx:42` exige empresa (zod `.min(1)`), `:63` carrega
 >   `useEmpresas()`, `:100` envia `empresa_id` no INSERT.
-> - Os demais itens deste documento **não foram revalidados** nesta triagem: exigem consulta ao banco de produção,
->   que não estava acessível deste ambiente.
+> - **Itens da seção 8 que apontam para PRs — todos concluídos, nada perdido.** Medido em 13/12/2026 com `gh pr view`:
+>   #333, #338, #341, #342 e #346 estão `MERGED`. As três fechadas sem merge tiveram o conteúdo absorvido por PR
+>   posterior, provado arquivo a arquivo: a #340 (estorno contábil) foi substituída pela **#366** (`MERGED` em 16/11
+>   15:22 UTC) e a `20261116170000_estorno_contabil_movimentacao_origem.sql` está no `main`; o conteúdo da #345 está
+>   no `main` como `20261117010000_marcar_contas_vencidas.sql`; e o bump da #293 está superado, pois o `package.json`
+>   do `main` traz `mapbox-gl` `^3.36.1` (maior que o 3.34.2 pedido). As duas migrations estão aplicadas em produção
+>   (ledger 1244 = 1244 arquivos, zero drift).
+>
+> **SEC-02 — RESOLVIDO.** `gerar_lancamento_contabil_automatico` não existe mais em produção: `pg_proc` com
+> `nspname='public' and proname='gerar_lancamento_contabil_automatico'` retorna **0 linhas**, então nenhuma função com
+> esse nome está exposta a `authenticated`/`anon`.
+>
+> **RLS Grupo B — confirmado em produção.** `pg_policies`: `alert_configurations` 4, `alerts` 4, `risk_rules` 4,
+> `alertas` 3. E **0 tabelas de `public` sem RLS** (293 relações `relkind='r'` com `relrowsecurity=false` = 0).
+>
+> **`403 em GET /rest/v1/audit_logs` — não é regressão.** `audit_logs` tem uma única policy (`Admins can view audit
+> logs`, `SELECT`, role `authenticated`): usuário não-admin receber 403 é o desenho atual, não falta de policy.
+>
+> **O que a seção 8 ainda lista como aberto é backlog de produto, não trabalho de agente perdido**: Open Finance,
+> prévia de conciliação e SPED "Em breve", Web Push, botão de SMS em Enviar Cobrança, painéis duplicados no
+> dashboard, telemetria de erros do front, particionamento de `audit_logs`/`frontend_error_logs` e as integrações sem
+> prova (Asaas, Bling, Bitrix24, n8n, CNPJá, IA, WhatsApp). São funcionalidades a construir, não código esquecido em
+> branch.
+>
+> O drift de migrations tratado na seção 4 está remedido e zerado em `docs/qa/07-DRIFT-PRODUCAO.md`, seção 0.
 
 ## 0. Resultado por critério
 
