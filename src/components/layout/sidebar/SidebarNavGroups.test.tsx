@@ -171,22 +171,10 @@ describe('ROUTE_META × título da página (N-082)', () => {
  * menu. Sem isso, painel pronto só é acessado digitando a URL.
  */
 describe('cobertura do menu', () => {
-  // Backlog, não decisão de produto: `/tributario/*` e `/reforma-tributaria`
-  // ficam em sidebarFiscalNavGroup.ts (arquivo com PR aberta); `/dashboard` é
-  // apelido de `/` e `/status` é a página pública de status.
-  const SEM_MENU_PENDENTE = [
-    '/dashboard',
-    '/status',
-    '/reforma-tributaria',
-    '/tributario',
-    '/tributario/auditoria-overlay',
-    '/tributario/calculadora',
-    '/tributario/catalogos-fiscais',
-    '/tributario/glossario',
-    '/tributario/onboarding',
-    '/tributario/pf-vinculada',
-    '/tributario/recomendacao',
-  ];
+  // Apelidos e página pública: `/dashboard` é apelido de `/`; `/tributario` e
+  // `/reforma-tributaria` abrem telas que já estão no menu (`/tributario/dashboard`
+  // e `/reforma-tributaria/visao-geral`); `/status` é a página pública de status.
+  const SEM_MENU_PENDENTE = ['/dashboard', '/status', '/reforma-tributaria', '/tributario'];
 
   function hrefsDoMenu(): Set<string> {
     const hrefs = new Set<string>();
