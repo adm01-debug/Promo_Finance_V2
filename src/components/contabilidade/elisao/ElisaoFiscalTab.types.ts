@@ -65,17 +65,23 @@ export type AuditoriaLogElisao = {
   elisao_regras_creditos?: { tipo_credito?: string } | null;
   metodologia_applied?: string;
   valor_credito_calculado: number;
-  status_validacao?: string;
+  /** Coluna real em `elisao_creditos_auditoria` (pendente | aprovado | rejeitado | em_revisao). */
+  status_aprovacao?: string | null;
+};
+
+export type ItemChecklistElisao = {
+  texto?: string;
+  done?: boolean;
 };
 
 export type TarefaElisao = {
   id: string;
   status?: string;
   tipo_oportunidade?: string;
-  prazo: string;
+  prazo: string | null;
   titulo?: string;
   descricao?: string;
-  checklist?: Array<{ done?: boolean }>;
+  checklist?: ItemChecklistElisao[];
   valor_envolvido?: number;
 };
 
