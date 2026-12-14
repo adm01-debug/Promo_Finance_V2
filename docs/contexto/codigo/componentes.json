@@ -8030,7 +8030,7 @@
     "TransferenciaDialog"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 278,
    "dominio": "components/financeiro",
    "hooks_locais": [
     "useContasBancarias",

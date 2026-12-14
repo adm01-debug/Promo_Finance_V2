@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (647)",
+   "co-localizado (__tests__) (648)",
    "outro (151)",
    "co-localizado (*.test) (105)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)",
    "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)",
    "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)",
    "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)",
-   "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)",
-   "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)"
+   "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

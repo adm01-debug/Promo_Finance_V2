@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "825e6125cdf141699d7f94cf2ae7d4934af0c3a9",
+  "sha": "7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 05:52 UTC",
-  "files_total": 5162,
-  "code_files": 4655,
-  "code_lines": 664545
+  "generated_at": "2026-12-14 06:26 UTC",
+  "files_total": 5163,
+  "code_files": 4656,
+  "code_lines": 664671
  },
  "version": "1.3.2",
- "facts_hash": "d0d5410da0da8ffa",
+ "facts_hash": "d10c9e9836d21bc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1721,
-   ".tsx": 1451,
+   ".tsx": 1452,
    ".sql": 1337,
    ".mjs": 84,
    ".py": 46,
@@ -77828,7 +77828,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1246,
+  "components_count": 1247,
   "hooks": [
    {
     "name": "useContacts",
@@ -81533,8 +81533,8 @@
   },
   {
    "module": "src/components",
-   "files": 1243,
-   "lines": 205661,
+   "files": 1244,
+   "lines": 205787,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -95096,6 +95096,10 @@
    {
     "file": "src/components/financeiro/TransferenciaDialog.tsx",
     "msg": "Erro ao realizar transferência: "
+   },
+   {
+    "file": "src/components/financeiro/TransferenciaDialog.tsx",
+    "msg": "Saldo insuficiente na conta de origem (disponível ${formatCurrency(origem.saldo_atual ?? 0)})"
    },
    {
     "file": "src/components/fluxo-caixa/InsightsFluxoIA.tsx",
@@ -147304,6 +147308,18 @@
    {
     "file": "src/components/financeiro/__tests__/AnexoList.storage.test.tsx",
     "name": "mostra erro quando a edge function recusa o arquivo"
+   },
+   {
+    "file": "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+    "name": "TransferenciaDialog (Tesouraria) — saldo da conta de origem"
+   },
+   {
+    "file": "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+    "name": "recusa transferência acima do saldo e não grava nada"
+   },
+   {
+    "file": "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+    "name": "aceita transferência dentro do saldo e grava"
    },
    {
     "file": "src/components/financeiro/cobranca/__tests__/WhatsAppHistoryIA.somente-leitura.test.tsx",
@@ -239831,7 +239847,7 @@
   },
   "src/components/financeiro/TransferenciaDialog.tsx": {
    "path": "src/components/financeiro/TransferenciaDialog.tsx",
-   "lines": 262,
+   "lines": 279,
    "exports": [
     "function TransferenciaDialog"
    ],
@@ -239842,7 +239858,8 @@
     }
    ],
    "errors": [
-    "Erro ao realizar transferência: "
+    "Erro ao realizar transferência: ",
+    "Saldo insuficiente na conta de origem (disponível ${formatCurrency(origem.saldo_atual ?? 0)})"
    ],
    "zod": [
     {
@@ -239881,6 +239898,17 @@
     "AnexoList — upload",
     "envia o arquivo pela edge function com a entidade no FormData",
     "mostra erro quando a edge function recusa o arquivo"
+   ]
+  },
+  "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx": {
+   "path": "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+   "lines": 109,
+   "is_test": true,
+   "doc": "Etapa 042 — os dois diálogos de transferência precisam aplicar as mesmas regras. Este (usado na Tesouraria) não recusava saldo insuficiente e o banco também não barra saldo negativo (o gatilho de saldo só valida a titularidade da conta), então a transferência deixava a conta negativa.",
+   "tests": [
+    "TransferenciaDialog (Tesouraria) — saldo da conta de origem",
+    "recusa transferência acima do saldo e não grava nada",
+    "aceita transferência dentro do saldo e grava"
    ]
   },
   "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx": {
@@ -314054,10 +314082,20 @@
   }
  },
  "git": {
-  "sha": "825e6125cdf141699d7f94cf2ae7d4934af0c3a9",
+  "sha": "7c90b6e4acc24e320d0e5e3afee0e34fb8a04ba3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7c90b6e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)",
+    "files": [
+     "src/components/financeiro/TransferenciaDialog.tsx",
+     "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx"
+    ]
+   },
    {
     "sha": "825e612",
     "date": "2026-12-14",
@@ -314404,15 +314442,6 @@
      "supabase/functions/calcular-slo-metrics-diario/index.ts",
      "supabase/migrations/20261219120100_cron_slo_com_authorization.sql"
     ]
-   },
-   {
-    "sha": "814c378",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): adiciona a view evento_fila_saude, fechando a paridade do kit (#911)",
-    "files": [
-     "supabase/migrations/20261217110000_evento_fila_saude.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -314447,6 +314476,14 @@
    [
     "scripts/ci/audit-env.unit.mjs",
     2
+   ],
+   [
+    "src/components/financeiro/TransferenciaDialog.tsx",
+    1
+   ],
+   [
+    "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+    1
    ],
    [
     "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
@@ -314486,14 +314523,6 @@
    ],
    [
     "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
-    1
-   ],
-   [
-    "docs/archive/PLANO_CORRECAO_MELHORIAS_50_ETAPAS.md",
-    1
-   ],
-   [
-    "docs/archive/analise-prs/validacao-exaustiva.md",
     1
    ]
   ]

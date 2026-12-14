@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 958,
+ "total": 959,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 856
+  "unit": 857
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 647
+   "arquivos": 648
   },
   {
    "padrao": "outro",
@@ -1876,6 +1876,15 @@
     "src/components/financeiro/AnexoList.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/components/financeiro/TransferenciaDialog.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/financeiro/cobranca/__tests__/WhatsAppHistoryIA.somente-leitura.test.tsx",
@@ -8966,6 +8975,7 @@
   "src/components/empresas/EmpresaHeroKPI.tsx": 1,
   "src/components/expert/ExpertHistoryPanel.tsx": 1,
   "src/components/financeiro/AnexoList.tsx": 1,
+  "src/components/financeiro/TransferenciaDialog.tsx": 1,
   "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx": 1,
   "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx": 1,
   "src/components/fornecedores/FornecedorForm.tsx": 3,
