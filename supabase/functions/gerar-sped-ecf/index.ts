@@ -6,6 +6,9 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
+/** FIN-11: arquivo de obrigação legal — o link serve para baixar agora, não para circular. */
+const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
+
 const cleanCnpj = (c: string) => c.replace(/\D/g, '');
 
 async function sha256(text: string): Promise<string> {
@@ -320,7 +323,7 @@ Deno.serve(
         });
       const { data: signed } = await supabase.storage
         .from('relatorios-tributarios')
-        .createSignedUrl(storage_path, 60 * 60 * 24 * 7);
+        .createSignedUrl(storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
 
       const { data: inserted } = await supabase
         .from('sped_contabil_arquivos')
