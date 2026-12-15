@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 10:23 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+
 ## 2026-12-14 21:44 UTC
 
 - **functions** alterado (3): `public.empresa_acessivel(_empresa_id uuid)`, `public.gate_25_policies_sem_tenant()`, `public.has_role(_user_id uuid, _role app_role)`
