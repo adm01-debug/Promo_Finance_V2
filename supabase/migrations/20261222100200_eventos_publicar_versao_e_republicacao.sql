@@ -1,4 +1,4 @@
--- Kit promo-tarefas 0.19.11 (TAREFA do coordenador, item (1) da #1043).
+-- Kit promo-tarefas 0.19.12 (TAREFA do coordenador, item (1) da #1043).
 --
 -- Duas coisas que o modelo do kit (sql/promo_eventos_modelo.sql) tem e o
 -- Finance ainda não tinha:
