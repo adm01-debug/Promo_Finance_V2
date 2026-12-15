@@ -2,7 +2,7 @@
 -- pgTAP: evento 18 do kit (`compra.coleta_autorizada`) libera a parcela de
 -- gravação externa, e o nome antigo (`coleta.liberada`) continua valendo.
 --
--- Migration sob teste: 20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql
+-- Migration sob teste: 20261219170000_coleta_autorizada_e_duplicidade_tipo_array.sql
 --   psql "$DATABASE_URL" -f supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql
 -- ============================================================
 

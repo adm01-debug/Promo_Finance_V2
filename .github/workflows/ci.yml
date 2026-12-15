@@ -520,6 +520,23 @@ jobs:
           fi
           echo "✅ avaliar_regras_duplicidade_pagar usa o array nativo."
 
+      - name: Guarda — coleta autorizada continua liberando a parcela (pgTAP estático)
+        # Se a regra de coleta autorizada parar de liberar a parcela, o cliente
+        # com cobranca combinada some da tela. Estático: le a definicao viva.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql 2>&1 | tee coleta_autorizada.tap
+          if grep -q "not ok" coleta_autorizada.tap; then
+            echo "::error::coleta autorizada deixou de liberar a parcela — cobranca combinada nao aparece."
+            grep "not ok" coleta_autorizada.tap
+            exit 1
+          fi
+          echo "✅ coleta autorizada libera a parcela."
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou
