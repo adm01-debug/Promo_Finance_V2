@@ -7,6 +7,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 import { createLogger } from '../_shared/observability.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
+import { filtrarDestinatariosInternos } from '../_shared/destinatarios-internos.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
@@ -156,6 +157,24 @@ Deno.serve(
             continue;
           }
 
+          // FIN-09: só e-mail de usuário ativo da própria empresa. Endereço
+          // digitado na tela pode ser de qualquer um — o PDF e o link de 7
+          // dias não saem para fora da empresa.
+          const { permitidos, recusados } = await filtrarDestinatariosInternos(
+            sb,
+            ag.empresa_id,
+            ag.destinatarios
+          );
+          if (recusados.length > 0) {
+            logger.warn('destinatario_externo_recusado', {
+              context: { id: ag.id, quantidade: recusados.length },
+            });
+          }
+          if (permitidos.length === 0) {
+            logger.warn('sem_destinatario_interno', { context: { id: ag.id } });
+            continue;
+          }
+
           // Gera o relatório anual reusando edge P6
           const { data: relatorio, error: relErr } = await sb.functions.invoke(
             'gerar-relatorio-anual',
@@ -190,7 +209,7 @@ Deno.serve(
             .createSignedUrl(path, 7 * 24 * 60 * 60);
 
           const ok = await enviarEmail(
-            ag.destinatarios,
+            permitidos,
             `Relatório Tributário ${ag.ano} — ${nomeEmp}`,
             `<p>Olá,</p><p>Segue o relatório tributário automático de <strong>${nomeEmp}</strong> para o ano <strong>${ag.ano}</strong>.</p>`,
             signed?.signedUrl ?? ''
