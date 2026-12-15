@@ -17,16 +17,24 @@ interface CelulaHeatmap {
 }
 
 /**
- * Espécies que existem em `apuracoes_tributarias`. IRPJ/CSLL saiu do mapa: não
- * há coluna apurada para ele em nenhuma tabela, então a célula só poderia ser
- * inventada (era `receita * 3,4%`).
+ * Espécies que existem em `apuracoes_tributarias`. IRPJ/CSLL sai de outra
+ * tabela (`apuracoes_irpj_csll`) porque tem apuração própria por trimestre.
  *
  * PIS/COFINS usam as colunas `*_residual`: na transição da reforma a apuração
  * guarda o resíduo dessas duas, não um débito próprio.
  */
-const TRIBUTOS = ['cbs', 'ibs', 'imposto_seletivo', 'pis', 'cofins', 'icms', 'iss'] as const;
+const TRIBUTOS = [
+  'cbs',
+  'ibs',
+  'imposto_seletivo',
+  'pis',
+  'cofins',
+  'icms',
+  'iss',
+  'irpj_csll',
+] as const;
 type Tributo = (typeof TRIBUTOS)[number];
-const COLUNA_POR_TRIBUTO: Record<Tributo, string> = {
+const COLUNA_POR_TRIBUTO: Record<string, string> = {
   cbs: 'cbs_debitos',
   ibs: 'ibs_debitos',
   imposto_seletivo: 'is_debitos',
@@ -183,8 +191,40 @@ Deno.serve(
           const mes = Number(reg.mes);
           if (!(mes >= 1 && mes <= 12)) continue;
           const porTributo: Record<string, number> = {};
-          for (const t of TRIBUTOS) porTributo[t] = Number(reg[COLUNA_POR_TRIBUTO[t]] ?? 0);
+          for (const t of TRIBUTOS)
+            porTributo[t] =
+              t === 'irpj_csll' ? (porTributo[t] ?? 0) : Number(reg[COLUNA_POR_TRIBUTO[t]] ?? 0);
           valoresPorMes.set(mes, porTributo);
+        }
+
+        // IRPJ/CSLL tem apuração própria. Apuração trimestral não tem `mes`: ela
+        // é lançada no mês de fechamento do período (`periodo_fim`), que é quando
+        // o tributo é devido -- mapeamento determinístico, sem rateio inventado.
+        const { data: irpj, error: erroIrpj } = await supa
+          .from('apuracoes_irpj_csll')
+          .select('mes, periodo_fim, total_tributos')
+          .eq('empresa_id', empresaId)
+          .eq('ano', ano);
+        if (erroIrpj) {
+          console.error('gerar-heatmap-tributario: falha ao ler apuracoes_irpj_csll', erroIrpj);
+          return jsonComCors(
+            { error: 'Erro ao consultar a apuracao de IRPJ/CSLL do ano' },
+            500,
+            req
+          );
+        }
+
+        for (const row of irpj ?? []) {
+          const reg = row as unknown as Record<string, unknown>;
+          const mesProprio = Number(reg.mes);
+          const mes =
+            mesProprio >= 1 && mesProprio <= 12
+              ? mesProprio
+              : Number(String(reg.periodo_fim ?? '').slice(5, 7));
+          if (!(mes >= 1 && mes <= 12)) continue;
+          const atual = valoresPorMes.get(mes) ?? {};
+          atual.irpj_csll = Number(reg.total_tributos ?? 0);
+          valoresPorMes.set(mes, atual);
         }
 
         if (valoresPorMes.size === 0) {
