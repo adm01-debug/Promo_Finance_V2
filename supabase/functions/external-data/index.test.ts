@@ -3,12 +3,20 @@ import { fakeEnv, fakeSupabase, invoke } from '../_shared/testing/contract-harne
 import { createHandler } from './index.ts';
 
 function cenario(
-  opts: { usuario?: boolean; empresaAtiva?: boolean; env?: Record<string, string> } = {}
+  opts: {
+    usuario?: boolean;
+    empresaAtiva?: boolean;
+    env?: Record<string, string>;
+    /** Vínculos do usuário (padrão: admin ativo na empresa-1). */
+    vinculos?: Array<{ empresa_id: string; ativo: boolean }>;
+  } = {}
 ) {
   const externos: string[] = [];
   const local = fakeSupabase({
     tabelas: {
-      user_empresas: opts.empresaAtiva === false ? [] : [{ empresa_id: 'empresa-1', ativo: true }],
+      user_empresas: opts.empresaAtiva === false ? [] : (opts.vinculos ?? [
+        { empresa_id: 'empresa-1', ativo: true },
+      ]),
     },
     auth: {
       getUser: async () =>

@@ -134,20 +134,39 @@ const PAPEIS_CADASTRO_EXTERNO = new Set([
   'gerente',
 ]);
 
+/** FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
+ * membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
+ * listagem exige papel com acesso comercial/operacional no vínculo ativo. */
 async function temPapelDeCadastro(
   client: SupabaseClient,
-  papelDaEmpresa: string | null
+  papeisDosVinculos: ReadonlyArray<{ empresa_id: string; ativo: boolean }>
 ): Promise<boolean> {
-  if (papelDaEmpresa && PAPEIS_CADASTRO_EXTERNO.has(papelDaEmpresa.trim().toLowerCase())) {
-    return true;
+  const vinculosAtivos = papeisDosVinculos.filter((v) => v.ativo);
+  if (vinculosAtivos.length === 0) return false;
+
+  // Papel por empresa (mesma fonte do App: `user_empresas.papel`).
+  const idsAtivos = vinculosAtivos.map((v) => v.empresa_id);
+  const { data: empresas, error: erroEmpresas } = await client
+    .from('user_empresas')
+    .select('empresa_id, papel')
+    .eq('ativo', true);
+  const papeis = new Set<string>();
+  if (!erroEmpresas) {
+    for (const linha of (empresas ?? []) as Array<{ empresa_id: string; papel: string | null }>) {
+      if (idsAtivos.includes(linha.empresa_id) && linha.papel) papeis.add(linha.papel);
+    }
   }
-  const { data: papeis, error } = await client.from('user_roles').select('role').limit(20);
-  if (error) {
-    log.warn('[external-data] falha ao conferir user_roles', { error_message: error.message });
-    return false;
+
+  // Papel global (`user_roles`), usado por admin/master.
+  const { data: roles, error: erroRoles } = await client.from('user_roles').select('role');
+  if (!erroRoles) {
+    for (const linha of (roles ?? []) as Array<{ role: string | null }>) {
+      if (linha.role) papeis.add(linha.role);
+    }
   }
-  return (papeis ?? []).some((linha) =>
-    PAPEIS_CADASTRO_EXTERNO.has(String((linha as { role: string }).role ?? '').toLowerCase())
+
+  return [...papeis].some((papel) =>
+    PAPEIS_CADASTRO_EXTERNO.has(papel.trim().toLowerCase())
   );
 }
 
@@ -187,21 +206,20 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // (read-only). All empresas in Promo Finance share the same external client/supplier
       // dataset. empresa_id is captured for audit trails and telemetry, not for row-level
       // filtering in the external DB (which has no per-empresa partition).
-      const { data: activeEmpresa } = await localSupabase
+      const { data: vinculos } = await localSupabase
         .from('user_empresas')
-        .select('empresa_id, papel')
-        .eq('ativo', true)
-        .limit(1)
-        .maybeSingle();
-      if (!activeEmpresa) {
+        .select('empresa_id, ativo')
+        .eq('ativo', true);
+      const vinculosAtivos = (vinculos ?? []) as Array<{ empresa_id: string; ativo: boolean }>;
+      if (vinculosAtivos.length === 0) {
         return problem(req, 'FORBIDDEN', 'Sem empresa ativa associada ao usuário.');
       }
-      const empresaId = activeEmpresa.empresa_id as string;
+      const empresaId = vinculosAtivos[0].empresa_id;
 
       // FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
       // membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
       // listagem exige papel com acesso comercial/operacional.
-      if (!(await temPapelDeCadastro(localSupabase, activeEmpresa.papel as string | null))) {
+      if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {
         return problem(
           req,
           'FORBIDDEN',
