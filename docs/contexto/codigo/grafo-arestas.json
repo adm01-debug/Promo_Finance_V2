@@ -8816,6 +8816,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
+   "src/lib/reforma-tributaria/calcular-tributos.ts",
+   "src/lib/reforma-tributaria/regras.ts",
+   "src/lib/reforma-tributaria/types.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useOportunidadesElisao.ts": [

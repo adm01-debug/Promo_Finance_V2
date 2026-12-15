@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db18303bb9` · branch `main` · 2026-12-15 10:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac060b00ec` · branch `main` · 2026-12-15 11:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6186,7 +6186,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7459 testes em 767 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7462 testes em 768 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6490,7 +6490,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
-| … +467 linhas — lista completa em `context.json` | | |
+| … +468 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

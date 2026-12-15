@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 988,
+ "total": 989,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 886
+  "unit": 887
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 674
+   "arquivos": 675
   },
   {
    "padrao": "outro",
@@ -3978,6 +3978,15 @@
     "src/hooks/useOperacoesIcms.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useOperacoesTributaveis.fis34.test.tsx",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/hooks/useOperacoesTributaveis.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useOportunidadesElisao.persistencia.test.tsx",
@@ -9495,7 +9504,7 @@
   "src/hooks/useNotasFiscaisLocais.ts": 2,
   "src/hooks/useOnboardingProgress.ts": 1,
   "src/hooks/useOperacoesIcms.ts": 1,
-  "src/hooks/useOperacoesTributaveis.ts": 1,
+  "src/hooks/useOperacoesTributaveis.ts": 2,
   "src/hooks/useOportunidadesElisao.ts": 1,
   "src/hooks/useOptimizedQueries.ts": 1,
   "src/hooks/useOrganizacoes.ts": 2,

@@ -6135,7 +6135,7 @@
    "hooks_exportados": [
     "useOperacoesTributaveis"
    ],
-   "linhas": 433,
+   "linhas": 402,
    "dominio": "hooks",
    "tabelas": [
     "notas_fiscais",
@@ -6157,7 +6157,7 @@
     "src/components/reforma-tributaria/OperacoesLista.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useOportunidadesElisao.ts",

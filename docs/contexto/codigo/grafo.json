@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2390,
- "arestas": 10505,
+ "arestas": 10508,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -281,7 +281,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 31,
+   "depende_de": 32,
    "importado_por": 75
   },
   {

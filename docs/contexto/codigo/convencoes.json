@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (674)",
+   "co-localizado (__tests__) (675)",
    "outro (153)",
    "co-localizado (*.test) (106)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)",
    "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)",
    "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)",
    "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)",
-   "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)",
-   "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)"
+   "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

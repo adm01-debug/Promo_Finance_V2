@@ -4950,8 +4950,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "hooks",
     "lib"
    ],
    "coberto_por_testes": 4,
@@ -5031,8 +5032,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
+    "hooks",
     "lib",
     "lib/nfe",
     "lib/reforma-tributaria"
@@ -5112,8 +5114,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
+    "hooks",
     "lib",
     "lib/contabilidade",
     "lib/reforma-tributaria"
