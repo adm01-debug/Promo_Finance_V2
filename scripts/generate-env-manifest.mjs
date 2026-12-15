@@ -226,6 +226,10 @@ const opcionais = new Set([
   // Sem destinos em `evento_destinos` o despachante não tem a quem entregar;
   // a var só é necessária quando alguém assina o barramento.
   'PROMO_EVENTOS_WEBHOOK_SECRETS',
+  // tarefas-api/tarefas-inbox: `lerSegredos` de segredo vazio resolve para uma
+  // lista vazia e o handler responde 401 `segredo_ausente` em vez de quebrar --
+  // o módulo nunca esteve exposto e continua inerte até alguém provisionar.
+  'PROMO_TAREFAS_WEBHOOK_SECRETS',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,

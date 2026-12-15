@@ -1,15 +1,17 @@
 -- ---------------------------------------------------------------------------
--- Kit promo-tarefas 0.19.11 no Finance (TAREFA do coordenador: "levar a #1043 à
+-- Kit promo-tarefas 0.19.12 no Finance (TAREFA do coordenador: "levar a #1043 à
 -- versão corrente do kit").
 --
 -- A #1043 copiou o MODELO 0.17.1 inteiro para 20261222100000/00050/00100. Esta
 -- migration reaplica o mesmo modelo na versão que está na main do kit
--- (adm01-debug/promo-tarefas, commit da 0.19.11), que é tudo aditivo em relação
--- ao 0.17.1: `create ... if not exists`, `alter ... add column if not exists` e
--- `create or replace function`. Nada do que o 0.17.1 criou é apagado.
+-- (adm01-debug/promo-tarefas, commit 64f5260 da 0.19.12), que é tudo aditivo em
+-- relação ao 0.17.1: `create ... if not exists`, `alter ... add column if not
+-- exists` e `create or replace function`. Nada do que o 0.17.1 criou é apagado.
+-- O SQL do modelo não mudou entre a 0.19.11 e a 0.19.12 (o delta foi em
+-- `contratos/` e `edge/_shared`), então esta é a mesma cópia da 0.19.11.
 --
 -- Arquivo gerado pela cópia do modelo (supabase/promo-tarefas/promo_tarefas_modelo.sql
--- do kit 0.19.11); não edite aqui — mudança só por PR no kit + novo vendor-sync.
+-- do kit 0.19.12); não edite aqui — mudança só por PR no kit + novo vendor-sync.
 -- ---------------------------------------------------------------------------
 -- =============================================================================
 -- promo-tarefas — migration-MODELO (RB-003 · DD-88 · anexo de tarefas §2.2–2.3)
