@@ -372,7 +372,7 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos modelos={relatoriosDisponiveis} onAbrir={abrirModelo} />
+            <RelatoriosModelos modelos={relatoriosDisponiveis} onVisualizar={abrirModelo} />
           </TabsContent>
 
           <TabsContent value="agendados">
