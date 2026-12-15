@@ -1,83 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-
-export type AsaasPaymentStatus =
-  | 'PENDING'
-  | 'RECEIVED'
-  | 'CONFIRMED'
-  | 'OVERDUE'
-  | 'REFUNDED'
-  | 'CANCELLED'
-  | 'CHARGEBACK';
-
-export type AsaasBillingType = 'boleto' | 'pix' | 'credit_card' | 'debit_card';
-
-export interface AsaasCustomer {
-  id: string;
-  asaas_id: string;
-  cliente_id: string | null;
-  empresa_id: string;
-  nome: string;
-  cpf_cnpj: string | null;
-  email: string | null;
-  telefone: string | null;
-  created_at: string;
-}
-
-export interface AsaasPayment {
-  id: string;
-  asaas_id: string;
-  empresa_id: string;
-  asaas_customer_id: string | null;
-  conta_receber_id: string | null;
-  tipo: AsaasBillingType;
-  valor: number;
-  valor_liquido: number | null;
-  data_vencimento: string;
-  data_pagamento: string | null;
-  status: string;
-  descricao: string | null;
-  nosso_numero: string | null;
-  codigo_barras: string | null;
-  linha_digitavel: string | null;
-  pix_qrcode: string | null;
-  pix_copia_cola: string | null;
-  link_boleto: string | null;
-  link_fatura: string | null;
-  sacado_nome?: string;
-  sacado_cpf_cnpj?: string;
-  created_at: string;
-}
-
-export interface AsaasSyncQueueItem {
-  id: string;
-  payment_id: string | null;
-  attempts: number;
-  max_attempts: number;
-  next_retry_at: string | null;
-  status: string;
-  error_history: Record<string, unknown>[] | null;
-}
-
-import { invokeEdge, EdgeFunctionError, handleEdgeError } from '@/lib/edge-function-error';
-
-async function invokeAsaas<T = unknown>(action: string, data: Record<string, unknown>): Promise<T> {
-  const result = await invokeEdge<T>('asaas-proxy', { action, data });
-  if (result && typeof result === 'object') {
-    const errors = (result as { errors?: Array<{ description: string }> }).errors;
-    if (Array.isArray(errors)) {
-      throw new EdgeFunctionError({
-        functionName: 'asaas-proxy',
-        status: 400,
-        code: 'ASAAS_VALIDATION',
-        message: errors.map((e) => e.description).join(', '),
-        body: { details: errors },
-      });
-    }
-  }
-  return result;
-}
+import { handleEdgeError } from '@/lib/edge-function-error';
+import type { AsaasCustomer, AsaasPayment } from './useAsaas.types';
+import { invokeAsaas } from './useAsaas.helpers';
+import { useAsaasFila } from './useAsaasFilaAuditoria';
+import { exigirRegistroLocalDaCobranca } from './useBoletos.helpers';
 
 export function useAsaas(empresaId?: string) {
   const queryClient = useQueryClient();
@@ -153,7 +81,15 @@ export function useAsaas(empresaId?: string) {
   });
 
   const criarCobranca = useMutation({
-    mutationFn: (payload: Record<string, unknown>) => invokeAsaas('criar_cobranca', payload),
+    // A tela do Asaas ignorava `registro_local` e anunciava sucesso mesmo
+    // quando a cobrança não entrou em `asaas_payments` — cobrança invisível no
+    // financeiro, o mesmo defeito que esta PR corrige pelo lado do backend
+    // (achado do Devin na PR #424).
+    mutationFn: async (payload: Record<string, unknown>) => {
+      const resultado = await invokeAsaas('criar_cobranca', payload);
+      exigirRegistroLocalDaCobranca(resultado);
+      return resultado;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['asaas-payments'] });
       toast.success('Cobrança criada com sucesso!');
@@ -330,11 +266,12 @@ export function useAsaas(empresaId?: string) {
   const salvarConfig = useMutation({
     mutationFn: async (payload: Record<string, unknown>) => {
       if (!empresaId) return;
-      const { data: current } = await supabase
+      const { data: current, error: erroCurrent } = await supabase
         .from('asaas_config')
         .select('configuracoes')
         .eq('empresa_id', empresaId)
         .maybeSingle();
+      if (erroCurrent) throw erroCurrent;
       const mergedConfig = {
         ...((current?.configuracoes as Record<string, unknown> | null) || {}),
         ...payload,
@@ -355,6 +292,8 @@ export function useAsaas(empresaId?: string) {
     },
     onError: (e) => handleEdgeError(e, 'Erro ao salvar'),
   });
+
+  const fila = useAsaasFila(empresaId, config?.retry_limit);
 
   const { data: suggestions = [] } = useQuery({
     queryKey: ['asaas-reconciliation-suggestions', empresaId],
@@ -452,20 +391,8 @@ export function useAsaas(empresaId?: string) {
       mutateAsync: async (_asaasId: string) => ({ url: null }),
       isPending: false,
     },
-    auditTrail: [],
-    loadingAudit: false,
     loadingSuggestions: false,
     detailStats: [],
-    syncQueue: [] as AsaasSyncQueueItem[],
-    loadingQueue: false,
-    reprocessarManual: {
-      mutateAsync: async (_payload: Record<string, unknown>) => {},
-      mutate: (_payload: Record<string, unknown>) => {},
-      isPending: false,
-    },
-    exportarAuditoria: { mutate: (_payload?: Record<string, unknown>) => {}, isPending: false },
-    exportarAuditoriaPDF: () => {},
-    queueStats: { pendentes: 0, falhas: 0, sucesso: 0, total: 0 },
-    simularBackoff: { mutate: () => {}, isPending: false },
+    ...fila,
   };
 }

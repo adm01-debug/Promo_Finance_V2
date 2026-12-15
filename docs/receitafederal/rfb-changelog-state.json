@@ -1,0 +1,14 @@
+{
+  "calculadora-rtc-regime-regular": {
+    "tag": "1.7.3",
+    "changelog_sha256": "ca11b5c8a2495ddd89c4991490e6516c9a94a8440a6c1601178541b0747b27fe"
+  },
+  "calculadora-rtc-simples-nacional": {
+    "tag": "1.0.2",
+    "changelog_sha256": "c60edf4a3758d7b8e309b337dc60e68b116781c320094aa63a55e7f1ec455bc5"
+  },
+  "calculadora-rtc-gerador-danfse": {
+    "tag": "1.0.0",
+    "changelog_sha256": "c5ca355eeeb4ae90a9ff8bd846558f306687a2526baf2a566d322e04b079f0a7"
+  }
+}

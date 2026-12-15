@@ -36,36 +36,28 @@ import {
   CheckCircle2,
   Clock,
   Download,
-  FileText,
   Plus,
   RefreshCw,
   Send,
-  TrendingDown,
-  AlertTriangle,
 } from 'lucide-react';
 import { useApuracoesTributarias, ApuracaoTributaria } from '@/hooks/useApuracoesTributarias';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV } from '@/lib/export-utils';
+import { COLUNAS_APURACAO } from './ApuracaoMensal.columns';
 import { ApuracaoDetalheCard } from './apuracao/ApuracaoDetalheCard';
+import { meses } from './ApuracaoMensal.helpers';
 
-const meses = [
-  'Janeiro',
-  'Fevereiro',
-  'Março',
-  'Abril',
-  'Maio',
-  'Junho',
-  'Julho',
-  'Agosto',
-  'Setembro',
-  'Outubro',
-  'Novembro',
-  'Dezembro',
-];
+import { ApuracaoMensalKPICards } from './ApuracaoMensalKPICards';
 
-export function ApuracaoMensal() {
+interface ApuracaoMensalProps {
+  empresaId?: string;
+}
+
+export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps = {}) {
   const { data: empresas } = useAllEmpresas();
-  const empresaId = empresas?.[0]?.id;
+  // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
+  const empresaId = empresaIdProp || empresas?.[0]?.id;
   const { apuracoes, isLoading, criarApuracao, calcularApuracao, transmitirApuracao } =
     useApuracoesTributarias(empresaId);
 
@@ -273,62 +265,11 @@ export function ApuracaoMensal() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid gap-4 md:grid-cols-5">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">CBS Total</CardTitle>
-            <FileText className="h-4 w-4 text-cbs" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-cbs">{formatCurrency(totaisAno.cbs)}</div>
-            <p className="text-xs text-muted-foreground">Ano {anoSelecionado}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">IBS Total</CardTitle>
-            <FileText className="h-4 w-4 text-ibs" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-ibs">{formatCurrency(totaisAno.ibs)}</div>
-            <p className="text-xs text-muted-foreground">Ano {anoSelecionado}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Imposto Seletivo</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-imposto-seletivo" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-imposto-seletivo">
-              {formatCurrency(totaisAno.is)}
-            </div>
-            <p className="text-xs text-muted-foreground">Ano {anoSelecionado}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Tributos Residuais</CardTitle>
-            <TrendingDown className="h-4 w-4 text-residual" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-residual">
-              {formatCurrency(totaisAno.residuais)}
-            </div>
-            <p className="text-xs text-muted-foreground">ICMS/ISS/PIS/COFINS</p>
-          </CardContent>
-        </Card>
-        <Card className="bg-primary/5 border-primary/20">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Total Geral</CardTitle>
-            <Calculator className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">{formatCurrency(totaisAno.total)}</div>
-            <p className="text-xs text-muted-foreground">{apuracoesAno.length} apurações</p>
-          </CardContent>
-        </Card>
-      </div>
+      <ApuracaoMensalKPICards
+        totaisAno={totaisAno}
+        anoSelecionado={anoSelecionado}
+        apuracoesAno={apuracoesAno}
+      />
 
       {/* Table */}
       <Card>
@@ -413,7 +354,15 @@ export function ApuracaoMensal() {
                             <Send className="h-3 w-3" />
                           </Button>
                         )}
-                        <Button size="sm" variant="ghost">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-label={`Baixar apuração de ${meses[ap.mes - 1]}/${ap.ano}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            exportToCSV([ap], COLUNAS_APURACAO, `apuracao-${ap.ano}-${ap.mes}`);
+                          }}
+                        >
                           <Download className="h-3 w-3" />
                         </Button>
                       </div>

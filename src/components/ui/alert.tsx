@@ -53,8 +53,16 @@ export function Alert({
   );
 }
 
-export function AlertTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h5 className={cn('font-medium leading-none tracking-tight', className)} {...props} />;
+export function AlertTitle({
+  className,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <h5 className={cn('font-medium leading-none tracking-tight', className)} {...props}>
+      {children}
+    </h5>
+  );
 }
 
 export function AlertDescription({

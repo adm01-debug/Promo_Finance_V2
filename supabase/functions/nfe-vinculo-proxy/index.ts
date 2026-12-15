@@ -50,7 +50,15 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = await req.json();
     } catch {
-      return json(400, { error: 'Invalid JSON' }, { reason: 'invalid_json' });
+      return json(
+        422,
+        {
+          code: VALIDATION_ERROR_CODE,
+          message: 'JSON malformado',
+          fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+        },
+        { reason: 'invalid_json' }
+      );
     }
 
     const parsed = validatePayload(NfeVinculoProxySchema, raw, 'nfe-vinculo-proxy');
@@ -65,7 +73,7 @@ export function createHandler(deps: HandlerDeps) {
         {
           code: VALIDATION_ERROR_CODE,
           message: 'Payload inválido',
-          fields: normalizeValidationFields(parsed.details ?? parsed.error),
+          fields: normalizeValidationFields(parsed.details),
         },
         { reason: 'schema_violation' }
       );
@@ -150,6 +158,6 @@ function defaultDeps(): HandlerDeps {
   };
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   Deno.serve(withEdgeObservability('nfe-vinculo-proxy', createHandler(defaultDeps())));
 }

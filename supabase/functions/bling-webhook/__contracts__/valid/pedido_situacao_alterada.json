@@ -1,0 +1,15 @@
+{
+  "eventId": "01930000-0000-7000-8000-000000000001",
+  "date": "2026-11-20T12:00:00Z",
+  "version": "v1",
+  "companyId": "empresa-anonimizada-0001",
+  "event": "situacao:alterada",
+  "module": "Pedido de Venda",
+  "data": {
+    "id": 12345678,
+    "numero": 1001,
+    "situacao": {
+      "id": 9
+    }
+  }
+}

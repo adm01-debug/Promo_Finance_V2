@@ -1,12 +1,40 @@
 // Utilitários para exportação de dados em PDF e Excel (CSV)
 
+import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
 import { formatCurrency, formatDate, todayISOLocal } from './formatters';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 export interface ExportColumn<T> {
   key: keyof T | string;
   header: string;
   formatter?: (value: unknown, row: T) => string;
+}
+
+const ESCAPES_HTML: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+/** Escapa texto interpolado em HTML gravado numa janela da mesma origem. */
+export function escapeHtml(value: unknown): string {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ESCAPES_HTML[ch]);
+}
+
+/**
+ * Célula de planilha: célula iniciada por = + - @ ou TAB/CR é fórmula no Excel
+ * e executa ao abrir o arquivo — o apóstrofo força texto.
+ */
+function neutralizarFormula(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
+function celulaCsv(value: string, numerico = false): string {
+  const seguro = numerico ? value : neutralizarFormula(value);
+  return `"${seguro.replace(/"/g, '""')}"`;
 }
 
 // Exportar para CSV (Excel compatível)
@@ -19,7 +47,7 @@ export function exportToCSV<T extends object>(
   const BOM = '\uFEFF';
 
   // Header
-  const headers = columns.map((col) => `"${col.header}"`).join(';');
+  const headers = columns.map((col) => celulaCsv(col.header)).join(';');
 
   // Rows
   const rows = data.map((row) => {
@@ -35,12 +63,12 @@ export function exportToCSV<T extends object>(
           value = col.formatter(value, row);
         } else if (value === null || value === undefined) {
           value = '';
+          return celulaCsv('');
         } else if (typeof value === 'number') {
-          value = value.toString().replace('.', ',');
+          return celulaCsv(value.toString().replace('.', ','), true);
         }
 
-        // Escape quotes and wrap in quotes
-        return `"${String(value).replace(/"/g, '""')}"`;
+        return celulaCsv(String(value));
       })
       .join(';');
   });
@@ -97,11 +125,13 @@ export function exportToPDF<T extends object>(
   }
 ): void {
   // Criar HTML para impressão
-  const printWindow = window.open('', '_blank');
+  // abrirAbaVazia já corta o opener ('noopener' faria window.open devolver null).
+  const printWindow = abrirAbaVazia();
   if (!printWindow) {
     toast.error('Permita pop-ups para exportar PDF');
     return;
   }
+  printWindow.opener = null;
 
   const tableRows = data
     .map((row) => {
@@ -119,7 +149,7 @@ export function exportToPDF<T extends object>(
             value = '-';
           }
 
-          return `<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb; text-align: left;">${value}</td>`;
+          return `<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb; text-align: left;">${escapeHtml(value)}</td>`;
         })
         .join('');
       return `<tr>${cells}</tr>`;
@@ -129,37 +159,20 @@ export function exportToPDF<T extends object>(
   const tableHeaders = columns
     .map(
       (col) =>
-        `<th style="padding: 10px 12px; border-bottom: 2px solid #374151; text-align: left; font-weight: 600; background: #f9fafb;">${col.header}</th>`
+        `<th style="padding: 10px 12px; border-bottom: 2px solid #374151; text-align: left; font-weight: 600; background: #f9fafb;">${escapeHtml(col.header)}</th>`
     )
     .join('');
 
-  const html = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>${title}</title>
-      <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; }
-        h1 { font-size: 24px; margin-bottom: 8px; color: #111827; }
-        .date { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        tr:nth-child(even) { background: #f9fafb; }
-        @media print {
-          body { padding: 0; }
-          @page { margin: 1cm; }
-        }
-      </style>
-    </head>
-    <body>
-      <h1>${title}</h1>
+  const bodyHtml = `
+      <h1>${escapeHtml(title)}</h1>
       <p class="date">Gerado em ${formatDate(new Date())} às ${new Date().toLocaleTimeString('pt-BR')}</p>
       
       ${
         options?.empresa
           ? `
         <div style="margin-bottom: 24px; padding: 16px; background: #f3f4f6; border-radius: 8px;">
-          <h2 style="margin: 0; font-size: 16px;">${options.empresa.nome_fantasia || options.empresa.razao_social}</h2>
-          <p style="margin: 4px 0 0 0; font-size: 12px; color: #4b5563;">CNPJ: ${options.empresa.cnpj}</p>
+          <h2 style="margin: 0; font-size: 16px;">${escapeHtml(options.empresa.nome_fantasia || options.empresa.razao_social)}</h2>
+          <p style="margin: 4px 0 0 0; font-size: 12px; color: #4b5563;">CNPJ: ${escapeHtml(options.empresa.cnpj)}</p>
         </div>
       `
           : ''
@@ -194,13 +207,32 @@ export function exportToPDF<T extends object>(
         <thead><tr>${tableHeaders}</tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
-      <script>window.onload = function() { window.print(); }</script>
-    </body>
-    </html>
   `;
 
-  printWindow.document.write(html);
-  printWindow.document.close();
+  const doc = printWindow.document;
+  doc.title = title;
+  const style = doc.createElement('style');
+  style.textContent = `
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; }
+        h1 { font-size: 24px; margin-bottom: 8px; color: #111827; }
+        .date { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        tr:nth-child(even) { background: #f9fafb; }
+        @media print {
+          body { padding: 0; }
+          @page { margin: 1cm; }
+        }
+  `;
+  doc.head.appendChild(style);
+  // Dados do banco entram no body: sanitiza além do escape, sem document.write
+  // nem <script> inline na janela da mesma origem.
+  doc.body.innerHTML = DOMPurify.sanitize(bodyHtml);
+
+  if (doc.readyState === 'complete') {
+    printWindow.print();
+  } else {
+    printWindow.addEventListener('load', () => printWindow.print(), { once: true });
+  }
 }
 
 // Configurações de colunas pré-definidas para entidades comuns

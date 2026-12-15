@@ -3,7 +3,8 @@ import { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
-import { VisualValidator } from '@/components/ui/ux-validator';
+import { LazyVisualValidator } from '@/components/ui/visual-validator-lazy';
+import { BackButton } from '@/components/navigation/BackButton';
 
 interface PageHeaderProps {
   title: string;
@@ -18,6 +19,12 @@ interface PageHeaderProps {
   className?: string;
   showEmpresaSwitcher?: boolean;
   showUxValidator?: boolean;
+  /**
+   * Voltar no canto superior esquerdo do título. Só para telas fora do
+   * MainLayout: dentro do shell o Voltar já está nos breadcrumbs e no
+   * MobileHeader, e ligar aqui duplicaria o botão.
+   */
+  showBack?: boolean;
 }
 
 export const PageHeader = ({
@@ -33,6 +40,7 @@ export const PageHeader = ({
   className,
   showEmpresaSwitcher = false,
   showUxValidator = false,
+  showBack = false,
 }: PageHeaderProps) => {
   return (
     <motion.div
@@ -40,7 +48,7 @@ export const PageHeader = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       className={cn(
-        'flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 mb-12',
+        'flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 mb-8',
         className
       )}
     >
@@ -52,6 +60,7 @@ export const PageHeader = ({
           </div>
         )}
         <div className="flex items-center gap-3">
+          {showBack && <BackButton placement="page" />}
           {Icon && (
             <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-primary/10 border border-primary/20 text-primary shrink-0">
               <Icon className="h-6 w-6" aria-hidden="true" />
@@ -88,13 +97,13 @@ export const PageHeader = ({
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-white/10 backdrop-blur-2xl shadow-2xl ring-1 ring-white/10">
+      <div className="flex flex-col sm:flex-row items-center gap-3 bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-line-2 backdrop-blur-2xl shadow-2xl ring-1 ring-line-2">
         {showEmpresaSwitcher && (
-          <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
+          <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
             <EmpresaScopeBar />
           </div>
         )}
-        {showUxValidator && <VisualValidator />}
+        {showUxValidator && <LazyVisualValidator />}
         {children}
         {actions && <div className="flex items-center gap-3">{actions}</div>}
       </div>

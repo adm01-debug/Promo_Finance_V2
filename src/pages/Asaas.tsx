@@ -1,6 +1,5 @@
 // PÁGINA: ASAAS - Cobranças & Pagamentos (Full)
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AntecipacaoDialog } from '@/components/asaas/AntecipacaoDialog';
@@ -9,7 +8,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { CreditCard, Plus } from 'lucide-react';
-import { useAsaas, type AsaasPayment } from '@/hooks/useAsaas';
+import { useAsaas } from '@/hooks/useAsaas';
+import { useAsaasAuditTrail } from '@/hooks/useAsaasFilaAuditoria';
+import { useAuth } from '@/hooks/useAuth';
+import { type AsaasPayment } from '@/hooks/useAsaas.types';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { supabase } from '@/integrations/supabase/client';
@@ -23,6 +25,8 @@ import { SegundaViaDialog } from '@/components/asaas/SegundaViaDialog';
 import { LinkPagamentoDialog } from '@/components/asaas/LinkPagamentoDialog';
 import { ExtratoAsaasPanel } from '@/components/asaas/ExtratoAsaasPanel';
 import { WebhooksLogPanel } from '@/components/asaas/WebhooksLogPanel';
+import { AsaasEstatisticasCards } from '@/components/asaas/AsaasEstatisticasCards';
+import { AsaasAuditoriaPanel } from '@/components/asaas/AsaasAuditoriaPanel';
 import { AssinaturasListPanel } from '@/components/asaas/AssinaturasListPanel';
 import { LinksListPanel } from '@/components/asaas/LinksListPanel';
 import { CobrancasTab } from '@/components/asaas/tabs/CobrancasTab';
@@ -39,6 +43,7 @@ import {
   BoletoPreviewDialog,
   QueueHistoryDialog,
 } from './Asaas.parts';
+import { openExternal } from '@/lib/open-external';
 
 const ASAAS_TABS = [
   'cobrancas',
@@ -48,6 +53,7 @@ const ASAAS_TABS = [
   'transfers',
   'webhooks',
   'fila',
+  'auditoria',
   'config',
 ] as const;
 
@@ -55,6 +61,7 @@ export default function Asaas() {
   const [tab, setTab] = useUrlTab('cobrancas', ASAAS_TABS);
   const { data: empresas, isLoading: loadingEmpresas } = useAllEmpresas();
   const empresaId = empresas?.[0]?.id;
+  const { isAdmin } = useAuth();
   const {
     payments,
     loadingPayments,
@@ -62,15 +69,12 @@ export default function Asaas() {
     cancelarCobranca,
     consultarSaldo,
     obterComprovante,
-    auditTrail,
     detailStats,
     config,
     salvarConfig,
     syncQueue,
     loadingQueue,
     reprocessarManual,
-    exportarAuditoria,
-    exportarAuditoriaPDF,
     queueStats,
     simularBackoff,
   } = useAsaas(empresaId);
@@ -101,6 +105,10 @@ export default function Asaas() {
   );
   const [segundaViaDialog, setSegundaViaDialog] = useState<string | null>(null);
   const [selectedPaymentAudit, setSelectedPaymentAudit] = useState<string | null>(null);
+  const { logs: auditTrail, isLoading: loadingAudit } = useAsaasAuditTrail(
+    empresaId,
+    selectedPaymentAudit
+  );
   const [selectedBoletoPreview, setSelectedBoletoPreview] = useState<AsaasPayment | null>(null);
   const [selectedAnticipationId, setSelectedAnticipationId] = useState<string | null>(null);
   const [selectedQueueHistory, setSelectedQueueHistory] = useState<
@@ -137,7 +145,7 @@ export default function Asaas() {
     try {
       const result = await obterComprovante.mutateAsync(asaasId);
       if (result?.url) {
-        window.open(result.url, '_blank');
+        openExternal(result.url);
       } else {
         toast.error('Comprovante ainda não disponível para esta cobrança');
       }
@@ -170,33 +178,29 @@ export default function Asaas() {
 
   if (loadingEmpresas) {
     return (
-      <MainLayout>
-        <div className="space-y-6">
-          <Skeleton className="h-8 w-64" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-24" />
-            ))}
-          </div>
+      <div className="space-y-6">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-24" />
+          ))}
         </div>
-      </MainLayout>
+      </div>
     );
   }
 
   if (!empresaId) {
     return (
-      <MainLayout>
-        <EmptyState
-          icon={CreditCard}
-          title="Nenhuma empresa cadastrada"
-          description="Cadastre uma empresa antes de emitir cobranças ASAAS"
-        />
-      </MainLayout>
+      <EmptyState
+        icon={CreditCard}
+        title="Nenhuma empresa cadastrada"
+        description="Cadastre uma empresa antes de emitir cobranças ASAAS"
+      />
     );
   }
 
   return (
-    <MainLayout>
+    <>
       <div className="space-y-6">
         <AsaasHeader
           saldo={saldo}
@@ -208,6 +212,8 @@ export default function Asaas() {
         />
 
         <AsaasKpis stats={stats} saldo={saldo} />
+
+        <AsaasEstatisticasCards empresaId={empresaId} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <PerformanceChart loading={loadingPayments} detailStats={detailStats} />
@@ -224,6 +230,7 @@ export default function Asaas() {
             <TabsTrigger value="transfers">Histórico Pix</TabsTrigger>
             <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
             <TabsTrigger value="fila">Retentativas</TabsTrigger>
+            <TabsTrigger value="auditoria">Auditoria</TabsTrigger>
             <TabsTrigger value="config">Configurações</TabsTrigger>
           </TabsList>
 
@@ -232,16 +239,29 @@ export default function Asaas() {
           </TabsContent>
 
           <TabsContent value="fila">
-            <FilaTab
-              syncQueue={syncQueue}
-              loadingQueue={loadingQueue}
-              queueStats={queueStats}
-              simularBackoff={simularBackoff}
-              exportarAuditoria={exportarAuditoria}
-              exportarAuditoriaPDF={exportarAuditoriaPDF}
-              reprocessarManualPending={reprocessarManual.isPending}
-              onReprocess={setReprocessDialog}
-              onViewHistory={setSelectedQueueHistory}
+            {isAdmin ? (
+              <FilaTab
+                syncQueue={syncQueue}
+                loadingQueue={loadingQueue}
+                queueStats={queueStats}
+                simularBackoff={simularBackoff}
+                reprocessarManualPending={reprocessarManual.isPending}
+                onReprocess={setReprocessDialog}
+                onViewHistory={setSelectedQueueHistory}
+              />
+            ) : (
+              <EmptyState
+                icon={CreditCard}
+                title="Fila de retentativas restrita"
+                description="Somente administradores acompanham e reprocessam a fila de sincronização do Asaas."
+              />
+            )}
+          </TabsContent>
+
+          <TabsContent value="auditoria">
+            <AsaasAuditoriaPanel
+              empresaId={empresaId}
+              empresaNome={empresas?.[0]?.nome_fantasia ?? empresas?.[0]?.razao_social}
             />
           </TabsContent>
 
@@ -273,7 +293,7 @@ export default function Asaas() {
                 <Plus className="h-4 w-4 mr-1" /> Nova Assinatura
               </Button>
             </div>
-            <AssinaturasListPanel key={`subs-${refreshKey}`} empresaId={empresaId} />
+            <AssinaturasListPanel empresaId={empresaId} />
           </TabsContent>
 
           <TabsContent value="links" className="space-y-4">
@@ -288,118 +308,109 @@ export default function Asaas() {
           <TabsContent value="extrato">
             <ExtratoAsaasPanel empresaId={empresaId} />
           </TabsContent>
-
           <TabsContent value="webhooks">
             <WebhooksLogPanel />
           </TabsContent>
         </Tabs>
+        {/* Dialogs */}
+        <NovaCobrancaDialog open={dialogOpen} onOpenChange={setDialogOpen} empresaId={empresaId} />
+        <TransferenciaPixDialog
+          open={pixTransferOpen}
+          onOpenChange={setPixTransferOpen}
+          empresaId={empresaId}
+        />
+        <ClientesAsaasDialog
+          open={clientesOpen}
+          onOpenChange={setClientesOpen}
+          empresaId={empresaId}
+        />
+        <AssinaturaDialog
+          open={assinaturaOpen}
+          onOpenChange={(v) => {
+            setAssinaturaOpen(v);
+            if (!v) setRefreshKey((k) => k + 1);
+          }}
+          empresaId={empresaId}
+        />
+        <LinkPagamentoDialog
+          open={linkPagamentoOpen}
+          onOpenChange={(v) => {
+            setLinkPagamentoOpen(v);
+            if (!v) setRefreshKey((k) => k + 1);
+          }}
+          empresaId={empresaId}
+        />
+        <AuditTrailDialog
+          isOpen={!!selectedPaymentAudit}
+          onClose={() => setSelectedPaymentAudit(null)}
+          paymentId={selectedPaymentAudit}
+          logs={auditTrail}
+          isLoading={loadingAudit}
+        />
+        {pixQrDialog && (
+          <PixQrCodeDialog
+            open={!!pixQrDialog}
+            onOpenChange={(v) => !v && setPixQrDialog(null)}
+            asaasId={pixQrDialog.asaasId}
+            pixCopiaCola={pixQrDialog.pixCola}
+            pixQrcode={pixQrDialog.pixQr}
+            empresaId={empresaId}
+          />
+        )}
+        {estornoDialog && (
+          <EstornoDialog
+            open={!!estornoDialog}
+            onOpenChange={(v) => !v && setEstornoDialog(null)}
+            asaasId={estornoDialog.asaasId}
+            valorOriginal={estornoDialog.valor}
+            empresaId={empresaId}
+          />
+        )}
+        {segundaViaDialog && (
+          <SegundaViaDialog
+            open={!!segundaViaDialog}
+            onOpenChange={(v) => !v && setSegundaViaDialog(null)}
+            asaasId={segundaViaDialog}
+            empresaId={empresaId}
+          />
+        )}
+        <ConfirmationDialog
+          isOpen={!!cancelConfirm}
+          onClose={() => setCancelConfirm(null)}
+          title="Cancelar Cobrança"
+          message="Tem certeza que deseja cancelar esta cobrança? Esta ação não pode ser desfeita."
+          type="danger"
+          confirmText="Sim, Cancelar"
+          onConfirm={handleCancelar}
+          isLoading={cancelarCobranca.isPending}
+        />
+        <ReprocessDialog
+          isOpen={!!reprocessDialog}
+          onClose={() => setReprocessDialog(null)}
+          asaasId={reprocessDialog?.asaasId}
+          reason={reprocessReason}
+          onReasonChange={setReprocessReason}
+          onConfirm={handleReprocessar}
+          isLoading={reprocessarManual.isPending}
+        />
+        <BoletoPreviewDialog
+          payment={selectedBoletoPreview}
+          empresaNome={empresas?.[0]?.razao_social}
+          empresaCnpj={empresas?.[0]?.cnpj}
+          onClose={() => setSelectedBoletoPreview(null)}
+        />
+        {/* Dialog de Antecipação */}
+        <AntecipacaoDialog
+          paymentId={selectedAnticipationId}
+          onClose={() => setSelectedAnticipationId(null)}
+          empresaId={empresaId}
+        />
+        <QueueHistoryDialog
+          isOpen={!!selectedQueueHistory}
+          onClose={() => setSelectedQueueHistory(null)}
+          logs={selectedQueueHistory}
+        />
       </div>
-
-      {/* Dialogs */}
-      <NovaCobrancaDialog open={dialogOpen} onOpenChange={setDialogOpen} empresaId={empresaId} />
-      <TransferenciaPixDialog
-        open={pixTransferOpen}
-        onOpenChange={setPixTransferOpen}
-        empresaId={empresaId}
-      />
-      <ClientesAsaasDialog
-        open={clientesOpen}
-        onOpenChange={setClientesOpen}
-        empresaId={empresaId}
-      />
-      <AssinaturaDialog
-        open={assinaturaOpen}
-        onOpenChange={(v) => {
-          setAssinaturaOpen(v);
-          if (!v) setRefreshKey((k) => k + 1);
-        }}
-        empresaId={empresaId}
-      />
-      <LinkPagamentoDialog
-        open={linkPagamentoOpen}
-        onOpenChange={(v) => {
-          setLinkPagamentoOpen(v);
-          if (!v) setRefreshKey((k) => k + 1);
-        }}
-        empresaId={empresaId}
-      />
-
-      <AuditTrailDialog
-        isOpen={!!selectedPaymentAudit}
-        onClose={() => setSelectedPaymentAudit(null)}
-        paymentId={selectedPaymentAudit}
-        logs={auditTrail}
-      />
-
-      {pixQrDialog && (
-        <PixQrCodeDialog
-          open={!!pixQrDialog}
-          onOpenChange={(v) => !v && setPixQrDialog(null)}
-          asaasId={pixQrDialog.asaasId}
-          pixCopiaCola={pixQrDialog.pixCola}
-          pixQrcode={pixQrDialog.pixQr}
-          empresaId={empresaId}
-        />
-      )}
-
-      {estornoDialog && (
-        <EstornoDialog
-          open={!!estornoDialog}
-          onOpenChange={(v) => !v && setEstornoDialog(null)}
-          asaasId={estornoDialog.asaasId}
-          valorOriginal={estornoDialog.valor}
-          empresaId={empresaId}
-        />
-      )}
-
-      {segundaViaDialog && (
-        <SegundaViaDialog
-          open={!!segundaViaDialog}
-          onOpenChange={(v) => !v && setSegundaViaDialog(null)}
-          asaasId={segundaViaDialog}
-          empresaId={empresaId}
-        />
-      )}
-
-      <ConfirmationDialog
-        isOpen={!!cancelConfirm}
-        onClose={() => setCancelConfirm(null)}
-        title="Cancelar Cobrança"
-        message="Tem certeza que deseja cancelar esta cobrança? Esta ação não pode ser desfeita."
-        type="danger"
-        confirmText="Sim, Cancelar"
-        onConfirm={handleCancelar}
-        isLoading={cancelarCobranca.isPending}
-      />
-      <ReprocessDialog
-        isOpen={!!reprocessDialog}
-        onClose={() => setReprocessDialog(null)}
-        asaasId={reprocessDialog?.asaasId}
-        reason={reprocessReason}
-        onReasonChange={setReprocessReason}
-        onConfirm={handleReprocessar}
-        isLoading={reprocessarManual.isPending}
-      />
-
-      <BoletoPreviewDialog
-        payment={selectedBoletoPreview}
-        empresaNome={empresas?.[0]?.razao_social}
-        empresaCnpj={empresas?.[0]?.cnpj}
-        onClose={() => setSelectedBoletoPreview(null)}
-      />
-
-      {/* Dialog de Antecipação */}
-      <AntecipacaoDialog
-        paymentId={selectedAnticipationId}
-        onClose={() => setSelectedAnticipationId(null)}
-        empresaId={empresaId}
-      />
-
-      <QueueHistoryDialog
-        isOpen={!!selectedQueueHistory}
-        onClose={() => setSelectedQueueHistory(null)}
-        logs={selectedQueueHistory}
-      />
-    </MainLayout>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
+import { confetti } from '@/lib/confetti-lazy';
 import { ArrowRight, Building2, Loader2, Search, ShieldCheck } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import {
 import { applyCnpjMask } from '@/lib/masks';
 import { useCnpjaLookup, type CnpjaData } from '@/hooks/useCnpjaLookup';
 import { useAllEmpresas, useCriarEmpresa } from '@/hooks/useEmpresas';
+import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { StepConvidarContador } from '@/components/tributario/onboarding/StepConvidarContador';
 import { useResolucaoCnae } from '@/hooks/useCnaes';
@@ -31,20 +32,39 @@ import {
   StepIndicator,
   type Step,
 } from './OnboardingTributario.parts';
-import { regimeLabel } from './OnboardingTributario.helpers';
+import { passoComApoio, regimeLabel } from './OnboardingTributario.helpers';
 
-const DRAFT_KEY = 'tributario:onboarding:draft';
+/**
+ * N-137: o rascunho era uma chave única por navegador, sem usuário. Em máquina
+ * compartilhada, quem abrisse a tela retomava o onboarding de outra pessoa —
+ * CNPJ consultado e empresa selecionada incluídos. Agora é uma chave por
+ * usuário.
+ */
+const draftKey = (userId: string) => `tributario:onboarding:draft:${userId}`;
+
+/** Chave antiga, sem usuário. Migrada uma vez e removida (o plano pede migrar,
+ *  não descartar: havia rascunho em andamento nos navegadores). */
+const DRAFT_KEY_LEGADO = 'tributario:onboarding:draft';
 
 interface Draft {
   step: Step;
   cnpjInput: string;
   empresaSelecionadaId: string;
+  /** Resultado do CNPJá: sem ele o passo 2 não tem o que mostrar ao retomar. */
+  cnpjData?: CnpjaData | null;
 }
 
-function loadDraft(): Draft | null {
+function loadDraft(userId: string): Draft | null {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? (JSON.parse(raw) as Draft) : null;
+    const raw = localStorage.getItem(draftKey(userId));
+    if (raw) return JSON.parse(raw) as Draft;
+    // Rascunho da chave antiga: adota para este usuário e apaga a chave sem
+    // dono, para não ser oferecido ao próximo que abrir a tela.
+    const legado = localStorage.getItem(DRAFT_KEY_LEGADO);
+    if (!legado) return null;
+    localStorage.setItem(draftKey(userId), legado);
+    localStorage.removeItem(DRAFT_KEY_LEGADO);
+    return JSON.parse(legado) as Draft;
   } catch {
     return null;
   }
@@ -52,14 +72,23 @@ function loadDraft(): Draft | null {
 
 export default function OnboardingTributario() {
   const navigate = useNavigate();
-  const draft = loadDraft();
+  // `ProtectedRoute` só monta esta tela com sessão resolvida (retorna loader
+  // enquanto `isRoleLoading` e redireciona sem `user`), então o id já está
+  // disponível na primeira renderização — é o que o rascunho inicial precisa.
+  const { user } = useAuth();
+  const chaveRascunho = draftKey(user?.id ?? 'anonimo');
+  const [draft] = useState(() => loadDraft(user?.id ?? 'anonimo'));
   const [step, setStep] = useState<Step>(draft?.step ?? 1);
   const [cnpjInput, setCnpjInput] = useState(draft?.cnpjInput ?? '');
-  const [cnpjData, setCnpjData] = useState<CnpjaData | null>(null);
+  const [cnpjData, setCnpjData] = useState<CnpjaData | null>(draft?.cnpjData ?? null);
   const [cached, setCached] = useState<{ at?: string } | null>(null);
   const [empresaSelecionadaId, setEmpresaSelecionadaId] = useState<string>(
     draft?.empresaSelecionadaId ?? ''
   );
+
+  // Passo exibido: recua quando o rascunho aponta para um passo sem o dado de
+  // apoio (rascunho antigo sem cnpjData, empresa perdida), nunca tela vazia.
+  const passo = passoComApoio(step, !!cnpjData, !!empresaSelecionadaId);
 
   const lookup = useCnpjaLookup();
   const { data: empresas = [] } = useAllEmpresas();
@@ -76,13 +105,19 @@ export default function OnboardingTributario() {
   useEffect(() => {
     try {
       localStorage.setItem(
-        DRAFT_KEY,
-        JSON.stringify({ step, cnpjInput, empresaSelecionadaId } satisfies Draft)
+        chaveRascunho,
+        JSON.stringify({
+          step: passo,
+          cnpjInput,
+          empresaSelecionadaId,
+          // `raw` (resposta bruta da API) não é usado na tela: fica fora do rascunho.
+          cnpjData: cnpjData ? { ...cnpjData, raw: null } : null,
+        } satisfies Draft)
       );
     } catch {
       /* ignore */
     }
-  }, [step, cnpjInput, empresaSelecionadaId]);
+  }, [chaveRascunho, passo, cnpjInput, empresaSelecionadaId, cnpjData]);
 
   const handleBuscar = async () => {
     const result = await lookup.mutateAsync(cnpjInput);
@@ -96,6 +131,18 @@ export default function OnboardingTributario() {
       if (existente) setEmpresaSelecionadaId(existente.id);
     }
   };
+
+  // Rascunho de antes de cnpjData ser salvo: refaz a consulta (cacheada no
+  // CNPJá) com o CNPJ já preenchido; ao chegar o dado o passo salvo volta.
+  useEffect(() => {
+    if (draft && draft.step >= 2 && !draft.cnpjData && cnpjInput.replace(/\D/g, '').length === 14) {
+      handleBuscar().catch(() => {
+        /* useCnpjaLookup já avisa o erro; o usuário segue no passo 1 */
+      });
+    }
+    // Só na montagem: retomada do rascunho.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCriarEmpresa = async () => {
     if (!cnpjData) return;
@@ -139,7 +186,7 @@ export default function OnboardingTributario() {
       colors: ['#33d493', '#7c5cff', '#9d86ff', '#f7b84e'],
     });
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(chaveRascunho);
     } catch {
       /* ignore */
     }
@@ -162,10 +209,10 @@ export default function OnboardingTributario() {
         </p>
       </motion.div>
 
-      <StepIndicator current={step} />
+      <StepIndicator current={passo} />
 
       <AnimatePresence mode="wait">
-        {step === 1 && (
+        {passo === 1 && (
           <motion.div
             key="step-1"
             initial={{ opacity: 0, x: 16 }}
@@ -238,7 +285,7 @@ export default function OnboardingTributario() {
           </motion.div>
         )}
 
-        {step === 2 && cnpjData && (
+        {passo === 2 && cnpjData && (
           <motion.div
             key="step-2"
             initial={{ opacity: 0, x: 16 }}
@@ -316,7 +363,7 @@ export default function OnboardingTributario() {
           </motion.div>
         )}
 
-        {step === 3 && (
+        {passo === 3 && (
           <StepImportarHistorico
             key="step-3"
             onVoltar={() => setStep(2)}
@@ -325,7 +372,7 @@ export default function OnboardingTributario() {
           />
         )}
 
-        {step === 4 && (
+        {passo === 4 && (
           <motion.div
             key="step-4"
             initial={{ opacity: 0, x: 16 }}

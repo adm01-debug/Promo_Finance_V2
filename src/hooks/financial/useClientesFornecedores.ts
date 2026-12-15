@@ -1,5 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { STALE_TIMES } from '@/lib/queryClient';
+import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { supabase } from '@/integrations/supabase/client';
 import { fetchExternalData, isExternalDataNotConfigured } from './externalData';
 import type { Cliente, ExternalCliente, Fornecedor } from './types';
@@ -11,10 +14,20 @@ interface FetchResult<T> {
   fallback?: boolean;
 }
 
-async function fetchClientesFromLocal(): Promise<FetchResult<ExternalCliente>> {
+/*
+ * Escopo de empresa (E-052): a base externa (Edge Function `external-data`) é
+ * um cadastro único compartilhado por todas as empresas — a própria função
+ * documenta que não há partição por empresa lá. O fallback local, porém, lê
+ * `clientes`/`fornecedores` deste banco, que são por empresa: filtra sempre
+ * pela empresa ativa, e sem empresa nenhuma consulta sai (`enabled`).
+ */
+async function fetchClientesFromLocal(
+  empresaId: string | null
+): Promise<FetchResult<ExternalCliente>> {
   const { data, error } = await supabase
     .from('clientes')
     .select('*')
+    .eq('empresa_id', exigirEmpresa(empresaId))
     .order('razao_social', { ascending: true })
     .limit(200);
   if (error) throw error;
@@ -22,10 +35,13 @@ async function fetchClientesFromLocal(): Promise<FetchResult<ExternalCliente>> {
   return { data: rows, total: rows.length, total_pages: 1 };
 }
 
-async function fetchFornecedoresFromLocal(): Promise<FetchResult<ExternalCliente>> {
+async function fetchFornecedoresFromLocal(
+  empresaId: string | null
+): Promise<FetchResult<ExternalCliente>> {
   const { data, error } = await supabase
     .from('fornecedores')
     .select('*')
+    .eq('empresa_id', exigirEmpresa(empresaId))
     .order('razao_social', { ascending: true })
     .limit(200);
   if (error) throw error;
@@ -34,15 +50,17 @@ async function fetchFornecedoresFromLocal(): Promise<FetchResult<ExternalCliente
 }
 
 export function useClientes() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['clientes', 'external'],
+    queryKey: queryKeys.clientes.externos(currentEmpresaId),
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const result = await fetchExternalData<ExternalCliente>({
         tabela: 'clientes',
         limit: 200,
       });
       if (isExternalDataNotConfigured(result)) {
-        const fallback = await fetchClientesFromLocal();
+        const fallback = await fetchClientesFromLocal(currentEmpresaId);
         return fallback.data;
       }
       return (result.data || []) as ExternalCliente[];
@@ -53,15 +71,17 @@ export function useClientes() {
 }
 
 export function useFornecedores() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['fornecedores', 'external'],
+    queryKey: queryKeys.fornecedores.externos(currentEmpresaId),
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const result = await fetchExternalData<ExternalCliente>({
         tabela: 'fornecedores',
         limit: 200,
       });
       if (isExternalDataNotConfigured(result)) {
-        const fallback = await fetchFornecedoresFromLocal();
+        const fallback = await fetchFornecedoresFromLocal(currentEmpresaId);
         return fallback.data;
       }
       return (result.data || []) as ExternalCliente[];
@@ -82,9 +102,11 @@ export interface PaginatedClientesParams {
 
 export function useClientesPaginated(params: PaginatedClientesParams) {
   const { page, pageSize, search } = params;
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useQuery({
-    queryKey: ['clientes', 'paginated', 'external', page, pageSize, search],
+    queryKey: queryKeys.clientes.externosPaginados(currentEmpresaId, page, pageSize, search),
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const result = await fetchExternalData<Cliente>({
         tabela: 'clientes',
@@ -94,7 +116,7 @@ export function useClientesPaginated(params: PaginatedClientesParams) {
       });
 
       if (isExternalDataNotConfigured(result)) {
-        const fallback = await fetchClientesFromLocal();
+        const fallback = await fetchClientesFromLocal(currentEmpresaId);
         let data = fallback.data;
         if (search) {
           const needle = search.toLowerCase();
@@ -115,6 +137,10 @@ export function useClientesPaginated(params: PaginatedClientesParams) {
       };
     },
     staleTime: STALE_TIMES.config,
+    // Paginar mantém a página atual na tela ("Atualizando…") em vez de trocar
+    // a tabela pelo skeleton; só dentro da mesma empresa (E-044).
+    meta: { escopo: currentEmpresaId },
+    placeholderData: manterPaginaAnterior(currentEmpresaId),
   });
 }
 
@@ -128,9 +154,11 @@ export interface PaginatedFornecedoresParams {
 
 export function useFornecedoresPaginated(params: PaginatedFornecedoresParams) {
   const { page, pageSize, search } = params;
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useQuery({
-    queryKey: ['fornecedores', 'paginated', 'external', page, pageSize, search],
+    queryKey: queryKeys.fornecedores.externosPaginados(currentEmpresaId, page, pageSize, search),
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const result = await fetchExternalData<Fornecedor>({
         tabela: 'fornecedores',
@@ -140,7 +168,7 @@ export function useFornecedoresPaginated(params: PaginatedFornecedoresParams) {
       });
 
       if (isExternalDataNotConfigured(result)) {
-        const fallback = await fetchFornecedoresFromLocal();
+        const fallback = await fetchFornecedoresFromLocal(currentEmpresaId);
         let data = fallback.data;
         if (search) {
           const needle = search.toLowerCase();
@@ -161,5 +189,9 @@ export function useFornecedoresPaginated(params: PaginatedFornecedoresParams) {
       };
     },
     staleTime: STALE_TIMES.config,
+    // Paginar mantém a página atual na tela ("Atualizando…") em vez de trocar
+    // a tabela pelo skeleton; só dentro da mesma empresa (E-044).
+    meta: { escopo: currentEmpresaId },
+    placeholderData: manterPaginaAnterior(currentEmpresaId),
   });
 }

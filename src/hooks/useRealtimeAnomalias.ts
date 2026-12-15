@@ -9,6 +9,7 @@ import {
   shouldNotify,
   type ToastAcaoKey,
 } from '@/hooks/useAnomaliaPreferences';
+import { logger } from '@/lib/logger';
 
 const TIPO_LABEL: Record<string, string> = {
   movimentacao_outlier: 'Movimentação atípica',
@@ -70,11 +71,12 @@ export function useRealtimeAnomalias() {
           // Busca nome do centro de custo associado (quando houver) para enriquecer o toast
           let centroCustoNome: string | null = null;
           if (a.centro_custo_id) {
-            const { data: cc } = await supabase
+            const { data: cc, error: erroCc } = await supabase
               .from('centros_custo')
               .select('nome, codigo')
               .eq('id', a.centro_custo_id)
               .maybeSingle();
+            if (erroCc) logger.warn('[useRealtimeAnomalias.ts] leitura falhou', erroCc);
             if (cc) centroCustoNome = `${cc.codigo} — ${cc.nome}`;
           }
 
@@ -178,7 +180,7 @@ export function useRealtimeAnomalias() {
               tipo_anomalia: a.tipo_anomalia ?? null,
               titulo,
               descricao: descricaoToast ?? null,
-              // TODO(2026-08-14): centro_custo_id removido — não existe em anomalia_toast_eventos (types.ts)
+              centro_custo_id: a.centro_custo_id ?? null,
               centro_custo_nome: centroCustoNome,
               acoes_disponiveis: acoesDisponiveis,
               duracao_segundos: duracaoSeg,

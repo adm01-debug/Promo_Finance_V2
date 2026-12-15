@@ -1,8 +1,9 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
 export function useConciliacaoAudit(empresaId?: string) {
+  const queryClient = useQueryClient();
   const runAudit = useMutation({
     mutationFn: async () => {
       if (!empresaId) return;
@@ -11,11 +12,12 @@ export function useConciliacaoAudit(empresaId?: string) {
       const threeDaysAgo = new Date();
       threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
 
-      const { data: pendentes } = await supabase
+      const { data: pendentes, error: erroPendentes } = await supabase
         .from('transacoes_bancarias')
         .select('*, contas_bancarias(empresa_id)')
         .eq('conciliada', false)
         .lt('data', threeDaysAgo.toISOString());
+      if (erroPendentes) throw erroPendentes;
 
       const pendentesDaEmpresa = (pendentes ?? []).filter((p) => {
         const cb = (
@@ -40,10 +42,11 @@ export function useConciliacaoAudit(empresaId?: string) {
       }
 
       // 2. Buscar divergências de saldo registradas
-      const { data: divergencias } = await supabase
+      const { data: divergencias, error: erroDivergencias } = await supabase
         .from('divergencias_conciliacao')
         .select('*')
         .eq('status', 'pendente');
+      if (erroDivergencias) throw erroDivergencias;
 
       if (divergencias && divergencias.length > 0) {
         // Alertas já são criados na importação, mas podemos reforçar aqui se necessário
@@ -52,6 +55,9 @@ export function useConciliacaoAudit(empresaId?: string) {
       return { pendentes: pendentesDaEmpresa.length, divergencias: divergencias?.length || 0 };
     },
     onSuccess: () => {
+      // A auditoria pode criar alerta de pendência: sino e lista atualizam (E-054).
+      void queryClient.invalidateQueries({ queryKey: ['alertas'] });
+      void queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
       toast.success('Auditoria de conciliação concluída');
     },
   });

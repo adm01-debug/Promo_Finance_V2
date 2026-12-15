@@ -11,6 +11,7 @@ import { KpiCard } from './wizard-atoms';
 import type { Step, WizardResultado } from './types';
 import { buildDivergRows, createGoToAnchor } from './crosscheck';
 import { CrossCheckCard, RegistroRecibo, ResultadoAlertas } from './Step3DownloadParts';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   resultado: WizardResultado;
@@ -202,7 +203,7 @@ export function Step3Download({
           total_lancamentos: resultado.total_lancamentos,
           total_linhas: resultado.total_linhas,
         }}
-        onDownloadTxt={() => window.open(resultado.url, '_blank')}
+        onDownloadTxt={() => openExternal(resultado.url)}
         onDownloadZip={() => baixarZip()}
       />
 

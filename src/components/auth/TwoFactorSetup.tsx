@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
+import { registrarSessaoMfa } from '@/lib/mfa-sessoes';
 import { toast } from 'sonner';
 import { ShieldCheck, Smartphone, Copy, CheckCircle2, Loader2, QrCode } from 'lucide-react';
 
@@ -20,6 +22,10 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
   const [verifyCode, setVerifyCode] = useState('');
+
+  // Fator já criado e ainda não verificado: sair no meio deixa o 2FA
+  // pela metade, então pede confirmação (N-124).
+  useUnsavedChangesGuard(step !== 'intro');
 
   const handleEnroll = async () => {
     setIsLoading(true);
@@ -67,6 +73,7 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
 
       if (verifyError) throw verifyError;
 
+      await registrarSessaoMfa(factorId);
       toast.success('2FA configurado com sucesso!');
       onComplete?.();
     } catch (error: unknown) {
@@ -144,7 +151,12 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
                   <Label className="text-xs text-muted-foreground">Ou digite manualmente:</Label>
                   <div className="flex gap-2">
                     <Input value={secret} readOnly className="font-mono text-xs" />
-                    <Button size="icon" variant="outline" onClick={copySecret}>
+                    <Button
+                      aria-label="Copiar chave secreta"
+                      size="icon"
+                      variant="outline"
+                      onClick={copySecret}
+                    >
                       <Copy className="h-4 w-4" />
                     </Button>
                   </div>

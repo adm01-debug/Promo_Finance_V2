@@ -78,6 +78,7 @@ export function useCreateConversation() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (titulo?: string): Promise<ExpertConversation> => {
       const {
         data: { user },

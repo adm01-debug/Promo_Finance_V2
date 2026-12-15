@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 import { Shield, Gavel, Plus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -48,8 +49,11 @@ const statusColorProt: Record<string, string> = {
 };
 
 export function NegativacoesProtestosPanel() {
-  const { data: negativacoes, isLoading: loadingNeg } = useNegativacoes();
-  const { data: protestos, isLoading: loadingProt } = useProtestos();
+  const { currentEmpresaId } = useAuth();
+  const { data: negativacoes, isLoading: loadingNeg } = useNegativacoes(
+    currentEmpresaId ?? undefined
+  );
+  const { data: protestos, isLoading: loadingProt } = useProtestos(currentEmpresaId ?? undefined);
   const createNeg = useCreateNegativacao();
   const createProt = useCreateProtesto();
   const updateNeg = useUpdateNegativacao();
@@ -135,18 +139,18 @@ export function NegativacoesProtestosPanel() {
                 Nova Negativação
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby={undefined}>
               <DialogHeader>
                 <DialogTitle>Registrar Negativação</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Bureau</Label>
+                  <Label htmlFor="negativacao-bureau">Bureau</Label>
                   <Select
                     value={negForm.bureau}
                     onValueChange={(v) => setNegForm((f) => ({ ...f, bureau: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="negativacao-bureau">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -157,23 +161,26 @@ export function NegativacoesProtestosPanel() {
                   </Select>
                 </div>
                 <div>
-                  <Label>Valor</Label>
+                  <Label htmlFor="negativacao-valor">Valor</Label>
                   <Input
+                    id="negativacao-valor"
                     type="number"
                     value={negForm.valor}
                     onChange={(e) => setNegForm((f) => ({ ...f, valor: e.target.value }))}
                   />
                 </div>
                 <div>
-                  <Label>Motivo</Label>
+                  <Label htmlFor="negativacao-motivo">Motivo</Label>
                   <Input
+                    id="negativacao-motivo"
                     value={negForm.motivo}
                     onChange={(e) => setNegForm((f) => ({ ...f, motivo: e.target.value }))}
                   />
                 </div>
                 <div>
-                  <Label>Observações</Label>
+                  <Label htmlFor="negativacao-observacoes">Observações</Label>
                   <Textarea
+                    id="negativacao-observacoes"
                     value={negForm.observacoes}
                     onChange={(e) => setNegForm((f) => ({ ...f, observacoes: e.target.value }))}
                   />
@@ -270,30 +277,33 @@ export function NegativacoesProtestosPanel() {
                 Novo Protesto
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby={undefined}>
               <DialogHeader>
                 <DialogTitle>Registrar Protesto</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Valor</Label>
+                  <Label htmlFor="negativacao-valor-2">Valor</Label>
                   <Input
+                    id="negativacao-valor-2"
                     type="number"
                     value={protForm.valor}
                     onChange={(e) => setProtForm((f) => ({ ...f, valor: e.target.value }))}
                   />
                 </div>
                 <div>
-                  <Label>Cartório</Label>
+                  <Label htmlFor="negativacao-cartorio">Cartório</Label>
                   <Input
+                    id="negativacao-cartorio"
                     value={protForm.cartorio}
                     onChange={(e) => setProtForm((f) => ({ ...f, cartorio: e.target.value }))}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label>Cidade</Label>
+                    <Label htmlFor="negativacao-cidade">Cidade</Label>
                     <Input
+                      id="negativacao-cidade"
                       value={protForm.cidade_cartorio}
                       onChange={(e) =>
                         setProtForm((f) => ({ ...f, cidade_cartorio: e.target.value }))
@@ -301,8 +311,9 @@ export function NegativacoesProtestosPanel() {
                     />
                   </div>
                   <div>
-                    <Label>Estado</Label>
+                    <Label htmlFor="negativacao-estado">Estado</Label>
                     <Input
+                      id="negativacao-estado"
                       value={protForm.estado_cartorio}
                       onChange={(e) =>
                         setProtForm((f) => ({ ...f, estado_cartorio: e.target.value }))
@@ -312,8 +323,9 @@ export function NegativacoesProtestosPanel() {
                   </div>
                 </div>
                 <div>
-                  <Label>Observações</Label>
+                  <Label htmlFor="negativacao-observacoes-2">Observações</Label>
                   <Textarea
+                    id="negativacao-observacoes-2"
                     value={protForm.observacoes}
                     onChange={(e) => setProtForm((f) => ({ ...f, observacoes: e.target.value }))}
                   />

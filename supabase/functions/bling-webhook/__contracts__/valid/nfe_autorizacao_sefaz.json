@@ -1,0 +1,13 @@
+{
+  "eventId": "01930000-0000-7000-8000-000000000002",
+  "date": "2026-11-20T12:00:00Z",
+  "version": "v1",
+  "companyId": "empresa-anonimizada-0001",
+  "event": "autorizacao_sefaz",
+  "module": "NF-e",
+  "data": {
+    "id": 23456789,
+    "numero": "000123",
+    "serie": "1"
+  }
+}

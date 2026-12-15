@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { motion } from 'framer-motion';
 import {
@@ -16,8 +15,10 @@ import {
   FileText,
   Brain,
   Route,
+  Gauge,
 } from 'lucide-react';
 import { RegrasRoteamentoTab } from '@/components/configuracoes/RegrasRoteamentoTab';
+import { RegrasRiscoTab } from '@/components/configuracoes/RegrasRiscoTab';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
 import { CronJobsPanel } from '@/components/configuracoes/CronJobsPanel';
@@ -28,7 +29,7 @@ import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { GestaoContratos } from '@/components/contratos/GestaoContratos';
 import { AssinaturaDigital } from '@/components/documentos/AssinaturaDigital';
 import { ComprovanteOCR } from '@/components/comprovantes/ComprovanteOCR';
-import { BiometricSettings } from '@/components/configuracoes/BiometricSettings';
+import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { ConfiguracaoConciliacaoPanel } from '@/components/conciliacao/ConfiguracaoConciliacaoPanel';
 import { RegrasConciliacaoPanel } from '@/components/conciliacao/RegrasConciliacaoPanel';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -39,20 +40,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
 import { Slider } from '@/components/ui/slider';
 import { useToast } from '@/hooks/use-toast';
-import { ReguaCobrancaTab } from '@/components/configuracoes/ReguaCobrancaTab';
+import { usePreferenciasSistema } from '@/hooks/usePreferenciasSistema';
 import { SistemaTab } from '@/components/configuracoes/SistemaTab';
-import { TemplatesTab } from '@/components/configuracoes/TemplatesTab';
+import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { RegrasDuplicidadeTab } from '@/components/configuracoes/RegrasDuplicidadeTab';
 import { NotificacoesPreferencias } from '@/components/configuracoes/NotificacoesPreferencias';
 import { ShieldAlert } from 'lucide-react';
 import { AtalhosRapidos } from './Configuracoes.parts';
 import { containerVariants } from './Configuracoes.constants';
-import {
-  etapasIniciais,
-  templatesIniciais,
-  type EtapaConfig,
-  type Template,
-} from './Configuracoes.constants';
 
 const CONFIG_TABS = [
   'regua',
@@ -69,39 +65,42 @@ const CONFIG_TABS = [
   'sistema',
   'automacao-compras',
   'roteamento',
+  'risco',
 ] as const;
 
 export default function Configuracoes() {
-  const [etapas, setEtapas] = useState<EtapaConfig[]>(etapasIniciais);
-  const [templates] = useState<Template[]>(templatesIniciais);
-  const [templateDialogOpen, setTemplateDialogOpen] = useState(false);
-  const [selectedTemplate] = useState<Template | null>(null);
   const { toast } = useToast();
   const [tab, setTab] = useUrlTab('regua', CONFIG_TABS);
 
-  // Preferências do Sistema
-  const [preferencias, setPreferencias] = useState({
-    notificacoesEmail: true,
-    notificacoesPush: true,
-    alertasVencimento: 3,
-    alertasFluxoCaixa: true,
-    temaEscuro: false,
-    formatoData: 'dd/MM/yyyy',
-    formatoMoeda: 'BRL',
-    fusoHorario: 'America/Sao_Paulo',
-    backupAutomatico: true,
-    frequenciaBackup: 'diario',
-  });
+  // Preferências do Sistema — persistidas por usuário (achado #3)
+  const {
+    preferencias,
+    setPreferencias,
+    salvar: salvarPreferencias,
+    carregado,
+    falhaLeitura,
+  } = usePreferenciasSistema();
 
-  const toggleEtapa = (id: string) => {
-    setEtapas((prev) => prev.map((e) => (e.id === id ? { ...e, ativo: !e.ativo } : e)));
-    toast({
-      title: 'Etapa atualizada',
-      description: 'A régua de cobrança foi atualizada com sucesso.',
-    });
-  };
-
-  const savePreferencias = () => {
+  const savePreferencias = async () => {
+    if (!carregado) {
+      toast({
+        title: 'Preferências ainda carregando',
+        description: falhaLeitura
+          ? 'A leitura falhou. Aguarde e tente novamente.'
+          : 'Aguarde a leitura das preferências salvas.',
+        variant: falhaLeitura ? 'destructive' : 'default',
+      });
+      return;
+    }
+    const { ok, erro } = await salvarPreferencias(preferencias);
+    if (!ok) {
+      toast({
+        title: 'Erro ao salvar preferências',
+        description: erro ?? 'Não foi possível gravar suas configurações.',
+        variant: 'destructive',
+      });
+      return;
+    }
     toast({
       title: 'Preferências salvas',
       description: 'Suas configurações foram atualizadas com sucesso.',
@@ -182,6 +181,10 @@ export default function Configuracoes() {
             <Route className="h-4 w-4" />
             <span className="hidden sm:inline">Roteamento</span>
           </TabsTrigger>
+          <TabsTrigger value="risco" className="gap-2">
+            <Gauge className="h-4 w-4" />
+            <span className="hidden sm:inline">Risco</span>
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="automacao-compras">
@@ -198,7 +201,7 @@ export default function Configuracoes() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 rounded-xl border border-white/5 bg-card/5">
+                  <div className="flex items-center justify-between p-4 rounded-xl border border-line bg-card/5">
                     <div className="space-y-0.5">
                       <Label className="text-sm font-bold">Compras Preditivas</Label>
                       <p className="text-xs text-muted-foreground">
@@ -207,7 +210,7 @@ export default function Configuracoes() {
                     </div>
                     <Switch defaultChecked />
                   </div>
-                  <div className="flex items-center justify-between p-4 rounded-xl border border-white/5 bg-card/5">
+                  <div className="flex items-center justify-between p-4 rounded-xl border border-line bg-card/5">
                     <div className="space-y-0.5">
                       <Label className="text-sm font-bold">Otimização Tributária</Label>
                       <p className="text-xs text-muted-foreground">
@@ -239,9 +242,8 @@ export default function Configuracoes() {
                 <div className="space-y-1">
                   <p className="text-sm font-bold">Quantum-Sentinel Insight</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    O motor de IA detectou uma oportunidade de economia tributária de{' '}
-                    <strong>12.4%</strong> ao centralizar compras de insumos via fornecedores em
-                    estados com regime especial de ICMS. Ative a automação para permitir que o
+                    Centralizar compras de insumos via fornecedores em estados com regime especial
+                    de ICMS pode reduzir a carga tributária. Ative a automação para permitir que o
                     sistema sugira ordens de compra otimizadas.
                   </p>
                 </div>
@@ -302,17 +304,15 @@ export default function Configuracoes() {
 
         {/* Régua de Cobrança */}
         <TabsContent value="regua">
-          <ReguaCobrancaTab etapas={etapas} onToggleEtapa={toggleEtapa} />
+          <div className="space-y-6">
+            <ReguaCobrancaConfig secao="regua" />
+            <ReguaEtapasEditor />
+          </div>
         </TabsContent>
 
         {/* Templates de Mensagem */}
         <TabsContent value="templates">
-          <TemplatesTab
-            templates={templates}
-            templateDialogOpen={templateDialogOpen}
-            selectedTemplate={selectedTemplate}
-            onTemplateDialogChange={setTemplateDialogOpen}
-          />
+          <ReguaCobrancaConfig secao="templates" />
         </TabsContent>
 
         {/* Notificações */}
@@ -352,6 +352,11 @@ export default function Configuracoes() {
 
         {/* Sistema */}
         <TabsContent value="sistema">
+          {falhaLeitura && (
+            <div className="mb-4 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+              Não foi possível carregar suas preferências. Verifique sua conexão e tente novamente.
+            </div>
+          )}
           <SistemaTab
             preferencias={preferencias}
             onPreferenciasChange={setPreferencias}
@@ -363,7 +368,7 @@ export default function Configuracoes() {
         <TabsContent value="seguranca">
           <div className="space-y-6">
             <SecurityStatusBanner />
-            <BiometricSettings />
+            <WebAuthnManager />
             <SecuritySettings />
           </div>
         </TabsContent>
@@ -391,6 +396,10 @@ export default function Configuracoes() {
         {/* Roteamento Multi-CNPJ */}
         <TabsContent value="roteamento">
           <RegrasRoteamentoTab />
+        </TabsContent>
+        {/* Regras de risco (risk_rules) */}
+        <TabsContent value="risco">
+          <RegrasRiscoTab />
         </TabsContent>
       </Tabs>
     </div>

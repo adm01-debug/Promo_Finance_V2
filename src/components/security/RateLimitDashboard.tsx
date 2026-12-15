@@ -37,6 +37,7 @@ import { useIpMaskPreference } from '@/hooks/useIpMaskPreference';
 import { IpMaskToggle } from '@/components/admin/IpMaskToggle';
 import { BlockIpDialog } from './rate-limit/BlockIpDialog';
 import { SecurityAlertsTab } from './rate-limit/SecurityAlertsTab';
+import { formatNumber } from '@/lib/formatters';
 
 const SEVERITY_COLORS: Record<string, string> = {
   low: 'hsl(var(--chart-2))',
@@ -131,7 +132,7 @@ export function RateLimitDashboard() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total Requisições</p>
-                <p className="text-2xl font-bold">{stats?.totalRequests.toLocaleString() || 0}</p>
+                <p className="text-2xl font-bold">{formatNumber(stats?.totalRequests ?? 0)}</p>
               </div>
             </div>
           </CardContent>

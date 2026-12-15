@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
-import { formatCurrency, toISOLocal } from '@/lib/formatters';
+import { formatCurrency, toISOLocal, parseDateOnly } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
 
 interface ProactiveSuggestion {
@@ -53,22 +53,28 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
       em30Dias.setDate(em30Dias.getDate() + 30);
 
       // 1. Verificar saldo projetado
-      const { data: saldos } = await supabase
+      const { data: saldos, error: erroSaldos } = await supabase
         .from('contas_bancarias')
         .select('saldo_atual')
         .eq('ativo', true);
+      if (erroSaldos) throw erroSaldos;
 
-      const { data: contasPagar } = await supabase
+      const { data: contasPagar, error: erroContasPagar } = await supabase
         .from('contas_pagar')
         .select('valor, data_vencimento')
-        .eq('status', 'pendente')
+        // 'vencido' incluido: a janela nao tem piso de data, entao o titulo em
+        // atraso esta dentro dela e continua sendo divida a pagar. Sem isso o
+        // saldo projetado sobe e o alerta de saldo negativo para de disparar.
+        .in('status', ['pendente', 'vencido'])
         .lte('data_vencimento', toISOLocal(em30Dias));
+      if (erroContasPagar) throw erroContasPagar;
 
-      const { data: contasReceber } = await supabase
+      const { data: contasReceber, error: erroContasReceber } = await supabase
         .from('contas_receber')
         .select('valor, data_vencimento, status')
         .in('status', ['pendente', 'vencido'])
         .lte('data_vencimento', toISOLocal(em30Dias));
+      if (erroContasReceber) throw erroContasReceber;
 
       const saldoAtual = saldos?.reduce((sum, c) => sum + Number(c.saldo_atual), 0) || 0;
       const totalPagar = contasPagar?.reduce((sum, c) => sum + Number(c.valor), 0) || 0;
@@ -104,8 +110,13 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
         contasReceber
           ?.filter((c) => c.status === 'vencido')
           .reduce((sum, c) => sum + Number(c.valor), 0) || 0;
-      const taxaInadimplencia =
-        totalReceber > 0 ? (totalVencido / (totalReceber + totalVencido)) * 100 : 0;
+      // Guard pela carteira em aberto (pendente + vencido), nao por totalReceber,
+      // que soma so 'pendente'. Com a rotina marcar_contas_vencidas() gravando
+      // 'vencido', uma carteira 100% vencida deixa totalReceber em 0 e o guard
+      // antigo devolvia taxa 0% — suprimindo o alerta exatamente no pior caso,
+      // ja que ele so dispara acima de 10%.
+      const carteiraAberta = totalReceber + totalVencido;
+      const taxaInadimplencia = carteiraAberta > 0 ? (totalVencido / carteiraAberta) * 100 : 0;
 
       if (taxaInadimplencia > 10) {
         newSuggestions.push({
@@ -122,7 +133,7 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
       // 3. Verificar concentração de vencimentos
       const vencimentosProximos =
         contasPagar?.filter((c) => {
-          const dataVenc = new Date(c.data_vencimento);
+          const dataVenc = parseDateOnly(c.data_vencimento);
           return dataVenc >= hoje && dataVenc <= em7Dias;
         }) || [];
 
@@ -143,10 +154,11 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
       }
 
       // 4. Verificar contas a receber vencidas (risco de inadimplência) - using contas_receber directly
-      const { data: contasVencidas } = await supabase
+      const { data: contasVencidas, error: erroContasVencidas } = await supabase
         .from('contas_receber')
         .select('valor, cliente_nome')
         .eq('status', 'vencido');
+      if (erroContasVencidas) throw erroContasVencidas;
 
       if (contasVencidas && contasVencidas.length > 0) {
         const totalEmRisco = contasVencidas.reduce((sum, c) => sum + Number(c.valor), 0);
@@ -178,10 +190,11 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
       }
 
       // 6. Verificar aprovações pendentes
-      const { count } = await supabase
+      const { count, error: erroContagem } = await supabase
         .from('solicitacoes_aprovacao')
         .select('*', { count: 'exact', head: true })
         .eq('status', 'pendente');
+      if (erroContagem) throw erroContagem;
 
       if (count && count > 3) {
         newSuggestions.push({
@@ -306,7 +319,7 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                       <Button
                         size="sm"
                         variant="ghost"

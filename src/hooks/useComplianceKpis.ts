@@ -28,6 +28,10 @@ export function useComplianceKpis() {
           .select('id', { count: 'exact', head: true })
           .gte('created_at', inicioMes),
       ]);
+      if (eventos24h.error) throw eventos24h.error;
+      if (criticasPend.error) throw criticasPend.error;
+      if (scoreMedio.error) throw scoreMedio.error;
+      if (pacotesMes.error) throw pacotesMes.error;
 
       const scores = (scoreMedio.data ?? []).map((r) => r.score ?? 0);
       const scoreAvg = scores.length

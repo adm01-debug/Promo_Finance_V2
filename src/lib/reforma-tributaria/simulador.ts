@@ -1,4 +1,5 @@
 import { REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 import { aplicarRegimeEspecial, obterAliquotaIS, obterAliquotasTransicao } from './regras';
 import type { DadosSimulacao, ResultadoSimulacao } from './types';
 
@@ -35,6 +36,25 @@ export function simularComparativo(
   let aliquotaCBS = aliquotas.cbs;
   let aliquotaIBS = aliquotas.ibs;
 
+  // Cenário de alíquota CBS: referência TCU (`REF_CBS_2027`, fonte única em
+  // src/config/reforma-tributaria.ts) ou valor livre informado pelo usuário.
+  // Não declarar tabela própria aqui — o valor de referência muda por env sem redeploy.
+  if (dados.cenarioCBS === 'tcu') {
+    aliquotaCBS = REF_CBS_2027;
+    observacoes.push(
+      `⚠️ Simulado — alíquota CBS ${REF_CBS_2027.toFixed(1).replace('.', ',')}% (referência TCU; sujeita a resolução do Senado)`
+    );
+  } else if (
+    dados.cenarioCBS === 'livre' &&
+    dados.aliquotaCBSOverride != null &&
+    dados.aliquotaCBSOverride > 0
+  ) {
+    aliquotaCBS = dados.aliquotaCBSOverride;
+    observacoes.push(
+      `⚠️ Simulado — alíquota CBS ${dados.aliquotaCBSOverride}% (valor livre; sujeita a resolução do Senado)`
+    );
+  }
+
   if (dados.regimeEspecial && dados.regimeEspecial !== 'nenhum') {
     const reducoes = aplicarRegimeEspecial(aliquotaCBS, aliquotaIBS, dados.regimeEspecial);
     aliquotaCBS = reducoes.cbs;
@@ -55,9 +75,14 @@ export function simularComparativo(
 
   let isNovo = 0;
   if (dados.temProdutosIS && dados.categoriaIS) {
-    const aliquotaIS = obterAliquotaIS(dados.categoriaIS);
-    isNovo = faturamentoVendas * (aliquotaIS / 100) * 0.2;
+    const aliquotaIS = obterAliquotaIS(dados.categoriaIS, dados.aliquotaISCustomizada);
+    isNovo = faturamentoVendas * (aliquotaIS / 100);
     observacoes.push(`Imposto Seletivo aplicado: ${aliquotaIS}%`);
+    if (dados.aliquotaISCustomizada) {
+      observacoes.push(
+        'Alíquota do IS simulada (informada pelo usuário) — a lei não fixa valor por categoria (LC 214/2025 arts. 393-400)'
+      );
+    }
   }
 
   const totalNovo = cbsNovo + ibsNovo + isNovo;

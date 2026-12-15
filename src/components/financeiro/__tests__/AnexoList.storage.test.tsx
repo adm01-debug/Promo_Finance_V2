@@ -110,9 +110,9 @@ async function renderizaComAnexo(respostas: Record<string, Resultado[]>) {
 }
 
 function clicaRemover() {
-  // O botão da lixeira é o segundo ação da linha (o primeiro é o download).
-  const botoes = screen.getAllByRole('button');
-  fireEvent.click(botoes[botoes.length - 1]);
+  // E-117: a lixeira abre a confirmação; a exclusão só roda ao confirmar.
+  fireEvent.click(screen.getByRole('button', { name: 'Excluir anexo nota.pdf' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
 }
 
 describe('AnexoList — remoção', () => {
@@ -174,6 +174,29 @@ describe('AnexoList — remoção', () => {
     await waitFor(() => expect(toastSucesso).toHaveBeenCalledWith('Anexo removido'));
     expect(mockRemove).not.toHaveBeenCalled();
     expect(toastAviso).toHaveBeenCalledWith(expect.stringContaining('nota.pdf'));
+  });
+});
+
+describe('AnexoList — confirmação antes de excluir (E-117)', () => {
+  it('lixeira só abre a confirmação; cancelar não apaga nada', async () => {
+    const { escritas } = await renderizaComAnexo({
+      anexos_financeiros: [
+        { data: [ANEXO], error: null },
+        { data: [{ id: 'anx-1' }], error: null },
+      ],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir anexo nota.pdf' }));
+
+    expect(screen.getByRole('dialog')).toHaveTextContent('Excluir o anexo "nota.pdf"?');
+    expect(mockRemove).not.toHaveBeenCalled();
+    expect(escritas).toEqual([]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(mockRemove).not.toHaveBeenCalled();
+    expect(escritas).toEqual([]);
   });
 });
 

@@ -74,7 +74,7 @@ export function IndicesTab({ empresaId, ano }: Props) {
     );
   };
 
-  const exportar = (formato: 'csv' | 'pdf') => {
+  const exportar = async (formato: 'csv' | 'pdf') => {
     if (indices.length === 0) {
       toast.warning('Nada para exportar.');
       return;
@@ -85,7 +85,7 @@ export function IndicesTab({ empresaId, ano }: Props) {
       dataFim: filters.dataFim,
     };
     if (formato === 'csv') exportIndicesCSV(indices, data?.anteriores ?? null, ctx);
-    else exportIndicesPDF(indices, data?.anteriores ?? null, ctx);
+    else await exportIndicesPDF(indices, data?.anteriores ?? null, ctx);
     toast.success(`Índices exportados (${indices.length} indicadores).`);
   };
 

@@ -22,26 +22,14 @@ import {
 } from '@/components/ui/dialog';
 import { Receipt, FileText, Plus, AlertTriangle, CheckCircle2, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import useRetencoesFonte, { TipoRetencao } from '@/hooks/useRetencoesFonte';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { RetencoesTable } from './retencoes/RetencoesTable';
 import { DARFsTable } from './retencoes/DARFsTable';
 import { ResumoPorTipoGrid } from './retencoes/ResumoPorTipoGrid';
-
-const TIPO_LABELS: Record<TipoRetencao, string> = {
-  irrf: 'IRRF',
-  csrf: 'CSRF',
-  pis_cofins_csll: 'PIS/COFINS/CSLL',
-  inss: 'INSS',
-  iss: 'ISS',
-  cbs: 'CBS',
-  ibs: 'IBS',
-};
-
-interface Props {
-  empresaId?: string;
-}
+import type { Props } from './RetencoesFonte.types';
+import { TIPO_LABELS } from './RetencoesFonte.helpers';
 
 export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
   const [empresaId, setEmpresaId] = useState<string>(initialEmpresaId || '');
@@ -92,7 +80,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
       valor_retido: novaRetencao.valor_base * aliquota,
       data_fato_gerador: novaRetencao.data_fato_gerador,
       data_retencao: novaRetencao.data_fato_gerador,
-      data_vencimento: format(new Date(novaRetencao.data_fato_gerador), 'yyyy-MM-dd'),
+      data_vencimento: format(parseDateOnly(novaRetencao.data_fato_gerador), 'yyyy-MM-dd'),
       competencia,
       status: 'pendente',
     });

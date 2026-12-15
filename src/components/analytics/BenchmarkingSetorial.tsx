@@ -3,9 +3,10 @@ import { BarChart3, TrendingUp, TrendingDown, Minus, Info, Building2 } from 'luc
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 import { subMonths, format } from 'date-fns';
 
 interface IndicadorBenchmark {
@@ -15,9 +16,14 @@ interface IndicadorBenchmark {
   valorMercado: number;
   unidade: 'percent' | 'currency' | 'days' | 'ratio';
   melhorQuando: 'maior' | 'menor' | 'igual';
+  /** Valor da empresa ainda não calculado a partir de dados reais; fica de fora do Score Geral. */
+  estimado?: boolean;
 }
 
-// Dados de benchmark do setor (simulados - em produção viriam de uma API)
+// Médias de referência de mercado do setor de brindes/gráfico. São valores fixos
+// de referência (não uma medição ao vivo de concorrentes) — declarados aqui para
+// que a tela nunca os apresente como dado real coletado de mercado.
+const FONTE_BENCHMARK = 'Referência de mercado do setor (estimativa interna)';
 const BENCHMARKS_SETOR = {
   inadimplencia: 5.2, // %
   prazoMedioRecebimento: 45, // dias
@@ -31,22 +37,28 @@ const BENCHMARKS_SETOR = {
 
 export function BenchmarkingSetorial() {
   const hoje = new Date();
+  const { currentEmpresaId } = useAuth();
 
   // Buscar dados da empresa
   const { data: dadosEmpresa } = useQuery({
-    queryKey: ['benchmarking-empresa'],
+    queryKey: ['benchmarking-empresa', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       // Contas a receber
-      const { data: receber } = await supabase
+      const { data: receber, error: erroReceber } = await supabase
         .from('contas_receber')
         .select('valor, data_vencimento, status, data_recebimento')
+        .eq('empresa_id', currentEmpresaId!)
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
+      if (erroReceber) throw erroReceber;
 
       // Contas a pagar
-      const { data: pagar } = await supabase
+      const { data: pagar, error: erroPagar } = await supabase
         .from('contas_pagar')
         .select('valor, data_vencimento, status, data_pagamento')
+        .eq('empresa_id', currentEmpresaId!)
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
+      if (erroPagar) throw erroPagar;
 
       const totalReceber = receber?.reduce((sum, r) => sum + r.valor, 0) || 0;
       const vencidos = receber?.filter((r) => r.status === 'vencido') || [];
@@ -58,7 +70,8 @@ export function BenchmarkingSetorial() {
         recebidos.length > 0
           ? recebidos.reduce((sum, r) => {
               const diff =
-                new Date(r.data_recebimento!).getTime() - new Date(r.data_vencimento).getTime();
+                parseDateOnly(r.data_recebimento!).getTime() -
+                parseDateOnly(r.data_vencimento).getTime();
               return sum + diff / (1000 * 60 * 60 * 24);
             }, 0) / recebidos.length
           : 45;
@@ -68,7 +81,8 @@ export function BenchmarkingSetorial() {
         pagos.length > 0
           ? pagos.reduce((sum, p) => {
               const diff =
-                new Date(p.data_pagamento!).getTime() - new Date(p.data_vencimento).getTime();
+                parseDateOnly(p.data_pagamento!).getTime() -
+                parseDateOnly(p.data_vencimento).getTime();
               return sum + diff / (1000 * 60 * 60 * 24);
             }, 0) / pagos.length
           : 35;
@@ -125,19 +139,23 @@ export function BenchmarkingSetorial() {
       },
       {
         nome: 'Liquidez Corrente',
-        descricao: 'Capacidade de pagar dívidas de curto prazo',
-        valorEmpresa: 1.8, // Simulado
+        descricao:
+          'Capacidade de pagar dívidas de curto prazo. Estimado — ainda não calculado a partir do ativo/passivo circulante real.',
+        valorEmpresa: 1.8,
         valorMercado: BENCHMARKS_SETOR.liquidezCorrente,
         unidade: 'ratio',
         melhorQuando: 'maior',
+        estimado: true,
       },
       {
         nome: 'Custo Operacional',
-        descricao: 'Percentual dos custos operacionais sobre receita',
-        valorEmpresa: 7.5, // Simulado
+        descricao:
+          'Percentual dos custos operacionais sobre receita. Estimado — ainda não calculado a partir dos lançamentos reais.',
+        valorEmpresa: 7.5,
         valorMercado: BENCHMARKS_SETOR.custoOperacional,
         unidade: 'percent',
         melhorQuando: 'menor',
+        estimado: true,
       },
     ];
   }, [dadosEmpresa]);
@@ -196,15 +214,18 @@ export function BenchmarkingSetorial() {
     }
   };
 
-  // Calcular score geral
+  // Calcular score geral — só com indicadores calculados a partir de dados reais,
+  // para não deixar um valor estimado distorcer a nota mostrada ao usuário.
   const scoreGeral = useMemo(() => {
+    const indicadoresReais = indicadores.filter((ind) => !ind.estimado);
+    if (indicadoresReais.length === 0) return 0;
     let pontos = 0;
-    indicadores.forEach((ind) => {
+    indicadoresReais.forEach((ind) => {
       const { status } = getComparativo(ind);
       if (status === 'melhor') pontos += 2;
       else if (status === 'igual') pontos += 1;
     });
-    return Math.round((pontos / (indicadores.length * 2)) * 100);
+    return Math.round((pontos / (indicadoresReais.length * 2)) * 100);
   }, [indicadores]);
 
   return (
@@ -235,6 +256,10 @@ export function BenchmarkingSetorial() {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="text-xs text-muted-foreground">
+          Valores de mercado: {FONTE_BENCHMARK}. Indicadores marcados como "Estimado" não são
+          medidos a partir dos seus lançamentos e ficam fora do Score Geral.
+        </p>
         <TooltipProvider>
           {indicadores.map((ind, idx) => {
             const { status } = getComparativo(ind);
@@ -253,6 +278,11 @@ export function BenchmarkingSetorial() {
                       </TooltipContent>
                     </Tooltip>
                     <span className="font-medium text-sm">{ind.nome}</span>
+                    {ind.estimado && (
+                      <Badge variant="outline" className="text-xs text-muted-foreground">
+                        Estimado
+                      </Badge>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     {getStatusIcon(status)}

@@ -67,9 +67,16 @@ export function useCriarLancamento() {
         .maybeSingle();
       if (error || !lanc) throw error || new Error('Falha ao criar lançamento');
 
-      const { error: errPart } = await supabase
-        .from('partidas_contabeis')
-        .insert(input.partidas.map((p) => ({ ...p, lancamento_id: lanc.id })));
+      // `empresa_id` e NOT NULL desde 20261205061000_travas_integridade_caixa_contabil
+      // e nao tem default nem trigger: sem ela todo INSERT de partida voltava
+      // 23502 e o lancamento ficava sem contrapartidas.
+      const { error: errPart } = await supabase.from('partidas_contabeis').insert(
+        input.partidas.map((p) => ({
+          ...p,
+          lancamento_id: lanc.id,
+          empresa_id: input.empresa_id,
+        }))
+      );
       if (errPart) throw errPart;
       return lanc;
     },
@@ -213,6 +220,7 @@ export function useImportLancamentosLote() {
           const { error: errPart } = await supabase.from('partidas_contabeis').insert(
             l.partidas.map((p) => ({
               lancamento_id: lanc.id,
+              empresa_id: input.empresa_id,
               conta_id: p.conta_id,
               tipo: p.tipo,
               valor: p.valor,

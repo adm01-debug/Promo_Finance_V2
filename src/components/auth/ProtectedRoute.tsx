@@ -1,12 +1,15 @@
 import { ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
-import { useSmartBack } from '@/hooks/useSmartBack';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
-import { Loader2, ShieldAlert, ArrowLeft, Mail } from 'lucide-react';
+import { papelEfetivo, isRotaEscopoGlobal } from '@/lib/papel-efetivo';
+import { Loader2, ShieldAlert, Mail } from 'lucide-react';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { EmpresaGuard } from './EmpresaGuard';
+import { MfaChallenge } from './MfaChallenge';
+import { useNivelGarantia } from '@/hooks/useNivelGarantia';
 
 type AppRole = 'admin' | 'financeiro' | 'operacional' | 'visualizador';
 
@@ -23,14 +26,20 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps) {
-  const { user, role, roleAtual, isLoading, hasRole } = useAuth();
-  // hasRole() checks the empresa-scoped role first, falling back to the
-  // global role. Mirror that here so the access-denied card shows the same
-  // role the gate actually evaluated, not just the global one.
-  const effectiveRole = roleAtual ?? role;
-  const { goBack } = useSmartBack('button');
+  const location = useLocation();
+  const { user, role, roleAtual, currentEmpresaId, isRoleLoading } = useAuth();
+  // E-032: telas de escopo global (gestão de usuários e /admin/*) avaliam o
+  // papel global; as demais, só o vínculo da empresa ativa (sem herdar o papel
+  // de outra empresa). O cartão de acesso negado mostra o papel avaliado.
+  const effectiveRole = isRotaEscopoGlobal(location.pathname)
+    ? role
+    : papelEfetivo(role, roleAtual, currentEmpresaId ?? null);
+  const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
 
-  if (isLoading) {
+  // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
+  // checado, e ele virava false assim que o usuário existia: a rota negava o
+  // acesso e o cartão "Acesso restrito" piscava antes do papel carregar.
+  if (isRoleLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -42,10 +51,31 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   }
 
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    // Preserva o destino (lido e revalidado por redirectPosLogin() em
+    // Auth.hooks.ts) para voltar pra lá depois do login, em vez de sempre
+    // cair no Dashboard.
+    const destino = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/auth?redirect=${destino}`} replace />;
   }
 
-  if (requiredRoles && requiredRoles.length > 0 && !hasRole(requiredRoles)) {
+  // Sessao em aal1 com fator verificado: falta o segundo fator nesta sessao.
+  if (aalCarregando) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (desafioPendente) {
+    return <MfaChallenge />;
+  }
+
+  if (
+    requiredRoles &&
+    requiredRoles.length > 0 &&
+    !(effectiveRole && requiredRoles.includes(effectiveRole))
+  ) {
     const requiredLabels = requiredRoles.map((r) => ROLE_LABELS[r]);
     const currentLabel = effectiveRole ? ROLE_LABELS[effectiveRole] : 'Não definido';
     const adminMailto = `mailto:?subject=${encodeURIComponent(
@@ -101,10 +131,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Button variant="outline" className="flex-1" onClick={goBack}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Voltar
-              </Button>
+              <BackButton placement="page" showLabel className="flex-1" />
               <Button asChild className="flex-1">
                 <a href={adminMailto}>
                   <Mail className="mr-2 h-4 w-4" />
@@ -118,5 +145,12 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     );
   }
 
-  return <EmpresaGuard>{children}</EmpresaGuard>;
+  // O papel já autoriza a rota. EmpresaGuard depois do card: com zero vínculo
+  // ou RLS escondendo `empresas`, ele mostrava "escolha a empresa" no lugar
+  // do "Acesso restrito" e escondia do profissional que o problema é o perfil.
+  if (!requiredRoles || requiredRoles.length === 0) {
+    return <EmpresaGuard>{children}</EmpresaGuard>;
+  }
+
+  return children;
 }

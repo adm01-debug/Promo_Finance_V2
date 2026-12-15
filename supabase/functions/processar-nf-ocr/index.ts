@@ -1,11 +1,18 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validatePayload } from '../_shared/validation.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+import {
+  montarAtualizacaoErro,
+  montarAtualizacaoSucesso,
+  montarRegistroInicial,
+} from './payload.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -54,10 +61,12 @@ serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
-      try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY não configurado');
+      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+      // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
+      // baixar o arquivo ou gastar chamada de IA.
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
+      try {
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
@@ -68,11 +77,20 @@ serve(
           data: { user },
         } = await supabase.auth.getUser();
         if (!user) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
+
+        // STEP 36: OCR de nota é chamada de visão (cara) — limite apertado.
+        const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+        const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+        const rl = await checkRateLimit(supabase, {
+          endpoint: 'processar-nf-ocr',
+          ip,
+          limit: 10,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
         const rawJson = await req.json().catch(() => ({}));
         const OcrSchema = z
@@ -81,30 +99,19 @@ serve(
             arquivo_base64: z.string().optional(),
             arquivo_tipo: z.string().optional(),
             arquivo_nome: z.string().optional(),
-            empresa_id: z.string().uuid().optional(),
+            empresa_id: z.string().uuid(),
           })
           .refine((d) => !!(d.arquivo_base64 || d.arquivo_url), {
             message: 'arquivo_base64 ou arquivo_url é obrigatório',
           });
         const __c = validatePayload(OcrSchema, rawJson, 'processar-nf-ocr');
-        if (!__c.success)
-          return new Response(JSON.stringify({ error: __c.error, details: __c.details }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+        if (!__c.success) return problem(req, 'VALIDATION_ERROR', 'Payload inválido', __c.details);
         const { arquivo_url, arquivo_base64, arquivo_tipo, arquivo_nome, empresa_id } = __c.data;
 
         // Cria registro inicial em status processando
         const { data: registro, error: errReg } = await supabase
           .from('notas_fiscais_ocr')
-          .insert({
-            empresa_id: empresa_id ?? null,
-            arquivo_url: arquivo_url ?? `inline:${arquivo_nome ?? 'nf'}`,
-            arquivo_nome,
-            arquivo_tipo,
-            status: 'processando',
-            criado_por: user.id,
-          })
+          .insert(montarRegistroInicial({ empresa_id, arquivo_url, arquivo_nome }))
           .select('id')
           .single();
         if (errReg) throw errReg;
@@ -113,35 +120,40 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
-        const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
-              },
-              {
-                role: 'user',
-                content: [
-                  { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                  { type: 'image_url', image_url: { url: imageUrl } },
-                ],
-              },
-            ],
-            tools: [TOOL_DEF],
-            tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
-          }),
-        });
+        // O timeout evita que um upstream travado segure o worker da edge até
+        // o limite da plataforma — o registro fica preso em 'processando'.
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout(
+          'https://openrouter.ai/api/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-3-flash-preview',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
+                },
+                {
+                  role: 'user',
+                  content: [
+                    { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
+                    { type: 'image_url', image_url: { url: imageUrl } },
+                  ],
+                },
+              ],
+              tools: [TOOL_DEF],
+              tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
-          const errTxt = await aiResp.text();
+          const errTxt = aiRespText;
           const status = aiResp.status === 429 ? 429 : aiResp.status === 402 ? 402 : 500;
           const msg =
             aiResp.status === 429
@@ -151,15 +163,19 @@ serve(
                 : 'Erro AI';
           await supabase
             .from('notas_fiscais_ocr')
-            .update({ status: 'erro', mensagem_erro: `${msg}: ${errTxt}` })
+            .update(montarAtualizacaoErro(`${msg}: ${errTxt}`))
             .eq('id', registro.id);
-          return new Response(JSON.stringify({ error: msg }), {
-            status,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(
+            req,
+            status === 429 ? 'RATE_LIMITED' : status === 402 ? 'UPSTREAM_ERROR' : 'INTERNAL',
+            msg,
+            undefined,
+            undefined,
+            status
+          );
         }
 
-        const aiData = await aiResp.json();
+        const aiData = JSON.parse(aiRespText);
         const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
         if (!toolCall) throw new Error('IA não retornou tool call');
 
@@ -167,10 +183,7 @@ serve(
 
         await supabase
           .from('notas_fiscais_ocr')
-          .update({
-            status: 'sucesso',
-            dados_extraidos: dadosExtraidos,
-          })
+          .update(montarAtualizacaoSucesso(dadosExtraidos))
           .eq('id', registro.id);
 
         return new Response(
@@ -183,10 +196,7 @@ serve(
         );
       } catch (e) {
         log.error('ocr error:', { error_message: mensagemErro(e), context: contextoErro(e) });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'erro' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'erro');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

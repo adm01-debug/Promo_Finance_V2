@@ -22,7 +22,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { Pencil, Trash2, Users, Loader2, Save, X } from 'lucide-react';
-import { useAsaas, type AsaasCustomer } from '@/hooks/useAsaas';
+import { useAsaas } from '@/hooks/useAsaas';
+import { type AsaasCustomer } from '@/hooks/useAsaas.types';
 
 interface Props {
   open: boolean;
@@ -123,6 +124,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                         <TableCell>
                           <div className="flex gap-1">
                             <Button
+                              aria-label="Salvar"
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7"
@@ -136,6 +138,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                               )}
                             </Button>
                             <Button
+                              aria-label="Cancelar edição"
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7"

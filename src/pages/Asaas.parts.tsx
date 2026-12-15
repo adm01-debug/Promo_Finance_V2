@@ -1,7 +1,6 @@
 // Sub-componentes da página Asaas — extraídos para zerar max-lines.
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { toast } from 'sonner';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -36,7 +35,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { BoletoPreviewPanel } from '@/components/boletos/BoletoPreviewPanel';
 import { statusConfig } from '@/components/asaas/tabs/constants';
 import { formatCurrency } from '@/lib/currency';
-import type { AsaasPayment } from '@/hooks/useAsaas';
+import type { AsaasPayment } from '@/hooks/useAsaas.types';
 import type { AsaasStats, AuditTrailLog, DetailStatEntry, SaldoAsaas } from './Asaas.types';
 
 export { QueueHistoryDialog } from './AsaasQueueHistoryDialog';
@@ -176,8 +175,8 @@ export function PerformanceChart({
                   borderRadius: '8px',
                   color: 'var(--t0)',
                 }}
-                formatter={(v: number) => [formatCurrency(v), 'Volume']}
-                labelFormatter={(label) => `Status: ${statusConfig[label]?.label || label}`}
+                formatter={(v) => [formatCurrency(Number(v)), 'Volume']}
+                labelFormatter={(label) => `Status: ${statusConfig[String(label)]?.label || label}`}
               />
               <Bar dataKey="total_value" radius={[4, 4, 0, 0]} barSize={40}>
                 {(detailStats || []).map((entry: DetailStatEntry, index: number) => (
@@ -266,11 +265,13 @@ export function AuditTrailDialog({
   onClose,
   paymentId,
   logs,
+  isLoading = false,
 }: {
   isOpen: boolean;
   onClose: () => void;
   paymentId: string | null;
   logs: AuditTrailLog[];
+  isLoading?: boolean;
 }) {
   const filtered = logs.filter((a) => a.payment_id === paymentId);
   return (
@@ -300,7 +301,7 @@ export function AuditTrailDialog({
           ))}
           {filtered.length === 0 && (
             <p className="text-sm text-center text-muted-foreground py-4">
-              Nenhum evento registrado ainda.
+              {isLoading ? 'Carregando...' : 'Nenhum evento registrado ainda.'}
             </p>
           )}
         </div>
@@ -371,7 +372,10 @@ export function BoletoPreviewDialog({
 }) {
   return (
     <Dialog open={!!payment} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-3xl max-h-[90vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>Visualização da Cobrança</DialogTitle>
         </DialogHeader>
@@ -391,9 +395,9 @@ export function BoletoPreviewDialog({
               cedente_cnpj: empresaCnpj ?? null,
               vencimento: payment.data_vencimento,
             }}
-            onUpdateStatus={({ status }) => {
-              onClose();
-              toast.success(`Status atualizado para ${status}`);
+            onUpdateStatus={() => {
+              // status de cobrança Asaas vem do Asaas (webhook), nunca de override manual;
+              // BoletoPreviewPanel não mostra os botões de alterar status quando asaas_id existe.
             }}
           />
         )}

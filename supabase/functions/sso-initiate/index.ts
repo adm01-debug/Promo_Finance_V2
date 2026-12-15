@@ -2,6 +2,12 @@ import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
+// validacao administrativa em sso-validate-config, que faz a MESMA chamada).
+const OIDC_DISCOVERY_TIMEOUT_MS = 5000;
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -56,7 +62,7 @@ Deno.serve(
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'sso-initiate');
       if (!parsed.success)
-        return json({ error: parsed.error, details: parsed.details }, 400, corsHeaders);
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { provider_id, redirect_to } = parsed.data;
 
       // app_redirect alimenta os 302 do sso-callback — só origens confiáveis
@@ -85,9 +91,13 @@ Deno.serve(
       let authEndpoint = provider.authorization_endpoint;
       let scopes = provider.scopes ?? ['openid', 'profile', 'email'];
       if (!authEndpoint && provider.discovery_url) {
-        const r = await fetch(provider.discovery_url);
+        const { response: r, text: rText } = await fetchComTimeout(
+          provider.discovery_url,
+          {},
+          OIDC_DISCOVERY_TIMEOUT_MS
+        );
         if (!r.ok) return json({ error: 'Falha ao descobrir endpoints OIDC' }, 502, corsHeaders);
-        const meta = await r.json();
+        const meta = JSON.parse(rText);
         authEndpoint = meta.authorization_endpoint;
       }
       if (!authEndpoint)

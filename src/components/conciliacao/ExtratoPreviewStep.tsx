@@ -21,14 +21,16 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
+import { ExtratoLayoutCsvEditor } from './ExtratoLayoutCsvEditor';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   extrato: ExtratoOFX;
+  /** Conta de destino; sem ela o layout do CSV não tem onde ser persistido. */
+  contaBancariaId?: string;
   avisos: string[];
   selectedTransacoes: Set<string>;
   onToggleTransacao: (id: string) => void;
@@ -37,6 +39,7 @@ interface Props {
 
 export function ExtratoPreviewStep({
   extrato,
+  contaBancariaId,
   avisos,
   selectedTransacoes,
   onToggleTransacao,
@@ -115,49 +118,10 @@ export function ExtratoPreviewStep({
 
           <Collapsible open={showMapping} onOpenChange={setShowMapping}>
             <CollapsibleContent className="mt-4 pt-4 border-t border-primary/5 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase opacity-60">
-                    Coluna de Data
-                  </Label>
-                  <Input
-                    placeholder="Ex: Data"
-                    className="h-8 text-xs rounded-lg bg-background/50"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase opacity-60">
-                    Coluna de Valor
-                  </Label>
-                  <Input
-                    placeholder="Ex: Valor"
-                    className="h-8 text-xs rounded-lg bg-background/50"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase opacity-60">
-                    Coluna de Descrição
-                  </Label>
-                  <Input
-                    placeholder="Ex: Descrição"
-                    className="h-8 text-xs rounded-lg bg-background/50"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase opacity-60">
-                    Coluna de Tipo (D/C)
-                  </Label>
-                  <Input
-                    placeholder="Ex: Tipo"
-                    className="h-8 text-xs rounded-lg bg-background/50"
-                  />
-                </div>
-              </div>
-              <div className="flex justify-end">
-                <Button size="sm" className="h-7 text-[10px] font-black rounded-lg">
-                  Salvar Layout Alpha
-                </Button>
-              </div>
+              <ExtratoLayoutCsvEditor
+                contaBancariaId={contaBancariaId}
+                onSaved={() => setShowMapping(false)}
+              />
             </CollapsibleContent>
           </Collapsible>
 
@@ -332,7 +296,7 @@ function TransacaoPreviewItem({
         'flex items-center gap-3 p-4 cursor-pointer transition-all hover:bg-primary/[0.03]',
         selected ? 'bg-primary/[0.01]' : 'opacity-60'
       )}
-      onClick={onToggle}
+      {...clickable(onToggle)}
     >
       <div
         className={cn(

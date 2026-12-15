@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '@/lib/formatters';
 
 interface AgingItem {
@@ -110,9 +110,10 @@ export function ExportRelatorioAvancadoPDF({
     aging: 'Relatório de Aging de Inadimplência',
   };
 
-  const exportPDF = () => {
+  const exportPDF = async () => {
     setExporting(true);
     try {
+      const { jsPDF, autoTable } = await carregarJsPDF();
       const doc = new jsPDF();
       const startY = addCorporateHeader(doc, empresa, tipoTitulos[tipo], periodo);
 

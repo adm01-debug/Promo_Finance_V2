@@ -9,3 +9,23 @@ pnpm-lock.yaml
 yarn.lock
 .env*
 docs/GRAPHIFY_PLANO_50_ETAPAS.md
+
+# Gerados pelo estado-real.yml; os geradores comparam byte a byte (render-workflow-docs.mjs, gerar-matriz-edge-tabela.mjs)
+docs/ci/README.md
+docs/ci/MATRIZ_EDGE_TABELA.md
+
+# Gerados pelo gerador de conformidade; o --check compara byte a byte
+# (gerar-matriz-conformidade-contratos.mjs)
+docs/contract-conformance.json
+docs/contract-conformance-summary.md
+
+# Gerado por 'supabase gen types' (schema-drift.yml); a CLI nao passa pelo Prettier,
+# formatar criaria diff de milhares de linhas sem efeito semantico
+src/integrations/supabase/types.ts
+
+# Cópia versionada do promo-tarefas (DEC-01): o hash em .promo-tarefas.lock reprova
+# qualquer edição local, inclusive formatação. Mudança só por PR no promo-tarefas.
+supabase/functions/_shared/promo-tarefas/
+supabase/functions/eventos-inbox/
+supabase/functions/eventos-despachante/
+supabase/promo-tarefas/

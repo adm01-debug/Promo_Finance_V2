@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, DragEvent, ChangeEvent } from 'react';
+import { useState, useRef, useCallback, useEffect, DragEvent, ChangeEvent } from 'react';
 import {
   Upload,
   X,
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { formatFileSize } from '@/lib/file';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import { Button } from '@/components/ui/button';
+import { clickable } from '@/lib/clickable';
 
 interface FileUploadProps {
   value?: File[];
@@ -61,6 +62,20 @@ export function FileUpload({
   const [files, setFiles] = useState<FileWithProgress[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  /**
+   * Intervalos de progresso em voo. Sair da tela no meio de um upload deixava
+   * o `setInterval` chamando `setFiles` para sempre — em teste isso estoura
+   * depois do teardown do jsdom ("window is not defined"); em produção é
+   * re-render a cada 100ms pelo resto da vida da página.
+   */
+  const intervalosProgresso = useRef(new Set<ReturnType<typeof setInterval>>());
+  useEffect(
+    () => () => {
+      intervalosProgresso.current.forEach(clearInterval);
+      intervalosProgresso.current.clear();
+    },
+    []
+  );
 
   const generateId = () => Math.random().toString(36).substring(2, 9);
 
@@ -109,21 +124,25 @@ export function FileUpload({
 
       if (onUpload) {
         for (const fileInfo of validFiles) {
+          // `progressInterval` fora do try: o `finally` tem que alcançá-lo.
+          // Antes o clearInterval ficava só no caminho de sucesso e um upload
+          // que falhasse deixava o intervalo rodando para sempre.
+          let progressInterval: ReturnType<typeof setInterval> | undefined;
           try {
             setFiles((prev) =>
               prev.map((f) =>
                 f.id === fileInfo.id ? { ...f, status: 'uploading', progress: 0 } : f
               )
             );
-            const progressInterval = setInterval(() => {
+            progressInterval = setInterval(() => {
               setFiles((prev) =>
                 prev.map((f) =>
                   f.id === fileInfo.id && f.progress < 90 ? { ...f, progress: f.progress + 10 } : f
                 )
               );
             }, 100);
+            intervalosProgresso.current.add(progressInterval);
             await onUpload([fileInfo.file]);
-            clearInterval(progressInterval);
             setFiles((prev) =>
               prev.map((f) =>
                 f.id === fileInfo.id ? { ...f, status: 'success', progress: 100 } : f
@@ -135,6 +154,11 @@ export function FileUpload({
                 f.id === fileInfo.id ? { ...f, status: 'error', error: 'Falha no upload' } : f
               )
             );
+          } finally {
+            if (progressInterval !== undefined) {
+              clearInterval(progressInterval);
+              intervalosProgresso.current.delete(progressInterval);
+            }
           }
         }
       }
@@ -181,7 +205,7 @@ export function FileUpload({
   return (
     <div className={cn('space-y-4', className)}>
       <div
-        onClick={() => !disabled && inputRef.current?.click()}
+        {...clickable(disabled ? undefined : () => inputRef.current?.click())}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}
@@ -201,7 +225,9 @@ export function FileUpload({
           multiple={multiple}
           onChange={handleInputChange}
           disabled={disabled}
-          className="sr-only"
+          // Fora da ordem do Tab e da árvore de acessibilidade: a área role=button
+          // acima já é o controle (o .click() programático continua funcionando).
+          hidden
         />
         <Upload className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
         <p className="text-sm text-muted-foreground mb-2">{placeholder}</p>

@@ -1,13 +1,15 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('conciliacao-ia');
 
 const TransacaoExtratoSchema = z.object({
@@ -28,10 +30,12 @@ const LancamentoSistemaSchema = z.object({
   documento: z.string().optional(),
 });
 
+// Limites adicionados como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array).
+// Extrato mensal típico < 300 lançamentos; feedback histórico raramente > 50.
 const ConciliacaoInputSchema = z.object({
-  transacoes: z.array(TransacaoExtratoSchema),
-  lancamentos: z.array(LancamentoSistemaSchema),
-  historicoFeedback: z.array(z.any()).optional(),
+  transacoes: z.array(TransacaoExtratoSchema).max(500),
+  lancamentos: z.array(LancamentoSistemaSchema).max(500),
+  historicoFeedback: z.array(z.any()).max(200).optional(),
 });
 
 type TransacaoExtrato = z.infer<typeof TransacaoExtratoSchema>;
@@ -120,7 +124,7 @@ serve(
         }
 
         const body = await req.json();
-        const validation = await validateContract(ConciliacaoInputSchema, body);
+        const validation = await validateContract(ConciliacaoInputSchema, body, req);
 
         if (!validation.success) {
           return validation.response;
@@ -135,10 +139,9 @@ serve(
           );
         }
 
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (!LOVABLE_API_KEY) {
-          throw new Error('LOVABLE_API_KEY is not configured');
-        }
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        // Segredo ausente é falha do servidor (503 nomeando o segredo).
+        if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
         log.info(
           `Analisando ${transacoes.length} transações contra ${lancamentos.length} lançamentos`
@@ -180,45 +183,51 @@ ${JSON.stringify(historicoFeedback, null, 2)}`
 
 Encontre os melhores matches e retorne o JSON conforme especificado.`;
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              { role: 'system', content: SYSTEM_PROMPT },
-              { role: 'user', content: userPrompt },
-            ],
-            temperature: 0.2,
-          }),
-        });
+        const { response: aiResp, text: aiText } = await fetchComTimeout(
+          'https://openrouter.ai/api/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-3-flash-preview',
+              messages: [
+                { role: 'system', content: SYSTEM_PROMPT },
+                { role: 'user', content: userPrompt },
+              ],
+              temperature: 0.2,
+            }),
+          }
+        );
 
-        if (!response.ok) {
-          if (response.status === 429) {
+        if (!aiResp.ok) {
+          if (aiResp.status === 429) {
             log.error('Rate limit exceeded');
-            return new Response(
-              JSON.stringify({
-                error: 'Limite de requisições excedido. Tente novamente em alguns instantes.',
-              }),
-              { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            return problem(
+              req,
+              'RATE_LIMITED',
+              'Limite de requisições excedido. Tente novamente em alguns instantes.'
             );
           }
-          if (response.status === 402) {
+          if (aiResp.status === 402) {
             log.error('Payment required');
-            return new Response(
-              JSON.stringify({ error: 'Créditos insuficientes para análise de IA.' }),
-              { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            return problem(
+              req,
+              'UPSTREAM_ERROR',
+              'Créditos insuficientes para análise de IA.',
+              undefined,
+              undefined,
+              402
             );
           }
-          const errorText = await response.text();
-          log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-          throw new Error(`AI gateway error: ${response.status}`);
+          const errorText = aiText;
+          log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
+          throw new Error(`AI gateway error: ${aiResp.status}`);
         }
 
-        const data = await response.json();
+        const data = JSON.parse(aiText);
         const content = data.choices?.[0]?.message?.content || '';
 
         log.info('AI response received, parsing...');
@@ -263,11 +272,10 @@ Encontre os melhores matches e retorne o JSON conforme especificado.`;
           error_message: mensagemErro(error),
           context: contextoErro(error),
         });
-        return new Response(
-          JSON.stringify({
-            error: error instanceof Error ? error.message : 'Erro ao processar análise de IA',
-          }),
-          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'INTERNAL',
+          error instanceof Error ? error.message : 'Erro ao processar análise de IA'
         );
       }
     } finally {

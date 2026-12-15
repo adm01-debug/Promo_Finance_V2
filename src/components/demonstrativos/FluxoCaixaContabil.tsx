@@ -1,31 +1,19 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Wallet, ArrowUpCircle, ArrowDownCircle, TrendingUp, Building, Coins } from 'lucide-react';
+import { Wallet, ArrowUpCircle, ArrowDownCircle, Coins } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { useContasPagar, useContasReceber, useContasBancarias } from '@/hooks/useFinancialData';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
-
-interface FluxoCaixaContabilProps {
-  periodo: string;
-  mes: number;
-  ano: number;
-  empresaId: string;
-}
-
-interface FluxoLinha {
-  codigo: string;
-  descricao: string;
-  valor: number;
-  nivel: number;
-  tipo: 'entrada' | 'saida' | 'subtotal' | 'total';
-}
+import type { FluxoCaixaContabilProps, FluxoLinha } from './FluxoCaixaContabil.types';
+import { FluxoCaixaContabilCardsResumo } from './FluxoCaixaContabilCardsResumo';
 
 export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilProps) => {
-  const { data: contasReceber } = useContasReceber();
-  const { data: contasPagar } = useContasPagar();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
   const { data: contasBancarias } = useContasBancarias();
 
   const fluxo = useMemo(() => {
@@ -51,14 +39,14 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
     // Recebimentos no período
     const recebimentosPeriodo = receberEmpresa.filter((cr) => {
       if (!cr.data_recebimento) return false;
-      const data = new Date(cr.data_recebimento);
+      const data = parseDateOnly(cr.data_recebimento);
       return data >= dataInicio && data <= dataFim && cr.status === 'pago';
     });
 
     // Pagamentos no período
     const pagamentosPeriodo = pagarEmpresa.filter((cp) => {
       if (!cp.data_pagamento) return false;
-      const data = new Date(cp.data_pagamento);
+      const data = parseDateOnly(cp.data_pagamento);
       return data >= dataInicio && data <= dataFim && cp.status === 'pago';
     });
 
@@ -305,134 +293,9 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
   return (
     <div className="space-y-6">
       {/* Cards Resumo */}
-      <div className="grid gap-6 md:grid-cols-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-primary/30 transition-all duration-500">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-xl bg-card/5 text-muted-foreground group-hover:text-primary transition-colors">
-                  <Wallet className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                  Initial Balance
-                </span>
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
-                  Saldo Inicial
-                </p>
-                <div className="text-2xl font-black tracking-tight">
-                  {formatCurrency(fluxo.saldoInicial)}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+      <FluxoCaixaContabilCardsResumo fluxo={fluxo} />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-success/30 transition-all duration-500">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-xl bg-success/10 text-success">
-                  <TrendingUp className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                  Operational
-                </span>
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
-                  Operacional
-                </p>
-                <div
-                  className={cn(
-                    'text-2xl font-black tracking-tight',
-                    fluxo.fluxoOperacional >= 0 ? 'text-success' : 'text-destructive'
-                  )}
-                >
-                  {formatCurrency(fluxo.fluxoOperacional)}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-blue-500/30 transition-all duration-500">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">
-                  <Building className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                  Investment
-                </span>
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
-                  Investimento
-                </p>
-                <div
-                  className={cn(
-                    'text-2xl font-black tracking-tight',
-                    fluxo.fluxoInvestimento >= 0 ? 'text-success' : 'text-destructive'
-                  )}
-                >
-                  {formatCurrency(fluxo.fluxoInvestimento)}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-primary/40 group transition-all duration-500 bg-gradient-to-br from-primary/10 to-transparent">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-2.5 rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
-                  <Coins className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">
-                  Net Result
-                </span>
-              </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
-                  Saldo Final
-                </p>
-                <div className="text-2xl font-black tracking-tight">
-                  {formatCurrency(fluxo.saldoFinal)}
-                </div>
-              </div>
-              <Badge
-                variant={fluxo.variacaoTotal >= 0 ? 'default' : 'destructive'}
-                className="mt-3 rounded-md px-3 font-black text-[10px] uppercase tracking-tighter"
-              >
-                {fluxo.variacaoTotal >= 0 ? '+' : ''}
-                {formatCurrency(fluxo.variacaoTotal)} Var.
-              </Badge>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
-
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <CardHeader className="p-10 pb-4 relative z-10">
           <div className="flex items-center justify-between">
@@ -450,11 +313,11 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
           </div>
         </CardHeader>
         <CardContent className="p-10 pt-4 relative z-10">
-          <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-black/20 shadow-inner">
+          <div className="rounded-[2rem] border border-line overflow-hidden bg-black/20 shadow-inner">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-card/[0.02] border-b border-white/5">
+                  <tr className="bg-card/[0.02] border-b border-line">
                     <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 w-24">
                       Código
                     </th>
@@ -466,7 +329,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-line">
                   {/* Saldo Inicial */}
                   <tr className="bg-primary/10 font-black">
                     <td className="p-6 text-[11px] font-mono opacity-40">-</td>
@@ -522,7 +385,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
             </div>
           </div>
 
-          <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-white/5">
+          <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-line">
             <div className="p-2 rounded-lg bg-card/5">
               <Coins className="h-4 w-4 text-muted-foreground" />
             </div>

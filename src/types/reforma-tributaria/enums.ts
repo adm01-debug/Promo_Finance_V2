@@ -46,10 +46,17 @@ export type RegimeEspecial =
   | 'combustiveis'
   | 'servicos_financeiros'
   | 'imobiliario'
+  | 'locacao_imovel' // LC 227/2026 art. 3º §3º — tratada como operação com bem
   | 'hotelaria'
   | 'bares_restaurantes'
   | 'parques_diversao'
   | 'agencias_viagem'
   | 'transporte_coletivo'
   | 'sociedades_cooperativas'
+  | 'saude'
+  | 'educacao'
+  | 'producoes_culturais'
+  | 'cesta_basica' // Art. 125 LC 214/2025 — alíquota zero (100%)
+  | 'alimentos' // Art. 128 LC 214/2025 — redução de 60%
+  | 'profissoes_liberais' // Art. 127 LC 214/2025 — redução de 30%
   | 'nenhum';

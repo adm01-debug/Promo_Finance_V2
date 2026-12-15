@@ -4,6 +4,8 @@ import { toast } from 'sonner';
 export function useNegativacoes(empresaId?: string) {
   return useQuery({
     queryKey: ['negativacoes', empresaId],
+    // Sem empresa o filtro cai e a RLS devolve varias empresas juntas.
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('negativacoes')
@@ -31,7 +33,7 @@ export function useCreateNegativacao() {
     }) => {
       const { data, error } = await supabase
         .from('negativacoes')
-        // TODO(2026-08-14): observacoes/created_by removidos — não existem em negativacoes (types.ts)
+        // created_by fica com o DEFAULT auth.uid() da coluna.
         .insert({
           bureau: input.bureau,
           valor: input.valor,
@@ -39,6 +41,7 @@ export function useCreateNegativacao() {
           conta_receber_id: input.conta_receber_id,
           empresa_id: input.empresa_id,
           motivo: input.motivo,
+          observacoes: input.observacoes,
           status: 'pendente',
         })
         .select()
@@ -70,12 +73,13 @@ export function useUpdateNegativacao() {
     }) => {
       const { error } = await supabase
         .from('negativacoes')
-        // TODO(2026-08-14): data_inclusao→data_negativacao e data_exclusao→data_baixa (renomeadas); observacoes removido
+        // data_inclusao→data_negativacao e data_exclusao→data_baixa (nomes das colunas)
         .update({
           status: data.status,
           protocolo: data.protocolo,
           data_negativacao: data.data_inclusao,
           data_baixa: data.data_exclusao,
+          observacoes: data.observacoes,
         })
         .eq('id', id);
       if (error) throw error;

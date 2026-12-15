@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import type { z } from 'zod';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
+  AlertTriangle,
   Calculator,
   CalendarIcon,
   FileText,
@@ -40,34 +41,13 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { useAcordosParcelamento, simularParcelamento } from '@/hooks/useAcordosParcelamento';
+import { useAcordosParcelamento } from '@/hooks/useAcordosParcelamento';
+import { simularParcelamento } from '@/hooks/useAcordosParcelamento.helpers';
 import { formatCurrency } from '@/lib/formatters';
 import { useConfetti } from '@/hooks/useConfetti';
 import { sounds } from '@/lib/sound-feedback';
-
-const formSchema = z.object({
-  cliente_nome: z.string().min(2, 'Nome do cliente é obrigatório'),
-  cliente_email: z.string().email().optional().or(z.literal('')),
-  cliente_telefone: z.string().optional(),
-  valor_original: z.number().positive('Valor deve ser maior que zero'),
-  desconto_percentual: z.number().min(0).max(100).default(0),
-  juros_percentual: z.number().min(0).max(100).default(0),
-  numero_parcelas: z.number().min(1).max(60),
-  data_primeiro_vencimento: z.date(),
-  dia_vencimento: z.number().min(1).max(31),
-  observacoes: z.string().optional(),
-});
-
-type FormValues = z.infer<typeof formSchema>;
-
-interface AcordoParcelamentoDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  contasReceberId?: string[];
-  valorTotal?: number;
-  clienteNome?: string;
-  empresaId: string;
-}
+import type { AcordoParcelamentoDialogProps, FormValues } from './AcordoParcelamentoDialog.types';
+import { formSchema } from './AcordoParcelamentoDialog.helpers';
 
 export function AcordoParcelamentoDialog({
   open,
@@ -76,12 +56,13 @@ export function AcordoParcelamentoDialog({
   valorTotal = 0,
   clienteNome = '',
   empresaId,
+  propostaIA = null,
 }: AcordoParcelamentoDialogProps) {
   const { criarAcordo, isCriando } = useAcordosParcelamento();
   const { customCelebration } = useConfetti();
   const [numeroParcelas, setNumeroParcelas] = useState(3);
 
-  const form = useForm<FormValues>({
+  const form = useForm<z.input<typeof formSchema>, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       cliente_nome: clienteNome,
@@ -99,18 +80,32 @@ export function AcordoParcelamentoDialog({
 
   useEffect(() => {
     if (open) {
+      const parcelasProposta = propostaIA
+        ? Number(/\d+/.exec(propostaIA.condicoes.join(' '))?.[0] ?? 3)
+        : 3;
+      const numeroParcelasInicial = Math.min(60, Math.max(1, parcelasProposta));
       form.reset({
         cliente_nome: clienteNome,
         valor_original: valorTotal,
-        numero_parcelas: 3,
+        numero_parcelas: numeroParcelasInicial,
         data_primeiro_vencimento: new Date(),
         dia_vencimento: 10,
-        desconto_percentual: 0,
+        desconto_percentual: propostaIA
+          ? Number(
+              (
+                ((propostaIA.valorOriginal - propostaIA.valorProposto) / propostaIA.valorOriginal) *
+                100
+              ).toFixed(2)
+            )
+          : 0,
         juros_percentual: 0,
+        observacoes: propostaIA
+          ? `Proposta IA aceita: ${propostaIA.descricao} (${propostaIA.condicoes.join('; ')})`
+          : '',
       });
-      setNumeroParcelas(3);
+      setNumeroParcelas(numeroParcelasInicial);
     }
-  }, [open, clienteNome, valorTotal, form]);
+  }, [open, clienteNome, valorTotal, propostaIA, form]);
 
   const valorOriginal = form.watch('valor_original');
   const descontoPercentual = form.watch('desconto_percentual');
@@ -170,6 +165,26 @@ export function AcordoParcelamentoDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {propostaIA && (
+              <div className="rounded-md border border-primary/20 bg-primary/5 p-3 text-sm flex items-start gap-2">
+                <FileText className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
+                <span>
+                  Acordo originado da proposta aceita na Negociação IA:{' '}
+                  <strong>{propostaIA.descricao}</strong> — valor proposto{' '}
+                  {formatCurrency(propostaIA.valorProposto)}. Revise as condições antes de salvar.
+                </span>
+              </div>
+            )}
+            {contasReceberId.length === 0 && clienteNome.length > 0 && (
+              <div className="rounded-md border border-yellow-200 bg-yellow-50 p-3 text-sm text-yellow-800 flex items-start gap-2">
+                <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>
+                  Nenhuma conta a receber vinculada. O status das contas não será atualizado
+                  automaticamente ao criar o acordo.
+                </span>
+              </div>
+            )}
+
             {/* Dados do Cliente */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
@@ -250,7 +265,7 @@ export function AcordoParcelamentoDialog({
                     Desconto: {descontoPercentual}%
                   </Label>
                   <Slider
-                    value={[descontoPercentual]}
+                    value={[descontoPercentual ?? 0]}
                     onValueChange={([v]) => form.setValue('desconto_percentual', v)}
                     max={50}
                     step={1}
@@ -264,7 +279,7 @@ export function AcordoParcelamentoDialog({
                     Juros: {jurosPercentual}%
                   </Label>
                   <Slider
-                    value={[jurosPercentual]}
+                    value={[jurosPercentual ?? 0]}
                     onValueChange={([v]) => form.setValue('juros_percentual', v)}
                     max={30}
                     step={0.5}
@@ -360,7 +375,7 @@ export function AcordoParcelamentoDialog({
                           mode="single"
                           selected={field.value}
                           onSelect={field.onChange}
-                          initialFocus
+                          autoFocus
                         />
                       </PopoverContent>
                     </Popover>

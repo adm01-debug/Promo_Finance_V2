@@ -32,8 +32,14 @@ self.addEventListener("notificationclick", (event) => {
   const url = event.notification.data?.url || "/";
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      // Aba já aberta: foca e pede a navegação in-app (NavigationTracker),
+      // respeitando a guarda de não salvos — sem recarregar o documento.
       for (const client of list) {
-        if ("focus" in client) return client.focus();
+        if ("focus" in client) {
+          return client.focus().catch(() => client).then((focused) => {
+            (focused || client).postMessage({ type: "nav", url });
+          });
+        }
       }
       if (self.clients.openWindow) return self.clients.openWindow(url);
     })

@@ -8,6 +8,7 @@ import {
   Settings as SettingsIcon,
   ShieldCheck,
   FlaskConical,
+  Users,
 } from 'lucide-react';
 import { SSOProvidersList } from '@/components/admin/sso/SSOProvidersList';
 import { SSOWizardDialog } from '@/components/admin/sso/SSOWizardDialog';
@@ -15,17 +16,20 @@ import { SSOMetricsPanel } from '@/components/admin/sso/SSOMetricsPanel';
 import { SSODocumentacao } from '@/components/admin/sso/SSODocumentacao';
 import { ScimTokensTab } from '@/components/admin/sso/ScimTokensTab';
 import { SSOSandboxPanel } from '@/components/admin/sso/SSOSandboxPanel';
+import { SSOUserGroupsTab } from '@/components/admin/sso/SSOUserGroupsTab';
 import type { SSOProvider } from '@/hooks/useSSO';
 import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 export default function SSOAdmin() {
-  const { isAdmin, isLoading } = useAuth();
+  // Rota /admin/sso é de escopo global: vale o papel global, como no ProtectedRoute.
+  const { isAdminGlobal, isLoading } = useAuth();
   const [wizardOpen, setWizardOpen] = useState(false);
   const [editing, setEditing] = useState<SSOProvider | null>(null);
 
   if (isLoading) return null;
-  if (!isAdmin) return <Navigate to="/" replace />;
+  if (!isAdminGlobal) return <Navigate to="/" replace />;
 
   const openCreate = () => {
     setEditing(null);
@@ -42,18 +46,11 @@ export default function SSOAdmin() {
       animate={{ opacity: 1, y: 0 }}
       className="container mx-auto p-6 space-y-6"
     >
-      <div className="flex items-center gap-3">
-        <div className="p-2 bg-primary/10 rounded-lg">
-          <KeyRound className="h-6 w-6 text-primary" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">SSO Empresarial</h1>
-          <p className="text-muted-foreground">
-            Configure provedores de identidade (Azure AD, Okta, Google Workspace) para login
-            corporativo
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="SSO Empresarial"
+        subtitle="Configure provedores de identidade (Azure AD, Okta, Google Workspace) para login corporativo"
+        icon={KeyRound}
+      />
 
       <Tabs defaultValue="providers">
         <TabsList>
@@ -64,6 +61,10 @@ export default function SSOAdmin() {
           <TabsTrigger value="scim" className="gap-2">
             <ShieldCheck className="h-4 w-4" />
             SCIM
+          </TabsTrigger>
+          <TabsTrigger value="grupos" className="gap-2">
+            <Users className="h-4 w-4" />
+            Grupos e papéis
           </TabsTrigger>
           <TabsTrigger value="sandbox" className="gap-2">
             <FlaskConical className="h-4 w-4" />
@@ -84,6 +85,9 @@ export default function SSOAdmin() {
         </TabsContent>
         <TabsContent value="scim" className="mt-6">
           <ScimTokensTab />
+        </TabsContent>
+        <TabsContent value="grupos" className="mt-6">
+          <SSOUserGroupsTab />
         </TabsContent>
         <TabsContent value="sandbox" className="mt-6">
           <SSOSandboxPanel />

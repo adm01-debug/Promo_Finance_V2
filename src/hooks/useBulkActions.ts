@@ -5,7 +5,7 @@
  */
 
 import { useState, useCallback, useMemo } from 'react';
-import { toast } from '@/hooks/use-toast';
+import { notify } from '@/lib/notify';
 import { Trash2, CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -20,6 +20,29 @@ type ValidTableName =
   | 'alertas'
   | 'empresas'
   | 'centros_custo';
+
+/**
+ * Status que significa "concluído" em cada tabela com coluna `status`.
+ *
+ * Os vocabulários divergem e são validados por CHECK no banco, então usar
+ * 'pago' para todas corromperia dados: `contas_receber` grava 'recebido' e
+ * `notas_fiscais` não tem estado de quitação.
+ */
+const STATUS_CONCLUIDO_TABELAS = {
+  contas_pagar: 'pago',
+  contas_receber: 'recebido',
+  boletos: 'pago',
+} as const satisfies Record<string, string>;
+
+type TabelaComStatus = keyof typeof STATUS_CONCLUIDO_TABELAS;
+
+/** `alertas` não usa `status` para conclusão: marca a coluna booleana `lido`. */
+const PATCH_CONCLUIDO_TABELAS: Partial<Record<ValidTableName, Record<string, unknown>>> = {
+  ...Object.fromEntries(
+    Object.entries(STATUS_CONCLUIDO_TABELAS).map(([t, status]) => [t, { status }])
+  ),
+  alertas: { lido: true, status: 'lido' },
+} as Partial<Record<ValidTableName, Record<string, unknown>>>;
 
 export interface BulkAction<T> {
   id: string;
@@ -41,6 +64,15 @@ interface UseBulkActionsOptions<T> {
   onError?: (error: Error) => void;
   successMessage?: string;
   errorMessage?: string;
+}
+
+export interface ExecuteBulkActionOptions {
+  showProgress?: boolean;
+  continueOnError?: boolean;
+  /** Subconjunto da seleção a processar (padrão: toda a seleção). */
+  ids?: ReadonlyArray<string>;
+  /** Texto acrescentado à descrição do toast final (ex.: itens pulados pelo chamador). */
+  resumoExtra?: string;
 }
 
 export interface UseBulkActionsResult<T> {
@@ -73,7 +105,7 @@ export interface UseBulkActionsResult<T> {
   clearSelection: () => void;
   executeBulkAction: (
     action: (id: string) => Promise<void>,
-    options?: { showProgress?: boolean; continueOnError?: boolean }
+    options?: ExecuteBulkActionOptions
   ) => Promise<void>;
 }
 
@@ -160,16 +192,11 @@ export function useBulkActions<T extends { id: string }>({
       try {
         await action.handler(selectedItems);
         setSelectedIds(new Set());
-        toast({
-          title: successMessage,
-          description: `${selectedItems.length} item(s) processado(s)`,
-        });
+        notify.ok(successMessage, { description: `${selectedItems.length} item(s) processado(s)` });
         onSuccess?.();
       } catch (error: unknown) {
-        toast({
-          title: errorMessage,
+        notify.err(errorMessage, {
           description: error instanceof Error ? error.message : 'Erro desconhecido',
-          variant: 'destructive',
         });
         onError?.(error instanceof Error ? error : new Error('Unknown error'));
       } finally {
@@ -182,11 +209,10 @@ export function useBulkActions<T extends { id: string }>({
 
   // Execute bulk action with progress (backwards compatible)
   const executeBulkAction = useCallback(
-    async (
-      action: (id: string) => Promise<void>,
-      options?: { showProgress?: boolean; continueOnError?: boolean }
-    ) => {
-      const selectedIdsList = Array.from(selectedIds);
+    async (action: (id: string) => Promise<void>, options?: ExecuteBulkActionOptions) => {
+      const selectedIdsList = options?.ids
+        ? options.ids.filter((id) => selectedIds.has(id))
+        : Array.from(selectedIds);
       if (selectedIdsList.length === 0) return;
 
       setIsExecuting(true);
@@ -213,19 +239,17 @@ export function useBulkActions<T extends { id: string }>({
           }
         }
         setSelectedIds(new Set());
-        toast({
-          title: falharam.size ? errorMessage : successMessage,
-          description: falharam.size
+        const description =
+          (falharam.size
             ? `${completed} de ${total} item(s) processado(s); ${falharam.size} falharam (conflito de versão ou erro). Recarregue e tente de novo.`
-            : `${total} item(s) processado(s)`,
-          variant: falharam.size ? 'destructive' : 'default',
-        });
+            : `${total} item(s) processado(s)`) +
+          (options?.resumoExtra ? ` — ${options.resumoExtra}` : '');
+        if (falharam.size) notify.err(errorMessage, { description });
+        else notify.ok(successMessage, { description });
         onSuccess?.();
       } catch (error: unknown) {
-        toast({
-          title: errorMessage,
+        notify.err(errorMessage, {
           description: error instanceof Error ? error.message : 'Erro desconhecido',
-          variant: 'destructive',
         });
         onError?.(error instanceof Error ? error : new Error('Unknown error'));
       } finally {
@@ -257,15 +281,16 @@ export function useBulkActions<T extends { id: string }>({
       },
       {
         id: 'mark-done',
-        label: 'Marcar como Concluído',
+        label: tableName === 'alertas' ? 'Marcar como Lido' : 'Marcar como Concluído',
         icon: CheckCircle,
         variant: 'default' as const,
         handler: async (selectedItems: T[]) => {
+          const patch = PATCH_CONCLUIDO_TABELAS[tableName!];
+          if (!patch) throw new Error(`Tabela ${tableName} não tem status de conclusão`);
           const ids = selectedItems.map(getItemId);
           const { error } = await supabase
-            // TODO(2026-08-14): cast do tableName para tabelas com coluna status (mark-done só faz sentido nelas)
-            .from(tableName as 'contas_pagar' | 'contas_receber' | 'boletos' | 'notas_fiscais')
-            .update({ status: 'pago' })
+            .from(tableName as TabelaComStatus)
+            .update(patch as never)
             .in('id', ids);
           if (error) throw error;
         },

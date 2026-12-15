@@ -1,6 +1,5 @@
 // PDF Memorial de Cálculo Tributário — jsPDF
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import type { ResultadoCalculadora, ResultadoRegime } from '@/lib/tributario/calculadora';
 
 const BRL = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -12,11 +11,12 @@ export interface DadosEmpresa {
   periodo?: string;
 }
 
-export function gerarPdfMemorialCalculo(
+export async function gerarPdfMemorialCalculo(
   resultado: ResultadoCalculadora,
   ativo: ResultadoRegime,
   empresa: DadosEmpresa
-): Blob {
+): Promise<Blob> {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
 
   // Capa

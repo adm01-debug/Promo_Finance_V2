@@ -92,7 +92,12 @@ export function PortalClientePanel({ clienteId, clienteEmail }: Props) {
                   </p>
                 </div>
                 <div className="flex gap-1">
-                  <Button size="icon" variant="ghost" onClick={() => copyToken(t.token, t.id)}>
+                  <Button
+                    aria-label="Copiar token"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => copyToken(t.token, t.id)}
+                  >
                     {copiedId === t.id ? (
                       <Check className="h-4 w-4 text-success" />
                     ) : (

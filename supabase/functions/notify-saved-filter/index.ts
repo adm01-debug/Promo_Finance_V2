@@ -10,11 +10,18 @@
 //   do cliente, para evitar spoof de notificações por outros usuários).
 // - A chave do Resend não pode vazar para o navegador.
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('notify-saved-filter');
 
 interface NotifyRequest {
@@ -53,15 +60,14 @@ const handler = async (req: Request): Promise<Response> => {
     });
     const { data: userData, error: authError } = await userClient.auth.getUser();
     if (authError || !userData.user) {
-      return new Response(JSON.stringify({ error: 'unauthenticated' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'unauthenticated');
     }
     const userId = userData.user.id;
     const userEmail = userData.user.email ?? null;
 
-    const raw = await req.json();
+    const __json = await parseJsonBody(req, 'notify-saved-filter');
+    if (!__json.success) return __json.response;
+    const raw = __json.data;
     const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
     const Schema = z
@@ -80,13 +86,10 @@ const handler = async (req: Request): Promise<Response> => {
       })
       .passthrough();
     const parsed = validatePayload(Schema, raw, 'notify-saved-filter');
-    if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+    if (!parsed.success) return parsed.response;
     const payload = parsed.data as NotifyRequest;
     if (!payload?.title || !payload?.filterName || !payload?.channels) {
-      return new Response(JSON.stringify({ error: 'invalid_payload' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
     }
 
     // Cliente admin para inserts no histórico (RLS bloqueia inserts client-side).
@@ -136,19 +139,23 @@ const handler = async (req: Request): Promise<Response> => {
             filterName: payload.filterName,
             url: payload.url,
           });
-          const resp = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendApiKey}`,
-              'Content-Type': 'application/json',
+          const { response: resp } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendApiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Alertas <onboarding@resend.dev>',
+                to: [userEmail],
+                subject: `[${payload.filterName}] ${payload.title}`,
+                html,
+              }),
             },
-            body: JSON.stringify({
-              from: 'Alertas <onboarding@resend.dev>',
-              to: [userEmail],
-              subject: `[${payload.filterName}] ${payload.title}`,
-              html,
-            }),
-          });
+            RESEND_TIMEOUT_MS
+          );
           if (!resp.ok) {
             emailStatus = 'failed';
             emailError = `Resend ${resp.status}: ${(await resp.text()).slice(0, 200)}`;
@@ -191,10 +198,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', 'Erro interno ao notificar o filtro salvo.');
   }
 };
 
@@ -218,7 +222,9 @@ function renderEmail(input: {
     .map((l) => escapeHtml(l))
     .join('<br/>');
   const cta = input.url
-    ? `<a href="${escapeHtml(input.url)}" style="display:inline-block;background:#3b82f6;color:#fff;padding:12px 24px;text-decoration:none;border-radius:6px;margin-top:20px;">Ver no app</a>`
+    ? `<a href="${escapeHtml(
+        input.url
+      )}" style="display:inline-block;background:#3b82f6;color:#fff;padding:12px 24px;text-decoration:none;border-radius:6px;margin-top:20px;">Ver no app</a>`
     : '';
   return `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#ffffff;">
@@ -231,7 +237,9 @@ function renderEmail(input: {
         ${cta}
       </div>
       <div style="background:#f3f4f6;padding:15px;text-align:center;color:#6b7280;font-size:12px;">
-        Você recebeu este e-mail porque ativou notificações para o filtro "${escapeHtml(input.filterName)}".
+        Você recebeu este e-mail porque ativou notificações para o filtro "${escapeHtml(
+          input.filterName
+        )}".
       </div>
     </div>
   `;

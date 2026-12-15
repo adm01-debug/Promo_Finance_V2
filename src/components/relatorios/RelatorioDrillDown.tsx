@@ -52,6 +52,8 @@ export function RelatorioDrillDown() {
           .gte('data_vencimento', format(dataInicio, 'yyyy-MM-dd'))
           .lte('data_vencimento', format(dataFim, 'yyyy-MM-dd')),
       ]);
+      if (receitas.error) throw receitas.error;
+      if (despesas.error) throw despesas.error;
 
       const totalReceitas = receitas.data?.reduce((acc, r) => acc + r.valor, 0) || 0;
       const receitasRecebidas =
@@ -91,9 +93,10 @@ export function RelatorioDrillDown() {
     queryFn: async () => {
       const tabela = drillState.categoria === 'receitas' ? 'contas_receber' : 'contas_pagar';
 
-      const { data: empresas } = await supabase
+      const { data: empresas, error: erroEmpresas } = await supabase
         .from('empresas')
         .select('id, razao_social, nome_fantasia');
+      if (erroEmpresas) throw erroEmpresas;
 
       const { data: contas, error } = await supabase
         .from(tabela)
@@ -149,13 +152,14 @@ export function RelatorioDrillDown() {
       const tabela = drillState.categoria === 'receitas' ? 'contas_receber' : 'contas_pagar';
       const nomeField = drillState.categoria === 'receitas' ? 'cliente_nome' : 'fornecedor_nome';
 
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from(tabela)
         .select('*')
         .eq('empresa_id', drillState.empresaId!)
         .gte('data_vencimento', format(dataInicio, 'yyyy-MM-dd'))
         .lte('data_vencimento', format(dataFim, 'yyyy-MM-dd'))
         .order('data_vencimento');
+      if (erroLeitura) throw erroLeitura;
 
       return (
         data?.map((item) => {
@@ -201,7 +205,7 @@ export function RelatorioDrillDown() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {drillState.level !== 'resumo' && (
-              <Button variant="ghost" size="icon" onClick={handleBack}>
+              <Button aria-label="Voltar" variant="ghost" size="icon" onClick={handleBack}>
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             )}

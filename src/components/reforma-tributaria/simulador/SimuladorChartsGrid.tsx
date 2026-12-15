@@ -47,7 +47,7 @@ export function SimuladorChartsGrid({ dadosComparativo, dadosProjecao }: Simulad
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="categoria" />
               <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(value: number) => formatCurrency(value)} />
+              <Tooltip formatter={(value) => formatCurrency(Number(value))} />
               <Legend />
               <Bar dataKey="antigo" name="Sistema Antigo" fill="hsl(var(--muted-foreground))" />
               <Bar dataKey="novo" name="Sistema Novo" fill="hsl(var(--primary))" />
@@ -68,7 +68,7 @@ export function SimuladorChartsGrid({ dadosComparativo, dadosProjecao }: Simulad
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="ano" />
                 <YAxis tickFormatter={(v) => `${(v / 1000000).toFixed(1)}M`} />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 <Legend />
                 <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" />
                 <Line

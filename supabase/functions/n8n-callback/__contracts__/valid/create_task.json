@@ -1,0 +1,8 @@
+{
+  "action": "create_task",
+  "payload": {
+    "subject": "Ligar para o cliente",
+    "order_id": "PED-1001",
+    "deal_id": 1234
+  }
+}

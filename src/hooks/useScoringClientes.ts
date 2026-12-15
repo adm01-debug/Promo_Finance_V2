@@ -1,8 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import { differenceInDays, subMonths } from 'date-fns';
+import { differenceInDays, parseISO, subMonths } from 'date-fns';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 export interface ClienteScore {
@@ -60,16 +63,20 @@ const PESOS_MODELO = {
 
 export function useScoringClientes() {
   const { user } = useAuth();
+  const { currentEmpresaId } = useEmpresaScope();
   const queryClient = useQueryClient();
 
-  // Buscar todos os clientes com scores
+  // Buscar todos os clientes com scores — só da empresa ativa (E-052): sem o
+  // filtro, o ranking misturava clientes e títulos de todas as empresas.
   const { data: clientesComScore = [], isLoading } = useQuery({
-    queryKey: ['scoring-clientes'],
+    queryKey: ['scoring-clientes', currentEmpresaId],
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       // Buscar clientes
       const { data: clientes, error: clientesError } = await supabase
         .from('clientes')
         .select('id, razao_social, nome_fantasia, score, limite_credito, created_at')
+        .eq('empresa_id', empresaId)
         .eq('ativo', true)
         .order('razao_social');
 
@@ -81,6 +88,7 @@ export function useScoringClientes() {
         .select(
           'cliente_id, valor, valor_recebido, data_vencimento, data_recebimento, status, created_at, metadata'
         )
+        .eq('empresa_id', empresaId)
         .order('created_at', { ascending: false });
 
       if (contasError) throw contasError;
@@ -128,7 +136,7 @@ export function useScoringClientes() {
 
       return clientesProcessados.sort((a, b) => b.score - a.score);
     },
-    enabled: !!user,
+    enabled: !!user && !!currentEmpresaId,
     staleTime: 5 * 60 * 1000, // Cache por 5 minutos
   });
 
@@ -138,9 +146,13 @@ export function useScoringClientes() {
       const cliente = clientesComScore.find((c) => c.clienteId === clienteId);
       if (!cliente) throw new Error('Cliente não encontrado');
 
-      // Atualizar score no banco
-      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase.from('clientes').update({ score: cliente.score }).eq('id', clienteId);
+      // Atualizar score no banco — falha propaga (E-055): antes o toast de
+      // sucesso aparecia mesmo com o update negado.
+      const { error } = await supabase
+        .from('clientes')
+        .update({ score: cliente.score })
+        .eq('id', clienteId);
+      if (error) throw error;
 
       return cliente;
     },
@@ -202,26 +214,35 @@ export function useScoringClientes() {
   };
 }
 
-function calcularHistorico(contas: ContaReceberScoring[]): DadosHistorico {
-  const hoje = new Date();
+export function calcularHistorico(
+  contas: ContaReceberScoring[],
+  hojeISO: string = todayISOLocal()
+): DadosHistorico {
+  // Compara por data local (YYYY-MM-DD): `new Date('2026-11-30')` é meia-noite
+  // UTC (21h do dia anterior em Brasília), então o título que vence hoje já
+  // contava como atrasado e derrubava o score antes de vencer de verdade.
+  const hoje = parseISO(hojeISO);
+  const vencido = (c: ContaReceberScoring) =>
+    c.status !== 'pago' && c.data_vencimento.slice(0, 10) < hojeISO;
   const totalTitulos = contas.length;
   const titulosPagos = contas.filter((c) => c.status === 'pago').length;
-  const titulosVencidos = contas.filter(
-    (c) => c.status !== 'pago' && new Date(c.data_vencimento) < hoje
-  ).length;
+  const titulosVencidos = contas.filter(vencido).length;
 
   let diasAtrasoTotal = 0;
   let maiorAtraso = 0;
 
   contas.forEach((c) => {
     if (c.status === 'pago' && c.data_recebimento) {
-      const atraso = differenceInDays(new Date(c.data_recebimento), new Date(c.data_vencimento));
+      const atraso = differenceInDays(
+        parseDateOnly(c.data_recebimento),
+        parseDateOnly(c.data_vencimento)
+      );
       if (atraso > 0) {
         diasAtrasoTotal += atraso;
         maiorAtraso = Math.max(maiorAtraso, atraso);
       }
-    } else if (c.status !== 'pago' && new Date(c.data_vencimento) < hoje) {
-      const atraso = differenceInDays(hoje, new Date(c.data_vencimento));
+    } else if (vencido(c)) {
+      const atraso = differenceInDays(hoje, parseISO(c.data_vencimento.slice(0, 10)));
       diasAtrasoTotal += atraso;
       maiorAtraso = Math.max(maiorAtraso, atraso);
     }

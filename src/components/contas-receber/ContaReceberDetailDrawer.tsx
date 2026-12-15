@@ -21,6 +21,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
@@ -29,10 +30,13 @@ import { DrawerTimelineTab } from './DrawerTimelineTab';
 import { DrawerCobrancasTab } from './DrawerCobrancasTab';
 import { DrawerAnexosTab } from './DrawerAnexosTab';
 import { supabase } from '@/integrations/supabase/client';
+import { chavesContaReceber } from './invalidarContaReceber';
 import { formatCurrency, calculateOverdueDays, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
+import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
 import type { ContaReceberWithRelations } from './ContasReceberTableRow';
 import type { StatusPagamento } from '@/types/financial';
+import { openExternal } from '@/lib/open-external';
 
 interface ContaReceberDetailDrawerProps {
   conta: ContaReceberWithRelations | null;
@@ -81,7 +85,8 @@ const etapaConfig: Record<string, { label: string; color: string; icon: typeof S
 const tipoCobrancaIcons: Record<string, typeof Banknote> = {
   boleto: Banknote,
   pix: QrCode,
-  cartao: CreditCard,
+  cartao_credito: CreditCard,
+  cartao_debito: CreditCard,
   transferencia: Building2,
   dinheiro: Wallet,
 };
@@ -101,13 +106,14 @@ export function ContaReceberDetailDrawer({
     queryKey: ['audit-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('auditoria_financeira')
         .select('*')
         .eq('tabela', 'contas_receber')
         .eq('registro_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -118,12 +124,13 @@ export function ContaReceberDetailDrawer({
     queryKey: ['anexos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('anexos_financeiros')
         .select('*')
         .in('entidade_tipo', ['conta_receber', 'contas_receber'])
         .eq('entidade_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -131,15 +138,16 @@ export function ContaReceberDetailDrawer({
 
   // Fetch collection history
   const { data: cobrancas = [] } = useQuery({
-    queryKey: ['cobrancas-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.cobrancas(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('execucoes_cobranca')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -147,14 +155,15 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked acordos
   const { data: acordos = [] } = useQuery({
-    queryKey: ['acordos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.acordos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('acordos_parcelamento')
         .select('*')
         .contains('contas_receber_ids', [conta.id])
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -162,14 +171,15 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked boleto
   const { data: boletos = [] } = useQuery({
-    queryKey: ['boletos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.boletos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('boletos')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -205,7 +215,7 @@ export function ContaReceberDetailDrawer({
                 )}
                 <Badge variant="outline" className="gap-1">
                   <TipoIcon className="h-3 w-3" />
-                  {conta.tipo_cobranca?.toUpperCase() || 'BOLETO'}
+                  {rotuloTipoCobranca(conta.tipo_cobranca)}
                 </Badge>
               </div>
             </div>
@@ -299,13 +309,14 @@ export function ContaReceberDetailDrawer({
           </TabsList>
 
           <ScrollArea className="flex-1 px-6 py-4">
-            <TabsContent value="detalhes" className="mt-0">
+            <TabsContent value="detalhes" className="mt-0 space-y-4">
               <DrawerDetailsTab
                 conta={conta}
                 overdueDays={overdueDays}
                 boletos={boletos}
                 acordos={acordos}
               />
+              <CustomFieldsPanel entityType="contas_receber" entityId={conta.id} />
             </TabsContent>
 
             <TabsContent value="timeline" className="mt-0 space-y-4">
@@ -346,7 +357,7 @@ export function ContaReceberDetailDrawer({
                 {boletos.length > 0 ? (
                   <div className="space-y-3">
                     {boletos.map((b) => (
-                      <Card key={b.id} className="p-4 border-white/5 bg-card/[0.02]">
+                      <Card key={b.id} className="p-4 border-line bg-card/[0.02]">
                         <div className="flex justify-between items-start mb-2">
                           <div>
                             <p className="text-sm font-black tabular-nums tracking-tight">
@@ -376,7 +387,7 @@ export function ContaReceberDetailDrawer({
                             variant="ghost"
                             size="sm"
                             className="h-8 text-xs gap-1.5"
-                            onClick={() => window.open(b.url_pdf || '#', '_blank')}
+                            onClick={() => openExternal(b.url_pdf)}
                           >
                             <FileText className="h-3.5 w-3.5" /> PDF
                           </Button>
@@ -385,7 +396,7 @@ export function ContaReceberDetailDrawer({
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-white/5 bg-black/10">
+                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-line bg-black/10">
                     <Banknote className="h-8 w-8 text-foreground/5 mx-auto mb-3" />
                     <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/30">
                       Nenhum boleto gerado

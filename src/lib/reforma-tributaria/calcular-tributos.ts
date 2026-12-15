@@ -1,4 +1,6 @@
 import { CONFIGURACOES_IS, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
+import { arredondar, calcularComArredondamento } from './arredondamento';
+import { obterLinhaCronograma } from './cronograma-oficial';
 import {
   aplicarRegimeEspecial,
   determinarFaseTransicao,
@@ -6,7 +8,7 @@ import {
   obterAliquotasTransicao,
   verificarIsencao,
 } from './regras';
-import type { DadosOperacao, ResultadoCalculo } from './types';
+import type { AliquotaAntiga, DadosOperacao, ResultadoCalculo } from './types';
 
 /** Calcula todos os tributos da Reforma Tributária */
 export function calcularTributosReforma(
@@ -44,6 +46,8 @@ export function calcularTributosReforma(
       faseTransicao,
       anoCalculo: anoReferencia,
       detalhamento,
+      // Operação isenta não apura residual: alíquota presumida é irrelevante.
+      aliquotasPadrao: [],
     };
   }
 
@@ -61,73 +65,86 @@ export function calcularTributosReforma(
     const reducoes = aplicarRegimeEspecial(aliquotaCBS, aliquotaIBS, dados.regimeEspecial);
     aliquotaCBS = reducoes.cbs;
     aliquotaIBS = reducoes.ibs;
-
     const regimeConfig = REGIMES_ESPECIAIS.find((r) => r.regime === dados.regimeEspecial);
     detalhamento.push(`Regime especial aplicado: ${regimeConfig?.descricao}`);
     detalhamento.push(`Alíquota CBS após redução: ${aliquotaCBS.toFixed(2)}%`);
     detalhamento.push(`Alíquota IBS após redução: ${aliquotaIBS.toFixed(2)}%`);
   }
 
-  const valorCBS = valorBase * (aliquotaCBS / 100);
-  const valorIBS = valorBase * (aliquotaIBS / 100);
-  const aliquotaIBSEstadual = aliquotaIBS * 0.75;
-  const aliquotaIBSMunicipal = aliquotaIBS * 0.25;
+  const valorCBS = calcularComArredondamento(valorBase, aliquotaCBS);
+  const valorIBS = calcularComArredondamento(valorBase, aliquotaIBS);
+  const { ibsUf, ibsMun } = aliquotasTransicao;
+  const fracaoUf = ibsUf + ibsMun > 0 ? ibsUf / (ibsUf + ibsMun) : 0.5;
+  const aliquotaIBSEstadual = aliquotaIBS * fracaoUf;
+  const aliquotaIBSMunicipal = aliquotaIBS * (1 - fracaoUf);
 
   const aliquotaIS = obterAliquotaIS(dados.categoriaIS, dados.aliquotaISCustomizada);
-  const valorIS = valorBase * (aliquotaIS / 100);
+  const valorIS = calcularComArredondamento(valorBase, aliquotaIS);
 
-  if (aliquotaIS > 0) {
-    const isConfig = CONFIGURACOES_IS.find((c) => c.categoria === dados.categoriaIS);
-    detalhamento.push(`Imposto Seletivo aplicado: ${isConfig?.descricao} - ${aliquotaIS}%`);
-  }
+  // Tributos antigos (regime transitório). Os campos `*Residual` do cronograma são
+  // a fração (%) do tributo ORIGINAL ainda devida — não um percentual da base
+  // (ver cronograma-oficial.ts). Antes de 2029 valem 100%, ou seja, o tributo
+  // antigo continua 100% cobrado e a carga cresce; tratar como base zerava
+  // ICMS/ISS/PIS/COFINS até 2028.
+  const aliquotaICMS = dados.aliquotaICMS ?? 18;
+  const aliquotaISS = dados.aliquotaISS ?? 5;
+  const aliquotaPIS = dados.aliquotaPIS ?? 1.65;
+  const aliquotaCOFINS = dados.aliquotaCOFINS ?? 7.6;
+
+  // Fallback silencioso era o achado 9 do ADR-003: sem alíquota informada o
+  // motor assumia 18/5/1,65/7,6 e o resultado não dizia que era suposição.
+  const aliquotasPadrao: AliquotaAntiga[] = [];
+  if (dados.aliquotaICMS == null) aliquotasPadrao.push('ICMS');
+  if (dados.aliquotaISS == null) aliquotasPadrao.push('ISS');
+  if (dados.aliquotaPIS == null) aliquotasPadrao.push('PIS');
+  if (dados.aliquotaCOFINS == null) aliquotasPadrao.push('COFINS');
+
+  const linhaCronograma = obterLinhaCronograma(anoReferencia);
+
+  const icmsAntigo = calcularComArredondamento(valorBase, aliquotaICMS);
+  const issAntigo = calcularComArredondamento(valorBase, aliquotaISS);
+  const pisAntigo = calcularComArredondamento(valorBase, aliquotaPIS);
+  const cofinsAntigo = calcularComArredondamento(valorBase, aliquotaCOFINS);
+
+  const icmsResidual = arredondar(icmsAntigo * (linhaCronograma.icmsResidual / 100));
+  const issResidual = arredondar(issAntigo * (linhaCronograma.issResidual / 100));
+  const pisResidual = arredondar(pisAntigo * (linhaCronograma.pisResidual / 100));
+  const cofinsResidual = arredondar(cofinsAntigo * (linhaCronograma.cofinsResidual / 100));
+  const totalTributosAntigos = arredondar(
+    icmsResidual + issResidual + pisResidual + cofinsResidual
+  );
 
   const totalTributosNovos = valorCBS + valorIBS + valorIS;
-
-  const aliquotaICMSBase = 18;
-  const aliquotaISSBase = 5;
-  const aliquotaPISBase = 1.65;
-  const aliquotaCOFINSBase = 7.6;
-
-  const icmsResidual =
-    dados.tipoOperacao === 'venda'
-      ? valorBase * (aliquotaICMSBase / 100) * (aliquotasTransicao.icmsResidual / 100)
-      : 0;
-
-  const issResidual =
-    dados.tipoOperacao === 'servico_prestado'
-      ? valorBase * (aliquotaISSBase / 100) * (aliquotasTransicao.issResidual / 100)
-      : 0;
-
-  const pisResidual = valorBase * (aliquotaPISBase / 100) * (aliquotasTransicao.pisResidual / 100);
-  const cofinsResidual =
-    valorBase * (aliquotaCOFINSBase / 100) * (aliquotasTransicao.cofinsResidual / 100);
-
-  const totalTributosAntigos = icmsResidual + issResidual + pisResidual + cofinsResidual;
-
-  if (totalTributosAntigos > 0) {
-    detalhamento.push(`Tributos residuais (transição): R$ ${totalTributosAntigos.toFixed(2)}`);
-    if (aliquotasTransicao.icmsResidual > 0) {
-      detalhamento.push(
-        `  - ICMS residual (${aliquotasTransicao.icmsResidual}%): R$ ${icmsResidual.toFixed(2)}`
-      );
-    }
-    if (aliquotasTransicao.pisResidual > 0) {
-      detalhamento.push(`  - PIS residual: R$ ${pisResidual.toFixed(2)}`);
-      detalhamento.push(`  - COFINS residual: R$ ${cofinsResidual.toFixed(2)}`);
-    }
-  }
-
   const totalTributos = totalTributosNovos + totalTributosAntigos;
-  const cargaTributariaPercentual = (totalTributos / valorBase) * 100;
+  const cargaTributariaPercentual = valorBase > 0 ? (totalTributos / valorBase) * 100 : 0;
 
-  const valorSplitPaymentCBS = anoReferencia >= 2026 ? valorCBS : 0;
-  const valorSplitPaymentIBS = anoReferencia >= 2029 ? valorIBS : 0;
-  const valorTotalSplitPayment = valorSplitPaymentCBS + valorSplitPaymentIBS;
+  // Split payment desligado até ato conjunto CMN/BACEN (arts. 31-35 LC 214/2025)
+  const valorSplitPaymentCBS = 0;
+  const valorSplitPaymentIBS = 0;
+  const valorTotalSplitPayment = 0;
 
   const valorLiquido = valorBase - totalTributos;
 
-  detalhamento.push(`Total tributos novos: R$ ${totalTributosNovos.toFixed(2)}`);
-  detalhamento.push(`Carga tributária efetiva: ${cargaTributariaPercentual.toFixed(2)}%`);
+  detalhamento.push(`CBS calculado: R$ ${valorCBS.toFixed(2)} (${aliquotaCBS.toFixed(4)}%)`);
+  detalhamento.push(`IBS calculado: R$ ${valorIBS.toFixed(2)} (${aliquotaIBS.toFixed(4)}%)`);
+  if (valorIS > 0) detalhamento.push(`IS calculado: R$ ${valorIS.toFixed(2)} (${aliquotaIS}%)`);
+  if (totalTributosAntigos > 0) {
+    detalhamento.push(
+      `Tributos antigos residuais (${linhaCronograma.icmsResidual}% de ICMS ${aliquotaICMS}%, ` +
+        `${linhaCronograma.issResidual}% de ISS ${aliquotaISS}%, ` +
+        `${linhaCronograma.pisResidual}% de PIS ${aliquotaPIS}%, ` +
+        `${linhaCronograma.cofinsResidual}% de COFINS ${aliquotaCOFINS}%): ` +
+        `R$ ${totalTributosAntigos.toFixed(2)}`
+    );
+  }
+  detalhamento.push(`Split payment: desligado (arts. 31-35 LC 214/2025)`);
+  if (aliquotasPadrao.length > 0) {
+    detalhamento.push(
+      `Alíquota de ${aliquotasPadrao.join(', ')} não informada na operação — ` +
+        `aplicado o padrão do motor (ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6%). ` +
+        `O valor apurado não reflete a alíquota real do produto/serviço.`
+    );
+  }
 
   return {
     valorBase,
@@ -141,6 +158,9 @@ export function calcularTributosReforma(
     valorIS,
     totalTributosNovos,
     cargaTributariaPercentual,
+    // Ano-teste (art. 348): CBS/IBS são compensáveis/dispensáveis com PIS/COFINS
+    // e não integram a carga efetiva — a UI usa este flag para excluí-los.
+    cbsIbsCompensavel: !!linhaCronograma.anoTeste,
     icmsResidual,
     issResidual,
     pisResidual,
@@ -153,5 +173,6 @@ export function calcularTributosReforma(
     faseTransicao,
     anoCalculo: anoReferencia,
     detalhamento,
+    aliquotasPadrao,
   };
 }

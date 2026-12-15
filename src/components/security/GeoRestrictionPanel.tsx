@@ -24,6 +24,8 @@ import {
 import { toast } from 'sonner';
 import { Globe, Plus, Trash2, Loader2, Shield, AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useConfirm } from '@/hooks/useConfirm';
+import { GeoBlocksSection } from './GeoBlocksSection';
 
 interface AllowedCountry {
   id: string;
@@ -62,6 +64,7 @@ export function GeoRestrictionPanel() {
   const queryClient = useQueryClient();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('');
+  const { confirmar, confirmDialog } = useConfirm();
 
   // Buscar configuração de geo restriction
   const { data: settings, isLoading: loadingSettings } = useQuery({
@@ -258,7 +261,18 @@ export function GeoRestrictionPanel() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => removeCountryMutation.mutate(country.id)}
+                        aria-label={`Remover ${country.country_name} da whitelist`}
+                        onClick={() =>
+                          confirmar(
+                            {
+                              title: `Remover ${country.country_name} da whitelist?`,
+                              description:
+                                'Acessos vindos deste país passam a ser bloqueados enquanto a restrição geográfica estiver ativa.',
+                              confirmText: 'Remover',
+                            },
+                            () => removeCountryMutation.mutate(country.id)
+                          )
+                        }
                         disabled={removeCountryMutation.isPending}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
@@ -278,6 +292,8 @@ export function GeoRestrictionPanel() {
             </div>
           )}
         </div>
+
+        <GeoBlocksSection />
 
         {/* Dialog para adicionar país */}
         <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
@@ -317,6 +333,7 @@ export function GeoRestrictionPanel() {
           </DialogContent>
         </Dialog>
       </CardContent>
+      {confirmDialog}
     </Card>
   );
 }

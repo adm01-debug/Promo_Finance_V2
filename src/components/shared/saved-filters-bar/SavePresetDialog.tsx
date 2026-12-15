@@ -50,7 +50,7 @@ export function SavePresetDialog({
 }: SavePresetDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>Salvar preset de filtros</DialogTitle>
         </DialogHeader>
@@ -62,7 +62,6 @@ export function SavePresetDialog({
               value={name}
               onChange={(e) => onNameChange(e.target.value)}
               placeholder="Ex.: Críticas dos últimos 7 dias"
-              autoFocus
             />
           </div>
           <Checkbox

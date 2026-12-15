@@ -38,6 +38,8 @@ interface SimuladorInputFormProps {
   setTemProdutosIS: (v: boolean) => void;
   categoriaIS: CategoriaIS;
   setCategoriaIS: (v: CategoriaIS) => void;
+  aliquotaISCustomizada: number;
+  setAliquotaISCustomizada: (v: number) => void;
   regimesEspeciais: RegimeEspecialItem[];
   isSimulando: boolean;
   onExecutarProjecao: () => void;
@@ -61,6 +63,8 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
     setTemProdutosIS,
     categoriaIS,
     setCategoriaIS,
+    aliquotaISCustomizada,
+    setAliquotaISCustomizada,
     regimesEspeciais,
     isSimulando,
     onExecutarProjecao,
@@ -173,9 +177,28 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
                 <SelectItem value="bebidas_acucaradas">Bebidas Açucaradas</SelectItem>
                 <SelectItem value="produtos_fumigenos">Produtos Fumígenos</SelectItem>
                 <SelectItem value="veiculos">Veículos</SelectItem>
+                <SelectItem value="embarcacoes_aeronaves">Embarcações e Aeronaves</SelectItem>
+                <SelectItem value="minerios">Minérios</SelectItem>
                 <SelectItem value="combustiveis_fosseis">Combustíveis Fósseis</SelectItem>
+                <SelectItem value="concursos_prognosticos">Concursos e Prognósticos</SelectItem>
               </SelectContent>
             </Select>
+          )}
+
+          {temProdutosIS && (
+            <div className="space-y-1">
+              <Label className="text-xs text-muted-foreground">Alíquota IS (%)</Label>
+              <Input
+                type="number"
+                min={0}
+                step="0.01"
+                value={aliquotaISCustomizada}
+                onChange={(e) => setAliquotaISCustomizada(Math.max(0, Number(e.target.value) || 0))}
+              />
+              <p className="text-[10px] text-muted-foreground">
+                LC 214/2025 ainda não fixou valor por categoria
+              </p>
+            </div>
           )}
         </div>
 

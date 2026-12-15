@@ -1,12 +1,12 @@
 // SCIM 2.0 server — Users + Groups com provisioning real em user_empresas + user_roles
 // Path: /functions/v1/scim-server/scim/v2/{ServiceProviderConfig|ResourceTypes|Schemas|Users|Groups}/{id?}
 import { corsHeaders } from '../_shared/cors.ts';
-import { createClient, SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import { schemaDoCorpo } from './schema.ts';
 
 const APP_ROLES = ['admin', 'financeiro', 'operacional', 'visualizador'] as const;
 type AppRole = (typeof APP_ROLES)[number];
@@ -121,6 +121,31 @@ async function syncUserRole(admin: SupabaseClient, userId: string, role: AppRole
     onConflict: 'user_id,role',
     ignoreDuplicates: true,
   } as any);
+  // Desprovisionamento no IdP chega como reativação implícita: upsert com
+  // ignoreDuplicates não toca linha inativa, então religar o vínculo num
+  // segundo momento deixaria o papel desligado para sempre.
+  await admin.from('user_roles').update({ is_active: true }).eq('user_id', userId).eq('role', role);
+}
+
+/**
+ * Espelho do desprovisionamento: o IdP desliga o usuário e o papel global que as
+ * policies consultam precisa parar de valer. Só desliga quando não sobrou vínculo
+ * ativo em nenhuma empresa — o sistema é multi-empresa e desligar o usuário na
+ * empresa A não pode derrubar o acesso dele na empresa B.
+ */
+async function desativarPapeisSemVinculo(admin: SupabaseClient, userId: string) {
+  const { data: vinculos } = await admin
+    .from('user_empresas')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('ativo', true)
+    .limit(1);
+  if (vinculos && vinculos.length > 0) return;
+  await admin
+    .from('user_roles')
+    .update({ is_active: false })
+    .eq('user_id', userId)
+    .eq('is_active', true);
 }
 
 // ============================== user lookup (escala >50) ==============================
@@ -700,6 +725,9 @@ async function patchUser(
   if (result.empresaUpdates.role) {
     await syncUserRole(admin, link.user_id as string, result.empresaUpdates.role as AppRole);
   }
+  if (result.empresaUpdates.ativo === false) {
+    await desativarPapeisSemVinculo(admin, link.user_id as string);
+  }
 
   const { data: fresh } = await admin
     .from('user_empresas')
@@ -762,7 +790,8 @@ async function putUser(
       scim_external_id: externalId,
     })
     .eq('id', id);
-  await syncUserRole(admin, link.user_id as string, role);
+  if (active) await syncUserRole(admin, link.user_id as string, role);
+  else await desativarPapeisSemVinculo(admin, link.user_id as string);
 
   const { data: fresh } = await admin
     .from('user_empresas')
@@ -779,8 +808,11 @@ async function deleteUser(admin: SupabaseClient, empresaId: string, id: string) 
     .eq('id', id)
     .eq('empresa_id', empresaId)
     .maybeSingle();
-  if (!link) return err(404, 'User not found');
+  // Sem o envelope, o caller lia `r.resp` de uma Response e o DELETE de um
+  // usuário inexistente virava 500 em vez de 404.
+  if (!link) return { resp: err(404, 'User not found'), userId: null, externalId: null };
   await admin.from('user_empresas').update({ ativo: false }).eq('id', id);
+  await desativarPapeisSemVinculo(admin, link.user_id as string);
   return {
     resp: new Response(null, { status: 204, headers: scimHeaders }),
     userId: link.user_id as string,
@@ -1009,147 +1041,179 @@ async function deleteGroup(admin: SupabaseClient, empresaId: string, id: string)
 
 // ============================== main handler ==============================
 
-Deno.serve(
-  withEdgeObservability('scim-server', async (req) => {
-    const corsHeaders = corsHeadersPara(req);
-    if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
+  const corsHeaders = corsHeadersPara(req);
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-    const t0 = Date.now();
-    const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-    const url = new URL(req.url);
-    const path = url.pathname.replace(/^\/functions\/v1\/scim-server/, '') || '/';
-    const seg = path.split('/').filter(Boolean); // ["scim","v2",resource,id?]
-    const resource = seg[2];
-    const id = seg[3];
+  const t0 = Date.now();
+  const admin = deps.supabase();
 
-    try {
-      // ---------- Discovery (público) ----------
-      if (req.method === 'GET' && resource === 'ServiceProviderConfig')
-        return ok(SP_CONFIG_PAYLOAD);
-      if (req.method === 'GET' && resource === 'ResourceTypes') {
-        if (id) {
-          const r = RESOURCE_TYPES_PAYLOAD.Resources.find((x) => x.id === id);
-          return r ? ok(r) : err(404, 'ResourceType not found');
-        }
-        return ok(
-          listResp(RESOURCE_TYPES_PAYLOAD.Resources, RESOURCE_TYPES_PAYLOAD.Resources.length, 1)
-        );
+  // O provisionamento usa token de portador: limite por IP antes de qualquer
+  // leitura, para que um token vazado não varra o diretório em volume.
+  if (req.method !== 'GET' && req.method !== 'OPTIONS') {
+    const excedido = await excedeuRateLimitAuth(admin, req, corsHeaders, {
+      endpoint: 'scim-server',
+      limit: 120,
+    });
+    if (excedido) return excedido;
+  }
+
+  const url = new URL(req.url);
+  const path = url.pathname.replace(/^\/functions\/v1\/scim-server/, '') || '/';
+  const seg = path.split('/').filter(Boolean); // ["scim","v2",resource,id?]
+  const resource = seg[2];
+  const id = seg[3];
+
+  try {
+    // ---------- Discovery (público) ----------
+    if (req.method === 'GET' && resource === 'ServiceProviderConfig') return ok(SP_CONFIG_PAYLOAD);
+    if (req.method === 'GET' && resource === 'ResourceTypes') {
+      if (id) {
+        const r = RESOURCE_TYPES_PAYLOAD.Resources.find((x) => x.id === id);
+        return r ? ok(r) : err(404, 'ResourceType not found');
       }
-      if (req.method === 'GET' && resource === 'Schemas') {
-        if (id) {
-          const s = SCHEMAS_PAYLOAD.Resources.find((x) => x.id === id);
-          return s ? ok(s) : err(404, 'Schema not found');
-        }
-        return ok(listResp(SCHEMAS_PAYLOAD.Resources, SCHEMAS_PAYLOAD.Resources.length, 1));
-      }
-
-      // ---------- Auth ----------
-      const auth = req.headers.get('Authorization');
-      if (!auth?.startsWith('Bearer ')) return err(401, 'Missing bearer token');
-      const tokenHash = await sha256(auth.slice(7));
-      const { data: tok } = await admin
-        .from('scim_tokens')
-        .select('*')
-        .eq('token_hash', tokenHash)
-        .eq('ativo', true)
-        .maybeSingle();
-      if (!tok) return err(401, 'Invalid token');
-      if (tok.expires_at && new Date(tok.expires_at) < new Date()) return err(401, 'Token expired');
-      admin
-        .from('scim_tokens')
-        .update({ last_used_at: new Date().toISOString() })
-        .eq('id', tok.id)
-        .then(() => {});
-
-      const empresaId = tok.empresa_id as string;
-      const providerId = (tok.provider_id ?? null) as string | null;
-      const tokenDefaultRole: AppRole =
-        tok.default_role && (APP_ROLES as readonly string[]).includes(tok.default_role)
-          ? (tok.default_role as AppRole)
-          : 'visualizador';
-
-      let resp: Response;
-      let opName = req.method.toLowerCase();
-      let externalId: string | null = null;
-      let userId: string | null = null;
-      const reqBody = ['POST', 'PUT', 'PATCH'].includes(req.method)
-        ? await req
-            .clone()
-            .json()
-            .catch(() => null)
-        : null;
-
-      // ---------- Users ----------
-      if (resource === 'Users') {
-        if (req.method === 'GET' && !id) {
-          resp = await listUsers(admin, empresaId, url);
-          opName = 'list';
-        } else if (req.method === 'GET' && id) {
-          resp = await getUser(admin, empresaId, id);
-          opName = 'get';
-        } else if (req.method === 'POST' && !id) {
-          resp = await createUser(admin, providerId, empresaId, tokenDefaultRole, reqBody);
-          opName = 'create';
-          externalId = reqBody?.externalId ?? null;
-        } else if (req.method === 'PATCH' && id) {
-          resp = await patchUser(admin, providerId, empresaId, tokenDefaultRole, id, reqBody);
-          opName = 'patch';
-        } else if (req.method === 'PUT' && id) {
-          resp = await putUser(admin, providerId, empresaId, tokenDefaultRole, id, reqBody);
-          opName = 'put';
-        } else if (req.method === 'DELETE' && id) {
-          const r = await deleteUser(admin, empresaId, id);
-          resp = r.resp;
-          opName = 'delete';
-          userId = r.userId;
-          externalId = r.externalId;
-        } else resp = err(405, 'Method not allowed');
-      }
-      // ---------- Groups ----------
-      else if (resource === 'Groups') {
-        if (req.method === 'GET' && !id) {
-          resp = await listGroups(admin, empresaId, url);
-          opName = 'list';
-        } else if (req.method === 'GET' && id) {
-          resp = await getGroup(admin, empresaId, id);
-          opName = 'get';
-        } else if (req.method === 'POST' && !id) {
-          resp = await createGroup(admin, providerId, empresaId, reqBody);
-          opName = 'create';
-        } else if (req.method === 'PATCH' && id) {
-          resp = await patchGroup(admin, empresaId, id, reqBody);
-          opName = 'patch';
-        } else if (req.method === 'PUT' && id) {
-          resp = await putGroup(admin, empresaId, id, reqBody);
-          opName = 'put';
-        } else if (req.method === 'DELETE' && id) {
-          resp = await deleteGroup(admin, empresaId, id);
-          opName = 'delete';
-        } else resp = err(405, 'Method not allowed');
-      } else resp = err(404, `Resource ${resource ?? '(none)'} not supported`);
-
-      // log (best-effort, não bloqueia resposta)
-      let resBodyForLog: unknown = null;
-      if (resp.status !== 204 && resp.headers.get('content-type')?.includes('scim+json')) {
-        try {
-          resBodyForLog = await resp.clone().json();
-        } catch {}
-      }
-      await logOp(admin, {
-        tokenId: tok.id,
-        empresaId,
-        resource: resource || 'unknown',
-        operation: opName,
-        externalId,
-        userId,
-        status: resp.status,
-        reqBody,
-        resBody: resBodyForLog,
-        t0,
-      });
-      return resp;
-    } catch (e) {
-      return err(500, e instanceof Error ? e.message : 'unknown');
+      return ok(
+        listResp(RESOURCE_TYPES_PAYLOAD.Resources, RESOURCE_TYPES_PAYLOAD.Resources.length, 1)
+      );
     }
-  })
-);
+    if (req.method === 'GET' && resource === 'Schemas') {
+      if (id) {
+        const s = SCHEMAS_PAYLOAD.Resources.find((x) => x.id === id);
+        return s ? ok(s) : err(404, 'Schema not found');
+      }
+      return ok(listResp(SCHEMAS_PAYLOAD.Resources, SCHEMAS_PAYLOAD.Resources.length, 1));
+    }
+
+    // ---------- Auth ----------
+    const auth = req.headers.get('Authorization');
+    if (!auth?.startsWith('Bearer ')) return err(401, 'Missing bearer token');
+    const tokenHash = await sha256(auth.slice(7));
+    const { data: tok } = await admin
+      .from('scim_tokens')
+      .select('*')
+      .eq('token_hash', tokenHash)
+      .eq('ativo', true)
+      .maybeSingle();
+    if (!tok) return err(401, 'Invalid token');
+    if (tok.expires_at && new Date(tok.expires_at) < new Date()) return err(401, 'Token expired');
+    admin
+      .from('scim_tokens')
+      .update({ last_used_at: new Date().toISOString() })
+      .eq('id', tok.id)
+      .then(() => {});
+
+    const empresaId = tok.empresa_id as string;
+    const providerId = (tok.provider_id ?? null) as string | null;
+    const tokenDefaultRole: AppRole =
+      tok.default_role && (APP_ROLES as readonly string[]).includes(tok.default_role)
+        ? (tok.default_role as AppRole)
+        : 'visualizador';
+
+    let resp: Response;
+    let opName = req.method.toLowerCase();
+    let externalId: string | null = null;
+    let userId: string | null = null;
+    const reqBody = ['POST', 'PUT', 'PATCH'].includes(req.method)
+      ? await req
+          .clone()
+          .json()
+          .catch(() => null)
+      : null;
+
+    // E-167: corpo validado por Zod antes de qualquer escrita. Erro de
+    // contrato é 400 SCIM (RFC 7644 §3.12), não 422 — é o que os IdPs tratam.
+    const schemaCorpo = schemaDoCorpo(resource, req.method);
+    const validacaoCorpo = schemaCorpo?.safeParse(reqBody);
+    if (validacaoCorpo && !validacaoCorpo.success) {
+      const issue = validacaoCorpo.error.issues[0];
+      resp = err(
+        400,
+        `Invalid request body at ${issue.path.join('.') || '$'}: ${issue.message}`,
+        reqBody === null ? 'invalidSyntax' : 'invalidValue'
+      );
+      opName = 'invalid_body';
+    }
+    // ---------- Users ----------
+    else if (resource === 'Users') {
+      if (req.method === 'GET' && !id) {
+        resp = await listUsers(admin, empresaId, url);
+        opName = 'list';
+      } else if (req.method === 'GET' && id) {
+        resp = await getUser(admin, empresaId, id);
+        opName = 'get';
+      } else if (req.method === 'POST' && !id) {
+        resp = await createUser(admin, providerId, empresaId, tokenDefaultRole, reqBody);
+        opName = 'create';
+        externalId = reqBody?.externalId ?? null;
+      } else if (req.method === 'PATCH' && id) {
+        resp = await patchUser(admin, providerId, empresaId, tokenDefaultRole, id, reqBody);
+        opName = 'patch';
+      } else if (req.method === 'PUT' && id) {
+        resp = await putUser(admin, providerId, empresaId, tokenDefaultRole, id, reqBody);
+        opName = 'put';
+      } else if (req.method === 'DELETE' && id) {
+        const r = await deleteUser(admin, empresaId, id);
+        resp = r.resp;
+        opName = 'delete';
+        userId = r.userId;
+        externalId = r.externalId;
+      } else resp = err(405, 'Method not allowed');
+    }
+    // ---------- Groups ----------
+    else if (resource === 'Groups') {
+      if (req.method === 'GET' && !id) {
+        resp = await listGroups(admin, empresaId, url);
+        opName = 'list';
+      } else if (req.method === 'GET' && id) {
+        resp = await getGroup(admin, empresaId, id);
+        opName = 'get';
+      } else if (req.method === 'POST' && !id) {
+        resp = await createGroup(admin, providerId, empresaId, reqBody);
+        opName = 'create';
+      } else if (req.method === 'PATCH' && id) {
+        resp = await patchGroup(admin, empresaId, id, reqBody);
+        opName = 'patch';
+      } else if (req.method === 'PUT' && id) {
+        resp = await putGroup(admin, empresaId, id, reqBody);
+        opName = 'put';
+      } else if (req.method === 'DELETE' && id) {
+        resp = await deleteGroup(admin, empresaId, id);
+        opName = 'delete';
+      } else resp = err(405, 'Method not allowed');
+    } else resp = err(404, `Resource ${resource ?? '(none)'} not supported`);
+
+    // log (best-effort, não bloqueia resposta)
+    let resBodyForLog: unknown = null;
+    if (resp.status !== 204 && resp.headers.get('content-type')?.includes('scim+json')) {
+      try {
+        resBodyForLog = await resp.clone().json();
+      } catch {}
+    }
+    await logOp(admin, {
+      tokenId: tok.id,
+      empresaId,
+      resource: resource || 'unknown',
+      operation: opName,
+      externalId,
+      userId,
+      status: resp.status,
+      reqBody,
+      resBody: resBodyForLog,
+      t0,
+    });
+    return resp;
+  } catch (e) {
+    return err(500, e instanceof Error ? e.message : 'unknown');
+  }
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
+
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability('scim-server', handler));
+}

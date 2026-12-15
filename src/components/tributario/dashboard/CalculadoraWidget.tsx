@@ -17,7 +17,7 @@ export function CalculadoraWidget() {
   const { data } = useQuery({
     queryKey: ['calculadora-ultimo-cenario'],
     queryFn: async () => {
-      const { data: rows } = await supabase
+      const { data: rows, error: erroRows } = await supabase
         .from('regimes_simulados')
         .select(
           'regime_atual, regime_recomendado, cenarios, economia_anual_estimada, parametros, data_simulacao'
@@ -25,6 +25,7 @@ export function CalculadoraWidget() {
         .contains('parametros', { tipo_calculo: 'calculadora' })
         .order('data_simulacao', { ascending: false })
         .limit(1);
+      if (erroRows) throw erroRows;
       return rows?.[0] ?? null;
     },
     staleTime: 5 * 60 * 1000,

@@ -19,208 +19,10 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import {
-  History,
-  Search,
-  FileCode,
-  Clock,
-  Server,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  Wifi,
-  WifiOff,
-  Eye,
-  Copy,
-  Filter,
-  Activity,
-  Zap,
-  Timer,
-} from 'lucide-react';
-import {
-  getEventos,
-  getEstatisticas,
-  EventoSefaz,
-  EventoTipo,
-  eventTypeConfig,
-} from '@/lib/sefaz-event-logger';
-import { toast } from 'sonner';
-
-const formatDateTime = (date: Date) => {
-  return new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }).format(date);
-};
-
-const formatTime = (date: Date) => {
-  return new Intl.DateTimeFormat('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }).format(date);
-};
-
-// Ícone por tipo de evento
-const getEventIcon = (tipo: EventoTipo) => {
-  switch (tipo) {
-    case 'AUTORIZACAO':
-      return CheckCircle2;
-    case 'REJEICAO':
-      return XCircle;
-    case 'CANCELAMENTO':
-      return XCircle;
-    case 'CONSULTA':
-      return Search;
-    case 'ENVIO_LOTE':
-      return Wifi;
-    case 'RETORNO_LOTE':
-      return Server;
-    case 'ERRO_CONEXAO':
-      return WifiOff;
-    case 'TIMEOUT':
-      return Clock;
-    case 'VALIDACAO':
-      return FileCode;
-    case 'CONTINGENCIA':
-      return AlertCircle;
-    case 'INUTILIZACAO':
-      return XCircle;
-    default:
-      return Activity;
-  }
-};
-
-// Componente de detalhes do evento
-const EventoDetalhes = ({ evento }: { evento: EventoSefaz }) => {
-  const handleCopy = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success(`${label} copiado!`);
-  };
-
-  return (
-    <div className="space-y-4">
-      {/* Header */}
-      <div className={`rounded-lg p-4 ${eventTypeConfig[evento.tipo].bgColor}`}>
-        <div className="flex items-center gap-3">
-          {(() => {
-            const Icon = getEventIcon(evento.tipo);
-            return <Icon className={`h-6 w-6 ${eventTypeConfig[evento.tipo].color}`} />;
-          })()}
-          <div>
-            <h3 className={`font-bold text-lg ${eventTypeConfig[evento.tipo].color}`}>
-              {eventTypeConfig[evento.tipo].label}
-            </h3>
-            <p className="text-sm text-muted-foreground">{formatDateTime(evento.timestamp)}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Status SEFAZ */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Código Status</span>
-          <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono">
-              cStat: {evento.cStat}
-            </Badge>
-          </div>
-        </div>
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Ambiente</span>
-          <Badge variant={evento.ambiente === 'producao' ? 'default' : 'secondary'}>
-            {evento.ambiente === 'producao' ? 'Produção' : 'Homologação'}
-          </Badge>
-        </div>
-      </div>
-
-      {/* Motivo */}
-      <div className="space-y-1">
-        <span className="text-sm text-muted-foreground">Motivo</span>
-        <p className="font-medium">{evento.xMotivo}</p>
-      </div>
-
-      {/* Chave de Acesso */}
-      {evento.chaveAcesso && (
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Chave de Acesso</span>
-          <div className="flex items-center gap-2">
-            <code className="text-xs font-mono bg-muted px-2 py-1 rounded flex-1 break-all">
-              {evento.chaveAcesso}
-            </code>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleCopy(evento.chaveAcesso!, 'Chave de acesso')}
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Protocolo */}
-      {evento.protocolo && (
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Protocolo</span>
-          <div className="flex items-center gap-2">
-            <code className="text-sm font-mono">{evento.protocolo}</code>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleCopy(evento.protocolo!, 'Protocolo')}
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Tempo de Resposta */}
-      {evento.tempoResposta !== undefined && (
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Tempo de Resposta</span>
-          <div className="flex items-center gap-2">
-            <Timer className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">{evento.tempoResposta}ms</span>
-            {evento.tempoResposta < 1000 && (
-              <Badge variant="outline" className="text-success border-success/20">
-                Rápido
-              </Badge>
-            )}
-            {evento.tempoResposta >= 1000 && evento.tempoResposta < 3000 && (
-              <Badge variant="outline" className="text-warning border-warning/20">
-                Normal
-              </Badge>
-            )}
-            {evento.tempoResposta >= 3000 && (
-              <Badge variant="outline" className="text-destructive border-destructive/20">
-                Lento
-              </Badge>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Detalhes adicionais */}
-      {evento.detalhes && (
-        <div className="space-y-1">
-          <span className="text-sm text-muted-foreground">Detalhes</span>
-          <p className="text-sm bg-muted/50 p-3 rounded-lg">{evento.detalhes}</p>
-        </div>
-      )}
-
-      {/* ID do Evento */}
-      <div className="pt-2 border-t">
-        <span className="text-xs text-muted-foreground">ID do Evento: {evento.id}</span>
-      </div>
-    </div>
-  );
-};
+import { History, Search, CheckCircle2, XCircle, Eye, Filter, Activity, Zap } from 'lucide-react';
+import { getEventos, getEstatisticas, eventTypeConfig } from '@/lib/sefaz-event-logger';
+import { getEventIcon, formatTime } from './EventosHistorico.helpers';
+import { EventoDetalhes } from './EventoDetalhes';
 
 // Componente principal
 export function EventosHistorico() {
@@ -305,7 +107,11 @@ export function EventosHistorico() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Tempo Médio</p>
-                <p className="text-2xl font-bold">{stats.tempoMedioResposta}ms</p>
+                {/* Sem nenhum evento registrado, getEstatisticas devolve 0 e a tela
+                    anunciava "0ms de resposta da SEFAZ" — um tempo que ninguém mediu. */}
+                <p className="text-2xl font-bold">
+                  {stats.temposMedidos === 0 ? '—' : `${stats.tempoMedioResposta}ms`}
+                </p>
               </div>
             </div>
           </CardContent>
@@ -319,6 +125,7 @@ export function EventosHistorico() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
+                aria-label="Buscar eventos"
                 placeholder="Buscar por número, chave, motivo ou status..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -410,11 +217,16 @@ export function EventosHistorico() {
                         </div>
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="shrink-0">
+                            <Button
+                              aria-label="Ver detalhes do evento"
+                              variant="ghost"
+                              size="icon"
+                              className="shrink-0"
+                            >
                               <Eye className="h-4 w-4" />
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="max-w-lg">
+                          <DialogContent aria-describedby={undefined} className="max-w-lg">
                             <DialogHeader>
                               <DialogTitle className="flex items-center gap-2">
                                 <History className="h-5 w-5" />
@@ -433,8 +245,20 @@ export function EventosHistorico() {
               {filteredEventos.length === 0 && (
                 <div className="text-center py-12 text-muted-foreground">
                   <History className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>Nenhum evento encontrado</p>
-                  <p className="text-sm">Ajuste os filtros ou emita uma NF-e</p>
+                  {eventos.length === 0 ? (
+                    <>
+                      <p>Nenhum evento registrado</p>
+                      <p className="text-sm">
+                        O histórico passa a ser preenchido quando a comunicação com a SEFAZ for
+                        homologada e registrar eventos de verdade.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p>Nenhum evento encontrado</p>
+                      <p className="text-sm">Ajuste os filtros</p>
+                    </>
+                  )}
                 </div>
               )}
             </div>

@@ -144,7 +144,7 @@ export function ProjecaoConformidadeCard({
                       color: 'hsl(var(--foreground))',
                       fontSize: 12,
                     }}
-                    labelFormatter={(v: string) => `Competência ${v}`}
+                    labelFormatter={(v) => `Competência ${String(v)}`}
                     formatter={(valor, nome) => {
                       if (typeof valor !== 'number' || nome === 'minimo' || nome === 'banda')
                         return [];

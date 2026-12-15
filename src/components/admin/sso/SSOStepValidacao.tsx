@@ -94,6 +94,7 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
                 <div className="flex gap-2 mt-1">
                   <Input readOnly value={metadata.callback_url} className="font-mono text-xs" />
                   <Button
+                    aria-label="Copiar Callback URL"
                     size="icon"
                     variant="outline"
                     onClick={() => copy(metadata.callback_url ?? '', 'Callback URL')}
@@ -109,6 +110,7 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
                 <div className="flex gap-2 mt-1">
                   <Input readOnly value={metadata.acs_url} className="font-mono text-xs" />
                   <Button
+                    aria-label="Copiar ACS URL"
                     size="icon"
                     variant="outline"
                     onClick={() => copy(metadata.acs_url ?? '', 'ACS URL')}
@@ -124,6 +126,7 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
                 <div className="flex gap-2 mt-1">
                   <Input readOnly value={metadata.entity_id} className="font-mono text-xs" />
                   <Button
+                    aria-label="Copiar Entity ID"
                     size="icon"
                     variant="outline"
                     onClick={() => copy(metadata.entity_id ?? '', 'Entity ID')}

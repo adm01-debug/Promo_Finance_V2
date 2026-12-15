@@ -12,9 +12,18 @@ import {
   FunctionsFetchError,
 } from '@supabase/supabase-js';
 import { toast } from 'sonner';
+import type { FieldValues, Path, UseFormSetError } from 'react-hook-form';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { errorTracker } from '@/lib/error-tracking';
+
+/** Erro de um campo no envelope canônico das Edge Functions (docs/api/ERROS.md). */
+export interface EdgeFieldError {
+  /** Caminho com ponto (`itens.0.valor`); `$` é o corpo inteiro. */
+  path: string;
+  message: string;
+  code?: string;
+}
 
 export interface EdgeErrorBody {
   error?: string;
@@ -22,6 +31,8 @@ export interface EdgeErrorBody {
   code?: string;
   reason?: string;
   details?: unknown;
+  fields?: EdgeFieldError[];
+  request_id?: string;
 }
 
 export class EdgeFunctionError extends Error {
@@ -153,7 +164,14 @@ interface InvokeOptions {
   signOutOn401?: boolean;
   /** Silencia envio ao rastreador de erros para 4xx esperados. */
   silent?: boolean;
+  /**
+   * Versão do contrato da Edge Function (`x-contract-version`). Sem ela a
+   * função aplica o padrão (v1); informe 'v2' ao migrar para o contrato novo.
+   */
+  contractVersion?: 'v1' | 'v2';
 }
+
+export const CONTRACT_VERSION_HEADER = 'x-contract-version';
 
 /**
  * Invoca uma Edge Function e normaliza erros. Também trata payloads `{ error }`
@@ -164,11 +182,14 @@ export async function invokeEdge<T = unknown>(
   body: Record<string, unknown>,
   options: InvokeOptions = {}
 ): Promise<T> {
-  const { signOutOn401 = true, silent = false } = options;
+  const { signOutOn401 = true, silent = false, contractVersion } = options;
 
   const { data, error } = await supabase.functions.invoke<
     { data?: T; ok?: boolean; error?: string; code?: string } | T
-  >(functionName, { body });
+  >(
+    functionName,
+    contractVersion ? { body, headers: { [CONTRACT_VERSION_HEADER]: contractVersion } } : { body }
+  );
 
   if (error) {
     const normalized = await normalizeEdgeError(functionName, error);
@@ -261,4 +282,44 @@ export function handleEdgeError(err: unknown, titleFallback = 'Ocorreu um erro')
   }
   toast.error(titleFallback, { description });
   return description;
+}
+
+/**
+ * Erros por campo do 422 (`fields[]`), indexados pelo caminho. Erros do corpo
+ * inteiro (`$`) ficam de fora: não pertencem a nenhum campo. Devolve `{}` para
+ * qualquer erro que não seja `EdgeFunctionError` com `fields`.
+ */
+export function edgeFieldErrors(err: unknown): Record<string, string> {
+  const fields = err instanceof EdgeFunctionError ? err.body?.fields : undefined;
+  const porCampo: Record<string, string> = {};
+  if (!Array.isArray(fields)) return porCampo;
+  for (const campo of fields) {
+    if (!campo || typeof campo.path !== 'string' || typeof campo.message !== 'string') continue;
+    if (!campo.path || campo.path === '$') continue;
+    porCampo[campo.path] ??= campo.message;
+  }
+  return porCampo;
+}
+
+/**
+ * Marca no react-hook-form cada campo que a Edge Function rejeitou no 422.
+ *
+ * `mapPath` traduz o caminho do servidor para o nome do campo no formulário
+ * (ex.: `data.telefone` → `telefone`); devolver `null` ignora o campo.
+ * Retorna `true` se ao menos um campo foi marcado — o chamador decide se
+ * ainda mostra o toast genérico.
+ */
+export function applyEdgeFieldErrors<T extends FieldValues>(
+  form: { setError: UseFormSetError<T> },
+  err: unknown,
+  mapPath: (path: string) => string | null = (path) => path
+): boolean {
+  let marcou = false;
+  for (const [path, message] of Object.entries(edgeFieldErrors(err))) {
+    const nome = mapPath(path);
+    if (!nome) continue;
+    form.setError(nome as Path<T>, { type: 'server', message }, { shouldFocus: !marcou });
+    marcou = true;
+  }
+  return marcou;
 }

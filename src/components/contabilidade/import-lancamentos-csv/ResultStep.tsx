@@ -22,15 +22,27 @@ import {
 } from '@/components/ui/table';
 import type { ImportLoteResult } from '@/hooks/useLancamentosContabeis';
 import { formatDuration, formatPct, formatRate, type ImportProgress } from './format-helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 interface Props {
   isPending: boolean;
   progress: ImportProgress;
   importResult: ImportLoteResult | null;
+  /** Lote interrompido ou com falhas: quantos o checkpoint já confirmou (N-130). */
+  interrupcao?: { confirmados: number; total: number; erro: string | null } | null;
   onClose: () => void;
 }
 
-export function ResultStep({ isPending, progress, importResult, onClose }: Props) {
+function ConfirmadosCheckpoint({ confirmados, total }: { confirmados: number; total: number }) {
+  return (
+    <p className="text-sm text-muted-foreground" data-testid="confirmados-checkpoint">
+      <span className="font-medium text-foreground">{confirmados}</span> de {total} lançamento(s) já
+      confirmados ficam guardados — importe o mesmo arquivo de novo para retomar só o que faltou.
+    </p>
+  );
+}
+
+export function ResultStep({ isPending, progress, importResult, interrupcao, onClose }: Props) {
   return (
     <div className="space-y-4">
       {isPending ? (
@@ -121,8 +133,27 @@ export function ResultStep({ isPending, progress, importResult, onClose }: Props
             </AlertDescription>
           </Alert>
 
+          {interrupcao && (
+            <ConfirmadosCheckpoint
+              confirmados={interrupcao.confirmados}
+              total={interrupcao.total}
+            />
+          )}
+
           {importResult.falhas.length > 0 && <FalhasAgrupadas importResult={importResult} />}
 
+          <DialogFooter>
+            <Button onClick={onClose}>Fechar</Button>
+          </DialogFooter>
+        </>
+      ) : interrupcao?.erro ? (
+        <>
+          <Alert variant="error">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Importação interrompida</AlertTitle>
+            <AlertDescription>{interrupcao.erro}</AlertDescription>
+          </Alert>
+          <ConfirmadosCheckpoint confirmados={interrupcao.confirmados} total={interrupcao.total} />
           <DialogFooter>
             <Button onClick={onClose}>Fechar</Button>
           </DialogFooter>
@@ -175,7 +206,7 @@ function FalhasAgrupadas({ importResult }: { importResult: ImportLoteResult }) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `falhas-importacao-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `falhas-importacao-${todayISOLocal()}.csv`;
             a.click();
             URL.revokeObjectURL(url);
           }}

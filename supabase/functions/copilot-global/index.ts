@@ -1,12 +1,15 @@
 // Edge: copilot-global
 // Assistente IA contextual para todas as páginas. SSE streaming via Lovable AI Gateway.
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('copilot-global');
 
 const CopilotGlobalBodySchema = z.object({
@@ -27,7 +30,7 @@ const CopilotGlobalBodySchema = z.object({
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
 
 const ROLES_PERMITIDOS = new Set(['admin', 'financeiro', 'visualizador']);
 
@@ -135,7 +138,10 @@ async function executeTool(name: string, sb: ReturnType<typeof createClient>, us
       const { data } = await (sb as any)
         .from('health_scores_operacionais')
         .select('*')
-        .order('calculado_em', { ascending: false })
+        // health_scores_operacionais não tem `calculado_em`; a coluna de data é
+        // `created_at`, e com o nome errado a consulta falhava — a ferramenta
+        // respondia sempre "Nenhum health score calculado ainda"
+        .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
       return data ?? { mensagem: 'Nenhum health score calculado ainda' };
@@ -153,24 +159,38 @@ Deno.serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
+      // Antes era `Deno.env.get('OPENROUTER_API_KEY')!`: sem o secret o header saía
+      // `Bearer undefined`, o gateway respondia 401 e a edge devolvia 500.
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
+
       try {
         const auth = req.headers.get('Authorization') ?? '';
         const token = auth.replace('Bearer ', '');
         if (!token)
-          return new Response(JSON.stringify({ error: 'no auth' }), {
-            status: 401,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'UNAUTHORIZED',
+            'no auth',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
 
         const sbUser = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
           global: { headers: { Authorization: auth } },
         });
         const { data: userData } = await sbUser.auth.getUser(token);
         if (!userData?.user)
-          return new Response(JSON.stringify({ error: 'invalid auth' }), {
-            status: 401,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'UNAUTHORIZED',
+            'invalid auth',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
 
         // RBAC
         const sbAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -185,14 +205,33 @@ Deno.serve(
           .eq('is_active', true)
           .in('role', Array.from(ROLES_PERMITIDOS));
         if (!roleRows || roleRows.length === 0) {
-          return new Response(JSON.stringify({ error: 'forbidden' }), {
-            status: 403,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'FORBIDDEN',
+            'forbidden',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
         }
 
+        // Chamada ao Lovable AI Gateway tem custo por requisicao: sem teto, um
+        // cliente em laco consome credito sem limite. 60/min por IP acomoda o
+        // uso interativo de um escritorio atras de um mesmo NAT.
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+        const rl = await checkRateLimit(sbAdmin, {
+          endpoint: 'copilot-global',
+          ip,
+          limit: 60,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+          failureMode: 'closed',
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(CopilotGlobalBodySchema, rawBody);
+        const validation = await validateContract(CopilotGlobalBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
         const body = validation.data;
         const contexto = String(body.contexto_pagina ?? 'financeiro');
@@ -206,43 +245,58 @@ Deno.serve(
         // Loop tool calls (até 3 iterações)
         let workingMessages = fullMessages;
         for (let iter = 0; iter < 3; iter++) {
-          const resp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
-              messages: workingMessages,
-              tools: TOOLS,
-              stream: false,
-            }),
-          });
+          const { response: resp, text: respText } = await fetchComTimeout(
+            'https://openrouter.ai/api/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-3-flash-preview',
+                messages: workingMessages,
+                tools: TOOLS,
+                stream: false,
+              }),
+            }
+          );
 
           if (resp.status === 429)
-            return new Response(
-              JSON.stringify({ error: 'Rate limit. Tente em alguns segundos.' }),
-              {
-                status: 429,
-                headers: corsHeaders,
-              }
+            return problem(
+              req,
+              'RATE_LIMITED',
+              'Rate limit. Tente em alguns segundos.',
+              undefined,
+              undefined,
+              undefined,
+              corsHeaders
             );
           if (resp.status === 402)
-            return new Response(JSON.stringify({ error: 'Créditos de IA esgotados.' }), {
-              status: 402,
-              headers: corsHeaders,
-            });
+            return problem(
+              req,
+              'UPSTREAM_ERROR',
+              'Créditos de IA esgotados.',
+              undefined,
+              undefined,
+              402,
+              corsHeaders
+            );
           if (!resp.ok) {
-            const t = await resp.text();
+            const t = respText;
             log.error('AI gateway:', { context: { args: [resp.status, t] } });
-            return new Response(JSON.stringify({ error: 'AI gateway error' }), {
-              status: 500,
-              headers: corsHeaders,
-            });
+            return problem(
+              req,
+              'INTERNAL',
+              'AI gateway error',
+              undefined,
+              undefined,
+              undefined,
+              corsHeaders
+            );
           }
 
-          const data = await resp.json();
+          const data = JSON.parse(respText);
           const choice = data.choices?.[0];
           const msg = choice?.message;
           if (!msg) break;
@@ -285,16 +339,26 @@ Deno.serve(
           });
         }
 
-        return new Response(JSON.stringify({ error: 'tool loop excedido' }), {
-          status: 500,
-          headers: corsHeaders,
-        });
+        return problem(
+          req,
+          'INTERNAL',
+          'tool loop excedido',
+          undefined,
+          undefined,
+          undefined,
+          corsHeaders
+        );
       } catch (e) {
         log.error('copilot-global:', { error_message: mensagemErro(e), context: contextoErro(e) });
-        return new Response(JSON.stringify({ error: (e as Error).message }), {
-          status: 500,
-          headers: corsHeaders,
-        });
+        return problem(
+          req,
+          'INTERNAL',
+          'Erro interno do assistente. Tente novamente.',
+          undefined,
+          undefined,
+          undefined,
+          corsHeaders
+        );
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

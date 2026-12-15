@@ -14,6 +14,7 @@ import {
   Line,
   Area,
 } from 'recharts';
+import type { PieLabelRenderProps } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/formatters';
 
@@ -53,7 +54,7 @@ export function OrcamentoChartsView({ chartData }: { chartData: ChartDataItem[] 
                 className="text-xs fill-muted-foreground"
               />
               <ReTooltip
-                formatter={(value: number, name: string) => [formatCurrency(value), name]}
+                formatter={(value, name) => [formatCurrency(Number(value)), name]}
                 contentStyle={{
                   background: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
@@ -98,7 +99,7 @@ export function OrcamentoChartsView({ chartData }: { chartData: ChartDataItem[] 
                 className="text-xs fill-muted-foreground"
               />
               <ReTooltip
-                formatter={(value: number, name: string) => [formatCurrency(value), name]}
+                formatter={(value, name) => [formatCurrency(Number(value)), name]}
                 contentStyle={{
                   background: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
@@ -144,16 +145,19 @@ export function OrcamentoChartsView({ chartData }: { chartData: ChartDataItem[] 
                 outerRadius={100}
                 dataKey="realizado"
                 nameKey="nomeCompleto"
-                label={({ nomeCompleto, percent }) =>
-                  `${nomeCompleto}: ${(percent * 100).toFixed(0)}%`
-                }
+                label={(props) => {
+                  const { nomeCompleto, percent } = props as PieLabelRenderProps & {
+                    nomeCompleto: string;
+                  };
+                  return `${nomeCompleto}: ${((percent ?? 0) * 100).toFixed(0)}%`;
+                }}
               >
                 {chartData.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
               </Pie>
               <ReTooltip
-                formatter={(value: number) => [formatCurrency(value), 'Gasto']}
+                formatter={(value) => [formatCurrency(Number(value)), 'Gasto']}
                 contentStyle={{
                   background: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',

@@ -15,6 +15,7 @@ import {
 } from './sped-ecf-historico/HistoricoFilters';
 import { HistoricoRow } from './sped-ecf-historico/HistoricoRow';
 import { ValidacoesDialog } from './sped-ecf-historico/ValidacoesDialog';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   empresaId?: string;
@@ -124,7 +125,7 @@ export function SpedEcfHistorico({ empresaId }: Props) {
       toast.error('Falha ao gerar link');
       return;
     }
-    window.open(data.signedUrl, '_blank');
+    openExternal(data.signedUrl);
   };
 
   const handleDownloadZip = async (h: SpedEcfHistoricoRow) => {

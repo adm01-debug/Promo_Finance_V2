@@ -1,6 +1,7 @@
 import { differenceInDays } from 'date-fns';
 import { TAXA_EMPRESTIMO_COMPARATIVO } from './simulador-antecipacao.config';
 import type { RecebiveisDisponiveis, SimulacaoResultado } from './simulador-antecipacao.config';
+import { parseDateOnly } from '@/lib/formatters';
 
 export function calcularSimulacaoAntecipacao(params: {
   taxa: number;
@@ -19,7 +20,7 @@ export function calcularSimulacaoAntecipacao(params: {
   let diasPonderados = 0;
 
   selecionados.forEach((r) => {
-    const diasAntecipados = differenceInDays(new Date(r.data_vencimento), hoje);
+    const diasAntecipados = differenceInDays(parseDateOnly(r.data_vencimento), hoje);
     const taxaProRata = (taxa / 100) * (diasAntecipados / 30);
     taxaTotal += r.valor * taxaProRata;
     diasPonderados += diasAntecipados * r.valor;

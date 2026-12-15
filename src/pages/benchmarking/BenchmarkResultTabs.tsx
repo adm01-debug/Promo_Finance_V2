@@ -259,7 +259,7 @@ export function BenchmarkResultTabs({ result }: Props) {
                     className="text-xs fill-muted-foreground"
                   />
                   <ReTooltip
-                    formatter={(value: number) => [`${value > 0 ? '+' : ''}${value}%`, 'Diferença']}
+                    formatter={(value) => [`${Number(value) > 0 ? '+' : ''}${value}%`, 'Diferença']}
                     contentStyle={{
                       background: 'hsl(var(--background))',
                       border: '1px solid hsl(var(--border))',

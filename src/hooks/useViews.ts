@@ -6,6 +6,7 @@ import { STALE_TIMES } from '@/lib/queryClient';
 export function useSaldosContas(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'saldos-contas', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_saldos_contas').select('*');
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -21,6 +22,7 @@ export function useSaldosContas(empresaId?: string) {
 export function useDREMensal(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'dre-mensal', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_dre_mensal').select('*').order('mes', { ascending: true });
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -36,6 +38,7 @@ export function useDREMensal(empresaId?: string) {
 export function useFluxoCaixaView(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'fluxo-caixa', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_fluxo_caixa').select('*').order('dia', { ascending: true });
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -51,6 +54,7 @@ export function useFluxoCaixaView(empresaId?: string) {
 export function useFluxoCaixaDiario(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'fluxo-caixa-diario', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('vw_fluxo_caixa_diario')
@@ -69,6 +73,7 @@ export function useFluxoCaixaDiario(empresaId?: string) {
 export function useDSOAging(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'dso-aging', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_dso_aging').select('*');
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -84,6 +89,7 @@ export function useDSOAging(empresaId?: string) {
 export function useGastosCentroCusto(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'gastos-centro-custo', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('vw_gastos_centro_custo')
@@ -102,6 +108,7 @@ export function useGastosCentroCusto(empresaId?: string) {
 export function useMetricasCobranca(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'metricas-cobranca', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_metricas_cobranca').select('*');
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -117,6 +124,7 @@ export function useMetricasCobranca(empresaId?: string) {
 export function useTransferenciasPainel(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'transferencias-painel', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('vw_transferencias_painel' as never)
@@ -129,5 +137,21 @@ export function useTransferenciasPainel(empresaId?: string) {
       return (data ?? []) as Record<string, unknown>[];
     },
     staleTime: STALE_TIMES.financial,
+  });
+}
+
+// Hook para vw_frontend_performance_24h (Core Web Vitals agregados no banco)
+export function useFrontendPerformance24h() {
+  return useQuery({
+    queryKey: ['views', 'frontend-performance-24h'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('vw_frontend_performance_24h' as never)
+        .select('*');
+      if (error) throw error;
+      return (data ?? []) as { metric_name: string; avg_value: number; count: number }[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
   });
 }

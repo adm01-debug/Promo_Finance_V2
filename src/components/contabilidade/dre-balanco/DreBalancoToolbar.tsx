@@ -61,14 +61,14 @@ export function DreBalancoToolbar({
   onExport,
 }: DreBalancoToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center gap-4 bg-card/5 p-4 rounded-3xl border border-white/5 backdrop-blur-sm relative overflow-hidden group/filter">
+    <div className="flex flex-wrap items-center gap-4 bg-card/5 p-4 rounded-3xl border border-line backdrop-blur-sm relative overflow-hidden group/filter">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-transparent opacity-0 group-hover/filter:opacity-100 transition-opacity duration-700 pointer-events-none" />
       <div className="flex items-center gap-3 relative z-10">
         <ToggleGroup
           type="single"
           value={modo}
           onValueChange={(v) => v && onChangeModo(v as ModoDemonstrativo)}
-          className="bg-background/40 p-1 rounded-2xl border border-white/10"
+          className="bg-background/40 p-1 rounded-2xl border border-line-2"
         >
           <ToggleGroupItem
             value="dre"
@@ -88,7 +88,7 @@ export function DreBalancoToolbar({
           type="single"
           value={fonte}
           onValueChange={(v) => v && onChangeFonte(v as FonteDemonstrativo)}
-          className="bg-background/40 p-1 rounded-2xl border border-white/10"
+          className="bg-background/40 p-1 rounded-2xl border border-line-2"
         >
           <ToggleGroupItem
             value="competencia"
@@ -113,10 +113,10 @@ export function DreBalancoToolbar({
             Empresa
           </Label>
           <Select value={selectedEmpresaId} onValueChange={onChangeEmpresa}>
-            <SelectTrigger className="h-12 w-[220px] rounded-2xl border-white/5 bg-card/5 font-bold">
+            <SelectTrigger className="h-12 w-[220px] rounded-2xl border-line bg-card/5 font-bold">
               <SelectValue placeholder="Selecione a empresa" />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+            <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
               <SelectItem value="todas">Consolidado (Todas)</SelectItem>
               {empresas.map((e) => (
                 <SelectItem key={e.id} value={e.id}>
@@ -132,10 +132,10 @@ export function DreBalancoToolbar({
             Mês de Referência
           </Label>
           <Select value={String(mes)} onValueChange={(v) => onChangeMes(Number(v))}>
-            <SelectTrigger className="h-12 w-[140px] rounded-2xl border-white/5 bg-card/5 font-bold">
+            <SelectTrigger className="h-12 w-[140px] rounded-2xl border-line bg-card/5 font-bold">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+            <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
               {MESES.map((m, i) => (
                 <SelectItem key={i} value={String(i)}>
                   {m} / {ano}
@@ -146,7 +146,7 @@ export function DreBalancoToolbar({
         </div>
       </div>
 
-      <div className="flex items-center gap-3 bg-card/5 p-3 rounded-2xl border border-white/5 ml-auto">
+      <div className="flex items-center gap-3 bg-card/5 p-3 rounded-2xl border border-line ml-auto">
         <FilterPresetsManager
           entityType="dre-balanco"
           empresaId={selectedEmpresaId}
@@ -158,7 +158,7 @@ export function DreBalancoToolbar({
           variant="outline"
           size="sm"
           onClick={onReset}
-          className="h-10 rounded-xl border-white/10 bg-card/5 gap-2 px-4 font-bold text-muted-foreground hover:text-primary"
+          className="h-10 rounded-xl border-line-2 bg-card/5 gap-2 px-4 font-bold text-muted-foreground hover:text-primary"
         >
           <RotateCcw className="h-4 w-4" />
           <span className="hidden sm:inline">Restaurar</span>
@@ -177,14 +177,14 @@ export function DreBalancoToolbar({
             <Button
               size="sm"
               variant="outline"
-              className="h-10 rounded-2xl font-black gap-2 border-white/10 bg-card/5 hover:bg-card/10 px-6 transition-all hover:translate-y-[-2px]"
+              className="h-10 rounded-2xl font-black gap-2 border-line-2 bg-card/5 hover:bg-card/10 px-6 transition-all hover:translate-y-[-2px]"
             >
               <Download className="h-4 w-4 text-primary" /> Exportar Livros
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="w-64 p-2 rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl"
+            className="w-64 p-2 rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl"
           >
             <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest opacity-40 px-3 py-2">
               Selecionar Formato

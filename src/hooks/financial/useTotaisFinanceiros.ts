@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
 
 export interface TotaisContasPagar {
   total_pagar: number;
@@ -39,7 +40,7 @@ const TOTAIS_RECEBER_VAZIO: TotaisContasReceber = {
 // automaticamente, sem precisar tocar em nenhum deles.
 export function useTotaisContasPagar(empresaId?: string | null, centroCustoId?: string | null) {
   return useQuery<TotaisContasPagar>({
-    queryKey: ['contas-pagar', 'totais', empresaId ?? null, centroCustoId ?? null],
+    queryKey: queryKeys.contasPagar.totais(empresaId, centroCustoId),
     queryFn: async () => {
       const { data, error } = await supabase.rpc(
         'totais_contas_pagar' as never,
@@ -58,7 +59,7 @@ export function useTotaisContasPagar(empresaId?: string | null, centroCustoId?: 
 
 export function useTotaisContasReceber(empresaId?: string | null, centroCustoId?: string | null) {
   return useQuery<TotaisContasReceber>({
-    queryKey: ['contas-receber', 'totais', empresaId ?? null, centroCustoId ?? null],
+    queryKey: queryKeys.contasReceber.totais(empresaId, centroCustoId),
     queryFn: async () => {
       const { data, error } = await supabase.rpc(
         'totais_contas_receber' as never,

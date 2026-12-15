@@ -7,6 +7,7 @@ import {
   Save,
   Plus,
   Trash2,
+  Pencil,
   GripVertical,
   CheckCircle2,
   RefreshCw,
@@ -17,29 +18,49 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { useAuth } from '@/hooks/useAuth';
 import {
-  useConfiguracaoAprovacao,
+  useConfiguracaoAprovacaoEditavel,
   useUpdateConfiguracaoAprovacao,
   useFluxosNiveis,
+  useCriarFluxoNivel,
+  useExcluirFluxoNivel,
+  useUpdateFluxoNivel,
 } from '@/hooks/useAprovacoes';
 import { formatCurrency } from '@/lib/formatters';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 
 export const ConfiguracaoAprovacaoCard = () => {
-  const { data: config, isLoading: loadingConfig } = useConfiguracaoAprovacao();
-  const { data: niveis, isLoading: loadingNiveis } = useFluxosNiveis();
+  // Sem a empresa, a leitura devolve a menor faixa entre TODAS as empresas
+  // acessiveis: com acesso a A e B, editar a governanca de B alteraria as
+  // faixas de A, porque o empresa_id que vai para a gravacao vem desta leitura.
+  const { currentEmpresaId } = useAuth();
+  const { data: config, isLoading: loadingConfig } = useConfiguracaoAprovacaoEditavel(
+    currentEmpresaId ?? undefined
+  );
+  const { data: niveis, isLoading: loadingNiveis } = useFluxosNiveis(currentEmpresaId ?? undefined);
   const updateMutation = useUpdateConfiguracaoAprovacao();
+  const criarNivelMutation = useCriarFluxoNivel(currentEmpresaId ?? undefined);
+  const excluirNivelMutation = useExcluirFluxoNivel();
+  const updateNivelMutation = useUpdateFluxoNivel();
 
   const [valorMinimo, setValorMinimo] = useState('5000');
   const [aprovadores, setAprovadores] = useState('1');
   const [ativo, setAtivo] = useState(true);
   const [hasChanges, setHasChanges] = useState(false);
+  const [novoNivel, setNovoNivel] = useState<{
+    id?: string;
+    nome: string;
+    descricao: string;
+    valorMinimo: string;
+    aprovadores: string;
+  } | null>(null);
 
   useEffect(() => {
     if (config) {
       setValorMinimo(config.valor_minimo_aprovacao.toString());
-      setAprovadores(config.aprovadores_obrigatorios.toString());
+      setAprovadores((config.aprovadores_obrigatorios ?? 1).toString());
       setAtivo(config.ativo);
     }
   }, [config]);
@@ -57,6 +78,12 @@ export const ConfiguracaoAprovacaoCard = () => {
     if (!config) return;
     updateMutation.mutate({
       id: config.id,
+      // Empresa + valor original delimitam a FAIXA editada: as duplicatas dela
+      // andam juntas (senao o limite salvo nao faz efeito) e as faixas de outro
+      // patamar ficam intactas (senao o save apaga patamar que a tela nem
+      // mostra).
+      empresa_id: config.empresa_id,
+      valor_minimo_original: config.valor_minimo_aprovacao,
       valor_minimo_aprovacao: parseFloat(valorMinimo) || 0,
       aprovadores_obrigatorios: parseInt(aprovadores) || 1,
       ativo,
@@ -109,7 +136,9 @@ export const ConfiguracaoAprovacaoCard = () => {
               <p className="text-sm text-muted-foreground max-w-md">
                 {ativo
                   ? 'Controle de alçadas ativado. Pagamentos acima do limite requerem aprovação formal.'
-                  : 'Workflow desativado. Todos os pagamentos serão liberados automaticamente.'}
+                  : 'Workflow desativado: pagamentos liberados sem aprovação. Se a empresa ' +
+                    'tiver outra faixa de alçada ativa, a gravação é recusada em vez de ' +
+                    'desligar pela metade.'}
               </p>
             </div>
           </div>
@@ -169,11 +198,11 @@ export const ConfiguracaoAprovacaoCard = () => {
                 onChange={(e) => setAprovadores(e.target.value)}
                 className="py-6 text-xl font-bold bg-transparent border-2 border-border/50 focus:border-primary/50 transition-all"
                 min="1"
-                max="5"
               />
               <p className="text-xs text-muted-foreground">
-                Define quantos aprovadores independentes são necessários para liberar o pagamento no
-                nível inicial.
+                {parseInt(aprovadores) > 1
+                  ? `São exigidas ${aprovadores} assinaturas distintas para liberar o pagamento.`
+                  : 'Uma assinatura libera o pagamento.'}
               </p>
             </div>
           </div>
@@ -192,10 +221,85 @@ export const ConfiguracaoAprovacaoCard = () => {
                   Configure sequências de aprovação para governança enterprise
                 </p>
               </div>
-              <Button variant="outline" size="sm" className="gap-2 border-dashed">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 border-dashed"
+                onClick={() =>
+                  setNovoNivel({ nome: '', descricao: '', valorMinimo: '0', aprovadores: '1' })
+                }
+              >
                 <Plus className="h-4 w-4" /> Adicionar Etapa
               </Button>
             </div>
+
+            {novoNivel && (
+              <div className="grid gap-3 md:grid-cols-[2fr_2fr_1fr_1fr_auto_auto] items-end p-4 rounded-lg bg-muted/20 border border-dashed border-border/50">
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Nome</Label>
+                  <Input
+                    value={novoNivel.nome}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, nome: e.target.value })}
+                    placeholder="Diretoria"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Descrição</Label>
+                  <Input
+                    value={novoNivel.descricao}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, descricao: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Valor mín.</Label>
+                  <Input
+                    type="number"
+                    value={novoNivel.valorMinimo}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, valorMinimo: e.target.value })}
+                    min="0"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Aprovadores</Label>
+                  <Input
+                    type="number"
+                    value={novoNivel.aprovadores}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, aprovadores: e.target.value })}
+                    min="1"
+                  />
+                </div>
+                <Button variant="ghost" onClick={() => setNovoNivel(null)}>
+                  Cancelar
+                </Button>
+                <Button
+                  disabled={
+                    !novoNivel.nome.trim() ||
+                    criarNivelMutation.isPending ||
+                    updateNivelMutation.isPending
+                  }
+                  onClick={() => {
+                    const valores = {
+                      nome: novoNivel.nome.trim(),
+                      descricao: novoNivel.descricao.trim(),
+                      valor_minimo: parseFloat(novoNivel.valorMinimo) || 0,
+                      aprovadores_obrigatorios: parseInt(novoNivel.aprovadores) || 1,
+                    };
+
+                    if (novoNivel.id) {
+                      updateNivelMutation.mutate(
+                        { id: novoNivel.id, ...valores },
+                        { onSuccess: () => setNovoNivel(null) }
+                      );
+                      return;
+                    }
+
+                    criarNivelMutation.mutate(valores, { onSuccess: () => setNovoNivel(null) });
+                  }}
+                >
+                  {novoNivel.id ? 'Salvar' : 'Adicionar'}
+                </Button>
+              </div>
+            )}
 
             <div className="space-y-3">
               {niveis && niveis.length > 0 ? (
@@ -227,9 +331,29 @@ export const ConfiguracaoAprovacaoCard = () => {
                         <p className="font-mono text-sm">{nivel.aprovadores_obrigatorios}</p>
                       </div>
                       <Button
+                        aria-label="Editar nível"
                         variant="ghost"
                         size="icon"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+                        onClick={() =>
+                          setNovoNivel({
+                            id: nivel.id,
+                            nome: nivel.nome,
+                            descricao: nivel.descricao ?? '',
+                            valorMinimo: nivel.valor_minimo.toString(),
+                            aprovadores: nivel.aprovadores_obrigatorios.toString(),
+                          })
+                        }
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        aria-label="Excluir nível"
+                        variant="ghost"
+                        size="icon"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive"
+                        disabled={excluirNivelMutation.isPending}
+                        onClick={() => excluirNivelMutation.mutate(nivel.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -242,7 +366,14 @@ export const ConfiguracaoAprovacaoCard = () => {
                   <p className="text-sm text-muted-foreground">
                     Apenas aprovação global configurada.
                   </p>
-                  <Button variant="link" size="sm" className="mt-2 text-primary font-bold">
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="mt-2 text-primary font-bold"
+                    onClick={() =>
+                      setNovoNivel({ nome: '', descricao: '', valorMinimo: '0', aprovadores: '1' })
+                    }
+                  >
                     Configurar primeiro nível sequencial
                   </Button>
                 </div>

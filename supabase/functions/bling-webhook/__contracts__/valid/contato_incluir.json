@@ -1,0 +1,13 @@
+{
+  "eventId": "01930000-0000-7000-8000-000000000006",
+  "date": "2026-11-20T12:00:00Z",
+  "version": "v1",
+  "companyId": "empresa-anonimizada-0001",
+  "event": "incluir",
+  "module": "Contatos",
+  "data": {
+    "id": 45678901,
+    "nome": "Cliente Anonimizado Ltda",
+    "numeroDocumento": "00000000000191"
+  }
+}

@@ -3,8 +3,13 @@
 // Proxy seguro para API ASAAS - Full Feature Set
 // ============================================
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { validatePayload, createErrorResponse, AsaasProxySchema } from '../_shared/validation.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import {
+  validatePayload,
+  createErrorResponse,
+  AsaasProxySchema,
+  parseJsonBody,
+} from '../_shared/validation.ts';
 import {
   createCircuitBreaker,
   respostaIntegracaoDesativada,
@@ -12,11 +17,30 @@ import {
   withTimeout,
 } from '../_shared/resilience.ts';
 import { extrairAnaliseRisco, faixaDoScore } from './credit-risk.ts';
-import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
+import { normalizarSplit } from './split.ts';
+import { exigirVinculoEmpresa, exigirPapel, empresasDoUsuario } from '../_shared/auth-guard.ts';
+import {
+  achatarInstrumentosBoleto,
+  lerConfigAsaas,
+  pareceIdClienteAsaas,
+  resolverEncargo,
+} from '../_shared/asaas-config.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem, type CodigoErro } from '../_shared/http-errors.ts';
+import { confirmarComprovantePix } from '../_shared/comprovante-transferencia.ts';
+
+const CODIGO_POR_STATUS: Record<number, CodigoErro> = {
+  400: 'VALIDATION_ERROR',
+  403: 'FORBIDDEN',
+  404: 'NOT_FOUND',
+  422: 'UNPROCESSABLE',
+  500: 'INTERNAL',
+  502: 'UPSTREAM_ERROR',
+};
 const log = createLogger('asaas-proxy');
 
 const ASAAS_BASE_URL = 'https://api.asaas.com/v3';
@@ -74,10 +98,7 @@ export const handler = async (req: Request) => {
     const authHeader = req.headers.get('Authorization');
 
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar autenticação
@@ -89,10 +110,7 @@ export const handler = async (req: Request) => {
       error: authError,
     } = await userClient.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar role
@@ -106,32 +124,32 @@ export const handler = async (req: Request) => {
       .maybeSingle();
 
     if (!roleData) {
-      return new Response(JSON.stringify({ error: 'Sem permissão para acessar ASAAS' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'Sem permissão para acessar ASAAS');
     }
 
-    const rawBody = await req.json();
+    // Step 36 — Rate limit uniforme: 30 req/min por IP (mesmo padrão de categorizar-despesa)
+    const ip = req.headers.get('x-forwarded-for') ?? req.headers.get('x-real-ip') ?? 'unknown';
+    const userAgent = req.headers.get('user-agent') ?? '';
+    const rl = await checkRateLimit(supabase, {
+      endpoint: 'asaas-proxy',
+      ip,
+      limit: 30,
+      windowSeconds: 60,
+      userAgent,
+    });
+    if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
+    const __json = await parseJsonBody(req, 'asaas-proxy');
+    if (!__json.success) return __json.response;
+    const rawBody = __json.data;
     const validation = validatePayload(AsaasProxySchema, rawBody, 'asaas-proxy');
 
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
 
     const { action, data } = validation.data;
 
-    // Ações globais (sem empresa) não passam por verificação de vínculo —
-    // para elas o papel admin/financeiro já é a autorização completa, e o
-    // kill-switch acontece aqui. As demais descobrem a desativação só depois
-    // do vínculo de empresa (ver exigirEmpresaDoRecurso e as listagens com
-    // filtro pós-fetch), para não vazar o estado a quem não tem acesso.
-    // cancelar_assinatura entra aqui porque a empresa só é resolvida depois
-    // de um GET prévio ao Asaas — sem este check a chamada alcançaria o
-    // gateway durante o incidente que o switch deveria isolar.
-    // O kill-switch roda DEPOIS do vínculo empresa↔usuário: um 503 aqui
-    // vazaria o estado da integração para quem tem papel mas não acesso
-    // ao recurso da empresa em questão.
     const ACOES_SEM_ESCOPO_EMPRESA = new Set([
       'consultar_saldo',
       'processar_fila_sincronizacao',
@@ -139,10 +157,6 @@ export const handler = async (req: Request) => {
       'analisar_risco_cliente',
       'cancelar_assinatura',
     ]);
-    // Ações que não tocam a API do Asaas (só dados locais/espelhos) não são
-    // derrubadas pelo kill-switch — desativar a integração não pode impedir
-    // simulação de backoff, análise de risco e a conciliação de dados já
-    // persistidos.
     const ACOES_LOCAIS = new Set([
       'simular_backoff',
       'analisar_risco_cliente',
@@ -155,8 +169,6 @@ export const handler = async (req: Request) => {
       if (inativaGlobal) return inativaGlobal;
     }
 
-    // A chave só é exigida para ações que realmente chamam a API — as
-    // locais (simulação, risco, conciliação) funcionam mesmo sem ela.
     const ASAAS_API_KEY = Deno.env.get('ASAAS_API_KEY') ?? '';
     if (!ASAAS_API_KEY && checaSwitch) {
       throw new Error('Integração ASAAS indisponível');
@@ -166,11 +178,17 @@ export const handler = async (req: Request) => {
       new Response(JSON.stringify(result), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+    // E-157: envelope canônico. O 400 de entrada vira 422 (VALIDATION_ERROR);
+    // os demais status seguem o código equivalente de `_shared/http-errors.ts`.
     const err = (msg: string, status = 400) =>
-      new Response(JSON.stringify({ error: msg }), {
-        status,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      problem(
+        req,
+        CODIGO_POR_STATUS[status] ?? 'INTERNAL',
+        msg,
+        undefined,
+        undefined,
+        CODIGO_POR_STATUS[status] ? undefined : status
+      );
     const checkErrors = (result: any) => {
       if (result.errors) {
         log.error(`Erro ASAAS ${action}:`, {
@@ -184,11 +202,6 @@ export const handler = async (req: Request) => {
       return null;
     };
 
-    // Vínculo de tenant (achado A-009): asaas-proxy roda com service_role e
-    // até aqui só provava "é financeiro/admin de ALGUMA empresa", nunca "é
-    // financeiro/admin DAQUELA empresa dona do recurso". As ações que movem
-    // dinheiro ou tocam cobrança/cliente exigem empresa_id validado contra
-    // user_empresas antes de qualquer chamada à API do Asaas.
     const empresaDoPagamento = async (asaasId: string): Promise<string | null> => {
       const { data: pagamento } = await supabase
         .from('asaas_payments')
@@ -225,8 +238,6 @@ export const handler = async (req: Request) => {
       if (!empresaId) return err('Recurso não encontrado', 404);
       const vinculo = await exigirVinculoEmpresa(user.id, empresaId, req);
       if (!vinculo.ok) return vinculo.resposta;
-      // Kill-switch pós-escopo: só quem tem vínculo com a empresa do recurso
-      // descobre que a integração está desativada.
       return checaSwitch ? respostaIntegracaoDesativada('asaas', corsHeaders) : null;
     };
 
@@ -298,7 +309,6 @@ export const handler = async (req: Request) => {
         const errRespEdit = checkErrors(result);
         if (errRespEdit) return errRespEdit;
 
-        // Sync local DB
         const dbUpdate: any = {};
         if (data.nome) dbUpdate.nome = data.nome;
         if (data.email) dbUpdate.email = data.email;
@@ -357,8 +367,33 @@ export const handler = async (req: Request) => {
           return err('empresa_id, asaas_customer_id, valor e data_vencimento são obrigatórios');
         const vinculoErrCriarCobranca = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrCriarCobranca) return vinculoErrCriarCobranca;
+        // `asaas_customer_id` que chega da tela é o id do provedor (`cus_...`,
+        // ver NovaCobrancaDialogVincularContaReceber.tsx:192 e
+        // AssinaturaDialog.tsx:104), e é o que o Asaas espera em `customer`.
+        // Mas `asaas_payments.asaas_customer_id` é uuid com FK para
+        // `asaas_customers.id`: gravar o `cus_...` ali derrubava o insert com
+        // 22P02 e o erro só ia para o log — a cobrança nascia no provedor e
+        // nunca no banco. Resolve-se o uuid local aqui, na mesma consulta que
+        // valida o vínculo de empresa, e recusa-se antes de criar cobrança que
+        // o banco não conseguiria registrar.
+        if (!pareceIdClienteAsaas(data.asaas_customer_id))
+          return err(
+            'asaas_customer_id deve ser o identificador do cliente no Asaas (cus_...). Cadastre ou selecione o cliente na tela do Asaas antes de cobrar.',
+            422
+          );
+        const { data: clienteLocalCobranca, error: erroClienteLocalCobranca } = await supabase
+          .from('asaas_customers')
+          .select('id, empresa_id')
+          .eq('asaas_id', data.asaas_customer_id)
+          .maybeSingle();
+        if (erroClienteLocalCobranca) return err('Falha ao consultar o cliente Asaas', 500);
+        if (!clienteLocalCobranca)
+          return err(
+            'Cliente não vinculado ao Asaas neste sistema. Nenhuma cobrança foi criada.',
+            422
+          );
         const vinculoErrClienteCriarCobranca = await exigirEmpresaDoRecurso(
-          await empresaDoClienteAsaas(data.asaas_customer_id)
+          clienteLocalCobranca.empresa_id
         );
         if (vinculoErrClienteCriarCobranca) return vinculoErrClienteCriarCobranca;
 
@@ -375,16 +410,14 @@ export const handler = async (req: Request) => {
           value: data.valor,
           dueDate: data.data_vencimento,
           description: data.descricao,
-          externalReference: data.conta_receber_id, // Link with internal ID
+          externalReference: data.conta_receber_id,
         };
 
-        // Parcelamento
         if (data.parcelas && data.parcelas > 1) {
           payload.installmentCount = data.parcelas;
           payload.installmentValue = data.valor_parcela || data.valor / data.parcelas;
         }
 
-        // Cartão de crédito
         if (data.tipo === 'credit_card' && data.cartao) {
           payload.creditCard = {
             holderName: data.cartao.holder_name,
@@ -402,18 +435,22 @@ export const handler = async (req: Request) => {
           };
         }
 
-        // Multas e Juros Padrão do Config
-        const { data: config } = await supabase
+        const { data: configRow } = await supabase
           .from('asaas_config')
           .select('*')
           .eq('empresa_id', data.empresa_id)
           .maybeSingle();
+        const config = lerConfigAsaas(configRow);
 
-        if (data.juros || config?.default_interest_percent)
-          payload.interest = { value: data.juros || config?.default_interest_percent };
+        // Zero informado na cobrança é escolha explícita de não cobrar: a
+        // regra está em resolverEncargo (com teste), porque agora que o
+        // default da configuração é lido de verdade um `||` faria esse zero
+        // cair no percentual padrão.
+        const jurosAplicado = resolverEncargo(data.juros, config.default_interest_percent);
+        if (jurosAplicado !== undefined) payload.interest = { value: jurosAplicado };
 
-        if (data.multa || config?.default_fine_percent)
-          payload.fine = { value: data.multa || config?.default_fine_percent };
+        const multaAplicada = resolverEncargo(data.multa, config.default_fine_percent);
+        if (multaAplicada !== undefined) payload.fine = { value: multaAplicada };
 
         if (data.desconto_valor) {
           payload.discount = {
@@ -423,10 +460,14 @@ export const handler = async (req: Request) => {
           };
         }
 
-        // Notificações
         if (data.desativar_notificacoes) {
           payload.postalService = false;
         }
+
+        // Split de pagamento: a tela envia, o Asaas só aplica se o proxy repassar.
+        const splitValidado = normalizarSplit(data.split);
+        if (!splitValidado.ok) return err(splitValidado.erro);
+        if (splitValidado.split) payload.split = splitValidado.split;
 
         result = await asaasFetch('/payments', ASAAS_API_KEY, {
           method: 'POST',
@@ -455,7 +496,7 @@ export const handler = async (req: Request) => {
 
           const { error: dbError } = await supabase.from('asaas_payments').insert({
             asaas_id: result.id,
-            asaas_customer_id: data.asaas_customer_id,
+            asaas_customer_id: clienteLocalCobranca.id,
             empresa_id: data.empresa_id,
             conta_receber_id: data.conta_receber_id || null,
             tipo: data.tipo || 'boleto',
@@ -477,8 +518,19 @@ export const handler = async (req: Request) => {
               context: contextoErro(dbError),
             });
 
+          // A cobrança já existe no provedor; falhar a resposta perderia os
+          // identificadores. Em vez disso o resultado diz se ela foi registrada,
+          // para o chamador não tratar como sucesso uma cobrança que o
+          // financeiro não vê (antes isso só aparecia no log da função).
+          result.registro_local = dbError
+            ? { ok: false, erro: mensagemErro(dbError) }
+            : { ok: true };
+
           result.pixData = pixData;
           result.boletoData = boletoData;
+          // Linha digitável e código de barras também na raiz: é onde o front
+          // valida a emissão (useBoletos.helpers.ts:17-18).
+          Object.assign(result, achatarInstrumentosBoleto(boletoData));
         }
         break;
       }
@@ -511,7 +563,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== ESTORNO =====
       case 'estornar_cobranca': {
         if (!data?.asaas_id) return err('asaas_id é obrigatório');
         const vinculoErrEstornar = await exigirEmpresaDoRecurso(
@@ -519,7 +570,7 @@ export const handler = async (req: Request) => {
         );
         if (vinculoErrEstornar) return vinculoErrEstornar;
         const refundPayload: any = {};
-        if (data.valor) refundPayload.value = data.valor; // estorno parcial
+        if (data.valor) refundPayload.value = data.valor;
         if (data.descricao) refundPayload.description = data.descricao;
 
         result = await asaasFetch(`/payments/${data.asaas_id}/refund`, ASAAS_API_KEY, {
@@ -536,7 +587,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== SEGUNDA VIA =====
       case 'segunda_via_boleto': {
         if (!data?.asaas_id || !data?.nova_data_vencimento)
           return err('asaas_id e nova_data_vencimento são obrigatórios');
@@ -551,7 +601,6 @@ export const handler = async (req: Request) => {
         const errSegunda = checkErrors(result);
         if (errSegunda) return errSegunda;
 
-        // Fetch new identification field
         const newBoleto = await asaasFetch(
           `/payments/${data.asaas_id}/identificationField`,
           ASAAS_API_KEY
@@ -569,7 +618,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== PIX QR CODE =====
       case 'pix_qrcode': {
         if (!data?.asaas_id) return err('asaas_id é obrigatório');
         const vinculoErrPixQr = await exigirEmpresaDoRecurso(
@@ -580,7 +628,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== LINHA DIGITÁVEL =====
       case 'boleto_linha_digitavel': {
         if (!data?.asaas_id) return err('asaas_id é obrigatório');
         const vinculoErrLinhaDigitavel = await exigirEmpresaDoRecurso(
@@ -591,7 +638,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== ASSINATURAS (RECORRÊNCIA) =====
       case 'criar_assinatura': {
         if (!data?.asaas_customer_id || !data?.valor || !data?.ciclo)
           return err('asaas_customer_id, valor e ciclo são obrigatórios');
@@ -644,10 +690,6 @@ export const handler = async (req: Request) => {
         if (data?.offset) params.set('offset', data.offset || '0');
         if (data?.limit) params.set('limit', data.limit || '20');
         result = await asaasFetch(`/subscriptions?${params}`, ASAAS_API_KEY);
-        // Sem customer explicito (ja validado por exigirEmpresaDoRecurso acima), a
-        // conta ASAAS e compartilhada entre empresas e o endpoint devolve TODAS as
-        // assinaturas -- precisa filtrar pos-fetch pelo mesmo cruzamento local que
-        // listar_clientes ja usa (asaas_customers.asaas_id -> empresa_id).
         if (escopoListarAssinaturas && escopoListarAssinaturas.ok && Array.isArray(result?.data)) {
           const customerIdsAssinaturas = Array.from(
             new Set(result.data.map((sub: { customer?: string }) => sub.customer).filter(Boolean))
@@ -694,29 +736,70 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== TRANSFERÊNCIAS PIX =====
       case 'transferir_pix': {
-        if (!data?.valor || !data?.chave_pix || !data?.idempotency_key || !data?.empresa_id)
-          return err('empresa_id, valor, chave_pix e idempotency_key são obrigatórios');
+        // Regras do dono 06/12 (REGRAS-PAGAMENTO-FORNECEDOR A8–A10, B3–B4): o
+        // PIX só sai para a chave CADASTRADA e VALIDADA do fornecedor da conta
+        // a pagar, titular = CNPJ do fornecedor, 24 h depois da troca de
+        // chave, com aprovação na alçada por papel e confirmação explícita de
+        // duplicidade no dia. A chave digitada nunca é usada: se vier, só é
+        // comparada com a cadastrada.
+        //
+        // `reservar_pix_fornecedor` decide e RESERVA a transferência na mesma
+        // transação, ANTES de o PIX ir ao provedor. O árbitro da concorrência
+        // continua o índice único `idx_asaas_transfers_idempotency
+        // (empresa_id, idempotency_key)` (migration 20261201131000): a mesma
+        // chave devolve a reserva existente sem chamar o Asaas (duplo clique,
+        // retry de rede, reprocessamento de fila).
+        if (!data?.valor || !data?.idempotency_key || !data?.empresa_id || !data?.conta_pagar_id)
+          return err('empresa_id, conta_pagar_id, valor e idempotency_key são obrigatórios');
         const vinculoErrPix = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrPix) return vinculoErrPix;
 
-        // Verificar se já existe uma transferência com esta chave de idempotência
-        const { data: existing } = await supabase
-          .from('asaas_transfers')
-          .select('*')
-          .eq('idempotency_key', data.idempotency_key)
-          .eq('empresa_id', data.empresa_id)
-          .maybeSingle();
+        const { data: decisao, error: erroReserva } = await supabase.rpc(
+          'reservar_pix_fornecedor',
+          {
+            p_user_id: user.id,
+            p_empresa_id: data.empresa_id,
+            p_conta_pagar_id: data.conta_pagar_id,
+            p_valor: data.valor,
+            p_idempotency_key: data.idempotency_key,
+            p_chave_informada: data.chave_pix ?? null,
+            p_descricao: data.descricao ?? null,
+            p_confirmar_duplicado: data.confirmar_duplicado === true,
+          }
+        );
 
-        if (existing) {
-          return ok(existing);
+        if (erroReserva || !decisao) {
+          log.error('Erro ao reservar PIX a fornecedor:', {
+            error_message: mensagemErro(erroReserva),
+            context: contextoErro(erroReserva),
+          });
+          return err('Não foi possível registrar a transferência', 500);
         }
 
+        if (decisao.liberado !== true) {
+          // Duplicidade no dia pede confirmação (409); o resto é recusa (422).
+          return problem(
+            req,
+            decisao.codigo === 'possivel_duplicidade' ? 'CONFLICT' : 'UNPROCESSABLE',
+            decisao.mensagem ?? 'PIX não liberado',
+            undefined,
+            { motivo: decisao.codigo, liberada_em: decisao.liberada_em }
+          );
+        }
+
+        if (decisao.nova !== true) {
+          // A chave de idempotência já era de outra requisição: devolve a
+          // linha dela e NÃO chama o provedor.
+          return ok(decisao.reserva);
+        }
+
+        const reserva = decisao.reserva;
+
         const transferPayload: any = {
-          value: data.valor,
-          pixAddressKey: data.chave_pix,
-          pixAddressKeyType: data.tipo_chave || 'CPF',
+          value: reserva.valor,
+          pixAddressKey: reserva.chave_pix,
+          pixAddressKeyType: reserva.tipo_chave,
           description: data.descricao,
         };
 
@@ -726,31 +809,46 @@ export const handler = async (req: Request) => {
         });
 
         const errTransf = checkErrors(result);
-        if (errTransf) return errTransf;
+        if (errTransf) {
+          // A reserva NÃO é apagada: é o registro da tentativa recusada.
+          // Apagá-la deixaria um retry imediato mover dinheiro de novo.
+          await supabase
+            .from('asaas_transfers')
+            .update({
+              status: 'FAILED',
+              metadata: {
+                ...(reserva.metadata ?? {}),
+                falha_em: new Date().toISOString(),
+                erro_provedor: result?.errors ?? null,
+              },
+            })
+            .eq('id', reserva.id);
+          return errTransf;
+        }
 
         if (result.id) {
-          const { error: dbError } = await supabase.from('asaas_transfers').insert({
-            asaas_id: result.id,
-            empresa_id: data.empresa_id,
-            valor: data.valor,
-            chave_pix: data.chave_pix,
-            tipo_chave: data.tipo_chave || 'CPF',
-            descricao: data.descricao || null,
-            status: result.status || 'PENDING',
-            idempotency_key: data.idempotency_key,
-            user_id: user.id,
-          });
+          const { error: dbError } = await supabase
+            .from('asaas_transfers')
+            .update({
+              asaas_id: result.id,
+              status: result.status || 'PENDING',
+            })
+            .eq('id', reserva.id);
           if (dbError)
             log.error('Erro DB asaas_transfers:', {
               error_message: mensagemErro(dbError),
               context: contextoErro(dbError),
             });
 
-          // Registrar na auditoria
           await supabase.from('asaas_audit_trail').insert({
-            payment_id: null, // transfers don't have a payment_id link here, but we could use metadata if needed
             action: 'PIX_CASHOUT_CREATED',
-            details: { asaas_id: result.id, valor: data.valor, chave: data.chave_pix },
+            details: {
+              asaas_id: result.id,
+              valor: reserva.valor,
+              chave: reserva.chave_pix,
+              conta_pagar_id: reserva.conta_pagar_id,
+              fornecedor_id: reserva.fornecedor_id,
+            },
             user_id: user.id,
           });
         }
@@ -775,16 +873,26 @@ export const handler = async (req: Request) => {
           })
           .eq('asaas_id', data.asaas_id);
 
+        // RB-012: banco confirmou → comprovante oficial + `pagamento.efetuado`.
+        // Falha aqui não esconde o status; o resultado vai junto na resposta.
+        if (result.status === 'DONE') {
+          result.comprovante_pagamento = await confirmarComprovantePix(
+            supabase,
+            { asaasId: data.asaas_id },
+            { apiKey: ASAAS_API_KEY, consultaAsaas: result }
+          );
+        }
+
         break;
       }
 
-      // ===== SALDO =====
       case 'consultar_saldo': {
+        const guardSaldo = await exigirPapel(req, ['admin', 'financeiro']);
+        if (!guardSaldo.ok) return guardSaldo.resposta;
         result = await asaasFetch('/finance/balance', ASAAS_API_KEY);
         break;
       }
 
-      // ===== EXTRATO =====
       case 'extrato': {
         const escopoExtrato = await exigirVinculoEmpresa(user.id, data?.empresa_id, req);
         if (!escopoExtrato.ok) return escopoExtrato.resposta;
@@ -813,10 +921,6 @@ export const handler = async (req: Request) => {
               ])
             );
           }
-          // Só expõe movimentações vinculadas a um pagamento de empresa que o
-          // usuário tem acesso: o extrato é da conta Asaas inteira (compartilhada
-          // entre empresas), e itens sem paymentId (tarifas, transferências) não
-          // têm dono rastreável localmente, então são excluídos por segurança.
           result.data = result.data.filter((mov: { paymentId?: string }) => {
             if (!mov.paymentId) return false;
             const empresaMov = empresaPorPaymentId.get(mov.paymentId);
@@ -826,7 +930,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== NOTIFICAÇÕES =====
       case 'listar_notificacoes_cobranca': {
         if (!data?.asaas_id) return err('asaas_id é obrigatório');
         const vinculoErrNotificacoesCobranca = await exigirEmpresaDoRecurso(
@@ -837,11 +940,8 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== LINKS DE PAGAMENTO =====
       case 'criar_link_pagamento': {
         if (!data?.nome || !data?.valor) return err('nome e valor são obrigatórios');
-        // Asaas não amarra paymentLinks a empresa — sem empresa_id aqui não há
-        // como listar_links_pagamento filtrar depois (espelho local abaixo).
         if (!data?.empresa_id) return err('empresa_id é obrigatório');
         const vinculoErrCriarLink = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrCriarLink) return vinculoErrCriarLink;
@@ -922,11 +1022,6 @@ export const handler = async (req: Request) => {
 
       case 'excluir_link_pagamento': {
         if (!data?.id) return err('id é obrigatório');
-        // Valida contra o DONO real do link no espelho local (asaas_payment_links),
-        // nunca contra um empresa_id enviado pelo cliente: um empresa_id próprio
-        // do chamador sempre passaria em exigirEmpresaDoRecurso mesmo apontando
-        // para um link de outra empresa (IDOR). Link sem espelho (criado antes
-        // desta tabela existir, ou cujo insert de espelho falhou) nega por padrão.
         const empresaLinkExcluir = await empresaDoLinkPagamento(data.id);
         const vinculoErrExcluirLink = await exigirEmpresaDoRecurso(empresaLinkExcluir);
         if (vinculoErrExcluirLink) return vinculoErrExcluirLink;
@@ -941,7 +1036,6 @@ export const handler = async (req: Request) => {
         break;
       }
 
-      // ===== ANTECIPAÇÃO DE RECEBÍVEIS =====
       case 'solicitar_antecipacao': {
         if (!data?.payment_id) return err('payment_id é obrigatório');
         const vinculoErrSolicitarAntecipacao = await exigirEmpresaDoRecurso(
@@ -1019,7 +1113,6 @@ export const handler = async (req: Request) => {
           await empresaDoPagamento(data.asaas_id)
         );
         if (vinculoErrObterComprovante) return vinculoErrObterComprovante;
-        // Retorna a URL de download do comprovante
         result = await asaasFetch(
           `/payments/${data.asaas_id}/confirmedBillingReceipt`,
           ASAAS_API_KEY
@@ -1058,12 +1151,11 @@ export const handler = async (req: Request) => {
         await supabase
           .from('asaas_sync_queue')
           .update({ status: 'completed' })
-          .eq('payment_id', data.payment_id);
+          .eq('asaas_payment_id', data.payment_id);
 
-        // Registrar auditoria se houver motivo (reprocessamento manual)
         if (data?.reason) {
           await supabase.from('asaas_audit_trail').insert({
-            payment_id: data.payment_id,
+            asaas_payment_id: data.payment_id,
             action: 'MANUAL_SYNC',
             user_id: user.id,
             details: { reason: data.reason, manual: true },
@@ -1075,17 +1167,24 @@ export const handler = async (req: Request) => {
       }
 
       case 'processar_fila_sincronizacao': {
-        const { data: config } = await supabase
+        // Uma configuração por empresa: ler `.limit(1)` fazia a primeira linha
+        // encontrada governar o backoff da fila inteira — com os campos agora
+        // sendo lidos de verdade, a empresa A passaria a ditar o intervalo de
+        // retentativa dos pagamentos da empresa B. A fila não tem empresa_id;
+        // ela vem do pagamento (asaas_payments.empresa_id).
+        const { data: configRows } = await supabase
           .from('asaas_config')
-          .select('*')
-          .limit(1)
-          .maybeSingle();
-        const baseInterval = config?.retry_interval_minutes || 30;
-        const multiplier = config?.backoff_multiplier || 2.0;
+          .select('empresa_id, configuracoes');
+        const configPorEmpresa = new Map(
+          (configRows ?? []).map((linha) => [
+            (linha as { empresa_id: string }).empresa_id,
+            lerConfigAsaas(linha),
+          ])
+        );
 
         const { data: queueItems, error: queueError } = await supabase
           .from('asaas_sync_queue')
-          .select('*, asaas_payments(asaas_id, id)')
+          .select('*, asaas_payments(asaas_id, id, empresa_id)')
           .eq('status', 'PENDING')
           .lte('next_retry_at', new Date().toISOString())
           .limit(10);
@@ -1120,15 +1219,17 @@ export const handler = async (req: Request) => {
 
             results.push({ id: item.id, status: 'COMPLETED' });
           } catch (e: any) {
+            const empresaDoItem = (item.asaas_payments as any)?.empresa_id as string | undefined;
+            const cfgItem = empresaDoItem ? (configPorEmpresa.get(empresaDoItem) ?? {}) : {};
             const nextRetry = new Date();
-            // Cálculo com Backoff configurado: intervalo_base * (multiplicador ^ tentativas)
-            const minutesToAdd = baseInterval * Math.pow(multiplier, item.attempts);
+            const minutesToAdd =
+              (cfgItem.retry_interval_minutes || 30) *
+              Math.pow(cfgItem.backoff_multiplier || 2.0, item.attempts);
             nextRetry.setMinutes(nextRetry.getMinutes() + minutesToAdd);
 
             const newAttempts = item.attempts + 1;
-            const maxAttempts = item.max_attempts || config?.retry_limit || 5;
+            const maxAttempts = item.max_attempts || cfgItem.retry_limit || 5;
 
-            // Histórico de erro serializado
             const newError = {
               timestamp: new Date().toISOString(),
               message: e.message,
@@ -1151,35 +1252,62 @@ export const handler = async (req: Request) => {
             results.push({ id: item.id, status: 'FAILED' });
           }
         }
-        // Verificar se houve muitas falhas na última hora para disparar alerta
-        const { count: failureCount } = await supabase
-          .from('asaas_sync_queue')
-          .select('*', { count: 'exact', head: true })
-          .eq('status', 'FAILED')
-          .gte('updated_at', new Date(Date.now() - 3600000).toISOString());
+        // Alerta por empresa (AGENTS.md §4): a contagem de falhas é escopada
+        // pela empresa do pagamento — a fila não tem empresa_id, ele vem de
+        // asaas_payments pela FK — e cada empresa usa o próprio limite e o
+        // próprio destinatário. Uma leitura global faria o destinatário de uma
+        // empresa receber alerta disparado pelas falhas das outras.
+        //
+        // E só as empresas do chamador: esta ação é alcançável por usuário
+        // autenticado (nenhum cron a chama), e `configPorEmpresa` vem com
+        // service_role, então sem o recorte um usuário financeiro provocaria
+        // e-mail de alerta para cliente que ele não acessa (achado do Codex na
+        // PR #421).
+        const empresasDoChamador = new Set((await empresasDoUsuario(user.id)) ?? []);
+        const desdeUmaHora = new Date(Date.now() - 3600000).toISOString();
+        for (const [empresaId, cfg] of configPorEmpresa) {
+          if (!empresasDoChamador.has(empresaId)) continue;
+          const temEmail = Boolean(cfg.alert_email_enabled && cfg.alert_email_address);
+          const temWhatsapp = Boolean(cfg.alert_whatsapp_enabled && cfg.alert_whatsapp_number);
+          if (!temEmail && !temWhatsapp) continue;
 
-        const threshold = config?.failure_threshold || 5;
-        if (failureCount && failureCount >= threshold) {
-          // Disparar Alerta Email
-          if (config?.alert_email_enabled && config?.alert_email_address) {
+          const { count: failureCount } = await supabase
+            .from('asaas_sync_queue')
+            .select('id, asaas_payments!inner(empresa_id)', { count: 'exact', head: true })
+            .eq('asaas_payments.empresa_id', empresaId)
+            .eq('status', 'FAILED')
+            .gte('updated_at', desdeUmaHora);
+
+          const threshold = cfg.failure_threshold || 5;
+          if (!failureCount || failureCount < threshold) continue;
+
+          if (temEmail) {
             await supabase.functions.invoke('enviar-alerta-email', {
               body: {
                 tipo: 'asaas_failure',
-                destinatario: config.alert_email_address,
+                destinatario: cfg.alert_email_address,
                 dados: {
                   titulo: 'Limite de falhas na sincronização Asaas atingido',
-                  mensagem: `Foram detectadas ${failureCount} falhas na fila de retentativas na última hora. O limite configurado é de ${threshold}.`,
-                  urlAcao: `${supabaseUrl.replace('.supabase.co', '.lovable.app')}/asaas`, // Ajuste para URL real se necessário
+                  mensagem: `Foram detectadas ${failureCount} falhas na fila de retentativas da sua empresa na última hora. O limite configurado é de ${threshold}.`,
+                  urlAcao: `${supabaseUrl.replace('.supabase.co', '.lovable.app')}/asaas`,
                 },
               },
             });
           }
 
-          // Disparar Alerta WhatsApp
-          if (config?.alert_whatsapp_enabled && config?.alert_whatsapp_number) {
+          if (temWhatsapp) {
+            // NÃO entrega a mensagem: a ação `enviar-mensagem` de
+            // whatsapp-ia-proativo monta o link do Zapp Web V2 e o devolve
+            // (index.ts:706-710), e aqui ninguém abre esse link. Fica
+            // registrado em log para não parecer alerta entregue; integrar o
+            // envio direto pela API do Zapp é decisão de custo, fora desta
+            // correção.
+            log.warn(
+              'Alerta Asaas por WhatsApp habilitado, mas o canal só gera o link do Zapp — nenhuma mensagem é entregue'
+            );
             await supabase.functions.invoke('whatsapp-ia-proativo', {
               body: {
-                phone: config.alert_whatsapp_number,
+                phone: cfg.alert_whatsapp_number,
                 message: `⚠️ *ALERTA ASAAS:* Foram detectadas ${failureCount} falhas na fila de retentativas na última hora. Acesse o painel para verificar.`,
               },
             });
@@ -1191,14 +1319,28 @@ export const handler = async (req: Request) => {
       }
 
       case 'simular_backoff': {
-        // Rotina de simulação para testar política de backoff
-        const { data: config } = await supabase
-          .from('asaas_config')
-          .select('*')
-          .limit(1)
-          .maybeSingle();
-        const baseInterval = config?.retry_interval_minutes || 30;
-        const multiplier = config?.backoff_multiplier || 2.0;
+        // Simula com a configuração da empresa informada; sem empresa, mostra
+        // os padrões, em vez de exibir a configuração de uma empresa qualquer.
+        //
+        // O vínculo é exigido antes da consulta: este client é service_role e
+        // ignora RLS, então sem o guard um usuário com papel financeiro
+        // descobriria a política de retentativa de qualquer empresa só passando
+        // o id dela (achado de segurança do Devin e do Codex na PR #421).
+        const empresaSimulacao = data?.empresa_id as string | undefined;
+        if (empresaSimulacao) {
+          const vinculoErrSimular = await exigirEmpresaDoRecurso(empresaSimulacao);
+          if (vinculoErrSimular) return vinculoErrSimular;
+        }
+        const { data: configRow } = empresaSimulacao
+          ? await supabase
+              .from('asaas_config')
+              .select('empresa_id, configuracoes')
+              .eq('empresa_id', empresaSimulacao)
+              .maybeSingle()
+          : { data: null };
+        const config = lerConfigAsaas(configRow);
+        const baseInterval = config.retry_interval_minutes || 30;
+        const multiplier = config.backoff_multiplier || 2.0;
 
         const simulationResults = [];
         for (let i = 1; i <= 5; i++) {
@@ -1210,7 +1352,6 @@ export const handler = async (req: Request) => {
           });
         }
 
-        // Criar um registro na auditoria sobre a simulação
         await supabase.from('asaas_audit_trail').insert({
           action: 'BACKOFF_SIMULATION',
           details: {
@@ -1328,9 +1469,6 @@ export const handler = async (req: Request) => {
         );
         if (vinculoErrConciliacao) return vinculoErrConciliacao;
 
-        // Atualização transacional: sugestão + conta a receber. As duas
-        // escritas ocorrem sob service_role para eliminar a necessidade de
-        // GRANT/RLS extras ao usuário autenticado.
         const { error: sugErr } = await supabase
           .from('asaas_reconciliation_suggestions')
           .update({
@@ -1361,10 +1499,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', error.message);
   }
 };
 

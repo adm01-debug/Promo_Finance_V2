@@ -9,8 +9,7 @@ import { Download, FileText, Table2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import type { CentroCusto } from '@/hooks/useCentrosCusto';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 
 interface CentroCustoExportProps {
   centros: CentroCusto[];
@@ -19,7 +18,8 @@ interface CentroCustoExportProps {
 export function CentroCustoExport({ centros }: CentroCustoExportProps) {
   const activeCentros = centros.filter((c) => c.ativo);
 
-  const exportPDF = () => {
+  const exportPDF = async () => {
+    const { jsPDF, autoTable } = await carregarJsPDF();
     const doc = new jsPDF();
     const now = new Date();
 

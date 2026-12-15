@@ -1,8 +1,9 @@
 import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 export function openPrintWindow(): Window | null {
-  const w = window.open('', '_blank');
+  const w = abrirAbaVazia();
   if (!w) {
     toast.error('Permita pop-ups para gerar o PDF');
     return null;

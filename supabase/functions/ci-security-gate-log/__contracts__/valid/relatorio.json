@@ -1,0 +1,15 @@
+{
+  "git_sha": "0000000000000000000000000000000000000000",
+  "git_ref": "refs/heads/main",
+  "workflow_run_url": "https://github.com/org/repo/actions/runs/1",
+  "failures": [
+    {
+      "matrix": "rls",
+      "function_name": "external-data",
+      "role_tested": "anon",
+      "expected_state": "deny",
+      "observed_status": 200,
+      "severity": "error"
+    }
+  ]
+}

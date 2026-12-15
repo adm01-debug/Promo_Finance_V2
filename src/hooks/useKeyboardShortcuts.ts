@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import type { NavigateFunction, NavigateOptions, To } from 'react-router-dom';
 import { toast } from 'sonner';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 interface ShortcutConfig {
   key: string;
@@ -30,6 +31,14 @@ export const useKeyboardShortcuts = () => {
       });
     }) as NavigateFunction;
   }, [navigate]);
+
+  // Mesmo padrão do navigate: o atalho de tema lê o estado mais recente sem
+  // recriar os atalhos (o listener continua registrado uma única vez).
+  const { isDark, setTheme } = useTheme();
+  const themeRef = useRef({ isDark, setTheme });
+  useEffect(() => {
+    themeRef.current = { isDark, setTheme };
+  }, [isDark, setTheme]);
 
   const shortcuts = useMemo<ShortcutConfig[]>(
     () => [
@@ -140,30 +149,14 @@ export const useKeyboardShortcuts = () => {
         description: 'Exportar',
       },
 
-      // Search shortcut
-      {
-        key: 'k',
-        ctrl: true,
-        action: () => {
-          const searchInput = document.querySelector(
-            'input[placeholder*="Buscar"]'
-          ) as HTMLInputElement;
-          if (searchInput) {
-            searchInput.focus();
-            searchInput.select();
-          }
-        },
-        description: 'Focar na busca',
-      },
-
       // Theme toggle
       {
         key: 't',
         alt: true,
         shift: true,
         action: () => {
-          const themeBtn = document.querySelector('[data-theme-toggle]') as HTMLButtonElement;
-          if (themeBtn) themeBtn.click();
+          const { isDark: escuro, setTheme: definir } = themeRef.current;
+          definir(escuro ? 'light' : 'dark');
         },
         description: 'Alternar tema',
       },
@@ -215,8 +208,20 @@ export const useKeyboardShortcuts = () => {
       const isInputFocused =
         target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
 
-      // Allow Ctrl+K even when in input for search focus
-      if (isInputFocused && !(event.ctrlKey && event.key === 'k')) {
+      if (isInputFocused) {
+        return;
+      }
+
+      // "/" foca o filtro local da tela ([data-filtro-local]). Shift é
+      // ignorado porque em alguns layouts "/" exige Shift. Sem filtro na tela
+      // a tecla segue livre (ex.: busca rápida do navegador).
+      if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        const filtro = document.querySelector<HTMLInputElement>('[data-filtro-local]');
+        if (filtro) {
+          event.preventDefault();
+          filtro.focus();
+          filtro.select();
+        }
         return;
       }
 
@@ -276,7 +281,8 @@ export const getShortcutsList = () => [
   {
     category: 'Geral',
     shortcuts: [
-      { keys: ['Ctrl', 'K'], description: 'Focar na busca' },
+      { keys: ['Ctrl', 'K'], description: 'Abrir paleta de comandos' },
+      { keys: ['/'], description: 'Filtrar nesta tela' },
       { keys: ['Esc'], description: 'Fechar modal/dropdown' },
       { keys: ['Alt', '?'], description: 'Lista de atalhos' },
     ],

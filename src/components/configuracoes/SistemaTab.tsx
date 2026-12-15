@@ -13,8 +13,10 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { BitrixConexaoBadge } from '@/components/integracoes/BitrixConexaoStatus';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { useTheme } from '@/components/theme/ThemeContext';
 import {
   Select,
   SelectContent,
@@ -48,6 +50,9 @@ interface SistemaTabProps {
 }
 
 export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: SistemaTabProps) {
+  // O tema efetivo vem do ThemeContext (mesmo do Header); antes o switch só
+  // gravava `temaEscuro` nas preferências e nada aplicava o tema.
+  const { setTheme, isDark } = useTheme();
   const set = (key: keyof Preferencias, value: string | boolean) =>
     onPreferenciasChange({ ...preferencias, [key]: value });
 
@@ -73,8 +78,11 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                 <p className="text-sm text-muted-foreground">Alternar entre claro e escuro</p>
               </div>
               <Switch
-                checked={preferencias.temaEscuro}
-                onCheckedChange={(v) => set('temaEscuro', v)}
+                checked={isDark}
+                onCheckedChange={(v) => {
+                  setTheme(v ? 'dark' : 'light');
+                  set('temaEscuro', v);
+                }}
               />
             </div>
           </CardContent>
@@ -94,14 +102,14 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Iniciar com o menu lateral recolhido
                 </p>
               </div>
-              <Switch checked={false} />
+              <Switch checked={false} disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Animações de Transição</p>
                 <p className="text-sm text-muted-foreground">Efeitos suaves ao mudar de página</p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -110,7 +118,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Alertas sonoros para eventos críticos
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
@@ -129,7 +137,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Otimiza o carregamento de módulos pesados
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -138,7 +146,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Persistência local para respostas instantâneas
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
@@ -152,9 +160,9 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
-              <Label>Formato de Data</Label>
+              <Label htmlFor="sistema-formato-de-data">Formato de Data</Label>
               <Select value={preferencias.formatoData} onValueChange={(v) => set('formatoData', v)}>
-                <SelectTrigger>
+                <SelectTrigger id="sistema-formato-de-data">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -165,9 +173,9 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label>Fuso Horário</Label>
+              <Label htmlFor="sistema-fuso-horario">Fuso Horário</Label>
               <Select value={preferencias.fusoHorario} onValueChange={(v) => set('fusoHorario', v)}>
-                <SelectTrigger>
+                <SelectTrigger id="sistema-fuso-horario">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -190,20 +198,20 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Backup Automático</p>
-                <p className="text-sm text-muted-foreground">Criar backups automaticamente</p>
+                <p className="text-sm text-muted-foreground">
+                  Backup diário do banco pela plataforma (PITR disponível no plano)
+                </p>
               </div>
               <Switch
                 checked={preferencias.backupAutomatico}
-                onCheckedChange={(v) => set('backupAutomatico', v)}
+                disabled
+                title="Backup é feito pela plataforma (Supabase). Esta preferência não agenda nem altera nenhum backup."
               />
             </div>
             <div className="grid gap-2">
-              <Label>Frequência</Label>
-              <Select
-                value={preferencias.frequenciaBackup}
-                onValueChange={(v) => set('frequenciaBackup', v)}
-              >
-                <SelectTrigger>
+              <Label htmlFor="sistema-frequencia">Frequência</Label>
+              <Select value={preferencias.frequenciaBackup} disabled>
+                <SelectTrigger id="sistema-frequencia">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -229,7 +237,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Ativar análise preditiva de riscos e elisão fiscal IA
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -238,7 +246,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Exibir insights do Expert IA durante a navegação
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
@@ -260,9 +268,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   <p className="text-xs text-muted-foreground">Sincronização bidirecional</p>
                 </div>
               </div>
-              <Badge variant="default" className="bg-success">
-                Conectado
-              </Badge>
+              <BitrixConexaoBadge />
             </div>
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
               <div className="flex items-center gap-3">

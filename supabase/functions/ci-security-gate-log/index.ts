@@ -3,37 +3,17 @@
 // Autenticado por segredo compartilhado (x-ci-gate-secret) com comparação
 // timing-safe e fail-closed quando a configuração estiver ausente.
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
+import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { bodySchema } from './schema.ts';
 const log = createLogger('ci-security-gate-log');
-
-const bodySchema = z.object({
-  git_sha: z.string().optional(),
-  git_ref: z.string().optional(),
-  workflow_run_url: z.string().optional(),
-  migration_revision: z.string().optional(),
-  failures: z
-    .array(
-      z.object({
-        matrix: z.string().optional(),
-        function_name: z.string().optional(),
-        role_tested: z.enum(['anon', 'authenticated', 'service_role']),
-        expected_state: z.enum(['allow', 'deny']),
-        observed_status: z.number().int().optional(),
-        observed_code: z.string().nullable().optional(),
-        observed_message: z.string().nullable().optional(),
-        exception_notes: z.string().nullable().optional(),
-        severity: z.enum(['info', 'warning', 'error', 'critical']).optional(),
-        raw: z.record(z.unknown()).optional(),
-      })
-    )
-    .max(500),
-});
 
 type FailurePayload = z.infer<typeof bodySchema>['failures'][number];
 type RequestBody = z.infer<typeof bodySchema>;
@@ -63,10 +43,17 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = await deps.readJson(req);
     } catch {
-      return res({ error: 'invalid_json' }, 400);
+      return res(
+        {
+          code: VALIDATION_ERROR_CODE,
+          message: 'JSON malformado',
+          fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+        },
+        422
+      );
     }
 
-    const validation = await validateContract(bodySchema, raw);
+    const validation = await validateContract(bodySchema, raw, req);
     if (!validation.success) return withCors(validation.response);
     const body: RequestBody = validation.data;
 
@@ -169,14 +156,7 @@ function json(
   });
 }
 
-function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   const handler = createHandler(defaultDeps());
   Deno.serve(
     withEdgeObservability('ci-security-gate-log', async (req) => {

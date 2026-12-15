@@ -25,6 +25,18 @@ export default defineConfig({
     // "Reached heap limit" em CI).
     disableConsoleIntercept: true,
     setupFiles: ['./src/test/setup.ts'],
+    // O Vite (rolldown) externa as dependências de node_modules e as entrega
+    // ao runtime, que resolve o `require` para o build CJS do pacote. O zod v4
+    // é ESM puro (`"type": "module"`, `exports.import`), então
+    // `import { z } from 'zod'` virava `z === undefined` sob o Vitest —
+    // derrubando qualquer módulo que valide env no topo (src/config/env.ts).
+    // Inline força o zod a passar pelo pipeline de transform do Vite, onde os
+    // named exports do ESM são reconstruídos corretamente.
+    server: {
+      deps: {
+        inline: ['zod'],
+      },
+    },
     // Valores fictícios para que o cliente Supabase inicialize sem lançar
     // durante os testes (o createClient não realiza chamadas de rede na
     // construção). Testes que exercitam o backend devem mockar o cliente.

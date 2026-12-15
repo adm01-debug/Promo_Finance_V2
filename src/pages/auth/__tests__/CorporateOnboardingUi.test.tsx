@@ -6,6 +6,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const hoisted = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
@@ -291,5 +292,20 @@ describe('/auth/corporate · CTAs aparecem nos momentos corretos', () => {
     expect(hoisted.mockNavigate).toHaveBeenCalledWith(
       `/auth?email=${encodeURIComponent('frank@acme.com')}`
     );
+  });
+});
+
+describe('/auth/corporate · Voltar (N-013)', () => {
+  it('"Voltar ao login padrão" é o BackButton e leva a /auth', () => {
+    // Rota real: o BackButton não aparece em "/" (rota-raiz do app).
+    render(
+      <MemoryRouter initialEntries={['/auth/corporate']}>
+        <TooltipProvider>
+          <CorporateOnboarding />
+        </TooltipProvider>
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar ao login padrão' }));
+    expect(hoisted.mockNavigate).toHaveBeenCalledWith('/auth');
   });
 });

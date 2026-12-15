@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Card } from '../ui/card';
 import { AnimatedNumber } from './AnimatedNumber';
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 export interface StatCardProps {
   label: string;
@@ -34,7 +35,7 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Card
-      onClick={onClick}
+      {...clickable(onClick)}
       className={cn(
         'min-w-0',
         onClick && 'cursor-pointer transition-colors hover:border-[var(--line-2)]',

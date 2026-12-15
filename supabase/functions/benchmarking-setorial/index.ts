@@ -1,10 +1,11 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   BenchmarkingSetorialSchema,
   corsHeaders,
   validatePayload,
   createErrorResponse,
+  parseJsonBody,
 } from '../_shared/validation.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
@@ -12,6 +13,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('benchmarking-setorial');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -40,21 +43,25 @@ export const handler = async (req: Request): Promise<Response> => {
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
     }
 
-    const rawBody = await req.json();
+    const __json = await parseJsonBody(req, 'benchmarking-setorial');
+    if (!__json.success) return __json.response;
+    const rawBody = __json.data;
     const validation = validatePayload(
       BenchmarkingSetorialSchema,
       rawBody,
       'benchmarking-setorial'
     );
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const { metricas, setor } = validation.data;
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY não configurada');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
-    const prompt = `Você é um consultor financeiro especialista no setor de "${setor || 'Eventos e Produção'}".
+    const prompt = `Você é um consultor financeiro especialista no setor de "${
+      setor || 'Eventos e Produção'
+    }".
 
 Analise as métricas da empresa abaixo e compare com benchmarks do setor. Forneça uma análise completa.
 
@@ -98,45 +105,39 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
 - Taxa de recorrência de clientes
 - Ticket médio por evento`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: 'Rate limit. Tente novamente em alguns segundos.' }),
-          {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+    if (!aiResp.ok) {
+      if (aiResp.status === 429) {
+        return problem(req, 'RATE_LIMITED', 'Rate limit. Tente novamente em alguns segundos.');
       }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: 'Créditos insuficientes.' }), {
-          status: 402,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (aiResp.status === 402) {
+        return problem(req, 'UPSTREAM_ERROR', 'Créditos insuficientes.', undefined, undefined, 402);
       }
-      throw new Error(`AI gateway error: ${response.status}`);
+      throw new Error(`AI gateway error: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     const content = aiData.choices?.[0]?.message?.content || '';
 
     let parsed;
@@ -160,10 +161,7 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
     });
   } catch (e) {
     log.error('benchmarking error:', { error_message: mensagemErro(e), context: contextoErro(e) });
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'Erro' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'Erro');
   }
 };
 

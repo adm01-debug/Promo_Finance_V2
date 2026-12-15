@@ -35,7 +35,7 @@ export const TokenItem = ({
   value: string;
   type: 'color';
 }) => (
-  <div className="p-3 bg-card/5 border border-white/5 rounded-xl flex items-center gap-3">
+  <div className="p-3 bg-card/5 border border-line rounded-xl flex items-center gap-3">
     {type === 'color' && (
       <div className="h-8 w-8 rounded-lg border border-border" style={{ backgroundColor: value }} />
     )}
@@ -55,7 +55,7 @@ export const TypographyRow = ({
   value: string;
   sub: string;
 }) => (
-  <div className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+  <div className="flex items-center justify-between py-2 border-b border-line last:border-0">
     <div>
       <p className="text-xs font-bold text-foreground leading-none mb-1">{label}</p>
       <p className="text-caption !text-primary/40">{sub}</p>
@@ -71,7 +71,7 @@ export const CheckItem = ({ checked, label }: { checked: boolean; label: string 
         'h-5 w-5 rounded border flex items-center justify-center transition-colors',
         checked
           ? 'bg-green-500 border-green-500 text-foreground'
-          : 'border-white/20 bg-card/5 text-transparent'
+          : 'border-line-2 bg-card/5 text-transparent'
       )}
     >
       <Check className="h-3 w-3" />

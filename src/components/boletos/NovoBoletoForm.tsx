@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Barcode, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,14 +11,27 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { NovoBoletoData } from '@/hooks/useBoletos';
+import { NovoBoletoData } from '@/hooks/useBoletos.types';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { parseCurrencyInput } from '@/lib/formatters';
+import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
+import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
+import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
 
 interface NovoBoletoFormProps {
   onClose: () => void;
-  empresas: Array<{ id: string; razao_social: string; cnpj: string | null }> | undefined;
+  empresas:
+    | Array<{
+        id: string;
+        razao_social: string;
+        cnpj: string | null;
+        nome_fantasia?: string | null;
+        regime_tributario?: string | null;
+        ativo?: boolean | null;
+        rbt12?: number | null;
+      }>
+    | undefined;
   contasBancarias:
     | Array<{ id: string; banco: string; agencia: string; conta: string; empresa_id: string }>
     | undefined;
@@ -45,6 +58,18 @@ export function NovoBoletoForm({
     conta_pagar_id: '',
   });
 
+  const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
+  const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
+    () =>
+      empresasParaCandidatas(
+        (empresas ?? []).map((empresa) => ({
+          ...empresa,
+          rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
+        }))
+      ),
+    [empresas, rbt12PorEmpresaMap]
+  );
+
   const searchParams = new URLSearchParams(window.location.search);
   const prefillReceberId = searchParams.get('receber_id');
   const prefillPagarId = searchParams.get('pagar_id');
@@ -53,19 +78,21 @@ export function NovoBoletoForm({
     queryKey: ['boleto-prefill', prefillReceberId, prefillPagarId],
     queryFn: async () => {
       if (prefillReceberId) {
-        const { data } = await supabase
+        const { data, error: erroLeitura } = await supabase
           .from('contas_receber')
           .select('*')
           .eq('id', prefillReceberId)
           .single();
+        if (erroLeitura) throw erroLeitura;
         return { ...data, type: 'receber' };
       }
       if (prefillPagarId) {
-        const { data } = await supabase
+        const { data, error: erroLeitura } = await supabase
           .from('contas_pagar')
           .select('*')
           .eq('id', prefillPagarId)
           .single();
+        if (erroLeitura) throw erroLeitura;
         return { ...data, type: 'pagar' };
       }
       return null;
@@ -176,24 +203,17 @@ export function NovoBoletoForm({
           />
         </div>
         <div>
-          <Label>Empresa (Cedente/Sacador)</Label>
-          <Select
-            value={formData.empresa_id}
-            onValueChange={(v) =>
-              setFormData({ ...formData, empresa_id: v, conta_bancaria_id: '' })
-            }
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Selecione a empresa" />
-            </SelectTrigger>
-            <SelectContent>
-              {empresas?.map((e) => (
-                <SelectItem key={e.id} value={e.id}>
-                  {e.razao_social}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <EmpresaActionPicker
+            label="Empresa (Cedente/Sacador)"
+            value={formData.empresa_id || null}
+            onChange={(v) => setFormData({ ...formData, empresa_id: v, conta_bancaria_id: '' })}
+            contexto={{
+              tipo: 'venda_produto',
+              valor: parseCurrencyInput(formData.valor),
+            }}
+            empresas={empresasCandidatas}
+            avisosPorEmpresa={avisosEmpresa}
+          />
         </div>
         <div>
           <Label>Conta Bancária</Label>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,23 +12,49 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Plus, XCircle, AlertTriangle, Package, User } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { useEmpresas } from '@/hooks/useFinancialData';
+import { useCatalogoCclasstrib } from '@/hooks/useCatalogoCclasstrib';
+import { useProdutoCclasstribPadrao } from '@/hooks/useProdutoCclasstribPadrao';
+import { calcularGrupoIbscbs, resolverCclassTribPadrao } from '@/lib/nfe/grupo-ibscbs-item';
+import { calcularBaseCalculo } from '@/lib/reforma-tributaria/base-calculo';
+import { adaptarItem, preValidarIbscbs } from '@/lib/nfe/pre-validar-ibscbs';
+import { crtDoRegime, totaisDaNota } from '@/lib/nfe/pre-validacao-nota';
+import { totalizarTributos } from '@/lib/reforma-tributaria/totalizar';
+import { PreValidacaoIbscbs } from './PreValidacaoIbscbs';
+import {
+  cclasstribManualAposTroca,
+  ncmAposTrocaDeCodigo,
+} from '@/lib/tributario/produtos/cclasstrib-padrao';
+import { resolverNaturezaOperacaoVenda } from '@/lib/tributario/natureza-operacao';
+import { UFS } from '@/lib/tributario/icms/tabelas';
 import { toast } from 'sonner';
 import { NotaFiscal, ItemNFe } from './nfe-types';
+
+/** Ano do cronograma usado na estimativa local do grupo IBS/CBS. */
+const ANO_REFERENCIA = new Date().getFullYear();
 
 interface NovaNFeFormProps {
   onClose: () => void;
   onSuccess: (nota: NotaFiscal) => void;
 }
 
+/** Par CST + cClassTrib escolhido para o item (padrao do produto, NCM ou manual). */
+interface EnquadramentoItem {
+  cst: string;
+  cclasstrib: string;
+}
+
 export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   const { data: empresas = [] } = useEmpresas();
+  const { opcoes, codigos, carregando, indisponivel } = useCatalogoCclasstrib();
+  const { porCodigo: padraoPorCodigo } = useProdutoCclasstribPadrao();
 
   const [formData, setFormData] = useState({
     destinatarioNome: '',
     destinatarioCnpj: '',
     destinatarioEndereco: '',
+    destinatarioUf: '',
     naturezaOperacao: 'Venda de Mercadoria',
     empresa: '',
     observacoes: '',
@@ -67,16 +93,164 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
     if (itens.length > 1) setItens(itens.filter((_, i) => i !== index));
   };
 
+  /**
+   * Base oficial do grupo IBS/CBS (art. 11 da LC 214/2025): valor do item menos
+   * ICMS, FCP e (em 2026) PIS/COFINS. O formulario ainda nao coleta esses campos,
+   * entao a base sai pelo valor do item e o aviso da Fase 2 aparece no rodape.
+   */
+  const calcularBaseItem = (item: ItemNFe) =>
+    calcularBaseCalculo({ vProd: item.valorTotal }, ANO_REFERENCIA);
+
+  /**
+   * Recalcula o grupo IBS/CBS do item a partir do enquadramento escolhido.
+   *
+   * O par CST + cClassTrib e uma decisao fiscal (padrao do produto, regra por NCM
+   * ou escolha manual) e sobrevive sem o catalogo da RFB: sem a linha oficial
+   * nada e calculado, e nenhuma aliquota e estimada.
+   */
+  const comGrupo = (item: ItemNFe, enquadramento?: EnquadramentoItem | null): ItemNFe => {
+    const linha = enquadramento
+      ? opcoes.find((opcao) => opcao.cclasstrib === enquadramento.cclasstrib)
+      : undefined;
+    const grupo = linha
+      ? calcularGrupoIbscbs(calcularBaseItem(item).baseRG, linha, ANO_REFERENCIA)
+      : null;
+    return {
+      ...item,
+      cClassTrib: enquadramento ? (linha?.cclasstrib ?? enquadramento.cclasstrib) : undefined,
+      cstIbsCbs: enquadramento ? (linha?.cst ?? enquadramento.cst) || undefined : undefined,
+      vBCIbsCbs: grupo?.vBC,
+      pCBS: grupo?.pCBS,
+      vCBS: grupo?.vCBS,
+      pIBSUF: grupo?.pIBSUF,
+      vIBSUF: grupo?.vIBSUF,
+      pIBSMun: grupo?.pIBSMun,
+      vIBSMun: grupo?.vIBSMun,
+      vIBS: grupo?.vIBS,
+    };
+  };
+
+  const enquadramentoDoCodigo = (codigo?: string | null): EnquadramentoItem | null => {
+    if (!codigo) return null;
+    const linha = opcoes.find((opcao) => opcao.cclasstrib === codigo);
+    return { cst: linha?.cst ?? '', cclasstrib: linha?.cclasstrib ?? codigo };
+  };
+
+  const enquadramentoDoItem = (item: ItemNFe): EnquadramentoItem | null =>
+    item.cClassTrib ? { cst: item.cstIbsCbs ?? '', cclasstrib: item.cClassTrib } : null;
+
+  /**
+   * Enquadramento do item depois de uma edicao. Trocar de produto descarta o
+   * padrao herdado do produto anterior e preserva a escolha manual; informar o
+   * NCM so decide quando o item ainda nao tem codigo escolhido.
+   */
+  const enquadramentoApos = (
+    anterior: ItemNFe,
+    campo: keyof ItemNFe,
+    valor: string | number
+  ): EnquadramentoItem | null => {
+    if (campo === 'codigo') {
+      const padrao = padraoPorCodigo(String(valor));
+      if (padrao) return { cst: padrao.cst, cclasstrib: padrao.cclasstrib };
+      // Sem padrao no SKU novo: a escolha manual do operador continua valendo.
+      // So o padrao herdado do SKU anterior sai de cena, e a regra por NCM
+      // assume o lugar dele.
+      if (
+        cclasstribManualAposTroca(padraoPorCodigo, {
+          codigoAnterior: anterior.codigo,
+          cclasstribAtual: anterior.cClassTrib,
+        })
+      ) {
+        return enquadramentoDoItem(anterior);
+      }
+      return enquadramentoDoCodigo(resolverCclassTribPadrao(anterior.ncm, undefined, codigos));
+    }
+    if (campo === 'ncm') {
+      const integral = resolverCclassTribPadrao(String(valor), anterior.cClassTrib, codigos);
+      return integral ? enquadramentoDoCodigo(integral) : enquadramentoDoItem(anterior);
+    }
+    return enquadramentoDoItem(anterior);
+  };
+
+  const selecionarCclassTrib = (index: number, codigo: string) => {
+    setItens(
+      itens.map((item, i) => (i === index ? comGrupo(item, enquadramentoDoCodigo(codigo)) : item))
+    );
+  };
+
   const updateItem = (index: number, field: keyof ItemNFe, value: string | number) => {
     const newItens = [...itens];
-    newItens[index] = { ...newItens[index], [field]: value };
+    const anterior = newItens[index];
+    newItens[index] = { ...anterior, [field]: value };
     if (field === 'quantidade' || field === 'valorUnitario') {
       newItens[index].valorTotal = newItens[index].quantidade * newItens[index].valorUnitario;
     }
+    // Etapa 86: o padrao do produto traz o NCM junto, para nao exigir redigitar.
+    // O NCM herdado do produto anterior nao sobrevive a troca de SKU.
+    if (field === 'codigo') {
+      newItens[index].ncm = ncmAposTrocaDeCodigo(padraoPorCodigo, {
+        codigoAnterior: anterior.codigo,
+        ncmAtual: anterior.ncm,
+        codigoNovo: String(value),
+      });
+    }
+    newItens[index] = comGrupo(newItens[index], enquadramentoApos(anterior, field, value));
     setItens(newItens);
   };
 
   const totalProdutos = itens.reduce((acc, item) => acc + item.valorTotal, 0);
+  // NT 2025.002 / rejeicao 1091: vTotalTributos = soma item a item de CBS + IBS
+  // (split UF/Municipio quando o item traz) + IS. Somar aliquotas sobre a base
+  // agregada diverge por arredondamento.
+  const totalTributos = totalizarTributos(
+    itens.map((item) => ({
+      valorCBS: item.vCBS ?? 0,
+      valorIBS: item.vIBS ?? 0,
+      valorIBSUF: item.vIBSUF,
+      valorIBSMun: item.vIBSMun,
+    }))
+  );
+  // Item com enquadramento sem linha no catalogo da RFB entra no total como zero:
+  // enquanto existir, o total de IBS/CBS e parcial.
+  const itensSemReferencia = itens.filter(
+    (item) => item.cClassTrib && !opcoes.some((opcao) => opcao.cclasstrib === item.cClassTrib)
+  ).length;
+  const avisosBase = Array.from(new Set(itens.flatMap((item) => calcularBaseItem(item).avisos)));
+
+  /** Achados da pré-validação IBS/CBS do contexto atual (etapa 54 do plano RT/RFB). */
+  const empresaEmitente = empresas.find((emp) => emp.id === formData.empresa);
+
+  /**
+   * Natureza da operação e CFOP vêm das duas UFs (`lib/tributario/natureza-operacao`):
+   * mesma UF = venda dentro do estado (5102), UF diferente = fora do estado (6102).
+   * Sem as duas UFs não há como decidir e o CFOP anterior é preservado — nada de valor fixo.
+   */
+  const naturezaVenda = resolverNaturezaOperacaoVenda({
+    ufEmitente: empresaEmitente?.estado,
+    ufDestinatario: formData.destinatarioUf,
+  });
+
+  useEffect(() => {
+    if (!naturezaVenda) return;
+    setFormData((anterior) =>
+      anterior.naturezaOperacao === naturezaVenda.natureza
+        ? anterior
+        : { ...anterior, naturezaOperacao: naturezaVenda.natureza }
+    );
+    setItens((anteriores) =>
+      anteriores.every((item) => item.cfop === naturezaVenda.cfop)
+        ? anteriores
+        : anteriores.map((item) => ({ ...item, cfop: naturezaVenda.cfop }))
+    );
+  }, [naturezaVenda?.cfop, naturezaVenda?.natureza]);
+
+  const preValidacao = preValidarIbscbs({
+    crt: crtDoRegime(empresaEmitente?.regime_tributario),
+    dataEmissao: todayISOLocal(),
+    itens: itens.map((item, indice) => adaptarItem({ ...item, nItem: indice + 1 })),
+    totais: totaisDaNota(itens),
+    cclasstribVigentes: codigos,
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,12 +260,18 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-h-[70vh] overflow-y-auto p-1">
+    // Sem rolagem própria (E-131): quem rola é o DialogContent (max-h-[90vh]),
+    // então o DialogHeader sticky e a barra de ações sticky ficam visíveis. Na barra,
+    // margem negativa + padding (-mb-6 pb-6 / sm:-mb-10 sm:pb-10) mantém a altura e
+    // cobre o padding inferior do DialogContent, sem conteúdo aparecendo por baixo.
+    <form onSubmit={handleSubmit} className="space-y-6 p-1">
       <div className="flex gap-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-muted-foreground">
         <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
         Esta tela não transmite NF-e até que a integração SEFAZ esteja homologada. Nenhum protocolo
         será simulado.
       </div>
+
+      <PreValidacaoIbscbs achados={preValidacao.achados} />
 
       <div className="space-y-4">
         <h4 className="font-medium flex items-center gap-2">
@@ -124,7 +304,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               value={formData.empresa}
               onValueChange={(value) => setFormData({ ...formData, empresa: value })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="empresa">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -145,6 +325,31 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               placeholder="Rua, número, bairro, cidade/UF"
               required
             />
+          </div>
+          <div>
+            <Label htmlFor="destinatarioUf">UF do Destinatário</Label>
+            <Select
+              value={formData.destinatarioUf}
+              onValueChange={(value) => setFormData({ ...formData, destinatarioUf: value })}
+            >
+              <SelectTrigger id="destinatarioUf">
+                <SelectValue placeholder="Selecione" />
+              </SelectTrigger>
+              <SelectContent>
+                {UFS.map((uf) => (
+                  <SelectItem key={uf} value={uf}>
+                    {uf}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-end">
+            <p className="text-xs text-muted-foreground">
+              {naturezaVenda
+                ? `CFOP ${naturezaVenda.cfop} — venda ${naturezaVenda.dentroDoEstado ? 'dentro' : 'fora'} do estado (${naturezaVenda.ufEmitente} → ${naturezaVenda.ufDestinatario})`
+                : 'Escolha a empresa emitente e a UF do destinatario para resolver o CFOP.'}
+            </p>
           </div>
         </div>
       </div>
@@ -198,8 +403,9 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
                 />
               </div>
               <div>
-                <Label>Quantidade</Label>
+                <Label htmlFor={`quantidade-${index}`}>Quantidade</Label>
                 <Input
+                  id={`quantidade-${index}`}
                   type="number"
                   min="1"
                   value={item.quantidade}
@@ -209,8 +415,9 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
                 />
               </div>
               <div>
-                <Label>Valor Unitário</Label>
+                <Label htmlFor={`valor-unitario-${index}`}>Valor Unitário</Label>
                 <Input
+                  id={`valor-unitario-${index}`}
                   type="number"
                   step="0.01"
                   min="0"
@@ -225,15 +432,102 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
                 <Input value={formatCurrency(item.valorTotal)} disabled className="bg-muted" />
               </div>
             </div>
+
+            <div className="grid grid-cols-4 gap-3">
+              <div className="col-span-2">
+                <Label>cClassTrib (LC 214/2025)</Label>
+                <Select
+                  value={item.cClassTrib ?? ''}
+                  onValueChange={(codigo) => selecionarCclassTrib(index, codigo)}
+                  disabled={carregando || opcoes.length === 0}
+                >
+                  <SelectTrigger>
+                    <SelectValue
+                      placeholder={carregando ? 'Carregando...' : 'Selecione o codigo'}
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {item.cClassTrib && !opcoes.some((o) => o.cclasstrib === item.cClassTrib) && (
+                      <SelectItem value={item.cClassTrib}>
+                        {item.cClassTrib} (cadastro do produto)
+                      </SelectItem>
+                    )}
+                    {opcoes.map((opcao) => (
+                      <SelectItem key={opcao.cclasstrib} value={opcao.cclasstrib}>
+                        {opcao.cclasstrib} — {opcao.descricao}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>CST IBS/CBS</Label>
+                <Input value={item.cstIbsCbs ?? ''} disabled className="bg-muted" placeholder="—" />
+              </div>
+              <div>
+                <Label htmlFor={`cbs-ibs-${index}`}>CBS + IBS</Label>
+                <Input
+                  id={`cbs-ibs-${index}`}
+                  value={formatCurrency((item.vCBS ?? 0) + (item.vIBS ?? 0))}
+                  disabled
+                  className="bg-muted"
+                />
+              </div>
+            </div>
+
+            {item.cClassTrib && !opcoes.some((o) => o.cclasstrib === item.cClassTrib) && (
+              <p className="text-xs text-muted-foreground">
+                Enquadramento {item.cstIbsCbs}/{item.cClassTrib} vem do cadastro do produto e nao
+                tem referencia no catalogo da RFB: os valores de IBS/CBS ficam pendentes, sem
+                estimativa.
+              </p>
+            )}
           </div>
         ))}
 
-        <div className="flex justify-end">
+        {indisponivel && (
+          <p className="text-xs text-muted-foreground">
+            Catalogo oficial de cClassTrib indisponivel: o codigo fica bloqueado ate a carga da RFB
+            rodar.
+          </p>
+        )}
+
+        <div className="flex justify-end gap-8">
           <div className="text-right">
             <span className="text-sm text-muted-foreground">Total dos Produtos:</span>
             <p className="text-xl font-bold text-primary">{formatCurrency(totalProdutos)}</p>
           </div>
+          <div className="text-right">
+            <span className="text-sm text-muted-foreground">
+              CBS + IBS dos itens ({ANO_REFERENCIA}):
+            </span>
+            <p className="text-xl font-bold">{formatCurrency(totalTributos.totalGeral)}</p>
+            {totalTributos.totalGeral > 0 && (
+              <p className="text-xs text-muted-foreground">
+                IBS UF {formatCurrency(totalTributos.totalIBSUF)} · IBS Mun{' '}
+                {formatCurrency(totalTributos.totalIBSMun)} · CBS{' '}
+                {formatCurrency(totalTributos.totalCBS)}
+              </p>
+            )}
+            {itensSemReferencia > 0 && (
+              <p className="text-xs text-warning">
+                Parcial: {itensSemReferencia} {itensSemReferencia === 1 ? 'item sem' : 'itens sem'}{' '}
+                referencia no catalogo da RFB.
+              </p>
+            )}
+          </div>
         </div>
+
+        {avisosBase.length > 0 && (
+          <div className="space-y-1 text-xs text-muted-foreground">
+            {avisosBase.map((aviso) => (
+              <p key={aviso} className="flex gap-2">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-warning" />
+                {aviso}
+              </p>
+            ))}
+          </div>
+        )}
       </div>
 
       <Separator />
@@ -249,7 +543,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
         />
       </div>
 
-      <div className="flex gap-2 pt-4 sticky bottom-0 bg-background">
+      <div className="sticky -bottom-6 z-10 -mb-6 flex gap-2 bg-background/95 pb-6 pt-4 backdrop-blur-xl sm:-bottom-10 sm:-mb-10 sm:pb-10">
         <Button type="submit" className="flex-1 gap-2" disabled>
           <AlertTriangle className="h-4 w-4" /> Emissão indisponível
         </Button>

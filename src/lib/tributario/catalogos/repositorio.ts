@@ -6,10 +6,11 @@ import type { RegistroIssMunicipalBanco } from '../ipi-iss/overlay-iss';
 import type { NcmBanco } from './coerencia-ncm';
 
 import type { AliquotaInterestadualCatalogo, FaixaSimplesCatalogo, UfCatalogo } from './types';
+import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 
 /** Data de referência ISO (yyyy-mm-dd) usada nos filtros de vigência. */
 export function hojeIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return todayISOLocal();
 }
 
 /**
@@ -22,12 +23,12 @@ export function hojeIso(): string {
 export function normalizarReferencia(entrada?: string | Date | null): string {
   if (!entrada) return hojeIso();
   if (entrada instanceof Date) {
-    return Number.isNaN(entrada.getTime()) ? hojeIso() : entrada.toISOString().slice(0, 10);
+    return Number.isNaN(entrada.getTime()) ? hojeIso() : toISOLocal(entrada);
   }
   const texto = String(entrada).trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) return texto;
   const data = new Date(texto);
-  return Number.isNaN(data.getTime()) ? hojeIso() : data.toISOString().slice(0, 10);
+  return Number.isNaN(data.getTime()) ? hojeIso() : toISOLocal(data);
 }
 
 function aplicarVigencia<T extends { vigente_de: string; vigente_ate: string | null }>(

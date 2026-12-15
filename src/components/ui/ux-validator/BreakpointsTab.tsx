@@ -20,7 +20,7 @@ export function BreakpointsTab({
 }: Props) {
   return (
     <div className="space-y-8">
-      <div className="flex items-center gap-4 bg-card/5 p-2 rounded-xl border border-white/5 w-fit">
+      <div className="flex items-center gap-4 bg-card/5 p-2 rounded-xl border border-line w-fit">
         <DeviceToggle
           icon={Smartphone}
           label="Mobile (375px)"
@@ -65,7 +65,7 @@ export function BreakpointsTab({
           {validationSteps.map((step) => (
             <div
               key={step.id}
-              className="flex items-center justify-between p-4 bg-card/5 rounded-xl border border-white/5"
+              className="flex items-center justify-between p-4 bg-card/5 rounded-xl border border-line"
             >
               <div className="flex items-center gap-4">
                 <div className="h-8 w-8 rounded-full bg-zinc-800 flex items-center justify-center text-foreground/40 font-bold text-xs">

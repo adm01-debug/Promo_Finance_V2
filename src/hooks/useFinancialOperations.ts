@@ -1,6 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 // NOTE: movimentacoes are primarily created by triggers (transferências, pagamentos).
 // Direct inserts should only be used for manual adjustments by admins.
@@ -16,26 +18,13 @@ export interface Movimentacao {
   categoria_id?: string | null;
   conta_pagar_id?: string | null;
   conta_receber_id?: string | null;
+  transferencia_id?: string | null;
   origem?: string | null;
   observacoes?: string | null;
   conciliada?: boolean | null;
   deleted_at?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
-}
-
-export interface MovimentacaoInput {
-  empresa_id: string;
-  conta_bancaria_id: string;
-  tipo: 'entrada' | 'saida';
-  descricao: string;
-  valor: number;
-  data_movimentacao: string;
-  categoria_id?: string;
-  conta_pagar_id?: string;
-  conta_receber_id?: string;
-  origem?: string;
-  observacoes?: string;
 }
 
 // Antes: `.limit(500)` fixo — além de truncar silenciosamente resultados
@@ -73,7 +62,7 @@ export function useMovimentacoes(
           .is('deleted_at', null)
           .order('data_movimentacao', { ascending: false });
 
-        // TODO(2026-08-14): filtro por conta_bancaria_id removido — coluna não existe em movimentacoes (types.ts canônico)
+        if (contaBancariaId) query = query.eq('conta_bancaria_id', contaBancariaId);
         if (filters?.startDate) query = query.gte('data_movimentacao', filters.startDate);
         if (filters?.endDate) query = query.lte('data_movimentacao', filters.endDate);
 
@@ -95,61 +84,6 @@ export function useMovimentacoes(
   });
 }
 
-export function useCreateMovimentacao() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (input: MovimentacaoInput) => {
-      const { data, error } = await supabase
-        .from('movimentacoes')
-        // TODO(2026-08-14): campos de MovimentacaoInput fora do schema canônico não são enviados:
-        // conta_bancaria_id, categoria_id, conta_pagar_id, conta_receber_id, origem, observacoes
-        .insert({
-          empresa_id: input.empresa_id,
-          tipo: input.tipo,
-          descricao: input.descricao,
-          valor: input.valor,
-          data_movimentacao: input.data_movimentacao,
-        })
-        .select()
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['views'] });
-      queryClient.invalidateQueries({ queryKey: ['promo-finance', 'dashboard'] });
-      toast.success('Movimentação registrada!');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro ao registrar movimentação: ${error.message}`);
-    },
-  });
-}
-
-export function useDeleteMovimentacao() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('movimentacoes')
-        .update({ deleted_at: new Date().toISOString() })
-        .eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['views'] });
-      toast.success('Movimentação removida!');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro: ${error.message}`);
-    },
-  });
-}
-
 export interface TransferenciaInput {
   empresa_id: string;
   conta_bancaria_id: string;
@@ -161,18 +95,18 @@ export interface TransferenciaInput {
   observacoes?: string;
 }
 
-export function useTransferencias(empresaId?: string) {
+export function useTransferencias(empresaId?: string | null) {
   return useQuery({
     queryKey: ['transferencias', empresaId],
+    // E-051: sem empresa, nenhuma requisição (a RLS misturaria as empresas).
+    enabled: !!empresaId,
     queryFn: async () => {
-      let query = supabase
+      const { data, error } = await supabase
         .from('transferencias')
         .select('*')
-        .order('data_transferencia', { ascending: false });
-
-      if (empresaId) query = query.eq('empresa_id', empresaId);
-
-      const { data, error } = await query.limit(200);
+        .eq('empresa_id', exigirEmpresa(empresaId))
+        .order('data_transferencia', { ascending: false })
+        .limit(200);
       if (error) throw error;
       return (data ?? []) as Record<string, unknown>[];
     },
@@ -187,7 +121,7 @@ export function useCreateTransferencia() {
     mutationFn: async (input: TransferenciaInput) => {
       const { data, error } = await supabase
         .from('transferencias')
-        // TODO(2026-08-14): conta_bancaria_id→conta_origem_id (renomeada no schema canônico); observacoes removido
+        // TransferenciaInput.conta_bancaria_id é a conta de origem (coluna conta_origem_id).
         .insert({
           empresa_id: input.empresa_id,
           conta_origem_id: input.conta_bancaria_id,
@@ -196,6 +130,7 @@ export function useCreateTransferencia() {
           descricao: input.descricao,
           data_transferencia: input.data_transferencia,
           tipo: input.tipo,
+          observacoes: input.observacoes,
           status: 'realizado',
         })
         .select()
@@ -223,8 +158,7 @@ export function useCancelTransferencia() {
     mutationFn: async (id: string) => {
       const { error } = await supabase
         .from('transferencias')
-        // TODO(2026-08-14): cancelado_em removido — coluna não existe em transferencias (types.ts)
-        .update({ status: 'cancelado' })
+        .update({ status: 'cancelado', cancelado_em: new Date().toISOString() })
         .eq('id', id);
       if (error) throw error;
     },
@@ -251,7 +185,7 @@ export function useFormasPagamento(tipo?: 'entrada' | 'saida' | 'ambos') {
         .order('nome');
 
       if (tipo && tipo !== 'ambos') {
-        query = query.or(`tipo.eq.${tipo},tipo.eq.ambos`);
+        query = query.or(`tipo.eq.${valorPostgrest(tipo)},tipo.eq.ambos`);
       }
 
       const { data, error } = await query;

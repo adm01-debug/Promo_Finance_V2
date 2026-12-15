@@ -10,30 +10,69 @@
 #   SUPABASE_PROJECT_REF=<ref do projeto destino>
 #
 # Env opcionais:
-#   REQUIRED_SECRETS="LOVABLE_API_KEY,RESEND_API_KEY,..."   # aborta se faltar;
+#   REQUIRED_SECRETS="OPENROUTER_API_KEY,RESEND_API_KEY,..."   # aborta se faltar;
 #                                                           # ausente, cai nos
 #                                                           # `supabase_vault` required=true do env.manifest.json
 #   FUNCTIONS_DIR=supabase/functions                        # default
 #   STOP_ON_FAIL=1                                          # aborta no 1º deploy que falhar
+#   DEPLOY_LOG_DIR=/tmp                                     # default; pasta do log JSONL
+#   POST_DEPLOY_CHECK=0                                     # desliga a verificação pós-deploy (default ligada)
+#   EDGE_SMOKE=0                                            # desliga só o edge smoke (default ligado)
+#   EDGE_SMOKE_BASE_URL=https://<ref>.supabase.co/functions/v1  # base do smoke; sem ela o smoke é pulado
+#   HEALTH_CHECK_WAIT=1                                     # aguarda a janela do health check em vez de --no-wait
 #
-# Saída: /tmp/deploy-log-YYYYMMDD-HHMM.jsonl
+# Saída: /tmp/deploy-log-YYYYMMDD-HHMM-<pid>.jsonl
+#        /tmp/edge-smoke-<pid>.json (atestação do smoke, quando executado)
 
 set -euo pipefail
 
 DRY_RUN=0
 ONLY=""
+ONLY_SET=0
+POST_DEPLOY_CHECK="${POST_DEPLOY_CHECK:-1}"
+EDGE_SMOKE="${EDGE_SMOKE:-1}"
+HEALTH_CHECK_WAIT="${HEALTH_CHECK_WAIT:-0}"
 FUNCTIONS_DIR="${FUNCTIONS_DIR:-supabase/functions}"
 CONFIG_TOML="supabase/config.toml"
+EDGE_DEPLOY_DIR="$(cd "$(dirname "$0")" && pwd)/edge-deploy"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY_RUN=1; shift ;;
-    --only) ONLY="$2"; shift 2 ;;
+    --no-post-deploy-check) POST_DEPLOY_CHECK=0; shift ;;
+    --no-smoke) EDGE_SMOKE=0; shift ;;
+    --only)
+      [[ $# -ge 2 ]] || { echo "--only exige uma lista de functions (fn1,fn2)" >&2; exit 2; }
+      ONLY="$2"; ONLY_SET=1; shift 2 ;;
     -h|--help)
-      sed -n '2,20p' "$0"; exit 0 ;;
+      sed -n '2,26p' "$0"; exit 0 ;;
     *) echo "Argumento desconhecido: $1" >&2; exit 2 ;;
   esac
 done
+
+# `--only ""` (input vazio do workflow, variável não definida) não pode virar
+# deploy em lote de TODAS as functions: a lista é normalizada (trim, sem
+# vazios, sem repetição) e precisa sobrar ao menos um nome válido.
+declare -a ONLY_FNS=()
+if [[ $ONLY_SET -eq 1 ]]; then
+  IFS=',' read -ra _only_raw <<< "$ONLY"
+  for _fn in "${_only_raw[@]}"; do
+    _fn="${_fn#"${_fn%%[![:space:]]*}"}"
+    _fn="${_fn%"${_fn##*[![:space:]]}"}"
+    [[ -z "$_fn" ]] && continue
+    if [[ ! "$_fn" =~ ^[A-Za-z0-9_-]+$ ]]; then
+      echo "--only: nome de function inválido: '$_fn' (use letras, números, '-' e '_')" >&2
+      exit 2
+    fi
+    [[ " ${ONLY_FNS[*]} " == *" $_fn "* ]] && continue
+    ONLY_FNS+=("$_fn")
+  done
+  if [[ ${#ONLY_FNS[@]} -eq 0 ]]; then
+    echo "--only recebeu lista vazia — informe ao menos uma function (para o lote completo, omita --only)" >&2
+    exit 2
+  fi
+  ONLY="$(IFS=','; echo "${ONLY_FNS[*]}")"
+fi
 
 # --- Validações -------------------------------------------------------------
 : "${SUPABASE_ACCESS_TOKEN:?SUPABASE_ACCESS_TOKEN é obrigatório (token sbp_...)}"
@@ -44,9 +83,23 @@ command -v jq >/dev/null 2>&1 || { echo "jq não encontrado no PATH" >&2; exit 3
 
 [[ -d "$FUNCTIONS_DIR" ]] || { echo "Pasta $FUNCTIONS_DIR não existe" >&2; exit 4; }
 
+if [[ $ONLY_SET -eq 1 ]]; then
+  for _fn in "${ONLY_FNS[@]}"; do
+    [[ -f "$FUNCTIONS_DIR/$_fn/index.ts" ]] || { echo "--only: function '$_fn' não existe em $FUNCTIONS_DIR (sem index.ts)" >&2; exit 4; }
+  done
+fi
+
+DEPLOY_LOG_DIR="${DEPLOY_LOG_DIR:-/tmp}"
+[[ -d "$DEPLOY_LOG_DIR" ]] || { echo "Pasta de log $DEPLOY_LOG_DIR não existe" >&2; exit 4; }
 TS="$(date -u +%Y%m%d-%H%M)"
-LOG="/tmp/deploy-log-${TS}.jsonl"
-: > "$LOG"
+# PID no nome: duas execuções no mesmo minuto não sobrescrevem a evidência uma
+# da outra. noclobber cria com O_EXCL — não segue symlink pré-plantado em /tmp.
+LOG="${DEPLOY_LOG_DIR}/deploy-log-${TS}-$$.jsonl"
+( set -o noclobber; : > "$LOG" ) 2>/dev/null || { echo "Não foi possível criar o log $LOG (já existe ou sem permissão)" >&2; exit 4; }
+
+LIST_ERR=""
+DEPLOY_OUT=""
+trap 'rm -f "$LIST_ERR" "$DEPLOY_OUT"' EXIT
 
 log_event() {
   # $1=event, $2=fn, $3=status, $4=extra_json (opcional)
@@ -96,28 +149,35 @@ if [[ -n "${REQUIRED_SECRETS:-}" ]]; then
   fi
   rm -f "$LIST_ERR"
   MISSING=()
+  CHECKED=()
   IFS=',' read -ra WANTED <<< "$REQUIRED_SECRETS"
   for s in "${WANTED[@]}"; do
     s="$(echo "$s" | xargs)"  # trim
     [[ -z "$s" ]] && continue
-    if ! grep -qx "$s" <<< "$REMOTE_SECRETS"; then
+    CHECKED+=("$s")
+    # -F: o nome é literal — como regex, "A.B" casaria "A_B" e aprovaria o gate.
+    if ! grep -Fqx -- "$s" <<< "$REMOTE_SECRETS"; then
       MISSING+=("$s")
     fi
   done
+  if [[ ${#CHECKED[@]} -eq 0 ]]; then
+    echo "❌ REQUIRED_SECRETS não contém nenhum nome válido: '$REQUIRED_SECRETS'" >&2
+    exit 5
+  fi
   if [[ ${#MISSING[@]} -gt 0 ]]; then
     log_event "secrets_check" "-" "failed" "$(jq -cn --argjson m "$(printf '%s\n' "${MISSING[@]}" | jq -R . | jq -s .)" '{missing:$m}')"
     echo "❌ Secrets faltando no destino: ${MISSING[*]}" >&2
     echo "   Configure via RUNBOOK §6 antes de rodar novamente." >&2
     exit 5
   fi
-  log_event "secrets_check" "-" "ok" "$(jq -cn --argjson w "$(printf '%s\n' "${WANTED[@]}" | jq -R . | jq -s .)" '{checked:$w}')"
+  log_event "secrets_check" "-" "ok" "$(jq -cn --argjson w "$(printf '%s\n' "${CHECKED[@]}" | jq -R . | jq -s .)" '{checked:$w}')"
   echo "✅ Todos os secrets obrigatórios estão presentes."
 fi
 
 # --- Descoberta de functions ------------------------------------------------
 declare -a FNS=()
-if [[ -n "$ONLY" ]]; then
-  IFS=',' read -ra FNS <<< "$ONLY"
+if [[ $ONLY_SET -eq 1 ]]; then
+  FNS=("${ONLY_FNS[@]}")
 else
   while IFS= read -r -d '' dir; do
     name="$(basename "$dir")"
@@ -125,11 +185,18 @@ else
     [[ "$name" == .* ]] && continue
     [[ -f "$dir/index.ts" ]] || continue
     FNS+=("$name")
-  done < <(find "$FUNCTIONS_DIR" -mindepth 1 -maxdepth 1 -type d -print0)
+  # sort: ordem do find depende do filesystem; lote determinístico permite
+  # retomar um deploy interrompido a partir do ponto exato.
+  done < <(find "$FUNCTIONS_DIR" -mindepth 1 -maxdepth 1 -type d -print0 | LC_ALL=C sort -z)
 fi
 
 TOTAL=${#FNS[@]}
 echo "📦 ${TOTAL} function(s) alvo."
+if [[ $TOTAL -eq 0 ]]; then
+  echo "❌ Nenhuma function com index.ts em $FUNCTIONS_DIR — nada a implantar." >&2
+  log_event "discovery" "-" "failed" '{"reason":"no_functions"}'
+  exit 4
+fi
 
 # --- Helpers: validar cobertura do config.toml -----------------------------
 config_functions() {
@@ -147,9 +214,10 @@ verify_jwt_for() {
   local fn="$1"
   # Bloco: [functions.<fn>]   ... verify_jwt = true|false
   awk -v fn="$fn" '
-    $0 ~ "^\\[functions\\."fn"\\]" { inblock=1; next }
+    $0 == "[functions." fn "]" { inblock=1; next }
     /^\[/ { inblock=0 }
     inblock && /^[[:space:]]*verify_jwt[[:space:]]*=/ {
+      sub(/#.*/, "");
       gsub(/[[:space:]]|verify_jwt|=/, "");
       print; exit
     }
@@ -176,7 +244,8 @@ validate_config_coverage() {
     exit 6
   fi
 
-  if [[ -n "$unexpected" ]]; then
+  # Com --only, todo o resto do config.toml está "fora do lote" por definição.
+  if [[ -n "$unexpected" && $ONLY_SET -eq 0 ]]; then
     echo "⚠️ ${CONFIG_TOML} possui funções fora do lote alvo:" >&2
     printf '%s\n' "$unexpected" >&2
     log_event "config_coverage" "-" "warning" \
@@ -191,17 +260,21 @@ validate_config_coverage() {
 
 validate_config_coverage
 
+STOPPED=0
 stop_if_needed() {
   if [[ "${STOP_ON_FAIL:-0}" == "1" ]]; then
     echo "⛔ STOP_ON_FAIL=1 — lote interrompido." >&2
+    STOPPED=1
     return 0
   fi
   return 1
 }
 
 # --- Loop de deploy ---------------------------------------------------------
-OK=0; FAIL=0
+OK=0; FAIL=0; TENTADAS=0
+[[ $DRY_RUN -eq 1 ]] || DEPLOY_OUT="$(mktemp)"
 for fn in "${FNS[@]}"; do
+  TENTADAS=$((TENTADAS + 1))
   vjwt="$(verify_jwt_for "$fn")"
   DEPLOY_ARGS=()
   # Segurança fail-closed: toda função precisa declarar explicitamente a política
@@ -236,23 +309,123 @@ for fn in "${FNS[@]}"; do
   if supabase functions deploy "$fn" \
       --project-ref "$SUPABASE_PROJECT_REF" \
       "${DEPLOY_ARGS[@]}" \
-      >/tmp/deploy-out-$$.log 2>&1; then
+      >"$DEPLOY_OUT" 2>&1; then
     OK=$((OK+1))
     log_event "deploy" "$fn" "ok" "$(jq -cn --arg f "$FLAG" '{flag:$f}')"
   else
     FAIL=$((FAIL+1))
-    ERR="$(tail -c 1000 /tmp/deploy-out-$$.log | jq -Rs .)"
+    # O log vira artifact do workflow (não é mascarado como o console): o
+    # token nunca pode ir junto com a saída da CLI.
+    ERR_TXT="$(tail -c 1000 "$DEPLOY_OUT")"
+    ERR="$(printf '%s' "${ERR_TXT//"$SUPABASE_ACCESS_TOKEN"/***}" | jq -Rs .)"
     log_event "deploy" "$fn" "failed" "$(jq -cn --argjson e "$ERR" --arg f "$FLAG" '{flag:$f, error:$e}')"
     echo "   ❌ falhou — ver $LOG" >&2
     # Falha no meio do lote deixa prod com versões mistas; parar aqui mantém
     # o estrago mínimo e o log diz onde retomar com --only fn1,fn2,...
-    if stop_if_needed; then
-      rm -f /tmp/deploy-out-$$.log
-      break
+    stop_if_needed && break
+  fi
+done
+
+if [[ $STOPPED -eq 1 ]]; then
+  PENDENTES=("${FNS[@]:$TENTADAS}")
+  if [[ ${#PENDENTES[@]} -gt 0 ]]; then
+    PEND_CSV="$(IFS=','; echo "${PENDENTES[*]}")"
+    echo "   Não tentadas (${#PENDENTES[@]}): retome com --only $PEND_CSV" >&2
+    log_event "stopped" "-" "pending" "$(jq -cn --arg p "$PEND_CSV" '{pending:($p | split(","))}')"
+  fi
+fi
+
+# --- Verificação pós-deploy -------------------------------------------------
+# Aditiva: nenhuma etapa derruba o deploy. Cada falha vira aviso e fica
+# registrada no log JSONL; o código de saída continua sendo só `[[ $FAIL -eq 0 ]]`.
+# Sem este bloco os scripts de scripts/edge-deploy/ ficam órfãos e nenhum deploy
+# de edge function é conferido depois de subir.
+if [[ $DRY_RUN -eq 0 && $POST_DEPLOY_CHECK -eq 1 && $FAIL -eq 0 ]]; then
+  echo ""
+  echo "==================== PÓS-DEPLOY ===================="
+  smokecheck=0; hcheck=0; vcheck=0
+
+  # 1. Edge smoke: OPTIONS/POST anônimo contra o gateway — disponibilidade e
+  #    CORS reais, sem credencial extra. Sem EDGE_SMOKE_BASE_URL, é pulado.
+  if [[ $EDGE_SMOKE -eq 1 && -n "${EDGE_SMOKE_BASE_URL:-}" ]] && command -v node >/dev/null 2>&1; then
+    SMOKE_LIST="/tmp/functions-list-$$.json"
+    jq -n --argjson fns "$(for fn in "${FNS[@]}"; do
+      vj="$(verify_jwt_for "$fn")"
+      if [[ "$vj" != "true" && "$vj" != "false" ]]; then
+        echo "{\"name\":\"$fn\",\"verify_jwt\":true}"   # conservador, igual ao loop de deploy
+      else
+        echo "{\"name\":\"$fn\",\"verify_jwt\":$vj}"
+      fi
+    done | jq -s .)" '{functions: ($fns)}' > "$SMOKE_LIST"
+    if node "$EDGE_DEPLOY_DIR/smoke-functions.mjs" \
+        --base-url "$EDGE_SMOKE_BASE_URL" \
+        --config-toml "$CONFIG_TOML" \
+        --functions-list "$SMOKE_LIST" \
+        --git-sha "${GITHUB_SHA:-local}" \
+        --run-id "${GITHUB_RUN_ID:-0}" \
+        --output "/tmp/edge-smoke-$$.json" \
+        --retries 2 2>&1 | sed 's/^/   [smoke] /'; then
+      smokecheck=1
+    else
+      echo "   ⚠️  edge smoke com falhas — ver /tmp/edge-smoke-$$.json" >&2
+    fi
+    rm -f "$SMOKE_LIST"
+  fi
+
+  # 2. Health check (Management API): degrada sozinho se a observabilidade
+  #    estiver indisponível.
+  if command -v node >/dev/null 2>&1; then
+    HEALTH_ARGS=(--project-ref "$SUPABASE_PROJECT_REF" --no-wait)
+    [[ $HEALTH_CHECK_WAIT -eq 1 ]] && HEALTH_ARGS=(--project-ref "$SUPABASE_PROJECT_REF")
+    if node "$EDGE_DEPLOY_DIR/health-check.mjs" "${HEALTH_ARGS[@]}" 2>&1 | sed 's/^/   [health] /'; then
+      hcheck=1
+    else
+      echo "   ⚠️  health-check com falhas — ver resumo" >&2
     fi
   fi
-  rm -f /tmp/deploy-out-$$.log
-done
+
+  # 3. Verify-remote: `supabase functions list` (READ-ONLY) contra a lista alvo —
+  #    pega a function que o deploy reportou OK mas não existe no destino.
+  if command -v node >/dev/null 2>&1; then
+    REMOTE_LIST="/tmp/remote-functions-$$.json"
+    if supabase functions list --project-ref "$SUPABASE_PROJECT_REF" --output json > "$REMOTE_LIST" 2>/dev/null; then
+      EXPECTED="/tmp/expected-functions-$$.json"
+      printf '%s\n' "${FNS[@]}" | jq -R . | jq -s '{functions: map({name: .})}' > "$EXPECTED"
+      OUTPUT="/tmp/verify-remote-$$.json"
+      if node "$EDGE_DEPLOY_DIR/verify-remote.mjs" \
+          --expected "$EXPECTED" \
+          --remote "$REMOTE_LIST" \
+          --git-sha "${GITHUB_SHA:-local}" \
+          --run-id "${GITHUB_RUN_ID:-0}" \
+          --output "$OUTPUT" 2>&1 | sed 's/^/   [remote] /'; then
+        vcheck=1
+      else
+        echo "   ⚠️  verify-remote reportou funções ausentes do remoto — ver $OUTPUT" >&2
+      fi
+      rm -f "$EXPECTED" "$OUTPUT"
+    else
+      echo "   ⚠️  'supabase functions list' falhou — verify-remote ignorado" >&2
+    fi
+    rm -f "$REMOTE_LIST"
+  fi
+
+  echo "   Pós-deploy: smoke=$smokecheck health=$hcheck remote=$vcheck"
+  log_event "post_deploy_check" "-" "done" \
+    "$(jq -cn --argjson s "$smokecheck" --argjson h "$hcheck" --argjson r "$vcheck" \
+      '{smoke:$s, health:$h, remote:$r}')"
+fi
+
+# --- Redação final do log ---------------------------------------------------
+# O JSONL é o que vai para o artifact do workflow, e log_event grava o tail do
+# stdout da CLI em caso de falha. Redigir fecha a porta para o token no artifact.
+if [[ -f "$LOG" ]] && command -v node >/dev/null 2>&1; then
+  if REDIGIR_LOG_BASE="$(dirname "$LOG")" node "$EDGE_DEPLOY_DIR/redigir-log.mjs" "$LOG" \
+      --segredo-env=SUPABASE_ACCESS_TOKEN >/dev/null 2>&1; then
+    echo "🔒 Log de deploy redigido (sem credenciais no artifact)."
+  else
+    echo "   ⚠️  Redação do log não aplicada — confira o artifact." >&2
+  fi
+fi
 
 # --- Resumo -----------------------------------------------------------------
 echo ""

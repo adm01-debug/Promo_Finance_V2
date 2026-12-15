@@ -1,9 +1,10 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   createErrorResponse,
   validatePayload,
   WhatsappIaProativoSchema,
+  parseJsonBody,
 } from '../_shared/validation.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
@@ -11,6 +12,9 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+import { buildZappConversaUrl, normalizarTelefoneZapp } from '../_shared/zapp-link.ts';
 const log = createLogger('whatsapp-ia-proativo');
 
 interface AlertaProativo {
@@ -219,10 +223,12 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
     if (!guard.ok) return guard.resposta;
 
     try {
-      const rawBody = normalizarPayloadLegado(await req.json());
+      const __json = await parseJsonBody(req, 'whatsapp-ia-proativo');
+      if (!__json.success) return __json.response;
+      const rawBody = normalizarPayloadLegado(__json.data);
       const validation = validatePayload(WhatsappIaProativoSchema, rawBody, 'whatsapp-ia-proativo');
       if (!validation.success) {
-        return createErrorResponse(validation.error, 400, validation.details, req);
+        return validation.response;
       }
       const { action } = validation.data;
       const data = validation.data.data ?? {};
@@ -231,7 +237,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
       const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-      const lovableApiKey = Deno.env.get('LOVABLE_API_KEY');
+      const openrouterApiKey = Deno.env.get('OPENROUTER_API_KEY');
 
       const supabase = dependencies.criarClient(supabaseUrl, supabaseKey);
 
@@ -404,22 +410,22 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         });
 
         // Usar IA para gerar mensagens personalizadas
-        if (lovableApiKey && alertas.length > 0) {
+        if (openrouterApiKey && alertas.length > 0) {
           for (const alerta of alertas.slice(0, 10)) {
             // Limitar a 10 por vez
             try {
               const prompt = gerarPromptMensagem(alerta);
 
-              const aiResponse = await dependencies.buscar(
-                'https://ai.gateway.lovable.dev/v1/chat/completions',
+              const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
+                'https://openrouter.ai/api/v1/chat/completions',
                 {
                   method: 'POST',
                   headers: {
-                    Authorization: `Bearer ${lovableApiKey}`,
+                    Authorization: `Bearer ${openrouterApiKey}`,
                     'Content-Type': 'application/json',
                   },
                   body: JSON.stringify({
-                    model: 'google/gemini-2.5-flash',
+                    model: 'google/gemini-3-flash-preview',
                     messages: [
                       {
                         role: 'system',
@@ -438,7 +444,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
               );
 
               if (aiResponse.ok) {
-                const aiData = await aiResponse.json();
+                const aiData = JSON.parse(aiResponseText);
                 alerta.mensagem = aiData.choices[0].message.content.trim();
               }
             } catch (e: unknown) {
@@ -480,21 +486,26 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           typeof mensagem !== 'string' ||
           mensagem.trim().length === 0
         ) {
-          return new Response(
-            JSON.stringify({
-              success: false,
-              error: 'telefone e mensagem são obrigatórios',
-            }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
+          const vazio = (v: unknown) => typeof v !== 'string' || v.trim().length === 0;
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'telefone e mensagem são obrigatórios',
+            (['telefone', 'mensagem'] as const)
+              .filter((campo) => vazio(data[campo]))
+              .map((campo) => ({ path: `data.${campo}`, message: 'obrigatório', code: 'required' }))
           );
         }
         const numeroFormatado = formatarTelefone(telefone);
-        const whatsappLink = `https://wa.me/${numeroFormatado}?text=${encodeURIComponent(
-          mensagem
-        )}`;
+        const whatsappLink = buildZappConversaUrl(telefone, { texto: mensagem });
+        if (!whatsappLink) {
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'telefone inválido: informe DDD + número do WhatsApp',
+            [{ path: 'data.telefone', message: 'telefone brasileiro incompleto', code: 'invalid' }]
+          );
+        }
         return new Response(
           JSON.stringify({
             success: true,
@@ -670,9 +681,25 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         // Formatar número
         const numeroFormatado = formatarTelefone(telefone);
 
-        // Gerar link do WhatsApp
-        const mensagemEncoded = encodeURIComponent(mensagem);
-        const whatsappLink = `https://wa.me/${numeroFormatado}?text=${mensagemEncoded}`;
+        // Gerar link do Zapp: a mensagem sai pelo número da empresa e fica
+        // registrada, em vez de abrir o WhatsApp pessoal de quem clicou.
+        const whatsappLink = buildZappConversaUrl(telefone, {
+          texto: mensagem,
+          ref: typeof contaReceberId === 'string' ? contaReceberId : null,
+        });
+
+        // Telefone que não vira link fecha antes do histórico: gravar a linha e
+        // responder `success: true` com `whatsapp_link: null` deixava registrada
+        // uma cobrança que ninguém conseguiu enviar (CORRIGIR do coordenador na
+        // #1085). Mesmo desfecho do `action: 'test'`.
+        if (!whatsappLink) {
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'telefone inválido: informe DDD + número do WhatsApp',
+            [{ path: 'data.telefone', message: 'telefone brasileiro incompleto', code: 'invalid' }]
+          );
+        }
 
         // O schema canônico não possui conta_receber_id nem telefone como
         // colunas. Mantemos essas referências em metadata, preservando campos
@@ -738,29 +765,21 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           );
         }
 
-        if (!lovableApiKey) {
-          return new Response(
-            JSON.stringify({
-              success: false,
-              error: 'API Key não configurada',
-            }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
-          );
+        if (!openrouterApiKey) {
+          // Segredo ausente é falha do servidor (503), não do cliente (E-158).
+          return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
         }
 
-        const aiResponse = await dependencies.buscar(
-          'https://ai.gateway.lovable.dev/v1/chat/completions',
+        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
+          'https://openrouter.ai/api/v1/chat/completions',
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${lovableApiKey}`,
+              Authorization: `Bearer ${openrouterApiKey}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
+              model: 'google/gemini-3-flash-preview',
               messages: [
                 {
                   role: 'system',
@@ -792,7 +811,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           throw new Error('Erro ao gerar resposta');
         }
 
-        const aiData = await aiResponse.json();
+        const aiData = JSON.parse(aiResponseText);
         const resposta = aiData.choices[0].message.content.trim();
 
         return new Response(
@@ -806,24 +825,13 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         );
       }
 
-      return new Response(JSON.stringify({ error: 'Ação não reconhecida' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'VALIDATION_ERROR', 'Ação não reconhecida');
     } catch (error) {
       log.error('[whatsapp-ia-proativo] Erro:', {
         error_message: mensagemErro(error),
         context: contextoErro(error),
       });
-      return new Response(
-        JSON.stringify({
-          error: error instanceof Error ? error.message : 'Erro interno',
-        }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
-      );
+      return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro interno');
     }
   };
 }
@@ -903,15 +911,8 @@ function gerarMensagemFallback(alerta: AlertaProativo): string {
 }
 
 function formatarTelefone(telefone: string): string {
-  // Remover caracteres não numéricos
-  const numeros = telefone.replace(/\D/g, '');
-
-  // Adicionar código do país se necessário
-  if (numeros.length === 11) {
-    return `55${numeros}`;
-  } else if (numeros.length === 10) {
-    return `559${numeros}`;
-  }
-
-  return numeros;
+  // `55` + DDD + número, a mesma chave que o Zapp usa no link. Cadastro
+  // incompleto sai como veio em dígitos: inventar DDD mandaria a mensagem para
+  // outra pessoa (o `559` + número de antes nem é um prefixo válido).
+  return normalizarTelefoneZapp(telefone) ?? telefone.replace(/\D/g, '');
 }

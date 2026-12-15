@@ -16,7 +16,10 @@ import {
   Bar,
 } from 'recharts';
 import { TrendingUp, PieChart as PieIcon, BarChart3, Activity } from 'lucide-react';
-import { useMetricasAprendizadoIA } from '@/hooks/useMetricasAprendizadoIA';
+import {
+  useMetricasAprendizadoIA,
+  type DistribuicaoConfianca,
+} from '@/hooks/useMetricasAprendizadoIA';
 import { useMemo } from 'react';
 
 const CONFIANCA_COLORS = {
@@ -84,7 +87,7 @@ export function AprendizadoMetricasTab() {
                     border: '1px solid hsl(var(--border))',
                     borderRadius: 8,
                   }}
-                  formatter={(v: number) => `${v}%`}
+                  formatter={(v) => `${v}%`}
                 />
                 <Line
                   type="monotone"
@@ -121,7 +124,10 @@ export function AprendizadoMetricasTab() {
                   nameKey="confianca"
                   innerRadius={50}
                   outerRadius={85}
-                  label={(e) => `${e.confianca}: ${e.total}`}
+                  label={(e) => {
+                    const { confianca, total } = e.payload as DistribuicaoConfianca;
+                    return `${confianca}: ${total}`;
+                  }}
                 >
                   {data.distribuicaoConfianca.map((entry) => (
                     <Cell key={entry.confianca} fill={CONFIANCA_COLORS[entry.confianca]} />

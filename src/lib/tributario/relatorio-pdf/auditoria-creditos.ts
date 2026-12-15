@@ -1,7 +1,7 @@
 // Relatório de auditoria de créditos sugeridos.
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { fmt } from './shared';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface CreditoAuditoriaItem {
   ncm: string;
@@ -12,10 +12,11 @@ export interface CreditoAuditoriaItem {
   metodologia_aplicada: string;
 }
 
-export function baixarRelatorioAuditoriaCreditos(
+export async function baixarRelatorioAuditoriaCreditos(
   empresaNome: string,
   creditos: CreditoAuditoriaItem[]
 ) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
 
@@ -46,5 +47,5 @@ export function baixarRelatorioAuditoriaCreditos(
     styles: { fontSize: 8 },
   });
 
-  doc.save(`auditoria-creditos-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`auditoria-creditos-${todayISOLocal()}.pdf`);
 }

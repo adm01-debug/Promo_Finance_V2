@@ -10,18 +10,18 @@ import { QuickCreateButton } from './sidebar/QuickCreateButton';
 import { MobileBottomNav } from './sidebar/MobileBottomNav';
 
 interface ResponsiveSidebarProps {
-  onCollapseChange?: (collapsed: boolean) => void;
+  /** Controlado pelo MainLayout, que persiste o valor (N-007). */
+  collapsed: boolean;
+  onCollapseChange: (collapsed: boolean) => void;
 }
 
 export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>(
-  function ResponsiveSidebar({ onCollapseChange }, ref) {
-    const [collapsed, setCollapsed] = useState(false);
+  function ResponsiveSidebar({ collapsed, onCollapseChange }, ref) {
     const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
     const isMobile = useIsMobile();
 
     const handleCollapse = (value: boolean) => {
-      setCollapsed(value);
-      onCollapseChange?.(value);
+      onCollapseChange(value);
     };
 
     if (isMobile) {
@@ -89,24 +89,26 @@ export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>
 
         <button
           onClick={() => handleCollapse(!collapsed)}
+          aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+          aria-expanded={!collapsed}
           className="absolute -right-3 top-16 h-6 w-6 rounded-full bg-sidebar border border-sidebar-border flex items-center justify-center shadow-sm hover:bg-accent transition-all z-50"
         >
           {collapsed ? (
-            <ChevronRight className="h-3 w-3 text-muted-foreground" />
+            <ChevronRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
           ) : (
-            <ChevronLeft className="h-3 w-3 text-muted-foreground" />
+            <ChevronLeft className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
           )}
         </button>
 
         {!collapsed && (
-          <div className="p-4 border-t border-sidebar-border">
+          <footer className="p-4 border-t border-sidebar-border">
             <div className="p-3 rounded bg-muted border border-sidebar-border group/support cursor-pointer hover:bg-accent transition-colors">
               <p className="text-caption text-primary mb-0.5">Suporte</p>
               <p className="text-[11px] text-muted-foreground font-medium group-hover:text-foreground transition-colors">
                 Falar com especialista
               </p>
             </div>
-          </div>
+          </footer>
         )}
       </motion.aside>
     );

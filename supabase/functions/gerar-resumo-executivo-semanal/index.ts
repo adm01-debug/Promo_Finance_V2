@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirAdminOuVinculo, exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
@@ -7,6 +7,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('gerar-resumo-executivo-semanal');
 
 const ResumoSemanalBodySchema = z.object({
@@ -22,26 +24,6 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-// Lê o corpo dentro do mesmo try/finally do fetch — limpar o timer logo
-// após fetch() resolver (que só espera os headers) deixava a leitura do
-// corpo sem proteção do AbortController caso a resposta travasse a meio
-// do stream (achado do coderabbitai).
-async function fetchComTimeout(
-  url: string,
-  init: RequestInit,
-  timeoutMs = 20000
-): Promise<{ response: Response; text: string }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, { ...init, signal: controller.signal });
-    const text = await response.text();
-    return { response, text };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 interface KPIs {
   receita_total: number;
   despesa_total: number;
@@ -55,7 +37,7 @@ interface KPIs {
 
 async function gerarResumoEmpresa(
   supabase: any,
-  LOVABLE_API_KEY: string,
+  OPENROUTER_API_KEY: string,
   empresaId: string,
   semanaInicio: string,
   semanaFim: string
@@ -141,10 +123,13 @@ Dados da semana ${semanaInicio} a ${semanaFim}:
 Tom: executivo, direto, em português brasileiro. Máximo 600 palavras.`;
 
   const { response: aiResp, text: aiText } = await fetchComTimeout(
-    'https://ai.gateway.lovable.dev/v1/chat/completions',
+    'https://openrouter.ai/api/v1/chat/completions',
     {
       method: 'POST',
-      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
         model: 'openai/gpt-5-mini',
         messages: [
@@ -181,15 +166,29 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
         const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
         );
 
+        // STEP 36: só a chamada de usuário é limitada; o cron semanal roda 1x.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(supabase, {
+            endpoint: 'gerar-resumo-executivo-semanal',
+            ip,
+            limit: 10,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
+
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(ResumoSemanalBodySchema, rawBody);
+        const validation = await validateContract(ResumoSemanalBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
         const empresaIdFilter: string | undefined = validation.data.empresa_id;
 
@@ -211,7 +210,12 @@ serve(
         const sIni = semanaInicio.toISOString().split('T')[0];
         const sFim = semanaFim.toISOString().split('T')[0];
 
-        let q = supabase.from('empresas').select('id, razao_social').eq('ativa', true);
+        let q = supabase
+          .from('empresas')
+          .select('id, razao_social')
+          // a coluna é `ativo`; com 'ativa' a consulta falhava e nenhuma empresa
+          // era selecionada, então esta rotina não produzia nada
+          .eq('ativo', true);
         if (empresaIdFilter) q = q.eq('id', empresaIdFilter);
         const { data: empresas, error: errE } = await q;
         if (errE) throw errE;
@@ -222,7 +226,7 @@ serve(
           try {
             const { kpis, resumoMd } = await gerarResumoEmpresa(
               supabase,
-              LOVABLE_API_KEY,
+              OPENROUTER_API_KEY,
               emp.id,
               sIni,
               sFim
@@ -252,7 +256,7 @@ serve(
                     'Content-Type': 'application/json',
                   },
                   body: JSON.stringify({
-                    from: 'Resumo Executivo <onboarding@resend.dev>',
+                    from: Deno.env.get('RESEND_FROM') ?? 'Resumo Executivo <onboarding@resend.dev>',
                     to: dest,
                     subject: `📊 Resumo semanal — ${emp.razao_social} (${sIni} a ${sFim})`,
                     html: `<div style="font-family:system-ui,sans-serif;max-width:680px;margin:auto"><h1>Resumo Executivo Semanal</h1><p><strong>${escapeHtml(emp.razao_social)}</strong> · ${sIni} a ${sFim}</p><pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(resumoMd)}</pre></div>`,
@@ -303,10 +307,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'erro' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'erro');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

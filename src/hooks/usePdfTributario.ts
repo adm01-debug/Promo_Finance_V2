@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 interface GerarPdfParams {
   empresaId: string;
@@ -55,8 +56,10 @@ interface EnviarBitrixParams {
 
 interface BitrixResponse {
   success: boolean;
-  dealId: string;
-  dealUrl: string;
+  dealId: string | null;
+  dealUrl: string | null;
+  /** `zapp` = recado entregue ao time; `bitrix24` = só o registro no CRM saiu. */
+  canal: 'zapp' | 'bitrix24';
 }
 
 export function useEnviarBitrix24Tributario() {
@@ -67,18 +70,21 @@ export function useEnviarBitrix24Tributario() {
       });
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
-        throw new Error('Falha ao enviar para Bitrix24');
+        throw new Error('Falha ao enviar a análise');
       return data as BitrixResponse;
     },
     onSuccess: (data) => {
-      toast.success('Enviado ao CRM Bitrix24', {
-        description: `Deal #${data.dealId}`,
-        action: {
-          label: 'Abrir no CRM',
-          onClick: () => window.open(data.dealUrl, '_blank'),
-        },
+      if (data.canal === 'zapp') {
+        toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)');
+        return;
+      }
+      toast.success('Análise registrada no CRM', {
+        description: data.dealId ? `Deal #${data.dealId}` : undefined,
+        action: data.dealUrl
+          ? { label: 'Abrir no CRM', onClick: () => openExternal(data.dealUrl!) }
+          : undefined,
       });
     },
-    onError: (e) => toast.error(`Erro Bitrix24: ${e.message}`),
+    onError: (e) => toast.error(`Erro ao enviar a análise: ${e.message}`),
   });
 }

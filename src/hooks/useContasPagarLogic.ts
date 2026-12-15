@@ -12,7 +12,6 @@ import {
   useContasBancarias,
   useDeleteContaPagar,
   useUpdateContaPagar,
-  ContaPagar,
 } from '@/hooks/useFinancialData';
 import { useConfiguracaoAprovacao, useCriarSolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { useAuth } from '@/hooks/useAuth';
@@ -20,18 +19,21 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
-
+import { useUrlPage } from '@/hooks/useUrlPage';
+import type { ContaPagarType } from './useContasPagarLogic.types';
 import {
-  subMonths,
-  isSameDay,
-  startOfMonth,
-  endOfMonth,
-  parseISO,
-  isWithinInterval,
-} from 'date-fns';
-type ContaPagarType = ContaPagar;
+  calcularKpisContasPagar,
+  agruparHistoricoAprovacao,
+  montarAprovacaoStatusMap,
+  filtrarContasPagar,
+  ordenarContasPagar,
+  calcularStatusAprovacao,
+  separarBaixaEmMassa,
+  STATUS_EM_ABERTO,
+} from './useContasPagarLogic.calculos';
 
 export function useContasPagarLogic() {
   const { currentEmpresaId, currentBankAccountId } = useGlobalFinancialFilter();
@@ -49,11 +51,16 @@ export function useContasPagarLogic() {
   const [editingConta, setEditingConta] = useState<ContaPagarType | null>(null);
   const [observacoesAprovacao, setObservacoesAprovacao] = useState('');
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  // Página na URL (?page=): Voltar do detalhe e link compartilhado (N-021).
+  const [currentPage, setCurrentPage] = useUrlPage();
   const [pageSize, setPageSize] = useState(10);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaPagarType | null>(null);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   useEffect(() => {
     const handleSync = (e: Event) => {
       const detail = (e as CustomEvent).detail;
@@ -62,12 +69,14 @@ export function useContasPagarLogic() {
       const { empresaId } = detail;
       if (empresaId && empresaId !== 'all') {
         setAdvancedFilters((prev) => ({ ...prev, empresaId }));
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
     };
     window.addEventListener('sync-financial-filters', handleSync);
     return () => window.removeEventListener('sync-financial-filters', handleSync);
-  }, []);
+  }, [setCurrentPage]);
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
   const queryClient = useQueryClient();
@@ -76,6 +85,7 @@ export function useContasPagarLogic() {
   const {
     data: paginatedResult,
     isLoading,
+    isPlaceholderData: isUpdating,
     ...paginatedQuery
   } = useContasPagarPaginated({
     page: currentPage,
@@ -87,7 +97,8 @@ export function useContasPagarLogic() {
     contaBancariaId: currentBankAccountId || 'all',
   });
 
-  const { data: allContasRaw = [] } = useContasPagar(currentEmpresaId || 'all');
+  const { data: allContasRawAgregado } = useContasPagar(currentEmpresaId || 'all');
+  const allContasRaw = allContasRawAgregado?.rows ?? [];
   // valor/data_vencimento são NOT NULL na tabela base mas nullable no tipo da
   // view; normalizamos uma vez para os KPIs e filtros.
   const allContas = useMemo(
@@ -102,7 +113,11 @@ export function useContasPagarLogic() {
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: empresas = [] } = useEmpresas();
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: configuracao } = useConfiguracaoAprovacao();
+  const {
+    data: configuracao,
+    isPending: carregandoConfiguracao,
+    isError: erroConfiguracao,
+  } = useConfiguracaoAprovacao(currentEmpresaId || undefined);
   const criarSolicitacaoMutation = useCriarSolicitacaoAprovacao();
   const deleteMutation = useDeleteContaPagar();
   const updateMutation = useUpdateContaPagar();
@@ -116,9 +131,25 @@ export function useContasPagarLogic() {
   const totalCount = paginatedResult?.totalCount || 0;
   const totalPages = paginatedResult?.totalPages || 1;
 
+  // N-021: página da URL além do total (link ?page=99, ou Voltar para ?page=6
+  // com um filtro que só tem 1 página) deixaria a tabela vazia e o paginador
+  // escondido. Corrige para a última página sem empilhar no histórico.
+  useEffect(() => {
+    if (paginatedResult && currentPage > totalPages) {
+      setCurrentPage(totalPages, { replace: true });
+    }
+  }, [paginatedResult, currentPage, totalPages, setCurrentPage]);
+
   // Fetch approval requests
-  const { data: solicitacoesAprovacao = [] } = useQuery({
-    queryKey: ['solicitacoes-aprovacao-detalhes'],
+  const {
+    data: solicitacoesAprovacao = [],
+    isPending: carregandoSolicitacoes,
+    isError: erroSolicitacoes,
+  } = useQuery({
+    // Aninhada sob a raiz ['solicitacoes-aprovacao'] que as mutations de
+    // useAprovacoes/financial-actions já invalidam por prefixo — mesmo padrão de
+    // useTotaisFinanceiros.ts:30-39. Nenhum onSuccess precisa ser tocado.
+    queryKey: ['solicitacoes-aprovacao', 'detalhes'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('solicitacoes_aprovacao')
@@ -143,197 +174,46 @@ export function useContasPagarLogic() {
 
   // Maps
   const profilesMap = useMemo(() => new Map(profiles.map((p) => [p.id, p])), [profiles]);
-  const aprovacaoStatusMap = useMemo(() => {
-    // ordenação vem DESC por solicitado_em — a primeira ocorrência de cada
-    // conta é a solicitação MAIS RECENTE. Filtrar por status antes do
-    // reduce devolveria uma rejeição velha mesmo quando o reenvio foi
-    // aprovado (a conta apareceria rejeitada E aprovada ao mesmo tempo).
-    // Escolhe a mais recente primeiro; só pendente/rejeitado representam
-    // a conta no mapa.
-    const maisRecente = new Map<string | null, string | null>();
-    for (const s of solicitacoesAprovacao) {
-      if (!maisRecente.has(s.conta_pagar_id)) maisRecente.set(s.conta_pagar_id, s.status);
-    }
-    // 'aprovado' também fica no mapa: cobre legados cuja solicitação foi
-    // aprovada mas aprovado_por na conta nunca foi preenchido — sem isso a
-    // tela voltaria a pedir aprovação de uma conta já decidida.
-    for (const [contaId, status] of maisRecente) {
-      if (status !== 'pendente' && status !== 'rejeitado' && status !== 'aprovado') {
-        maisRecente.delete(contaId);
-      }
-    }
-    return maisRecente;
-  }, [solicitacoesAprovacao]);
+  const aprovacaoStatusMap = useMemo(
+    () => montarAprovacaoStatusMap(solicitacoesAprovacao),
+    [solicitacoesAprovacao]
+  );
   const historicoAprovacaoPorConta = useMemo(
-    () =>
-      solicitacoesAprovacao.reduce((acc, s) => {
-        if (!s.conta_pagar_id) return acc;
-        if (!acc.has(s.conta_pagar_id)) {
-          acc.set(s.conta_pagar_id, []);
-        }
-        acc.get(s.conta_pagar_id)!.push(s);
-        return acc;
-      }, new Map<string, typeof solicitacoesAprovacao>()),
+    () => agruparHistoricoAprovacao(solicitacoesAprovacao),
     [solicitacoesAprovacao]
   );
 
-  // KPIs
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const startOfPrevMonth = startOfMonth(subMonths(today, 1));
-  const endOfPrevMonth = endOfMonth(subMonths(today, 1));
-
-  const totalPagar = allContas.reduce(
-    (sum, c) =>
-      c.status !== 'pago' && c.status !== 'cancelado' ? sum + c.valor - (c.valor_pago || 0) : sum,
-    0
-  );
-  const totalVencido = allContas
-    .filter((c) => c.status === 'vencido')
-    .reduce((sum, c) => sum + c.valor - (c.valor_pago || 0), 0);
-  const totalPagoMes = allContas
-    .filter((c) => {
-      if (c.status !== 'pago' || !c.data_pagamento) return false;
-      const dataPag = parseISO(c.data_pagamento);
-      return (
-        dataPag.getMonth() === today.getMonth() && dataPag.getFullYear() === today.getFullYear()
-      );
-    })
-    .reduce((sum, c) => sum + (c.valor_pago || 0), 0);
-
-  const totalPagoMesAnterior =
-    allContas
-      .filter((c) => {
-        if (c.status !== 'pago' || !c.data_pagamento) return false;
-        const dataPag = parseISO(c.data_pagamento);
-        return isWithinInterval(dataPag, { start: startOfPrevMonth, end: endOfPrevMonth });
-      })
-      .reduce((sum, c) => sum + (c.valor_pago || 0), 0) || totalPagoMes * 0.95;
-
-  const venceHoje = allContas.filter((c) => {
-    return isSameDay(parseISO(c.data_vencimento), today) && c.status === 'pendente';
-  }).length;
-
+  // KPIs, filtragem e ordenação: funções puras em useContasPagarLogic.calculos.ts
   const requerAprovacao = (valor: number) => {
     if (!configuracao?.ativo) return false;
     return valor >= configuracao.valor_minimo_aprovacao;
   };
 
-  const contasPendentesAprovacao = allContas.filter((c) => {
-    const precisaAprovacao = requerAprovacao(c.valor);
-    const temSolicitacaoPendente = aprovacaoStatusMap.get(c.id) === 'pendente';
-    const naoAprovado = !c.aprovado_por && precisaAprovacao;
-    return (
-      (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(c.id))) &&
-      c.status !== 'pago' &&
-      c.status !== 'cancelado'
-    );
-  });
+  const {
+    totalPagar,
+    totalVencido,
+    totalPagoMes,
+    totalPagoMesAnterior,
+    venceHoje,
+    countPendentesAprovacao,
+    countAprovacoesUrgentes,
+    valorAprovacoesUrgentes,
+  } = calcularKpisContasPagar(allContas, aprovacaoStatusMap, requerAprovacao);
 
-  const countPendentesAprovacao = contasPendentesAprovacao.length;
+  const filteredContas = filtrarContasPagar(
+    filterByDate(contas),
+    aprovacaoFilter,
+    advancedFilters,
+    aprovacaoStatusMap,
+    requerAprovacao
+  );
 
-  const aprovacoesUrgentes = contasPendentesAprovacao.filter((c) => {
-    const dataVenc = new Date(c.data_vencimento);
-    const hoje = new Date();
-    hoje.setHours(0, 0, 0, 0);
-    dataVenc.setHours(0, 0, 0, 0);
-    const diffDias = Math.ceil((dataVenc.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
-    return diffDias <= 3;
-  });
-
-  const countAprovacoesUrgentes = aprovacoesUrgentes.length;
-  const valorAprovacoesUrgentes = aprovacoesUrgentes.reduce((sum, c) => sum + c.valor, 0);
-
-  // Filtering
-  const filteredContas = filterByDate(contas).filter((c) => {
-    let matchesAprovacao = true;
-    if (aprovacaoFilter === 'pendente_aprovacao') {
-      const precisaAprovacao = requerAprovacao(c.valor);
-      const temSolicitacaoPendente = aprovacaoStatusMap.get(c.id) === 'pendente';
-      const naoAprovado = !c.aprovado_por && precisaAprovacao;
-      matchesAprovacao =
-        (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(c.id))) &&
-        c.status !== 'pago' &&
-        c.status !== 'cancelado';
-    } else if (aprovacaoFilter === 'aprovado') {
-      // mesma precedência de getApprovalStatus: a solicitação mais recente
-      // decide; sem ela, vale o aprovado_por legado na conta
-      const status = aprovacaoStatusMap.get(c.id);
-      matchesAprovacao = status ? status === 'aprovado' : !!c.aprovado_por;
-    } else if (aprovacaoFilter === 'rejeitado') {
-      matchesAprovacao = aprovacaoStatusMap.get(c.id) === 'rejeitado';
-    }
-
-    let matchesAdvanced = true;
-    if (advancedFilters.dataVencimentoInicio) {
-      const vencimento = new Date(c.data_vencimento);
-      matchesAdvanced = matchesAdvanced && vencimento >= advancedFilters.dataVencimentoInicio;
-    }
-    if (advancedFilters.dataVencimentoFim) {
-      const vencimento = new Date(c.data_vencimento);
-      matchesAdvanced = matchesAdvanced && vencimento <= advancedFilters.dataVencimentoFim;
-    }
-    if (advancedFilters.valorMinimo !== undefined) {
-      matchesAdvanced = matchesAdvanced && c.valor >= advancedFilters.valorMinimo;
-    }
-    if (advancedFilters.valorMaximo !== undefined) {
-      matchesAdvanced = matchesAdvanced && c.valor <= advancedFilters.valorMaximo;
-    }
-    if (advancedFilters.tipoCobranca) {
-      matchesAdvanced = matchesAdvanced && c.tipo_cobranca === advancedFilters.tipoCobranca;
-    }
-    if (advancedFilters.empresaId && advancedFilters.empresaId !== 'all') {
-      matchesAdvanced = matchesAdvanced && c.empresa_id === advancedFilters.empresaId;
-    }
-    if (advancedFilters.contaBancariaId && advancedFilters.contaBancariaId !== 'all') {
-      matchesAdvanced = matchesAdvanced && c.conta_bancaria_id === advancedFilters.contaBancariaId;
-    }
-
-    return matchesAprovacao && matchesAdvanced;
-  });
-
-  // Sorting
-  const calcularPrioridadeAprovacao = (conta: ContaPagarType) => {
-    const precisaAprovacao = requerAprovacao(conta.valor);
-    const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente';
-    const naoAprovado = !conta.aprovado_por && precisaAprovacao;
-    const pendente =
-      (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) &&
-      conta.status !== 'pago' &&
-      conta.status !== 'cancelado';
-
-    if (!pendente) return 999;
-
-    const dataVenc = new Date(conta.data_vencimento);
-    const hoje = new Date();
-    hoje.setHours(0, 0, 0, 0);
-    dataVenc.setHours(0, 0, 0, 0);
-    return Math.ceil((dataVenc.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
-  };
-
-  const sortedContas = [...filteredContas].sort((a, b) => {
-    switch (ordenacao) {
-      case 'prioridade_aprovacao': {
-        const prioA = calcularPrioridadeAprovacao(a);
-        const prioB = calcularPrioridadeAprovacao(b);
-        if (prioA !== prioB) return prioA - prioB;
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
-      }
-      case 'vencimento':
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
-      case 'vencimento_desc':
-        return new Date(b.data_vencimento).getTime() - new Date(a.data_vencimento).getTime();
-      case 'valor':
-        return b.valor - a.valor;
-      case 'valor_asc':
-        return a.valor - b.valor;
-      case 'fornecedor':
-        return (a.fornecedor_nome ?? '').localeCompare(b.fornecedor_nome ?? '');
-      default:
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
-    }
-  });
-
+  const sortedContas = ordenarContasPagar(
+    filteredContas,
+    ordenacao,
+    aprovacaoStatusMap,
+    requerAprovacao
+  );
   // Table optimization
   const { getRowAnimation } = useTableOptimization(sortedContas.length);
 
@@ -383,8 +263,14 @@ export function useContasPagarLogic() {
       onDelete: async () => {
         await deleteMutation.mutateAsync(contaBackup.id);
       },
-      onRestore: async () => {
-        // No specific restore logic needed as undo is handled by the component
+      onRestore: async (item) => {
+        // O DELETE é diferido (onConfirm do toast). Desfazer antes disso só
+        // precisa garantir que a linha está ativa.
+        const { error } = await supabase
+          .from('contas_pagar')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
       },
     });
@@ -453,11 +339,14 @@ export function useContasPagarLogic() {
   // do outro usuário. Reler quando a conta está fora da janela carregada
   // fingiria a mesma leitura da seleção: sem versão vista registrada, falha
   // pedindo recarga em vez de burlar o lock.
-  const snapshotSelecionadas = (): Map<
-    string,
-    { updated_at: string | null; valor: number | null }
-  > => {
-    const selecionadas = new Map<string, { updated_at: string | null; valor: number | null }>();
+  type ContaSelecionada = {
+    updated_at: string | null;
+    valor: number | null;
+    status: string | null;
+    aprovado_por: string | null;
+  };
+  const snapshotSelecionadas = (): Map<string, ContaSelecionada> => {
+    const selecionadas = new Map<string, ContaSelecionada>();
     for (const id of versoesNaSelecao.current.keys()) {
       if (!bulkActionsHook.selectedIds.has(id)) versoesNaSelecao.current.delete(id);
     }
@@ -471,6 +360,8 @@ export function useContasPagarLogic() {
       selecionadas.set(id, {
         updated_at: versoesNaSelecao.current.get(id) ?? local.updated_at,
         valor: local.valor,
+        status: local.status,
+        aprovado_por: local.aprovado_por,
       });
     }
     return selecionadas;
@@ -486,26 +377,76 @@ export function useContasPagarLogic() {
   };
 
   const handleBulkMarkAsPaid = () => {
+    // Alçada ainda não lida (carregando ou erro) bloqueia, como no
+    // RegistrarPagamentoDialog: sem config/solicitações, requerAprovacao e o
+    // mapa de status liberariam título acima da faixa sem aprovação.
+    if (carregandoConfiguracao || erroConfiguracao || carregandoSolicitacoes || erroSolicitacoes) {
+      toast.error(
+        'Não foi possível verificar a alçada de aprovação. Aguarde ou recarregue a página e tente de novo.'
+      );
+      return;
+    }
     const selecionadas = snapshotOuToast();
     if (!selecionadas) return;
+    const { elegiveis, puladasAprovacao, puladasStatus } = separarBaixaEmMassa(
+      Array.from(selecionadas, ([id, c]) => ({ ...c, id, valor: c.valor ?? 0 })),
+      aprovacaoStatusMap,
+      requerAprovacao
+    );
+    const pulos = [
+      puladasAprovacao.length > 0 &&
+        `${puladasAprovacao.length} pulado(s) por precisar de aprovação`,
+      puladasStatus.length > 0 && `${puladasStatus.length} pulado(s) por não estar em aberto`,
+    ]
+      .filter(Boolean)
+      .join('; ');
+    if (elegiveis.length === 0) {
+      toast.error(`Nenhum título marcado como pago: ${pulos}.`);
+      return;
+    }
     bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = selecionadas.get(id);
-        await updateMutation.mutateAsync({
-          id,
-          expected_updated_at: conta?.updated_at ?? null,
-          status: 'pago',
-          data_pagamento: todayISOLocal(),
-          valor_pago: conta?.valor || 0,
+        // O pagamento entra pelo caixa e o banco deriva valor_pago e status
+        // (etapa 121/122). O lock otimista continua: a versão vista na seleção
+        // vai como p_expected_updated_at, e o banco recusa com conflito_versao
+        // se alguém mexeu no título nesse meio-tempo.
+        const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
+          p_conta_pagar_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+          p_expected_updated_at: conta?.updated_at ?? undefined,
         });
+        if (error) throw error;
       },
-      { showProgress: true, continueOnError: true }
+      {
+        showProgress: true,
+        continueOnError: true,
+        ids: elegiveis,
+        resumoExtra: pulos ? `${pulos}.` : undefined,
+      }
     );
   };
 
   const handleBulkCancel = () => {
     const selecionadas = snapshotOuToast();
     if (!selecionadas) return;
+    // Etapa 100: o gatilho trg_contas_pagar_transicao_status recusa sair de
+    // 'pago'/'cancelado'. Sem pular as não elegíveis o lote vira uma pilha de
+    // erros por item. Mesmo padrão do handleBulkMarkAsPaid (separarBaixaEmMassa).
+    const elegiveis: string[] = [];
+    const puladasStatus: string[] = [];
+    for (const [id, conta] of selecionadas) {
+      if (conta.status && STATUS_EM_ABERTO.has(conta.status)) elegiveis.push(id);
+      else puladasStatus.push(id);
+    }
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser cancelado', {
+        description: 'Só títulos em aberto (pendente, vencido ou parcial) podem ser cancelados.',
+      });
+      return;
+    }
     bulkActionsHook.executeBulkAction(
       async (id) => {
         await updateMutation.mutateAsync({
@@ -514,34 +455,19 @@ export function useContasPagarLogic() {
           status: 'cancelado',
         });
       },
-      { showProgress: true, continueOnError: true }
+      {
+        showProgress: true,
+        continueOnError: true,
+        ids: elegiveis,
+        resumoExtra: puladasStatus.length
+          ? `${puladasStatus.length} pulado(s): já pago ou cancelado`
+          : undefined,
+      }
     );
   };
 
-  const getApprovalStatus = (conta: ContaPagarType) => {
-    const precisaAprovacao = requerAprovacao(conta.valor);
-    const aprovacaoStatus = aprovacaoStatusMap.get(conta.id);
-    // Mesma precedência do diálogo: a solicitação mais recente decide —
-    // pendente/rejeitada revoga uma aprovação antiga gravada na conta;
-    // sem solicitação, vale o estado legado de aprovado_por.
-    const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por;
-    const temSolicitacaoPendente = aprovacaoStatus === 'pendente';
-    const foiRejeitado = aprovacaoStatus === 'rejeitado';
-    const aguardandoSolicitacao =
-      precisaAprovacao &&
-      !estaAprovado &&
-      !aprovacaoStatus &&
-      conta.status !== 'pago' &&
-      conta.status !== 'cancelado';
-
-    return {
-      precisaAprovacao,
-      estaAprovado,
-      temSolicitacaoPendente,
-      foiRejeitado,
-      aguardandoSolicitacao,
-    };
-  };
+  const getApprovalStatus = (conta: ContaPagarType) =>
+    calcularStatusAprovacao(conta, aprovacaoStatusMap, requerAprovacao);
 
   return {
     // State
@@ -570,6 +496,7 @@ export function useContasPagarLogic() {
     totalCount,
     totalPages,
     isLoading,
+    isUpdating,
     isError: paginatedQuery.isError,
     error: paginatedQuery.error,
     refetchContas: paginatedQuery.refetch,
@@ -588,6 +515,9 @@ export function useContasPagarLogic() {
     countAprovacoesUrgentes,
     valorAprovacoesUrgentes,
     valorMinimoAprovacao: configuracao?.valor_minimo_aprovacao || 0,
+    // A pagina repassa ao RegistrarPagamentoDialog, para lista e dialogo
+    // decidirem a aprovacao pela MESMA empresa.
+    empresaIdAtual: currentEmpresaId || undefined,
 
     // Bulk actions
     ...bulkActionsHook,

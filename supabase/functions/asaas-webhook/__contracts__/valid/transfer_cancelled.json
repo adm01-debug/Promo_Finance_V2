@@ -1,0 +1,11 @@
+{
+  "id": "evt_transfer_cancelled_0001",
+  "event": "TRANSFER_CANCELLED",
+  "transfer": {
+    "object": "transfer",
+    "id": "tra_0000000000000001",
+    "value": 1000.0,
+    "transactionReceiptUrl": "https://www.asaas.com/comprovantes/0000000000000001",
+    "status": "CANCELLED"
+  }
+}

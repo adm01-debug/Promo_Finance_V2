@@ -11,6 +11,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { format } from 'date-fns';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -47,6 +48,9 @@ interface Props {
   motivoBloqueio: string;
   onBack: () => void;
   onGerar: () => void;
+  /** Passo restaurado de rascunho salvo: data dele (N-126). */
+  rascunhoTs?: number | null;
+  onComecarDoZero?: () => void;
 }
 
 export function Step2Validacoes({
@@ -61,6 +65,8 @@ export function Step2Validacoes({
   motivoBloqueio,
   onBack,
   onGerar,
+  rascunhoTs,
+  onComecarDoZero,
 }: Props) {
   const erros = data.validacoes.erros.length;
   const avisos = data.validacoes.avisos.length;
@@ -77,6 +83,22 @@ export function Step2Validacoes({
       transition={{ duration: 0.25 }}
       className="space-y-4"
     >
+      {rascunhoTs ? (
+        <Alert variant="info">
+          <AlertTitle className="text-xs">
+            Rascunho de {format(new Date(rascunhoTs), "dd/MM 'às' HH:mm")}
+          </AlertTitle>
+          <AlertDescription className="text-xs flex items-center justify-between gap-2">
+            <span>O wizard retomou deste passo. Confira se a obrigação ainda está pendente.</span>
+            {onComecarDoZero && (
+              <Button size="sm" variant="outline" className="h-7 text-xs" onClick={onComecarDoZero}>
+                Começar do zero
+              </Button>
+            )}
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
       <div className="grid grid-cols-3 gap-3">
         <KpiChip
           label="Erros"
@@ -97,9 +119,9 @@ export function Step2Validacoes({
         <Button
           size="sm"
           variant="outline"
-          onClick={() => {
+          onClick={async () => {
             try {
-              const name = exportChecklistEcfPdf({
+              const name = await exportChecklistEcfPdf({
                 data,
                 cfcCriticos,
                 preValidacaoOk: preValidacao.podeGerar,

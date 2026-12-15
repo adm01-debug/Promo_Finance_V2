@@ -1,5 +1,4 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '../formatters';
 import type { PartidaExport, PeriodoCtx } from './types';
 import { buildFilename, csvEscape, downloadCSV, fmtDate, headerLines } from './utils';
@@ -40,7 +39,8 @@ export function exportDiarioCSV(partidas: PartidaExport[], ctx: PeriodoCtx) {
   downloadCSV(lines.join('\n'), buildFilename('livro-diario', ctx));
 }
 
-export function exportDiarioPDF(partidas: PartidaExport[], ctx: PeriodoCtx) {
+export async function exportDiarioPDF(partidas: PartidaExport[], ctx: PeriodoCtx) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
   drawHeader(doc, 'LIVRO DIÁRIO', ctx);
 

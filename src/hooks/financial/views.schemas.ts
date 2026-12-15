@@ -9,7 +9,7 @@ import type { ContasReceberPainelRow, ContasPagarPainelRow } from './views.types
 const nStr = z.string().nullable().optional().default(null);
 const nNum = z.number().nullable().optional().default(null);
 const nBool = z.boolean().nullable().optional().default(null);
-const nMeta = z.record(z.unknown()).nullable().optional().default(null);
+const nMeta = z.record(z.string(), z.unknown()).nullable().optional().default(null);
 
 export const contasReceberPainelRowSchema = z
   .object({
@@ -96,6 +96,10 @@ export const contasPagarPainelRowSchema = z
     fornecedor_nome_display: nStr,
     centro_custo_nome: nStr,
     conta_bancaria_nome: nStr,
+    // RB-011 (colunas no fim da view; ausentes até a migration ser aplicada)
+    prioridade_pagamento: nStr,
+    ordem_fila: nNum,
+    nao_realizado_motivo: nStr,
   })
   .passthrough();
 

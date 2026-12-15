@@ -1,10 +1,13 @@
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { exigirInternaOuUsuario, exigirPapel } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { assinaturaVapid, criptografarPayload } from './webpush.ts';
 const log = createLogger('send-push-notification');
 
 interface PushNotificationRequest {
@@ -18,115 +21,70 @@ interface PushNotificationRequest {
   prioridade?: 'baixa' | 'media' | 'alta' | 'critica';
 }
 
-// Web Push implementation using crypto
-async function generateVapidAuthHeader(
-  endpoint: string,
-  vapidPublicKey: string,
-  vapidPrivateKey: string,
-  subject: string
-): Promise<{ authorization: string; cryptoKey: string }> {
-  const vapidKeys = {
-    publicKey: vapidPublicKey,
-    privateKey: vapidPrivateKey,
-  };
-
-  // Parse the endpoint URL to get the audience
-  const endpointUrl = new URL(endpoint);
-  const audience = `${endpointUrl.protocol}//${endpointUrl.host}`;
-
-  // Create JWT header and payload
-  const header = { typ: 'JWT', alg: 'ES256' };
-  const payload = {
-    aud: audience,
-    exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60, // 12 hours
-    sub: subject,
-  };
-
-  // Base64url encode
-  const base64urlEncode = (data: string | Uint8Array): string => {
-    const str = typeof data === 'string' ? data : new TextDecoder().decode(data);
-    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-  };
-
-  const base64urlEncodeJson = (obj: object): string => {
-    return base64urlEncode(JSON.stringify(obj));
-  };
-
-  // Decode base64url to Uint8Array
-  const base64urlDecode = (str: string): Uint8Array => {
-    const padding = '='.repeat((4 - (str.length % 4)) % 4);
-    const base64 = (str + padding).replace(/-/g, '+').replace(/_/g, '/');
-    const rawData = atob(base64);
-    const outputArray = new Uint8Array(rawData.length);
-    for (let i = 0; i < rawData.length; ++i) {
-      outputArray[i] = rawData.charCodeAt(i);
-    }
-    return outputArray;
-  };
-
-  // Import the private key
-  const privateKeyData = base64urlDecode(vapidPrivateKey);
-
-  // Create the JWK for ES256
-  const jwk = {
-    kty: 'EC',
-    crv: 'P-256',
-    x: vapidPublicKey.substring(0, 43),
-    y: vapidPublicKey.substring(43),
-    d: btoa(String.fromCharCode(...privateKeyData))
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=/g, ''),
-  };
-
-  const cryptoKey = await crypto.subtle.importKey(
-    'jwk',
-    jwk,
-    { name: 'ECDSA', namedCurve: 'P-256' },
-    false,
-    ['sign']
-  );
-
-  // Create unsigned token
-  const unsignedToken = `${base64urlEncodeJson(header)}.${base64urlEncodeJson(payload)}`;
-
-  // Sign the token
-  const signature = await crypto.subtle.sign(
-    { name: 'ECDSA', hash: 'SHA-256' },
-    cryptoKey,
-    new TextEncoder().encode(unsignedToken)
-  );
-
-  // Convert signature to base64url
-  const signatureBase64 = base64urlEncode(new Uint8Array(signature));
-  const jwt = `${unsignedToken}.${signatureBase64}`;
-
-  return {
-    authorization: `vapid t=${jwt}, k=${vapidPublicKey}`,
-    cryptoKey: vapidPublicKey,
-  };
+// O VAPID precisa de um `sub` (RFC 8292). Vem de VAPID_SUBJECT; se o operador
+// não configurou, usa a origem pública do app — nunca um endereço inventado.
+function subjectVapid(): string {
+  const explicito = Deno.env.get('VAPID_SUBJECT');
+  if (explicito) return explicito;
+  const appUrl =
+    Deno.env.get('APP_PUBLIC_URL') ??
+    Deno.env.get('APP_BASE_URL') ??
+    Deno.env.get('PUBLIC_APP_URL');
+  if (appUrl) return new URL(appUrl).origin;
+  throw new Error('VAPID_SUBJECT ausente: configure VAPID_SUBJECT ou APP_PUBLIC_URL');
 }
 
+function urgencia(prioridade?: PushNotificationRequest['prioridade']): string {
+  switch (prioridade) {
+    case 'critica':
+      return 'high';
+    case 'alta':
+      return 'high';
+    case 'baixa':
+      return 'low';
+    default:
+      return 'normal';
+  }
+}
+
+// Envio real: corpo criptografado com a p256dh/auth do subscription (RFC 8291)
+// e JWT VAPID assinado (RFC 8292). Antes era um POST cru — nenhum serviço de
+// push aceita isso, então a notificação só aparecia pela tabela `alertas`.
 async function sendWebPush(
   subscription: { endpoint: string; p256dh: string; auth: string },
   payload: string,
-  vapidPublicKey: string,
-  vapidPrivateKey: string
+  vapid: { publicKey: string; privateKey: string; subject: string },
+  prioridade?: PushNotificationRequest['prioridade']
 ): Promise<Response> {
   log.info('[send-push-notification] Sending to endpoint:', {
     context: { args: [subscription.endpoint] },
   });
 
+  const { authorization } = await assinaturaVapid({
+    endpoint: subscription.endpoint,
+    publicKey: vapid.publicKey,
+    privateKey: vapid.privateKey,
+    subject: vapid.subject,
+  });
+  const { corpo } = await criptografarPayload({
+    payload,
+    p256dh: subscription.p256dh,
+    auth: subscription.auth,
+  });
+
   try {
-    // For now, we'll use a simpler approach - just POST to the endpoint
-    // Real Web Push requires complex encryption, so we'll use a fallback
     const response = await fetch(subscription.endpoint, {
       method: 'POST',
       headers: {
+        'Content-Encoding': 'aes128gcm',
         'Content-Type': 'application/octet-stream',
         TTL: '86400',
+        Urgency: urgencia(prioridade),
+        Authorization: authorization,
       },
-      body: payload,
+      body: corpo as unknown as BodyInit,
+      // Etapa 183: endpoint de push que não responde prendia a invocação.
+      signal: AbortSignal.timeout(10_000),
     });
 
     log.info('[send-push-notification] Push response status:', {
@@ -148,10 +106,7 @@ export async function handler(req: Request): Promise<Response> {
     return new Response(null, { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
   }
 
   const acesso = await exigirInternaOuUsuario(req, 'send_push_notification');
@@ -162,10 +117,14 @@ export async function handler(req: Request): Promise<Response> {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const vapidPublicKey = Deno.env.get('VAPID_PUBLIC_KEY');
     const vapidPrivateKey = Deno.env.get('VAPID_PRIVATE_KEY');
+    // Só resolve quando há par VAPID: sem chaves o fluxo cai no alerta em banco.
+    const subject = vapidPublicKey && vapidPrivateKey ? subjectVapid() : '';
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const raw = await req.json();
+    const __json = await parseJsonBody(req, 'send-push-notification');
+    if (!__json.success) return __json.response;
+    const raw = __json.data;
     const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
     const Schema = z
@@ -181,7 +140,7 @@ export async function handler(req: Request): Promise<Response> {
       })
       .passthrough();
     const parsed = validatePayload(Schema, raw, 'send-push-notification');
-    if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+    if (!parsed.success) return parsed.response;
     const { userId, title, body, icon, badge, tag, data, prioridade } =
       parsed.data as PushNotificationRequest;
     let targetUserId: string;
@@ -189,10 +148,7 @@ export async function handler(req: Request): Promise<Response> {
       // Automação não possui identidade de usuário. Exigir destinatário evita
       // que service_role transforme este endpoint em broadcast global.
       if (!userId) {
-        return new Response(JSON.stringify({ error: 'user_id_obrigatorio_para_automacao' }), {
-          status: 422,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNPROCESSABLE', 'user_id_obrigatorio_para_automacao');
       }
       targetUserId = userId;
     } else {
@@ -274,8 +230,8 @@ export async function handler(req: Request): Promise<Response> {
                 auth: subscription.auth,
               },
               payload,
-              vapidPublicKey,
-              vapidPrivateKey
+              { publicKey: vapidPublicKey, privateKey: vapidPrivateKey, subject },
+              prioridade
             );
 
             if (pushResponse.ok || pushResponse.status === 201) {
@@ -344,10 +300,7 @@ export async function handler(req: Request): Promise<Response> {
       error_message: mensagemErro(errorMessage),
       context: contextoErro(errorMessage),
     });
-    return new Response(JSON.stringify({ error: errorMessage }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return problem(req, 'INTERNAL', errorMessage);
   }
 }
 

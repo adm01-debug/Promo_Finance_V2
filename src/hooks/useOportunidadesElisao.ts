@@ -12,6 +12,7 @@ import {
 } from '@/lib/tributario/elisao';
 import { toast } from 'sonner';
 import { validarConsistenciaNcmCst } from '@/lib/tributario/validador-ncm-cst';
+import { todayISOLocal } from '@/lib/formatters';
 
 interface UseElisaoOptions {
   empresaId?: string;
@@ -124,19 +125,25 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
     mutationFn: async () => {
       if (!empresaId) throw new Error('Selecione uma empresa antes de salvar.');
 
-      // Limpa oportunidades anteriores em status "identificada" para evitar duplicatas
-      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase
+      // Oportunidades anteriores em status "identificada" são substituídas, mas só
+      // apagadas DEPOIS que a nova leva entra: não há transação entre as duas
+      // chamadas, então apagar primeiro deixava a empresa sem histórico algum
+      // quando o insert falhava (RLS, coluna, rede) — e o erro do delete nem era
+      // verificado, de modo que a falha sumia e o fluxo seguia como se tivesse
+      // limpado.
+      const { data: anteriores, error: erroAnteriores } = await supabase
         .from('oportunidades_elisao')
-        .delete()
+        .select('id')
         .eq('empresa_id', empresaId)
         .eq('status', 'identificada');
+      if (erroAnteriores) throw erroAnteriores;
+      const idsAnteriores = (anteriores ?? []).map((linha) => linha.id);
 
       const aplicaveis = relatorio.oportunidades.filter((o) => o.aplicavel);
-      if (aplicaveis.length === 0) return 0;
 
       const linhas = aplicaveis.map((o) => ({
         empresa_id: empresaId,
+        titulo: o.nome,
         estrategia: o.estrategia,
         categoria: o.nome,
         aplicavel: o.aplicavel,
@@ -145,12 +152,28 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
         risco: o.risco,
         observacoes: `${o.justificativa}\n\nPróximos passos:\n- ${o.proximos_passos.join('\n- ')}${o.observacoes ? `\n\nNota: ${o.observacoes}` : ''}`,
         status: 'identificada',
-        data_identificacao: new Date().toISOString().slice(0, 10),
+        data_identificacao: todayISOLocal(),
         created_by: user?.id ?? null,
       }));
 
-      const { error } = await supabase.from('oportunidades_elisao').insert(linhas);
-      if (error) throw error;
+      if (linhas.length > 0) {
+        const { error } = await supabase.from('oportunidades_elisao').insert(linhas);
+        if (error) throw error;
+      }
+
+      if (idsAnteriores.length > 0) {
+        // O status volta a ser revalidado no delete: entre a leitura dos ids e
+        // esta chamada outra pessoa pode ter aprovado uma das oportunidades
+        // (seletor do HistoricoTab -> atualizarStatus), e apagar por id apenas
+        // levaria embora um registro que já saiu de "identificada".
+        const { error } = await supabase
+          .from('oportunidades_elisao')
+          .delete()
+          .eq('status', 'identificada')
+          .in('id', idsAnteriores);
+        if (error) throw error;
+      }
+
       return aplicaveis.length;
     },
     onSuccess: (count) => {
@@ -221,7 +244,11 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
                 score_confianca: v.score,
                 divergencias_detectadas: [
                   ...(Array.isArray(c.divergencias_detectadas) ? c.divergencias_detectadas : []),
-                  ...v.divergencias,
+                  ...v.divergencias.map((d) => ({
+                    codigo: d.codigo,
+                    campo: d.campo,
+                    mensagem: d.mensagem,
+                  })),
                 ],
               };
             }
@@ -272,11 +299,12 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
 
         if (status === 'aprovado') {
           // Busca dados do crédito para criar a tarefa
-          const { data: credito } = await supabase
+          const { data: credito, error: erroCredito } = await supabase
             .from('elisao_creditos_auditoria')
             .select('*')
             .eq('id', id)
             .single();
+          if (erroCredito) throw erroCredito;
 
           if (credito) {
             // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15

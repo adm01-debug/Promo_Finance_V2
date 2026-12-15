@@ -21,7 +21,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   useCobrancaKPIs,
   useAgingData,
@@ -32,16 +31,22 @@ import {
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { NegociacaoIA } from '@/components/cobranca/NegociacaoIA';
 import { ReguaCobrancaConfig } from '@/components/cobranca/ReguaCobrancaConfig';
+import { ReguaStatusPanel } from '@/components/cobranca/ReguaStatusPanel';
+import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { FilaCobrancasPanel } from '@/components/cobranca/FilaCobrancasPanel';
 import { NegativacoesProtestosPanel } from '@/components/cobranca/NegativacoesProtestosPanel';
 import { WhatsAppHistoryPanel } from '@/components/cobranca/WhatsAppHistoryPanel';
 import { WhatsAppProativoPanel } from '@/components/cobranca/WhatsAppProativoPanel';
 import { CobrancaKpis } from '@/components/cobranca/CobrancaKpis';
+import { PrevisaoInadimplencia } from '@/components/cobranca/PrevisaoInadimplencia';
 import { ReguaCobrancaVisual } from '@/components/cobranca/ReguaCobrancaVisual';
 import { MetricasPorCanal } from '@/components/cobranca/MetricasPorCanal';
 import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSegmentada';
 import { CustomerDeepScore } from '@/components/cobranca/CustomerDeepScore';
 import { AcordoParcelamentoDialog } from '@/components/cobranca/AcordoParcelamentoDialog';
+import type { PropostaNegociacao } from '@/components/cobranca/NegociacaoIA';
+import { AcordosAtivosPanel } from '@/components/cobranca/AcordosAtivosPanel';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -103,13 +108,18 @@ const etapasRegua = [
 
 export default function Cobrancas() {
   const { user, currentEmpresaId } = useAuth();
-  const { data: kpis, isLoading: loadingKpis } = useCobrancaKPIs();
-  const { data: agingData, isLoading: loadingAging } = useAgingData();
-  const { data: topDevedores, isLoading: loadingDevedores } = useTopDevedores(10);
-  const { data: etapasCount } = useEtapasCobranca();
+  const consultaKpis = useCobrancaKPIs();
+  const consultaAging = useAgingData();
+  const consultaDevedores = useTopDevedores(10);
+  const consultaEtapas = useEtapasCobranca();
+  const { data: kpis, isLoading: loadingKpis } = consultaKpis;
+  const { data: agingData, isLoading: loadingAging } = consultaAging;
+  const { data: topDevedores, isLoading: loadingDevedores } = consultaDevedores;
+  const { data: etapasCount } = consultaEtapas;
 
   const [selectedDevedor, setSelectedDevedor] = useState<TopDevedor | null>(null);
   const [acordoDialogOpen, setAcordoDialogOpen] = useState(false);
+  const [propostaIA, setPropostaIA] = useState<PropostaNegociacao | null>(null);
 
   const getEtapaCount = (etapaId: string) => {
     return etapasCount?.find((e) => e.etapa === etapaId)?.count || 0;
@@ -127,83 +137,106 @@ export default function Cobrancas() {
   }, [activeTab, user?.id]);
 
   return (
-    <MainLayout>
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
+      {/* Page Header */}
       <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
+        variants={itemVariants}
+        className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 rounded-[2.5rem] bg-gradient-to-br from-primary/10 via-background to-purple-500/5 border border-line-2 shadow-2xl relative overflow-hidden group"
       >
-        {/* Page Header */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 rounded-[2.5rem] bg-gradient-to-br from-primary/10 via-background to-purple-500/5 border border-white/10 shadow-2xl relative overflow-hidden group"
-        >
-          <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
-            <Target className="h-24 w-24 text-primary" />
-          </div>
-          <div className="relative z-10">
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground flex items-center gap-3">
-              Cobrança e{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-purple-600">
-                Inadimplência
-              </span>
-            </h1>
-            <p className="text-lg font-medium text-muted-foreground/70 mt-2 italic max-w-2xl">
-              Régua de cobrança neuro-automatizada e gestão de inadimplência estratégica 10/10.
-            </p>
-          </div>
-        </motion.div>
+        <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+          <Target className="h-24 w-24 text-primary" />
+        </div>
+        <div className="relative z-10">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground flex items-center gap-3">
+            Cobrança e{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-purple-600">
+              Inadimplência
+            </span>
+          </h1>
+          <p className="text-lg font-medium text-muted-foreground/70 mt-2 italic max-w-2xl">
+            Régua de cobrança neuro-automatizada e gestão de inadimplência estratégica 10/10.
+          </p>
+        </div>
+      </motion.div>
 
-        {/* Main Tabs */}
-        <Tabs
-          value={activeTab}
-          onValueChange={(v) => {
-            setActiveTab(v);
-            if (v === 'whatsapp') {
-              window.history.replaceState(null, '', '/cobrancas#whatsapp');
-            } else {
-              window.history.replaceState(null, '', '/cobrancas');
-            }
-          }}
-        >
-          <TabsList className="mb-8 p-1.5 bg-background/20 backdrop-blur-xl border border-white/10 rounded-2xl h-14 overflow-x-auto overflow-y-hidden">
-            <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics & IA</TabsTrigger>
-            <TabsTrigger value="engine">Engine & Fila</TabsTrigger>
-            <TabsTrigger value="regua">Régua & Templates</TabsTrigger>
-            <TabsTrigger value="negativacoes">Negativações & Protestos</TabsTrigger>
-            <TabsTrigger value="whatsapp">WhatsApp</TabsTrigger>
-          </TabsList>
+      {/* Main Tabs */}
+      <Tabs
+        value={activeTab}
+        onValueChange={(v) => {
+          setActiveTab(v);
+          if (v === 'whatsapp') {
+            window.history.replaceState(null, '', '/cobrancas#whatsapp');
+          } else {
+            window.history.replaceState(null, '', '/cobrancas');
+          }
+        }}
+      >
+        <TabsList className="mb-8 p-1.5 bg-background/20 backdrop-blur-xl border border-line-2 rounded-2xl h-14 overflow-x-auto overflow-y-hidden">
+          <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics & IA</TabsTrigger>
+          <TabsTrigger value="previsao">Previsão 30 dias</TabsTrigger>
+          <TabsTrigger value="engine">Engine & Fila</TabsTrigger>
+          <TabsTrigger value="regua">Régua & Templates</TabsTrigger>
+          <TabsTrigger value="negativacoes">Negativações & Protestos</TabsTrigger>
+          <TabsTrigger value="whatsapp">WhatsApp</TabsTrigger>
+        </TabsList>
 
-          <TabsContent value="analytics" className="space-y-6">
-            <InadimplenciaSegmentada />
-          </TabsContent>
+        <TabsContent value="analytics" className="space-y-6">
+          <InadimplenciaSegmentada />
+        </TabsContent>
 
-          <TabsContent value="engine">
-            <FilaCobrancasPanel />
-          </TabsContent>
+        {/*
+          589 linhas em 4 arquivos (PrevisaoInadimplencia + previsao/*) estavam
+          prontas e sem nenhum caminho na UI: nenhum arquivo as importava, nao
+          havia rota nem lazy() apontando para elas. Pior, docs/INVENTARIO_
+          FUNCIONALIDADES.md:270 e docs/FUNCIONALIDADES_SISTEMA.md:111 listam a
+          funcionalidade como entregue. A aba "Analytics & IA" cobre previsao em
+          termos genericos (alertas preditivos), nao a lista por cliente em 30
+          dias com nivel de risco, fatores e acao sugerida -- que e isto aqui.
+        */}
+        <TabsContent value="previsao" className="space-y-6">
+          <PrevisaoInadimplencia empresaId={currentEmpresaId ?? undefined} />
+        </TabsContent>
 
-          <TabsContent value="regua">
+        <TabsContent value="engine">
+          <FilaCobrancasPanel />
+        </TabsContent>
+
+        <TabsContent value="regua">
+          <div className="space-y-6">
             <ReguaCobrancaConfig />
-          </TabsContent>
+            <ReguaStatusPanel />
+            <ReguaEtapasEditor />
+          </div>
+        </TabsContent>
 
-          <TabsContent value="negativacoes">
-            <NegativacoesProtestosPanel />
-          </TabsContent>
+        <TabsContent value="negativacoes">
+          <NegativacoesProtestosPanel />
+        </TabsContent>
 
-          <TabsContent value="whatsapp" className="space-y-4">
-            <WhatsAppProativoPanel />
-            <WhatsAppHistoryPanel />
-          </TabsContent>
+        <TabsContent value="whatsapp" className="space-y-4">
+          <WhatsAppProativoPanel />
+          <WhatsAppHistoryPanel />
+        </TabsContent>
 
-          <TabsContent value="dashboard" className="space-y-6">
+        <TabsContent value="dashboard" className="space-y-6">
+          {/* E-118: erro nas consultas do painel não vira KPI/aging/devedores zerados. */}
+          <QueryBoundary
+            queries={[consultaKpis, consultaAging, consultaDevedores, consultaEtapas]}
+            renderWhileLoading
+            errorTitle="Não foi possível carregar o painel de cobrança"
+          >
             <CobrancaKpis kpis={kpis} isLoading={loadingKpis} />
             <ReguaCobrancaVisual etapas={etapasRegua} getEtapaCount={getEtapaCount} />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <motion.div variants={itemVariants} className="lg:col-span-2">
-                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] h-[480px]">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] h-[480px]">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-display flex items-center gap-2">
                       <BarChart3 className="h-5 w-5 text-primary" />
@@ -229,8 +262,8 @@ export default function Cobrancas() {
                             fontSize={12}
                           />
                           <Tooltip
-                            formatter={(v: number, name) => [
-                              formatCurrency(v),
+                            formatter={(v, name) => [
+                              formatCurrency(Number(v)),
                               name === 'valor' ? 'Valor' : 'Qtd',
                             ]}
                             contentStyle={{
@@ -253,7 +286,7 @@ export default function Cobrancas() {
               </motion.div>
 
               <motion.div variants={itemVariants} className="space-y-6">
-                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] max-h-[480px]">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] max-h-[480px]">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-display flex items-center gap-2">
                       <AlertTriangle className="h-5 w-5 text-destructive" />
@@ -332,6 +365,11 @@ export default function Cobrancas() {
 
             <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <NegociacaoIA
+                clienteNome={selectedDevedor?.cliente_nome}
+                onPropostaAceita={(proposta) => {
+                  setPropostaIA(proposta);
+                  setAcordoDialogOpen(true);
+                }}
                 contasVencidas={
                   topDevedores?.map((d) => ({
                     id: d.cliente_id || '',
@@ -342,7 +380,7 @@ export default function Cobrancas() {
                   })) || []
                 }
               />
-              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
+              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />
@@ -369,21 +407,25 @@ export default function Cobrancas() {
                   )}
                 </CardContent>
               </Card>
+              <AcordosAtivosPanel />
             </motion.div>
-          </TabsContent>
-        </Tabs>
-      </motion.div>
-
-      {currentEmpresaId && (
-        <AcordoParcelamentoDialog
-          open={acordoDialogOpen}
-          onOpenChange={setAcordoDialogOpen}
-          contasReceberId={selectedDevedor?.conta_ids}
-          clienteNome={selectedDevedor?.cliente_nome}
-          valorTotal={selectedDevedor?.valor_total}
-          empresaId={currentEmpresaId}
-        />
-      )}
-    </MainLayout>
+          </QueryBoundary>
+        </TabsContent>
+        {currentEmpresaId && (
+          <AcordoParcelamentoDialog
+            open={acordoDialogOpen}
+            onOpenChange={(open) => {
+              setAcordoDialogOpen(open);
+              if (!open) setPropostaIA(null);
+            }}
+            contasReceberId={selectedDevedor?.conta_ids}
+            clienteNome={selectedDevedor?.cliente_nome}
+            valorTotal={selectedDevedor?.valor_total}
+            propostaIA={propostaIA}
+            empresaId={currentEmpresaId}
+          />
+        )}
+      </Tabs>
+    </motion.div>
   );
 }

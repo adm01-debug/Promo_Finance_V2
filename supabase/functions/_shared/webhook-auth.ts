@@ -7,16 +7,34 @@
  * auditoria, poluir filas de sincronização).
  *
  * Modos aceitos, nesta ordem:
- *  1. Assinatura HMAC-SHA256 do corpo bruto (hex ou base64) em um dos headers
- *     configurados pelo provedor.
- *  2. Token compartilhado estático em `x-webhook-token`.
+ *  1. Assinatura HMAC-SHA256 (hex ou base64) em um dos headers configurados
+ *     pelo provedor, com anti-replay (timestamp + nonce). Formato novo: a base
+ *     assinada é `${timestamp}.${nonce}.${corpoBruto}` — um HMAC capturado
+ *     nesse formato não serve com timestamp/nonce novos. HMAC só do corpo é o
+ *     formato legado.
+ *  2. Token compartilhado estático em `x-webhook-token`, com o mesmo
+ *     timestamp + nonce quando o remetente os envia.
+ *
+ * E-168 — modo legado (HMAC só do corpo; token sem timestamp/nonce): aceito
+ * com aviso enquanto `WEBHOOK_AUTH_LEGADO` não for `off`, e o padrão (env
+ * ausente) é LIGADO. RISCO ABERTO enquanto ele estiver ligado: a assinatura
+ * legada não cobre timestamp/nonce, então um HMAC só do corpo capturado pode
+ * ser reenviado indefinidamente trocando `x-webhook-timestamp` e
+ * `x-webhook-nonce` — o nonce barra só a cópia exata. Hoje nenhum remetente
+ * em produção assina `timestamp.nonce.corpo`; o anti-replay só fecha de fato
+ * com `WEBHOOK_AUTH_LEGADO=off`, depois de migrar os remetentes.
+ * TAREFA E-168 (data-alvo proposta 2027-01-31, confirmar com o dono):
+ * (1) migrar n8n, Bitrix24, Bling e WhatsApp para assinar
+ * `timestamp.nonce.corpo` ou mandar token + timestamp + nonce; (2) acompanhar
+ * o aviso "assina só o corpo (legado)" nos logs até zerar; (3) setar o secret
+ * `WEBHOOK_AUTH_LEGADO=off` e inverter o teste "legado padrão reaceita…".
  *
  * O segredo é lido de `integration_secrets` (tabela server-only, sem policies)
  * com fallback para variável de ambiente. Se nenhum segredo estiver
  * configurado a função FALHA FECHADA (503) — nunca aceita tráfego anônimo.
  */
 
-import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 /** Headers de assinatura conhecidos por provedor (ordem de preferência). */
 const SIGNATURE_HEADERS: Record<string, readonly string[]> = {
@@ -53,11 +71,16 @@ function jsonResponse(
   });
 }
 
-/** Comparação de tamanho fixo para evitar vazamento por curto-circuito. */
-function equals(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
+/** Compara strings sem vazar conteudo nem tamanho por tempo de execucao. */
+async function equals(a: string, b: string): Promise<boolean> {
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(a)),
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(b)),
+  ]);
+  const ua = new Uint8Array(ha);
+  const ub = new Uint8Array(hb);
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
   return diff === 0;
 }
 
@@ -123,6 +146,128 @@ export async function resolveSecret(
 }
 
 /**
+ * E-168: janela aceita para o timestamp do remetente. 5 minutos cobre a folga
+ * normal de retry dos provedores e limita a vida de uma assinatura capturada.
+ */
+export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;
+
+/** Headers de timestamp aceitos (provedor ou genericamente o nosso). */
+const TIMESTAMP_HEADERS = [
+  'x-webhook-timestamp',
+  'x-bitrix-timestamp',
+  'x-bling-timestamp',
+  'x-timestamp',
+] as const;
+
+const NONCE_HEADER = 'x-webhook-nonce';
+
+/**
+ * Le o timestamp do header e valida a janela. Retorna `null` quando nao ha
+ * timestamp, ou o motivo da rejeicao. Aceita segundos ou milissegundos.
+ */
+function validaTimestamp(req: Request): { ok: true } | { ok: false; reason: string } {
+  const bruto = lerTimestamp(req);
+  if (!bruto) return { ok: false, reason: 'timestamp_missing' };
+
+  const n = Number(bruto);
+  if (!Number.isFinite(n) || n <= 0) return { ok: false, reason: 'timestamp_invalid' };
+
+  // Segundos (10 digitos) vs milissegundos (13 digitos).
+  const ms = n < 1e12 ? n * 1000 : n;
+  if (Math.abs(Date.now() - ms) > JANELA_TIMESTAMP_MS) {
+    return { ok: false, reason: 'timestamp_out_of_window' };
+  }
+  return { ok: true };
+}
+
+/**
+ * Reserva o nonce na chave (source, nonce) de `webhook_nonce`. O indice
+ * unico e o arbitro: a primeira requisicao ganha, o reenvio falha. Isso e o
+ * que impede reusar a mesma assinatura com um externalId sintetico novo.
+ * E-168: falha fechada — sem conseguir gravar o nonce nao ha como provar que
+ * nao e replay, entao a requisicao e recusada (503, o provedor reenvia).
+ */
+async function reservaNonce(
+  supabase: SupabaseClient,
+  provider: string,
+  nonce: string
+): Promise<'reservado' | 'repetido' | 'erro'> {
+  try {
+    const { error } = await supabase.from('webhook_nonce').insert({ source: provider, nonce });
+    if (!error) return 'reservado';
+    // 23505 = unique_violation: nonce ja usado.
+    if (error.code === '23505') return 'repetido';
+    console.error(`[webhook-auth] Nao foi possivel reservar nonce: ${error.message}`);
+    return 'erro';
+  } catch (err) {
+    console.error(
+      `[webhook-auth] Nao foi possivel reservar nonce: ${err instanceof Error ? err.message : String(err)}`
+    );
+    return 'erro';
+  }
+}
+
+/** `WEBHOOK_AUTH_LEGADO=off` desliga HMAC só do corpo e token sem timestamp/nonce. */
+export function modoLegadoPermitido(): boolean {
+  const v = Deno.env.get('WEBHOOK_AUTH_LEGADO')?.trim().toLowerCase();
+  return !(v === 'off' || v === 'false' || v === '0' || v === 'desligado');
+}
+
+function lerTimestamp(req: Request): string | null {
+  for (const h of TIMESTAMP_HEADERS) {
+    const v = req.headers.get(h)?.trim();
+    if (v) return v;
+  }
+  return null;
+}
+
+/** Janela de tempo + nonce de uso unico. `null` = passou. */
+async function verificaAntiReplay(
+  supabase: SupabaseClient,
+  provider: string,
+  req: Request,
+  corsHeaders: Record<string, string>
+): Promise<WebhookAuthFail | null> {
+  const ts = validaTimestamp(req);
+  if (!ts.ok) {
+    console.warn(`[webhook-auth] ${ts.reason} para "${provider}".`);
+    return {
+      ok: false,
+      reason: ts.reason,
+      response: jsonResponse({ error: 'Requisi\u00e7\u00e3o expirada' }, 401, corsHeaders),
+    };
+  }
+
+  const nonce = req.headers.get(NONCE_HEADER)?.trim();
+  if (!nonce) {
+    console.warn(`[webhook-auth] nonce ausente para "${provider}".`);
+    return {
+      ok: false,
+      reason: 'nonce_missing',
+      response: jsonResponse({ error: 'Requisi\u00e7\u00e3o sem identificador' }, 401, corsHeaders),
+    };
+  }
+
+  const reserva = await reservaNonce(supabase, provider, nonce);
+  if (reserva === 'repetido') {
+    console.warn(`[webhook-auth] replay detectado para "${provider}".`);
+    return {
+      ok: false,
+      reason: 'replay',
+      response: jsonResponse({ error: 'Requisi\u00e7\u00e3o repetida' }, 409, corsHeaders),
+    };
+  }
+  if (reserva === 'erro') {
+    return {
+      ok: false,
+      reason: 'nonce_store_unavailable',
+      response: jsonResponse({ error: 'Webhook indispon\u00edvel' }, 503, corsHeaders),
+    };
+  }
+  return null;
+}
+
+/**
  * Autentica um webhook. Deve ser chamada com o corpo BRUTO (texto), antes de
  * qualquer `JSON.parse`, porque a assinatura cobre os bytes originais.
  */
@@ -149,17 +294,44 @@ export async function authenticateWebhook(
     };
   }
 
-  // 1) Assinatura HMAC do corpo bruto.
+  // 1) Assinatura HMAC. Base nova: `${timestamp}.${nonce}.${corpo}`; legado: corpo.
   const headers = SIGNATURE_HEADERS[provider] ?? DEFAULT_SIGNATURE_HEADERS;
+  const timestamp = lerTimestamp(req);
+  const nonce = req.headers.get(NONCE_HEADER)?.trim();
   for (const header of headers) {
     const provided = req.headers.get(header)?.trim();
     if (!provided) continue;
 
     // Alguns provedores prefixam com o algoritmo (`sha256=...`).
     const normalized = provided.replace(/^sha256=/i, '').trim();
-    const digest = await hmacSha256(secret, rawBody);
+    const confere = async (base: string) => {
+      const digest = await hmacSha256(secret, base);
+      const hex = await equals(normalized.toLowerCase(), toHex(digest));
+      const b64 = await equals(normalized, toBase64(digest));
+      return hex || b64;
+    };
 
-    if (equals(normalized.toLowerCase(), toHex(digest)) || equals(normalized, toBase64(digest))) {
+    const assinaTimestamp =
+      timestamp !== null && !!nonce && (await confere(`${timestamp}.${nonce}.${rawBody}`));
+    const soCorpo = !assinaTimestamp && (await confere(rawBody));
+
+    if (assinaTimestamp || soCorpo) {
+      if (soCorpo) {
+        if (!modoLegadoPermitido()) {
+          console.warn(`[webhook-auth] HMAC sem timestamp assinado para "${provider}".`);
+          return {
+            ok: false,
+            reason: 'unsigned_timestamp',
+            response: jsonResponse({ error: 'Assinatura inválida' }, 401, corsHeaders),
+          };
+        }
+        console.warn(
+          `[webhook-auth] "${provider}" assina só o corpo (legado) — assine ` +
+            'timestamp.nonce.corpo antes de WEBHOOK_AUTH_LEGADO=off.'
+        );
+      }
+      const falha = await verificaAntiReplay(supabase, provider, req, corsHeaders);
+      if (falha) return falha;
       return { ok: true, mode: 'hmac' };
     }
 
@@ -171,9 +343,25 @@ export async function authenticateWebhook(
     };
   }
 
-  // 2) Token compartilhado (provedores sem suporte a HMAC).
+  // 2) Token compartilhado (provedores sem suporte a HMAC). Com timestamp ou
+  // nonce presentes, passam pelo mesmo anti-replay do HMAC.
   const token = req.headers.get('x-webhook-token')?.trim();
-  if (token && equals(token, secret)) {
+  if (token && (await equals(token, secret))) {
+    if (timestamp !== null || nonce) {
+      const falha = await verificaAntiReplay(supabase, provider, req, corsHeaders);
+      if (falha) return falha;
+    } else if (!modoLegadoPermitido()) {
+      console.warn(`[webhook-auth] token sem timestamp/nonce para "${provider}".`);
+      return {
+        ok: false,
+        reason: 'timestamp_missing',
+        response: jsonResponse({ error: 'Requisi\u00e7\u00e3o expirada' }, 401, corsHeaders),
+      };
+    } else {
+      console.warn(
+        `[webhook-auth] "${provider}" usa x-webhook-token sem timestamp/nonce (legado).`
+      );
+    }
     return { ok: true, mode: 'token' };
   }
 

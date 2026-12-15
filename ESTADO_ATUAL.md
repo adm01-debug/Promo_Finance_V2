@@ -30,7 +30,7 @@ suporta a maior parte dele**. O problema não é o código: é o **fio partido e
 |                                                                    |                                                                                               |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | **Código escrito**                                                 | 278.451 linhas em `src/` (1.739 arquivos) + 32.910 em Edge Functions + 38.280 em migrations   |
-| **Superfície funcional**                                           | 129 rotas · 174 arquivos de página · 242 hooks · 102 Edge Functions · 523 migrations          |
+| **Superfície funcional**                                           | 129 rotas · 174 arquivos de página · 242 hooks · 114 Edge Functions · 523 migrations          |
 | **Banco vivo**                                                     | 242 tabelas · 18 views · 1 matview · 141 funções · 455 policies · 80 triggers                 |
 | **🔴 Tabelas que o código usa e que NÃO existem no banco**         | **46** (33 com consumidor ativo, em **121 pontos de chamada**)                                |
 | **🔴 RPCs que o código chama e que NÃO existem no banco**          | **15**                                                                                        |

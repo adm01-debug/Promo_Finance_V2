@@ -3,7 +3,7 @@
 // (conta_pagar / conta_receber / movimentacao) gerando um lançamento
 // contábil em partidas dobradas.
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import {
@@ -11,15 +11,18 @@ import {
   validatePayload,
   createErrorResponse,
 } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 // Body interface removed in favor of Zod schema
 
-function renderTemplate(tpl: string, data: Record<string, unknown>): string {
-  return tpl.replace(/\{(\w+)\}/g, (_, k) => String(data[k] ?? ''));
+function renderTemplate(tpl: string | null | undefined, data: Record<string, unknown>): string {
+  // Regra de automação sem historico_template (insert legado/null) cai no
+  // default histórico do schema ({descricao}) em vez de derrubar a função.
+  return (tpl ?? '{descricao}').replace(/\{(\w+)\}/g, (_, k) => String(data[k] ?? ''));
 }
 
-Deno.serve(
-  withEdgeObservability('contabilizar-evento', async (req) => {
+export function handler(req: Request): Promise<Response> {
+  return withEdgeObservability('contabilizar-evento', async (req) => {
     const corsHeaders = corsHeadersPara(req);
     if (req.method === 'OPTIONS') {
       return new Response('ok', { headers: corsHeaders });
@@ -31,10 +34,7 @@ Deno.serve(
 
     const auth = req.headers.get('Authorization');
     if (!auth) {
-      return new Response(JSON.stringify({ error: 'unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'unauthorized');
     }
 
     // Validar JWT
@@ -43,17 +43,14 @@ Deno.serve(
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'invalid token' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'invalid token');
     }
     const userId = userData.user.id;
 
     const rawBody = await req.json().catch(() => ({}));
     const validation = validatePayload(ContabilizarEventoSchema, rawBody, 'contabilizar-evento');
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const body = validation.data;
 
@@ -83,24 +80,25 @@ Deno.serve(
           .maybeSingle(),
       ]);
       if (!papeis?.length || !vinculo) {
-        return new Response(
-          JSON.stringify({ error: 'Sem permissão para contabilizar eventos desta empresa' }),
-          {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'FORBIDDEN', 'Sem permissão para contabilizar eventos desta empresa');
       }
     }
 
     // Idempotência: já contabilizado?
-    const { data: existente } = await admin
+    const { data: existente, error: existenteErr } = await admin
       .from('eventos_contabilizacao_log')
       .select('id, lancamento_id')
       .eq('tipo_evento', body.tipo_evento)
       .eq('evento_id', body.evento_id)
       .eq('status', 'sucesso')
       .maybeSingle();
+
+    // Ignorar este erro transformava falha de leitura em "nunca contabilizado"
+    // e gerava lançamento duplicado no plano de contas.
+    if (existenteErr) {
+      console.error('[contabilizar-evento] falha ao consultar idempotência:', existenteErr.message);
+      return problem(req, 'INTERNAL', `Falha na checagem de idempotência: ${existenteErr.message}`);
+    }
 
     if (existente) {
       return new Response(
@@ -125,10 +123,7 @@ Deno.serve(
       .order('prioridade', { ascending: true });
 
     if (regrasErr) {
-      return new Response(JSON.stringify({ error: regrasErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', regrasErr.message);
     }
 
     // Selecionar regra: prioriza categoria match
@@ -138,13 +133,21 @@ Deno.serve(
         regras?.find((r) => !r.categoria_id));
 
     if (!regra) {
-      await admin.from('eventos_contabilizacao_log').insert({
-        empresa_id: body.empresa_id,
-        tipo_evento: body.tipo_evento,
-        evento_id: body.evento_id,
-        status: 'sem_regra',
-        detalhe: 'Nenhuma regra ativa encontrada',
-      });
+      // Simulação (dry_run) não grava no histórico: o painel lê os últimos eventos
+      // e o contador "Sem regra" desta tabela.
+      if (!body.dry_run) {
+        const { error: semRegraErr } = await admin.from('eventos_contabilizacao_log').insert({
+          evento: `${body.tipo_evento}.manual`,
+          empresa_id: body.empresa_id,
+          tipo_evento: body.tipo_evento,
+          evento_id: body.evento_id,
+          status: 'sem_regra',
+          detalhe: 'Nenhuma regra ativa encontrada',
+        });
+        if (semRegraErr) {
+          console.error('[contabilizar-evento] falha ao registrar sem_regra:', semRegraErr.message);
+        }
+      }
       return new Response(JSON.stringify({ status: 'sem_regra' }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -191,6 +194,7 @@ Deno.serve(
 
     if (lancErr || !lanc) {
       await admin.from('eventos_contabilizacao_log').insert({
+        evento: `${body.tipo_evento}.manual`,
         empresa_id: body.empresa_id,
         tipo_evento: body.tipo_evento,
         evento_id: body.evento_id,
@@ -198,24 +202,21 @@ Deno.serve(
         status: 'erro',
         detalhe: lancErr?.message ?? 'falha lancamento',
       });
-      return new Response(JSON.stringify({ error: lancErr?.message ?? 'falha lancamento' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', lancErr?.message ?? 'falha lancamento');
     }
 
     const { error: partErr } = await admin.from('partidas_contabeis').insert([
       {
         lancamento_id: lanc.id,
-        conta_id: regra.conta_debito_id,
-        tipo: 'D',
+        conta_contabil_id: regra.conta_debito_id,
+        tipo: 'debito',
         valor: body.valor,
         historico_complementar: historico,
       },
       {
         lancamento_id: lanc.id,
-        conta_id: regra.conta_credito_id,
-        tipo: 'C',
+        conta_contabil_id: regra.conta_credito_id,
+        tipo: 'credito',
         valor: body.valor,
         historico_complementar: historico,
       },
@@ -224,6 +225,7 @@ Deno.serve(
     if (partErr) {
       await admin.from('lancamentos_contabeis').delete().eq('id', lanc.id);
       await admin.from('eventos_contabilizacao_log').insert({
+        evento: `${body.tipo_evento}.manual`,
         empresa_id: body.empresa_id,
         tipo_evento: body.tipo_evento,
         evento_id: body.evento_id,
@@ -231,13 +233,11 @@ Deno.serve(
         status: 'erro',
         detalhe: partErr.message,
       });
-      return new Response(JSON.stringify({ error: partErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', partErr.message);
     }
 
-    await admin.from('eventos_contabilizacao_log').insert({
+    const { error: logErr } = await admin.from('eventos_contabilizacao_log').insert({
+      evento: `${body.tipo_evento}.manual`,
       empresa_id: body.empresa_id,
       tipo_evento: body.tipo_evento,
       evento_id: body.evento_id,
@@ -245,6 +245,18 @@ Deno.serve(
       lancamento_id: lanc.id,
       status: 'sucesso',
     });
+
+    // Este registro é o marcador de idempotência: sem ele, reprocessar o mesmo
+    // evento cria um segundo lançamento. O lançamento é preservado (não é dado
+    // inválido), mas o chamador precisa saber que a marcação falhou.
+    if (logErr) {
+      console.error('[contabilizar-evento] falha ao registrar idempotência:', logErr.message);
+      return problem(
+        req,
+        'INTERNAL',
+        `Lançamento ${lanc.id} criado, mas o registro de idempotência falhou: ${logErr.message}`
+      );
+    }
 
     return new Response(
       JSON.stringify({
@@ -257,5 +269,9 @@ Deno.serve(
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       }
     );
-  })
-);
+  })(req);
+}
+
+if (import.meta.main) {
+  Deno.serve(handler);
+}

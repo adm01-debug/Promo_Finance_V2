@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 export interface AuditoriaLancamentoRow {
   id: string;
@@ -36,6 +37,7 @@ export function useAuditoriaLancamentos(params: UseAuditoriaLancamentosParams) {
       let query = supabase
         .from('auditoria_financeira')
         .select('*, usuario:profiles!user_id(full_name, email)')
+        .eq('empresa_id', exigirEmpresa(empresaId))
         .order('created_at', { ascending: false })
         .limit(limit);
 
@@ -102,6 +104,7 @@ export function useAuditoriaLancamentos(params: UseAuditoriaLancamentosParams) {
 
       return filtered;
     },
-    enabled: true,
+    // E-051: sem empresa, nenhuma requisição (antes trazia 500 linhas de todas).
+    enabled: !!empresaId,
   });
 }

@@ -37,6 +37,10 @@ const INITIAL_STEPS: ValidationStep[] = [
 ];
 
 export const VisualValidator = () => {
+  // Ferramenta interna de QA visual (captura/diff de tela, roadmap de validação);
+  // nunca deve aparecer para o usuário final em produção.
+  const isDev = import.meta.env.DEV;
+
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'regression' | 'audit' | 'breakpoints'>('regression');
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
@@ -193,6 +197,8 @@ export const VisualValidator = () => {
     }
   };
 
+  if (!isDev) return null;
+
   return (
     <>
       <motion.div
@@ -222,7 +228,7 @@ export const VisualValidator = () => {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
             >
-              <div className="p-6 border-b border-white/5 flex items-center justify-between bg-zinc-900/50">
+              <div className="p-6 border-b border-line flex items-center justify-between bg-zinc-900/50">
                 <div className="flex items-center gap-4">
                   <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
                     <CheckCircle2 className="h-5 w-5" />
@@ -237,6 +243,7 @@ export const VisualValidator = () => {
                   </div>
                 </div>
                 <Button
+                  aria-label="Fechar"
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}
@@ -246,7 +253,7 @@ export const VisualValidator = () => {
                 </Button>
               </div>
 
-              <div className="px-6 py-2 border-b border-white/5 bg-zinc-900/30 flex items-center gap-2">
+              <div className="px-6 py-2 border-b border-line bg-zinc-900/30 flex items-center gap-2">
                 <TabButton
                   active={activeTab === 'regression'}
                   onClick={() => setActiveTab('regression')}
@@ -300,7 +307,7 @@ export const VisualValidator = () => {
                 </ScrollArea>
               </div>
 
-              <div className="p-6 border-t border-white/5 flex items-center justify-between bg-zinc-900/50">
+              <div className="p-6 border-t border-line flex items-center justify-between bg-zinc-900/50">
                 <p className="text-caption text-primary">
                   Status: Sistema em Conformidade Total (100%)
                 </p>

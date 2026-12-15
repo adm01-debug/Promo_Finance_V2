@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "x-trim": true,
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "x-trim": true,
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "companyId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "x-trim": true,
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "event": {
+      "type": "string",
+      "x-trim": true,
+      "minLength": 1
+    },
+    "module": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "retries": {
+      "type": "number"
+    }
+  },
+  "required": ["event", "data"],
+  "additionalProperties": false
+}

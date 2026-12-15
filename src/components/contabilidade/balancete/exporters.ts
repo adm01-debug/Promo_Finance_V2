@@ -1,5 +1,4 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '@/lib/formatters';
 import {
   splitSaldo,
@@ -63,7 +62,12 @@ export function exportBalanceteCSV(rows: BalanceteRow[], totais: BalanceteTotais
   downloadCSV(lines.join('\n'), buildFilename('balancete-verificacao', ctx));
 }
 
-export function exportBalancetePDF(rows: BalanceteRow[], totais: BalanceteTotais, ctx: PeriodoCtx) {
+export async function exportBalancetePDF(
+  rows: BalanceteRow[],
+  totais: BalanceteTotais,
+  ctx: PeriodoCtx
+) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
   drawHeader(doc, 'BALANCETE DE VERIFICAÇÃO', ctx);
 

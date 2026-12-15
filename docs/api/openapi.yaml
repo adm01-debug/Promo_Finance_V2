@@ -317,11 +317,19 @@ paths:
       summary: Callback de workflows n8n
       description: >-
         Endpoint genérico para workflows n8n gravarem resultados. Autenticado
-        pelo header x-n8n-secret (comparado a N8N_CALLBACK_SECRET).
+        por HMAC-SHA256 do corpo (x-n8n-signature: sha256=<hex>, chave
+        N8N_CALLBACK_SECRET). Fallback transitório: x-n8n-secret com o mesmo
+        valor, desligável por N8N_CALLBACK_SEGREDO_ESTATICO=off.
       parameters:
+        - name: x-n8n-signature
+          in: header
+          required: false
+          description: 'sha256=<hex> do HMAC-SHA256 do corpo; exigido quando x-n8n-secret não é enviado'
+          schema: { type: string }
         - name: x-n8n-secret
           in: header
-          required: true
+          required: false
+          description: 'fallback transitório (segredo estático)'
           schema: { type: string }
       requestBody:
         required: true

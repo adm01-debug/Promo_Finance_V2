@@ -1,11 +1,14 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
+import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { z } from 'npm:zod@3.23.8';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { respostaIntegracaoDesativada, withTimeout } from '../_shared/resilience.ts';
+// Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
+const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 const log = createLogger('sync-profile-to-bitrix');
 
 const _SyncProfileSchema = z
@@ -61,16 +64,21 @@ async function getBitrixToken(admin: ReturnType<typeof createClient>): Promise<s
 
     if (tokenRow.refresh_token && BITRIX_DOMAIN && BITRIX_CLIENT_ID && BITRIX_CLIENT_SECRET) {
       try {
-        const r = await fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            grant_type: 'refresh_token',
-            client_id: BITRIX_CLIENT_ID,
-            client_secret: BITRIX_CLIENT_SECRET,
-            refresh_token: tokenRow.refresh_token,
-          }),
-        });
+        const r = await withTimeout(
+          (signal) =>
+            fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                grant_type: 'refresh_token',
+                client_id: BITRIX_CLIENT_ID,
+                client_secret: BITRIX_CLIENT_SECRET,
+                refresh_token: tokenRow.refresh_token,
+              }),
+              signal,
+            }),
+          OAUTH_TOKEN_TIMEOUT_MS
+        );
         if (r.ok) {
           const d = await r.json();
           const newExp = new Date(Date.now() + (d.expires_in || 3600) * 1000).toISOString();
@@ -148,11 +156,18 @@ Deno.serve(
       let body: SyncBody;
       try {
         const _raw = await req.json();
-        const _v = await validateContract(_SyncProfileSchema, _raw);
+        const _v = await validateContract(_SyncProfileSchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as SyncBody;
       } catch {
-        return res({ error: 'invalid_json' }, 400);
+        return res(
+          {
+            code: VALIDATION_ERROR_CODE,
+            message: 'JSON malformado',
+            fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+          },
+          422
+        );
       }
 
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE);

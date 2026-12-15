@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardFooter } from '@/components/ui/card'
 import { reportErrorToTracker, errorTracker, redactPath } from '@/lib/error-tracking';
 import { reportError as reportToTelemetry } from '@/lib/telemetry';
 import { motion } from 'framer-motion';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   children: ReactNode;
@@ -190,7 +191,7 @@ Component Stack: ${this.state.errorInfo?.componentStack || 'N/A'}
               {/* Link de suporte */}
               <button
                 className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 mx-auto mt-2"
-                onClick={() => window.open('mailto:suporte@empresa.com', '_blank')}
+                onClick={() => openExternal('mailto:suporte@empresa.com')}
               >
                 <MessageCircle className="h-3 w-3" />
                 Precisa de ajuda? Fale com o suporte

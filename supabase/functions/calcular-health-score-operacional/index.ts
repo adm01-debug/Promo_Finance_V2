@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   OptionalEmpresaIdSchema,
   validatePayload,
@@ -10,6 +10,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -163,32 +165,35 @@ async function calcularEmpresa(client: ReturnType<typeof createClient>, empresaI
 }
 
 async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
-  const apiKey = Deno.env.get('LOVABLE_API_KEY');
+  const apiKey = Deno.env.get('OPENROUTER_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
-    const resp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
-          },
-          {
-            role: 'user',
-            content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
-          },
-        ],
-      }),
-    });
+    const { response: resp, text: respText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
+            },
+            {
+              role: 'user',
+              content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
+            },
+          ],
+        }),
+      }
+    );
     if (!resp.ok) return '_Falha ao gerar insights._';
-    const data = await resp.json();
+    const data = JSON.parse(respText);
     return data?.choices?.[0]?.message?.content ?? '_Sem insights._';
   } catch {
     return '_Erro ao consultar IA._';
@@ -212,6 +217,21 @@ serve(
         const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
         const client = createClient(url, key);
 
+        // STEP 36: só a chamada de usuário é limitada; cron interno roda 1x por dia
+        // e aplicar limite por IP bloquearia o próprio agendador.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(client, {
+            endpoint: 'calcular-health-score-operacional',
+            ip,
+            limit: 20,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
+
         const rawBody = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
         const validation = validatePayload(
           OptionalEmpresaIdSchema,
@@ -219,7 +239,7 @@ serve(
           'calcular-health-score-operacional'
         );
         if (!validation.success) {
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
         const empresaIdFiltro = validation.data.empresa_id ?? null;
 
@@ -230,13 +250,7 @@ serve(
           });
           if (!isAdmin) {
             if (!empresaIdFiltro) {
-              return new Response(
-                JSON.stringify({ error: 'Apenas admin pode rodar para todas as empresas' }),
-                {
-                  status: 403,
-                  headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-                }
-              );
+              return problem(req, 'FORBIDDEN', 'Apenas admin pode rodar para todas as empresas');
             }
             const { data: vinculo } = await client
               .from('user_empresas')
@@ -246,10 +260,7 @@ serve(
               .eq('ativo', true)
               .maybeSingle();
             if (!vinculo) {
-              return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-                status: 403,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+              return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
             }
           }
         }
@@ -312,10 +323,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'unknown' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'unknown');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

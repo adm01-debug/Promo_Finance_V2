@@ -29,6 +29,8 @@ jobs:
   # O job migrate só roda quando todos os secrets necessários estão presentes.
   check-secrets:
     runs-on: ubuntu-latest
+    # Etapa 083: PROD_DB_URL vem do environment Production.
+    environment: Production
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
@@ -62,6 +64,8 @@ jobs:
     needs: check-secrets
     if: needs.check-secrets.outputs.ready == 'true'
     runs-on: ubuntu-latest
+    # Etapa 083: PROD_DB_URL vem do environment Production.
+    environment: Production
     timeout-minutes: 30
     env:
       PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
@@ -73,7 +77,7 @@ jobs:
       REQUIRED_SECRETS: ${{ vars.REQUIRED_SECRETS }}
       PROD_PROJECT_REF: ${{ vars.PROD_PROJECT_REF }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

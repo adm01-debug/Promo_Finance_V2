@@ -1,5 +1,5 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { toast } from 'sonner';
 import { applyPdfLayout, getAutoTableMargins, getContentStartY, PDF_BRAND } from '@/lib/pdf-layout';
 import { agruparValidacoes } from '@/lib/sped-validacoes-categorias';
@@ -76,7 +76,7 @@ export function exportarJson({
   }
 }
 
-export function exportarPdf({
+export async function exportarPdf({
   arquivo,
   erros,
   avisos,
@@ -85,10 +85,11 @@ export function exportarPdf({
   busca,
   baseFilename,
   apenasFiltrados = false,
-}: ExportArgs): void {
+}: ExportArgs): Promise<void> {
   try {
     const errosExp = apenasFiltrados ? errosFiltrados : erros;
     const avisosExp = apenasFiltrados ? avisosFiltrados : avisos;
+    const { jsPDF, autoTable } = await carregarJsPDF();
     const doc = new jsPDF({ orientation: 'portrait' });
     const margins = getAutoTableMargins();
     const pageWidth = doc.internal.pageSize.getWidth();

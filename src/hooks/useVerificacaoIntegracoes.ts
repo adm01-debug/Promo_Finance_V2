@@ -39,7 +39,7 @@ export interface VerificacaoIntegracoesData {
 }
 
 interface PartidaRow {
-  tipo: 'D' | 'C';
+  tipo: 'debito' | 'credito';
   valor: number;
 }
 
@@ -85,10 +85,10 @@ export function useVerificacaoIntegracoes(empresaId?: string, ano?: number) {
         (l) => {
           const partidas = l.partidas || [];
           const totalD = partidas
-            .filter((p) => p.tipo === 'D')
+            .filter((p) => p.tipo === 'debito')
             .reduce((s, p) => s + Number(p.valor || 0), 0);
           const totalC = partidas
-            .filter((p) => p.tipo === 'C')
+            .filter((p) => p.tipo === 'credito')
             .reduce((s, p) => s + Number(p.valor || 0), 0);
           const diff = Math.abs(totalD - totalC);
           let status_consistencia: StatusConsistencia = 'ok';

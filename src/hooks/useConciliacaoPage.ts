@@ -1,8 +1,9 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useDebounce } from '@/hooks/useOptimizedQueries';
-import { useContasBancarias, useContasPagar, useContasReceber } from '@/hooks/useFinancialData';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
+import { useQueryClient } from '@tanstack/react-query';
 import { useConciliacao } from '@/hooks/useConciliacao';
+import { SESSOES_CONCILIACAO_KEY, executarLoteComSessao } from '@/hooks/useSessoesConciliacao';
 import { supabase } from '@/integrations/supabase/client';
 import { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
 import { encontrarTodosMatches, calcularEstatisticasMatch } from '@/lib/transaction-matcher';
@@ -11,6 +12,7 @@ import { toast } from 'sonner';
 import {
   montarLancamentosSistema,
   buscarConfigConciliacao,
+  persistirExtratoImportado,
   aplicarConciliacoesAutomaticas,
   filtrarTransacoes,
   montarExportData,
@@ -19,13 +21,15 @@ import {
 import type { TransacaoExtrato } from './conciliacaoPage.types';
 import {
   useContaBancariaSelecionada,
+  useDadosConciliacaoDaEmpresa,
   useFiltrosConciliacaoPersistidos,
   useTransacoesBancariasSelecionadas,
 } from './useConciliacaoPageState';
 import { useConciliacaoIgnorarActions } from './useConciliacaoIgnorarActions';
 
 export function useConciliacaoPage() {
-  const { currentBankAccountId } = useGlobalFinancialFilter();
+  // N-022: filtros da URL/localStorage escopados pela empresa do filtro global.
+  const { currentBankAccountId, currentEmpresaId: empresaDoFiltro } = useGlobalFinancialFilter();
   const [mainTab, setMainTab] = useState('conciliacao');
   const [statusTab, setStatusTab] = useState('pendentes');
   const [selectedBanco, setSelectedBanco] = useContaBancariaSelecionada(currentBankAccountId);
@@ -45,16 +49,17 @@ export function useConciliacaoPage() {
   const { transacoes, setTransacoes, ...query } = useTransacoesBancariasSelecionadas(selectedBanco);
   const [extratoImportado, setExtratoImportado] = useState<ExtratoOFX | null>(null);
   const [transacoesImportadas, setTransacoesImportadas] = useState<TransacaoOFX[]>([]);
-  const [filters, setFilters] = useFiltrosConciliacaoPersistidos();
+  const [filters, setFilters] = useFiltrosConciliacaoPersistidos(empresaDoFiltro);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showReportDialog, setShowReportDialog] = useState(false);
   const [importReport, setImportReport] = useState<ImportReport | null>(null);
   const [isProcessingImport, setIsProcessingImport] = useState(false);
 
-  const { data: contasBancarias } = useContasBancarias();
-  const { data: contasPagar } = useContasPagar();
-  const { data: contasReceber } = useContasReceber();
+  // Só a empresa ativa (E-052) — ver useDadosConciliacaoDaEmpresa.
+  const { currentEmpresaId, contasBancarias, contasPagar, contasReceber } =
+    useDadosConciliacaoDaEmpresa();
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
+  const queryClient = useQueryClient();
 
   const lancamentosSistema = useMemo(
     () =>
@@ -128,8 +133,6 @@ export function useConciliacaoPage() {
             });
 
             // Adicionar alerta automático no sistema
-            // TODO(2026-08-14): status/metadata removidos — não existem em alertas (types.ts canônico);
-            // cast `as never` removido (anti-padrão)
             // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
             await supabase.from('alertas').insert({
               empresa_id: contasBancarias?.find((c) => c.id === selectedBanco)?.empresa_id,
@@ -137,65 +140,79 @@ export function useConciliacaoPage() {
               prioridade: 'critica',
               titulo: 'Divergência de Saldo Bancário',
               mensagem: `O saldo final do extrato ${extrato.nomeArquivo} (R$ ${extrato.conta.saldoFinal.toFixed(2)}) não confere com o cálculo dos lançamentos. Diferença de R$ ${(extrato.conta.saldoFinal - saldoCalculado).toFixed(2)}.`,
+              // status: DEFAULT 'pendente' da coluna; nome do arquivo já vai na mensagem.
+              metadata: {
+                conta_bancaria_id: selectedBanco,
+                saldo_ofx: extrato.conta.saldoFinal,
+                saldo_calculado: saldoCalculado,
+              },
             });
           }
         }
       }
 
-      const novasTransacoes = extrato.transacoes.map(
-        (t: TransacaoOFX): TransacaoExtrato => ({
-          id: t.id,
-          data: t.data,
-          descricao: t.descricao,
-          valor: t.valor,
-          tipo: t.tipo,
-          conciliada: false,
-        })
-      );
+      const novasTransacoes = extrato.transacoes.map((t: TransacaoOFX): TransacaoExtrato => ({
+        id: t.id,
+        data: t.data,
+        descricao: t.descricao,
+        valor: t.valor,
+        tipo: t.tipo,
+        conciliada: false,
+      }));
 
-      let savedCount = extrato.transacoes.length;
-      let duplicateCount = 0;
-
-      if (selectedBanco) {
-        try {
-          // TODO(2026-08-14): insert em extratos_bancarios_importados removido — colunas usadas
-          // (nome_arquivo/hash_arquivo/total_transacoes/metadados) não existem no schema canônico;
-          // a tabela existe no types.ts com outro schema (arquivo_origem/hash_transacao/importado_em),
-          // então o insert original falharia com PGRST205 em runtime.
-
-          const result = await salvarExtratoBanco.mutateAsync({
-            extrato,
-            contaBancariaId: selectedBanco,
-          });
-          savedCount = result.saved;
-          duplicateCount = result.duplicates;
-        } catch (err) {
-          console.error('Failed to persist extrato:', err);
-        }
-      }
+      // `totalSalvas` só pode afirmar o que a persistência confirmou: antes
+      // partia do total do arquivo, então gravação que falhava (ou importação
+      // sem conta bancária) ainda anunciava tudo como salvo.
+      // Sem registro de cabeçalho do arquivo — `extratos_importacoes` não
+      // existe em produção e `extratos_bancarios_importados` é VIEW.
+      const { saved: savedCount, duplicates: duplicateCount } = await persistirExtratoImportado({
+        salvar: salvarExtratoBanco.mutateAsync,
+        extrato,
+        contaBancariaId: selectedBanco,
+      });
 
       const matches = encontrarTodosMatches(extrato.transacoes, lancamentosSistema);
       const estatisticas = calcularEstatisticasMatch(extrato.transacoes, matches);
 
       // Buscar configurações da conta
-      const config = await buscarConfigConciliacao(selectedBanco);
+      const config = await buscarConfigConciliacao(selectedBanco, currentEmpresaId);
 
-      const { autoConciliadas, valorAutoConciliado, matchesAlta } =
-        await aplicarConciliacoesAutomaticas({
-          transacoes: extrato.transacoes,
-          matches,
-          config,
-          novasTransacoes,
-          confirmarConciliacao,
-          selectedBanco,
-          onResolverManual: handleConciliarManual,
+      // Sessão do lote (sessoes_conciliacao): só quando o aceite automático vai
+      // rodar; abrir/fechar a sessão é acessório e nunca altera o resultado.
+      const { autoConciliadas, valorAutoConciliado, matchesAlta, idsPersistidos } =
+        await executarLoteComSessao({
+          sessao:
+            config.aceite_automatico && selectedBanco && currentEmpresaId
+              ? {
+                  empresaId: currentEmpresaId,
+                  contaBancariaId: selectedBanco,
+                  datas: extrato.transacoes.map((t) => t.data),
+                }
+              : null,
+          executar: () =>
+            aplicarConciliacoesAutomaticas({
+              transacoes: extrato.transacoes,
+              matches,
+              config,
+              novasTransacoes,
+              confirmarConciliacao,
+              selectedBanco,
+              onResolverManual: handleConciliarManual,
+            }),
+          totalDe: (r) => r.autoConciliadas,
+          aoFechar: () => queryClient.invalidateQueries({ queryKey: [SESSOES_CONCILIACAO_KEY] }),
         });
 
       setTransacoes((prev) => [...novasTransacoes, ...prev]);
+      // Só sai da fila de revisão quem realmente persistiu (aceite automático
+      // confirmado no banco); match alta que falhou permanece pendente.
       setTransacoesImportadas((prev) => [
         ...extrato.transacoes.filter((t) => {
           const s = matches.get(t.id);
-          return !s || s.length === 0 || s[0].confianca !== 'alta';
+          if (s && s.length > 0 && s[0].confianca === 'alta') {
+            return !idsPersistidos.includes(t.id);
+          }
+          return true;
         }),
         ...prev,
       ]);
@@ -205,7 +222,10 @@ export function useConciliacaoPage() {
       const valorPendente = extrato.transacoes
         .filter((t) => {
           const s = matches.get(t.id);
-          return !s || s.length === 0 || s[0].confianca !== 'alta';
+          if (s && s.length > 0 && s[0].confianca === 'alta') {
+            return !idsPersistidos.includes(t.id);
+          }
+          return true;
         })
         .reduce((sum, t) => sum + Math.abs(t.valor), 0);
 
@@ -222,15 +242,18 @@ export function useConciliacaoPage() {
       });
       setShowReportDialog(true);
       setIsProcessingImport(false);
+      // O diálogo de importação só marca como enviado o que entrou (N-131).
+      return { saved: savedCount, duplicates: duplicateCount };
     },
     [
       selectedBanco,
+      currentEmpresaId,
       lancamentosSistema,
       salvarExtratoBanco,
       confirmarConciliacao,
       contasBancarias,
       handleConciliarManual,
-      setTransacoes,
+      queryClient,
     ]
   );
 
@@ -244,15 +267,12 @@ export function useConciliacaoPage() {
           contaPagarId: tipo === 'pagar' ? lancamentoId : undefined,
           contaReceberId: tipo === 'receber' ? lancamentoId : undefined,
         });
-        setTransacoes((prev) =>
-          prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-        );
         setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
       } catch {
         // Toast já é exibido pelo onError da mutation em useConciliacao; não corrompemos o estado local.
       }
     },
-    [confirmarConciliacao, setTransacoes]
+    [confirmarConciliacao]
   );
 
   const handleRejeitarMatch = useCallback((transacaoId: string, _lancamentoId: string) => {
@@ -271,24 +291,16 @@ export function useConciliacaoPage() {
     [transacoes]
   );
 
+  // Callback `onSuccess` do ConciliacaoManualDialog: o diálogo JÁ persistiu a
+  // conciliação (confirmarConciliacao.mutateAsync, com ajusteCentavos) e só
+  // chama isto depois do sucesso. Confirmar de novo aqui gravava a mesma
+  // conciliação duas vezes (sem o ajuste de centavos) e repetia toast/confete.
+  // Por isso só atualiza o estado local.
   const handleManualSuccess = useCallback(
-    async (transacaoId: string, lancamentoId: string, tipo: 'pagar' | 'receber') => {
-      // Invariante de integridade: idêntica a `handleConfirmarMatch`.
-      try {
-        await confirmarConciliacao.mutateAsync({
-          transacaoId,
-          contaPagarId: tipo === 'pagar' ? lancamentoId : undefined,
-          contaReceberId: tipo === 'receber' ? lancamentoId : undefined,
-        });
-        setTransacoes((prev) =>
-          prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-        );
-        setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
-      } catch {
-        // Estado local preservado: transação continua pendente para reprocessamento.
-      }
+    (transacaoId: string, _lancamentoId: string, _tipo: 'pagar' | 'receber') => {
+      setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
     },
-    [confirmarConciliacao, setTransacoes]
+    []
   );
 
   const handleConciliar = useCallback((transacao: TransacaoExtrato) => {
@@ -317,14 +329,11 @@ export function useConciliacaoPage() {
     async (transacaoId: string) => {
       try {
         await desfazerConciliacao.mutateAsync(transacaoId);
-        setTransacoes((prev) =>
-          prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: false } : t))
-        );
       } catch {
         /* toast already handled */
       }
     },
-    [desfazerConciliacao, setTransacoes]
+    [desfazerConciliacao]
   );
 
   const handleBulkConciliar = useCallback(() => {
@@ -336,15 +345,9 @@ export function useConciliacaoPage() {
     toast.warning('Selecione o lançamento de cada transação para confirmar a conciliação.');
   }, [selectedIds.size]);
 
-  const handleSplitSuccess = useCallback(
-    (transacaoId: string) => {
-      setTransacoes((prev) =>
-        prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-      );
-      setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
-    },
-    [setTransacoes]
-  );
+  const handleSplitSuccess = useCallback((transacaoId: string) => {
+    setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
+  }, []);
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {

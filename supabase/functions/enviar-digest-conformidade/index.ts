@@ -26,6 +26,12 @@ import { hashAlertas, planejarEnvios } from '../_shared/obrigacoes/preferencias-
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 
 /** Prefixo gravado na coluna `tipo` pelo job de snapshots. */
 const PREFIXO_ALERTA = 'conformidade';
@@ -70,7 +76,11 @@ async function destinatariosAdmin(admin: ReturnType<typeof createClient>): Promi
   const { data: perfis } = await admin
     .from('profiles')
     .select('email')
-    .in('user_id', adminIds)
+    // `profiles.id` É o uid de auth; `profiles.user_id` está preenchido em 1 dos
+    // 3 perfis de produção, e filtrar por ele devolvia ZERO destinatário (os 2
+    // admins casam por `id`). Mesmo filtro que
+    // relatorio-diario-anomalias/index.ts:224 já usa.
+    .in('id', adminIds)
     .not('email', 'is', null);
   return [...new Set((perfis ?? []).map((p) => String(p.email)).filter((e) => e.includes('@')))];
 }
@@ -122,7 +132,8 @@ Deno.serve(
       // ---- Entrada -----------------------------------------------------------
       const raw = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
       const parsed = BodySchema.safeParse(raw ?? {});
-      if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
+      if (!parsed.success)
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
       const { empresaId, competencia, severidadeMinima, dryRun, limite, forcarGlobal } =
         parsed.data;
 
@@ -258,12 +269,18 @@ Deno.serve(
         const userIds = (prefsRaw ?? []).map((p) => String(p.user_id));
         const emailsPerfil = new Map<string, string>();
         if (userIds.length > 0) {
-          const { data: perfis } = await admin
-            .from('profiles')
-            .select('user_id,email')
-            .in('user_id', userIds);
-          for (const p of perfis ?? []) {
-            if (p.email) emailsPerfil.set(String(p.user_id), String(p.email));
+          // Mesma armadilha do fallback de admins: o uid de auth casa com
+          // `profiles.id`, e `profiles.user_id` está preenchido em 1 dos 3
+          // perfis de produção. Busca pelos dois e indexa pelos dois, para a
+          // preferência achar o e-mail por qualquer das duas convenções.
+          const [porId, porUserId] = await Promise.all([
+            admin.from('profiles').select('id,user_id,email').in('id', userIds),
+            admin.from('profiles').select('id,user_id,email').in('user_id', userIds),
+          ]);
+          for (const p of [...(porId.data ?? []), ...(porUserId.data ?? [])]) {
+            if (!p.email) continue;
+            emailsPerfil.set(String(p.id), String(p.email));
+            if (p.user_id) emailsPerfil.set(String(p.user_id), String(p.email));
           }
         }
 
@@ -372,20 +389,24 @@ Deno.serve(
         });
 
         if (!simulado) {
-          const resposta = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              'Content-Type': 'application/json',
+          const { response: resposta } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Hub Tributário <onboarding@resend.dev>',
+                to: [envio.email],
+                subject: digest.assunto,
+                html: digest.html,
+                text: digest.texto,
+              }),
             },
-            body: JSON.stringify({
-              from: Deno.env.get('RESEND_FROM') ?? 'Hub Tributário <onboarding@resend.dev>',
-              to: [envio.email],
-              subject: digest.assunto,
-              html: digest.html,
-              text: digest.texto,
-            }),
-          });
+            RESEND_TIMEOUT_MS
+          );
           if (!resposta.ok) {
             // Falha individual não derruba o lote: os alertas deste destinatário
             // simplesmente não são marcados e voltam no próximo ciclo.

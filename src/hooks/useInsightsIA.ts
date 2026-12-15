@@ -26,6 +26,9 @@ export function useInsightsIAKpis() {
         supabase.from('feedback_conciliacao_ia').select('acao'),
         supabase.from('regras_conciliacao').select('id, ativo, vezes_aplicada'),
       ]);
+      if (anomaliasRes.error) throw anomaliasRes.error;
+      if (feedbackRes.error) throw feedbackRes.error;
+      if (regrasRes.error) throw regrasRes.error;
 
       const anomalias = anomaliasRes.data ?? [];
       const feedbacks = feedbackRes.data ?? [];

@@ -2,123 +2,33 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { registrarEventoFinanceiro } from '@/lib/financeiro/registrarEvento';
-import { useToast } from '@/hooks/use-toast';
-import type { Database, Json } from '@/integrations/supabase/types';
-
-// TODO: colunas 'asaas_id' e 'external_provider' não existem no types.ts auto-gen (existem no schema do banco)
-// asaas_id/external_provider existem no schema do banco mas não no types.ts auto-gen.
-// O insert tipado usa o Row do banco; as colunas extras são aceitas em runtime (PostgREST)
-// e o cast abaixo destrincha a checagem estática sem perder a segurança do restante.
-type BoletosInsert = Database['public']['Tables']['boletos']['Insert'];
-// Shape do objeto em memória: inclui colunas que o banco tem mas o types auto-gen não.
-type BoletosData = BoletosInsert & { asaas_id?: string | null; external_provider?: string | null };
-type BoletosUpdate = Database['public']['Tables']['boletos']['Update'];
-type EventoPagamento = Record<string, Json>;
-
-export interface Boleto {
-  id: string;
-  numero: string;
-  valor: number;
-  vencimento: string;
-  sacado_nome: string;
-  sacado_cpf_cnpj: string | null;
-  cedente_nome: string;
-  cedente_cnpj: string | null;
-  banco: string;
-  agencia: string;
-  conta: string;
-  linha_digitavel: string;
-  codigo_barras: string;
-  status: 'gerado' | 'enviado' | 'pago' | 'vencido' | 'cancelado' | 'rastreio';
-  asaas_id?: string | null;
-  external_provider?: string | null;
-  bitrix_id?: string | null;
-  bitrix_status?: string | null;
-  eventos_pagamento?: EventoPagamento[] | null;
-  descricao: string | null;
-  observacoes: string | null;
-  conta_receber_id: string | null;
-  conta_pagar_id: string | null;
-  conta_bancaria_id: string | null;
-  empresa_id: string;
-  created_by: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface NovoBoletoData {
-  sacado_nome: string;
-  sacado_cpf_cnpj: string;
-  valor: number;
-  vencimento: string;
-  empresa_id: string;
-  conta_bancaria_id: string;
-  descricao?: string;
-  conta_receber_id?: string;
-  conta_pagar_id?: string;
-  provider?: 'asaas';
-}
-
-export interface EmissaoBoletoConfirmada {
-  id: string;
-  linhaDigitavel: string;
-  codigoBarras: string;
-}
-
-/**
- * Aceita somente uma resposta que permita pagar o boleto de fato. Não é uma
- * validação de dígitos bancários: essa responsabilidade é do emissor, que
- * também precisa devolver um identificador externo rastreável.
- */
-export function validarEmissaoBoletoConfirmada(resposta: unknown): EmissaoBoletoConfirmada {
-  if (!resposta || typeof resposta !== 'object') {
-    throw new Error('ASAAS não retornou confirmação da emissão.');
-  }
-  const dados = resposta as Record<string, unknown>;
-  const id = dados.id;
-  const linhaDigitavel = dados.identificationField;
-  const codigoBarras = dados.barCode;
-  if (typeof id !== 'string' || id.trim() === '') {
-    const mensagem =
-      typeof dados.error === 'string' && dados.error.trim()
-        ? dados.error
-        : 'ASAAS não retornou identificador';
-    throw new Error(mensagem);
-  }
-  if (
-    typeof linhaDigitavel !== 'string' ||
-    linhaDigitavel.trim() === '' ||
-    typeof codigoBarras !== 'string' ||
-    codigoBarras.trim() === ''
-  ) {
-    throw new Error(
-      'ASAAS não retornou linha digitável e código de barras válidos. Nenhum boleto foi criado.'
-    );
-  }
-  return { id, linhaDigitavel, codigoBarras };
-}
-
-async function getNextBoletoNumber(): Promise<string> {
-  const { data, error } = await supabase
-    .from('boletos')
-    .select('numero')
-    .order('created_at', { ascending: false })
-    .limit(1);
-
-  if (error) throw error;
-
-  if (data && data.length > 0) {
-    const lastNumber = parseInt(data[0].numero ?? '0', 10);
-    return (lastNumber + 1).toString().padStart(5, '0');
-  }
-
-  return '00001';
-}
+import { notify } from '@/lib/notify';
+import { invokeAsaas } from '@/hooks/useAsaas.helpers';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
+import type {
+  Boleto,
+  NovoBoletoData,
+  BoletosInsert,
+  EventoPagamento,
+  BoletosUpdate,
+} from './useBoletos.types';
+import {
+  exigirRegistroLocalDaCobranca,
+  getNextBoletoNumber,
+  validarEmissaoBoletoConfirmada,
+  variacoesDocumento,
+} from './useBoletos.helpers';
 
 export function useBoletos() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
+
+  // Etapa 167: escrita em `boletos` precisa derrubar a propria listagem; o
+  // `invalidarContaReceber` cobre apenas as leituras por conta.
+  const invalidarBoletos = () => {
+    invalidarContaReceber(queryClient);
+    queryClient.invalidateQueries({ queryKey: ['boletos'] });
+  };
 
   // Fetch boletos
   const {
@@ -193,7 +103,7 @@ export function useBoletos() {
       if (!contaBancaria) throw new Error('Conta bancária não encontrada');
 
       const numero = await getNextBoletoNumber();
-      let boletoData: BoletosData = {
+      let boletoData: BoletosInsert = {
         numero,
         valor: data.valor,
         vencimento: data.vencimento,
@@ -204,7 +114,7 @@ export function useBoletos() {
         banco: contaBancaria.banco,
         agencia: contaBancaria.agencia,
         conta: contaBancaria.conta,
-        status: 'gerado',
+        status: 'pendente',
         descricao: data.descricao || null,
         conta_receber_id: data.conta_receber_id || null,
         conta_pagar_id: data.conta_pagar_id || null,
@@ -227,6 +137,25 @@ export function useBoletos() {
       }
 
       {
+        // O proxy (e o Asaas) esperam o id do cliente no provedor (`cus_...`).
+        // Aqui ia o CPF/CNPJ do sacado, que o Asaas recusa e o banco não
+        // consegue relacionar — a emissão nunca completava. O vínculo mora em
+        // asaas_customers; sem ele não há cobrança a criar.
+        const { data: clienteAsaas, error: erroClienteAsaas } = await supabase
+          .from('asaas_customers')
+          .select('asaas_id')
+          .eq('empresa_id', data.empresa_id)
+          .in('cpf_cnpj', variacoesDocumento(data.sacado_cpf_cnpj))
+          .not('asaas_id', 'is', null)
+          .limit(1)
+          .maybeSingle();
+        if (erroClienteAsaas) throw erroClienteAsaas;
+        if (!clienteAsaas?.asaas_id) {
+          throw new Error(
+            'Sacado não cadastrado no Asaas. Cadastre o cliente na tela do Asaas antes de emitir o boleto.'
+          );
+        }
+
         const { data: asaasResult, error: asaasError } = await supabase.functions.invoke(
           'asaas-proxy',
           {
@@ -234,7 +163,7 @@ export function useBoletos() {
               action: 'criar_cobranca',
               data: {
                 empresa_id: data.empresa_id,
-                asaas_customer_id: data.sacado_cpf_cnpj, // Simplificação: assume que já existe ou deve ser criado
+                asaas_customer_id: clienteAsaas.asaas_id,
                 valor: data.valor,
                 data_vencimento: data.vencimento,
                 tipo: 'boleto',
@@ -250,6 +179,7 @@ export function useBoletos() {
         // VAL-GAP-04: proxy não lança em 400/422 (negócio ASAAS) — sem esta
         // validação o boleto nasceria sem vínculo ASAAS silenciosamente.
         const emissao = validarEmissaoBoletoConfirmada(asaasResult);
+        exigirRegistroLocalDaCobranca(asaasResult);
 
         boletoData = {
           ...boletoData,
@@ -262,8 +192,7 @@ export function useBoletos() {
 
       const { data: newBoleto, error } = await supabase
         .from('boletos')
-        // boletoData carrega asaas_id/external_provider (ausentes no types.ts auto-gen)
-        .insert(boletoData as unknown as BoletosInsert)
+        .insert(boletoData)
         .select()
         .single();
 
@@ -280,10 +209,8 @@ export function useBoletos() {
           metadata: { boleto_id: data.id, numero: data.numero },
         });
         if (!evento.ok) {
-          toast({
-            title: 'Boleto gerado, mas sem registro na trilha',
+          notify.err('Boleto gerado, mas sem registro na trilha', {
             description: evento.error ?? 'Não foi possível registrar o evento de auditoria.',
-            variant: 'destructive',
           });
         }
       }
@@ -296,26 +223,17 @@ export function useBoletos() {
           metadata: { boleto_id: data.id, numero: data.numero },
         });
         if (!evento.ok) {
-          toast({
-            title: 'Boleto gerado, mas sem registro na trilha',
+          notify.err('Boleto gerado, mas sem registro na trilha', {
             description: evento.error ?? 'Não foi possível registrar o evento de auditoria.',
-            variant: 'destructive',
           });
         }
       }
 
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Boleto gerado',
-        description: 'O boleto foi criado com sucesso.',
-      });
+      invalidarBoletos();
+      notify.ok('Boleto gerado', { description: 'O boleto foi criado com sucesso.' });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao gerar boleto',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao gerar boleto', { description: error.message });
     },
     onSettled: () => {
       setIsCreating(false);
@@ -335,11 +253,12 @@ export function useBoletos() {
       bitrix_status?: string;
       eventos_pagamento?: EventoPagamento[];
     }) => {
-      const { data: currentBoleto } = await supabase
+      const { data: currentBoleto, error: erroCurrentBoleto } = await supabase
         .from('boletos')
         .select('rastreio_status, eventos_pagamento')
         .eq('id', id)
         .single();
+      if (erroCurrentBoleto) throw erroCurrentBoleto;
       const currentRastreio = Array.isArray(currentBoleto?.rastreio_status)
         ? currentBoleto.rastreio_status
         : [];
@@ -375,18 +294,13 @@ export function useBoletos() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Status atualizado',
+      invalidarBoletos();
+      notify.ok('Status atualizado', {
         description: 'O status e rastreio do boleto foram atualizados.',
       });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao atualizar status',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao atualizar status', { description: error.message });
     },
   });
 
@@ -413,9 +327,8 @@ export function useBoletos() {
       return result;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Sincronizado com Bitrix24',
+      invalidarBoletos();
+      notify.ok('Sincronizado com Bitrix24', {
         description: `Boleto vinculado ao Bitrix24 (ID: ${data.bitrix_id})`,
       });
     },
@@ -424,23 +337,28 @@ export function useBoletos() {
   // Cancel boleto mutation
   const cancelBoletoMutation = useMutation({
     mutationFn: async (id: string) => {
+      // Boleto emitido no Asaas continua pagável no banco se só o status local
+      // mudar: cancela primeiro na origem e só então marca como cancelado.
+      const { data: boleto, error: erroBusca } = await supabase
+        .from('boletos')
+        .select('asaas_id')
+        .eq('id', id)
+        .single();
+      if (erroBusca) throw erroBusca;
+      if (boleto?.asaas_id) {
+        await invokeAsaas('cancelar_cobranca', { asaas_id: boleto.asaas_id });
+      }
+
       const { error } = await supabase.from('boletos').update({ status: 'cancelado' }).eq('id', id);
 
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Boleto cancelado',
-        description: 'O boleto foi cancelado com sucesso.',
-      });
+      invalidarBoletos();
+      notify.ok('Boleto cancelado', { description: 'O boleto foi cancelado com sucesso.' });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao cancelar boleto',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao cancelar boleto', { description: error.message });
     },
   });
 
@@ -454,9 +372,9 @@ export function useBoletos() {
       0,
     totalPendente:
       boletos
-        ?.filter((b) => ['gerado', 'enviado'].includes(b.status))
+        ?.filter((b) => ['pendente', 'enviado'].includes(b.status))
         .reduce((acc, b) => acc + Number(b.valor), 0) || 0,
-    countGerado: boletos?.filter((b) => b.status === 'gerado').length || 0,
+    countGerado: boletos?.filter((b) => b.status === 'pendente').length || 0,
     countEnviado: boletos?.filter((b) => b.status === 'enviado').length || 0,
     countPago: boletos?.filter((b) => b.status === 'pago').length || 0,
     countVencido: boletos?.filter((b) => b.status === 'vencido').length || 0,

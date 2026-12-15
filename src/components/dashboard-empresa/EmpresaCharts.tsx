@@ -75,7 +75,7 @@ export function EmpresaChartsSection({
                   tick={{ fontSize: 12, fill: 'var(--t2)' }}
                   stroke="var(--line)"
                 />
-                <Tooltip formatter={(v: number) => formatCurrency(v)} contentStyle={tooltipStyle} />
+                <Tooltip formatter={(v) => formatCurrency(Number(v))} contentStyle={tooltipStyle} />
                 <Area
                   type="monotone"
                   dataKey="saldo"

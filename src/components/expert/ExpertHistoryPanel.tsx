@@ -70,7 +70,7 @@ export function ExpertHistoryPanel({
                 <History className="h-4 w-4" />
                 Conversas Anteriores
               </h3>
-              <Button variant="ghost" size="icon" onClick={onClose}>
+              <Button aria-label="Fechar histórico" variant="ghost" size="icon" onClick={onClose}>
                 <X className="h-4 w-4" />
               </Button>
             </div>
@@ -108,6 +108,10 @@ export function ExpertHistoryPanel({
                   {filteredConversations.map((conv) => (
                     <div
                       key={conv.id}
+                      // Clique na linha toda; pelo teclado o caminho é o botão do título,
+                      // cujo clique sobe até aqui. "Excluir" fica irmão dele, fora de
+                      // qualquer role=button (o handler de exclusão para a propagação).
+                      role="presentation"
                       onClick={() => onLoadConversation(conv.id)}
                       className={cn(
                         'flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors hover:bg-muted/50 group',
@@ -115,7 +119,13 @@ export function ExpertHistoryPanel({
                       )}
                     >
                       <div className="flex-1 min-w-0">
-                        <p className="font-medium text-sm truncate">{conv.titulo}</p>
+                        <button
+                          type="button"
+                          aria-current={currentConversationId === conv.id ? 'true' : undefined}
+                          className="block w-full truncate text-left font-medium text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {conv.titulo}
+                        </button>
                         <div className="flex items-center gap-2">
                           <p className="text-xs text-muted-foreground">
                             {formatDistanceToNow(new Date(conv.updated_at), {
@@ -131,9 +141,10 @@ export function ExpertHistoryPanel({
                         </div>
                       </div>
                       <Button
+                        aria-label="Excluir conversa"
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                         onClick={(e) => onDeleteConversation(conv.id, e)}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />

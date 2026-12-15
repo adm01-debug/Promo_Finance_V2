@@ -1,64 +1,19 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { mustSucceed } from '@/lib/supabase-write';
-import { addMonths, format } from 'date-fns';
-import type { TablesInsert } from '@/integrations/supabase/types';
-
-export interface AcordoParcelamento {
-  id: string;
-  numero_acordo: string;
-  cliente_id: string | null;
-  cliente_nome: string;
-  cliente_email: string | null;
-  cliente_telefone: string | null;
-  valor_original: number;
-  valor_total_acordo: number;
-  desconto_aplicado: number;
-  juros_aplicado: number;
-  numero_parcelas: number;
-  valor_parcela: number;
-  data_primeiro_vencimento: string;
-  dia_vencimento: number;
-  status: 'ativo' | 'quitado' | 'cancelado' | 'inadimplente';
-  observacoes: string | null;
-  contas_receber_ids: string[];
-  empresa_id: string;
-  created_by: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface ParcelaAcordo {
-  id: string;
-  acordo_id: string;
-  numero_parcela: number;
-  valor: number;
-  data_vencimento: string;
-  data_pagamento: string | null;
-  valor_pago: number | null;
-  status: 'pendente' | 'pago' | 'vencido' | 'cancelado';
-  conta_receber_id: string | null;
-  created_at: string;
-}
-
-export interface CreateAcordoData {
-  cliente_id?: string | null;
-  cliente_nome: string;
-  cliente_email?: string | null;
-  cliente_telefone?: string | null;
-  valor_original: number;
-  desconto_percentual?: number;
-  juros_percentual?: number;
-  numero_parcelas: number;
-  data_primeiro_vencimento: string;
-  dia_vencimento: number;
-  observacoes?: string | null;
-  contas_receber_ids: string[];
-  empresa_id: string;
-}
+import { addMonths, format, parseISO } from 'date-fns';
+import { valueToCents, centsToValue } from '@/lib/currency';
+import type {
+  AcordoParcelamento,
+  ParcelaAcordo,
+  CreateAcordoData,
+} from './useAcordosParcelamento.types';
+import { todayISOLocal } from '@/lib/formatters';
+import { mensagemDeFalha } from './useAcordosParcelamento.helpers';
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -91,57 +46,38 @@ export function useAcordosParcelamento() {
     mutationFn: async (data: CreateAcordoData) => {
       if (!user) throw new Error('Usuário não autenticado');
 
-      // Calcular valores
-      const desconto = data.valor_original * ((data.desconto_percentual || 0) / 100);
-      const valorComDesconto = data.valor_original - desconto;
-      const juros = valorComDesconto * ((data.juros_percentual || 0) / 100);
-      const valorTotalAcordo = valorComDesconto + juros;
-      const valorParcela = Math.ceil((valorTotalAcordo / data.numero_parcelas) * 100) / 100;
+      // Calcular valores em centavos inteiros: float produzia parcelas
+      // 33,34/33,34/33,3199… e sobra na última parcela por arredondamento.
+      const originalCents = valueToCents(data.valor_original);
+      const descontoCents = Math.round(originalCents * ((data.desconto_percentual || 0) / 100));
+      const comDescontoCents = originalCents - descontoCents;
+      const jurosCents = Math.round(comDescontoCents * ((data.juros_percentual || 0) / 100));
+      const totalCents = comDescontoCents + jurosCents;
+      const desconto = centsToValue(descontoCents);
+      const juros = centsToValue(jurosCents);
+      const valorTotalAcordo = centsToValue(totalCents);
+      const parcelaCents = Math.floor(totalCents / data.numero_parcelas);
+      const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
+      const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
-      // Gerar número do acordo
-      const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
-      if (numeroError) throw numeroError;
-
-      // Criar acordo
-      const { data: acordo, error: acordoError } = await supabase
-        .from('acordos_parcelamento')
-        .insert({
-          numero_acordo: numeroData,
-          cliente_id: data.cliente_id || null,
-          cliente_nome: data.cliente_nome,
-          cliente_email: data.cliente_email || null,
-          cliente_telefone: data.cliente_telefone || null,
-          valor_original: data.valor_original,
-          valor_total_acordo: valorTotalAcordo,
-          desconto_aplicado: desconto,
-          juros_aplicado: juros,
-          numero_parcelas: data.numero_parcelas,
-          valor_parcela: valorParcela,
-          data_primeiro_vencimento: data.data_primeiro_vencimento,
-          dia_vencimento: data.dia_vencimento,
-          observacoes: data.observacoes || null,
-          contas_receber_ids: data.contas_receber_ids,
-          empresa_id: data.empresa_id,
-          created_by: user.id,
-        })
-        .select()
-        .single();
-
-      if (acordoError) throw acordoError;
-
-      // Criar parcelas
-      const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
-      let dataVencimento = new Date(data.data_primeiro_vencimento);
+      // Monta as parcelas antes de escrever: a RPC grava acordo, parcelas e a
+      // baixa das contas numa só transação, então o cálculo chega pronto.
+      const parcelas: Array<{
+        numero_parcela: number;
+        valor: number;
+        data_vencimento: string;
+        status: string;
+      }> = [];
+      // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
+      // o vencimento e todas as parcelas saíam um dia antes.
+      let dataVencimento = parseISO(data.data_primeiro_vencimento);
 
       for (let i = 1; i <= data.numero_parcelas; i++) {
-        // Última parcela pode ter ajuste de centavos
-        const valorParcelaAjustado =
-          i === data.numero_parcelas
-            ? valorTotalAcordo - valorParcela * (data.numero_parcelas - 1)
-            : valorParcela;
+        // A sobra dos centavos vai para as PRIMEIRAS parcelas: 100,00 em 3
+        // fica 33,34/33,33/33,33 e não 33,34/33,34/33,32.
+        const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
 
         parcelas.push({
-          acordo_id: acordo.id,
           numero_parcela: i,
           valor: valorParcelaAjustado,
           data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
@@ -151,21 +87,40 @@ export function useAcordosParcelamento() {
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      const { error: parcelasError } = await supabase.from('parcelas_acordo').insert(parcelas);
+      // Escrita única e transacional (public.criar_acordo_parcelamento): numera
+      // o acordo, grava as parcelas e marca as contas de origem como
+      // 'em_acordo' — status que executar-regua-cobranca filtra para parar de
+      // cobrar quem já negociou. Antes eram 4 escritas soltas sem transação:
+      // falha no meio deixava acordo sem parcelas, e o erro da baixa das contas
+      // era apenas logado, de modo que a régua seguia cobrando o cliente.
+      const { data: acordo, error: acordoError } = await supabaseDyn.rpc<AcordoParcelamento>(
+        'criar_acordo_parcelamento',
+        {
+          p_empresa_id: data.empresa_id,
+          p_acordo: {
+            cliente_id: data.cliente_id || null,
+            cliente_nome: data.cliente_nome,
+            cliente_email: data.cliente_email || null,
+            cliente_telefone: data.cliente_telefone || null,
+            valor_original: data.valor_original,
+            valor_total_acordo: valorTotalAcordo,
+            desconto_aplicado: desconto,
+            juros_aplicado: juros,
+            numero_parcelas: data.numero_parcelas,
+            valor_parcela: valorParcela,
+            data_primeiro_vencimento: data.data_primeiro_vencimento,
+            dia_vencimento: data.dia_vencimento,
+            observacoes: data.observacoes || null,
+          },
+          p_parcelas: parcelas,
+          p_contas_receber_ids: data.contas_receber_ids,
+        }
+      );
 
-      if (parcelasError) throw parcelasError;
-
-      // Atualizar contas a receber originais como "em acordo": status dedicado,
-      // não só observações — é o que executar-regua-cobranca filtra para
-      // parar de cobrar automaticamente uma conta já negociada.
-      if (data.contas_receber_ids.length > 0) {
-        const { error: updateError } = await supabase
-          .from('contas_receber')
-          .update({ status: 'em_acordo', observacoes: `Em acordo: ${numeroData}` })
-          .in('id', data.contas_receber_ids);
-
-        if (updateError) logger.error('Erro ao atualizar contas:', updateError);
-      }
+      // `supabaseDyn.rpc` resolve com `{ data, error }` e nunca lança: sem este
+      // throw o `onSuccess` dispararia sobre um acordo que não existe.
+      if (acordoError) throw new Error(mensagemDeFalha(acordoError.message));
+      if (!acordo) throw new Error('Acordo não retornado pelo banco.');
 
       return acordo;
     },
@@ -176,22 +131,29 @@ export function useAcordosParcelamento() {
     },
     onError: (error: unknown) => {
       logger.error('Erro ao criar acordo:', error);
-      toast.error('Erro ao criar acordo de parcelamento');
+      // A RPC é transacional: quando falha, nada foi gravado. Mostrar o motivo
+      // real evita o operador tentar de novo sem corrigir a causa.
+      toast.error(error instanceof Error ? error.message : 'Erro ao criar acordo de parcelamento');
     },
   });
 
   const registrarPagamentoMutation = useMutation({
     mutationFn: async ({
       parcelaId,
-      valorPago: _valorPago,
+      valorPago,
+      dataPagamento,
     }: {
       parcelaId: string;
       valorPago: number;
+      dataPagamento?: string;
     }) => {
       const { data, error } = await supabase
         .from('parcelas_acordo')
-        // TODO(2026-08-14): data_pagamento/valor_pago removidos — não existem em parcelas_acordo (types.ts)
-        .update({ status: 'pago' })
+        .update({
+          status: 'pago',
+          data_pagamento: dataPagamento ?? format(new Date(), 'yyyy-MM-dd'),
+          valor_pago: valorPago,
+        })
         .eq('id', parcelaId)
         .select('acordo_id')
         .single();
@@ -229,10 +191,10 @@ export function useAcordosParcelamento() {
 
         // Acordo quitado: as contas originais saem de "em_acordo" e passam a
         // refletir o pagamento — senão ficam em_acordo pra sempre e telas/
-        // relatórios que filtram por status = 'recebido' nunca veem o valor.
+        // relatórios que filtram por status = 'pago' nunca veem o valor.
         const contasParaQuitar = acordoParaQuitar.contas_receber_ids ?? [];
         if (contasParaQuitar.length > 0) {
-          const hoje = new Date().toISOString().slice(0, 10);
+          const hoje = todayISOLocal();
           // valor_recebido é por linha e o PostgREST não aceita expressão
           // em update em massa: lemos as contas e atualizamos uma a uma.
           // O select cobre o conjunto CONTRATADO (sem filtro de status): a
@@ -363,9 +325,12 @@ export function useAcordosParcelamento() {
                 supabase
                   .from('contas_receber')
                   .update({
-                    status: 'recebido',
+                    status: 'pago',
                     data_recebimento: hoje,
-                    valor_recebido: (c.valor_recebido || 0) + quota,
+                    // Soma em centavos: 0,1 + 0,2 em float grava 0,30000000000000004.
+                    valor_recebido: centsToValue(
+                      valueToCents(c.valor_recebido || 0) + valueToCents(quota)
+                    ),
                     // Cota gravada no próprio registro: num retry, o peso
                     // dela é a cota já consumida (não o nominal), então o
                     // rateio sai idêntico ao da 1ª tentativa.
@@ -499,28 +464,7 @@ export function useAcordosParcelamento() {
     registrarPagamento: registrarPagamentoMutation.mutate,
     cancelarAcordo: cancelarAcordoMutation.mutate,
     isCriando: criarAcordoMutation.isPending,
-  };
-}
-
-// Função utilitária para simular parcelamento
-export function simularParcelamento(params: {
-  valorOriginal: number;
-  descontoPercentual?: number;
-  jurosPercentual?: number;
-  numeroParcelas: number;
-}) {
-  const desconto = params.valorOriginal * ((params.descontoPercentual || 0) / 100);
-  const valorComDesconto = params.valorOriginal - desconto;
-  const juros = valorComDesconto * ((params.jurosPercentual || 0) / 100);
-  const valorTotal = valorComDesconto + juros;
-  const valorParcela = Math.ceil((valorTotal / params.numeroParcelas) * 100) / 100;
-
-  return {
-    valorOriginal: params.valorOriginal,
-    desconto,
-    juros,
-    valorTotal,
-    valorParcela,
-    numeroParcelas: params.numeroParcelas,
+    isRegistrandoPagamento: registrarPagamentoMutation.isPending,
+    isCancelando: cancelarAcordoMutation.isPending,
   };
 }

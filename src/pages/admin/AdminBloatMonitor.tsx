@@ -24,6 +24,9 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
+import { toISOLocal } from '@/lib/formatters';
+import { IndexUsagePanel } from '@/components/admin/IndexUsagePanel';
+import { BloatTrendCard } from '@/components/admin/BloatTrendCard';
 
 interface BloatRow {
   schemaname: string;
@@ -133,7 +136,7 @@ export default function AdminBloatMonitor() {
     const map = new Map<string, { day: string; critical: number; warning: number; info: number }>();
     for (const h of hist) {
       const d = new Date(h.created_at);
-      const key = d.toISOString().slice(0, 10);
+      const key = toISOLocal(d);
       const bucket = map.get(key) || { day: key, critical: 0, warning: 0, info: 0 };
       if (h.severity === 'critical') bucket.critical += 1;
       else if (h.severity === 'warning') bucket.warning += 1;
@@ -279,6 +282,8 @@ export default function AdminBloatMonitor() {
         </CardContent>
       </Card>
 
+      <BloatTrendCard linhas={rows} dias={Number(days)} />
+
       {/* Tabela estado atual */}
       <Card>
         <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0 gap-2 flex-wrap">
@@ -399,6 +404,8 @@ export default function AdminBloatMonitor() {
           )}
         </CardContent>
       </Card>
+
+      <IndexUsagePanel />
     </div>
   );
 }

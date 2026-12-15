@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { Clock, Send, CheckCircle2, XCircle, RefreshCw, Eye, Loader2 } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import {
+  Clock,
+  Send,
+  CheckCircle2,
+  XCircle,
+  RefreshCw,
+  Eye,
+  Loader2,
+  AlertTriangle,
+} from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,6 +18,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   useFilaCobrancas,
   useExecucoesCobranca,
+  useExecucoesReguaCobranca,
+  useReguaCobranca,
   useProcessarRegua,
   useProcessarFila,
 } from '@/hooks/useReguaCobranca';
@@ -32,14 +44,32 @@ const statusConfig: Record<string, { icon: React.ElementType; color: string; lab
 };
 
 export function FilaCobrancasPanel() {
+  const { currentEmpresaId } = useAuth();
   const [statusFilter, setStatusFilter] = useState<string | undefined>();
   const { data: filaData, isLoading: loadingFila } = useFilaCobrancas(statusFilter);
-  const { data: execucoesData, isLoading: loadingExec } = useExecucoesCobranca();
+  const { data: execucoesData, isLoading: loadingExec } = useExecucoesCobranca(
+    currentEmpresaId ?? undefined
+  );
   const fila = (filaData || []) as FilaRow[];
   const execucoes = (execucoesData || []) as ExecucaoRow[];
-  const { data: metricas } = useMetricasCobranca();
+  const { data: execucoesReguaData, isLoading: loadingExecRegua } = useExecucoesReguaCobranca(
+    currentEmpresaId ?? undefined
+  );
+  const { data: reguas } = useReguaCobranca(currentEmpresaId ?? undefined);
+  const execucoesRegua = execucoesReguaData || [];
+  const { data: metricas } = useMetricasCobranca(currentEmpresaId ?? undefined);
   const processarRegua = useProcessarRegua();
   const processarFila = useProcessarFila();
+
+  /**
+   * O cron diário (`executar-regua-cobranca`) só processa régua com
+   * `ativo = true AND auto_executar = true`. Com o switch "Auto" desligado a
+   * tela dava todos os botões como se a cobrança automática estivesse de pé,
+   * e o operador concluía que "a régua não funciona" — em produção as duas
+   * réguas ativas estavam exatamente nesse estado (`auto_executar = false`).
+   */
+  const reguasComAutomacao = (reguas || []).filter((r) => r.ativo && r.auto_executar);
+  const automacaoDesligada = (reguas || []).length > 0 && reguasComAutomacao.length === 0;
 
   return (
     <div className="space-y-6">
@@ -68,12 +98,27 @@ export function FilaCobrancasPanel() {
         </div>
       )}
 
+      {automacaoDesligada && (
+        <div className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3">
+          <AlertTriangle className="h-4 w-4 text-warning mt-0.5 shrink-0" />
+          <div className="text-sm">
+            <p className="font-medium">Cobrança automática desligada</p>
+            <p className="text-muted-foreground">
+              A régua está ativa, mas nenhuma etapa tem o switch “Auto” ligado — o agendamento
+              diário não envia nada. Ligue em Configurações → Régua de Cobrança.
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <h3 className="text-lg font-semibold">Engine de Cobrança</h3>
         <div className="flex gap-2">
           <Button
-            onClick={() => processarRegua.mutate({ simulate: true })}
-            disabled={processarRegua.isPending}
+            onClick={() =>
+              processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: true })
+            }
+            disabled={!currentEmpresaId || processarRegua.isPending}
             variant="ghost"
             size="sm"
             className="gap-2 text-muted-foreground"
@@ -82,8 +127,10 @@ export function FilaCobrancasPanel() {
             Simular 24h
           </Button>
           <Button
-            onClick={() => processarRegua.mutate({ simulate: false })}
-            disabled={processarRegua.isPending}
+            onClick={() =>
+              processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: false })
+            }
+            disabled={!currentEmpresaId || processarRegua.isPending}
             variant="outline"
             size="sm"
             className="gap-2"
@@ -181,33 +228,37 @@ export function FilaCobrancasPanel() {
         </TabsContent>
 
         <TabsContent value="execucoes" className="space-y-2">
-          {loadingExec ? (
-            Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-16" />)
-          ) : execucoes && execucoes.length > 0 ? (
+          {loadingExecRegua ? (
+            Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16" />)
+          ) : execucoesRegua.length > 0 ? (
             <div className="space-y-2">
-              {execucoes.map((exec) => (
+              {execucoesRegua.map((exec) => (
                 <div
                   key={exec.id}
                   className="flex items-center justify-between p-3 rounded-lg border"
                 >
-                  <div>
-                    <p className="font-medium text-sm">{exec.cliente_nome}</p>
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm truncate">
+                      {exec.contas_receber?.clientes?.nome || 'Cliente não vinculado'}
+                    </p>
                     <p className="text-xs text-muted-foreground">
-                      {exec.etapa} • {exec.canal} • {exec.destinatario}
+                      {exec.etapa} • {exec.canal || 'canal não informado'}
+                      {exec.mensagem_erro ? ` • ${exec.mensagem_erro}` : ''}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Badge
-                      variant={exec.status === 'enviado' ? 'default' : 'destructive'}
+                      variant={
+                        exec.status === 'sucesso'
+                          ? 'default'
+                          : exec.status === 'processando'
+                            ? 'secondary'
+                            : 'destructive'
+                      }
                       className="capitalize text-[10px]"
                     >
                       {exec.status}
                     </Badge>
-                    {exec.provider && (
-                      <Badge variant="outline" className="text-[10px]">
-                        {exec.provider}
-                      </Badge>
-                    )}
                     <span className="text-[10px] text-muted-foreground">
                       {formatDate(exec.created_at)}
                     </span>
@@ -216,10 +267,56 @@ export function FilaCobrancasPanel() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 text-muted-foreground">
-              <p>Nenhum disparo registrado</p>
+            <div className="text-center py-8 text-muted-foreground">
+              <p className="text-sm">
+                Nenhum disparo da régua automática
+                {automacaoDesligada ? ' — a cobrança automática está desligada.' : '.'}
+              </p>
             </div>
           )}
+
+          {/* Fila legada: `fila_cobrancas` + `execucoes_cobranca` só recebem
+              disparo manual ("Disparar Fila"). Fica listada abaixo para não
+              perder o histórico de 2026-07. */}
+          {loadingExec
+            ? Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-16" />)
+            : execucoes &&
+              execucoes.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                    Fila manual (histórico)
+                  </p>
+                  {execucoes.map((exec) => (
+                    <div
+                      key={exec.id}
+                      className="flex items-center justify-between p-3 rounded-lg border"
+                    >
+                      <div>
+                        <p className="font-medium text-sm">{exec.cliente_nome}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {exec.etapa} • {exec.canal} • {exec.destinatario}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge
+                          variant={exec.status === 'enviado' ? 'default' : 'destructive'}
+                          className="capitalize text-[10px]"
+                        >
+                          {exec.status}
+                        </Badge>
+                        {exec.provider && (
+                          <Badge variant="outline" className="text-[10px]">
+                            {exec.provider}
+                          </Badge>
+                        )}
+                        <span className="text-[10px] text-muted-foreground">
+                          {formatDate(exec.created_at)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
         </TabsContent>
       </Tabs>
     </div>

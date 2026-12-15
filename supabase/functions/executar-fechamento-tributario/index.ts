@@ -2,7 +2,7 @@
 // EDGE: executar-fechamento-tributario (P10)
 // 6 etapas validadas + auditoria + bloqueio
 // ============================================
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
@@ -11,6 +11,12 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const _FechamentoSchema = z.object({
   empresa_id: z.string().uuid(),
   ano: z.number().int().min(2000).max(2100),
@@ -47,10 +53,7 @@ Deno.serve(
       const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
       const authHeader = req.headers.get('Authorization');
       if (!authHeader) {
-        return new Response(JSON.stringify({ error: 'missing_auth' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'missing_auth');
       }
 
       const userClient = createClient(url, anon, {
@@ -58,10 +61,7 @@ Deno.serve(
       });
       const { data: userData, error: userErr } = await userClient.auth.getUser();
       if (userErr || !userData.user) {
-        return new Response(JSON.stringify({ error: 'invalid_token' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'invalid_token');
       }
       const uid = userData.user.id;
 
@@ -70,22 +70,16 @@ Deno.serve(
       const { data: roles } = await admin.from('user_roles').select('role').eq('user_id', uid);
       const hasRole = (roles ?? []).some((r) => r.role === 'admin' || r.role === 'financeiro');
       if (!hasRole) {
-        return new Response(JSON.stringify({ error: 'forbidden' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'forbidden');
       }
       const isAdmin = (roles ?? []).some((r) => r.role === 'admin');
 
       const _raw = await req.json();
-      const _v = await validateContract(_FechamentoSchema, _raw);
+      const _v = await validateContract(_FechamentoSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
       if (!body.empresa_id || !body.ano || !body.mes) {
-        return new Response(JSON.stringify({ error: 'invalid_payload' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
       }
 
       // O RBAC acima é global (user_roles não tem empresa_id): ser "financeiro"
@@ -124,7 +118,12 @@ Deno.serve(
         .from('verificacoes_conformidade' as never)
         .select('score')
         .eq('empresa_id', body.empresa_id)
-        .order('verificado_em', { ascending: false })
+        // verificacoes_conformidade não tem `verificado_em` (nem é declarada
+        // em nenhuma migration); a coluna de data é `created_at`, como já
+        // usam useConformidadeFiscal e useComplianceKpis. Com o nome errado o
+        // select falhava, score caía para 0 e o check crítico de conformidade
+        // reprovava todo fechamento
+        .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
       const score = Number((conf as { score?: number } | null)?.score ?? 0);
@@ -136,33 +135,49 @@ Deno.serve(
         detail: `Score atual: ${score.toFixed(0)}/100`,
       });
 
-      // 3. DARFs gerados (relatorios_tributarios com tipo darf)
+      // 3. DARFs gerados. A tabela é `darfs`: `relatorios_tributarios` não existe
+      // em nenhuma migration nem nos tipos gerados, então a consulta antiga
+      // falhava com 42P01. Como o `error` não era checado, o `?? 0` transformava
+      // a falha em "0 guia(s) registrada(s)" sem ter medido nada.
       const periodo = `${body.ano}-${String(body.mes).padStart(2, '0')}`;
-      const { count: darfsCount } = await admin
-        .from('relatorios_tributarios' as never)
+      const { count: darfsCount, error: erroDarfs } = await admin
+        .from('darfs')
         .select('*', { count: 'exact', head: true })
         .eq('empresa_id', body.empresa_id)
-        .eq('tipo', 'darf')
         .like('competencia', `${periodo}%`);
       checks.push({
         id: 'darfs',
         label: 'DARFs/guias geradas',
-        ok: (darfsCount ?? 0) > 0,
+        ok: !erroDarfs && (darfsCount ?? 0) > 0,
         critical: false,
-        detail: `${darfsCount ?? 0} guia(s) registrada(s)`,
+        detail: erroDarfs
+          ? `Falha ao consultar guias: ${erroDarfs.message}`
+          : `${darfsCount ?? 0} guia(s) registrada(s)`,
       });
 
       // 4. Conciliação bancária do período (movimentações conciliadas)
       const inicio = `${body.ano}-${String(body.mes).padStart(2, '0')}-01`;
       const fimDate = new Date(body.ano, body.mes, 0);
       const fim = `${body.ano}-${String(body.mes).padStart(2, '0')}-${String(fimDate.getDate()).padStart(2, '0')}`;
-      const { count: pendentes } = await admin
+      // transacoes_bancarias não tem empresa_id: o escopo por empresa passa por
+      // conta_bancaria_id. Com o filtro antigo a consulta falhava (42703), e
+      // `count` vinha nulo — o `?? 0` fazia este controle passar como ok sem ter
+      // medido transação nenhuma.
+      const { data: contasDaEmpresa, error: erroContas } = await admin
+        .from('contas_bancarias')
+        .select('id')
+        .eq('empresa_id', body.empresa_id);
+      if (erroContas) throw erroContas;
+      const idsContas = (contasDaEmpresa ?? []).map((c) => c.id);
+
+      const { count: pendentes, error: erroPendentes } = await admin
         .from('transacoes_bancarias')
         .select('*', { count: 'exact', head: true })
-        .eq('empresa_id', body.empresa_id)
+        .in('conta_bancaria_id', idsContas)
         .gte('data', inicio)
         .lte('data', fim)
         .eq('conciliada', false);
+      if (erroPendentes) throw erroPendentes;
       checks.push({
         id: 'conciliacao',
         label: 'Conciliação bancária do período',
@@ -187,19 +202,23 @@ Deno.serve(
         detail: regime ? 'Cache válido encontrado' : 'Recomendação não calculada',
       });
 
-      // 6. SPED preliminar (relatorio tipo sped)
-      const { count: spedCount } = await admin
-        .from('relatorios_tributarios' as never)
+      // 6. SPED preliminar. A tabela é `sped_contabil_arquivos` (mesmo 42P01 do
+      // check de DARFs). O filtro é pelo período que o arquivo cobre: `competencia`
+      // é derivada do período e pode vir nula nos arquivos gerados pelas edges.
+      const { count: spedCount, error: erroSped } = await admin
+        .from('sped_contabil_arquivos')
         .select('*', { count: 'exact', head: true })
         .eq('empresa_id', body.empresa_id)
-        .eq('tipo', 'sped')
-        .like('competencia', `${periodo}%`);
+        .lte('periodo_inicio', fim)
+        .gte('periodo_fim', inicio);
       checks.push({
         id: 'sped',
         label: 'SPED preliminar gerado',
-        ok: (spedCount ?? 0) > 0,
+        ok: !erroSped && (spedCount ?? 0) > 0,
         critical: false,
-        detail: `${spedCount ?? 0} arquivo(s) SPED`,
+        detail: erroSped
+          ? `Falha ao consultar arquivos SPED: ${erroSped.message}`
+          : `${spedCount ?? 0} arquivo(s) SPED`,
       });
 
       // Avaliação
@@ -209,13 +228,7 @@ Deno.serve(
         criticalFails.length === 0 || (body.forcar && isAdmin && body.justificativa);
 
       if (!podeFechar && body.forcar && !isAdmin) {
-        return new Response(
-          JSON.stringify({
-            error: 'force_requires_admin',
-            checks,
-          }),
-          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
+        return problem(req, 'FORBIDDEN', 'force_requires_admin', undefined, { checks });
       }
 
       if (!podeFechar) {
@@ -295,23 +308,28 @@ Deno.serve(
             .maybeSingle();
           const dest = empresa?.email;
           if (dest) {
-            await fetch('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${resendKey}`,
-              },
-              body: JSON.stringify({
-                from: 'Fechamento Tributário <onboarding@resend.dev>',
-                to: [dest],
-                subject: `Fechamento ${periodo} concluído — ${empresa?.razao_social ?? ''}`,
-                html: `<h2>Fechamento tributário concluído</h2>
+            await fetchComTimeout(
+              'https://api.resend.com/emails',
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${resendKey}`,
+                },
+                body: JSON.stringify({
+                  from:
+                    Deno.env.get('RESEND_FROM') ?? 'Fechamento Tributário <onboarding@resend.dev>',
+                  to: [dest],
+                  subject: `Fechamento ${periodo} concluído — ${empresa?.razao_social ?? ''}`,
+                  html: `<h2>Fechamento tributário concluído</h2>
                 <p>Período: <strong>${periodo}</strong></p>
                 <p>Score conformidade: <strong>${score.toFixed(0)}/100</strong></p>
                 <p>Total apurado: <strong>R$ ${totalApurado.toFixed(2)}</strong></p>
                 <p>Status: <strong>${allOk ? 'Concluído com sucesso' : 'Concluído com ressalvas'}</strong></p>`,
-              }),
-            });
+                }),
+              },
+              RESEND_TIMEOUT_MS
+            );
           }
         }
       } catch (e) {
@@ -341,10 +359,7 @@ Deno.serve(
       const msg = err instanceof Error ? err.message : String(err);
       log.error('erro_fechamento', { error_message: msg, duration_ms: Date.now() - startedAt });
       await log.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno no fechamento tributário' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno no fechamento tributário');
     }
   })
 );

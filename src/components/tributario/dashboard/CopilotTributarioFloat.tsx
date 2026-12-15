@@ -6,6 +6,7 @@ import { Bot, Send, Sparkles, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { env } from '@/config/env';
+import { renderMarkdown } from '@/lib/safe-markdown';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -17,37 +18,6 @@ const SUGESTOES = [
 ];
 
 const STORAGE_KEY = 'copilot_tributario_history_v1';
-
-// Sanitização simples de markdown → HTML seguro
-function escapeHtml(s: string) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-function renderMarkdown(text: string): string {
-  let html = escapeHtml(text);
-  // Code blocks
-  html = html.replace(
-    /```([\s\S]*?)```/g,
-    '<pre class="bg-muted p-2 rounded text-xs overflow-x-auto"><code>$1</code></pre>'
-  );
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code class="bg-muted px-1 rounded text-xs">$1</code>');
-  // Bold
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  // Italic
-  html = html.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
-  // Lists
-  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul class="list-disc pl-4 space-y-1">$1</ul>');
-  // Line breaks
-  html = html.replace(/\n/g, '<br />');
-  return html;
-}
 
 interface Props {
   empresaId?: string;

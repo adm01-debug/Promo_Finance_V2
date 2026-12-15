@@ -2,6 +2,7 @@ import * as React from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { DateFilterOption } from './quick-date-filters';
+import { parseDateOnly } from '@/lib/formatters';
 
 // Hook para usar os filtros de data
 export function useQuickDateFilter(initialValue: DateFilterOption = 'all') {
@@ -22,7 +23,7 @@ export function useQuickDateFilter(initialValue: DateFilterOption = 'all') {
 
       return items.filter((item) => {
         if (!item.data_vencimento) return true;
-        const itemDate = new Date(item.data_vencimento);
+        const itemDate = parseDateOnly(item.data_vencimento);
         return itemDate >= dateRange.start && itemDate <= dateRange.end;
       });
     },

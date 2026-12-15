@@ -186,8 +186,10 @@ export function EmpresaScopeBar() {
                       onSelect={() => {
                         if (isConsolidated) toggleEmpresa(v.empresa_id);
                         else {
-                          focusEmpresa(v.empresa_id);
+                          // A guarda de não salvos (N-123) fica em focusEmpresa
+                          // (EmpresaScopeContext), que cobre todos os caminhos.
                           setOpen(false);
+                          focusEmpresa(v.empresa_id);
                         }
                       }}
                       className="cursor-pointer gap-3 py-2.5"

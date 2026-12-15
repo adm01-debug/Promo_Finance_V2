@@ -19,6 +19,22 @@ export const toLocalDate = (input: Date | string): Date => {
   return new Date(s);
 };
 
+/**
+ * Substituto de `new Date(x)` para colunas de data (`data_vencimento`,
+ * `data_emissao`, `data_*`). `YYYY-MM-DD` vira meia-noite LOCAL — `new Date`
+ * leria meia-noite UTC, que em BRT é 21h do dia anterior e tira o dia inicial
+ * dos filtros de período. Timestamps com fuso seguem o parse nativo. Sempre
+ * devolve um Date novo (pode ser mutado com `setHours` sem efeito colateral).
+ * Imposto pela regra `local/no-date-only-constructor`.
+ */
+export const parseDateOnly = (input: Date | string | number | null | undefined): Date => {
+  if (typeof input === 'string') return toLocalDate(input);
+  if (input instanceof Date) return new Date(input.getTime());
+  // Preserva o comportamento de `new Date(x)`: null → epoch, undefined → inválido.
+  if (input === null) return new Date(0);
+  return input === undefined ? new Date(NaN) : new Date(input);
+};
+
 export const formatCurrency = (value: number | null | undefined): string => {
   if (value == null || isNaN(value)) return 'R$ 0,00';
   return new Intl.NumberFormat('pt-BR', {
@@ -43,16 +59,51 @@ export const formatCurrencyCompact = (value: number | null | undefined): string 
   return formatCurrency(v);
 };
 
-export const formatDate = (date: Date | string | null | undefined): string => {
+/**
+ * Preferências regionais aplicadas na formatação. São gravadas em
+ * Configurações → Sistema (`user_preferences` key `configuracoes.sistema`) e
+ * sincronizadas para `localStorage` por `useSincronizarPreferencias`; sem isso
+ * o usuário trocava formato de data e fuso e nada mudava em tela.
+ */
+const REGIONAL_KEY = 'promo:regional';
+
+interface RegionalPrefs {
+  formatoData?: string;
+  fusoHorario?: string;
+}
+
+function lerRegional(): RegionalPrefs {
+  try {
+    const raw = localStorage.getItem(REGIONAL_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as RegionalPrefs;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function formatDate(date: Date | string | null | undefined, formato?: string): string {
   if (!date) return '-';
   const d = toLocalDate(date);
   if (isNaN(d.getTime())) return '-';
+  const pattern = formato ?? lerRegional().formatoData ?? 'dd/MM/yyyy';
+  if (pattern === 'yyyy-MM-dd') {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  if (pattern === 'MM/dd/yyyy') {
+    return new Intl.DateTimeFormat('en-US', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(d);
+  }
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   }).format(d);
-};
+}
 
 export const formatDateShort = (date: Date | string | null | undefined): string => {
   if (!date) return '-';
@@ -68,12 +119,17 @@ export const formatDateTime = (date: Date | string | null | undefined): string =
   if (!date) return '-';
   const d = toLocalDate(date);
   if (isNaN(d.getTime())) return '-';
+  // O fuso escolhido vale para timestamps que já trazem offset (`...Z`,
+  // `...+00:00`). Datas sem fuso são lidas como hora local (`toLocalDate`) e
+  // reformatá-las em outro fuso voltaria o dia — o bug que `toLocalDate` evita.
+  const carregaFuso = typeof date === 'string' && /(Z|[+-]\d{2}:?\d{2})$/.test(date);
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: carregaFuso ? lerRegional().fusoHorario || undefined : undefined,
   }).format(d);
 };
 
@@ -125,8 +181,13 @@ export const getRelativeTime = (date: Date | string): string => {
 };
 
 export const getCNPJFormatted = (cnpj: string): string => {
-  const numbers = cnpj.replace(/\D/g, '');
-  return numbers.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  // Aceita CNPJ alfanumérico (Receita Federal): 12 primeiros caracteres
+  // podem ser letras A-Z, os 2 DVs finais são sempre numéricos.
+  const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  return alnum.replace(
+    /^([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})(\d{2})$/,
+    '$1.$2.$3/$4-$5'
+  );
 };
 
 export const getStatusLabel = (status: string): string => {
@@ -276,6 +337,19 @@ export const toISOLocal = (date: Date): string => {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, '0');
   const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
+/**
+ * YYYY-MM-DD pelos getters UTC. Só para datas montadas inteiramente em UTC
+ * (`Date.UTC(...)`, `'YYYY-MM-DDT00:00:00Z'`, `getUTC*`/`setUTC*`) — calendário
+ * fiscal, feriados, aritmética de períodos. Para "hoje" ou datas vindas de
+ * getters locais use `todayISOLocal`/`toISOLocal`.
+ */
+export const toISODateUTC = (date: Date): string => {
+  const yyyy = date.getUTCFullYear();
+  const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(date.getUTCDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
 };
 

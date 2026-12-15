@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   OptionalEmpresaIdSchema,
   corsHeaders,
@@ -11,6 +11,9 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analise-preditiva');
 
 serve(
@@ -22,12 +25,12 @@ serve(
         return new Response(null, { headers: corsHeaders });
       }
 
-      try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (!LOVABLE_API_KEY) {
-          throw new Error('LOVABLE_API_KEY is not configured');
-        }
+      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+      // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
+      // qualquer leitura de dados ou custo de IA.
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
+      try {
         // `verify_jwt = true` prova apenas que existe *algum* JWT válido — não diz
         // nada sobre a qual empresa o chamador pertence. Sem o vínculo explícito
         // abaixo, o client service-role (que ignora RLS) devolveria o financeiro de
@@ -37,7 +40,7 @@ serve(
           : {};
         const corpo = validatePayload(OptionalEmpresaIdSchema, corpoCru, 'analise-preditiva');
         if (!corpo.success) {
-          return createErrorResponse(corpo.error, 400, corpo.details, req);
+          return corpo.response;
         }
 
         const guard = await exigirUsuarioComEmpresa(req, corpo.data.empresa_id ?? null);
@@ -48,10 +51,34 @@ serve(
         const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
         const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+        // Analise pesada com chamada paga de IA: 30/min por IP evita que um
+        // laco de cliente dispare custo sem teto.
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+        const rl = await checkRateLimit(supabase, {
+          endpoint: 'analise-preditiva',
+          ip,
+          limit: 30,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+          failureMode: 'closed',
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
         // Buscar dados financeiros para análise
         const hoje = new Date();
         const tresMesesAtras = new Date(hoje);
         tresMesesAtras.setMonth(tresMesesAtras.getMonth() - 3);
+
+        // transacoes_bancarias não tem empresa_id: o escopo por empresa passa por
+        // conta_bancaria_id. Com o filtro antigo a consulta falhava (42703) e o
+        // erro de `transacoes` não era checado — a análise de IA rodava sem
+        // nenhuma transação bancária, em silêncio.
+        const { data: contasDaEmpresa, error: erroContas } = await supabase
+          .from('contas_bancarias')
+          .select('id')
+          .eq('empresa_id', empresaId);
+        if (erroContas) throw erroContas;
+        const idsContas = (contasDaEmpresa ?? []).map((c: { id: string }) => c.id);
 
         const [contasReceber, contasPagar, clientes, transacoes] = await Promise.all([
           supabase
@@ -68,7 +95,7 @@ serve(
           supabase
             .from('transacoes_bancarias')
             .select('*')
-            .eq('empresa_id', empresaId)
+            .in('conta_bancaria_id', idsContas)
             .gte('data', tresMesesAtras.toISOString().split('T')[0])
             .order('data'),
         ]);
@@ -76,6 +103,7 @@ serve(
         if (contasReceber.error) throw contasReceber.error;
         if (contasPagar.error) throw contasPagar.error;
         if (clientes.error) throw clientes.error;
+        if (transacoes.error) throw transacoes.error;
 
         // Preparar contexto para a IA
         const hojeStr = hoje.toISOString().split('T')[0];
@@ -237,52 +265,52 @@ IMPORTANTE:
 
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
-              },
-              { role: 'user', content: prompt },
-            ],
-          }),
-        });
+        const { response: aiResp, text: aiText } = await fetchComTimeout(
+          'https://openrouter.ai/api/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-3-flash-preview',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
+                },
+                { role: 'user', content: prompt },
+              ],
+            }),
+          }
+        );
 
-        if (!response.ok) {
-          if (response.status === 429) {
-            return new Response(
-              JSON.stringify({
-                error: 'Limite de requisições excedido. Tente novamente em alguns minutos.',
-              }),
-              {
-                status: 429,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              }
+        if (!aiResp.ok) {
+          if (aiResp.status === 429) {
+            return problem(
+              req,
+              'RATE_LIMITED',
+              'Limite de requisições excedido. Tente novamente em alguns minutos.'
             );
           }
-          if (response.status === 402) {
-            return new Response(
-              JSON.stringify({ error: 'Créditos insuficientes. Adicione créditos ao workspace.' }),
-              {
-                status: 402,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              }
+          if (aiResp.status === 402) {
+            return problem(
+              req,
+              'UPSTREAM_ERROR',
+              'Créditos insuficientes. Adicione créditos ao workspace.',
+              undefined,
+              undefined,
+              402
             );
           }
-          const errorText = await response.text();
-          log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-          throw new Error(`AI gateway error: ${response.status}`);
+          const errorText = aiText;
+          log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
+          throw new Error(`AI gateway error: ${aiResp.status}`);
         }
 
-        const data = await response.json();
+        const data = JSON.parse(aiText);
         const content = data.choices?.[0]?.message?.content;
 
         if (!content) {
@@ -327,14 +355,10 @@ IMPORTANTE:
           error_message: mensagemErro(error),
           context: contextoErro(error),
         });
-        return new Response(
-          JSON.stringify({
-            error: error instanceof Error ? error.message : 'Erro desconhecido',
-          }),
-          {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        return problem(
+          req,
+          'INTERNAL',
+          error instanceof Error ? error.message : 'Erro desconhecido'
         );
       }
     } finally {

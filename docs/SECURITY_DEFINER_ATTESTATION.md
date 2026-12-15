@@ -7,7 +7,31 @@
 > **Última auditoria:** 2026-07-16
 > **Total de funções auditadas:** 72
 > **Status geral:** ✅ Todas com `search_path` explícito (`public, pg_catalog[, extensions]`).
-> **Exposição a `anon`:** apenas 1 função (`resolve_sso_providers_for_domain`), intencional.
+> **Exposição a `anon`:** 2 funções, ambas intencionais e pré-login — ver abaixo.
+
+### Funções executáveis por `anon`
+
+Levantadas a partir dos `GRANT`/`REVOKE` das migrations, na ordem em que foram
+aplicadas (o estado final é o da última migration que toca a função):
+
+| Função | Por que `anon` | O que devolve | Evidência |
+|---|---|---|---|
+| `resolve_sso_providers_for_domain(text)` | Roda antes do login para descobrir se o domínio do e-mail usa SSO. | Lista de provedores do domínio. | grant em `20260825130000_fixes_phd_validation.sql:9`; justificado em `20261204140000_revoke_lockout_rpcs_sem_chamador.sql:20` |
+| `is_user_locked(text)` | `handleSignIn` precisa saber que a conta está bloqueada **antes** de chamar `signInWithPassword`; sem `anon` o lockout não tinha efeito. | **Apenas `boolean`** — nenhum contador, data ou duração. `FALSE` para e-mail inexistente, então não confirma cadastro. | criada em `20260903001300_add_is_user_locked_function.sql` (`RETURNS boolean`, `SECURITY DEFINER`, `SET search_path`); mantida por desenho em `20261209095000_restringe_trigger_audit_e_super_admin.sql:8` |
+
+Funções que já tiveram `anon` e **não** têm mais:
+
+- `get_lockout_details(text)` — `REVOKE`/regrant só a `service_role` em
+  `20261211110000_fecha_execute_funcoes_manutencao.sql:64`. Expunha contadores e
+  duração, o que servia de oracle de enumeração; por isso `is_user_locked`
+  passou a ser o único caminho público.
+- `increment_failed_attempts(text)` — `REVOKE ALL ... FROM PUBLIC, anon,
+  authenticated` em `20261211110000_fecha_execute_funcoes_manutencao.sql:43`.
+- `gerar_numero_acordo()` — concedida só a `authenticated, service_role` em
+  `20260827101000_hardening_views_pii_rpcs.sql:13`.
+
+> Este levantamento é estático (migrations). O estado efetivo do banco de
+> produção não foi consultado nesta revisão.
 
 ---
 
@@ -37,6 +61,7 @@
 | `has_permission` | `_user_id uuid, _permission_name text` | Idem `has_role`, mas para permissões granulares via `role_permissions`. | authenticated, service_role |
 | `get_user_roles` | `user_id uuid` | Retorna todos os roles do usuário; usada no bootstrap do frontend. | authenticated, service_role |
 | `get_user_permissions` | `user_id uuid` | Idem para permissões. | authenticated, service_role |
+| `solicitacao_aprovacao_visivel` | `p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid` | Predicado de RLS de `solicitacoes_aprovacao`: `RETURNS boolean`, reavalia `auth.uid()`/`has_role`/`empresa_acessivel` do chamador a cada chamada (nunca confia nos parâmetros recebidos para a decisão). DEFINER só para poder resolver o `empresa_id` da entidade via `private.solicitacao_aprovacao_empresa_id()` (não exposta, sem EXECUTE para anon/authenticated) contra `contas_pagar`/`contas_receber` de qualquer empresa. | authenticated, service_role |
 
 **Risco:** baixo. Funções são `STABLE`, `RETURNS boolean/TABLE`, sem escrita.
 Validam o `_user_id` recebido apenas para leitura.
@@ -104,7 +129,9 @@ naturais (`fila_id`, `provider_message_id`).
 | Função | Justificativa |
 |---|---|
 | `log_audit(...)` | Grava em `audit_logs` particionada. Chamada por triggers e serviços. |
-| `audit_trigger_generic()` | Trigger `AFTER INSERT/UPDATE/DELETE` para tabelas críticas. |
+| `audit_trigger_generic()` | Trigger `AFTER INSERT/UPDATE/DELETE` para tabelas críticas (inclui as 6 financeiras desde 20261129060000). |
+| `run_integrity_cycle()` | Cron `integrity-invariants-hourly`: grava/encerra `integrity_alerts` e escala para `performance_alerts`. **Só service_role.** |
+| `resolve_integrity_alert(p_alert_id[, p_resolution])` | Botão "Resolver" do painel de integridade; `authenticated` sem policy de UPDATE em `integrity_alerts`. Exige `has_role('admin')` (42501). |
 | `registrar_auditoria_config(_tipo, _empresa, _detalhes)` | Grava mudanças de configuração. |
 | `log_sso_onboarding_event(...)` | Observabilidade específica do fluxo SSO. |
 | `profile_sensitive_fields_unchanged(...)` | Guardrail contra escalação de privilégios via `profiles`. |
@@ -141,6 +168,22 @@ privilégios elevados. Todas expostas somente à role `admin` via
 
 **Roles:** service_role (executado por `pg_cron`). Leitura via
 `get_cron_*` liberada a `authenticated` com guard `has_role('admin')`.
+
+**Painel "Banco" (SRE Command Center):** `gate_25..35`, `drop_old_partitions`,
+`run_daily_cleanup_with_logging` e `backfill_empresa_id` seguem só para
+`service_role`. O front as alcança por wrappers que exigem `has_role('admin')`
+no corpo: `get_db_gate_findings(p_gate)` (lista fechada de gates),
+`admin_tabelas_particionadas()`, `admin_preview_drop_old_partitions()`
+(somente leitura), `admin_drop_old_partitions()` (confirmação = nome da
+tabela), `admin_run_daily_cleanup()` e `admin_backfill_empresa_id()`
+(`_dry_run` verdadeiro por padrão; aplicar exige `APLICAR`). Execuções que
+alteram dado ficam em `cron_job_logs` (`job_name` `admin_*`).
+
+**`internal_job_secret()`:** função interna que devolve o segredo do header
+`x-cron-secret` dos jobs `net.http_post`. ACL em produção
+(`{postgres=X/postgres,service_role=X/postgres}`): sem EXECUTE para
+`PUBLIC`, `anon` e `authenticated`. Não tem wrapper nem uso no front, e não
+deve ter — expô-la entregaria o segredo dos jobs a qualquer usuário logado.
 
 ---
 

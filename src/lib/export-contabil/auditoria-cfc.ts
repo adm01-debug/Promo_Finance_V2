@@ -1,6 +1,5 @@
 import { format } from 'date-fns';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import type { AuditoriaCFCExportData, EmpresaHeader, PeriodoCtx } from './types';
 import { csvEscape, downloadCSV, nowStamp } from './utils';
 import { drawFooter, drawHeader, type DocWithAT } from './pdf-common';
@@ -84,12 +83,13 @@ export function exportAuditoriaCFCCSV(data: AuditoriaCFCExportData, empresa?: Em
   downloadCSV(lines.join('\n'), `auditoria-cfc_${nowStamp()}.csv`);
 }
 
-export function exportAuditoriaCFCPDF(data: AuditoriaCFCExportData, empresa?: EmpresaHeader) {
+export async function exportAuditoriaCFCPDF(data: AuditoriaCFCExportData, empresa?: EmpresaHeader) {
   const ctx: PeriodoCtx = {
     empresa,
     dataInicio: format(new Date(), 'yyyy-MM-dd'),
     dataFim: format(new Date(), 'yyyy-MM-dd'),
   };
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
   drawHeader(doc, 'AUDITORIA CFC — PLANO DE CONTAS', ctx);
 

@@ -68,31 +68,31 @@ Então, crie um Pull Request no GitHub.
 ### Requisitos
 
 - Node.js 20+
-- npm 10+
+- Bun 1.3.11 (`packageManager` do `package.json`; o CI usa a versao de `.bun-version`)
 - Git
 
 ### Instalação
 
 ```bash
 # Instale as dependências
-npm install
+bun install
 
 # Configure as variáveis de ambiente
 cp .env.example .env
 
 # Inicie o servidor de desenvolvimento
-npm run dev
+bun run dev
 ```
 
 ### Scripts Úteis
 
 ```bash
-npm run dev          # Servidor de desenvolvimento
-npm run build        # Build de produção
-npm run test         # Rodar testes
-npm run test:e2e     # Testes E2E
-npm run lint         # Verificar linting
-npm run type-check   # Verificar tipos TypeScript
+bun run dev          # Servidor de desenvolvimento
+bun run build        # Build de produção
+bun run test         # Rodar testes
+bun run test:e2e     # Testes E2E
+bun run lint         # Verificar linting
+bun run type-check   # Verificar tipos TypeScript
 ```
 
 ## 📝 Padrões de Código
@@ -113,13 +113,13 @@ npm run type-check   # Verificar tipos TypeScript
 
 ### Nomenclatura
 
-| Tipo | Convenção | Exemplo |
-|------|-----------|---------|
-| Componentes | PascalCase | `MyComponent.tsx` |
-| Hooks | camelCase com `use` | `useMyHook.ts` |
-| Utils | kebab-case | `my-util.ts` |
-| Types | PascalCase | `MyType` |
-| Constants | UPPER_SNAKE_CASE | `MY_CONSTANT` |
+| Tipo        | Convenção           | Exemplo           |
+| ----------- | ------------------- | ----------------- |
+| Componentes | PascalCase          | `MyComponent.tsx` |
+| Hooks       | camelCase com `use` | `useMyHook.ts`    |
+| Utils       | kebab-case          | `my-util.ts`      |
+| Types       | PascalCase          | `MyType`          |
+| Constants   | UPPER_SNAKE_CASE    | `MY_CONSTANT`     |
 
 ### Estrutura de Componentes
 
@@ -133,11 +133,7 @@ interface MyComponentProps {
 }
 
 export function MyComponent({ children, className }: MyComponentProps) {
-  return (
-    <div className={cn('base-classes', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('base-classes', className)}>{children}</div>;
 }
 ```
 

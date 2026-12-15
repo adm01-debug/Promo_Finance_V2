@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
@@ -8,6 +9,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 const log = createLogger('insights-relatorio');
 
 const InsightsRelatorioBodySchema = z.object({
@@ -42,11 +44,11 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const rawBody = await req.json().catch(() => ({}));
-    const validation = await validateContract(InsightsRelatorioBodySchema, rawBody);
+    const validation = await validateContract(InsightsRelatorioBodySchema, rawBody, req);
     if (!validation.success) return validation.response;
     const { dados, contexto } = validation.data;
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY não configurada');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     const prompt = `Você é um CFO especialista em análise financeira para empresas de eventos. Analise os dados abaixo e forneça insights acionáveis em português brasileiro.
 
@@ -74,52 +76,52 @@ Responda EXCLUSIVAMENTE com um JSON válido no seguinte formato (sem markdown, s
 
 Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com números e percentuais.`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: 'Rate limit exceeded. Tente novamente em alguns segundos.' }),
-          {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+    if (!aiResp.ok) {
+      if (aiResp.status === 429) {
+        return problem(
+          req,
+          'RATE_LIMITED',
+          'Rate limit exceeded. Tente novamente em alguns segundos.'
         );
       }
-      if (response.status === 402) {
-        return new Response(
-          JSON.stringify({
-            error: 'Créditos insuficientes. Adicione fundos em Settings > Workspace > Usage.',
-          }),
-          {
-            status: 402,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+      if (aiResp.status === 402) {
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          'Créditos insuficientes. Adicione fundos em Settings > Workspace > Usage.',
+          undefined,
+          undefined,
+          402
         );
       }
-      const errorText = await response.text();
-      log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-      throw new Error(`AI gateway error: ${response.status}`);
+      const errorText = aiText;
+      log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
+      throw new Error(`AI gateway error: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     const content = aiData.choices?.[0]?.message?.content || '';
 
     // Parse JSON from response (handle potential markdown wrapping)
@@ -153,13 +155,7 @@ Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com númer
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : 'Erro desconhecido' }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'Erro desconhecido');
   }
 };
 

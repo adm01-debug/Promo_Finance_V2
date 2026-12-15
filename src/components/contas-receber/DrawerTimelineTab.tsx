@@ -86,7 +86,7 @@ export function DrawerTimelineTab({
                     </span>
                   </div>
                   {item.dados_novos && item.operacao === 'UPDATE' && (
-                    <div className="mt-1 p-2 rounded-lg bg-card/5 border border-white/5 text-[10px] space-y-0.5">
+                    <div className="mt-1 p-2 rounded-lg bg-card/5 border border-line text-[10px] space-y-0.5">
                       {Object.entries(item.dados_novos)
                         .slice(0, 3)
                         .map(([key, val]) => (
@@ -115,7 +115,7 @@ export function DrawerTimelineTab({
             <div key={item.id} className="relative pl-14">
               <div
                 className={cn(
-                  'absolute left-4 top-0 h-7 w-7 rounded-lg border border-white/10 flex items-center justify-center bg-background z-10 shadow-xl',
+                  'absolute left-4 top-0 h-7 w-7 rounded-lg border border-line-2 flex items-center justify-center bg-background z-10 shadow-xl',
                   config.color
                 )}
               >

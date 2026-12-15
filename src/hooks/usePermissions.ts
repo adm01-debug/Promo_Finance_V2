@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
+import { papelEfetivo } from '@/lib/papel-efetivo';
 import { logger } from '@/lib/logger';
 
 interface Permission {
@@ -11,8 +12,8 @@ interface Permission {
 }
 
 export function usePermissions() {
-  const { user, role, roleAtual, isAdmin } = useAuth();
-  const effectiveRole = roleAtual ?? role;
+  const { user, role, roleAtual, currentEmpresaId, isAdmin } = useAuth();
+  const effectiveRole = papelEfetivo(role, roleAtual, currentEmpresaId);
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [userPermissions, setUserPermissions] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);

@@ -3,26 +3,30 @@
 ## Tipos de Testes
 
 ### Unit Tests
+
 ```bash
-npm test
-npm run test:watch
-npm run test:coverage
+bun run test          # vitest em modo watch
+bun run test:run      # uma passada (critério de pronto)
+bun run test:changed  # só o que mudou contra origin/main
+bun run test:coverage
 ```
 
 ### E2E Tests (Playwright)
-```bash
-bun test:e2e
-bun test:e2e:ui
-```
-Os testes ponta a ponta estão localizados em `tests/` e cobrem fluxos críticos:
-- `auth-flow.spec.ts`: Login, Logout, proteção de rotas e navegação.
-- `visual-regression.spec.ts`: Testes de regressão visual em diferentes viewports.
 
-
-### Integration Tests
 ```bash
-npm run test:integration
+bun run test:e2e
+bun run test:e2e:ui
 ```
+
+Os testes ponta a ponta ficam em `e2e/` (config em `playwright.config.ts`, mais as variantes
+`playwright.critical.config.ts`, `playwright.financeiro.config.ts` e `playwright.destructive.config.ts`
+usadas pelo CI).
+
+### Integration Tests (Edge Functions)
+
+Não há script `test:integration` no `package.json`. Os testes das Edge Functions são Deno
+(`supabase/functions/**/*_test.ts` e `*.test.ts`) e rodam no workflow `deno-tests.yml`;
+localmente: `deno test --allow-all supabase/functions/<funcao>/`.
 
 ## Cobertura Mínima
 
@@ -33,6 +37,7 @@ npm run test:integration
 ## Writing Tests
 
 ### Hooks
+
 ```typescript
 import { renderHook } from '@testing-library/react';
 
@@ -43,6 +48,7 @@ it('should work', () => {
 ```
 
 ### Components
+
 ```typescript
 import { render, screen } from '@testing-library/react';
 
@@ -55,6 +61,7 @@ it('should render', () => {
 ## CI/CD
 
 Tests run automatically on:
+
 - Every commit
 - Every PR
 - Before deploy

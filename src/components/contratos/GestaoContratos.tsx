@@ -23,6 +23,7 @@ import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useContratos, useCreateContrato, useDeleteContrato } from '@/hooks/useContratos';
+import { useAuth } from '@/hooks/useAuth';
 
 const statusColors: Record<string, string> = {
   ativo: 'bg-success/10 text-success border-success/30',
@@ -32,7 +33,8 @@ const statusColors: Record<string, string> = {
 };
 
 export function GestaoContratos() {
-  const { data: contratos, isLoading } = useContratos();
+  const { currentEmpresaId } = useAuth();
+  const { data: contratos, isLoading } = useContratos(currentEmpresaId ?? undefined);
   const createContrato = useCreateContrato();
   const deleteContrato = useDeleteContrato();
   const [formOpen, setFormOpen] = useState(false);
@@ -108,7 +110,7 @@ export function GestaoContratos() {
                 Novo Contrato
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent aria-describedby={undefined} className="max-w-lg">
               <DialogHeader>
                 <DialogTitle>Novo Contrato</DialogTitle>
               </DialogHeader>
@@ -244,7 +246,12 @@ export function GestaoContratos() {
                 </div>
                 <div className="flex gap-1">
                   {c.status === 'ativo' && (
-                    <Button size="icon" variant="ghost" onClick={() => deleteContrato.mutate(c.id)}>
+                    <Button
+                      aria-label="Excluir contrato"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteContrato.mutate(c.id)}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   )}

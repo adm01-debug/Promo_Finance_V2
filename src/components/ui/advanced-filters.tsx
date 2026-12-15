@@ -51,7 +51,8 @@ export function AdvancedFiltersPopover({
   tiposCobranca = [
     { value: 'boleto', label: 'Boleto' },
     { value: 'pix', label: 'PIX' },
-    { value: 'cartao', label: 'Cartão' },
+    { value: 'cartao_credito', label: 'Cartão de crédito' },
+    { value: 'cartao_debito', label: 'Cartão de débito' },
     { value: 'transferencia', label: 'Transferência' },
     { value: 'dinheiro', label: 'Dinheiro' },
   ],
@@ -189,7 +190,7 @@ export function AdvancedFiltersPopover({
                     selected={filters.dataVencimentoInicio}
                     onSelect={(date) => updateFilter('dataVencimentoInicio', date)}
                     locale={ptBR as unknown as Record<string, unknown>}
-                    initialFocus
+                    autoFocus
                   />
                 </PopoverContent>
               </Popover>
@@ -218,7 +219,7 @@ export function AdvancedFiltersPopover({
                     selected={filters.dataVencimentoFim}
                     onSelect={(date) => updateFilter('dataVencimentoFim', date)}
                     locale={ptBR as unknown as Record<string, unknown>}
-                    initialFocus
+                    autoFocus
                   />
                 </PopoverContent>
               </Popover>

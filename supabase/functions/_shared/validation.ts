@@ -1,8 +1,8 @@
 import { z } from './zod.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger, LogLevel } from './logger.ts';
-import { createValidationErrorResponse } from './contract-response.ts';
 import { corsHeaders, corsHeadersPara } from './cors.ts';
+import { erros, problem } from './http-errors.ts';
 
 /**
  * Headers CORS — delegados a `_shared/cors.ts` (fonte única).
@@ -19,23 +19,65 @@ const logger = createLogger('Validation');
 export function validatePayload<T>(
   schema: z.ZodSchema<T>,
   payload: unknown,
-  functionName = 'unknown'
-): { success: true; data: T } | { success: false; error: string; details: unknown } {
+  functionName = 'unknown',
+  req?: Request
+):
+  | {
+      success: true;
+      data: T;
+    }
+  // `details` (o ZodError) fica para os poucos handlers que montam o 422 pelo
+  // próprio caminho auditado; o normal é devolver `response` direto.
+  | { success: false; details: unknown; response: Response } {
   const result = schema.safeParse(payload);
   if (result.success) {
     return { success: true, data: result.data };
   }
 
-  logger.warn(`Contract Violation in ${functionName}`, {
+  logger.warn(`Payload inválido em ${functionName}`, {
     errors: result.error.errors,
     payload_preview: typeof payload === 'object' ? JSON.stringify(payload).slice(0, 500) : payload,
   });
 
   return {
     success: false,
-    error: 'Invalid payload schema (Contract Violation)',
     details: result.error,
+    // O handler repassa esta Response direto: o 422 sai garantido pelo
+    // modulo de erros e nao depende de ninguem inspecionar `error`.
+    response: erros.validacao(req, result.error),
   };
+}
+
+/**
+ * Lê o corpo JSON da requisição devolvendo 422 em vez de deixar o parser
+ * estourar. Sem isso o erro cru do parser sobe até o catch do handler, que
+ * responde 500: `withEdgeObservability` conta status >= 500 como erro, logo
+ * um corpo truncado (retry de provedor, integração instável, chamada
+ * malformada do app) inflava a taxa de erro e o p95 que alimentam o SLO
+ * diário, o health score e os alertas de performance.
+ *
+ * Resgatado de `fix/codex-h111911-preserva-c696391` (trabalho de outro agente
+ * que nunca foi mergeado). A assinatura difere da original: `functionName`
+ * vem antes de `headers`, que passa a ser opcional e cai em
+ * `corsHeadersPara(req)` — assim o call site não precisa ter uma variável
+ * de CORS em escopo.
+ */
+export async function parseJsonBody(
+  req: Request,
+  functionName = 'unknown',
+  headers?: Record<string, string>
+): Promise<{ success: true; data: unknown } | { success: false; response: Response }> {
+  try {
+    return { success: true, data: await req.json() };
+  } catch (error) {
+    logger.warn(`JSON malformado em ${functionName}`, {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return {
+      success: false,
+      response: erros.jsonInvalido(req, headers),
+    };
+  }
 }
 
 export function createErrorResponse(
@@ -44,21 +86,7 @@ export function createErrorResponse(
   details?: unknown,
   req?: Request
 ) {
-  const headers = req ? corsHeadersPara(req) : corsHeaders;
-  if (message.includes('Contract Violation')) {
-    return createValidationErrorResponse(details, headers);
-  }
-  return new Response(
-    JSON.stringify({
-      error: message,
-      details,
-      timestamp: new Date().toISOString(),
-    }),
-    {
-      status,
-      headers: { ...headers, 'Content-Type': 'application/json' },
-    }
-  );
+  return problem(req, 'INTERNAL', message, undefined, { details }, status);
 }
 
 /**
@@ -113,10 +141,12 @@ export const AsaasWebhookSchema = z
       .optional(),
     id: z.string().optional(),
   })
-  .strict();
+  // E-169: payload real do Asaas traz chaves extras (dateCreated, account…);
+  // .strip() descarta e o handler registra quais chegaram (unknownKeys).
+  .strip();
 export const AsaasWebhookV2Schema = AsaasWebhookSchema.extend({
   id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const BlingWebhookSchema = z
   .object({
@@ -151,10 +181,11 @@ export const Bitrix24WebhookSchema = z
       })
       .optional(),
   })
-  .strict();
+  // E-169: o Bitrix24 manda chaves extras (event_handler_id…) — tolerar e logar.
+  .strip();
 export const Bitrix24WebhookV2Schema = Bitrix24WebhookSchema.extend({
   event_id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const AsaasProxySchema = z
   .object({
@@ -185,10 +216,11 @@ export const WhatsappWebhookSchema = z
     from: z.string(),
     text: z.string().optional(),
   })
-  .strict();
+  // E-169: provedores (WPPConnect, Meta…) anexam chaves extras — tolerar e logar.
+  .strip();
 export const WhatsappWebhookV2Schema = WhatsappWebhookSchema.extend({
   messageId: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const CnpjaLookupSchema = z
   .object({
@@ -232,6 +264,7 @@ export const Bitrix24SyncSchema = z
       'sync_companies',
       'export_payment_status',
       'test_connection',
+      'connection_status',
       'refresh_token',
       'sync_elisao_task',
       'sync_boleto',
@@ -269,12 +302,15 @@ export const WhatsappIaProativoSchema = z
 
 export const ExpertAgentSchema = z
   .object({
-    messages: z.array(
-      z.object({
-        role: z.string(),
-        content: z.string(),
-      })
-    ),
+    // Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array).
+    messages: z
+      .array(
+        z.object({
+          role: z.string(),
+          content: z.string(),
+        })
+      )
+      .max(100),
     context: z.string().optional().nullable(),
     conversationSummary: z.string().optional().nullable(),
   })
@@ -342,15 +378,18 @@ export const ConciliacaoProxySchema = z.discriminatedUnion('action', [
 
 export const CategorizarDespesaSchema = z
   .object({
-    despesas: z.array(
-      z.object({
-        id: z.string().optional(),
-        descricao: z.string(),
-        valor: z.number(),
-        fornecedor_nome: z.string().optional(),
-        data_vencimento: z.string().optional(),
-      })
-    ),
+    // Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array).
+    despesas: z
+      .array(
+        z.object({
+          id: z.string().optional(),
+          descricao: z.string(),
+          valor: z.number(),
+          fornecedor_nome: z.string().optional(),
+          data_vencimento: z.string().optional(),
+        })
+      )
+      .max(500),
   })
   .strict();
 

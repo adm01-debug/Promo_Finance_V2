@@ -3,16 +3,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Plus,
-  Edit,
-  Trash2,
-  Gift,
-  TrendingUp,
-  DollarSign,
-  Percent,
-  CheckCircle,
-} from 'lucide-react';
+import { Plus, Edit, Trash2, Gift, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -42,29 +33,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
-import {
-  useIncentivosFiscais,
-  type CreateIncentivoInput,
-  type IncentivoFiscal,
-} from '@/hooks/useIncentivosFiscais';
+import { useIncentivosFiscais } from '@/hooks/useIncentivosFiscais';
+import type { CreateIncentivoInput, IncentivoFiscal } from '@/hooks/useIncentivosFiscais';
 import { formatCurrency } from '@/lib/formatters';
-
-interface Props {
-  empresaId: string;
-}
-
-const TIPOS_INCENTIVO = [
-  { value: 'reducao_aliquota', label: 'Redução de Alíquota' },
-  { value: 'credito_presumido', label: 'Crédito Presumido' },
-  { value: 'isencao', label: 'Isenção' },
-  { value: 'diferimento', label: 'Diferimento' },
-  { value: 'suspensao', label: 'Suspensão' },
-  { value: 'zona_franca', label: 'Zona Franca' },
-  { value: 'lei_rouanet', label: 'Lei Rouanet (Cultura)' },
-  { value: 'lei_incentivo_esporte', label: 'Lei de Incentivo ao Esporte' },
-  { value: 'padis', label: 'PADIS (Semicondutores)' },
-  { value: 'reidi', label: 'REIDI (Infraestrutura)' },
-];
+import type { Props } from './IncentivosFiscaisPanel.types';
+import { TIPOS_INCENTIVO } from './IncentivosFiscaisPanel.helpers';
+import { IncentivosFiscaisPanelCardsResumo } from './IncentivosFiscaisPanelCardsResumo';
 
 export function IncentivosFiscaisPanel({ empresaId }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -157,7 +131,7 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               Novo Incentivo
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg">
+          <DialogContent aria-describedby={undefined} className="max-w-lg">
             <DialogHeader>
               <DialogTitle>
                 {editando ? 'Editar Incentivo' : 'Cadastrar Incentivo Fiscal'}
@@ -165,8 +139,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label>Nome do Incentivo</Label>
+                <Label htmlFor="incentivo-nome-do-incentivo">Nome do Incentivo</Label>
                 <Input
+                  id="incentivo-nome-do-incentivo"
                   value={formData.nome}
                   onChange={(e) => setFormData((prev) => ({ ...prev, nome: e.target.value }))}
                   placeholder="Ex: Redução ICMS Exportação"
@@ -174,12 +149,12 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Tipo de Incentivo</Label>
+                <Label htmlFor="incentivo-tipo-de-incentivo">Tipo de Incentivo</Label>
                 <Select
                   value={formData.tipo_incentivo}
                   onValueChange={(v) => setFormData((prev) => ({ ...prev, tipo_incentivo: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="incentivo-tipo-de-incentivo">
                     <SelectValue placeholder="Selecione o tipo" />
                   </SelectTrigger>
                   <SelectContent>
@@ -194,8 +169,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Ano Início</Label>
+                  <Label htmlFor="incentivo-ano-inicio">Ano Início</Label>
                   <Input
+                    id="incentivo-ano-inicio"
                     type="number"
                     value={formData.ano_inicio}
                     onChange={(e) =>
@@ -204,8 +180,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Ano Fim (opcional)</Label>
+                  <Label htmlFor="incentivo-ano-fim-opcional">Ano Fim (opcional)</Label>
                   <Input
+                    id="incentivo-ano-fim-opcional"
                     type="number"
                     value={formData.ano_fim || ''}
                     onChange={(e) =>
@@ -221,8 +198,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Limite % (opcional)</Label>
+                  <Label htmlFor="incentivo-limite-opcional">Limite % (opcional)</Label>
                   <Input
+                    id="incentivo-limite-opcional"
                     type="number"
                     step="0.01"
                     value={formData.limite_percentual || ''}
@@ -236,8 +214,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Limite R$ (opcional)</Label>
+                  <Label htmlFor="incentivo-limite-r-opcional">Limite R$ (opcional)</Label>
                   <Input
+                    id="incentivo-limite-r-opcional"
                     type="number"
                     step="0.01"
                     value={formData.limite_valor || ''}
@@ -253,8 +232,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Nº Processo</Label>
+                <Label htmlFor="incentivo-no-processo">Nº Processo</Label>
                 <Input
+                  id="incentivo-no-processo"
                   value={formData.numero_processo}
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, numero_processo: e.target.value }))
@@ -264,8 +244,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="space-y-2">
-                <Label>Ato Concessório</Label>
+                <Label htmlFor="incentivo-ato-concessorio">Ato Concessório</Label>
                 <Input
+                  id="incentivo-ato-concessorio"
                   value={formData.ato_concessorio}
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, ato_concessorio: e.target.value }))
@@ -275,8 +256,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
               </div>
 
               <div className="flex items-center justify-between">
-                <Label>Ativo</Label>
+                <Label htmlFor="incentivo-ativo">Ativo</Label>
                 <Switch
+                  id="incentivo-ativo"
                   checked={formData.ativo}
                   onCheckedChange={(v) => setFormData((prev) => ({ ...prev, ativo: v }))}
                 />
@@ -295,79 +277,7 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
       </div>
 
       {/* Cards Resumo */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Gift className="h-4 w-4" />
-                Incentivos Ativos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{resumo.totalAtivos}</div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-success" />
-                Limite Total
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-success">
-                {formatCurrency(resumo.valorLimiteTotal)}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <DollarSign className="h-4 w-4" />
-                Utilizado
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(resumo.valorUtilizado)}</div>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Percent className="h-4 w-4" />
-                Disponível
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {formatCurrency(resumo.valorLimiteTotal - resumo.valorUtilizado)}
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
+      <IncentivosFiscaisPanelCardsResumo resumo={resumo} />
 
       {/* Lista de Incentivos */}
       <Card>
@@ -453,8 +363,9 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                           )}
                         </TableCell>
                         <TableCell className="text-right">
-                          <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                             <Button
+                              aria-label="Editar incentivo"
                               variant="ghost"
                               size="icon"
                               onClick={() => handleEdit(incentivo)}
@@ -462,6 +373,7 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                               <Edit className="h-4 w-4" />
                             </Button>
                             <Button
+                              aria-label="Excluir incentivo"
                               variant="ghost"
                               size="icon"
                               onClick={() => excluirIncentivo.mutate(incentivo.id)}

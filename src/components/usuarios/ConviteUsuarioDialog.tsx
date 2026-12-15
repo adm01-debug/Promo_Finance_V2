@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
+import { edgeFieldErrors, normalizeEdgeError } from '@/lib/edge-function-error';
 import { toast } from 'sonner';
 
 type AppRole = 'admin' | 'financeiro' | 'operacional' | 'visualizador';
@@ -32,6 +33,7 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<AppRole>('visualizador');
   const [sending, setSending] = useState(false);
+  const [errosCampo, setErrosCampo] = useState<Record<string, string>>({});
 
   const handleSend = async () => {
     if (!email.includes('@')) {
@@ -39,6 +41,7 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
       return;
     }
     setSending(true);
+    setErrosCampo({});
     try {
       const { data, error } = await supabase.functions.invoke('convidar-usuario', {
         body: { email, role },
@@ -54,7 +57,13 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
       setEmail('');
       setRole('visualizador');
       onOpenChange(false);
-    } catch {
+    } catch (e) {
+      // 422 com `fields[]`: mostra o motivo no próprio campo (E-159).
+      const campos = edgeFieldErrors(await normalizeEdgeError('convidar-usuario', e));
+      if (campos.email || campos.role) {
+        setErrosCampo(campos);
+        return;
+      }
       toast.error('Erro ao enviar convite');
     } finally {
       setSending(false);
@@ -90,10 +99,20 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
                 type="email"
                 placeholder="nome@empresa.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setErrosCampo({});
+                }}
                 className="pl-10"
+                aria-invalid={!!errosCampo.email}
+                aria-describedby={errosCampo.email ? 'convite-email-erro' : undefined}
               />
             </div>
+            {errosCampo.email && (
+              <p id="convite-email-erro" role="alert" className="mt-1 text-sm text-destructive">
+                {errosCampo.email}
+              </p>
+            )}
           </div>
 
           <div>
@@ -114,6 +133,11 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
                 ))}
               </SelectContent>
             </Select>
+            {errosCampo.role && (
+              <p role="alert" className="mt-1 text-sm text-destructive">
+                {errosCampo.role}
+              </p>
+            )}
           </div>
 
           <div className="p-3 rounded-lg bg-muted/50 text-sm">

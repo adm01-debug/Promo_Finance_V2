@@ -5,7 +5,6 @@ import { Progress } from '@/components/ui/progress';
 import { TabsContent } from '@/components/ui/tabs';
 import {
   AlertCircle,
-  CheckCheck,
   CheckCircle2,
   Download,
   FilePieChart,
@@ -13,9 +12,11 @@ import {
   History,
   XCircle,
 } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 import { baixarRelatorioAuditoriaCreditos } from '@/lib/tributario/relatorio-pdf';
 import type { Database } from '@/integrations/supabase/types';
+import { openExternal } from '@/lib/open-external';
+import { RegraAplicadaCredito } from './regras-creditos/RegraAplicadaCredito';
 
 type CreditoAuditoriaRow = Database['public']['Tables']['elisao_creditos_auditoria']['Row'];
 
@@ -25,9 +26,12 @@ interface CreditoAuditoriaComRelacoes extends CreditoAuditoriaRow {
   nota?: {
     arquivo_nome?: string | null;
     arquivo_url?: string | null;
+    /** A edge de OCR grava em `dados_extraidos`; o XML importado, no esquema antigo. */
     dados_extraidos?: unknown;
+    valor_total?: number | null;
+    nome_emitente?: string | null;
   } | null;
-  regra?: { descricao?: string | null } | null;
+  regra?: { codigo?: string | null; nome?: string | null; descricao?: string | null } | null;
 }
 
 interface AuditoriaTabProps {
@@ -60,18 +64,18 @@ export function AuditoriaTab({
                     <Badge variant="outline">{c.ncm}</Badge>
                     <Badge variant="secondary">{c.cst_csosn}</Badge>
                     <span className="text-sm font-medium">
-                      Nota: {c.nota?.arquivo_nome || 'Identificada'}
+                      Nota:{' '}
+                      {c.nota?.arquivo_nome ||
+                        c.nota?.nome_emitente ||
+                        (c.nota?.valor_total != null
+                          ? `R$ ${c.nota.valor_total.toFixed(2)}`
+                          : 'Identificada')}
                     </span>
                   </div>
                   <CardTitle className="text-lg">
                     Crédito de {formatCurrency(c.valor_credito_calculado)}
                   </CardTitle>
-                  {c.regra && (
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <CheckCheck className="h-3 w-3 text-success" />
-                      <span>Regra: {c.regra.descricao}</span>
-                    </div>
-                  )}
+                  <RegraAplicadaCredito credito={c} />
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   <Badge
@@ -115,17 +119,14 @@ export function AuditoriaTab({
                   </span>
                   <span className="font-semibold">
                     {((c.nota?.dados_extraidos as Record<string, unknown> | undefined)?.cst as
-                      | string
-                      | undefined) || 'N/D'}
+                      string | undefined) || 'N/D'}
                   </span>
                 </div>
                 <div>
                   <span className="text-muted-foreground block text-[10px] uppercase font-semibold">
                     Identificado em
                   </span>
-                  <span className="font-semibold">
-                    {new Date(c.created_at).toLocaleDateString()}
-                  </span>
+                  <span className="font-semibold">{formatDate(c.created_at)}</span>
                 </div>
               </div>
 
@@ -150,11 +151,11 @@ export function AuditoriaTab({
                 </div>
               )}
 
-              <div className="flex gap-2 justify-end pt-4 border-t border-white/5 mt-4">
+              <div className="flex gap-2 justify-end pt-4 border-t border-line mt-4">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() => {
                     const csvContent =
                       'data:text/csv;charset=utf-8,' +
@@ -175,7 +176,7 @@ export function AuditoriaTab({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() =>
                     baixarRelatorioAuditoriaCreditos(empresaRazaoSocial || 'Empresa', [
                       {
@@ -200,7 +201,7 @@ export function AuditoriaTab({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open(c.nota?.arquivo_url || undefined, '_blank')}
+                      onClick={() => openExternal(c.nota?.arquivo_url)}
                     >
                       <FileText className="h-4 w-4 mr-2" />
                       Ver XML/DANFE
@@ -236,7 +237,7 @@ export function AuditoriaTab({
                     {(c.historico_decisoes as Array<{ data: string; status: string }>).map(
                       (h, i: number) => (
                         <div key={i}>
-                          • {new Date(h.data).toLocaleString()} - Alterado para {h.status}
+                          • {formatDateTime(h.data)} - Alterado para {h.status}
                         </div>
                       )
                     )}

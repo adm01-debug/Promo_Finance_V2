@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import type { TransacaoOFX } from '@/lib/ofx-parser';
+import type { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
 import type { LancamentoSistema, MatchSugestao } from '@/lib/transaction-matcher';
 import {
   TOLERANCIA_CENTAVOS,
@@ -108,9 +109,26 @@ export function montarLancamentosSistema(
 }
 
 export async function carregarTransacoesBanco(
-  contaId: string
+  contaId: string,
+  empresaId: string | null | undefined
 ): Promise<TransacaoImportada[] | null> {
   try {
+    // `transacoes_bancarias` não tem empresa_id nem FK para contas_bancarias
+    // (um embed `!inner` falharia no PostgREST): o recorte confere antes que a
+    // conta é da empresa ativa, então conta de outra empresa não lista nada
+    // (E-052). Sem empresa, `exigirEmpresa` lança e cai no catch.
+    const empresa = exigirEmpresa(empresaId);
+    const { data: conta, error: contaError } = await supabase
+      .from('contas_bancarias')
+      .select('id')
+      .eq('id', contaId)
+      .eq('empresa_id', empresa)
+      .maybeSingle();
+    if (contaError) {
+      toast.error('Erro ao carregar transações');
+      return null;
+    }
+    if (!conta) return [];
     const { data, error } = await supabase
       .from('transacoes_bancarias')
       .select('*')
@@ -147,12 +165,63 @@ export async function carregarTransacoesBanco(
   }
 }
 
-export async function buscarConfigConciliacao(contaId: string): Promise<ConfigConciliacaoConta> {
-  const { data: contaInfo } = await supabase
+/**
+ * Persiste o extrato importado e devolve o que o banco confirmou.
+ *
+ * Sem conta bancária selecionada nada é gravado (`saved: 0`), e falha na
+ * gravação também devolve zero: o relatório de importação não pode afirmar
+ * como salvo o que não entrou. A falha em si já é avisada ao usuário pelo
+ * `onError` da mutation `salvarExtratoBanco` (`useConciliacao.ts`), e o fluxo
+ * segue mostrando o relatório de matches — comportamento coberto por
+ * `useConciliacaoPage.importacao.test.tsx`.
+ */
+export async function persistirExtratoImportado(params: {
+  salvar: (vars: {
+    extrato: ExtratoOFX;
+    contaBancariaId: string;
+  }) => Promise<{ saved: number; duplicates: number }>;
+  extrato: ExtratoOFX;
+  contaBancariaId: string | null;
+}): Promise<{ saved: number; duplicates: number }> {
+  if (!params.contaBancariaId) return { saved: 0, duplicates: 0 };
+  try {
+    return await params.salvar({
+      extrato: params.extrato,
+      contaBancariaId: params.contaBancariaId,
+    });
+  } catch {
+    return { saved: 0, duplicates: 0 };
+  }
+}
+
+/**
+ * Sem empresa ou com falha na leitura, NÃO usa o default permissivo
+ * (`aceite_automatico: true`): antes o `.error` era descartado e uma RLS
+ * negada caía no default, conciliando automaticamente sem a configuração da
+ * conta (E-055). Aqui a importação segue, mas tudo vai para revisão manual.
+ */
+const CONFIG_CONSERVADORA: ConfigConciliacaoConta = {
+  tolerancia_centavos: TOLERANCIA_CENTAVOS,
+  aceite_automatico: false,
+};
+
+export async function buscarConfigConciliacao(
+  contaId: string,
+  empresaId: string | null | undefined
+): Promise<ConfigConciliacaoConta> {
+  if (!empresaId) return CONFIG_CONSERVADORA;
+  const { data: contaInfo, error } = await supabase
     .from('contas_bancarias')
     .select('configuracoes_conciliacao')
     .eq('id', contaId)
+    .eq('empresa_id', empresaId)
     .single();
+  if (error) {
+    toast.warning('Configuração de conciliação da conta indisponível', {
+      description: 'Aceite automático desligado nesta importação: revise os matches.',
+    });
+    return CONFIG_CONSERVADORA;
+  }
 
   const config = (contaInfo?.configuracoes_conciliacao as {
     tolerancia_centavos?: number;
@@ -180,6 +249,7 @@ export async function aplicarConciliacoesAutomaticas(params: {
   autoConciliadas: number;
   valorAutoConciliado: number;
   matchesAlta: ImportReport['matchesAlta'];
+  idsPersistidos: string[];
 }> {
   const {
     transacoes,
@@ -191,6 +261,7 @@ export async function aplicarConciliacoesAutomaticas(params: {
     onResolverManual,
   } = params;
   const matchesAlta: ImportReport['matchesAlta'] = [];
+  const idsPersistidos: string[] = [];
   let autoConciliadas = 0;
   let valorAutoConciliado = 0;
 
@@ -208,20 +279,9 @@ export async function aplicarConciliacoesAutomaticas(params: {
         Math.abs(valorDiff) <= (config.tolerancia_centavos || TOLERANCIA_CENTAVOS);
 
       if (isWithinPennyTolerance) {
-        matchesAlta.push({ transacao, match: melhorMatch });
-        autoConciliadas++;
-        valorAutoConciliado += Math.abs(transacao.valor);
-        const idx = novasTransacoes.findIndex((t) => t.id === transacao.id);
-        if (idx >= 0) {
-          novasTransacoes[idx].conciliada = true;
-          novasTransacoes[idx].compensacao_valor = valorDiff;
-          novasTransacoes[idx].compensacao_motivo = 'Tolerância configurada';
-          novasTransacoes[idx].compensacao_classificacao = valorDiff > 0 ? 'Juros' : 'Desconto';
-          novasTransacoes[idx].compensacao_regra =
-            `Match automático IA (Tolerância R$ ${config.tolerancia_centavos})`;
-        }
-
-        // Efetivar conciliação automática no banco
+        // Efetivar conciliação automática no banco ANTES de marcar estado
+        // local: só contabiliza/marca o que realmente persistiu, para a
+        // falha continuar na fila de revisão em vez de sumir silenciosa.
         try {
           await confirmarConciliacao.mutateAsync({
             transacaoId: transacao.id,
@@ -234,46 +294,104 @@ export async function aplicarConciliacoesAutomaticas(params: {
             classificacao: valorDiff > 0 ? 'Juros' : 'Desconto',
             regra: `Aceite automático dentro da tolerância de R$ ${config.tolerancia_centavos}`,
           });
-        } catch (err: unknown) {
-          console.error('Erro na conciliação automática:', err);
 
-          // Alertar falha de conciliação automática
-          toast.error(`Falha na Conciliação Automática`, {
-            description: `A transação "${transacao.descricao}" não pôde ser conciliada automaticamente. Erro: ${(err instanceof Error ? err.message : '') || 'Erro no servidor'}`,
-            action: {
-              label: 'Resolver Manualmente',
-              onClick: () => onResolverManual(transacao.id),
-            },
-          });
-
-          // Registrar log de erro de conciliação no banco
-          if (selectedBanco) {
-            // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-            await supabase.from('webhooks_log').insert({
-              event_type: 'reconciliation.failed',
-              status: 'error',
-              payload: {
-                transacao: {
-                  id: transacao.id,
-                  descricao: transacao.descricao,
-                  valor: transacao.valor,
-                },
-                match: {
-                  confianca: melhorMatch.confianca,
-                  lancamento_id: melhorMatch.lancamentoId,
-                  lancamento_tipo: melhorMatch.lancamentoTipo,
-                },
-                error: String(err instanceof Error ? err.message : err),
-              },
-              error_message: `Falha na conciliação automática: ${err instanceof Error ? err.message : String(err)}`,
-            });
+          matchesAlta.push({ transacao, match: melhorMatch });
+          autoConciliadas++;
+          valorAutoConciliado += Math.abs(transacao.valor);
+          idsPersistidos.push(transacao.id);
+          const idx = novasTransacoes.findIndex((t) => t.id === transacao.id);
+          if (idx >= 0) {
+            novasTransacoes[idx].conciliada = true;
+            novasTransacoes[idx].compensacao_valor = valorDiff;
+            novasTransacoes[idx].compensacao_motivo = 'Tolerância configurada';
+            novasTransacoes[idx].compensacao_classificacao = valorDiff > 0 ? 'Juros' : 'Desconto';
+            novasTransacoes[idx].compensacao_regra =
+              `Match automático IA (Tolerância R$ ${config.tolerancia_centavos})`;
           }
+        } catch (err: unknown) {
+          // O proxy confirma a conciliação no banco e só depois o cliente
+          // registra o evento de auditoria. Se a auditoria falhar, a mutação
+          // rejeita MAS a conciliação já está gravada — marcar como não
+          // persistida reverteria a tela contra o banco e a transação voltava
+          // como pendente no relatório. Re-checa o estado persistido para
+          // distinguir falha de persistência (proxy) de falha de auditoria.
+          let persistida = false;
+          try {
+            const re = await supabase
+              .from('transacoes_bancarias')
+              .select('conciliada')
+              .eq('id', transacao.id)
+              .single();
+            if (re.error) throw re.error;
+            persistida = Boolean(re.data?.conciliada);
+          } catch {
+            // Consulta de re-checagem falhou: não há informação melhor.
+            persistida = false;
+          }
+
+          if (!persistida) {
+            console.error('Erro na conciliação automática:', err);
+
+            // Alertar falha de conciliação automática
+            toast.error(`Falha na Conciliação Automática`, {
+              description: `A transação "${transacao.descricao}" não pôde ser conciliada automaticamente. Erro: ${(err instanceof Error ? err.message : '') || 'Erro no servidor'}`,
+              action: {
+                label: 'Resolver Manualmente',
+                onClick: () => onResolverManual(transacao.id),
+              },
+            });
+
+            // Registrar log de erro de conciliação no banco
+            if (selectedBanco) {
+              // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
+              await supabase.from('webhooks_log').insert({
+                event_type: 'reconciliation.failed',
+                status: 'error',
+                payload: {
+                  transacao: {
+                    id: transacao.id,
+                    descricao: transacao.descricao,
+                    valor: transacao.valor,
+                  },
+                  match: {
+                    confianca: melhorMatch.confianca,
+                    lancamento_id: melhorMatch.lancamentoId,
+                    lancamento_tipo: melhorMatch.lancamentoTipo,
+                  },
+                  error: String(err instanceof Error ? err.message : err),
+                },
+                error_message: `Falha na conciliação automática: ${err instanceof Error ? err.message : String(err)}`,
+              });
+            }
+            continue;
+          }
+
+          // Conciliação confirmada no banco; falhou só a auditoria posterior.
+          // Conta como persistida (não volta à revisão) e registra o alerta
+          // do elo de auditoria, sem fingir que a conciliação não existe.
+          idsPersistidos.push(transacao.id);
+          matchesAlta.push({ transacao, match: melhorMatch });
+          autoConciliadas++;
+          valorAutoConciliado += Math.abs(transacao.valor);
+          const idx = novasTransacoes.findIndex((t) => t.id === transacao.id);
+          if (idx >= 0) {
+            novasTransacoes[idx].conciliada = true;
+            novasTransacoes[idx].compensacao_valor = valorDiff;
+            novasTransacoes[idx].compensacao_motivo = 'Tolerância configurada';
+            novasTransacoes[idx].compensacao_classificacao = valorDiff > 0 ? 'Juros' : 'Desconto';
+            novasTransacoes[idx].compensacao_regra =
+              `Match automático IA (Tolerância R$ ${config.tolerancia_centavos})`;
+          }
+          console.error('Auditoria da conciliação falhou (conciliação persistida):', err);
+          toast.error(`Conciliação gravada, auditoria falhou`, {
+            description: `A transação "${transacao.descricao}" foi conciliada no banco, mas o evento de auditoria não pôde ser registrado.`,
+          });
         }
       }
     }
   }
 
-  return { autoConciliadas, valorAutoConciliado, matchesAlta };
+  return { autoConciliadas, valorAutoConciliado, matchesAlta, idsPersistidos };
 }
 
 export function filtrarTransacoes(params: {

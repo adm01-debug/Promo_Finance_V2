@@ -24,7 +24,7 @@ export function KPI({
         'rounded-[1.5rem] border bg-card/[0.03] p-5 shadow-sm transition-all group/kpi relative overflow-hidden',
         tone === 'success' && 'border-success/20 bg-success/5 shadow-success/10',
         tone === 'warning' && 'border-warning/20 bg-warning/5 shadow-warning/10',
-        !tone && 'border-white/5'
+        !tone && 'border-line'
       )}
     >
       <div className="flex items-center justify-between mb-2">

@@ -125,7 +125,8 @@ export function ConciliacaoSplitDialog({
         .from('transacoes_bancarias')
         .update({
           conciliada: true,
-          // TODO: colunas 'conciliacao_parcial' e 'valor_conciliado' não existem em transacoes_bancarias no types.ts (removidas)
+          conciliacao_parcial: true,
+          valor_conciliado: totalSplit,
           data_confirmacao: new Date().toISOString(),
         })
         .eq('id', transacao.id);
@@ -146,7 +147,7 @@ export function ConciliacaoSplitDialog({
         throw updateError;
       }
 
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       toast.success(`Conciliação parcial: ${splits.length} lançamentos vinculados`);
       onSuccess();
       onOpenChange(false);
@@ -222,7 +223,12 @@ export function ConciliacaoSplitDialog({
                       onChange={(e) => updateValor(i, parseFloat(e.target.value) || 0)}
                       className="w-32 text-right"
                     />
-                    <Button size="icon" variant="ghost" onClick={() => removeSplit(i)}>
+                    <Button
+                      aria-label="Remover divisão"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => removeSplit(i)}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>

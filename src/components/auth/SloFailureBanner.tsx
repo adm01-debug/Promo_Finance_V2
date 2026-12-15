@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { clearSloFailure, SLO_REASON_COPY, type SloFailureSnapshot } from '@/lib/sso-slo-state';
 import { inferSsoErrorCode, SSO_ERROR_MESSAGES } from '@/lib/sso-error-messages';
 import { logSloRetry } from '@/lib/sso-slo-audit';
+import { urlLogoutSsoSegura } from '@/lib/sso-logout-url';
 
 interface Props {
   failure: SloFailureSnapshot;
@@ -51,7 +52,9 @@ export function SloFailureBanner({ failure, onDismiss }: Props) {
         },
       });
       if (error) throw error;
-      const logoutUrl = (data as { logout_url?: string } | null)?.logout_url;
+      const resposta = data as { logout_url?: string; idp_host?: string } | null;
+      // E-010: URL fora de https/host do IdP é descartada (fica só o logout local).
+      const logoutUrl = urlLogoutSsoSegura(resposta?.logout_url, resposta?.idp_host);
       await logSloRetry({
         kind: 'slo_retry_provider_succeeded',
         providerId: failure.providerId,

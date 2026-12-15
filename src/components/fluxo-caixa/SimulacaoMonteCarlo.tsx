@@ -38,11 +38,27 @@ interface ResultadoMonteCarlo {
   desviopadrao: number;
 }
 
+// Gerador determinístico (mulberry32): a mesma semente produz sempre a mesma
+// sequência. Necessário para a simulação ser reprodutível — com `Math.random`
+// puro, reexecutar o mesmo cenário dava números diferentes e o resultado não
+// podia ser conferido nem reportado.
+function criarGeradorAleatorio(semente: number): () => number {
+  let estado = semente >>> 0;
+  return () => {
+    estado = (estado + 0x6d2b79f5) >>> 0;
+    let t = estado;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 // Função para simular cenários usando Monte Carlo
-function executarMonteCarlo(
+export function executarMonteCarlo(
   projecoes: ProjecaoFluxo[],
   saldoInicial: number,
-  numSimulacoes: number = 1000
+  numSimulacoes: number = 1000,
+  semente: number = 0
 ): ResultadoMonteCarlo {
   if (projecoes.length === 0) {
     return {
@@ -57,6 +73,7 @@ function executarMonteCarlo(
 
   const dias = projecoes.length;
   const simulacoes: number[][] = [];
+  const aleatorio = criarGeradorAleatorio(semente);
 
   // Calcular variabilidade histórica (simulando com +/- 20% de variação)
   const variacaoReceita = 0.2;
@@ -70,9 +87,9 @@ function executarMonteCarlo(
     for (let d = 0; d < dias; d++) {
       const proj = projecoes[d];
 
-      // Aplicar variação aleatória (distribuição normal aproximada)
-      const fatorReceita = 1 + (Math.random() - 0.5) * 2 * variacaoReceita;
-      const fatorDespesa = 1 + (Math.random() - 0.5) * 2 * variacaoDespesa;
+      // Aplicar variação aleatória (distribuição uniforme em ±variação)
+      const fatorReceita = 1 + (aleatorio() - 0.5) * 2 * variacaoReceita;
+      const fatorDespesa = 1 + (aleatorio() - 0.5) * 2 * variacaoDespesa;
 
       const receitaSimulada = proj.receitas * fatorReceita;
       const despesaSimulada = proj.despesas * fatorDespesa;
@@ -126,9 +143,9 @@ export function SimulacaoMonteCarlo({
   const [seed, setSeed] = useState(0);
 
   const resultado = useMemo(() => {
-    // seed é usado como dependência para forçar recálculo quando o usuário clica em "Re-simular"
-    void seed;
-    return executarMonteCarlo(projecoes, saldoInicial, 1000);
+    // A semente entra na simulação (não apenas como gatilho de recálculo):
+    // reexecutar o mesmo cenário reproduz exatamente os mesmos percentis.
+    return executarMonteCarlo(projecoes, saldoInicial, 1000, seed);
   }, [projecoes, saldoInicial, seed]);
 
   const handleReSimular = () => {
@@ -187,26 +204,36 @@ export function SimulacaoMonteCarlo({
                   <TooltipContent className="max-w-xs">
                     <p>
                       1.000 simulações com variação de ±20% nas receitas e ±15% nas despesas. O
-                      intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90.
+                      intervalo de confiança de 80% mostra a faixa entre os percentis 10 e 90. A
+                      semente identifica o cenário: a mesma semente reproduz exatamente estes
+                      números.
                     </p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             </CardTitle>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleReSimular}
-              disabled={isSimulating}
-              className="gap-2"
-            >
-              {isSimulating ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <RefreshCw className="h-4 w-4" />
-              )}
-              Re-simular
-            </Button>
+            <div className="flex items-center gap-2">
+              <span
+                className="text-xs text-muted-foreground font-mono"
+                title="Semente da simulação — reexecutar com a mesma semente reproduz este resultado"
+              >
+                semente {seed}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleReSimular}
+                disabled={isSimulating}
+                className="gap-2"
+              >
+                {isSimulating ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+                Re-simular
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -260,8 +287,8 @@ export function SimulacaoMonteCarlo({
                   tickLine={false}
                 />
                 <RechartsTooltip
-                  formatter={(v: number, name: string) => [
-                    formatCurrency(v),
+                  formatter={(v, name) => [
+                    formatCurrency(Number(v)),
                     name === 'p10'
                       ? 'Pessimista (P10)'
                       : name === 'p50'

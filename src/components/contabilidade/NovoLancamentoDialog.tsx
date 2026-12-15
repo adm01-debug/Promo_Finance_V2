@@ -84,7 +84,10 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
           Novo Lançamento
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl border-none bg-background/95 backdrop-blur-2xl shadow-3xl rounded-[3rem] p-0 overflow-hidden">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-4xl border-none bg-background/95 backdrop-blur-2xl shadow-3xl rounded-[3rem] p-0 overflow-hidden"
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <DialogHeader className="p-8 pb-0 relative z-10">
           <div className="flex items-center gap-4">
@@ -114,7 +117,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                   type="date"
                   value={data}
                   onChange={(e) => setData(e.target.value)}
-                  className="h-14 pl-12 bg-card/5 border-white/5 rounded-2xl font-bold transition-all focus:ring-primary/20"
+                  className="h-14 pl-12 bg-card/5 border-line rounded-2xl font-bold transition-all focus:ring-primary/20"
                 />
               </div>
             </div>
@@ -126,7 +129,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                 value={historico}
                 onChange={(e) => setHistorico(e.target.value)}
                 placeholder="Ex: Recebimento duplicata nº 552..."
-                className="h-14 bg-card/5 border-white/5 rounded-2xl font-bold transition-all focus:ring-primary/20"
+                className="h-14 bg-card/5 border-line rounded-2xl font-bold transition-all focus:ring-primary/20"
               />
             </div>
           </div>
@@ -165,10 +168,10 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                         setPartidas(partidas.map((x, j) => (j === i ? { ...x, conta_id: v } : x)))
                       }
                     >
-                      <SelectTrigger className="h-14 rounded-2xl border-white/5 bg-card/5 font-bold transition-all focus:ring-primary/20">
+                      <SelectTrigger className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20">
                         <SelectValue placeholder="Conta Analítica" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+                      <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                         {planoContas.map((c) => (
                           <SelectItem key={c.id} value={c.id} className="font-mono text-[11px]">
                             <span className="text-primary font-black">{c.codigo}</span> —{' '}
@@ -185,10 +188,10 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                         )
                       }
                     >
-                      <SelectTrigger className="h-14 rounded-2xl border-white/5 bg-card/5 font-bold transition-all focus:ring-primary/20">
+                      <SelectTrigger className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+                      <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                         <SelectItem
                           value="D"
                           className="text-success font-black uppercase text-[10px] tracking-widest"
@@ -218,10 +221,11 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                             )
                           )
                         }
-                        className="h-14 pl-10 bg-card/5 border-white/5 rounded-2xl font-mono text-right font-black transition-all focus:ring-primary/20"
+                        className="h-14 pl-10 bg-card/5 border-line rounded-2xl font-mono text-right font-black transition-all focus:ring-primary/20"
                       />
                     </div>
                     <Button
+                      aria-label="Remover partida"
                       size="icon"
                       variant="ghost"
                       onClick={() => setPartidas(partidas.filter((_, j) => j !== i))}

@@ -129,10 +129,11 @@ export const useStartupDiagnostic = () => {
         for (const rpc of essentialRPCs) {
           // Assinaturas: has_role(_user_id uuid, _role app_role);
           // get_user_roles(user_id uuid); get_user_permissions(user_id uuid).
-          // Valor de role precisa existir no enum app_role ('admin','manager','operator','viewer').
+          // Valor de role precisa existir no enum app_role. Usa o rótulo canônico
+          // (etapa 016/023): os rótulos em inglês estão em aposentadoria.
           const params: Record<string, string> =
             rpc === 'has_role'
-              ? { _user_id: session!.user.id, _role: 'viewer' }
+              ? { _user_id: session!.user.id, _role: 'visualizador' }
               : { user_id: session!.user.id };
 
           // RPC name é dinâmico dentro de um subconjunto conhecido em types.ts.

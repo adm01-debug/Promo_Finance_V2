@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 export interface ChecklistItem {
   id: string;
@@ -124,11 +125,12 @@ async function postBitrixLog(payload: {
   arquivoId?: string | null;
 }) {
   try {
-    const { data: emp } = await supabase
+    const { data: emp, error: erroEmp } = await supabase
       .from('empresas')
       .select('cnpj, razao_social')
       .eq('id', payload.empresaId)
       .maybeSingle();
+    if (erroEmp) throw erroEmp;
     await supabase.functions.invoke('log-sped-bitrix24', {
       body: {
         ...payload,
@@ -207,7 +209,7 @@ export function useGerarSpedContabil() {
         signedUrl: data.url,
         arquivoId: data.arquivo_id ?? null,
       });
-      if (!data._silent) window.open(data.url, '_blank');
+      if (!data._silent) openExternal(data.url);
     },
     onError: (e: Error) => toast.error(`Falha ao gerar SPED: ${e.message}`),
   });

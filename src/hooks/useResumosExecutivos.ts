@@ -21,6 +21,7 @@ export function useResumosExecutivos(empresaId?: string) {
 
   const lista = useQuery({
     queryKey: ['resumos-executivos', empresaId],
+    enabled: !!empresaId,
     queryFn: async (): Promise<ResumoExecutivo[]> => {
       let q = supabaseDyn
         .from('resumos_executivos_semanais')

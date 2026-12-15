@@ -5,10 +5,15 @@ import {
   validatePayload,
   createErrorResponse,
   SimularSimplesRpcSchema,
+  parseJsonBody,
 } from '../_shared/validation.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { createLogger } from '../_shared/observability.ts';
+import { mensagemErro } from '../_shared/erros.ts';
+
+const log = createLogger('simular-simples');
 
 serve(
   withEdgeObservability('simular-simples', async (req) => {
@@ -19,9 +24,11 @@ serve(
       const guard = await exigirUsuario(req);
       if (!guard.ok) return guard.resposta;
 
-      const raw = await req.json();
+      const __json = await parseJsonBody(req, 'simular-simples');
+      if (!__json.success) return __json.response;
+      const raw = __json.data;
       const parsed = validatePayload(SimularSimplesRpcSchema, raw, 'simular-simples');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const { faturamentoAnual, rbt12, folha12m, percentualServicos } = parsed.data;
       const hoje = new Date();
       const result = simularSimples(
@@ -42,7 +49,14 @@ serve(
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     } catch (e) {
-      return createErrorResponse((e as Error).message, 500, undefined, req);
+      // etapa 201: o detalhe cru fica no log; a tela recebe frase estavel em PT-BR.
+      log.error('falha na simulacao', { error_message: mensagemErro(e) });
+      return createErrorResponse(
+        'Nao foi possivel concluir a simulacao do Simples Nacional. Tente novamente.',
+        500,
+        undefined,
+        req
+      );
     }
   })
 );

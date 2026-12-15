@@ -1,5 +1,5 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '../formatters';
 import {
   buildTermoAbertura,
@@ -87,11 +87,12 @@ function termoParams(
  * Livro Diário oficial: termo de abertura, escrituração paginada com
  * totalização por página e termo de encerramento.
  */
-export function exportLivroDiarioOficialPDF(
+export async function exportLivroDiarioOficialPDF(
   partidas: PartidaExport[],
   ctx: PeriodoCtx,
   params: LivroOficialParams
 ) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' }) as DocWithAT;
 
   // 1) Abertura provisória — o total de folhas só é conhecido ao final,
@@ -168,11 +169,12 @@ export function exportLivroDiarioOficialPDF(
 }
 
 /** Livro Razão oficial: mesmos termos, escriturado por conta com saldo corrido. */
-export function exportLivroRazaoOficialPDF(
+export async function exportLivroRazaoOficialPDF(
   contas: RazaoContaExport[],
   ctx: PeriodoCtx,
   params: LivroOficialParams
 ) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' }) as DocWithAT;
   escreverTermo(doc, buildTermoAbertura(termoParams('RAZAO', ctx, params, 0)));
 

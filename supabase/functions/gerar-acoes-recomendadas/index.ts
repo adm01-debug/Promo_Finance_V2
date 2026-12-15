@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirAdminOuVinculo, exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
@@ -7,6 +7,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('gerar-acoes-recomendadas');
 
 const AcoesRecomendadasBodySchema = z.object({
@@ -34,14 +36,28 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY')!;
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
         );
 
+        // STEP 36: só a chamada de usuário é limitada; o cron roda 1x por dia.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(supabase, {
+            endpoint: 'gerar-acoes-recomendadas',
+            ip,
+            limit: 10,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
+
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody);
+        const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
         const empresaIdFilter: string | undefined = validation.data.empresa_id;
 
@@ -55,7 +71,12 @@ serve(
           if (escopo) return escopo;
         }
 
-        let q = supabase.from('empresas').select('id, razao_social').eq('ativa', true);
+        let q = supabase
+          .from('empresas')
+          .select('id, razao_social')
+          // a coluna é `ativo`; com 'ativa' a consulta falhava e nenhuma empresa
+          // era selecionada, então esta rotina não produzia nada
+          .eq('ativo', true);
         if (empresaIdFilter) q = q.eq('id', empresaIdFilter);
         const { data: empresas, error: errE } = await q;
         if (errE) throw errE;
@@ -143,29 +164,35 @@ Retorne JSON puro (sem markdown):
 
 Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne array vazio.`;
 
-            const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${LOVABLE_API_KEY}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                model: 'google/gemini-2.5-flash',
-                messages: [
-                  { role: 'system', content: 'Você gera planos de ação executivos em JSON puro.' },
-                  { role: 'user', content: prompt },
-                ],
-                response_format: { type: 'json_object' },
-              }),
-            });
+            const { response: aiResp, text: aiRespText } = await fetchComTimeout(
+              'https://openrouter.ai/api/v1/chat/completions',
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  model: 'google/gemini-3-flash-preview',
+                  messages: [
+                    {
+                      role: 'system',
+                      content: 'Você gera planos de ação executivos em JSON puro.',
+                    },
+                    { role: 'user', content: prompt },
+                  ],
+                  response_format: { type: 'json_object' },
+                }),
+              }
+            );
 
             if (!aiResp.ok) {
               if (aiResp.status === 429) throw new Error('Rate limit');
               if (aiResp.status === 402) throw new Error('Créditos esgotados');
-              throw new Error(`AI: ${await aiResp.text()}`);
+              throw new Error(`AI: ${aiRespText}`);
             }
 
-            const aiData = await aiResp.json();
+            const aiData = JSON.parse(aiRespText);
             const content = aiData.choices?.[0]?.message?.content ?? '{}';
             const parsed = JSON.parse(content);
             const acoes: AcaoIA[] = Array.isArray(parsed.acoes) ? parsed.acoes.slice(0, 5) : [];
@@ -214,10 +241,7 @@ Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne a
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'erro' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'erro');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

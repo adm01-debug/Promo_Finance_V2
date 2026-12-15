@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select';
 import { Download, Search, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import { todayISOLocal } from '@/lib/formatters';
 
 interface AuditRow {
   id: string;
@@ -99,7 +100,7 @@ export function AuditoriaTributariaTab() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `auditoria-tributaria-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `auditoria-tributaria-${todayISOLocal()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success(`${linhas.length} registros exportados`);

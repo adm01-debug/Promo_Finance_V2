@@ -117,7 +117,7 @@ export const BalancoPatrimonial = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_32px_64px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden ring-1 ring-white/10 h-full group hover:ring-primary/40 transition-all duration-700">
+          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_32px_64px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden ring-1 ring-line-2 h-full group hover:ring-primary/40 transition-all duration-700">
             <CardContent className="p-10">
               <div className="flex items-center justify-between mb-8">
                 <div className="p-3 rounded-2xl bg-primary shadow-lg shadow-primary/20 text-primary-foreground">
@@ -221,7 +221,7 @@ export const BalancoPatrimonial = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_32px_64px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden ring-1 ring-white/10 h-full group hover:ring-purple-500/40 transition-all duration-700">
+          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_32px_64px_rgba(0,0,0,0.5)] rounded-[3rem] overflow-hidden ring-1 ring-line-2 h-full group hover:ring-purple-500/40 transition-all duration-700">
             <CardContent className="p-10">
               <div className="flex items-center justify-between mb-8">
                 <div className="p-3 rounded-2xl bg-purple-600 shadow-lg shadow-purple-500/20 text-white">
@@ -271,7 +271,7 @@ export const BalancoPatrimonial = ({
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
         >
-          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_rgba(0,0,0,0.4)] rounded-[3rem] overflow-hidden ring-1 ring-white/10 relative">
+          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_rgba(0,0,0,0.4)] rounded-[3rem] overflow-hidden ring-1 ring-line-2 relative">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
             <CardHeader className="p-10 pb-4 relative z-10">
               <div className="flex items-center justify-between">
@@ -295,11 +295,11 @@ export const BalancoPatrimonial = ({
               </div>
             </CardHeader>
             <CardContent className="p-10 pt-4 relative z-10">
-              <div className="rounded-[2.5rem] border border-white/10 overflow-hidden bg-black/40 shadow-inner backdrop-blur-2xl">
+              <div className="rounded-[2.5rem] border border-line-2 overflow-hidden bg-black/40 shadow-inner backdrop-blur-2xl">
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse">
                     <thead>
-                      <tr className="bg-card/[0.02] border-b border-white/5">
+                      <tr className="bg-card/[0.02] border-b border-line">
                         <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
                           Cód.
                         </th>
@@ -314,7 +314,7 @@ export const BalancoPatrimonial = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line">
                       {balanco.ativo.map((conta, index) =>
                         renderConta(conta, index, balanco.totalAtivo)
                       )}
@@ -331,7 +331,7 @@ export const BalancoPatrimonial = ({
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_rgba(0,0,0,0.4)] rounded-[3rem] overflow-hidden ring-1 ring-white/10 relative">
+          <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_rgba(0,0,0,0.4)] rounded-[3rem] overflow-hidden ring-1 ring-line-2 relative">
             <div className="absolute inset-0 bg-gradient-to-bl from-purple-500/5 via-transparent to-transparent pointer-events-none" />
             <CardHeader className="p-10 pb-4 relative z-10">
               <div className="flex items-center justify-between">
@@ -349,11 +349,11 @@ export const BalancoPatrimonial = ({
               </div>
             </CardHeader>
             <CardContent className="p-10 pt-4 relative z-10">
-              <div className="rounded-[2.5rem] border border-white/10 overflow-hidden bg-black/40 shadow-inner backdrop-blur-2xl">
+              <div className="rounded-[2.5rem] border border-line-2 overflow-hidden bg-black/40 shadow-inner backdrop-blur-2xl">
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse">
                     <thead>
-                      <tr className="bg-card/[0.02] border-b border-white/5">
+                      <tr className="bg-card/[0.02] border-b border-line">
                         <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
                           Cód.
                         </th>
@@ -368,7 +368,7 @@ export const BalancoPatrimonial = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-line">
                       {balanco.passivo.map((conta, index) =>
                         renderConta(conta, index, balanco.totalPassivo)
                       )}

@@ -20,7 +20,7 @@ interface ContaVencida {
   diasAtraso: number;
 }
 
-interface PropostaNegociacao {
+export interface PropostaNegociacao {
   tipo: 'desconto' | 'parcelamento' | 'misto';
   descricao: string;
   valorOriginal: number;
@@ -210,7 +210,7 @@ Pergunta do usuário: ${mensagemUsuario}
               <CardDescription>Assistente IA para acordos de dívidas</CardDescription>
             </div>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
+          <Button aria-label="Fechar" variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -295,8 +295,14 @@ Pergunta do usuário: ${mensagemUsuario}
                           size="sm"
                           className="w-full"
                           onClick={() => {
-                            onPropostaAceita?.(proposta);
-                            toast.success('Proposta aceita! Gerando acordo...');
+                            if (onPropostaAceita) {
+                              onPropostaAceita(proposta);
+                              toast.success('Proposta aceita! Gerando acordo...');
+                            } else {
+                              toast.info(
+                                'Proposta registrada. Formalize o acordo em Cobranças > Acordo de Parcelamento.'
+                              );
+                            }
                           }}
                         >
                           <Sparkles className="h-3 w-3 mr-1" />

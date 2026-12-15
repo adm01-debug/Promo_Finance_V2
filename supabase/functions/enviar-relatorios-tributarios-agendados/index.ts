@@ -1,14 +1,21 @@
 // ============================================
 // EDGE FUNCTION: enviar-relatorios-tributarios-agendados (P7)
-// Cron diário 06:00 — drena agendamentos vencidos, gera PDF e envia por e-mail.
+// Cron de hora em hora (:05) — drena agendamentos vencidos, gera PDF e envia
+// por e-mail. Falha de envio não consome o ciclo: agenda retentativa curta.
 // ============================================
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { PDFDocument, StandardFonts, rgb } from 'https://esm.sh/pdf-lib@1.17.1';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 import { createLogger } from '../_shared/observability.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 
 interface Agendamento {
   id: string;
@@ -28,6 +35,13 @@ function calcularProximoEnvio(freq: Agendamento['frequencia'], dia: number): str
   else d.setUTCFullYear(d.getUTCFullYear() + 1);
   d.setUTCDate(Math.min(dia, 28));
   return d.toISOString();
+}
+
+// TR-13: retentativa curta depois de falha. O cron roda de hora em hora, então
+// 30 min garantem nova tentativa no próximo tick sem repetir o trabalho dentro
+// do mesmo instante — e sem empurrar o relatório por um ciclo inteiro.
+function calcularRetentativa(): string {
+  return new Date(Date.now() + 30 * 60 * 1000).toISOString();
 }
 
 async function gerarPdf(
@@ -86,16 +100,20 @@ async function enviarEmail(
 ): Promise<boolean> {
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) return false;
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      from: 'Tributário <onboarding@resend.dev>',
-      to: destinatarios,
-      subject: assunto,
-      html: `${corpoHtml}<p><a href="${anexoUrl}">Baixar relatório PDF</a> (link válido por 7 dias)</p>`,
-    }),
-  });
+  const { response: res } = await fetchComTimeout(
+    'https://api.resend.com/emails',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        from: Deno.env.get('RESEND_FROM') ?? 'Tributário <onboarding@resend.dev>',
+        to: destinatarios,
+        subject: assunto,
+        html: `${corpoHtml}<p><a href="${anexoUrl}">Baixar relatório PDF</a> (link válido por 7 dias)</p>`,
+      }),
+    },
+    RESEND_TIMEOUT_MS
+  );
   return res.ok;
 }
 
@@ -178,13 +196,28 @@ Deno.serve(
             signed?.signedUrl ?? ''
           );
 
-          await sb
+          // TR-13: quando o e-mail falha, `ultimo_envio_em` NÃO pode avançar e a
+          // próxima tentativa tem de ser em minutos, não no próximo ciclo. Antes
+          // o agendamento era dado como enviado mesmo com `ok=false`, e o ciclo
+          // seguinte só chegava um mês depois — falha silenciosa.
+          const agora = new Date().toISOString();
+          const { error: updErr } = await sb
             .from('relatorios_tributarios_agendados')
-            .update({
-              ultimo_envio_em: new Date().toISOString(),
-              proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio),
-            })
+            .update(
+              ok
+                ? {
+                    ultimo_envio_em: agora,
+                    proximo_envio_em: calcularProximoEnvio(ag.frequencia, ag.dia_envio),
+                  }
+                : { proximo_envio_em: calcularRetentativa() }
+            )
             .eq('id', ag.id);
+          if (updErr) {
+            logger.error('agendamento_update_falhou', {
+              error_message: updErr.message,
+              context: { id: ag.id },
+            });
+          }
 
           if (ok) processados++;
           else falhas++;
@@ -194,6 +227,12 @@ Deno.serve(
             error_message: (err as Error).message,
             context: { id: ag.id },
           });
+          // Geração/upload quebrado também não pode consumir o ciclo: agenda
+          // retentativa curta em vez de deixar vencido para o próximo tick.
+          await sb
+            .from('relatorios_tributarios_agendados')
+            .update({ proximo_envio_em: calcularRetentativa() })
+            .eq('id', ag.id);
         }
       }
 
@@ -215,10 +254,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao enviar os relatorios tributarios.');
     }
   })
 );

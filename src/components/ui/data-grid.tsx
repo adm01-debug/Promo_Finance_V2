@@ -317,6 +317,7 @@ export function DataGrid<T extends Record<string, unknown>>({
                           'absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary',
                           resizing === key && 'bg-primary'
                         )}
+                        aria-hidden="true"
                         onMouseDown={(e) => handleResizeStart(e, key)}
                       />
                     )}

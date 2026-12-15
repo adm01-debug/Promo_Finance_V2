@@ -187,7 +187,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
               <YAxis tick={{ fontSize: 10 }} tickFormatter={formatMs} />
               <Tooltip
                 contentStyle={{ fontSize: 11, borderRadius: 8 }}
-                formatter={(value: number) => [formatMs(value)]}
+                formatter={(value) => [formatMs(Number(value))]}
               />
               <Legend iconSize={10} wrapperStyle={{ fontSize: 10 }} />
               <Area

@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   Wifi,
   WifiOff,
-  Server,
   RefreshCw,
   FileText,
   Zap,
@@ -18,10 +17,11 @@ import {
   AlertCircle,
   Play,
   Settings2,
+  HelpCircle,
 } from 'lucide-react';
 import { formatCurrency, formatDateTime } from '@/lib/formatters';
 import { toast } from 'sonner';
-import { secureRandomInt } from '@/lib/secure-random';
+import { logger } from '@/lib/logger';
 import {
   ContingencyMode,
   ContingencyState,
@@ -33,8 +33,6 @@ import {
   deactivateContingency,
   checkSefazHealth,
   getContingencyStats,
-  updatePendingNFe,
-  removePendingNFe,
   getAutoContingencyConfig,
   runAutoContingencyCheck,
 } from '@/lib/sefaz-contingency';
@@ -45,53 +43,7 @@ import {
   DeactivateContingencyDialog,
 } from './contingencia/ContingenciaDialogs';
 import { ContingenciaPendingList } from './contingencia/ContingenciaPendingList';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
-
-const modeConfig: Record<
-  ContingencyMode,
-  { color: string; icon: typeof Wifi; description: string }
-> = {
-  normal: {
-    color: 'bg-success/10 text-success border-success/20',
-    icon: Wifi,
-    description: 'Operação normal',
-  },
-  SCAN: {
-    color: 'bg-primary/10 text-primary border-primary/20',
-    icon: Server,
-    description: 'SCAN - Ambiente Nacional',
-  },
-  DPEC: {
-    color: 'bg-warning/10 text-warning border-warning/20',
-    icon: FileText,
-    description: 'DPEC - Declaração Prévia',
-  },
-  FSDA: {
-    color: 'bg-accent text-accent-foreground border-accent',
-    icon: FileText,
-    description: 'FS-DA - Formulário de Segurança',
-  },
-  SVCAN: {
-    color: 'bg-secondary text-secondary-foreground border-secondary',
-    icon: Server,
-    description: 'SVC-AN - SEFAZ Virtual Nacional',
-  },
-  SVCRS: {
-    color: 'bg-muted text-muted-foreground border-border',
-    icon: Server,
-    description: 'SVC-RS - SEFAZ Virtual RS',
-  },
-  offline: {
-    color: 'bg-destructive/10 text-destructive border-destructive/20',
-    icon: WifiOff,
-    description: 'Modo Offline',
-  },
-};
+import { modeConfig, containerVariants, itemVariants } from './ContingenciaNFe.helpers';
 
 export function ContingenciaNFe() {
   const [state, setState] = useState<ContingencyState>(getContingencyState());
@@ -105,38 +57,46 @@ export function ContingenciaNFe() {
   const autoConfig = getAutoContingencyConfig();
   const stats = getContingencyStats();
   const isContingencyActive = state.mode !== 'normal';
+  const semIntegracao = health.online === null;
 
   useEffect(() => {
-    if (!autoCheck) return;
+    // Sem consulta real à SEFAZ não há o que monitorar: o laço ficava chamando
+    // runAutoContingencyCheck a cada 30s em cima de um status sorteado.
+    if (!autoCheck || semIntegracao) return;
     const interval = setInterval(async () => {
-      const result = await runAutoContingencyCheck();
-      setHealth(getSefazHealthStatus());
-      setState(getContingencyState());
-      if (result.action === 'activated' && result.rule) {
-        registrarEvento({
-          tipo: 'CONTINGENCIA',
-          cStat: 'CONT_AUTO_ATIVADA',
-          xMotivo: `Contingência automática: ${result.rule.name}`,
-          detalhes: result.rule.reason,
-          ambiente: 'homologacao',
-        });
-        if (autoConfig.notifyOnActivation)
-          toast.warning(`Contingência automática ativada: ${result.rule.name}`);
-      } else if (result.action === 'deactivated') {
-        registrarEvento({
-          tipo: 'CONTINGENCIA',
-          cStat: 'CONT_AUTO_DESATIVADA',
-          xMotivo: 'Contingência desativada automaticamente',
-          detalhes: 'SEFAZ voltou a ficar disponível',
-          ambiente: 'homologacao',
-        });
-        if (autoConfig.notifyOnDeactivation)
-          toast.success('Contingência desativada automaticamente');
+      try {
+        const result = await runAutoContingencyCheck();
+        setHealth(getSefazHealthStatus());
+        setState(getContingencyState());
+        if (result.action === 'activated' && result.rule) {
+          registrarEvento({
+            tipo: 'CONTINGENCIA',
+            cStat: 'CONT_AUTO_ATIVADA',
+            xMotivo: `Contingência automática: ${result.rule.name}`,
+            detalhes: result.rule.reason,
+            ambiente: 'homologacao',
+          });
+          if (autoConfig.notifyOnActivation)
+            toast.warning(`Contingência automática ativada: ${result.rule.name}`);
+        } else if (result.action === 'deactivated') {
+          registrarEvento({
+            tipo: 'CONTINGENCIA',
+            cStat: 'CONT_AUTO_DESATIVADA',
+            xMotivo: 'Contingência desativada automaticamente',
+            detalhes: 'SEFAZ voltou a ficar disponível',
+            ambiente: 'homologacao',
+          });
+          if (autoConfig.notifyOnDeactivation)
+            toast.success('Contingência desativada automaticamente');
+        }
+      } catch (erro: unknown) {
+        logger.error('[Contingência] Falha na verificação automática', erro);
       }
     }, autoConfig.checkIntervalSeconds * 1000);
     return () => clearInterval(interval);
   }, [
     autoCheck,
+    semIntegracao,
     autoConfig.checkIntervalSeconds,
     autoConfig.notifyOnActivation,
     autoConfig.notifyOnDeactivation,
@@ -148,9 +108,15 @@ export function ContingenciaNFe() {
       const newHealth = await checkSefazHealth();
       setHealth(newHealth);
       setState(getContingencyState());
-      toast[newHealth.online ? 'success' : 'warning'](
-        newHealth.online ? 'SEFAZ está online e operacional' : 'SEFAZ está indisponível'
-      );
+      if (newHealth.online === null) {
+        toast.error(
+          'Status da SEFAZ indisponível: a integração ainda precisa ser homologada e responder de verdade.'
+        );
+      } else {
+        toast[newHealth.online ? 'success' : 'warning'](
+          newHealth.online ? 'SEFAZ está online e operacional' : 'SEFAZ está indisponível'
+        );
+      }
     } catch {
       toast.error('Erro ao verificar status da SEFAZ');
     } finally {
@@ -196,40 +162,17 @@ export function ContingenciaNFe() {
     toast.success('Modo de contingência desativado');
   };
 
+  // Terceira ocorrencia do padrao do achado F12 na mesma pagina: o caminho
+  // antigo sorteava o resultado (`secureRandomInt(0, 10) !== 0`), registrava
+  // `cStat: '100'` e anunciava "NF-e ... autorizada com sucesso" -- autorizacao
+  // fiscal decidida por sorteio, sem nenhuma chamada a SEFAZ. Hoje a fila
+  // `pendingNFes` nasce vazia porque `addPendingNFe` nao tem chamador de
+  // producao, mas o risco era latente: bastava alguem popula-la.
   const handleTransmitPending = async () => {
-    if (!health.online) {
-      toast.error('SEFAZ ainda está indisponível');
-      return;
-    }
-    setIsTransmitting(true);
-    const pending = state.pendingNFes.filter((n) => n.status === 'pendente');
-    for (const nfe of pending) {
-      updatePendingNFe(nfe.id, { status: 'transmitindo', ultimaTentativa: new Date() });
-      setState(getContingencyState());
-      await new Promise((resolve) => setTimeout(resolve, secureRandomInt(1500, 2500)));
-      const success = secureRandomInt(0, 10) !== 0;
-      if (success) {
-        removePendingNFe(nfe.id);
-        registrarEvento({
-          tipo: 'AUTORIZACAO',
-          cStat: '100',
-          xMotivo: `NF-e ${nfe.numero} autorizada após contingência`,
-          chaveAcesso: nfe.chaveAcesso,
-          ambiente: 'homologacao',
-        });
-        toast.success(`NF-e ${nfe.numero} autorizada com sucesso`);
-      } else {
-        updatePendingNFe(nfe.id, {
-          status: 'rejeitada',
-          tentativas: nfe.tentativas + 1,
-          erro: 'Erro na transmissão - tentar novamente',
-        });
-        toast.error(`Erro ao transmitir NF-e ${nfe.numero}`);
-      }
-      setState(getContingencyState());
-    }
     setIsTransmitting(false);
-    toast.success('Transmissão de NF-e pendentes concluída');
+    toast.error(
+      'Transmissão indisponível: a integração SEFAZ ainda precisa ser homologada e confirmar autorização real.'
+    );
   };
 
   const ModeIcon = modeConfig[state.mode].icon;
@@ -330,9 +273,17 @@ export function ContingenciaNFe() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div
-                      className={`p-2 rounded-lg ${health.online ? 'bg-success/10' : 'bg-destructive/10'}`}
+                      className={`p-2 rounded-lg ${
+                        semIntegracao
+                          ? 'bg-muted'
+                          : health.online
+                            ? 'bg-success/10'
+                            : 'bg-destructive/10'
+                      }`}
                     >
-                      {health.online ? (
+                      {semIntegracao ? (
+                        <HelpCircle className="h-5 w-5 text-muted-foreground" />
+                      ) : health.online ? (
                         <Wifi className="h-5 w-5 text-success" />
                       ) : (
                         <WifiOff className="h-5 w-5 text-destructive" />
@@ -340,20 +291,29 @@ export function ContingenciaNFe() {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Status SEFAZ</p>
-                      <p className="font-bold">{health.online ? 'Online' : 'Offline'}</p>
+                      <p className="font-bold">
+                        {semIntegracao ? 'Não verificado' : health.online ? 'Online' : 'Offline'}
+                      </p>
                     </div>
                   </div>
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={handleCheckHealth}
-                    disabled={isChecking}
+                    disabled={isChecking || semIntegracao}
+                    title={
+                      semIntegracao
+                        ? 'Integração SEFAZ ainda não homologada: não há status para verificar.'
+                        : undefined
+                    }
                   >
                     <RefreshCw className={`h-4 w-4 ${isChecking ? 'animate-spin' : ''}`} />
                   </Button>
                 </div>
                 <div className="mt-2 text-xs text-muted-foreground">
-                  Latência: {health.latency}ms
+                  {semIntegracao
+                    ? 'Integração SEFAZ não homologada'
+                    : `Latência: ${health.latency}ms`}
                 </div>
               </CardContent>
             </Card>
@@ -396,10 +356,16 @@ export function ContingenciaNFe() {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Monitoramento</p>
-                      <p className="font-medium">{autoCheck ? 'Automático' : 'Manual'}</p>
+                      <p className="font-medium">
+                        {semIntegracao ? 'Indisponível' : autoCheck ? 'Automático' : 'Manual'}
+                      </p>
                     </div>
                   </div>
-                  <Switch checked={autoCheck} onCheckedChange={setAutoCheck} />
+                  <Switch
+                    checked={semIntegracao ? false : autoCheck}
+                    onCheckedChange={setAutoCheck}
+                    disabled={semIntegracao}
+                  />
                 </div>
               </CardContent>
             </Card>
@@ -407,7 +373,7 @@ export function ContingenciaNFe() {
 
           <ContingenciaPendingList
             pendingNFes={state.pendingNFes}
-            isOnline={health.online}
+            isOnline={health.online === true}
             isTransmitting={isTransmitting}
             onTransmit={handleTransmitPending}
           />

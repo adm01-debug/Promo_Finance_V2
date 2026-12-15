@@ -177,7 +177,7 @@ export function GraficoCenarios({
             />
 
             <Tooltip
-              formatter={(value: number) => formatCurrency(value)}
+              formatter={(value) => formatCurrency(Number(value))}
               labelFormatter={(label, payload) => {
                 const data = payload?.[0]?.payload;
                 return `Data: ${data?.dataCompleta || label}`;

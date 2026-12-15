@@ -37,6 +37,7 @@ export function useSpedEcfHistorico(empresaId?: string) {
         supabase.from('empresas').select('cnpj, razao_social').eq('id', empresaId).maybeSingle(),
       ]);
       if (arquivosRes.error) throw arquivosRes.error;
+      if (empresaRes.error) throw empresaRes.error;
       const cnpj = empresaRes.data?.cnpj ?? '—';
       const razao = empresaRes.data?.razao_social ?? '—';
       return (arquivosRes.data || []).map((r) => {

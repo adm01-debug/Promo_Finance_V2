@@ -101,6 +101,7 @@ export function ScimTokensTab() {
               <div className="flex gap-2 mt-1">
                 <Input readOnly value={SCIM_BASE} className="font-mono text-xs" />
                 <Button
+                  aria-label="Copiar URL SCIM"
                   size="icon"
                   variant="outline"
                   onClick={() => copy(SCIM_BASE, 'URL copiada')}
@@ -214,7 +215,7 @@ export function ScimTokensTab() {
             if (!v) setIssued(null);
           }}
         >
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>{issued ? 'Token gerado' : 'Novo token SCIM'}</DialogTitle>
             </DialogHeader>
@@ -228,7 +229,11 @@ export function ScimTokensTab() {
                 </Alert>
                 <div className="flex gap-2">
                   <Input readOnly value={issued} className="font-mono text-xs" />
-                  <Button size="icon" onClick={() => copy(issued, 'Token copiado')}>
+                  <Button
+                    aria-label="Copiar token"
+                    size="icon"
+                    onClick={() => copy(issued, 'Token copiado')}
+                  >
                     <Copy className="h-4 w-4" />
                   </Button>
                 </div>

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 export interface AcaoRecomendada {
   id: string;
@@ -17,20 +18,27 @@ export interface AcaoRecomendada {
   expires_at: string;
 }
 
-export function useAcoesRecomendadas(empresaId?: string) {
+/**
+ * `escopo`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardExecutivo). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useAcoesRecomendadas(escopo?: EscopoEmpresas) {
   const qc = useQueryClient();
+  const ids = idsDoEscopo(escopo);
+  const empresaId = typeof escopo === 'string' ? ids[0] : undefined;
 
   const list = useQuery({
-    queryKey: ['acoes-recomendadas', empresaId ?? 'all'],
+    queryKey: ['acoes-recomendadas', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
-      let q = supabase
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      const { data, error } = await supabase
         .from('acoes_recomendadas')
         .select('*')
+        .in('empresa_id', ids)
         .gt('expires_at', new Date().toISOString())
         .order('ordem', { ascending: true })
         .limit(5);
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-      const { data, error } = await q;
       if (error) throw error;
       return (data ?? []) as AcaoRecomendada[];
     },

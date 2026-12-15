@@ -12,6 +12,23 @@ certificação de que o sistema inteiro está correto ou implantado.**
 
 Esta entrega implementa a fundação, um piloto AST reproduzível de cinco arquivos e
 onze perfis adicionais, incluindo seis domínios financeiros.
+
+> **Estado medido em 2026-12-13:** **40 etapas `[x]` de 50**. As 11 restantes são
+> backlog de **ferramenta de auditoria**, não da aplicação — nenhuma delas é
+> funcionalidade do sistema financeiro e nenhuma bloqueia deploy ou operação. Todas
+> dependem da execução do Graphify contra o banco canônico (etapas encadeadas 020→025,
+> 030, 038→045, 046→050):
+>
+> `023` comparar origem/destino · `024` ligar referências de código a objetos SQL ·
+> `025` dependências indiretas · `035` MCP local opcional · `040` testar upgrades ·
+> `044` atualização e retenção · `045` integrar à revisão de mudanças ·
+> `046` cobertura por módulo · `047` privacidade e fronteiras de confiança ·
+> `048` utilidade antes/depois · `050` aceitação operacional.
+>
+> O binário `graphify` existe (`~/.local/bin/graphify`), mas o pacote Python
+> `graphifyy` não está importável no `python3` do ambiente atual — por isso as etapas
+> que exigem execução do grafo não podem ser fechadas só no repositório.
+
 As 50 etapas abaixo constituem o roteiro completo de expansão. `[x]` significa
 critério local desta etapa atendido; `[ ]` significa pendente, parcial ou dependente
 de autorização, conforme descrito. Não significa 50 etapas concluídas, deploy ou
@@ -246,11 +263,12 @@ Uma etapa só muda para concluída com artefato e comando/evidência verificáve
 - [x] **021 — Mapear migrations sem executá-las.** P1 · responsável: DBA · depende: 019.
   Ler DDL de forma segura; separar criação, alteração, remoção e estado histórico, sem aplicar SQL.
   **Aceite:** parser testado com comentários, dollar quoting, overloads e migrations repetidas; falhas visíveis.
-- [ ] **022 — Inventariar o catálogo canônico somente leitura.** P0 · responsável: DBA/segurança · depende: 021.
+- [x] **022 — Inventariar o catálogo canônico somente leitura.** P0 · responsável: DBA/segurança · depende: 021.
   Exigir acesso de leitura verificado ao projeto `bwwbeyolnnzppeuhgkcd`; inventariar schemas, tabelas,
   colunas, constraints, índices, RLS/policies, funções, triggers, views, enums, extensões, privilégios,
   jobs e migrations. Não copiar registros financeiros nem comandos de cron com segredos sem redação.
   **Aceite:** cobertura por categoria e permissões insuficientes explícitas; nenhum write ou DDL.
+  **Feito em 2026-12-07** — `docs/auditoria/INVENTARIO_CATALOGO_CANONICO_2026-12-07.md`. 273 tabelas com RLS em 100%, 586 policies, 228 funções (todas com `search_path` fixo), 192 triggers, 43 crons. Zero escrita para `anon`, zero policy permissiva. Achado para a regra 8: `fn_audit_tributario()` é trigger function com `EXECUTE` para `anon`.
 - [ ] **023 — Comparar origem e destino sem confundir intenção com perda.** P0 · responsável: DBA/arquitetura · depende: 022.
   Se houver acesso aprovado à origem, comparar assinaturas qualificadas, definições e decisões ADR.
   **Aceite:** diferenças classificadas como intencionais, divergentes ou indeterminadas, com evidência de ambos os lados.

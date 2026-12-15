@@ -1,8 +1,12 @@
-import { Building2, Copy, Shield } from 'lucide-react';
+import { useState } from 'react';
+import { Building2, Copy, FileSignature, ListChecks, Shield } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CalculadoraJurosMulta } from './CalculadoraJurosMulta';
-import { formatDate } from '@/lib/formatters';
+import { ParcelasAcordoDialog } from '@/components/cobranca/ParcelasAcordoDialog';
+import type { AcordoParcelamento } from '@/hooks/useAcordosParcelamento.types';
+import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import type { ContaReceberWithRelations } from './ContasReceberTableRow';
@@ -15,7 +19,9 @@ interface Props {
   acordos: Tables<'acordos_parcelamento'>[];
 }
 
-export function DrawerDetailsTab({ conta, overdueDays }: Props) {
+export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
+  const [acordoAberto, setAcordoAberto] = useState<AcordoParcelamento | null>(null);
+
   const handleCopyPix = () => {
     if (conta.chave_pix) {
       navigator.clipboard.writeText(conta.chave_pix);
@@ -123,7 +129,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
         <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
           Entity Data
         </h4>
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/5 border border-white/5 group hover:border-primary/30 transition-all">
+        <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/5 border border-line group hover:border-primary/30 transition-all">
           <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Building2 className="h-6 w-6 text-primary" />
           </div>
@@ -144,7 +150,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           Timeline Matrix
         </h4>
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-card/5 border border-white/5">
+          <div className="p-4 rounded-2xl bg-card/5 border border-line">
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
               Emissão
             </span>
@@ -155,7 +161,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
               'p-4 rounded-2xl border',
               overdueDays > 0 && conta.status !== 'pago'
                 ? 'bg-destructive/5 border-destructive/20'
-                : 'bg-card/5 border-white/5'
+                : 'bg-card/5 border-line'
             )}
           >
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
@@ -206,7 +212,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           <DetailRow label="Settlement Account" value={conta.contas_bancarias?.banco} />
 
           {conta.chave_pix && (
-            <div className="flex justify-between items-center p-3 rounded-xl bg-card/5 border border-white/5">
+            <div className="flex justify-between items-center p-3 rounded-xl bg-card/5 border border-line">
               <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
                 Chave PIX
               </span>
@@ -223,13 +229,79 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
         </div>
       </div>
 
+      {/* Acordos de parcelamento */}
+      {acordos.length > 0 && (
+        <div className="space-y-2 px-1">
+          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+            Acordos de Parcelamento
+          </h4>
+          <div className="space-y-3">
+            {acordos.map((acordo) => {
+              const tom = getAcordoBadge(acordo.status);
+              return (
+                <div
+                  key={acordo.id}
+                  className="p-4 rounded-2xl bg-card/5 border border-line space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2 text-sm font-black tracking-tight">
+                      <FileSignature className="h-4 w-4 text-primary" />
+                      {acordo.numero_acordo || 'Acordo sem número'}
+                    </span>
+                    <Badge variant="outline" className={cn('text-[10px] font-black', tom)}>
+                      {getAcordoStatusLabel(acordo.status)}
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <span className="text-muted-foreground">
+                      Parcelas:{' '}
+                      <strong className="text-foreground font-bold">
+                        {acordo.numero_parcelas ?? '—'}
+                      </strong>
+                    </span>
+                    <span className="text-muted-foreground text-right">
+                      Total:{' '}
+                      <strong className="text-foreground font-bold">
+                        {formatCurrency(acordo.valor_total_acordo)}
+                      </strong>
+                    </span>
+                    <span className="text-muted-foreground col-span-2">
+                      1º vencimento:{' '}
+                      <strong className="text-foreground font-bold">
+                        {acordo.data_primeiro_vencimento
+                          ? formatDate(acordo.data_primeiro_vencimento)
+                          : '—'}
+                      </strong>
+                    </span>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full gap-2 text-xs font-black"
+                    onClick={() => setAcordoAberto(acordo as unknown as AcordoParcelamento)}
+                  >
+                    <ListChecks className="h-3.5 w-3.5" /> Ver parcelas
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <ParcelasAcordoDialog
+        acordo={acordoAberto}
+        open={!!acordoAberto}
+        onOpenChange={(o) => !o && setAcordoAberto(null)}
+      />
+
       {/* Observações */}
       {conta.observacoes && (
         <div className="space-y-2 px-1">
           <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
             Audit Notes
           </h4>
-          <div className="p-4 rounded-2xl bg-card/5 border border-white/5 text-sm text-muted-foreground italic leading-relaxed">
+          <div className="p-4 rounded-2xl bg-card/5 border border-line text-sm text-muted-foreground italic leading-relaxed">
             {conta.observacoes}
           </div>
         </div>
@@ -238,10 +310,36 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
   );
 }
 
+function getAcordoStatusLabel(status: string | null): string {
+  switch (status) {
+    case 'ativo':
+      return 'Ativo';
+    case 'quitado':
+      return 'Quitado';
+    case 'cancelado':
+      return 'Cancelado';
+    default:
+      return status ?? '—';
+  }
+}
+
+function getAcordoBadge(status: string | null): string {
+  switch (status) {
+    case 'ativo':
+      return 'border-success/20 bg-success/10 text-success';
+    case 'quitado':
+      return 'border-primary/20 bg-primary/10 text-primary';
+    case 'cancelado':
+      return 'border-destructive/20 bg-destructive/10 text-destructive';
+    default:
+      return 'border-warning/20 bg-warning/10 text-warning';
+  }
+}
+
 function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {
   if (!value) return null;
   return (
-    <div className="flex justify-between items-center p-3 px-4 rounded-xl bg-card/5 border border-white/5">
+    <div className="flex justify-between items-center p-3 px-4 rounded-xl bg-card/5 border border-line">
       <span className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.15em]">
         {label}
       </span>

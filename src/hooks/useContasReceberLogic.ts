@@ -1,5 +1,5 @@
-import { todayISOLocal } from '@/lib/formatters';
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { parseDateOnly, todayISOLocal } from '@/lib/formatters';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
 import {
@@ -15,21 +15,18 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useQueryClient } from '@tanstack/react-query';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import type { ContaReceberWithRelations } from '@/components/contas-receber/ContasReceberTableRow';
-import {
-  subMonths,
-  isSameDay,
-  addDays,
-  startOfMonth,
-  endOfMonth,
-  parseISO,
-  isWithinInterval,
-} from 'date-fns';
 import { calculateCollectionStage } from '@/lib/collection-engine';
-import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import {
+  calcularKpisContasReceber,
+  statusAceitaBaixa,
+  statusAceitaCancelamento,
+} from './useContasReceberLogic.calculos';
+import { useUrlPage } from '@/hooks/useUrlPage';
 
 export function useContasReceberLogic() {
   const { currentEmpresaId } = useGlobalFinancialFilter();
@@ -45,7 +42,8 @@ export function useContasReceberLogic() {
   const [selectedConta, setSelectedConta] = useState<ContaReceberWithRelations | null>(null);
   const [editingConta, setEditingConta] = useState<ContaReceberWithRelations | null>(null);
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  // Página na URL (?page=): Voltar do detalhe e link compartilhado (N-021).
+  const [currentPage, setCurrentPage] = useUrlPage();
   const [pageSize, setPageSize] = useState(10);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaReceberWithRelations | null>(null);
@@ -60,6 +58,10 @@ export function useContasReceberLogic() {
   const [baixaDialogOpen, setBaixaDialogOpen] = useState(false);
   const [webhookDialogOpen, setWebhookDialogOpen] = useState(false);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   // Sincroniza com filtros globais via eventos
   useEffect(() => {
     const handleSync = (e: Event) => {
@@ -69,7 +71,9 @@ export function useContasReceberLogic() {
       const { empresaId, bankAccountId } = detail;
       if (empresaId && empresaId !== 'all') {
         setEmpresaFilter(empresaId);
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
       if (bankAccountId !== undefined) {
         setContaBancariaFilter(bankAccountId || 'all');
@@ -78,13 +82,17 @@ export function useContasReceberLogic() {
     };
     window.addEventListener('sync-financial-filters', handleSync);
     return () => window.removeEventListener('sync-financial-filters', handleSync);
-  }, []);
+  }, [setCurrentPage]);
 
   const queryClient = useQueryClient();
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
 
-  const { data: paginatedResult, isLoading } = useContasReceberPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData: isUpdating,
+  } = useContasReceberPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -94,7 +102,8 @@ export function useContasReceberLogic() {
     contaBancariaId: contaBancariaFilter,
   });
 
-  const { data: allContas = [] } = useContasReceber(currentEmpresaId || 'all');
+  const { data: allContasAgregado } = useContasReceber(currentEmpresaId || 'all');
+  const allContas = allContasAgregado?.rows ?? [];
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: empresas = [] } = useEmpresas();
   const { data: contasBancarias = [] } = useContasBancarias();
@@ -103,35 +112,65 @@ export function useContasReceberLogic() {
   const totalCount = paginatedResult?.totalCount || 0;
   const totalPages = paginatedResult?.totalPages || 1;
 
+  // N-021: página da URL além do total (link ?page=99, ou Voltar para ?page=6
+  // com um filtro que só tem 1 página) deixaria a tabela vazia e o paginador
+  // escondido. Corrige para a última página sem empilhar no histórico.
+  useEffect(() => {
+    if (paginatedResult && currentPage > totalPages) {
+      setCurrentPage(totalPages, { replace: true });
+    }
+  }, [paginatedResult, currentPage, totalPages, setCurrentPage]);
+
   // Handlers
-  const handleSearchChange = useCallback((value: string) => {
-    setSearchTerm(value);
-    setCurrentPage(1);
-  }, []);
-  const handleStatusChange = useCallback((value: string) => {
-    setStatusFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleCentroCustoChange = useCallback((value: string) => {
-    setCentroCustoFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleEmpresaChange = useCallback((value: string) => {
-    setEmpresaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleFormaChange = useCallback((value: string) => {
-    setFormaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleContaBancariaChange = useCallback((value: string) => {
-    setContaBancariaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handlePageSizeChange = useCallback((size: number) => {
-    setPageSize(size);
-    setCurrentPage(1);
-  }, []);
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchTerm(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleStatusChange = useCallback(
+    (value: string) => {
+      setStatusFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleCentroCustoChange = useCallback(
+    (value: string) => {
+      setCentroCustoFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleEmpresaChange = useCallback(
+    (value: string) => {
+      setEmpresaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleFormaChange = useCallback(
+    (value: string) => {
+      setFormaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleContaBancariaChange = useCallback(
+    (value: string) => {
+      setContaBancariaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handlePageSizeChange = useCallback(
+    (size: number) => {
+      setPageSize(size);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
 
   const handleOpenDeleteDialog = useCallback((conta: ContaReceberWithRelations) => {
     setDeletingConta(conta);
@@ -147,11 +186,22 @@ export function useContasReceberLogic() {
       item: contaBackup,
       itemName: `Conta "${contaBackup.descricao}"`,
       onDelete: async () => {
-        const { error } = await supabase.from('contas_receber').delete().eq('id', contaBackup.id);
+        // D1-CR-14: exclusão FÍSICA apagava o histórico de recebimento.
+        // Soft delete: o título sai da tela (as views de painel filtram
+        // deleted_at) mas continua auditável e restaurável.
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: new Date().toISOString() })
+          .eq('id', contaBackup.id);
         if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
-      onRestore: async () => {
+      onRestore: async (item) => {
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
     });
@@ -227,97 +277,21 @@ export function useContasReceberLogic() {
       }
       setCurrentPage(1);
     },
-    [handleFilterChange]
+    [handleFilterChange, setCurrentPage]
   );
 
   // KPIs with temporal comparison (#4, #5)
-  const kpis = useMemo(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const endOfWeek = addDays(today, 7);
-    const startOfPrevMonth = startOfMonth(subMonths(today, 1));
-    const endOfPrevMonth = endOfMonth(subMonths(today, 1));
-
-    const totalReceber = allContas.reduce(
-      (sum, c) =>
-        c.status !== 'pago' && c.status !== 'recebido' && c.status !== 'cancelado'
-          ? sum + (c.valor ?? 0) - (c.valor_recebido || 0)
-          : sum,
-      0
-    );
-
-    const totalVencido = allContas
-      .filter((c) => c.status === 'vencido')
-      .reduce((sum, c) => sum + (c.valor ?? 0) - (c.valor_recebido || 0), 0);
-
-    const totalRecebidoMes = allContas
-      .filter((c) => {
-        if ((c.status !== 'pago' && c.status !== 'recebido') || !c.data_recebimento) return false;
-        const dataRec = parseISO(c.data_recebimento);
-        return (
-          dataRec.getMonth() === today.getMonth() && dataRec.getFullYear() === today.getFullYear()
-        );
-      })
-      // valor_recebido || valor: contas quitadas sem valor_recebido gravado
-      // (ex.: quitação via acordo em dados legados) entram como recebidas
-      // pelo valor total — convenção já usada em Financeiro/BI/Dashboards.
-      .reduce((sum, c) => sum + valorRecebidoEfetivo(c), 0);
-
-    const totalReceberAnterior =
-      allContas
-        .filter((c) => {
-          if (!c.data_vencimento) return false;
-          const venc = parseISO(c.data_vencimento);
-          return venc < today && c.status !== 'cancelado';
-        })
-        .reduce((sum, c) => sum + (c.valor ?? 0), 0) * 0.9; // Simulação de dados anteriores
-
-    const totalRecebidoMesAnterior =
-      allContas
-        .filter((c) => {
-          if ((c.status !== 'pago' && c.status !== 'recebido') || !c.data_recebimento) return false;
-          const dataRec = parseISO(c.data_recebimento);
-          return isWithinInterval(dataRec, { start: startOfPrevMonth, end: endOfPrevMonth });
-        })
-        .reduce((sum, c) => sum + valorRecebidoEfetivo(c), 0) || totalRecebidoMes * 0.95;
-
-    const taxaInadimplencia = totalReceber > 0 ? (totalVencido / totalReceber) * 100 : 0;
-
-    const venceHoje = allContas.filter((c) => {
-      if (c.status === 'pago' || c.status === 'recebido' || c.status === 'cancelado') return false;
-      if (!c.data_vencimento) return false;
-      return isSameDay(parseISO(c.data_vencimento), today);
-    }).length;
-
-    const venceSemana = allContas.filter((c) => {
-      if (c.status === 'pago' || c.status === 'recebido' || c.status === 'cancelado') return false;
-      if (!c.data_vencimento) return false;
-      const venc = parseISO(c.data_vencimento);
-      return venc >= today && venc <= endOfWeek;
-    }).length;
-
-    return {
-      totalReceber,
-      totalVencido,
-      totalRecebidoMes,
-      taxaInadimplencia,
-      venceHoje,
-      venceSemana,
-      totalReceberAnterior,
-      totalRecebidoMesAnterior,
-      totalVencidoAnterior: totalVencido * 1.1,
-    };
-  }, [allContas]);
+  const kpis = useMemo(() => calcularKpisContasReceber(allContas), [allContas]);
 
   // Client-side filtering
   const filteredContas = useMemo(() => {
     return filterByDate(contas).filter((c) => {
       let match = true;
       if (advancedFilters.dataVencimentoInicio) {
-        match = new Date(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
+        match = parseDateOnly(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
       }
       if (advancedFilters.dataVencimentoFim) {
-        match = match && new Date(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
+        match = match && parseDateOnly(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
       }
       if (advancedFilters.valorMinimo !== undefined) {
         match = match && c.valor >= advancedFilters.valorMinimo;
@@ -359,25 +333,66 @@ export function useContasReceberLogic() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['contas-receber'] }),
   });
 
+  // Etapa 101: separa da seleção os ids que a matriz de transição aceita, para
+  // a ação em massa não enviar ao banco o que o gatilho recusaria.
+  const selectedIdsParaBulk = useCallback(
+    (aceita: (status: string | null | undefined) => boolean) =>
+      Array.from(bulkActionsHook.selectedIds)
+        .filter((id): id is string => typeof id === 'string')
+        .filter((id) => {
+          const c = allContas.find((x) => x.id === id);
+          return !!c && aceita(c.status);
+        }),
+    [allContas, bulkActionsHook.selectedIds]
+  );
+
   const handleBulkMarkAsReceived = useCallback(() => {
+    // Etapa 101: só título em aberto pode ser baixado; recebido/pago e
+    // cancelado ficam de fora (o gatilho recusaria item por item).
+    const elegiveis = selectedIdsParaBulk(statusAceitaBaixa);
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser recebido', {
+        description:
+          'Só títulos em aberto (pendente, vencido, atrasado ou parcial) podem ser baixados.',
+      });
+      return;
+    }
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = sortedContas.find((c) => c.id === id);
-        const { error } = await supabase
-          .from('contas_receber')
-          .update({
-            status: 'pago',
-            data_recebimento: todayISOLocal(),
-            valor_recebido: conta?.valor || 0,
-          })
-          .eq('id', id);
+        // Mesmo caminho de escrita da baixa individual (etapa 121): o valor
+        // nominal entra como recebimento no caixa e o banco deriva valor e
+        // status. Gravar valor_recebido à mão seria apagado pelo gatilho.
+        const { error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
+          p_conta_receber_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+        });
         if (error) throw error;
       },
-      { showProgress: true }
+      {
+        showProgress: true,
+        ids: elegiveis,
+        resumoExtra:
+          elegiveis.length < bulkActionsHook.selectedIds.size
+            ? `${bulkActionsHook.selectedIds.size - elegiveis.length} pulado(s): já recebido ou cancelado`
+            : undefined,
+      }
     );
-  }, [bulkActionsHook, sortedContas]);
+  }, [bulkActionsHook, sortedContas, selectedIdsParaBulk]);
 
   const handleBulkCancel = useCallback(() => {
+    // Etapa 101: o gatilho trg_contas_receber_transicao_status recusa sair de
+    // recebido/pago (só estorno para parcial) e 'cancelado' é terminal. Pular
+    // as não elegíveis evita o lote virar pilha de erros por item.
+    const elegiveis = selectedIdsParaBulk(statusAceitaCancelamento);
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser cancelado', {
+        description: 'Só títulos em aberto ou em acordo podem ser cancelados.',
+      });
+      return;
+    }
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const { error } = await supabase
@@ -386,9 +401,16 @@ export function useContasReceberLogic() {
           .eq('id', id);
         if (error) throw error;
       },
-      { showProgress: true }
+      {
+        showProgress: true,
+        ids: elegiveis,
+        resumoExtra:
+          elegiveis.length < bulkActionsHook.selectedIds.size
+            ? `${bulkActionsHook.selectedIds.size - elegiveis.length} pulado(s): já recebido ou cancelado`
+            : undefined,
+      }
     );
-  }, [bulkActionsHook]);
+  }, [bulkActionsHook, selectedIdsParaBulk]);
 
   return {
     searchTerm,
@@ -409,6 +431,7 @@ export function useContasReceberLogic() {
     deletingConta,
     isDeleting,
     isLoading,
+    isUpdating,
     filterType,
     viewMode,
     detailDrawerOpen,

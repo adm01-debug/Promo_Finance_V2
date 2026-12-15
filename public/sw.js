@@ -230,11 +230,14 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then((windowClients) => {
-        // Check if there's already a window open
+        // Aba já aberta: foca e pede a navegação ao app (NavigationTracker),
+        // que passa pela guarda de não salvos. client.navigate() recarregaria
+        // o documento e descartaria formulário em edição e escopo em memória.
         for (const client of windowClients) {
           if (client.url.includes(self.location.origin) && 'focus' in client) {
-            client.navigate(urlToOpen);
-            return client.focus();
+            return client.focus().catch(() => client).then((focused) => {
+              (focused || client).postMessage({ type: 'nav', url: urlToOpen });
+            });
           }
         }
         // If no window is open, open a new one
@@ -248,16 +251,3 @@ self.addEventListener('notificationclick', (event) => {
 self.addEventListener('notificationclose', (event) => {
   console.log('[SW] Notification closed:', event.notification.tag);
 });
-
-// Handle background sync for offline notifications
-self.addEventListener('sync', (event) => {
-  console.log('[SW] Background sync:', event.tag);
-  if (event.tag === 'sync-notifications') {
-    event.waitUntil(syncNotifications());
-  }
-});
-
-async function syncNotifications() {
-  console.log('[SW] Syncing pending notifications...');
-  // This could be used to sync any pending notification states
-}

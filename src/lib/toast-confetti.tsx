@@ -1,5 +1,6 @@
 import { toast } from 'sonner';
-import confetti from 'canvas-confetti';
+import { navigateFromNotify } from '@/lib/notify';
+import { confetti } from '@/lib/confetti-lazy';
 import { CheckCircle2, Trophy, Sparkles, PartyPopper, Banknote, TrendingUp } from 'lucide-react';
 import { ReactNode } from 'react';
 
@@ -141,6 +142,19 @@ interface CelebrationToastOptions {
 }
 
 // Toast com confetti principal
+/**
+ * Link do toast para o registro afetado (N-077): "Ver conta" leva a
+ * `/contas-pagar?highlight=<id>` pela guarda de alterações não salvas.
+ */
+export interface ToastLink {
+  label: string;
+  to: string;
+}
+
+function acaoDoLink(link?: ToastLink) {
+  return link ? { label: link.label, onClick: () => navigateFromNotify(link.to) } : undefined;
+}
+
 export function toastWithConfetti({
   title,
   description,
@@ -164,13 +178,14 @@ export function toastWithConfetti({
 // Toasts específicos pré-configurados
 
 // Pagamento confirmado
-export function toastPaymentSuccess(value?: string) {
+export function toastPaymentSuccess(value?: string, link?: ToastLink) {
   fireConfetti('normal', 'money');
 
   return toast.success('Pagamento Confirmado!', {
     description: value ? `Valor: ${value}` : 'O pagamento foi registrado com sucesso.',
     duration: 4000,
     icon: <Banknote className="h-5 w-5 text-success" />,
+    action: acaoDoLink(link),
   });
 }
 
@@ -197,13 +212,14 @@ export function toastGoalAchieved(goalName: string) {
 }
 
 // Aprovação concluída
-export function toastApprovalSuccess(description?: string) {
+export function toastApprovalSuccess(description?: string, link?: ToastLink) {
   fireConfetti('normal', 'success');
 
   return toast.success('Aprovado com Sucesso!', {
     description: description || 'A solicitação foi aprovada.',
     duration: 4000,
     icon: <CheckCircle2 className="h-5 w-5 text-success" />,
+    action: acaoDoLink(link),
   });
 }
 

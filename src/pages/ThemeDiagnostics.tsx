@@ -195,7 +195,7 @@ export default function ThemeDiagnosticsPage() {
                     <div className="p-3 space-y-1">
                       <div className="flex items-center justify-between gap-2">
                         <code className="text-xs font-mono text-foreground truncate">{t.name}</code>
-                        <Copy className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <Copy className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
                       </div>
                       <div
                         className="text-[10px] font-mono text-muted-foreground truncate"

@@ -8,32 +8,9 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { env } from '@/config/env';
+import { renderMarkdown } from '@/lib/safe-markdown';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
-
-function escapeHtml(s: string) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-function renderMarkdown(text: string): string {
-  let html = escapeHtml(text);
-  html = html.replace(
-    /```([\s\S]*?)```/g,
-    '<pre class="bg-muted p-2 rounded text-xs overflow-x-auto"><code>$1</code></pre>'
-  );
-  html = html.replace(/`([^`]+)`/g, '<code class="bg-muted px-1 rounded text-xs">$1</code>');
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
-  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul class="list-disc pl-4 space-y-1">$1</ul>');
-  html = html.replace(/\n/g, '<br />');
-  return html;
-}
 
 function detectarContexto(pathname: string): string {
   if (pathname.startsWith('/admin')) return 'admin';

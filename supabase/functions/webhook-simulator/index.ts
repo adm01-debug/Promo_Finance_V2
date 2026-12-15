@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { ConcurrencyLimiter } from '../_shared/concurrency-limiter.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
@@ -6,6 +6,7 @@ import { corsHeadersComSegredoPara, exigirPapel } from '../_shared/auth-guard.ts
 import { getRequestId } from '../_shared/correlation.ts';
 import { resolveSecret } from '../_shared/webhook-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 // crypto.getRandomValues no lugar de Math.random: os valores vão para
 // payloads simulados de webhook — rand criptográfico evita o alerta de PRNG
@@ -39,7 +40,7 @@ Deno.serve(
 
     try {
       const _raw = await req.json().catch(() => null);
-      const _v = await validateContract(_WebhookSimSchema, _raw);
+      const _v = await validateContract(_WebhookSimSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
       const { run_id, target_function, scenarios_count = 10, mode = 'normal' } = body;
@@ -229,9 +230,9 @@ Deno.serve(
       });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
-      return new Response(JSON.stringify({ error: errorMessage }), {
-        status: 500,
-        headers: { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' },
+      return problem(req, 'INTERNAL', errorMessage, undefined, undefined, undefined, {
+        ...corsHeadersComSegredoPara(req),
+        'Content-Type': 'application/json',
       });
     }
   })

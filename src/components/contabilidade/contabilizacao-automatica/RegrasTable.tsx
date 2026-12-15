@@ -210,7 +210,7 @@ export function RegrasTable({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-6 w-6 absolute -right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-6 w-6 absolute -right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                         title="Restaurar contas"
                         onClick={() =>
                           setEditingRegra({
@@ -270,6 +270,7 @@ export function RegrasTable({
                     {isEditing && editingRegra ? (
                       <>
                         <Button
+                          aria-label="Salvar regra"
                           size="icon"
                           variant="ghost"
                           className="h-8 w-8 text-emerald-500"
@@ -279,6 +280,7 @@ export function RegrasTable({
                           <Save className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label="Cancelar edição"
                           size="icon"
                           variant="ghost"
                           className="h-8 w-8 text-muted-foreground"
@@ -304,6 +306,7 @@ export function RegrasTable({
                     ) : (
                       <>
                         <Button
+                          aria-label="Editar regra"
                           size="icon"
                           variant="ghost"
                           className="h-8 w-8"
@@ -315,6 +318,7 @@ export function RegrasTable({
                           <Edit2 className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label="Duplicar regra"
                           size="icon"
                           variant="ghost"
                           className="h-8 w-8"
@@ -324,6 +328,7 @@ export function RegrasTable({
                           <Copy className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label="Excluir regra"
                           size="icon"
                           variant="ghost"
                           className="h-8 w-8 text-destructive"

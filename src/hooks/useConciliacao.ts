@@ -9,6 +9,8 @@ import type { TablesInsert, Tables, Json } from '@/integrations/supabase/types';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
 import { toISOLocal } from '@/lib/formatters';
 import { mustSucceed } from '@/lib/supabase-write';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
+import { SESSOES_CONCILIACAO_KEY } from '@/hooks/useSessoesConciliacao';
 
 interface ConfirmarConciliacaoParams {
   transacaoId: string;
@@ -125,9 +127,9 @@ export function useConciliacao() {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toastReconciliationSuccess(1);
     },
     onError: (error) => {
@@ -155,7 +157,7 @@ export function useConciliacao() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
     },
     onError: (error) => {
       logger.error('[useConciliacao] Erro ao inserir transação:', error);
@@ -183,7 +185,7 @@ export function useConciliacao() {
       return data;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       toastImportSuccess(data?.length || 0, 'transações');
     },
     onError: (error) => {
@@ -218,10 +220,11 @@ export function useConciliacao() {
       }));
 
       const hashes = rows.map((r) => r.hash_transacao).filter(Boolean) as string[];
-      const { data: existing } = await supabase
+      const { data: existing, error: erroExisting } = await supabase
         .from('extrato_bancario')
         .select('hash_transacao')
         .in('hash_transacao', hashes);
+      if (erroExisting) throw erroExisting;
 
       const existingHashes = new Set((existing || []).map((e) => e.hash_transacao));
       const newRows = rows.filter((r) => !existingHashes.has(r.hash_transacao ?? ''));
@@ -256,9 +259,14 @@ export function useConciliacao() {
       await invokeEdge('conciliacao-proxy', { action: 'desfazer', transacaoId });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao-dashboard-transacoes'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
+      // Extrato, saldos (contas bancárias) e histórico de sessões refletem a reabertura.
+      queryClient.invalidateQueries({ queryKey: ['extrato-bancario'] });
+      queryClient.invalidateQueries({ queryKey: ['views', 'saldos-contas'] });
+      queryClient.invalidateQueries({ queryKey: [SESSOES_CONCILIACAO_KEY] });
       toast.success('Conciliação desfeita com sucesso');
     },
     onError: (error) => {
@@ -280,23 +288,21 @@ export function useTransacoesBancarias(contaBancariaId?: string) {
   const queryClient = useQueryClient();
 
   const fetchTransacoes = async () => {
-    let query = supabase
+    // Fail-closed (E-052): sem conta, a consulta listava as transações de
+    // todas as contas (e empresas) acessíveis.
+    if (!contaBancariaId) throw new Error('Conta bancária não selecionada');
+    const { data, error } = await supabase
       .from('transacoes_bancarias')
       .select('*')
+      .eq('conta_bancaria_id', contaBancariaId)
       .order('data', { ascending: false });
-
-    if (contaBancariaId) {
-      query = query.eq('conta_bancaria_id', contaBancariaId);
-    }
-
-    const { data, error } = await query;
     if (error) throw error;
     return data as Tables<'transacoes_bancarias'>[];
   };
 
   return {
     fetchTransacoes,
-    invalidate: () => queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] }),
+    invalidate: () => queryClient.invalidateQueries({ queryKey: ['conciliacao'] }),
   };
 }
 

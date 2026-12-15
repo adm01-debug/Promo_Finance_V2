@@ -23,7 +23,20 @@ export interface AuthContextType {
   /** Empresa atualmente ativa (sincronizada com getCurrentEmpresaId) */
   currentEmpresaId: string | null;
   isLoading: boolean;
+  /**
+   * true enquanto o papel ainda está sendo buscado. `isLoading` fica false
+   * assim que a sessão é conhecida, então um gate que só olha `isLoading`
+   * nega o acesso antes de o papel chegar (o "Acesso restrito" que piscava
+   * em deep-link de rota administrativa).
+   */
+  isRoleLoading: boolean;
   isAdmin: boolean;
+  /**
+   * Admin pelo papel global (`user_roles`), sem olhar a empresa ativa. É o que
+   * vale nas telas de escopo global (`/usuarios`, `/admin/*`), as mesmas em que
+   * o ProtectedRoute avalia o papel global (E-032).
+   */
+  isAdminGlobal: boolean;
   isFinanceiro: boolean;
   isOperacional: boolean;
   hasRole: (roles: AppRole[]) => boolean;

@@ -1,9 +1,10 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { buildEcfLinhas, calcularApuracaoEcf } from './layout.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const cleanCnpj = (c: string) => c.replace(/\D/g, '');
 
@@ -31,11 +32,7 @@ Deno.serve(
 
     try {
       const authHeader = req.headers.get('Authorization');
-      if (!authHeader)
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!authHeader) return problem(req, 'UNAUTHORIZED', 'Não autorizado');
 
       const supabase = createClient(
         Deno.env.get('SUPABASE_URL')!,
@@ -46,11 +43,7 @@ Deno.serve(
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user)
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!user) return problem(req, 'UNAUTHORIZED', 'Não autenticado');
 
       const { data: roles } = await supabase
         .from('user_roles')
@@ -60,13 +53,11 @@ Deno.serve(
       const allowed = (roles || []).some((r: { role: string }) =>
         ['admin', 'financeiro'].includes(r.role)
       );
-      if (!allowed)
-        return new Response(JSON.stringify({ error: 'Acesso negado' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!allowed) return problem(req, 'FORBIDDEN', 'Acesso negado');
 
-      const body = await req.json();
+      const __json = await parseJsonBody(req, 'gerar-sped-ecf');
+      if (!__json.success) return __json.response;
+      const body = __json.data;
       const __contract = validatePayload(
         z.object({
           empresa_id: z.string().uuid(),
@@ -74,20 +65,16 @@ Deno.serve(
           mode: z.enum(['validate', 'generate']).optional(),
         }),
         (typeof body === 'object' ? body : {}) as unknown,
-        'gerar-sped-ecf'
+        'gerar-sped-ecf',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
-      const empresa_id: string = body.empresa_id;
-      const ano_calendario: number = body.ano_calendario;
-      const mode: 'validate' | 'generate' = body.mode === 'validate' ? 'validate' : 'generate';
-      if (!empresa_id || !ano_calendario) {
-        return new Response(
-          JSON.stringify({ error: 'empresa_id e ano_calendario são obrigatórios' }),
-          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
-      }
+      // O schema exige empresa_id (uuid) e ano_calendario (2000-2100): campo
+      // ausente já sai como 422 com `fields` (E-157), sem checagem manual.
+      const { empresa_id, ano_calendario } = __contract.data;
+      const mode: 'validate' | 'generate' =
+        __contract.data.mode === 'validate' ? 'validate' : 'generate';
 
       // financeiro sem vínculo ativo com a empresa pedia ECF de QUALQUER
       // empresa via empresa_id arbitrário (achado do cubic-dev-ai); admin
@@ -101,10 +88,7 @@ Deno.serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
         }
       }
 
@@ -116,11 +100,7 @@ Deno.serve(
         .select('cnpj, razao_social, estado, inscricao_estadual')
         .eq('id', empresa_id)
         .maybeSingle();
-      if (!empresa)
-        return new Response(JSON.stringify({ error: 'Empresa não encontrada' }), {
-          status: 404,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!empresa) return problem(req, 'NOT_FOUND', 'Empresa não encontrada');
 
       const { data: planoRaw } = await supabase
         .from('plano_contas')
@@ -143,6 +123,9 @@ Deno.serve(
           'id, numero_lancamento, data_lancamento, historico, valor_total, partidas:partidas_contabeis(conta_id, tipo, valor)'
         )
         .eq('empresa_id', empresa_id)
+        // Versão substituída não entra no arquivo fiscal: o estorno/ajuste de
+        // movimentação cancela o lançamento antigo e cria o novo.
+        .neq('status', 'cancelado')
         .gte('data_lancamento', periodo_inicio)
         .lte('data_lancamento', periodo_fim);
       const lancamentos = (lancsRaw || []) as unknown as Array<{
@@ -207,7 +190,13 @@ Deno.serve(
         label: 'ECD do mesmo período localizada (cross-check)',
         status: ecdAnterior ? 'ok' : 'error',
         detail: ecdAnterior
-          ? `ECD #${ecdAnterior.id.substring(0, 8)} · hash ${(ecdAnterior.hash_sha256 || '').substring(0, 12)}…${ecdAnterior.recibo_transmissao ? ` · recibo ${ecdAnterior.recibo_transmissao}` : ' · sem recibo'}`
+          ? `ECD #${ecdAnterior.id.substring(0, 8)} · hash ${(
+              ecdAnterior.hash_sha256 || ''
+            ).substring(0, 12)}…${
+              ecdAnterior.recibo_transmissao
+                ? ` · recibo ${ecdAnterior.recibo_transmissao}`
+                : ' · sem recibo'
+            }`
           : 'Gere a ECD do período antes de transmitir a ECF',
       });
 
@@ -231,7 +220,9 @@ Deno.serve(
         label: 'Lucro líquido coerente com movimentação',
         status: temMovimento && lucro_liquido !== 0 ? 'ok' : 'warn',
         detail: temMovimento
-          ? `Lucro líquido: R$ ${lucro_liquido.toFixed(2)} (Rec ${receitas.toFixed(2)} − Desp ${despesas.toFixed(2)})`
+          ? `Lucro líquido: R$ ${lucro_liquido.toFixed(2)} (Rec ${receitas.toFixed(
+              2
+            )} − Desp ${despesas.toFixed(2)})`
           : 'Sem movimento de receita/despesa no período',
       });
 
@@ -267,7 +258,9 @@ Deno.serve(
         id: 'apuracao',
         label: 'Apuração IRPJ/CSLL com base ≥ 0',
         status: base_irpj >= 0 ? 'ok' : 'error',
-        detail: `Base R$ ${base_irpj.toFixed(2)} · IRPJ R$ ${irpj.toFixed(2)} · CSLL R$ ${csll.toFixed(2)}`,
+        detail: `Base R$ ${base_irpj.toFixed(2)} · IRPJ R$ ${irpj.toFixed(
+          2
+        )} · CSLL R$ ${csll.toFixed(2)}`,
       });
 
       const erros = checklist.filter((c) => c.status === 'error').map((c) => c.detail || c.label);
@@ -290,13 +283,12 @@ Deno.serve(
       }
 
       if (erros.length > 0) {
-        return new Response(
-          JSON.stringify({
-            error: 'Validações bloqueiam a geração do arquivo',
-            checklist,
-            validacoes: { erros, avisos },
-          }),
-          { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'UNPROCESSABLE',
+          'Validações bloqueiam a geração do arquivo',
+          undefined,
+          { checklist, validacoes: { erros, avisos } }
         );
       }
 
@@ -367,10 +359,7 @@ Deno.serve(
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     } catch (e) {
-      return new Response(JSON.stringify({ error: 'Erro interno ao gerar SPED ECF' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao gerar SPED ECF');
     }
   })
 );

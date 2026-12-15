@@ -1,12 +1,14 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { mfaAdminInsuficiente } from '../_shared/auth-guard.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { anonimizarTitular, fecharSolicitacao } from './escrita.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('processar-solicitacao-lgpd');
 
 interface Payload {
@@ -35,26 +37,22 @@ serve(
 
         const { data: userData, error: userErr } = await userClient.auth.getUser();
         if (userErr || !userData.user) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
         const userId = userData.user.id;
 
-        const body = (await req.json()) as Payload;
+        const __json = await parseJsonBody(req, 'processar-solicitacao-lgpd');
+        if (!__json.success) return __json.response;
+        const body = __json.data as Payload;
         const __contract = validatePayload(
           z.object({ solicitacao_id: z.string().uuid() }),
           (typeof body === 'object' ? body : {}) as unknown,
-          'processar-solicitacao-lgpd'
+          'processar-solicitacao-lgpd',
+          req
         );
-        if (!__contract.success)
-          return createErrorResponse(__contract.error, 422, __contract.details, req);
+        if (!__contract.success) return __contract.response;
         if (!body?.solicitacao_id) {
-          return new Response(JSON.stringify({ error: 'solicitacao_id required' }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'VALIDATION_ERROR', 'solicitacao_id required');
         }
 
         const { data: sol, error: solErr } = await adminClient
@@ -63,10 +61,7 @@ serve(
           .eq('id', body.solicitacao_id)
           .maybeSingle();
         if (solErr || !sol) {
-          return new Response(JSON.stringify({ error: 'Solicitação não encontrada' }), {
-            status: 404,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'NOT_FOUND', 'Solicitação não encontrada');
         }
 
         // Permissão: dono ou admin
@@ -75,10 +70,7 @@ serve(
           _role: 'admin',
         });
         if (sol.user_id !== userId && !isAdmin) {
-          return new Response(JSON.stringify({ error: 'Forbidden' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Forbidden');
         }
         // Admin operando a solicitação de outro titular: exige aal2 quando o
         // MFA-admin estiver ligado — mesma regra do guard exigirPapel.
@@ -86,10 +78,7 @@ serve(
           sol.user_id !== userId &&
           mfaAdminInsuficiente(['admin'], authHeader.replace(/^Bearer\s+/i, ''))
         ) {
-          return new Response(JSON.stringify({ error: 'mfa_required' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'mfa_required');
         }
 
         const targetUserId = sol.user_id;
@@ -166,20 +155,11 @@ serve(
           urlDump = signed?.signedUrl ?? null;
           payloadResposta = { formato: 'csv', path, registros: dump };
         } else if (sol.tipo === 'exclusao' || sol.tipo === 'anonimizacao') {
-          const hashed = `anon-${targetUserId.slice(0, 8)}@removido.local`;
-          await adminClient
-            .from('profiles')
-            .update({
-              full_name: 'Titular removido',
-              email: hashed,
-              avatar_url: null,
-              phone: null,
-            })
-            .eq('id', targetUserId);
-          payloadResposta = {
-            anonimizado_em: new Date().toISOString(),
-            email_substituto: hashed,
-          };
+          payloadResposta = await anonimizarTitular(
+            adminClient,
+            targetUserId,
+            new Date().toISOString()
+          );
         } else if (sol.tipo === 'retificacao') {
           payloadResposta = {
             instrucoes:
@@ -187,17 +167,13 @@ serve(
           };
         }
 
-        // Atualiza solicitação
-        await adminClient
-          .from('solicitacoes_lgpd')
-          .update({
-            status: 'atendida',
-            payload_resposta: payloadResposta,
-            url_dump: urlDump,
-            atendida_em: new Date().toISOString(),
-            atendida_por: userId,
-          })
-          .eq('id', sol.id);
+        await fecharSolicitacao(adminClient, {
+          solicitacaoId: sol.id,
+          payloadResposta,
+          urlDump,
+          userId,
+          agoraIso: new Date().toISOString(),
+        });
 
         // Auditoria P9
         await adminClient.from('auditoria_tributaria').insert({
@@ -224,10 +200,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'unknown' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'unknown');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

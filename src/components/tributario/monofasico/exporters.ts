@@ -1,5 +1,4 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { format } from 'date-fns';
 import type { ResumoMonofasico } from '@/lib/tributario/monofasico';
 import { csvEscape, downloadCSV } from '@/lib/export-contabil/utils';
@@ -53,7 +52,8 @@ export function exportMonofasicoCSV(resumo: ResumoMonofasico, empresa?: string) 
   downloadCSV(out.join('\n'), `monofasico_${format(new Date(), 'yyyyMMdd-HHmm')}.csv`);
 }
 
-export function exportMonofasicoPDF(resumo: ResumoMonofasico, empresa?: string) {
+export async function exportMonofasicoPDF(resumo: ResumoMonofasico, empresa?: string) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
   doc.setFontSize(13);
   doc.text(TITULO, 40, 40);

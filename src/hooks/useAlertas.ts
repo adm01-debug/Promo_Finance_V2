@@ -1,8 +1,19 @@
 import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+
+const ALERTAS_KEY = ['alertas'] as const;
+const ALERTAS_NAO_LIDOS_KEY = ['alertas-nao-lidos-count'] as const;
+const LIMITE_ALERTAS = 50;
+/**
+ * Teto da lista que o Header busca em toda página (E-045): o dropdown mostra
+ * 5 e o selo usa o contador leve de `useAlertasNaoLidos`, então 20 sobra.
+ */
+export const LIMITE_ALERTAS_HEADER = 20;
 
 export type PrioridadeAlerta = 'baixa' | 'media' | 'alta' | 'critica';
 
@@ -20,11 +31,16 @@ export interface Alerta {
   created_at: string;
 }
 
-export async function buscarAlertas(): Promise<Alerta[]> {
+export async function buscarAlertas(
+  empresaId: string | null,
+  limite: number = LIMITE_ALERTAS
+): Promise<Alerta[]> {
   const { data, error } = await supabase
     .from('alertas')
     .select('*')
-    .order('created_at', { ascending: false });
+    .eq('empresa_id', exigirEmpresa(empresaId))
+    .order('created_at', { ascending: false })
+    .limit(limite);
 
   if (error) throw error;
 
@@ -43,18 +59,32 @@ export async function buscarAlertas(): Promise<Alerta[]> {
   }));
 }
 
-export function useAlertas() {
-  return useQuery({ queryKey: ['alertas'], queryFn: buscarAlertas });
+export function useAlertas({ limite = LIMITE_ALERTAS }: { limite?: number } = {}) {
+  const { currentEmpresaId } = useEmpresaScope();
+
+  return useQuery({
+    // O escopo entra na chave para não vazar cache entre empresas.
+    queryKey: [...ALERTAS_KEY, currentEmpresaId ?? 'sem-empresa', limite],
+    enabled: !!currentEmpresaId,
+    queryFn: () => buscarAlertas(currentEmpresaId, limite),
+  });
 }
 
 export function useAlertasNaoLidos() {
+  const { currentEmpresaId } = useEmpresaScope();
+
   return useQuery({
-    queryKey: ['alertas-nao-lidos-count'],
+    queryKey: [...ALERTAS_NAO_LIDOS_KEY, currentEmpresaId ?? 'sem-empresa'],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<number> => {
+      // `head: true` não traz linhas; `estimated` conta exato até o teto do
+      // PostgREST e usa a estimativa do planner acima dele (E-045), então o
+      // selo continua preciso nos números pequenos sem COUNT(*) caro.
       const { count, error } = await supabase
         .from('alertas')
-        .select('*', { count: 'exact', head: true })
-        .eq('lido', false);
+        .select('id', { count: 'estimated', head: true })
+        .eq('lido', false)
+        .eq('empresa_id', exigirEmpresa(currentEmpresaId));
 
       if (error) throw error;
       return count || 0;
@@ -72,8 +102,8 @@ export function useMarcarAlertaComoLido() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
     },
     onError: (error) => {
       logger.error('[useAlertas] Erro ao marcar alerta como lido:', error);
@@ -84,16 +114,23 @@ export function useMarcarAlertaComoLido() {
 
 export function useMarcarTodosAlertasComoLidos() {
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from('alertas').update({ lido: true }).eq('lido', false);
+      if (!currentEmpresaId) throw new Error('Nenhuma empresa selecionada');
+
+      const { error } = await supabase
+        .from('alertas')
+        .update({ lido: true })
+        .eq('lido', false)
+        .eq('empresa_id', currentEmpresaId);
 
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
       toast.success('Todos alertas marcados como lidos');
     },
     onError: (error) => {
@@ -105,6 +142,7 @@ export function useMarcarTodosAlertasComoLidos() {
 
 export function useCriarAlerta() {
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useMutation({
     mutationFn: async (alerta: {
@@ -130,6 +168,7 @@ export function useCriarAlerta() {
           entidade_tipo: alerta.entidade_tipo,
           entidade_id: alerta.entidade_id,
           acao_url: alerta.acao_url,
+          empresa_id: currentEmpresaId,
           user_id: user?.id,
         })
         .select()
@@ -139,8 +178,8 @@ export function useCriarAlerta() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
     },
     onError: (error) => {
       logger.error('[useAlertas] Erro ao criar alerta:', error);
@@ -155,19 +194,21 @@ export async function gerarAlertasAutomaticos() {
   const emTresDias = toISOLocal(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000));
 
   // Buscar contas a pagar próximas do vencimento
-  const { data: contasPagar } = await supabase
+  const { data: contasPagar, error: erroContasPagar } = await supabase
     .from('contas_pagar')
     .select('id, descricao, valor, data_vencimento, fornecedor_nome')
     .lte('data_vencimento', emTresDias)
     .gte('data_vencimento', hoje)
     .eq('status', 'pendente');
+  if (erroContasPagar) throw erroContasPagar;
 
   // Buscar contas a receber vencidas
-  const { data: contasVencidas } = await supabase
+  const { data: contasVencidas, error: erroContasVencidas } = await supabase
     .from('contas_receber')
     .select('id, descricao, valor, data_vencimento, cliente_nome')
     .lt('data_vencimento', hoje)
     .in('status', ['pendente', 'vencido']);
+  if (erroContasVencidas) throw erroContasVencidas;
 
   return {
     contasProximasVencimento: contasPagar || [],

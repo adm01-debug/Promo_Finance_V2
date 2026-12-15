@@ -53,22 +53,45 @@ export async function listarAprovacoes(): Promise<ActionResult> {
   return { success: true, message: `**${data.length} aprovações pendentes:**\n\n${lista}`, data };
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Aprova a solicitação e sua conta a pagar na mesma transação.
+ *
+ * O id precisa ser o UUID completo: com prefixo parcial (`ilike`) um id vazio
+ * ou ambíguo casava com qualquer solicitação pendente e a IA aprovava a
+ * errada. A conta a pagar da solicitação precisa ser de uma das empresas em
+ * escopo (`ids` do `useEmpresaScope`) — o mesmo recorte que o usuário vê.
+ */
 export async function aprovarPagamento(
   id: string,
-  queryClient: ReturnType<typeof useQueryClient>
+  queryClient: ReturnType<typeof useQueryClient>,
+  empresaIds: readonly string[]
 ): Promise<ActionResult> {
+  if (!UUID_RE.test(id)) {
+    return { success: false, message: 'Solicitação inválida: informe o ID completo.' };
+  }
+  if (empresaIds.length === 0) {
+    return { success: false, message: 'Selecione uma empresa para aprovar pagamentos.' };
+  }
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // `solicitacoes_aprovacao` não tem `empresa_id`; o tenant da solicitação é o
+  // da conta a pagar vinculada. Sem `!inner` o PostgREST só filtra o embutido:
+  // a solicitação de outra empresa voltaria com `contas_pagar: null`.
   const { data: solicitacao, error: findError } = await supabase
     .from('solicitacoes_aprovacao')
-    .select('*, contas_pagar(*)')
-    .or(`id.ilike.${id}%,id.eq.${id}`)
+    .select('*, contas_pagar!inner(*)')
+    .eq('id', id)
     .eq('status', 'pendente')
+    .in('contas_pagar.empresa_id', [...empresaIds])
     .maybeSingle();
 
-  if (findError || !solicitacao) {
+  // `contas_pagar` nulo = fora do escopo (ou sem conta): nunca segue para a RPC.
+  if (findError || !solicitacao || !solicitacao.contas_pagar) {
     return { success: false, message: `Solicitação ${id} não encontrada ou já processada` };
   }
 
@@ -120,14 +143,15 @@ export async function criarContaPagar(
   queryClient: ReturnType<typeof useQueryClient>
 ): Promise<ActionResult> {
   const {
-    data: { user: _user },
+    data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa } = await supabase
+  const { data: empresa, error: erroEmpresa148 } = await supabase
     .from('empresas')
     .select('id')
     .eq('ativo', true)
     .limit(1)
     .maybeSingle();
+  if (erroEmpresa148) throw erroEmpresa148;
 
   if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
 
@@ -136,10 +160,11 @@ export async function criarContaPagar(
     descricao: action.descricao || 'Lançamento via EXPERT',
     valor: action.valor || 0,
     data_vencimento: action.data_vencimento || todayISOLocal(),
-    // TODO(2026-08-14): data_emissao/created_by removidos — não existem em contas_pagar (types.ts canônico)
+    data_emissao: todayISOLocal(),
     tipo_cobranca: (action.tipo_cobranca as TipoCobranca) || 'boleto',
     status: 'pendente',
     empresa_id: empresa.id,
+    user_id: user?.id ?? null,
   });
 
   if (error) throw error;
@@ -156,14 +181,15 @@ export async function criarContaReceber(
   queryClient: ReturnType<typeof useQueryClient>
 ): Promise<ActionResult> {
   const {
-    data: { user: _user },
+    data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa } = await supabase
+  const { data: empresa, error: erroEmpresa } = await supabase
     .from('empresas')
     .select('id')
     .eq('ativo', true)
     .limit(1)
     .maybeSingle();
+  if (erroEmpresa) throw erroEmpresa;
 
   if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
 
@@ -176,7 +202,7 @@ export async function criarContaReceber(
     tipo_cobranca: (action.tipo_cobranca as TipoCobranca) || 'boleto',
     status: 'pendente',
     empresa_id: empresa.id,
-    // TODO(2026-08-14): created_by removido — coluna não existe em contas_receber (types.ts canônico)
+    user_id: user?.id ?? null,
   });
 
   if (error) throw error;
@@ -216,10 +242,9 @@ export async function agendarCobranca(contaId: string): Promise<ActionResult> {
   await bestEffort(
     supabase.from('historico_cobranca').insert({
       conta_receber_id: contaId,
-      // TODO(2026-08-14): etapa_anterior/etapa_nova não existem em historico_cobranca (types.ts);
-      // etapa_anterior preservada em metadata (Json)
       etapa: proximaEtapa,
-      metadata: { etapa_anterior: etapaAtual },
+      etapa_anterior: etapaAtual,
+      etapa_nova: proximaEtapa,
     }),
     'registrar o histórico de cobrança'
   );

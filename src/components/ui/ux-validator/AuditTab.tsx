@@ -19,7 +19,7 @@ export function AuditTab() {
         <h3 className="text-foreground font-bold flex items-center gap-2 pt-4">
           <Type className="h-5 w-5 text-primary" /> Tipografia & Escala
         </h3>
-        <div className="space-y-3 bg-card/5 p-4 rounded-xl border border-white/5">
+        <div className="space-y-3 bg-card/5 p-4 rounded-xl border border-line">
           <TypographyRow label="Display XL" value="4rem / 64px" sub="Tracking: -0.05em" />
           <TypographyRow label="Heading L1" value="2.25rem / 36px" sub="Tracking: -0.025em" />
           <TypographyRow label="Body Base" value="0.875rem / 14px" sub="Leading: 1.5" />

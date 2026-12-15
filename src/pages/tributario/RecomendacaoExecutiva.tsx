@@ -60,9 +60,9 @@ export default function RecomendacaoExecutiva() {
 
   const empresaSelecionada = empresas.find((e) => e.id === empresaId);
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     try {
-      baixarRelatorioPdf({
+      await baixarRelatorioPdf({
         empresaNome: empresaSelecionada?.razao_social ?? 'Empresa',
         cnpj: empresaSelecionada?.cnpj ?? undefined,
         parametros,
@@ -315,15 +315,15 @@ export default function RecomendacaoExecutiva() {
         </div>
       </section>
 
-      {/* Ações Server-Side (PDF executivo + Bitrix24) */}
+      {/* Ações Server-Side (PDF executivo + aviso ao time) */}
       <Card className="border-primary/20">
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <FileText className="h-4 w-4" aria-hidden />
-            Relatório executivo & CRM
+            Relatório executivo & aviso ao time
           </CardTitle>
           <CardDescription>
-            Gere PDF completo (server-side) e envie para o pipeline comercial Bitrix24.
+            Gere o PDF completo (server-side) e avise o time pelo WhatsApp (Zapp Web V2).
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col sm:flex-row gap-2">
@@ -368,7 +368,7 @@ export default function RecomendacaoExecutiva() {
             ) : (
               <Send className="h-4 w-4 mr-2" aria-hidden />
             )}
-            Enviar para CRM Bitrix24
+            Avisar o time no WhatsApp
           </Button>
         </CardContent>
       </Card>

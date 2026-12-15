@@ -16,15 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  DollarSign,
-  TrendingUp,
-  Receipt,
-  CheckCircle2,
-  Download,
-  Plus,
-  AlertCircle,
-} from 'lucide-react';
+import { DollarSign, TrendingUp, Receipt, Download, Plus, AlertCircle, Info } from 'lucide-react';
 import {
   PieChart,
   Pie,
@@ -41,18 +33,35 @@ import {
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV } from '@/lib/export-utils';
+import { COLUNAS_EXPORT } from './GestorCreditosTributarios.columns';
+import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { NaoCumulatividadeInfoCard } from './NaoCumulatividadeInfoCard';
+import { CreditoManualDialog } from './CreditoManualDialog';
+
+/** Etapa 44/48/88: só é apropriável o crédito com efeito tributário e vindo do XML. */
+const ehApropriavel = (c: { efeito_tributario?: boolean | null; origem?: string | null }) =>
+  c.efeito_tributario === true && c.origem === 'xml_destacado';
 
 const COLORS = ['hsl(var(--primary))', 'hsl(var(--chart-2))', 'hsl(var(--muted-foreground))'];
 
-export function GestorCreditosTributarios() {
+interface GestorCreditosTributariosProps {
+  empresaId?: string;
+}
+
+export function GestorCreditosTributarios({
+  empresaId: empresaIdProp,
+}: GestorCreditosTributariosProps = {}) {
   const { data: empresas } = useAllEmpresas();
-  const empresaId = empresas?.[0]?.id;
+  // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
+  const empresaId = empresaIdProp || empresas?.[0]?.id;
 
   const { creditos, isLoading } = useCreditosTributarios(empresaId);
 
   const [filtroTipo, setFiltroTipo] = useState<'todos' | 'CBS' | 'IBS'>('todos');
+  const [creditoManualOpen, setCreditoManualOpen] = useState(false);
 
   // Resumo calculado dos créditos reais
   const resumo = useMemo(() => {
@@ -61,33 +70,53 @@ export function GestorCreditosTributarios() {
         cbsTotal: 0,
         cbsUtilizado: 0,
         cbsDisponivel: 0,
+        cbsInformativo: 0,
         ibsTotal: 0,
         ibsUtilizado: 0,
         ibsDisponivel: 0,
+        ibsInformativo: 0,
         total: 0,
         totalUtilizado: 0,
         totalDisponivel: 0,
+        totalInformativo: 0,
       };
     }
 
     const cbsCreditos = creditos.filter((c) => c.tipo_tributo === 'CBS');
     const ibsCreditos = creditos.filter((c) => c.tipo_tributo === 'IBS');
 
+    // Etapa 44/48/88: só é apropriável o crédito com `efeito_tributario=true` e
+    // `origem='xml_destacado'`. 2026 é ano de teste (informativo) e estimativa
+    // nunca é aproveitável — ambos entram no KPI separado, não no saldo.
+    const apropriavel = ehApropriavel;
+
     const cbsTotal = cbsCreditos.reduce((acc, c) => acc + Number(c.valor_credito), 0);
     const cbsUtilizado = cbsCreditos.reduce((acc, c) => acc + Number(c.valor_utilizado), 0);
+    const cbsDisponivel = cbsCreditos
+      .filter(apropriavel)
+      .reduce((acc, c) => acc + (Number(c.valor_credito) - Number(c.valor_utilizado)), 0);
     const ibsTotal = ibsCreditos.reduce((acc, c) => acc + Number(c.valor_credito), 0);
     const ibsUtilizado = ibsCreditos.reduce((acc, c) => acc + Number(c.valor_utilizado), 0);
+    const ibsDisponivel = ibsCreditos
+      .filter(apropriavel)
+      .reduce((acc, c) => acc + (Number(c.valor_credito) - Number(c.valor_utilizado)), 0);
+
+    const cbsInformativo = cbsTotal - cbsUtilizado - cbsDisponivel;
+    const ibsInformativo = ibsTotal - ibsUtilizado - ibsDisponivel;
 
     return {
       cbsTotal,
       cbsUtilizado,
-      cbsDisponivel: cbsTotal - cbsUtilizado,
+      cbsDisponivel,
+      cbsInformativo,
       ibsTotal,
       ibsUtilizado,
-      ibsDisponivel: ibsTotal - ibsUtilizado,
+      ibsDisponivel,
+      ibsInformativo,
       total: cbsTotal + ibsTotal,
       totalUtilizado: cbsUtilizado + ibsUtilizado,
-      totalDisponivel: cbsTotal - cbsUtilizado + (ibsTotal - ibsUtilizado),
+      totalDisponivel: cbsDisponivel + ibsDisponivel,
+      totalInformativo: cbsInformativo + ibsInformativo,
     };
   }, [creditos]);
 
@@ -129,6 +158,45 @@ export function GestorCreditosTributarios() {
       ? creditos
       : creditos.filter((c) => c.tipo_tributo === filtroTipo);
   }, [creditos, filtroTipo]);
+
+  const handleExportar = () => {
+    if (creditosFiltrados.length === 0) {
+      toast.error('Nenhum crédito para exportar.');
+      return;
+    }
+    exportToCSV(
+      creditosFiltrados,
+      COLUNAS_EXPORT,
+      `creditos-tributarios-${filtroTipo.toLowerCase()}-${empresaId ?? 'todas'}`
+    );
+  };
+
+  /**
+   * Badge fiscal do crédito. `status` é o estado operacional; a apropriação
+   * (etapa 44) depende de `efeito_tributario` + `origem`, então um crédito
+   * "disponível" de 2026 aparece como informativo — senão a tela diria que há
+   * saldo gastável onde não há.
+   */
+  const getBadgeApropriacao = (credito: {
+    efeito_tributario?: boolean | null;
+    origem?: string | null;
+  }) => {
+    if (ehApropriavel(credito)) {
+      return <Badge className="bg-success">Disponível</Badge>;
+    }
+    if (credito.origem === 'estimado') {
+      return (
+        <Badge variant="outline" className="border-warning text-warning">
+          Estimado
+        </Badge>
+      );
+    }
+    return (
+      <Badge variant="outline" className="border-muted-foreground text-muted-foreground">
+        Informativo
+      </Badge>
+    );
+  };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -181,7 +249,7 @@ export function GestorCreditosTributarios() {
   return (
     <div className="space-y-6">
       {/* Cards de Resumo */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-5">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Créditos Totais</CardTitle>
@@ -208,6 +276,20 @@ export function GestorCreditosTributarios() {
               value={resumo.total > 0 ? (resumo.totalDisponivel / resumo.total) * 100 : 0}
               className="mt-2"
             />
+          </CardContent>
+        </Card>
+
+        <Card className="border-muted-foreground/20">
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium">Informativo 2026</CardTitle>
+            <Info className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            {/* Destacado na nota, mas fora do saldo apropriável (etapa 44). */}
+            <div className="text-2xl font-bold text-muted-foreground">
+              {formatCurrency(resumo.totalInformativo)}
+            </div>
+            <p className="text-xs text-muted-foreground">Estimado + ano de teste</p>
           </CardContent>
         </Card>
 
@@ -261,7 +343,7 @@ export function GestorCreditosTributarios() {
                     cy="50%"
                     labelLine={false}
                     label={({ name, percent }) =>
-                      `${name.split(' ')[0]} ${(percent * 100).toFixed(0)}%`
+                      `${(name ?? '').split(' ')[0]} ${((percent ?? 0) * 100).toFixed(0)}%`
                     }
                     outerRadius={80}
                     dataKey="value"
@@ -270,7 +352,7 @@ export function GestorCreditosTributarios() {
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
@@ -294,7 +376,7 @@ export function GestorCreditosTributarios() {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="mes" />
                   <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                   <Legend />
                   <Bar dataKey="cbsCreditos" name="CBS" fill="hsl(var(--primary))" />
                   <Bar dataKey="ibsCreditos" name="IBS" fill="hsl(var(--chart-2))" />
@@ -326,7 +408,7 @@ export function GestorCreditosTributarios() {
                   <TabsTrigger value="IBS">IBS</TabsTrigger>
                 </TabsList>
               </Tabs>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={handleExportar}>
                 <Download className="h-4 w-4 mr-2" />
                 Exportar
               </Button>
@@ -346,6 +428,7 @@ export function GestorCreditosTributarios() {
                   <TableHead className="text-right">Utilizado</TableHead>
                   <TableHead className="text-right">Disponível</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead>Apropriação</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -370,11 +453,14 @@ export function GestorCreditosTributarios() {
                       {formatCurrency(credito.valor_utilizado)}
                     </TableCell>
                     <TableCell className="text-right font-medium text-success">
-                      {formatCurrency(
-                        Number(credito.valor_credito) - Number(credito.valor_utilizado)
-                      )}
+                      {ehApropriavel(credito)
+                        ? formatCurrency(
+                            Number(credito.valor_credito) - Number(credito.valor_utilizado)
+                          )
+                        : '-'}
                     </TableCell>
                     <TableCell>{getStatusBadge(credito.status)}</TableCell>
+                    <TableCell>{getBadgeApropriacao(credito)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -386,7 +472,7 @@ export function GestorCreditosTributarios() {
               <p className="text-sm mb-4">
                 Os créditos serão gerados automaticamente a partir das NF-e de compra
               </p>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => setCreditoManualOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Registrar Crédito Manual
               </Button>
@@ -395,38 +481,14 @@ export function GestorCreditosTributarios() {
         </CardContent>
       </Card>
 
+      <CreditoManualDialog
+        open={creditoManualOpen}
+        onOpenChange={setCreditoManualOpen}
+        empresaId={empresaId}
+      />
+
       {/* Informações sobre Não-Cumulatividade */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-success" />
-            Não-Cumulatividade Plena
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="p-4 bg-muted/50 rounded-lg">
-              <h4 className="font-medium mb-2">Crédito Integral</h4>
-              <p className="text-sm text-muted-foreground">
-                Todo IBS e CBS pago nas aquisições gera crédito, sem restrições por tipo de bem ou
-                serviço.
-              </p>
-            </div>
-            <div className="p-4 bg-muted/50 rounded-lg">
-              <h4 className="font-medium mb-2">Compensação Cruzada</h4>
-              <p className="text-sm text-muted-foreground">
-                Créditos de CBS compensam débitos de CBS. Créditos de IBS compensam débitos de IBS.
-              </p>
-            </div>
-            <div className="p-4 bg-muted/50 rounded-lg">
-              <h4 className="font-medium mb-2">Ressarcimento</h4>
-              <p className="text-sm text-muted-foreground">
-                Saldo credor acumulado pode ser ressarcido em até 60 dias, conforme regulamentação.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <NaoCumulatividadeInfoCard />
     </div>
   );
 }

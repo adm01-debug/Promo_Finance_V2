@@ -14,9 +14,8 @@
  * falhar, e para o qual existia uma mensagem de "remova manualmente".
  *
  * A função ainda valida cada chave do payload contra `information_schema`:
- * deriva de schema levanta `colunas_inexistentes_em_notas_fiscais` em vez de
- * descartar o campo em silêncio. `natureza_operacao` e `created_by`, que o
- * types.ts canônico não lista, são exatamente os casos em risco.
+ * chave que não é coluna levanta `colunas_inexistentes_em_notas_fiscais` em vez
+ * de descartar o campo em silêncio. Por isso o payload só leva colunas reais.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
@@ -40,6 +39,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useImportacaoXMLNFe } from '../useImportacaoXMLNFe';
+import { CHAVE_QUERY_NOTAS } from '../useNotasFiscaisLocais';
 
 /** NF-e mínima: o parser só precisa de infNFe/ide/emit/total. */
 const XML_NFE = `<?xml version="1.0" encoding="UTF-8"?>
@@ -131,9 +131,33 @@ describe('importarNFes — créditos CBS/IBS', () => {
     expect(resumo.creditosGerados.total).toBeGreaterThan(0);
   });
 
-  it('manda natureza_operacao e created_by para a função decidir, não os descarta', async () => {
-    // A função confere as chaves contra `information_schema.columns`. Omitir
-    // aqui o que o types.ts não lista esconderia a deriva em vez de expô-la.
+  it('invalida a lista de notas fiscais para a nota importada aparecer', async () => {
+    const { result } = await montaHook({});
+    const invalidar = vi.spyOn(queryClient, 'invalidateQueries');
+
+    await act(async () => {
+      await result.current.importarNFes.mutateAsync();
+    });
+
+    // A aba Notas Fiscais consulta `['notas-fiscais-locais', empresaId, limite]`
+    // e normalmente está desmontada durante a importação: com `refetchType:
+    // 'all'` o cache da empresa é recarregado agora, em vez de deixar a lista
+    // antiga voltar à tela.
+    expect(invalidar).toHaveBeenCalledWith({
+      queryKey: [...CHAVE_QUERY_NOTAS, 'emp-1'],
+      refetchType: 'all',
+    });
+    expect(invalidar).toHaveBeenCalledWith({
+      queryKey: ['creditos_tributarios', 'emp-1'],
+      refetchType: 'all',
+    });
+  });
+
+  it('manda só colunas reais em notas_fiscais, sem natureza_operacao nem created_by', async () => {
+    // A função confere as chaves contra `information_schema.columns` e levanta
+    // 42703 para qualquer chave desconhecida. Enquanto o payload levava
+    // `natureza_operacao` e `created_by` — que não são colunas da tabela — toda
+    // importação de XML abortava. Omitir aqui o que não existe é o contrato.
     const { result } = await montaHook({});
 
     await act(async () => {
@@ -145,9 +169,9 @@ describe('importarNFes — créditos CBS/IBS', () => {
       // O parser tira o prefixo `NFe` do atributo `Id`: o que vai para o banco
       // são os 44 dígitos, que é o formato da coluna UNIQUE.
       chave_acesso: '35260312345678000199550010000000011000000017',
-      natureza_operacao: 'Compra',
-      created_by: 'user-1',
     });
+    expect(nota).not.toHaveProperty('natureza_operacao');
+    expect(nota).not.toHaveProperty('created_by');
   });
 
   it('usa a data local da emissão, não a conversão para UTC', async () => {

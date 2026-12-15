@@ -1,4 +1,5 @@
 import type { LancamentoSistema } from './types';
+import { parseDateOnly } from '@/lib/formatters';
 
 export function converterContasPagarParaLancamentos(
   contasPagar: Array<{
@@ -18,7 +19,7 @@ export function converterContasPagarParaLancamentos(
     tipo: 'pagar' as const,
     descricao: cp.descricao,
     valor: cp.status === 'parcial' ? Math.max(0, cp.valor - Number(cp.valor_pago || 0)) : cp.valor,
-    dataVencimento: new Date(cp.data_vencimento),
+    dataVencimento: parseDateOnly(cp.data_vencimento),
     entidade: cp.fornecedor_nome,
     entidadeNome: cp.fornecedores?.nome_fantasia || cp.fornecedores?.razao_social,
     status: cp.status,
@@ -45,7 +46,7 @@ export function converterContasReceberParaLancamentos(
     descricao: cr.descricao,
     valor:
       cr.status === 'parcial' ? Math.max(0, cr.valor - Number(cr.valor_recebido || 0)) : cr.valor,
-    dataVencimento: new Date(cr.data_vencimento),
+    dataVencimento: parseDateOnly(cr.data_vencimento),
     entidade: cr.cliente_nome,
     entidadeNome: cr.clientes?.nome_fantasia || cr.clientes?.razao_social,
     status: cr.status,

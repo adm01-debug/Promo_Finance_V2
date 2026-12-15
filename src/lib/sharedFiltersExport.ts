@@ -14,6 +14,7 @@
 
 import type { AppRole } from '@/hooks/savedFiltersValidation';
 import { ALL_APP_ROLES } from '@/hooks/savedFiltersValidation';
+import { todayISOLocal } from '@/lib/formatters';
 
 export const SHARED_FILTERS_BUNDLE_VERSION = 1 as const;
 
@@ -157,7 +158,7 @@ export function downloadBundle(bundle: SharedFilterBundle, filename?: string) {
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0, 10);
+  const stamp = todayISOLocal();
   a.href = url;
   a.download = filename ?? `filtros-compartilhados-${stamp}.json`;
   document.body.appendChild(a);

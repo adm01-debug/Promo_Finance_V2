@@ -1,10 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
-import { Loader2, DollarSign, Calendar, Wallet, ShieldCheck } from 'lucide-react';
+import { Loader2, DollarSign, Calendar, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useContasBancarias } from '@/hooks/useFinancialData';
 import { useConfiguracaoAprovacao, useCriarSolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { toast } from '@/hooks/use-toast';
@@ -29,6 +29,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -41,48 +42,36 @@ import {
 import { cn } from '@/lib/utils';
 import { PagamentoApprovalAlert } from './registrar-pagamento/PagamentoApprovalAlert';
 import { PagamentoSummary } from './registrar-pagamento/PagamentoSummary';
-
-interface ContaPagar {
-  id: string;
-  fornecedor_nome: string;
-  descricao: string;
-  valor: number;
-  valor_pago: number | null;
-  data_vencimento: string;
-  status: string;
-  aprovado_por?: string | null;
-  aprovado_em?: string | null;
-}
-
-interface RegistrarPagamentoDialogProps {
-  conta: ContaPagar | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}
-
-const pagamentoSchema = z.object({
-  valor_pago: z.number().positive('Valor deve ser maior que zero'),
-  data_pagamento: z.string().min(1, 'Data é obrigatória'),
-  conta_bancaria_id: z.string().optional(),
-  observacoes: z.string().max(500, 'Observações muito longas').optional(),
-});
-
-type PagamentoFormData = z.infer<typeof pagamentoSchema>;
-
-const tiposPagamento = [
-  { value: 'total', label: 'Pagamento Total', icon: DollarSign },
-  { value: 'parcial', label: 'Pagamento Parcial', icon: Wallet },
-];
+import type {
+  RegistrarPagamentoDialogProps,
+  PagamentoFormData,
+} from './RegistrarPagamentoDialog.types';
+import {
+  MSG_ALCADA_NAO_LIDA,
+  MSG_FALTA_COMPROVANTE,
+  MSG_REQUER_APROVACAO,
+  pagamentoSchema,
+  tiposPagamento,
+} from './RegistrarPagamentoDialog.helpers';
 
 export function RegistrarPagamentoDialog({
   conta,
   open,
   onOpenChange,
+  empresaId,
 }: RegistrarPagamentoDialogProps) {
   const queryClient = useQueryClient();
   const [tipoPagamento, setTipoPagamento] = useState<'total' | 'parcial'>('total');
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: configAprovacao } = useConfiguracaoAprovacao();
+  // A empresa da ALCADA e a do titulo, nao a do filtro global. O listener de
+  // `storage` em useGlobalFinancialFilter troca a empresa atual quando o usuario
+  // muda de empresa em outra aba, enquanto este dialogo segue aberto no titulo
+  // da anterior: a alcada consultada passava a ser de outra empresa (achado P2
+  // do Codex na PR #400). `empresaId` fica como fallback para registro legado
+  // sem empresa_id.
+  const empresaDaAlcada = conta?.empresa_id ?? empresaId;
+  const alcada = useConfiguracaoAprovacao(empresaDaAlcada);
+  const configAprovacao = alcada.data;
   const criarSolicitacaoMutation = useCriarSolicitacaoAprovacao();
 
   const saldoRestante = conta ? conta.valor - (conta.valor_pago || 0) : 0;
@@ -132,7 +121,13 @@ export function RegistrarPagamentoDialog({
     return conta?.aprovado_por != null && conta?.aprovado_em != null;
   }, [conta, solicitacaoPendente, consultaSolicitacaoNaoResolvida]);
 
-  const aprovacaoBloqueada = requerAprovacao && !estaAprovado;
+  // Alçada ainda não lida (carregando ou erro): `configAprovacao` é undefined,
+  // `requerAprovacao` sai false e o botão liberava título ACIMA da faixa sem
+  // aprovação nessa janela. Bloqueia até a alçada responder — é o mesmo
+  // tratamento que `useContasPagarLogic.handleBulkMarkAsPaid` (:372) já dá à
+  // baixa em massa, e que o comentário de lá diz existir aqui.
+  const alcadaNaoResolvida = alcada.isPending || alcada.isError;
+  const aprovacaoBloqueada = alcadaNaoResolvida || (requerAprovacao && !estaAprovado);
   const temSolicitacaoPendente = solicitacaoPendente?.status === 'pendente';
   const solicitacaoRejeitada = solicitacaoPendente?.status === 'rejeitado';
 
@@ -145,8 +140,13 @@ export function RegistrarPagamentoDialog({
     },
   });
 
+  // RB-011: pagamento manual só fecha com comprovante. O banco recusa sem ele;
+  // aqui o arquivo sobe antes (edge upload-anexo, que confere os magic bytes).
+  const [comprovante, setComprovante] = useState<File | null>(null);
+
   useEffect(() => {
     if (conta && open) {
+      setComprovante(null);
       const saldo = conta.valor - (conta.valor_pago || 0);
       form.reset({
         valor_pago: tipoPagamento === 'total' ? saldo : 0,
@@ -162,34 +162,46 @@ export function RegistrarPagamentoDialog({
 
       // Validate approval requirement
       if (aprovacaoBloqueada) {
-        throw new Error('Este pagamento requer aprovação antes de ser efetuado.');
+        throw new Error(alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO);
       }
 
-      const valorPagoAtual = conta.valor_pago || 0;
-      const novoValorPago = valorPagoAtual + data.valor_pago;
-      const isPagoTotal = novoValorPago >= conta.valor;
+      if (!comprovante) throw new Error(MSG_FALTA_COMPROVANTE);
+      const envio = new FormData();
+      envio.append('arquivo', comprovante);
+      envio.append('entidade_tipo', 'contas_pagar');
+      envio.append('entidade_id', conta.id);
+      envio.append('finalidade', 'comprovante_pagamento');
+      const { error: erroComprovante } = await supabase.functions.invoke('upload-anexo', {
+        body: envio,
+      });
+      if (erroComprovante) throw erroComprovante;
 
-      const { error } = await supabase
-        .from('contas_pagar')
-        .update({
-          valor_pago: novoValorPago,
-          data_pagamento: data.data_pagamento,
-          conta_bancaria_id: data.conta_bancaria_id || null,
-          status: isPagoTotal ? 'pago' : 'parcial',
-          observacoes: data.observacoes
-            ? `${conta.descricao ? conta.descricao + ' | ' : ''}Pagamento: ${data.observacoes}`
-            : undefined,
-        })
-        .eq('id', conta.id);
+      // O pagamento entra pelo caixa como movimentação vinculada: o banco deriva
+      // valor_pago, data e status (mesma fonte da conciliação manual). Gravar
+      // valor_pago direto no título era apagado pelo gatilho na primeira
+      // movimentação. Etapa 121.
+      const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
+        p_conta_pagar_id: conta.id,
+        p_valor: data.valor_pago,
+        p_data: data.data_pagamento,
+        p_conta_bancaria_id: data.conta_bancaria_id || undefined,
+        p_observacoes: data.observacoes || undefined,
+      });
 
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
+      queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
       sounds.success();
       haptic('success');
       // Use confetti toast for successful payment
-      toastPaymentSuccess(formatCurrency(form.getValues('valor_pago')));
+      // "Ver conta" leva direto à linha recém-paga na lista (N-077).
+      toastPaymentSuccess(
+        formatCurrency(form.getValues('valor_pago')),
+        conta ? { label: 'Ver conta', to: `/contas-pagar?highlight=${conta.id}` } : undefined
+      );
       onOpenChange(false);
     },
     onError: (error: unknown) => {
@@ -222,8 +234,17 @@ export function RegistrarPagamentoDialog({
   const onSubmit = (data: PagamentoFormData) => {
     if (aprovacaoBloqueada) {
       toast({
-        title: 'Aprovação necessária',
-        description: 'Este pagamento requer aprovação antes de ser efetuado.',
+        title: alcadaNaoResolvida ? 'Alçada não verificada' : 'Aprovação necessária',
+        description: alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (!comprovante) {
+      toast({
+        title: 'Comprovante obrigatório',
+        description: MSG_FALTA_COMPROVANTE,
         variant: 'destructive',
       });
       return;
@@ -402,6 +423,20 @@ export function RegistrarPagamentoDialog({
               )}
             />
 
+            {/* Comprovante (RB-011): sem ele o pagamento manual não fecha */}
+            <div className="space-y-2">
+              <Label htmlFor="comprovante-pagamento">Comprovante do pagamento *</Label>
+              <Input
+                id="comprovante-pagamento"
+                type="file"
+                accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+                onChange={(e) => setComprovante(e.target.files?.[0] ?? null)}
+              />
+              <p className="text-xs text-muted-foreground">
+                PDF ou imagem do comprovante. Cada pagamento, inclusive parcial, tem o seu.
+              </p>
+            </div>
+
             {/* Actions */}
             <div className="flex justify-end gap-3 pt-4 border-t">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -412,16 +447,17 @@ export function RegistrarPagamentoDialog({
               {/* Consulta sem resposta: nem paga nem solicita — um pedido novo
                   prevaleceria sobre uma aprovação vigente ainda não carregada.
                   Em erro, oferece nova tentativa explícita. */}
-              {requerAprovacao && erroSolicitacao ? (
+              {alcada.isError || (requerAprovacao && erroSolicitacao) ? (
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => recarregarSolicitacao()}
+                  onClick={() => (alcada.isError ? alcada.refetch() : recarregarSolicitacao())}
                   className="gap-2"
                 >
                   Tentar novamente
                 </Button>
               ) : aprovacaoBloqueada &&
+                !alcadaNaoResolvida &&
                 !temSolicitacaoPendente &&
                 !consultaSolicitacaoNaoResolvida ? (
                 <Button
@@ -442,8 +478,10 @@ export function RegistrarPagamentoDialog({
                   disabled={updateMutation.isPending || aprovacaoBloqueada}
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"
                 >
-                  {updateMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Confirmar Pagamento
+                  {(updateMutation.isPending || alcada.isPending) && (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  )}
+                  {alcada.isPending ? 'Verificando alçada…' : 'Confirmar Pagamento'}
                 </Button>
               )}
             </div>

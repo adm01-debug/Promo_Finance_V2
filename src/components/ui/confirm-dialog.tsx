@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useId, useRef } from 'react';
+import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { AlertTriangle, Info, CheckCircle, XCircle, Loader2, X } from 'lucide-react';
 import { Button } from './button';
 import { cn } from '@/lib/utils';
@@ -21,6 +21,11 @@ interface ConfirmDialogProps {
   variant?: 'default' | 'danger' | 'warning' | 'success' | 'info';
   isLoading?: boolean;
   icon?: ReactNode;
+  /**
+   * Confirmação por digitação (ação irreversível): o botão de confirmar só
+   * habilita quando o usuário digita exatamente este texto.
+   */
+  confirmationText?: string;
 }
 
 const variantConfig = {
@@ -67,8 +72,17 @@ export function ConfirmDialog({
   variant = 'default',
   isLoading = false,
   icon,
+  confirmationText,
 }: ConfirmDialogProps) {
   const isOpen = open ?? isOpenProp ?? false;
+  const [digitado, setDigitado] = useState('');
+  const inputId = useId();
+  // Cada abertura começa sem o texto digitado da vez anterior.
+  useEffect(() => {
+    if (!isOpen) setDigitado('');
+  }, [isOpen]);
+  const aguardandoDigitacao =
+    confirmationText !== undefined && digitado.trim() !== confirmationText;
   const handleClose = () => {
     onClose?.();
     onOpenChange?.(false);
@@ -84,7 +98,45 @@ export function ConfirmDialog({
   };
 
   const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+
+  // Foco: ao abrir vai para Cancelar (ação menos destrutiva, padrão WAI-ARIA
+  // de confirmação), Tab fica contido no diálogo e, ao fechar, volta para o
+  // elemento que abriu. Sem isso o foco ficava no botão atrás do overlay e
+  // Tab seguia percorrendo a página com o modal aberto.
+  useEffect(() => {
+    if (!isOpen) return;
+    const anterior = document.activeElement as HTMLElement | null;
+    cancelRef.current?.focus();
+    const el = dialogRef.current;
+    const onTab = (e: KeyboardEvent) => {
+      // Só o diálogo do topo contém o Tab: com outro modal aberto por cima
+      // (ex.: paleta via Ctrl+K), a navegação é dele, não desta confirmação.
+      if (e.key !== 'Tab' || !el || !isTopOpenDialog(el)) return;
+      const focaveis = Array.from(
+        el.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      const ativo = document.activeElement;
+      if (e.shiftKey && (ativo === primeiro || !el.contains(ativo))) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && (ativo === ultimo || !el.contains(ativo))) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
+    document.addEventListener('keydown', onTab);
+    return () => {
+      document.removeEventListener('keydown', onTab);
+      if (anterior && document.contains(anterior)) anterior.focus();
+    };
+  }, [isOpen]);
 
   // Escape roteado pelo ModalHistoryManager chama este handler direto
   // (registrado para o elemento) (só ele fecha, nunca um dialog de baixo); o listener no
@@ -114,7 +166,8 @@ export function ConfirmDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
+      {/* Só ponteiro: pelo teclado o diálogo fecha com Esc. */}
+      <div className="absolute inset-0 bg-black/50" aria-hidden="true" onClick={handleClose} />
 
       {/* Dialog */}
       <div
@@ -128,7 +181,9 @@ export function ConfirmDialog({
       >
         {/* Close button */}
         <button
+          type="button"
           onClick={handleClose}
+          aria-label="Fechar"
           className="absolute top-4 right-4 p-1 text-muted-foreground hover:text-foreground"
         >
           <X className="w-5 h-5" />
@@ -147,13 +202,27 @@ export function ConfirmDialog({
               </h3>
               {description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
               {children && <div className="mt-4">{children}</div>}
+              {confirmationText !== undefined && (
+                <div className="mt-4 space-y-1">
+                  <label htmlFor={inputId} className="text-sm text-foreground">
+                    Digite <strong className="font-mono">{confirmationText}</strong> para confirmar
+                  </label>
+                  <input
+                    id={inputId}
+                    value={digitado}
+                    onChange={(e) => setDigitado(e.target.value)}
+                    autoComplete="off"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Actions */}
         <div className="flex items-center justify-end gap-3 px-6 py-4 bg-muted/50 rounded-b-lg">
-          <Button variant="outline" onClick={handleClose} disabled={isLoading}>
+          <Button ref={cancelRef} variant="outline" onClick={handleClose} disabled={isLoading}>
             {resolvedCancelText}
           </Button>
           <Button
@@ -167,7 +236,7 @@ export function ConfirmDialog({
                     : 'default'
             }
             onClick={handleConfirm}
-            disabled={isLoading}
+            disabled={isLoading || aguardandoDigitacao}
           >
             {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
             {resolvedConfirmText}

@@ -22,6 +22,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
+import { openExternal } from '@/lib/open-external';
+import { clickable } from '@/lib/clickable';
 
 interface AlertaWhatsApp {
   tipo: 'vencimento' | 'inadimplencia' | 'meta' | 'fluxo' | 'oportunidade';
@@ -54,6 +56,8 @@ export function WhatsAppProativoPanel() {
   const [sendingIdx, setSendingIdx] = useState<number | null>(null);
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [editText, setEditText] = useState('');
+  // Índices já abertos no WhatsApp nesta sessão. Nada é enviado pelo sistema:
+  // o edge devolve o link do Zapp (canal da empresa) e grava `status: 'gerado'`.
   const [sentIds, setSentIds] = useState<Set<number>>(new Set());
 
   const analisarAlertas = async () => {
@@ -97,7 +101,7 @@ export function WhatsAppProativoPanel() {
       });
       if (error) throw error;
       if (data?.whatsapp_link) {
-        window.open(data.whatsapp_link, '_blank');
+        openExternal(data.whatsapp_link);
         setSentIds((prev) => new Set(prev).add(idx));
         toast.success(`Mensagem gerada para ${alerta.cliente_nome}`);
       }
@@ -269,7 +273,7 @@ export function WhatsAppProativoPanel() {
                               variant="outline"
                             >
                               <CheckCircle2 className="h-3 w-3" />
-                              Enviado
+                              Aberto nesta sessão
                             </Badge>
                           )}
                         </div>
@@ -307,10 +311,10 @@ export function WhatsAppProativoPanel() {
                       ) : (
                         <div
                           className="text-sm text-muted-foreground bg-muted/30 rounded-lg p-2.5 cursor-pointer hover:bg-muted/50 transition-colors"
-                          onClick={() => {
+                          {...clickable(() => {
                             setEditingIdx(idx);
                             setEditText(alerta.mensagem);
-                          }}
+                          })}
                           title="Clique para editar"
                         >
                           "{alerta.mensagem}"
@@ -333,7 +337,7 @@ export function WhatsAppProativoPanel() {
                           ) : (
                             <ExternalLink className="h-3.5 w-3.5" />
                           )}
-                          {isSent ? 'Reenviar' : 'Abrir WhatsApp'}
+                          {isSent ? 'Abrir novamente' : 'Abrir WhatsApp'}
                         </Button>
                         <span className="text-xs text-muted-foreground">
                           📱 {alerta.cliente_telefone}

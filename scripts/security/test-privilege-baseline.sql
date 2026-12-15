@@ -36,7 +36,8 @@ INSERT INTO _allow VALUES
   ('public.has_role(_user_id uuid, _role app_role)',              'authenticated', 'predicado de RLS em ~429 políticas'),
   ('public.empresa_acessivel(_empresa_id uuid)',                  'authenticated', 'predicado de RLS multi-empresa'),
   ('public.is_org_membro(_org_id uuid, _user_id uuid)',           'authenticated', 'predicado de RLS de organizações'),
-  ('public.is_org_responsavel(_org_id uuid, _user_id uuid)',      'authenticated', 'predicado de RLS de organizações');
+  ('public.is_org_responsavel(_org_id uuid, _user_id uuid)',      'authenticated', 'predicado de RLS de organizações'),
+  ('public.solicitacao_aprovacao_visivel(p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)', 'authenticated', 'predicado de RLS de solicitacoes_aprovacao; reavalia auth.uid()/has_role/empresa_acessivel do chamador, não devolve dado bruto de outro inquilino');
 
 -- (b) Painéis administrativos — todas exigem papel `admin` no corpo.
 INSERT INTO _allow VALUES
@@ -45,10 +46,18 @@ INSERT INTO _allow VALUES
   ('public.get_retention_history(p_days integer)',                                                          'authenticated', 'RetentionHistoryPanel; exige admin'),
   ('public.get_integrity_alerts(p_limit integer, p_incluir_resolvidos boolean)',                            'authenticated', 'IntegrityAlertsPanel; exige admin'),
   ('public.resolve_integrity_alert(p_alert_id uuid)',                                                       'authenticated', 'IntegrityAlertsPanel; exige admin'),
+  ('public.resolve_integrity_alert(p_alert_id uuid, p_resolution text)',                                    'authenticated', 'Sobrecarga com motivo; exige admin'),
   ('public.get_performance_alerts(p_days integer, p_severity text, p_source text, p_incluir_resolvidos boolean)', 'authenticated', 'PerformanceAlertsPanel; exige admin'),
   ('public.get_performance_alerts_weekly(p_weeks integer)',                                                 'authenticated', 'weekly-trend; exige admin'),
   ('public.get_catalogos_tributarios_health()',                                                             'authenticated', 'FiscalHealthBadge; exige admin'),
   ('public.get_catalogos_tributarios_history(_dias integer)',                                               'authenticated', 'CatalogosTributariosHistoryPanel; exige admin'),
+  ('public.get_isolamento_tenant_findings()',                                                              'authenticated', 'IsolamentoTenantPanel (SRE); exige admin'),
+  ('public.get_db_gate_findings(p_gate text)', 'authenticated', 'DbGatesPanel (SRE); exige admin'),
+  ('public.admin_tabelas_particionadas()', 'authenticated', 'ManutencaoBancoPanel (SRE); exige admin'),
+  ('public.admin_preview_drop_old_partitions(p_table text, p_retention_months integer)', 'authenticated', 'ManutencaoBancoPanel; pré-visualização somente leitura; exige admin'),
+  ('public.admin_drop_old_partitions(p_table text, p_retention_months integer, p_confirmacao text)', 'authenticated', 'ManutencaoBancoPanel; exige admin + confirmação com nome da tabela'),
+  ('public.admin_run_daily_cleanup()', 'authenticated', 'ManutencaoBancoPanel; exige admin'),
+  ('public.admin_backfill_empresa_id(_dry_run boolean, p_confirmacao text)', 'authenticated', 'ManutencaoBancoPanel; dry-run por padrão; exige admin'),
   ('public.get_cobertura_fiscal_uf()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_ultima_carga_fiscal()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_cron_jobs()',                                                                                'authenticated', 'AutomacoesTab; exige admin'),
@@ -62,13 +71,15 @@ INSERT INTO _allow VALUES
   ('public.get_user_permissions(user_id uuid)',                    'authenticated', 'useStartupDiagnostic; bloqueia consulta a terceiros'),
   ('public.get_retencoes_pendentes_count(p_empresa_id uuid)',      'authenticated', 'useAlertasTributarios; valida empresa_acessivel'),
   ('public.registrar_auditoria_config(_tipo_acao text, _empresa_id uuid, _detalhes jsonb)', 'authenticated', 'useUserEmpresas; valida empresa_acessivel'),
+  ('public.registrar_evento_cobranca(p_conta_id uuid, p_evento text, p_mensagem text, p_canal text, p_destinatario text, p_metadata jsonb)', 'authenticated', 'useSimularEtapaRegua (editor de etapas da régua); valida empresa_acessivel'),
   ('public.registrar_evento_pagar(p_conta_id uuid, p_tipo text, p_mensagem text, p_metadata jsonb)', 'authenticated', 'registrarEvento; valida empresa_acessivel'),
   ('public.registrar_evento_receber(p_conta_id uuid, p_evento text, p_detalhes jsonb, p_tipo text, p_mensagem text, p_metadata jsonb)', 'authenticated', 'registrarEvento; valida empresa_acessivel'),
   ('public.get_frontend_error_groups(p_desde timestamp with time zone, p_severity text, p_limit integer)', 'authenticated', 'AdminErrosFrontend; exige has_role admin no corpo'),
   ('public.get_frontend_error_occurrences(p_assinatura text, p_desde timestamp with time zone, p_limit integer)', 'authenticated', 'AdminErrosFrontend; exige has_role admin no corpo'),
   ('public.silenciar_alerta_erro_frontend(p_assinatura text, p_horas integer, p_motivo text)', 'authenticated', 'AlertasProativosErros; exige has_role admin e audita em audit_logs'),
   ('public.get_silenciamentos_expirando(p_horas integer)', 'authenticated', 'SilenciamentosExpirando (Gap #28); exige has_role admin, somente leitura, clamp de 720h'),
-  ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros');
+  ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros'),
+  ('public.resolver_bloqueio_duplicidade(p_bloqueio_id uuid, p_acao text, p_observacao text)', 'authenticated', 'ResolverBloqueioPanel (Cofre de Integridade); exige admin/financeiro da empresa e empresa_acessivel no corpo');
 
 
 
@@ -849,14 +860,15 @@ BEGIN
   WHERE n.nspname = 'public'
     AND c.relname = ANY(v_evidence)
     AND p.polpermissive
-    AND p.polcmd IN ('u', 'd', '*')
+    -- pg_policy.polcmd: 'w' = UPDATE (não 'u'), 'd' = DELETE, '*' = ALL.
+    AND p.polcmd IN ('w', 'd', '*')
     AND EXISTS (
       SELECT 1 FROM unnest(p.polroles) r
       WHERE pg_get_userbyid(r) IN ('authenticated', 'public', 'anon')
     )
     AND (
       -- UPDATE e FOR ALL nunca são aceitáveis: mutação de evidência.
-      p.polcmd IN ('u', '*')
+      p.polcmd IN ('w', '*')
       -- DELETE só passa se exigir papel administrativo comprovado.
       OR coalesce(pg_get_expr(p.polqual, p.polrelid), '') NOT LIKE '%has_role%'
     );
@@ -869,5 +881,4 @@ BEGIN
 END $$;
 
 ROLLBACK;
-
 

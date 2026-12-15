@@ -1,5 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useRef, useCallback } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { logger } from '@/lib/logger';
 
 interface GeoData {
@@ -17,51 +19,11 @@ export function useAuthValidation() {
   const [ipBlocked, setIpBlocked] = useState(false);
   const [geoBlocked, setGeoBlocked] = useState(false);
 
-  // Fetch user IP and country on mount
-  useEffect(() => {
-    const fetchIpAndGeo = async () => {
-      try {
-        // Try primary geo API
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3000);
-
-        // Use HTTPS API since ip-api free tier only supports HTTP
-        // which is blocked by mixed content policies on HTTPS sites
-        const response = await fetch('https://ipapi.co/json/', {
-          signal: controller.signal,
-        });
-        clearTimeout(timeout);
-
-        if (response.ok) {
-          const data = await response.json();
-          // ipapi.co returns 'ip' and 'country_code' fields
-          setGeoData({ ip: data.ip, country: data.country_code });
-          return;
-        }
-      } catch {
-        // Silently fail and try fallback
-      }
-
-      // Fallback to IP-only service
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3000);
-
-        const fallback = await fetch('https://api.ipify.org?format=json', {
-          signal: controller.signal,
-        });
-        clearTimeout(timeout);
-
-        if (fallback.ok) {
-          const fallbackData = await fallback.json();
-          setGeoData((prev) => ({ ...prev, ip: fallbackData.ip }));
-        }
-      } catch {
-        // Silently fail - IP/geo validation will be skipped
-      }
-    };
-    fetchIpAndGeo();
-  }, []);
+  // E-012: IP/país vêm só da edge `validate-ip-geo` (headers do proxy), nunca
+  // de serviço de terceiros chamado pelo navegador (ipapi.co / api.ipify.org).
+  // Ref para quem roda no mesmo fluxo de login logo após validateIp().
+  const ipServidor = useRef<string | null>(null);
+  const paisServidor = useRef<string | null>(null);
 
   const validateIp = useCallback(async (): Promise<ValidationResult> => {
     // Validação IP/Geo agora é feita 100% no servidor pela edge function
@@ -73,11 +35,19 @@ export function useAuthValidation() {
         body: {},
       });
       if (error) throw error;
+      if (data) {
+        ipServidor.current = typeof data.ip === 'string' ? data.ip : null;
+        paisServidor.current = typeof data.country === 'string' ? data.country : null;
+        setGeoData({
+          ip: ipServidor.current,
+          country: typeof data.country === 'string' ? data.country : null,
+        });
+      }
       if (data && data.allowed === false) {
         if (data.reason === 'blocked_ip' || data.reason === 'ip_not_allowlisted') {
           setIpBlocked(true);
         }
-        if (data.reason === 'country_not_allowlisted') {
+        if (data.reason === 'country_not_allowlisted' || data.reason === 'country_blocked') {
           setGeoBlocked(true);
         }
         return {
@@ -87,7 +57,7 @@ export function useAuthValidation() {
               ? 'IP bloqueado por atividade suspeita'
               : data.reason === 'ip_not_allowlisted'
                 ? `IP ${data.ip ?? ''} não autorizado para acesso`
-                : data.reason === 'country_not_allowlisted'
+                : data.reason === 'country_not_allowlisted' || data.reason === 'country_blocked'
                   ? `Acesso não permitido do país: ${data.country ?? ''}`
                   : 'Acesso negado pela política de segurança',
         };
@@ -106,15 +76,17 @@ export function useAuthValidation() {
   }, []);
 
   const checkBlockedIp = useCallback(async (): Promise<boolean> => {
-    if (!geoData.ip) return false;
+    const ip = ipServidor.current;
+    if (!ip) return false;
 
     try {
-      const { data: blockedIp } = await supabase
+      const { data: blockedIp, error: erroBlockedIp } = await supabase
         .from('blocked_ips')
         .select('id')
-        .eq('ip_address', geoData.ip)
+        .eq('ip_address', ip)
         .is('unblocked_at', null)
         .maybeSingle();
+      if (erroBlockedIp) throw erroBlockedIp;
 
       if (blockedIp) {
         setIpBlocked(true);
@@ -125,24 +97,62 @@ export function useAuthValidation() {
       logger.error('Erro ao verificar IP bloqueado:', error);
       return false;
     }
-  }, [geoData.ip]);
+  }, []);
 
+  /**
+   * Registra a tentativa de login. O insert direto em `login_attempts` era
+   * recusado por RLS antes do login (`permission denied`): as policies só
+   * liberam INSERT para admin/manager, então nada era gravado e o bloqueio por
+   * tentativas nunca disparava. As rotinas abaixo rodam no banco, sem expor o
+   * contador: expor `record_failed_login` a `anon` faria qualquer terceiro
+   * trancar a conta de um funcionário só chutando o e-mail dele.
+   */
   const logLoginAttempt = useCallback(
     async (email: string, success: boolean, blockedReason?: string) => {
-      try {
-        // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-        await supabase.from('login_attempts').insert({
-          email: email,
-          ip_address: geoData.ip,
-          user_agent: navigator.userAgent,
-          success,
-          blocked_reason: blockedReason || null,
+      if (success) {
+        // Só `authenticated` executa a limpeza; se o RPC faltar (banco ainda sem
+        // a migration), o login não pode falhar por causa disso.
+        // `as unknown`: a migration da etapa R2 pode não estar aplicada no banco,
+        // então o RPC não aparece nos tipos gerados.
+        const { error: erroLimpeza } = await supabaseDyn.rpc('r2top5_limpa_tentativas', {
+          p_email: email,
         });
-      } catch (error: unknown) {
-        logger.error('Erro ao registrar tentativa de login:', error);
+        if (erroLimpeza) logger.error('Erro ao limpar tentativas de login:', erroLimpeza);
+        return;
       }
+
+      if (typeof supabase.rpc !== 'function') return;
+
+      // Idem: função fora dos tipos gerados enquanto a migration não sobe.
+      const { data, error } = await supabaseDyn.rpc<
+        Array<{ bloqueado?: boolean; motivo?: string; tentativas?: number }>
+      >('r2top5_registra_tentativa_falha', {
+        p_email: email,
+        p_ip_address: ipServidor.current ?? undefined,
+        p_user_agent: typeof navigator === 'undefined' ? undefined : navigator.userAgent,
+      });
+
+      if (error) {
+        logger.error('Erro ao registrar tentativa de login:', error);
+        return;
+      }
+
+      const registro = Array.isArray(data) ? data[0] : data;
+      if (!registro?.bloqueado) return;
+
+      logger.warn('Conta bloqueada por tentativas de login', {
+        motivo: registro.motivo ?? blockedReason,
+        tentativas: registro.tentativas,
+      });
+      toast.warning(registro.motivo ?? 'Conta temporariamente bloqueada por tentativas de login.');
     },
-    [geoData.ip]
+    []
+  );
+
+  /** IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */
+  const obterOrigemLogin = useCallback(
+    () => ({ ip: ipServidor.current, country: paisServidor.current }),
+    []
   );
 
   const resetBlocks = useCallback(() => {
@@ -158,6 +168,7 @@ export function useAuthValidation() {
     validateGeo,
     checkBlockedIp,
     logLoginAttempt,
+    obterOrigemLogin,
     resetBlocks,
   };
 }

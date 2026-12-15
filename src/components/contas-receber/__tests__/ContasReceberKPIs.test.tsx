@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { ContasReceberKPIs } from '../ContasReceberKPIs';
 
 // Mock framer-motion
@@ -187,6 +188,29 @@ describe('ContasReceberKPIs', () => {
       const { container } = render(<ContasReceberKPIs {...defaultProps} />);
       const progress = container.querySelector('[role="progressbar"]');
       expect(progress).toBeTruthy();
+    });
+  });
+
+  // ===== E-095: drill-down também pelo teclado =====
+  describe('E-095 - KPI acessível por teclado', () => {
+    it('Tab chega ao KPI e Enter/Espaço abrem o drill-down', async () => {
+      const user = userEvent.setup();
+      const onKpiClick = vi.fn();
+      render(<ContasReceberKPIs {...defaultProps} venceHoje={3} onKpiClick={onKpiClick} />);
+
+      await user.tab();
+      expect(screen.getByRole('button', { name: /Total a Receber/ })).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(onKpiClick).toHaveBeenLastCalledWith('all');
+
+      await user.tab();
+      await user.keyboard(' ');
+      expect(onKpiClick).toHaveBeenLastCalledWith('pago');
+    });
+
+    it('sem onKpiClick os cards não viram botões nem entram no Tab', () => {
+      render(<ContasReceberKPIs {...defaultProps} venceHoje={3} />);
+      expect(screen.queryByRole('button', { name: /Total a Receber/ })).not.toBeInTheDocument();
     });
   });
 });

@@ -42,7 +42,7 @@ interface BIDrillDownProps {
 export function BIDrillDown({ isOpen, onClose, title, data, type }: BIDrillDownProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[80vh] flex flex-col p-0 overflow-hidden bg-background/95 backdrop-blur-xl border-white/10">
+      <DialogContent className="max-w-4xl max-h-[80vh] flex flex-col p-0 overflow-hidden bg-background/95 backdrop-blur-xl border-line-2">
         <DialogHeader className="p-6 pb-2">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-primary/10 text-primary">
@@ -58,10 +58,10 @@ export function BIDrillDown({ isOpen, onClose, title, data, type }: BIDrillDownP
         </DialogHeader>
 
         <ScrollArea className="flex-1 px-6 pb-6">
-          <div className="rounded-2xl border border-white/10 overflow-hidden">
+          <div className="rounded-2xl border border-line-2 overflow-hidden">
             <Table>
               <TableHeader className="bg-card/5">
-                <TableRow className="border-white/10 hover:bg-transparent">
+                <TableRow className="border-line-2 hover:bg-transparent">
                   <TableHead className="font-bold uppercase text-[10px] tracking-widest">
                     Documento / Cliente
                   </TableHead>
@@ -90,7 +90,7 @@ export function BIDrillDown({ isOpen, onClose, title, data, type }: BIDrillDownP
                   data.map((item) => (
                     <TableRow
                       key={item.id}
-                      className="border-white/5 hover:bg-card/5 transition-colors"
+                      className="border-line hover:bg-card/5 transition-colors"
                     >
                       <TableCell>
                         <div className="flex flex-col">

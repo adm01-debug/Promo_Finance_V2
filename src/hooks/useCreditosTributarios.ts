@@ -3,7 +3,9 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa, idsDoEscopo } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface CreditoTributario {
   id: string;
@@ -41,9 +43,18 @@ export interface CreditoTributario {
   valor_utilizado: number;
   saldo_disponivel?: number;
 
+  /** De onde veio o valor (etapa 43). Ausente em registros manuais antigos. */
+  origem?: 'xml_destacado' | 'estimado' | 'manual' | null;
+  /**
+   * Se o crédito é apropriável (etapa 44). 2026 é ano de teste: o valor é
+   * destacado, mas o crédito é apenas informativo.
+   */
+  efeito_tributario?: boolean | null;
+  ano_fato_gerador?: number | null;
+
   observacoes?: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
   created_by?: string;
 }
 
@@ -66,8 +77,10 @@ export interface CreateCreditoInput {
   observacoes?: string;
 }
 
-export function useCreditosTributarios(empresaId?: string) {
+export function useCreditosTributarios(empresaIdParam?: string) {
   const queryClient = useQueryClient();
+  // E-051: sentinelas ('all'/'todas'/'default') e vazio não consultam.
+  const empresaId = idsDoEscopo(empresaIdParam)[0];
 
   // Buscar créditos
   const {
@@ -76,15 +89,14 @@ export function useCreditosTributarios(empresaId?: string) {
     error,
   } = useQuery({
     queryKey: ['creditos_tributarios', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('creditos_tributarios')
         .select('*')
         .order('data_origem', { ascending: false });
 
-      if (empresaId && empresaId !== 'all' && empresaId !== 'todas' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -95,22 +107,23 @@ export function useCreditosTributarios(empresaId?: string) {
   // Resumo de créditos
   const { data: resumoCreditos } = useQuery({
     queryKey: ['creditos_tributarios_resumo', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('creditos_tributarios')
-        .select('tipo_tributo, status, valor_credito, valor_utilizado, saldo_disponivel');
+        .select(
+          'tipo_tributo, status, valor_credito, valor_utilizado, saldo_disponivel, origem, efeito_tributario'
+        );
 
-      if (empresaId && empresaId !== 'all' && empresaId !== 'todas' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
 
       const resumo = {
-        cbs: { total: 0, disponivel: 0, utilizado: 0 },
-        ibs: { total: 0, disponivel: 0, utilizado: 0 },
-        is: { total: 0, disponivel: 0, utilizado: 0 },
+        cbs: { total: 0, disponivel: 0, utilizado: 0, informativo: 0 },
+        ibs: { total: 0, disponivel: 0, utilizado: 0, informativo: 0 },
+        is: { total: 0, disponivel: 0, utilizado: 0, informativo: 0 },
       };
 
       interface CreditoData {
@@ -119,15 +132,30 @@ export function useCreditosTributarios(empresaId?: string) {
         valor_credito: number | null;
         valor_utilizado: number | null;
         saldo_disponivel: number;
+        origem?: string | null;
+        efeito_tributario?: boolean | null;
       }
 
       (data || []).forEach((c: CreditoData) => {
         const key = c.tipo_tributo.toLowerCase() as 'cbs' | 'ibs' | 'is';
         resumo[key].total += Number(c.valor_credito) || 0;
         resumo[key].utilizado += Number(c.valor_utilizado) || 0;
-        if (c.status === 'disponivel') {
-          resumo[key].disponivel +=
-            Number(c.saldo_disponivel) || Number(c.valor_credito) - Number(c.valor_utilizado) || 0;
+
+        // Etapa 44/48/88: "disponível" exige `efeito_tributario=true` **e**
+        // `origem='xml_destacado'`. Antes bastava `status='disponivel'`, então
+        // um crédito de 2026 (informativo) e uma estimativa (sem destaque)
+        // entravam no saldo apropriável.
+        // O importador grava `saldo_disponivel = 0` no crédito informativo
+        // (não há saldo a gastar). Somar esse campo zerava o KPI: o valor do
+        // documento está em `valor_credito`, que é o que precisa ser exibido.
+        const saldo =
+          Number(c.saldo_disponivel) || Number(c.valor_credito) - Number(c.valor_utilizado) || 0;
+
+        if (c.efeito_tributario === true && c.origem === 'xml_destacado') {
+          resumo[key].disponivel += saldo;
+        } else if (c.status !== 'utilizado' && c.status !== 'estornado') {
+          // KPI separado: informativo 2026 + estimados. Não é saldo gastável.
+          resumo[key].informativo += saldo;
         }
       });
 
@@ -140,11 +168,19 @@ export function useCreditosTributarios(empresaId?: string) {
     mutationFn: async (input: CreateCreditoInput) => {
       const { data, error } = await supabase
         .from('creditos_tributarios')
-        // TODO(2026-08-14): campos de CreateCreditoInput fora do schema canônico não são enviados:
-        // tipo_credito, documento_tipo/numero/chave, fornecedor_id/cnpj/nome, valor_base, aliquota, observacoes
         .insert({
           empresa_id: input.empresa_id,
           tipo_tributo: input.tipo_tributo,
+          tipo_credito: input.tipo_credito,
+          documento_tipo: input.documento_tipo,
+          documento_numero: input.documento_numero,
+          documento_chave: input.documento_chave,
+          fornecedor_id: input.fornecedor_id,
+          fornecedor_cnpj: input.fornecedor_cnpj,
+          fornecedor_nome: input.fornecedor_nome,
+          valor_base: input.valor_base,
+          aliquota: input.aliquota,
+          observacoes: input.observacoes,
           valor_credito: input.valor_credito,
           data_origem: input.data_origem,
           competencia_origem: input.competencia_origem,
@@ -173,7 +209,7 @@ export function useCreditosTributarios(empresaId?: string) {
     mutationFn: async ({
       id,
       valorUtilizar,
-      apuracaoId: _apuracaoId,
+      apuracaoId,
     }: {
       id: string;
       valorUtilizar: number;
@@ -206,7 +242,8 @@ export function useCreditosTributarios(empresaId?: string) {
           valor_utilizado: novoValorUtilizado,
           saldo_disponivel: novoSaldo,
           status: novoStatus,
-          // TODO(2026-08-14): apuracao_id/competencia_utilizacao removidos — não existem em creditos_tributarios (types.ts)
+          apuracao_id: apuracaoId,
+          competencia_utilizacao: todayISOLocal().slice(0, 7) + '-01',
         })
         .eq('id', id)
         .select()
@@ -226,12 +263,12 @@ export function useCreditosTributarios(empresaId?: string) {
 
   // Estornar crédito
   const estornarCredito = useMutation({
-    mutationFn: async ({ id, motivo: _motivo }: { id: string; motivo: string }) => {
+    mutationFn: async ({ id, motivo }: { id: string; motivo: string }) => {
       const { data, error } = await supabase
         .from('creditos_tributarios')
         .update({
           status: 'estornado',
-          // TODO(2026-08-14): observacoes removido — coluna não existe em creditos_tributarios (types.ts)
+          observacoes: `Estorno: ${motivo}`,
         })
         .eq('id', id)
         .select()
@@ -284,9 +321,7 @@ export function useCreditosTributarios(empresaId?: string) {
       const creditoCBS = valorBase * aliquotaCBS;
       const creditoIBS = valorBase * aliquotaIBS;
 
-      // Shape completo do crédito gerado; campos fora do schema canônico de
-      // creditos_tributarios (tipo_credito, documento_*, valor_base, aliquota)
-      // são extras tolerados pelo PostgREST no insert em massa.
+      // Shape completo do crédito gerado (colunas de creditos_tributarios).
       interface CreditoGerado {
         empresa_id: string;
         tipo_tributo: 'CBS' | 'IBS';
@@ -379,4 +414,33 @@ export function useCreditosTributarios(empresaId?: string) {
     estornarCredito,
     gerarCreditosNFe,
   };
+}
+
+/**
+ * Etapa 89 — Busca os créditos `xml_destacado` do sistema por chave de acesso,
+ * para o diff da conciliação contra o extrato da apuração assistida.
+ */
+export function useCreditosPorChaves(chaves: string[], empresaId?: string) {
+  return useQuery({
+    queryKey: ['creditos_tributarios_por_chaves', empresaId, chaves],
+    // Sem empresa não há escopo: a RLS deixa passar as empresas do usuário e o
+    // diff compararia o extrato desta empresa com crédito de outra.
+    enabled: chaves.length > 0 && Boolean(empresaId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('creditos_tributarios')
+        .select('documento_chave, tipo_tributo, valor_credito')
+        .in('documento_chave', chaves)
+        .eq('empresa_id', empresaId as string)
+        .eq('origem', 'xml_destacado')
+        .eq('efeito_tributario', true);
+
+      if (error) throw error;
+      return (data || []) as {
+        documento_chave: string | null;
+        tipo_tributo: string;
+        valor_credito: number | null;
+      }[];
+    },
+  });
 }

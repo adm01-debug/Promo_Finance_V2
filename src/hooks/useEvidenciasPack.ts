@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 export interface EvidenciaPacote {
   id: string;
@@ -52,7 +53,7 @@ export function useEvidenciasPacotes() {
           duration: 8000,
         });
       }
-      window.open(d.signed_url, '_blank');
+      openExternal(d.signed_url);
       qc.invalidateQueries({ queryKey: ['evidencias-pacotes'] });
       qc.invalidateQueries({ queryKey: ['compliance-kpis'] });
     },
@@ -67,7 +68,7 @@ export function useEvidenciasPacotes() {
       if (error) throw error;
       return data.signedUrl;
     },
-    onSuccess: (url) => window.open(url, '_blank'),
+    onSuccess: (url) => openExternal(url),
     onError: (e: Error) => toast.error(`Falha: ${e.message}`),
   });
 

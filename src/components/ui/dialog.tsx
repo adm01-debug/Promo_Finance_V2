@@ -69,14 +69,26 @@ const DialogContent = React.forwardRef<
 ));
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
+// Header/footer fixos (E-131): o DialogContent rola inteiro (max-h-[90vh]
+// overflow-y-auto); sticky mantém título e ações visíveis em formulários longos.
+// Fundo quase opaco para o conteúdo não aparecer por baixo ao rolar.
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...props} />
+  <div
+    className={cn(
+      'sticky top-0 z-10 flex flex-col space-y-1.5 bg-background/95 text-center backdrop-blur-xl sm:text-left',
+      className
+    )}
+    {...props}
+  />
 );
 DialogHeader.displayName = 'DialogHeader';
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)}
+    className={cn(
+      'sticky bottom-0 z-10 flex flex-col-reverse bg-background/95 backdrop-blur-xl sm:flex-row sm:justify-end sm:space-x-2',
+      className
+    )}
     {...props}
   />
 );

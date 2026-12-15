@@ -1,27 +1,11 @@
 import { useMemo, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Filter,
-  Calendar,
-  Users,
-  Building2,
-  Clock,
-  Eye,
-  PieChart as PieChartIcon,
-} from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Filter, Eye } from 'lucide-react';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useContasReceber, useEmpresas, useClientes } from '@/hooks/useFinancialData';
-import { useVendedores } from '@/hooks/useInadimplenciaSegmentada';
+import { useVendedoresAtivos } from '@/hooks/useVendedores';
 import {
   format,
   subDays,
@@ -42,33 +26,9 @@ import { ReceberChartsSection } from '@/components/dashboard-receber/ReceberChar
 import { useManagedFilters } from '@/hooks/useManagedFilters';
 import { ClearFiltersButton } from '@/components/filters/ClearFiltersButton';
 import { useAuth } from '@/hooks/useAuth';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
-};
-
-interface ReceberFilters extends Record<string, unknown> {
-  empresaId: string;
-  vendedorId: string;
-  ramoAtividade: string;
-  statusFilter: string;
-  clienteId: string;
-  periodo: string;
-  dataInicioIso: string;
-  dataFimIso: string;
-}
-
-const RECEBER_DEFAULTS: ReceberFilters = {
-  empresaId: 'todas',
-  vendedorId: 'todos',
-  ramoAtividade: 'todos',
-  statusFilter: 'todos',
-  clienteId: 'todos',
-  periodo: '30',
-  dataInicioIso: subDays(new Date(), 30).toISOString(),
-  dataFimIso: new Date().toISOString(),
-};
+import type { ReceberFilters } from './DashboardReceber.types';
+import { RECEBER_DEFAULTS, containerVariants } from './DashboardReceber.helpers';
+import { DashboardReceberConteudo } from './DashboardReceberConteudo';
 
 export default function DashboardReceber() {
   const filtersController = useManagedFilters<ReceberFilters>({
@@ -112,10 +72,11 @@ export default function DashboardReceber() {
   const setStatusFilter = (v: string) => filtersController.setField('statusFilter', v);
   const setClienteId = (v: string) => filtersController.setField('clienteId', v);
 
-  const { data: contasReceber = [] } = useContasReceber();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: empresas = [] } = useEmpresas();
   const { data: clientes = [] } = useClientes();
-  const { data: vendedores = [] } = useVendedores();
+  const { data: vendedores = [] } = useVendedoresAtivos();
 
   const ramosAtividade = useMemo(() => {
     return ([...new Set(clientes.map((c) => c.ramo_atividade).filter(Boolean))] as string[]).sort(
@@ -309,150 +270,81 @@ export default function DashboardReceber() {
   ].filter(Boolean).length;
 
   return (
-    <MainLayout>
-      <motion.div
-        className="space-y-6"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard de Recebíveis</h1>
-            <p className="text-muted-foreground">
-              Análise completa dos valores a receber com filtros avançados
-            </p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link to="/contas-receber">
-              <Eye className="h-4 w-4 mr-2" />
-              Ver Lançamentos
-            </Link>
-          </Button>
+    <motion.div
+      className="space-y-6"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard de Recebíveis</h1>
+          <p className="text-muted-foreground">
+            Análise completa dos valores a receber com filtros avançados
+          </p>
         </div>
+        <Button variant="outline" asChild>
+          <Link to="/contas-receber">
+            <Eye className="h-4 w-4 mr-2" />
+            Ver Lançamentos
+          </Link>
+        </Button>
+      </div>
 
-        {/* Filters */}
-        <Card>
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Filter className="h-5 w-5" />
-                Filtros
-                {activeFiltersCount > 0 && (
-                  <Badge variant="secondary">{activeFiltersCount} ativos</Badge>
-                )}
-              </CardTitle>
-              <ClearFiltersButton
-                controller={filtersController}
-                entityLabel="dashboard de recebíveis"
-                describeFilters={(v) => [
-                  { label: 'Empresa', value: v.empresaId, isActive: v.empresaId !== 'todas' },
-                  { label: 'Vendedor', value: v.vendedorId, isActive: v.vendedorId !== 'todos' },
-                  { label: 'Ramo', value: v.ramoAtividade, isActive: v.ramoAtividade !== 'todos' },
-                  { label: 'Status', value: v.statusFilter, isActive: v.statusFilter !== 'todos' },
-                  { label: 'Cliente', value: v.clienteId, isActive: v.clienteId !== 'todos' },
-                  { label: 'Período', value: v.periodo, isActive: v.periodo !== '30' },
-                ]}
-                label="Limpar filtros"
-              />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              <Select value={periodo} onValueChange={handlePeriodoChange}>
-                <SelectTrigger>
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Período" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="7">Últimos 7 dias</SelectItem>
-                  <SelectItem value="30">Últimos 30 dias</SelectItem>
-                  <SelectItem value="90">Últimos 90 dias</SelectItem>
-                  <SelectItem value="365">Último ano</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
-                  <Building2 className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Empresa" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todas">Todas empresas</SelectItem>
-                  {empresas.map((e) => (
-                    <SelectItem key={e.id} value={e.id}>
-                      {e.nome_fantasia || e.razao_social}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={vendedorId} onValueChange={setVendedorId}>
-                <SelectTrigger>
-                  <Users className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Vendedor" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todos">Todos vendedores</SelectItem>
-                  {vendedores.map((v) => (
-                    <SelectItem key={v.id} value={v.id}>
-                      {v.nome}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={ramoAtividade} onValueChange={setRamoAtividade}>
-                <SelectTrigger>
-                  <PieChartIcon className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Ramo" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todos">Todos ramos</SelectItem>
-                  {ramosAtividade.map((r) => (
-                    <SelectItem key={r} value={r}>
-                      {r}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger>
-                  <Clock className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todos">Todos status</SelectItem>
-                  <SelectItem value="pendente">Pendente</SelectItem>
-                  <SelectItem value="vencido">Vencido</SelectItem>
-                  <SelectItem value="parcial">Parcial</SelectItem>
-                  <SelectItem value="pago">Pago</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={clienteId} onValueChange={setClienteId}>
-                <SelectTrigger>
-                  <Users className="h-4 w-4 mr-2" />
-                  <SelectValue placeholder="Cliente" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todos">Todos clientes</SelectItem>
-                  {clientes.slice(0, 50).map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.nome_fantasia || c.razao_social}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </CardContent>
-        </Card>
-
-        <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
-        <ReceberInadimplenciaBar kpis={kpis} />
-        <ReceberChartsSection
-          agingData={agingData}
-          topClientes={topClientes}
-          evolucaoMensal={evolucaoMensal}
-          contasVencidasDetalhes={contasVencidasDetalhes}
+      {/* Filters */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Filter className="h-5 w-5" />
+              Filtros
+              {activeFiltersCount > 0 && (
+                <Badge variant="secondary">{activeFiltersCount} ativos</Badge>
+              )}
+            </CardTitle>
+            <ClearFiltersButton
+              controller={filtersController}
+              entityLabel="dashboard de recebíveis"
+              describeFilters={(v) => [
+                { label: 'Empresa', value: v.empresaId, isActive: v.empresaId !== 'todas' },
+                { label: 'Vendedor', value: v.vendedorId, isActive: v.vendedorId !== 'todos' },
+                { label: 'Ramo', value: v.ramoAtividade, isActive: v.ramoAtividade !== 'todos' },
+                { label: 'Status', value: v.statusFilter, isActive: v.statusFilter !== 'todos' },
+                { label: 'Cliente', value: v.clienteId, isActive: v.clienteId !== 'todos' },
+                { label: 'Período', value: v.periodo, isActive: v.periodo !== '30' },
+              ]}
+              label="Limpar filtros"
+            />
+          </div>
+        </CardHeader>
+        <DashboardReceberConteudo
+          periodo={periodo}
+          handlePeriodoChange={handlePeriodoChange}
+          empresaId={empresaId}
+          setEmpresaId={setEmpresaId}
+          empresas={empresas}
+          vendedorId={vendedorId}
+          setVendedorId={setVendedorId}
+          vendedores={vendedores}
+          ramoAtividade={ramoAtividade}
+          setRamoAtividade={setRamoAtividade}
+          ramosAtividade={ramosAtividade}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          clienteId={clienteId}
+          setClienteId={setClienteId}
+          clientes={clientes}
         />
-      </motion.div>
-    </MainLayout>
+      </Card>
+
+      <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
+      <ReceberInadimplenciaBar kpis={kpis} />
+      <ReceberChartsSection
+        agingData={agingData}
+        topClientes={topClientes}
+        evolucaoMensal={evolucaoMensal}
+        contasVencidasDetalhes={contasVencidasDetalhes}
+      />
+    </motion.div>
   );
 }

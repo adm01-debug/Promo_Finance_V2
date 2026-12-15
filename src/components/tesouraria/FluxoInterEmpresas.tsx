@@ -15,7 +15,7 @@ export function FluxoInterEmpresas() {
 
   // Fetch transferências inter-empresas
   const { data: transferencias = [], isLoading: lt } = useQuery({
-    queryKey: ['transferencias-intercompany'],
+    queryKey: ['transferencias', 'intercompany'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('transferencias')

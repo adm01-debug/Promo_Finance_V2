@@ -1,11 +1,14 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
+import { montarScoreHistorico } from './payload.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('executar-analise-preditiva');
 
 interface ResultadoEmpresa {
@@ -27,13 +30,23 @@ interface ResultadoEmpresa {
 async function analisarEmpresa(
   supabase: SupabaseClient,
   empresaId: string,
-  LOVABLE_API_KEY: string,
+  OPENROUTER_API_KEY: string,
   requestId: string
 ): Promise<ResultadoEmpresa> {
   // Buscar dados financeiros para análise
   const hoje = new Date();
   const tresMesesAtras = new Date(hoje);
   tresMesesAtras.setMonth(tresMesesAtras.getMonth() - 3);
+
+  // transacoes_bancarias não tem empresa_id: o escopo por empresa passa por
+  // conta_bancaria_id. Com o filtro antigo a consulta falhava (42703) e o erro de
+  // `transacoes` não era checado — a análise rodava sem transação bancária.
+  const { data: contasDaEmpresa, error: erroContas } = await supabase
+    .from('contas_bancarias')
+    .select('id')
+    .eq('empresa_id', empresaId);
+  if (erroContas) throw erroContas;
+  const idsContas = (contasDaEmpresa ?? []).map((c: { id: string }) => c.id);
 
   const [contasReceber, contasPagar, clientes, transacoes, metas] = await Promise.all([
     supabase
@@ -46,7 +59,7 @@ async function analisarEmpresa(
     supabase
       .from('transacoes_bancarias')
       .select('*')
-      .eq('empresa_id', empresaId)
+      .in('conta_bancaria_id', idsContas)
       .gte('data', tresMesesAtras.toISOString().split('T')[0])
       .order('data'),
     supabase.from('metas_financeiras').select('*').eq('empresa_id', empresaId).eq('ativo', true),
@@ -54,6 +67,7 @@ async function analisarEmpresa(
 
   if (contasReceber.error) throw contasReceber.error;
   if (contasPagar.error) throw contasPagar.error;
+  if (transacoes.error) throw transacoes.error;
   if (clientes.error) throw clientes.error;
 
   log.info('[executar-analise-preditiva] Dados carregados:', {
@@ -175,33 +189,36 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
 
   log.info('[executar-analise-preditiva] Chamando IA...');
 
-  const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${LOVABLE_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: 'google/gemini-2.5-flash',
-      messages: [
-        {
-          role: 'system',
-          content: 'Você é um analista financeiro expert. Responda em JSON válido.',
-        },
-        { role: 'user', content: prompt },
-      ],
-    }),
-  });
+  const { response: aiResp, text: aiText } = await fetchComTimeout(
+    'https://openrouter.ai/api/v1/chat/completions',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'google/gemini-3-flash-preview',
+        messages: [
+          {
+            role: 'system',
+            content: 'Você é um analista financeiro expert. Responda em JSON válido.',
+          },
+          { role: 'user', content: prompt },
+        ],
+      }),
+    }
+  );
 
-  if (!response.ok) {
-    const errorText = await response.text();
+  if (!aiResp.ok) {
+    const errorText = aiText;
     log.error('[executar-analise-preditiva] Erro IA:', {
-      context: { args: [response.status, errorText] },
+      context: { args: [aiResp.status, errorText] },
     });
-    throw new Error(`AI gateway error: ${response.status}`);
+    throw new Error(`AI gateway error: ${aiResp.status}`);
   }
 
-  const data = await response.json();
+  const data = JSON.parse(aiText);
   const content = data.choices?.[0]?.message?.content;
 
   if (!content) {
@@ -252,13 +269,17 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
     });
   }
 
-  // Salvar score de saúde
-  const { error: scoreError } = await supabase.from('historico_score_saude').insert({
-    empresa_id: empresaId,
-    score: analise.score_saude_financeira || 50,
-    indicadores: analise.indicadores,
-    observacoes: analise.resumo_executivo,
-  });
+  // Salvar score de saúde. `indicadores`/`observacoes` não existem em
+  // historico_score_saude (o insert anterior devolvia PGRST204 e o histórico
+  // ficava sempre vazio); o payload monta só colunas reais.
+  const { error: scoreError } = await supabase.from('historico_score_saude').insert(
+    montarScoreHistorico({
+      empresaId,
+      score: analise.score_saude_financeira || 50,
+      indicadores: analise.indicadores,
+      resumoExecutivo: analise.resumo_executivo,
+    })
+  );
 
   if (scoreError) {
     log.error('[executar-analise-preditiva] Erro salvar score:', {
@@ -388,9 +409,9 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     log.info('[executar-analise-preditiva] Iniciando análise preditiva agendada...');
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY is not configured');
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -412,7 +433,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const falhas: { empresa_id: string; erro: string }[] = [];
     for (const empresaId of empresaIds) {
       try {
-        resultados.push(await analisarEmpresa(supabase, empresaId, LOVABLE_API_KEY, requestId));
+        resultados.push(await analisarEmpresa(supabase, empresaId, OPENROUTER_API_KEY, requestId));
       } catch (erro) {
         const msg = erro instanceof Error ? erro.message : 'Erro desconhecido';
         log.error(`[executar-analise-preditiva] Falha na empresa ${empresaId}:`, {
@@ -442,15 +463,7 @@ export const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : 'Erro desconhecido',
-      }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro desconhecido');
   }
 };
 

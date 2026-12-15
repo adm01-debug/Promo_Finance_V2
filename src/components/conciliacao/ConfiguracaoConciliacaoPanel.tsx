@@ -37,6 +37,8 @@ interface ConciliacaoConfig {
   periodo_tolerancia_dias: number;
   alertas_inadimplencia?: AlertaConfig;
   alertas_conciliacao?: AlertaConfig;
+  /** Layout de colunas do CSV, gravado na importação de extrato (item 47). */
+  mapeamento_extrato?: Record<string, string>;
 }
 
 export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) {
@@ -87,11 +89,22 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
   const updateConfig = useMutation({
     mutationFn: async () => {
       if (!selectedContaId) return;
+      // Reler antes de gravar: o formulário não edita `mapeamento_extrato`, e
+      // enviar o objeto inteiro apagaria o layout salvo na importação (item 47).
+      const { data: atual, error: erroLeitura } = await supabase
+        .from('contas_bancarias')
+        .select('configuracoes_conciliacao')
+        .eq('id', selectedContaId)
+        .maybeSingle();
+      if (erroLeitura) throw erroLeitura;
+      const preservado = (atual?.configuracoes_conciliacao ?? {}) as Record<string, unknown>;
       const { error } = await supabase
         .from('contas_bancarias')
         .update({
-          configuracoes_conciliacao:
-            config as unknown as import('@/integrations/supabase/types').Json,
+          configuracoes_conciliacao: {
+            ...preservado,
+            ...config,
+          } as unknown as import('@/integrations/supabase/types').Json,
         })
         .eq('id', selectedContaId);
       if (error) throw error;
@@ -113,9 +126,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Conta Bancária</Label>
+          <Label htmlFor="conciliacao-conta-bancaria">Conta Bancária</Label>
           <Select value={selectedContaId} onValueChange={setSelectedContaId}>
-            <SelectTrigger>
+            <SelectTrigger id="conciliacao-conta-bancaria">
               <SelectValue placeholder="Selecione uma conta" />
             </SelectTrigger>
             <SelectContent>
@@ -132,8 +145,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
           <>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Tolerância (R$)</Label>
+                <Label htmlFor="conciliacao-tolerancia-r">Tolerância (R$)</Label>
                 <Input
+                  id="conciliacao-tolerancia-r"
                   type="number"
                   step="0.01"
                   value={config.tolerancia_centavos}
@@ -146,8 +160,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                 </p>
               </div>
               <div className="space-y-2">
-                <Label>Janela de Dias</Label>
+                <Label htmlFor="conciliacao-janela-de-dias">Janela de Dias</Label>
                 <Input
+                  id="conciliacao-janela-de-dias"
                   type="number"
                   value={config.periodo_tolerancia_dias}
                   onChange={(e) =>
@@ -162,12 +177,13 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
 
             <div className="flex items-center justify-between p-3 rounded-lg border bg-muted/30">
               <div className="space-y-0.5">
-                <Label>Aceite Automático</Label>
+                <Label htmlFor="conciliacao-aceite-automatico">Aceite Automático</Label>
                 <p className="text-xs text-muted-foreground">
                   Conciliar automaticamente se dentro da tolerância.
                 </p>
               </div>
               <Switch
+                id="conciliacao-aceite-automatico"
                 checked={config.aceite_automatico}
                 onCheckedChange={(checked) => setConfig({ ...config, aceite_automatico: checked })}
               />
@@ -183,10 +199,14 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                 <Card className="bg-muted/30 border-dashed">
                   <CardContent className="p-3 space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold uppercase tracking-wider">
+                      <Label
+                        htmlFor="conciliacao-alerta-inadimplencia"
+                        className="text-xs font-bold uppercase tracking-wider"
+                      >
                         Inadimplência Crítica
                       </Label>
                       <Switch
+                        id="conciliacao-alerta-inadimplencia"
                         checked={config.alertas_inadimplencia?.active}
                         onCheckedChange={(v) =>
                           setConfig({
@@ -198,8 +218,11 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-[10px]">Threshold (%)</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-threshold">
+                          Threshold (%)
+                        </Label>
                         <Input
+                          id="conciliacao-threshold"
                           type="number"
                           className="h-8 text-xs"
                           value={config.alertas_inadimplencia?.threshold}
@@ -215,7 +238,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[10px]">Intervalo</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-intervalo">
+                          Intervalo
+                        </Label>
                         <Select
                           value={config.alertas_inadimplencia?.interval}
                           onValueChange={(v) =>
@@ -228,7 +253,7 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                             })
                           }
                         >
-                          <SelectTrigger className="h-8 text-xs">
+                          <SelectTrigger id="conciliacao-intervalo" className="h-8 text-xs">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -246,10 +271,14 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                 <Card className="bg-muted/30 border-dashed">
                   <CardContent className="p-3 space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold uppercase tracking-wider">
+                      <Label
+                        htmlFor="conciliacao-alerta-conciliacao-pendente"
+                        className="text-xs font-bold uppercase tracking-wider"
+                      >
                         Conciliação Pendente
                       </Label>
                       <Switch
+                        id="conciliacao-alerta-conciliacao-pendente"
                         checked={config.alertas_conciliacao?.active}
                         onCheckedChange={(v) =>
                           setConfig({
@@ -261,8 +290,11 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-[10px]">Acima de (qtd)</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-acima-de-qtd">
+                          Acima de (qtd)
+                        </Label>
                         <Input
+                          id="conciliacao-acima-de-qtd"
                           type="number"
                           className="h-8 text-xs"
                           value={config.alertas_conciliacao?.threshold}
@@ -278,7 +310,9 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[10px]">Canal</Label>
+                        <Label className="text-[10px]" htmlFor="conciliacao-canal">
+                          Canal
+                        </Label>
                         <Select
                           value={config.alertas_conciliacao?.channel}
                           onValueChange={(v) =>
@@ -291,7 +325,7 @@ export function ConfiguracaoConciliacaoPanel({ contaId }: { contaId?: string }) 
                             })
                           }
                         >
-                          <SelectTrigger className="h-8 text-xs">
+                          <SelectTrigger id="conciliacao-canal" className="h-8 text-xs">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>

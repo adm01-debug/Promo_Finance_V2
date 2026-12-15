@@ -1,10 +1,11 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   validatePayload,
   createErrorResponse,
   AnalyzeDocumentSchema,
   corsHeaders,
+  parseJsonBody,
 } from '../_shared/validation.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
@@ -12,6 +13,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analyze-document');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -40,20 +43,21 @@ export const handler = async (req: Request): Promise<Response> => {
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
     }
 
-    const body = await req.json();
+    const __json = await parseJsonBody(req, 'analyze-document');
+    if (!__json.success) return __json.response;
+    const body = __json.data;
     const validation = validatePayload(AnalyzeDocumentSchema, body);
 
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
 
     const { fileName, fileType, fileContent } = validation.data;
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
-    }
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    // Segredo ausente é falha do servidor (503 nomeando o segredo), não 500
+    // genérico: o operador precisa saber o que falta no ambiente.
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     // fileName vem do cliente e pode conter PII em texto livre — fora do
     // evento persistido; o tipo MIME já diz o que precisamos saber.
@@ -150,25 +154,28 @@ ${textContent}
       ];
     }
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: isImage ? 'google/gemini-2.5-flash' : 'google/gemini-2.5-flash',
-        messages,
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: isImage ? 'google/gemini-3-flash-preview' : 'google/gemini-3-flash-preview',
+          messages,
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
+    if (!aiResp.ok) {
+      const errorText = aiText;
+      log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
       throw new Error('Erro ao analisar documento');
     }
 
-    const data = await response.json();
+    const data = JSON.parse(aiText);
     const analysis =
       data.choices?.[0]?.message?.content || 'Não foi possível analisar o documento.';
 
@@ -188,12 +195,12 @@ ${textContent}
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : 'Erro desconhecido',
-        success: false,
-      }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    return problem(
+      req,
+      'INTERNAL',
+      error instanceof Error ? error.message : 'Erro desconhecido',
+      undefined,
+      { success: false }
     );
   }
 };

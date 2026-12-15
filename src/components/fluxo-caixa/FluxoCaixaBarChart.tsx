@@ -69,7 +69,7 @@ export const FluxoCaixaBarChart = memo(function FluxoCaixaBarChart({
                   fontSize={12}
                 />
                 <Tooltip
-                  formatter={(v: number) => formatCurrency(v)}
+                  formatter={(v) => formatCurrency(Number(v))}
                   contentStyle={{
                     background: 'hsl(var(--card))',
                     border: '1px solid hsl(var(--border))',

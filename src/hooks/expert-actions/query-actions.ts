@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { formatCurrency, todayISOLocal, toISOLocal } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly, todayISOLocal, toISOLocal } from '@/lib/formatters';
 import type { ActionResult } from './types';
 
 export async function consultarSaldos(): Promise<ActionResult> {
@@ -106,6 +106,9 @@ export async function consultarFornecedor(nome: string): Promise<ActionResult> {
 export async function analisarFluxo(periodo: string, empresaId?: string): Promise<ActionResult> {
   const dias = parseInt(periodo) || 30;
   const hoje = new Date();
+  // Meia-noite local, como parseDateOnly: com a hora atual, a conta que vence no
+  // primeiro dia de cada semana caía fora de todas as semanas.
+  hoje.setHours(0, 0, 0, 0);
   const fim = new Date(hoje);
   fim.setDate(fim.getDate() + dias);
 
@@ -146,7 +149,7 @@ export async function analisarFluxo(periodo: string, empresaId?: string): Promis
     const receitasSemana =
       contasReceber
         ?.filter((c) => {
-          const d = new Date(c.data_vencimento);
+          const d = parseDateOnly(c.data_vencimento);
           return d >= inicioSemana && d <= fimSemana;
         })
         .reduce((sum, c) => sum + Number(c.valor), 0) || 0;
@@ -154,7 +157,7 @@ export async function analisarFluxo(periodo: string, empresaId?: string): Promis
     const despesasSemana =
       contasPagar
         ?.filter((c) => {
-          const d = new Date(c.data_vencimento);
+          const d = parseDateOnly(c.data_vencimento);
           return d >= inicioSemana && d <= fimSemana;
         })
         .reduce((sum, c) => sum + Number(c.valor), 0) || 0;
@@ -194,21 +197,23 @@ export async function consultarVencimentos(periodo: string): Promise<ActionResul
   fim.setDate(fim.getDate() + dias);
   const fimStr = toISOLocal(fim);
 
-  const { data: pagar } = await supabase
+  const { data: pagar, error: erroPagar } = await supabase
     .from('contas_pagar')
     .select('fornecedor_nome, descricao, valor, data_vencimento')
     .eq('status', 'pendente')
     .gte('data_vencimento', hoje)
     .lte('data_vencimento', fimStr)
     .order('data_vencimento');
+  if (erroPagar) throw erroPagar;
 
-  const { data: receber } = await supabase
+  const { data: receber, error: erroReceber } = await supabase
     .from('contas_receber')
     .select('cliente_nome, descricao, valor, data_vencimento')
     .in('status', ['pendente'])
     .gte('data_vencimento', hoje)
     .lte('data_vencimento', fimStr)
     .order('data_vencimento');
+  if (erroReceber) throw erroReceber;
 
   let mensagem = `📅 **VENCIMENTOS NOS PRÓXIMOS ${dias} DIAS**\n\n`;
 

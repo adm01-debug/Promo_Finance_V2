@@ -101,7 +101,7 @@ export const ContasNaoClassificadasDialog = ({ open, onOpenChange, contas, isLoa
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl border-none bg-background/60 backdrop-blur-3xl shadow-2xl rounded-[2rem] ring-1 ring-white/10 p-0 overflow-hidden">
+      <DialogContent className="max-w-3xl border-none bg-background/60 backdrop-blur-3xl shadow-2xl rounded-[2rem] ring-1 ring-line-2 p-0 overflow-hidden">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-2xl font-bold tracking-tight flex items-center gap-3">
             <div className="p-2 rounded-xl bg-warning/10 text-warning">

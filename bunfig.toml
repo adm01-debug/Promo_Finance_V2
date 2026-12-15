@@ -1,0 +1,13 @@
+# Registry fixado no npm público.
+#
+# Por que existe: o `bun.lock` já carregou 203 URLs de
+# `europe-west1/4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache` — o cache
+# privado do ambiente da Lovable. Quem gerasse o lock de dentro de um ambiente
+# com cache próprio trazia esses endereços de volta, e aí o projeto só instala
+# lá dentro: em qualquer outra máquina o `bun install` falha no CONNECT.
+# A etapa 028 de docs/qa/04-PLANO.md limpou o lock; esta linha impede a volta.
+#
+# `bun` lê este arquivo (o `.npmrc` seria lido só pelo npm, que não é o
+# gerenciador do projeto).
+[install]
+registry = "https://registry.npmjs.org"

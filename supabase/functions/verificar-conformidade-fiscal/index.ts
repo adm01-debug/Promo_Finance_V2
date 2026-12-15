@@ -1,5 +1,5 @@
 // Edge: verificar-conformidade-fiscal — 8 checks automáticos + score 0-100
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const _ConfFiscalSchema = z.object({
   empresa_id: z.string().uuid(),
   periodo: z
@@ -42,10 +43,7 @@ Deno.serve(
       const auth = req.headers.get('Authorization');
       if (!auth) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autorizado');
       }
       const userClient = createClient(SUPABASE_URL, ANON_KEY, {
         global: { headers: { Authorization: auth } },
@@ -53,10 +51,7 @@ Deno.serve(
       const { data: userData } = await userClient.auth.getUser();
       if (!userData?.user) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autenticado');
       }
 
       const admin = createClient(SUPABASE_URL, SERVICE_KEY);
@@ -67,14 +62,11 @@ Deno.serve(
       const userRoles = (roles ?? []).map((r) => r.role);
       if (!userRoles.some((r) => ['admin', 'financeiro', 'visualizador'].includes(r))) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão');
       }
 
       const _raw = await req.json().catch(() => ({}));
-      const _v = await validateContract(_ConfFiscalSchema, _raw);
+      const _v = await validateContract(_ConfFiscalSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
       const empresa_id = body.empresa_id as string | undefined;
@@ -82,10 +74,7 @@ Deno.serve(
 
       if (!empresa_id) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'empresa_id obrigatório' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'empresa_id obrigatório');
       }
 
       // user_roles é global (não por empresa) — sem esta checagem, qualquer
@@ -101,10 +90,7 @@ Deno.serve(
         .maybeSingle();
       if (!vinculo) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
       }
 
       const [ano, mes] = periodo.split('-').map(Number);
@@ -245,6 +231,54 @@ Deno.serve(
         detalhes: `${relAtivos ?? 0} relatórios agendados ativos`,
       });
 
+      // 9. Reforma Tributária — cobertura de IBS/CBS após Fato Gerador
+      const esCrt3 = ['lucro_real', 'lucro_presumido'].includes(empresa?.regime_tributario ?? '');
+      const fg = esCrt3
+        ? '2026-08-03'
+        : empresa?.regime_tributario === 'simples_nacional'
+          ? '2026-12-01'
+          : null;
+      if (fg) {
+        const [{ count: totalAposFg }, { count: semIbscbs }] = await Promise.all([
+          admin
+            .from('notas_fiscais')
+            .select('*', { count: 'exact', head: true })
+            .eq('empresa_id', empresa_id)
+            .gte('data_emissao', fg)
+            // A obrigação é de destaque na emissão própria: nota de entrada
+            // (compra de terceiro) não tem grupo do emitente e inflava o
+            // indicador como emissão irregular.
+            .or('tipo.is.null,tipo.neq.entrada'),
+          admin
+            .from('notas_fiscais')
+            .select('*', { count: 'exact', head: true })
+            .eq('empresa_id', empresa_id)
+            .gte('data_emissao', fg)
+            .or('tipo.is.null,tipo.neq.entrada')
+            .is('v_cbs', null),
+        ]);
+        const total = totalAposFg ?? 0;
+        const sem = semIbscbs ?? 0;
+        const pct = total > 0 ? (sem / total) * 100 : 0;
+        checks.push({
+          id: 'nfe_ibscbs_cobertura',
+          titulo: 'NF-e com IBS/CBS destacado (Reforma Tributária)',
+          descricao: `NF-e emitidas após ${fg} devem conter grupo IBS/CBS`,
+          status: sem === 0 ? 'aprovado' : pct <= 10 ? 'atencao' : 'reprovado',
+          peso: 9,
+          detalhes: `${sem} de ${total} nota${total !== 1 ? 's' : ''} após ${fg} sem IBS/CBS (${pct.toFixed(0)}%)`,
+        });
+      } else {
+        checks.push({
+          id: 'nfe_ibscbs_cobertura',
+          titulo: 'NF-e com IBS/CBS destacado (Reforma Tributária)',
+          descricao: 'Regime não sujeito a IBS/CBS neste período',
+          status: 'aprovado',
+          peso: 9,
+          detalhes: 'Regime não sujeito (MEI ou regime especial)',
+        });
+      }
+
       // Calcular score ponderado
       const pesoTotal = checks.reduce((s, c) => s + c.peso, 0);
       const pesoObtido = checks.reduce((s, c) => {
@@ -313,10 +347,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

@@ -16,6 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAcoesRecomendadas, type AcaoRecomendada } from '@/hooks/useAcoesRecomendadas';
 import { formatCurrency } from '@/lib/formatters';
+import type { EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { cn } from '@/lib/utils';
 
 const URGENCIA_CONFIG: Record<
@@ -34,7 +35,8 @@ const URGENCIA_CONFIG: Record<
 };
 
 interface Props {
-  empresaId?: string;
+  /** Uma empresa ou a lista da visão "Todas" (E-051). */
+  empresaId?: EscopoEmpresas;
 }
 
 export function CentroAcoesInteligentes({ empresaId }: Props) {
@@ -58,6 +60,7 @@ export function CentroAcoesInteligentes({ empresaId }: Props) {
           </div>
         </div>
         <Button
+          aria-label="Gerar novamente"
           variant="ghost"
           size="icon"
           onClick={() => regenerar.mutate()}

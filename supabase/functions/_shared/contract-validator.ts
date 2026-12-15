@@ -1,5 +1,6 @@
 import { z } from './zod.ts';
 import { createValidationErrorResponse } from './contract-response.ts';
+import { corsHeaders, corsHeadersPara } from './cors.ts';
 
 /**
  * Standard schemas for common entities
@@ -41,11 +42,21 @@ export const CommonSchemas = {
 
 /**
  * Validates a payload against a schema and returns a consistent error response if it fails.
+ *
+ * O 422 precisa sair com CORS: sem `Access-Control-Allow-Origin` o navegador
+ * descarta a resposta e o front só vê "Failed to fetch" — o `fields[]` da
+ * validação nunca chegava à tela. Quando o `req` é passado, os headers CORS
+ * são resolvidos para aquela origem; sem ele, usa-se o conjunto da origem
+ * primária. Handlers que já reaplicam CORS por fora (`withCors`) continuam
+ * funcionando: a sobrescrita é idempotente.
  */
 export async function validateContract<T>(
   schema: z.ZodSchema<T>,
-  payload: unknown
+  payload: unknown,
+  req?: Request
 ): Promise<{ success: true; data: T } | { success: false; response: Response }> {
+  const headersCors = req ? corsHeadersPara(req) : corsHeaders;
+
   try {
     const data = await schema.parseAsync(payload);
     return { success: true, data };
@@ -53,7 +64,7 @@ export async function validateContract<T>(
     if (error instanceof z.ZodError) {
       return {
         success: false,
-        response: createValidationErrorResponse(error),
+        response: createValidationErrorResponse(error, headersCors),
       };
     }
 
@@ -61,7 +72,10 @@ export async function validateContract<T>(
       success: false,
       response: new Response(
         JSON.stringify({ error: 'Internal Validation Error', timestamp: new Date().toISOString() }),
-        { status: 500, headers: { 'Content-Type': 'application/json' } }
+        {
+          status: 500,
+          headers: { ...headersCors, 'Content-Type': 'application/json' },
+        }
       ),
     };
   }

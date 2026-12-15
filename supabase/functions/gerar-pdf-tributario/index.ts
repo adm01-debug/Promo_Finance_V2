@@ -1,15 +1,19 @@
 // Edge Function: gerar-pdf-tributario
 // Gera PDF executivo com recomendação tributária e faz upload no bucket
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { jsPDF } from 'https://esm.sh/jspdf@2.5.1';
-import autoTable from 'https://esm.sh/jspdf-autotable@3.8.2';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { jsPDF } from 'npm:jspdf@2.5.1';
+import autoTable from 'npm:jspdf-autotable@3.8.2';
 import { createLogger } from '../_shared/observability.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
+import { renderNotaCreditoApuracao } from './memoria-calculo.ts';
+
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem } from '../_shared/http-errors.ts';
 const PdfTributarioBodySchema = z.object({
   empresaId: z.string().uuid(),
   anoReferencia: z.number().int().min(2020).max(2100),
@@ -41,10 +45,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -59,14 +60,23 @@ Deno.serve(
       // Exigir `sub`: a anon key (pública) também é um JWT válido do projeto,
       // mas não carrega subject — sem esta checagem ela passaria o guard.
       if (claimsErr || !claimsData?.claims?.sub) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
+      // Step 36: rate limit 30 req/min — geração de PDF consome CPU e storage
+      const rlClient = createClient(supabaseUrl, serviceKey);
+      const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+      const rl = await checkRateLimit(rlClient, {
+        endpoint: 'gerar-pdf-tributario',
+        ip,
+        limit: 30,
+        windowSeconds: 60,
+        userAgent: req.headers.get('user-agent'),
+      });
+      if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(PdfTributarioBodySchema, rawBody);
+      const validation = await validateContract(PdfTributarioBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const body: ReqBody = validation.data;
 
@@ -88,16 +98,15 @@ Deno.serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
         }
       }
 
       // Chama decidir-regime internamente
       const decidirRes = await fetch(`${supabaseUrl}/functions/v1/decidir-regime`, {
         method: 'POST',
+        // Etapa 183: decidir-regime mudo prendia o PDF ate o limite da edge.
+        signal: AbortSignal.timeout(15_000),
         headers: {
           Authorization: authHeader,
           'Content-Type': 'application/json',
@@ -283,6 +292,87 @@ Deno.serve(
         headStyles: { fillColor: [37, 99, 235] },
       });
 
+      // PÁGINA 6 — Memória de Cálculo IBS/CBS (etapa 94)
+      const { data: apuracao } = await supabaseAdmin
+        .from('apuracoes_tributarias')
+        .select(
+          'competencia,cbs_debitos,cbs_creditos,cbs_saldo_anterior,cbs_a_pagar,' +
+            'ibs_debitos,ibs_creditos,ibs_saldo_anterior,ibs_a_pagar'
+        )
+        .eq('empresa_id', body.empresaId)
+        // `competencia` é DATE; comparar com '2026-11' nunca casa e a página
+        // inteira da memória de cálculo era omitida do PDF.
+        .eq('ano', body.anoReferencia)
+        .eq('mes', body.mesReferencia)
+        .maybeSingle();
+
+      if (apuracao) {
+        doc.addPage();
+        doc.setTextColor(0, 0, 0);
+        doc.setFontSize(16);
+        doc.text('Memória de Cálculo IBS/CBS', 15, 20);
+        doc.setFontSize(9);
+        doc.setTextColor(100, 116, 139);
+        doc.text('Valores consolidados da apuração mensal.', 15, 28);
+        // A regra do crédito apropriado e o texto da nota vivem em
+        // memoria-calculo.ts; esta página só emite a nota da empresa do relatório.
+        // A funcao devolve o Y livre: razao social longa passa de duas linhas e a
+        // base legal precisa descer em vez de ficar sob o texto.
+        const yBaseLegal = renderNotaCreditoApuracao(doc, empresaNome);
+        doc.text('Base legal: LC 214/2025 arts. 7-11; ADCT 124-133.', 15, yBaseLegal);
+        doc.setTextColor(0, 0, 0);
+
+        autoTable(doc, {
+          startY: yBaseLegal + 6,
+          head: [['Tributo', 'Débitos', 'Créditos', 'Saldo Anterior', 'A Pagar / Compensar']],
+          body: [
+            [
+              'CBS',
+              formatBRL(apuracao.cbs_debitos ?? 0),
+              formatBRL(apuracao.cbs_creditos ?? 0),
+              formatBRL(apuracao.cbs_saldo_anterior ?? 0),
+              formatBRL(apuracao.cbs_a_pagar ?? 0),
+            ],
+            [
+              'IBS',
+              formatBRL(apuracao.ibs_debitos ?? 0),
+              formatBRL(apuracao.ibs_creditos ?? 0),
+              formatBRL(apuracao.ibs_saldo_anterior ?? 0),
+              formatBRL(apuracao.ibs_a_pagar ?? 0),
+            ],
+          ],
+          styles: { fontSize: 9 },
+          headStyles: { fillColor: [37, 99, 235] },
+        });
+
+        const afterTable = (doc as any).lastAutoTable.finalY + 10;
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(
+          'Fórmula: A Pagar = Débitos - Créditos - Saldo Anterior (quando positivo).',
+          15,
+          afterTable
+        );
+        doc.text(
+          'Créditos considerados: apenas documentos com origem = xml_destacado e efeito_tributario = true.',
+          15,
+          afterTable + 6
+        );
+        // Apurações gravadas antes de 6a4604988 somavam crédito vindo de
+        // `operacoes_tributaveis` (compras e serviços tomados) sem filtrar
+        // origem/efeito: o total guardado nelas não segue a regra acima.
+        doc.text(
+          'Apurações gravadas antes de 23/11/2026 podem ter somado crédito estimado por alíquota (regra anterior de apuração).',
+          15,
+          afterTable + 12
+        );
+        doc.text(
+          `Competência: ${String(body.mesReferencia).padStart(2, '0')}/${body.anoReferencia}`,
+          15,
+          afterTable + 18
+        );
+      }
+
       // Gera PDF como Uint8Array
       const pdfBuffer = doc.output('arraybuffer');
       const pdfBytes = new Uint8Array(pdfBuffer);
@@ -340,10 +430,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

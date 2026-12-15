@@ -38,11 +38,12 @@ export function useConciliacaoRetroativa() {
 
   const reprocessar = useMutation({
     mutationFn: async (logId: string) => {
-      const { data: log } = await supabase
+      const { data: log, error: erroLog } = await supabase
         .from('logs_conciliacao_retroativa')
         .select('*')
         .eq('id', logId)
         .single();
+      if (erroLog) throw erroLog;
 
       if (!log) throw new Error('Log não encontrado');
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, EyeOff, Search, X, Check, AlertCircle, Loader2 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { pontuacaoSenha } from '@/lib/senha-regras';
 
 export interface InputProps extends React.ComponentProps<'input'> {
   variant?: 'default' | 'filled' | 'underline';
@@ -15,11 +16,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, variant = 'default', inputSize = 'md', error, success, ...props }, ref) => {
     const variants = {
       default:
-        'border border-white/20 bg-card/50 backdrop-blur-sm rounded-xl shadow-sm focus-within:bg-background focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-300 dark:bg-zinc-900/50 dark:border-white/5',
+        'border border-line-2 bg-card/50 backdrop-blur-sm rounded-xl shadow-sm focus-within:bg-background focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-300 dark:bg-zinc-900/50 dark:border-white/5',
       filled:
         'border-0 bg-muted/30 rounded-xl hover:bg-muted/50 focus-within:bg-background/80 shadow-inner transition-all',
       underline:
-        'border-0 border-b-2 border-white/10 rounded-none bg-transparent px-0 focus-within:border-primary transition-all duration-300',
+        'border-0 border-b-2 border-line-2 rounded-none bg-transparent px-0 focus-within:border-primary transition-all duration-300',
     };
 
     const sizes = {
@@ -127,15 +128,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
     const [showPassword, setShowPassword] = React.useState(false);
     const [strength, setStrength] = React.useState(0);
 
-    const calculateStrength = (password: string) => {
-      let score = 0;
-      if (password.length >= 8) score++;
-      if (/[A-Z]/.test(password)) score++;
-      if (/[a-z]/.test(password)) score++;
-      if (/[0-9]/.test(password)) score++;
-      if (/[^A-Za-z0-9]/.test(password)) score++;
-      return score;
-    };
+    const calculateStrength = pontuacaoSenha;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       if (showStrength) {

@@ -28,7 +28,7 @@ import { cn } from '@/lib/utils';
 import { useConciliacao } from '@/hooks/useConciliacao';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { haptic } from '@/lib/haptic-feedback';
-import { LancamentoSistema } from '@/lib/transaction-matcher';
+import { LancamentoSistema, TOLERANCIA_CENTAVOS } from '@/lib/transaction-matcher';
 import { logger } from '@/lib/logger';
 import { aprenderRegra } from '@/hooks/useRegrasConciliacao';
 
@@ -62,6 +62,15 @@ export function ConciliacaoManualDialog({
   const { error: showError } = useCelebrations();
 
   // Filter lancamentos by type matching transaction type
+  const lancamentoSelecionado = lancamentos.find((l) => l.id === selectedLancamento);
+  // Guarda visível antes do clique (ACH-RN-02): tolerância é TOLERANCIA_CENTAVOS,
+  // a mesma do aceite automático, não um literal.
+  const diffSelecionado =
+    transacao && lancamentoSelecionado
+      ? Math.abs(transacao.valor) - lancamentoSelecionado.valor
+      : 0;
+  const valorConfere = !lancamentoSelecionado || Math.abs(diffSelecionado) <= TOLERANCIA_CENTAVOS;
+
   const lancamentosFiltrados = useMemo(() => {
     if (!transacao) return [];
 
@@ -96,18 +105,27 @@ export function ConciliacaoManualDialog({
     const lancamento = lancamentos.find((l) => l.id === selectedLancamento);
     if (!lancamento) return;
 
+    const valorDiff = diffSelecionado;
+    const isWithinPennyTolerance = valorConfere;
+
+    // Tolerância é guarda, não seletor de ajuste (ACH-RN-02): conciliar um
+    // depósito de 300 contra um título de 1.000 quitava o título pelo nominal.
+    if (!isWithinPennyTolerance) {
+      toast.error(
+        `Valor não confere: transação ${formatCurrency(Math.abs(transacao.valor))} × título ${formatCurrency(lancamento.valor)} (diferença ${formatCurrency(valorDiff)}).`
+      );
+      return;
+    }
+
     setIsLoading(true);
     try {
       const tipo = lancamento.tipo;
-
-      const valorDiff = Math.abs(transacao.valor) - lancamento.valor;
-      const isWithinPennyTolerance = Math.abs(valorDiff) <= 0.5; // TOLERANCIA_CENTAVOS
 
       await confirmarConciliacao.mutateAsync({
         transacaoId: transacao.id,
         contaPagarId: tipo === 'pagar' ? lancamento.id : undefined,
         contaReceberId: tipo === 'receber' ? lancamento.id : undefined,
-        ajusteCentavos: isWithinPennyTolerance ? valorDiff : 0,
+        ajusteCentavos: valorDiff,
       });
 
       // O aprendizado é auxiliar: a conciliação já foi confirmada no banco e
@@ -129,7 +147,19 @@ export function ConciliacaoManualDialog({
       setSelectedLancamento(null);
       setSearch('');
     } catch (error: unknown) {
-      showError('Erro ao conciliar transação');
+      // 098: o banco recusa quando o valor da transação não fecha com o saldo
+      // em aberto do título. Sem mostrar o motivo, o usuário só via "erro".
+      const mensagem = error instanceof Error ? error.message : '';
+      if (mensagem.startsWith('conciliacao_')) {
+        const [codigo, detalhe] = mensagem.split(': ');
+        const dica =
+          codigo === 'conciliacao_titulo_sem_saldo'
+            ? 'Este título já está totalmente pago ou recebido.'
+            : detalhe || 'A transação não fecha com o saldo em aberto do título.';
+        showError(`Não foi possível conciliar. ${dica}`);
+      } else {
+        showError('Erro ao conciliar transação');
+      }
       logger.error('[ConciliacaoManualDialog] Erro ao conciliar:', error);
     } finally {
       setIsLoading(false);
@@ -309,7 +339,15 @@ export function ConciliacaoManualDialog({
               <RefreshCw className="h-4 w-4" /> Reprocessar Busca
             </Button>
           )}
-          <Button onClick={handleConfirmar} disabled={!selectedLancamento || isLoading}>
+          <Button
+            onClick={handleConfirmar}
+            disabled={!selectedLancamento || isLoading || !valorConfere}
+            title={
+              lancamentoSelecionado && !valorConfere
+                ? `Diferença de ${formatCurrency(diffSelecionado)} — confira o título certo`
+                : undefined
+            }
+          >
             {isLoading ? 'Conciliando...' : 'Confirmar Conciliação'}
           </Button>
         </DialogFooter>

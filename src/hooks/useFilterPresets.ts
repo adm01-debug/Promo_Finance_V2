@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 export interface FilterPreset {
   id: string;
@@ -31,7 +32,7 @@ export function useFilterPresets(entityType: string, empresaId?: string) {
         .order('created_at', { ascending: false });
 
       if (empresaId && empresaId !== 'todas' && empresaId !== 'all' && empresaId !== 'default') {
-        query = query.or(`empresa_id.eq.${empresaId},empresa_id.is.null`);
+        query = query.or(`empresa_id.eq.${valorPostgrest(empresaId)},empresa_id.is.null`);
       }
 
       const { data, error } = await query;
@@ -60,8 +61,10 @@ export function useFilterPresets(entityType: string, empresaId?: string) {
             user_id: user.id,
             entity_type: entityType,
             name,
-            filters: filters as Json,
-            // TODO(2026-08-14): empresa_id removido — coluna não existe em user_filter_presets (types.ts)
+            filters: (filters ?? {}) as NonNullable<Json>,
+            // 'todas'/'all'/'default' = sem empresa selecionada → preset global (null).
+            empresa_id:
+              empresaId && !['todas', 'all', 'default'].includes(empresaId) ? empresaId : null,
             is_default: !!isDefault,
           },
         ])

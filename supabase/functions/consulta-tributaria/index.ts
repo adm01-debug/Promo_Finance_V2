@@ -11,7 +11,7 @@
 // qual fallback foi aplicado (prefixo hierárquico do NCM/CNAE, categoria padrão
 // da UF, etc.). Nunca retornamos 404 silencioso: devolvemos o melhor candidato
 // disponível e sinalizamos a estratégia usada, para o motor tributário decidir.
-import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import {
@@ -25,6 +25,7 @@ import {
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('consulta-tributaria');
 
 const UFS = [
@@ -396,10 +397,7 @@ Deno.serve(
 
         const parsed = ParamsSchema.safeParse(raw);
         if (!parsed.success) {
-          return res(
-            { error: 'Parâmetros inválidos', detalhes: parsed.error.flatten().fieldErrors },
-            400
-          );
+          return problem(req, 'VALIDATION_ERROR', 'Parâmetros inválidos', parsed.error);
         }
         const p = parsed.data;
 

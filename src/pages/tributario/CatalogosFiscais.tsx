@@ -5,8 +5,7 @@
  * canônicas do motor tributário. Toda a agregação vem do módulo puro
  * `catalogos/painel`; esta página é apenas apresentação.
  */
-import { useMemo } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
+import { useMemo, useState } from 'react';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +14,9 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AlertTriangle, CheckCircle2, Database, RefreshCw } from 'lucide-react';
 import { useCatalogosFiscais } from '@/hooks/useCatalogosFiscais';
+import { BenchmarksSetoriaisTab } from '@/components/tributario/benchmarks/BenchmarksSetoriaisTab';
+import { AbasCatalogosFiscais } from '@/components/tributario/benchmarks/AbasCatalogosFiscais';
+import { BeneficiosFiscaisTab } from '@/components/tributario/beneficios/BeneficiosFiscaisTab';
 import type { SituacaoCatalogo } from '@/lib/tributario/catalogos/painel';
 import { descreverRejeicoesNcm } from '@/lib/tributario/ipi-iss/overlay-ncm';
 import { descreverRejeicoesMonofasico } from '@/lib/tributario/monofasico/overlay-monofasico';
@@ -45,6 +47,7 @@ const RESUMO_MVA_VARIANT: Record<ResumoMvaSt['situacao'], 'default' | 'destructi
 
 export default function CatalogosFiscais() {
   const { data, isLoading, error, refetch, isFetching } = useCatalogosFiscais();
+  const [aba, setAba] = useState<'coerencia' | 'benchmarks' | 'beneficios'>('coerencia');
 
   // Agregação pura da cobertura dos protocolos de ST (memoizada por resultado).
   const resumoMva = useMemo<ResumoMvaSt | null>(
@@ -53,7 +56,7 @@ export default function CatalogosFiscais() {
   );
 
   return (
-    <MainLayout>
+    <>
       <PageBackground />
       <div className="space-y-6">
         <PageHeader
@@ -73,7 +76,13 @@ export default function CatalogosFiscais() {
           }
         />
 
-        <div className="space-y-6">
+        <AbasCatalogosFiscais aba={aba} onChange={setAba} />
+
+        {aba === 'benchmarks' && <BenchmarksSetoriaisTab />}
+
+        {aba === 'beneficios' && <BeneficiosFiscaisTab />}
+
+        <div className={aba === 'coerencia' ? 'space-y-6' : 'hidden'}>
           {error && (
             <Alert variant="error">
               <AlertTriangle className="h-4 w-4" />
@@ -426,6 +435,6 @@ export default function CatalogosFiscais() {
           )}
         </div>
       </div>
-    </MainLayout>
+    </>
   );
 }

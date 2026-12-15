@@ -1,0 +1,155 @@
+/**
+ * Revisao da PR #400 (Codex P2): a alcada consultada tem que ser a da empresa
+ * do TITULO. Com o dialogo aberto num titulo da empresa A e a empresa atual
+ * trocada para B em outra aba (listener de `storage` em
+ * useGlobalFinancialFilter), a consulta passava a usar a alcada de B: com
+ * limite de 5.000 em A e 50.000 em B, um titulo de 10.000 de A seria pago sem
+ * aprovacao.
+ */
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
+import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const { mockUseConfig, mockFrom } = vi.hoisted(() => ({
+  mockUseConfig: vi.fn(),
+  mockFrom: vi.fn(),
+}));
+
+vi.mock('@/hooks/useAprovacoes', () => ({
+  useConfiguracaoAprovacao: (empresaId?: string) => mockUseConfig(empresaId),
+  useCriarSolicitacaoAprovacao: () => ({ mutateAsync: vi.fn(), isPending: false }),
+}));
+vi.mock('@/hooks/useContasBancarias', () => ({ useContasBancarias: () => ({ data: [] }) }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: mockFrom, auth: { getUser: vi.fn() } },
+}));
+vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
+
+import { RegistrarPagamentoDialog } from '../RegistrarPagamentoDialog';
+
+const wrapper = () => {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+  );
+};
+
+const conta = {
+  id: 'c1',
+  empresa_id: 'empresa-A',
+  fornecedor_nome: 'Fornecedor',
+  descricao: 'Titulo de 10.000',
+  valor: 10000,
+  valor_pago: null,
+  data_vencimento: '2026-12-01',
+  status: 'pendente',
+};
+
+describe('RegistrarPagamentoDialog — empresa da alcada', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockUseConfig.mockReturnValue({ data: null });
+    mockFrom.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+    });
+  });
+
+  it('consulta a alcada da empresa do titulo, nao a do filtro global', () => {
+    const Wrapper = wrapper();
+    render(
+      <Wrapper>
+        <RegistrarPagamentoDialog
+          conta={conta}
+          open
+          onOpenChange={() => {}}
+          empresaId="empresa-B"
+        />
+      </Wrapper>
+    );
+
+    expect(mockUseConfig).toHaveBeenCalledWith('empresa-A');
+    expect(mockUseConfig).not.toHaveBeenCalledWith('empresa-B');
+  });
+
+  it('registro legado sem empresa_id cai no filtro global', () => {
+    const Wrapper = wrapper();
+    render(
+      <Wrapper>
+        <RegistrarPagamentoDialog
+          conta={{ ...conta, empresa_id: null }}
+          open
+          onOpenChange={() => {}}
+          empresaId="empresa-B"
+        />
+      </Wrapper>
+    );
+
+    expect(mockUseConfig).toHaveBeenCalledWith('empresa-B');
+  });
+
+  describe('alcada nao lida bloqueia o pagamento', () => {
+    const abrir = () => {
+      const Wrapper = wrapper();
+      return render(
+        <Wrapper>
+          <RegistrarPagamentoDialog
+            conta={conta}
+            open
+            onOpenChange={() => {}}
+            empresaId="empresa-A"
+          />
+        </Wrapper>
+      );
+    };
+
+    it('carregando: nao oferece Confirmar nem Solicitar, e avisa que esta verificando', () => {
+      mockUseConfig.mockReturnValue({ data: undefined, isPending: true, isError: false });
+      abrir();
+
+      const btn = screen.getByRole('button', { name: /Verificando alçada/ });
+      expect(btn).toBeDisabled();
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Solicitar Aprovação/ })).not.toBeInTheDocument();
+    });
+
+    it('erro: oferece nova tentativa e refaz a consulta da alcada', async () => {
+      const refetch = vi.fn();
+      mockUseConfig.mockReturnValue({
+        data: undefined,
+        isPending: false,
+        isError: true,
+        refetch,
+      });
+      abrir();
+
+      const btn = screen.getByRole('button', { name: 'Tentar novamente' });
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      await userEvent.click(btn);
+      expect(refetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('alcada lida e titulo acima da faixa: pede aprovacao', async () => {
+      mockUseConfig.mockReturnValue({
+        data: { ativo: true, valor_minimo_aprovacao: 5000 },
+        isPending: false,
+        isError: false,
+      });
+      abrir();
+
+      expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeEnabled();
+    });
+
+    it('alcada lida e sem workflow ativo: Confirmar liberado', async () => {
+      mockUseConfig.mockReturnValue({ data: null, isPending: false, isError: false });
+      abrir();
+
+      expect(await screen.findByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
+    });
+  });
+});

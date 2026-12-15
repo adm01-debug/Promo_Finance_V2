@@ -35,7 +35,10 @@ Deno.test({
   async fn() {
     setupMockEnv();
     const originalFetch = globalThis.fetch;
-    globalThis.fetch = async () => new Response(JSON.stringify([]), { status: 200 });
+    globalThis.fetch = async (url) =>
+      String(url).includes('/rpc/rate_limit_check')
+        ? new Response(JSON.stringify({ permitido: true, contagem: 1 }), { status: 200 })
+        : new Response(JSON.stringify([]), { status: 200 });
     try {
       const response = await handler(
         new Request('http://localhost/bling-webhook', {
@@ -66,6 +69,9 @@ Deno.test({
     setupMockEnv();
     const originalFetch = globalThis.fetch;
     globalThis.fetch = async (url) => {
+      if (String(url).includes('/rpc/rate_limit_check')) {
+        return new Response(JSON.stringify({ permitido: true, contagem: 1 }), { status: 200 });
+      }
       if (String(url).includes('/rpc/webhook_claim')) {
         return new Response(
           JSON.stringify([
@@ -118,7 +124,10 @@ Deno.test({
   async fn() {
     setupMockEnv();
     const originalFetch = globalThis.fetch;
-    globalThis.fetch = async () => new Response(JSON.stringify([]), { status: 200 });
+    globalThis.fetch = async (url) =>
+      String(url).includes('/rpc/rate_limit_check')
+        ? new Response(JSON.stringify({ permitido: true, contagem: 1 }), { status: 200 })
+        : new Response(JSON.stringify([]), { status: 200 });
     try {
       const response = await handler(
         new Request('http://localhost/bling-webhook', {
@@ -146,7 +155,10 @@ Deno.test({
   async fn() {
     setupMockEnv();
     const originalFetch = globalThis.fetch;
-    globalThis.fetch = async () => new Response(JSON.stringify([]), { status: 200 });
+    globalThis.fetch = async (url) =>
+      String(url).includes('/rpc/rate_limit_check')
+        ? new Response(JSON.stringify({ permitido: true, contagem: 1 }), { status: 200 })
+        : new Response(JSON.stringify([]), { status: 200 });
     try {
       const response = await handler(
         new Request('http://localhost/bling-webhook', {
@@ -176,6 +188,8 @@ Deno.test({
   async fn() {
     setupMockEnv();
     const originalFetch = globalThis.fetch;
+    // Rate limit indisponível: o próprio RPC falha (fetch lança), e o helper
+    // em fail-closed tem de responder 503 com Retry-After.
     globalThis.fetch = async () => {
       throw new Error('indisponível');
     };
@@ -197,7 +211,8 @@ Deno.test({
       assertEquals(response.status, 503);
       assertEquals(response.headers.get('Retry-After'), '1');
       const body = await response.json();
-      assertEquals(body.error, 'rate_limit_indisponivel');
+      assertEquals(body.code, 'UPSTREAM_ERROR');
+      assertEquals(body.message, 'rate_limit_indisponivel');
     } finally {
       globalThis.fetch = originalFetch;
       restoreEnv();
@@ -214,6 +229,9 @@ Deno.test({
     const originalFetch = globalThis.fetch;
     const urls: string[] = [];
     globalThis.fetch = async (input) => {
+      if (String(input).includes('/rpc/rate_limit_check')) {
+        return new Response(JSON.stringify({ permitido: true, contagem: 1 }), { status: 200 });
+      }
       const url = String(input);
       urls.push(url);
 
@@ -232,6 +250,13 @@ Deno.test({
       }
       if (url.includes('/rpc/webhook_mark_success')) {
         return new Response(JSON.stringify(null), { status: 200 });
+      }
+      // Destino do alerta: empresa conectada ao Bling e dono admin/financeiro.
+      if (url.includes('/rest/v1/bling_tokens')) {
+        return new Response(JSON.stringify([{ empresa_id: 'empresa-1' }]), { status: 200 });
+      }
+      if (url.includes('/rest/v1/profiles')) {
+        return new Response(JSON.stringify({ id: 'financeiro-1' }), { status: 200 });
       }
       return new Response(JSON.stringify({ id: 'ok' }), { status: 201 });
     };

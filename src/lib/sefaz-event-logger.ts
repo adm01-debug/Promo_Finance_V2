@@ -31,8 +31,36 @@ export interface EventoSefaz {
   detalhes?: string;
 }
 
-// Armazena eventos em memória (em produção seria um banco de dados)
-const eventosLog: EventoSefaz[] = [];
+// Histórico em memória, espelhado no sessionStorage da aba. Sem o espelho os
+// eventos sumiam a cada reload e a conferência fiscal ficava sem rastro algum
+// do que a SEFAZ respondeu durante a sessão.
+const STORAGE_KEY = 'sefaz-event-log';
+const MAX_EVENTOS = 1000;
+
+function lerEventosPersistidos(): EventoSefaz[] {
+  if (typeof sessionStorage === 'undefined') return [];
+  try {
+    const bruto = sessionStorage.getItem(STORAGE_KEY);
+    if (!bruto) return [];
+    const lista = JSON.parse(bruto) as Array<
+      Omit<EventoSefaz, 'timestamp'> & { timestamp: string }
+    >;
+    return lista.map((e) => ({ ...e, timestamp: new Date(e.timestamp) }));
+  } catch {
+    return [];
+  }
+}
+
+function persistir(): void {
+  if (typeof sessionStorage === 'undefined') return;
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(eventosLog));
+  } catch {
+    // quota cheia: o log em memória continua válido
+  }
+}
+
+const eventosLog: EventoSefaz[] = lerEventosPersistidos();
 
 // Gera ID único para evento
 function gerarEventoId(): string {
@@ -50,10 +78,11 @@ export function registrarEvento(evento: Omit<EventoSefaz, 'id' | 'timestamp'>): 
   eventosLog.unshift(novoEvento); // Adiciona no início (mais recente primeiro)
 
   // Limita a 1000 eventos em memória
-  if (eventosLog.length > 1000) {
+  while (eventosLog.length > MAX_EVENTOS) {
     eventosLog.pop();
   }
 
+  persistir();
   logger.debug('[SEFAZ Event Logger]', novoEvento);
   return novoEvento;
 }
@@ -93,6 +122,7 @@ export function limparEventosAntigos(dias: number = 30): number {
 
   if (indice !== -1) {
     eventosLog.splice(indice);
+    persistir();
   }
 
   return antes - eventosLog.length;
@@ -121,6 +151,11 @@ export function getEstatisticas() {
     erros,
     taxaSucesso: total > 0 ? ((autorizadas / total) * 100).toFixed(1) : '0',
     tempoMedioResposta: tempoMedio.toFixed(0),
+    // Quantos eventos têm tempo de resposta medido. Eventos administrativos
+    // (ativar/desativar contingência) entram no log sem `tempoResposta`, então
+    // `total > 0` não garante que exista média: sem este contador a tela
+    // exibia "0ms" de resposta da SEFAZ (achado do Devin na PR #423).
+    temposMedidos: temposResposta.length,
   };
 }
 
@@ -145,94 +180,3 @@ export const eventTypeConfig: Record<
   TIMEOUT: { label: 'Timeout', color: 'text-destructive', bgColor: 'bg-destructive/10' },
   VALIDACAO: { label: 'Validação', color: 'text-primary', bgColor: 'bg-primary/10' },
 };
-
-// Inicializa com alguns eventos de exemplo
-export function inicializarEventosDemo() {
-  const eventosDemo: Omit<EventoSefaz, 'id' | 'timestamp'>[] = [
-    {
-      tipo: 'AUTORIZACAO',
-      chaveAcesso: '35240112345678000190550010000012341234567890',
-      numeroNfe: '000001234',
-      cStat: '100',
-      xMotivo: 'Autorizado o uso da NF-e',
-      protocolo: '135240000123456',
-      ambiente: 'homologacao',
-      tempoResposta: 2340,
-      detalhes: 'NF-e autorizada com sucesso após validação completa',
-    },
-    {
-      tipo: 'ENVIO_LOTE',
-      chaveAcesso: '35240112345678000190550010000012341234567890',
-      numeroNfe: '000001234',
-      cStat: '103',
-      xMotivo: 'Lote recebido com sucesso',
-      ambiente: 'homologacao',
-      tempoResposta: 1200,
-      detalhes: 'Lote enviado para processamento',
-    },
-    {
-      tipo: 'VALIDACAO',
-      numeroNfe: '000001234',
-      cStat: '000',
-      xMotivo: 'Validação de schema XML concluída',
-      ambiente: 'homologacao',
-      tempoResposta: 150,
-      detalhes: 'Estrutura XML validada conforme schema NF-e 4.00',
-    },
-    {
-      tipo: 'AUTORIZACAO',
-      chaveAcesso: '35240112345678000190550010000012351234567891',
-      numeroNfe: '000001235',
-      cStat: '100',
-      xMotivo: 'Autorizado o uso da NF-e',
-      protocolo: '135240000123457',
-      ambiente: 'homologacao',
-      tempoResposta: 1890,
-      detalhes: 'NF-e autorizada',
-    },
-    {
-      tipo: 'CANCELAMENTO',
-      chaveAcesso: '35240112345678000190550010000012361234567892',
-      numeroNfe: '000001236',
-      cStat: '101',
-      xMotivo: 'Cancelamento de NF-e homologado',
-      protocolo: '135240000123460',
-      ambiente: 'homologacao',
-      tempoResposta: 2100,
-      detalhes: 'Cancelamento solicitado pelo emitente',
-    },
-    {
-      tipo: 'REJEICAO',
-      numeroNfe: '000001240',
-      cStat: '204',
-      xMotivo: 'Duplicidade de NF-e',
-      ambiente: 'homologacao',
-      tempoResposta: 980,
-      detalhes: 'NF-e com mesma chave já existe na base da SEFAZ',
-    },
-    {
-      tipo: 'CONSULTA',
-      chaveAcesso: '35240112345678000190550010000012341234567890',
-      numeroNfe: '000001234',
-      cStat: '100',
-      xMotivo: 'Autorizado o uso da NF-e',
-      protocolo: '135240000123456',
-      ambiente: 'homologacao',
-      tempoResposta: 450,
-      detalhes: 'Consulta de situação da NF-e',
-    },
-  ];
-
-  // Adiciona eventos com timestamps diferentes
-  eventosDemo.forEach((evento, index) => {
-    const novoEvento: EventoSefaz = {
-      ...evento,
-      id: gerarEventoId(),
-      timestamp: new Date(Date.now() - index * 3600000), // 1 hora de diferença entre cada
-    };
-    eventosLog.push(novoEvento);
-  });
-}
-
-// Inicializa eventos de demonstração
-inicializarEventosDemo();

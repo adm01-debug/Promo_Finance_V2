@@ -16,13 +16,47 @@ import {
 } from '@/components/ui/table';
 import { FileText, Search, Download } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
-import { useOperacoesTributaveis } from '@/hooks/useOperacoesTributaveis';
+import { useOperacoesTributaveis, type OperacaoTributavel } from '@/hooks/useOperacoesTributaveis';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
+import { exportToCSV, type ExportColumn } from '@/lib/export-utils';
+import { toast } from 'sonner';
 
-export function OperacoesLista() {
+const COLUNAS_EXPORT: ExportColumn<OperacaoTributavel>[] = [
+  { key: 'tipo_operacao', header: 'Tipo' },
+  { key: 'documento_numero', header: 'Documento' },
+  { key: 'nome_contraparte', header: 'Contraparte' },
+  {
+    key: 'data_operacao',
+    header: 'Data',
+    formatter: (valor) => (valor ? format(parseISO(String(valor)), 'dd/MM/yyyy') : '-'),
+  },
+  {
+    key: 'valor_operacao',
+    header: 'Valor',
+    formatter: (valor) => formatCurrency(Number(valor) || 0),
+  },
+  {
+    key: 'cbs_valor',
+    header: 'CBS',
+    formatter: (valor) => formatCurrency(Number(valor) || 0),
+  },
+  {
+    key: 'ibs_valor',
+    header: 'IBS',
+    formatter: (valor) => formatCurrency(Number(valor) || 0),
+  },
+  { key: 'status', header: 'Status' },
+];
+
+interface OperacoesListaProps {
+  empresaId?: string;
+}
+
+export function OperacoesLista({ empresaId: empresaIdProp }: OperacoesListaProps = {}) {
   const { data: empresas } = useAllEmpresas();
-  const empresaId = empresas?.[0]?.id;
+  // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
+  const empresaId = empresaIdProp || empresas?.[0]?.id;
   const { operacoes } = useOperacoesTributaveis(empresaId);
   const [busca, setBusca] = useState('');
 
@@ -32,6 +66,18 @@ export function OperacoesLista() {
         op.nome_contraparte?.toLowerCase().includes(busca.toLowerCase()) ||
         op.documento_numero?.includes(busca)
     ) || [];
+
+  const handleExportar = () => {
+    if (operacoesFiltradas.length === 0) {
+      toast.error('Nenhuma operação para exportar.');
+      return;
+    }
+    exportToCSV(
+      operacoesFiltradas,
+      COLUNAS_EXPORT,
+      `operacoes-tributaveis-${empresaId ?? 'todas'}`
+    );
+  };
 
   return (
     <Card>
@@ -51,7 +97,12 @@ export function OperacoesLista() {
                 onChange={(e) => setBusca(e.target.value)}
               />
             </div>
-            <Button variant="outline" size="icon">
+            <Button
+              aria-label="Exportar operações"
+              variant="outline"
+              size="icon"
+              onClick={handleExportar}
+            >
               <Download className="h-4 w-4" />
             </Button>
           </div>

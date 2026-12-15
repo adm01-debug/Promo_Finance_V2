@@ -9,7 +9,7 @@ const Breadcrumb = React.forwardRef<
   React.ComponentPropsWithoutRef<'nav'> & {
     separator?: React.ReactNode;
   }
->(({ ...props }, ref) => <nav ref={ref} aria-label="breadcrumb" {...props} />);
+>(({ ...props }, ref) => <nav ref={ref} aria-label="Trilha de navegação" {...props} />);
 Breadcrumb.displayName = 'Breadcrumb';
 
 const BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWithoutRef<'ol'>>(
@@ -57,7 +57,9 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWit
       ref={ref}
       role="link"
       aria-disabled="true"
-      aria-current="page"
+      // "location", não "page": a sidebar é a única fonte de aria-current="page"
+      // na tela; a folha da trilha é a localização atual dentro dela (N-064).
+      aria-current="location"
       className={cn('font-normal text-foreground', className)}
       {...props}
     />

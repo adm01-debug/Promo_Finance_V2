@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,12 +10,25 @@ import { TelemetriaFilters } from '@/components/admin/telemetry/TelemetriaFilter
 import { TelemetriaTopOffenders } from '@/components/admin/telemetry/TelemetriaTopOffenders';
 import { PerformanceMetrics } from '@/components/admin/telemetry/PerformanceMetrics';
 import { PerformanceAlertsPanel } from '@/components/admin/telemetry/PerformanceAlertsPanel';
+import { SlowQueryAlertsPanel } from '@/components/admin/telemetry/SlowQueryAlertsPanel';
+import { BaselineQueriesPanel } from '@/components/admin/telemetry/BaselineQueriesPanel';
+import { RpcMetricsPanel } from '@/components/admin/telemetry/RpcMetricsPanel';
+import { IndicesExcecoesPanel } from '@/components/admin/telemetry/IndicesExcecoesPanel';
 import { PerformanceAlertsWeeklyTrend } from '@/components/admin/telemetry/PerformanceAlertsWeeklyTrend';
 import { IntegrityAlertsPanel } from '@/components/admin/telemetry/IntegrityAlertsPanel';
 import { RetentionHistoryPanel } from '@/components/admin/telemetry/RetentionHistoryPanel';
 import { RetentionPoliciesPanel } from '@/components/admin/telemetry/RetentionPoliciesPanel';
+import { AcessosSuspeitosPanel } from '@/components/admin/telemetry/AcessosSuspeitosPanel';
+import { ValidacoesIpGeoPanel } from '@/components/admin/telemetry/ValidacoesIpGeoPanel';
+import { CatalogosTributariosHealthPanel } from '@/components/admin/telemetry/CatalogosTributariosHealthPanel';
+import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/CatalogosTributariosHistoryPanel';
+import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
+import { CronJobLogsPanel } from '@/components/admin/telemetry/CronJobLogsPanel';
+import { RuntimeErrorsPanel } from '@/components/admin/telemetry/RuntimeErrorsPanel';
+import { RegrasAlertaPanel } from '@/components/admin/telemetry/RegrasAlertaPanel';
 
 import { toast } from 'sonner';
+import { useConfirm } from '@/hooks/useConfirm';
 import { format } from 'date-fns';
 
 interface TelemetryRow {
@@ -43,6 +55,7 @@ export default function AdminTelemetriaPage() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('24h');
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>(undefined);
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>(undefined);
+  const { confirmar, confirmDialog } = useConfirm();
 
   const getTimeThreshold = (): { from: string; to: string } => {
     const now = new Date();
@@ -265,97 +278,146 @@ export default function AdminTelemetriaPage() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-3">
-            <Activity className="h-7 w-7 text-primary" />
-            <div>
-              <h1 className="text-2xl font-bold">Telemetria de Queries</h1>
-              <p className="text-sm text-muted-foreground">
-                Monitoramento de performance do banco externo
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportCSV}
-              disabled={rows.length === 0}
-            >
-              <Download className="h-3.5 w-3.5 mr-1.5" />
-              CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportPDF}
-              disabled={rows.length === 0}
-            >
-              <FileText className="h-3.5 w-3.5 mr-1.5" />
-              PDF
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleCleanup}>
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              Limpar +7d
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
-              <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
-              Atualizar
-            </Button>
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between flex-wrap gap-4">
+        <div className="flex items-center gap-3">
+          <Activity className="h-7 w-7 text-primary" />
+          <div>
+            <h1 className="text-2xl font-bold">Telemetria de Queries</h1>
+            <p className="text-sm text-muted-foreground">
+              Monitoramento de performance do banco externo
+            </p>
           </div>
         </div>
-
-        {/* Stats Cards */}
-        <TelemetriaStatsCards
-          verySlow={verySlow}
-          slow={slow}
-          errors={errors}
-          avgDuration={avgDuration}
-          formatDuration={formatDuration}
-        />
-
-        {/* Performance Metrics */}
-        <PerformanceMetrics />
-
-        {/* Alertas de Regressão */}
-        <PerformanceAlertsPanel />
-
-        {/* Invariantes de Integridade de Dados */}
-        <IntegrityAlertsPanel />
-
-        {/* Governança de retenção: políticas vigentes por tabela */}
-        <RetentionPoliciesPanel />
-
-        {/* Histórico da retenção diária */}
-        <RetentionHistoryPanel />
-
-        {/* Tendência Semanal */}
-        <PerformanceAlertsWeeklyTrend />
-
-        {/* Top Offenders */}
-        <TelemetriaTopOffenders topOffenders={topOffenders} formatDuration={formatDuration} />
-
-        {/* Charts */}
-        <TelemetryCharts rows={rows} timeFilter={timeFilter} />
-
-        {/* Filters */}
-        <TelemetriaFilters
-          severityFilter={severityFilter}
-          timeFilter={timeFilter}
-          customDateFrom={customDateFrom}
-          customDateTo={customDateTo}
-          rowCount={rows.length}
-          onSeverityChange={setSeverityFilter}
-          onTimeChange={setTimeFilter}
-          onCustomDateFromChange={setCustomDateFrom}
-          onCustomDateToChange={setCustomDateTo}
-        />
-
-        <TelemetriaTable rows={rows} isLoading={isLoading} />
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportCSV}
+            disabled={rows.length === 0}
+          >
+            <Download className="h-3.5 w-3.5 mr-1.5" />
+            CSV
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportPDF}
+            disabled={rows.length === 0}
+          >
+            <FileText className="h-3.5 w-3.5 mr-1.5" />
+            PDF
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              confirmar(
+                {
+                  title: 'Apagar a telemetria com mais de 7 dias?',
+                  description:
+                    'Os registros antigos de consultas somem da base e dos gráficos. Esta ação não pode ser desfeita.',
+                  confirmText: 'Apagar',
+                },
+                handleCleanup
+              )
+            }
+          >
+            <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+            Limpar +7d
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
+            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
+            Atualizar
+          </Button>
+        </div>
       </div>
-    </MainLayout>
+
+      {/* Stats Cards */}
+      <TelemetriaStatsCards
+        verySlow={verySlow}
+        slow={slow}
+        errors={errors}
+        avgDuration={avgDuration}
+        formatDuration={formatDuration}
+      />
+
+      {/* Performance Metrics */}
+      <PerformanceMetrics />
+
+      {/* Alertas de Regressão */}
+      <PerformanceAlertsPanel />
+
+      {/* Consultas lentas do banco (public.slow_query_alerts) */}
+      <SlowQueryAlertsPanel />
+
+      {/* Baseline do pg_stat_statements: captura e comparação com o estado atual */}
+      <BaselineQueriesPanel />
+
+      {/* Métricas das RPCs de observabilidade (public.rpc_observability_metrics) */}
+      <RpcMetricsPanel />
+
+      {/* Índices não utilizados (gate #34) e exceções (public.indices_uso_excecoes) */}
+      <IndicesExcecoesPanel />
+
+      {/* Invariantes de Integridade de Dados */}
+      <IntegrityAlertsPanel />
+
+      {/* Auditoria de acessos entre empresas (public.get_acessos_suspeitos) */}
+      <AcessosSuspeitosPanel />
+
+      {/* Validacoes de IP/pais do login (public.auth_logs) */}
+      <ValidacoesIpGeoPanel />
+
+      {/* Saude dos catalogos tributarios (public.get_catalogos_tributarios_health) */}
+      <CatalogosTributariosHealthPanel />
+
+      {/* Historico diario da saude dos catalogos */}
+      <CatalogosTributariosHistoryPanel />
+
+      {/* Cobertura fiscal por UF e ultima carga de seeds */}
+      <CoberturaFiscalUFPanel />
+
+      {/* Governança de retenção: políticas vigentes por tabela */}
+      <RetentionPoliciesPanel />
+
+      {/* Histórico da retenção diária */}
+      <RetentionHistoryPanel />
+
+      {/* Execuções dos jobs agendados (public.cron_job_logs) */}
+      <CronJobLogsPanel />
+
+      {/* Erros de runtime agrupados por fingerprint (public.runtime_error_logs) */}
+      <RuntimeErrorsPanel />
+
+      {/* Regras de alertas por empresa e histórico de envios (public.alert_configurations / alerts_sent) */}
+      <RegrasAlertaPanel />
+
+      {/* Tendência Semanal */}
+      <PerformanceAlertsWeeklyTrend />
+
+      {/* Top Offenders */}
+      <TelemetriaTopOffenders topOffenders={topOffenders} formatDuration={formatDuration} />
+
+      {/* Charts */}
+      <TelemetryCharts rows={rows} timeFilter={timeFilter} />
+
+      {/* Filters */}
+      <TelemetriaFilters
+        severityFilter={severityFilter}
+        timeFilter={timeFilter}
+        customDateFrom={customDateFrom}
+        customDateTo={customDateTo}
+        rowCount={rows.length}
+        onSeverityChange={setSeverityFilter}
+        onTimeChange={setTimeFilter}
+        onCustomDateFromChange={setCustomDateFrom}
+        onCustomDateToChange={setCustomDateTo}
+      />
+
+      <TelemetriaTable rows={rows} isLoading={isLoading} />
+      {confirmDialog}
+    </div>
   );
 }

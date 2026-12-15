@@ -50,8 +50,8 @@ export function useRazaoDiarioData({
           conta_id: String(p.conta_id ?? ''),
           conta_codigo: String(conta.codigo ?? ''),
           conta_nome: String(conta.nome ?? conta.descricao ?? ''),
-          debito: p.tipo === 'D' ? valor : 0,
-          credito: p.tipo === 'C' ? valor : 0,
+          debito: p.tipo === 'debito' ? valor : 0,
+          credito: p.tipo === 'credito' ? valor : 0,
         });
       }
     }

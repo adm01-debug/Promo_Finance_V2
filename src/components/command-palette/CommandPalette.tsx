@@ -12,12 +12,18 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
+import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Search } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { buildManagementCommandGroups } from './commandPaletteManagement';
-import { buildNavigationCommandGroups } from './commandPaletteNavigation';
+import {
+  buildNavigationCommandGroups,
+  destinosDosComandos,
+  filtrarComandosPorPapel,
+} from './commandPaletteNavigation';
+import { useAuth } from '@/hooks/useAuth';
 import type { PaletteCommandGroup } from './commandPalette.types';
 
 export function CommandPalette() {
@@ -25,6 +31,7 @@ export function CommandPalette() {
   const [search, setSearch] = useState('');
   const navigate = useNavigate();
   const { setTheme } = useTheme();
+  const { hasRole } = useAuth();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -46,7 +53,17 @@ export function CommandPalette() {
     };
 
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+
+    // Abertura por clique (ex.: campo "Comando (Ctrl+K)..." do Header) -
+    // disparar um KeyboardEvent sintético em window não chega aqui, porque
+    // este listener está em document, não em window.
+    const onOpenEvent = () => setOpen(true);
+    window.addEventListener('open-command-palette', onOpenEvent);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('open-command-palette', onOpenEvent);
+    };
   }, []);
 
   const runCommand = useCallback((command: () => void) => {
@@ -67,13 +84,19 @@ export function CommandPalette() {
     [navigate]
   );
 
-  const commandGroups = useMemo<PaletteCommandGroup[]>(
-    () => [
-      ...buildNavigationCommandGroups(guardedNavigate),
-      ...buildManagementCommandGroups(guardedNavigate, setTheme),
-    ],
-    [guardedNavigate, setTheme]
-  );
+  // Navegação gerada do ROUTE_META + gestão escrita à mão, as duas sem
+  // destino que o ProtectedRoute negaria ao papel do usuário (N-178).
+  const commandGroups = useMemo<PaletteCommandGroup[]>(() => {
+    const gestao = filtrarComandosPorPapel(
+      buildManagementCommandGroups(guardedNavigate, setTheme),
+      hasRole
+    );
+    const navegacao = buildNavigationCommandGroups(guardedNavigate, {
+      hasRole,
+      excluir: destinosDosComandos(gestao),
+    });
+    return [...navegacao, ...gestao];
+  }, [guardedNavigate, setTheme, hasRole]);
   const filteredGroups = useMemo(() => {
     if (!search) return commandGroups;
     const searchLower = search.toLowerCase();
@@ -92,6 +115,10 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
+      <DialogTitle className="sr-only">Paleta de comandos</DialogTitle>
+      <DialogDescription className="sr-only">
+        Busque páginas, ações e registros do sistema.
+      </DialogDescription>
       <Command className="animate-[velaPop_0.28s_cubic-bezier(0.22,1,0.36,1)] rounded-lg border [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em]">
         <div
           aria-hidden

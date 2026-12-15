@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { logger } from '@/lib/logger';
 
 // Tabela real: user_onboarding_progress
 // Colunas: user_id, steps_completed (jsonb), is_completed (bool), last_step (text)
@@ -19,6 +20,17 @@ const EMPTY: OnboardingProgress = {
   last_step: null,
 };
 
+/**
+ * Passo de onde o tour (OnboardingTour) retoma: `last_step` guarda o último passo concluído
+ * (`step_N`, gravado no step:after), então retoma no seguinte. Sem registro
+ * ou com 'welcome', começa do primeiro.
+ */
+export function indiceRetomada(progress: OnboardingProgress | null, total: number): number {
+  const m = /^step_(\d+)$/.exec(progress?.last_step ?? '');
+  if (!m) return 0;
+  return Math.min(Number(m[1]) + 1, total - 1);
+}
+
 export function useOnboardingProgress() {
   const { user } = useAuth();
   const [progress, setProgress] = useState<OnboardingProgress | null>(null);
@@ -26,11 +38,12 @@ export function useOnboardingProgress() {
 
   const fetchProgress = useCallback(async () => {
     if (!user) return;
-    const { data } = await supabase
+    const { data, error: erroLeitura } = await supabase
       .from('user_onboarding_progress' as never)
       .select('user_id, steps_completed, is_completed, last_step, updated_at')
       .eq('user_id', user.id)
       .maybeSingle();
+    if (erroLeitura) logger.warn('[useOnboardingProgress.ts] leitura falhou', erroLeitura);
     if (data) {
       const row = data as unknown as OnboardingProgress;
       setProgress({

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
@@ -12,49 +12,9 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-
-interface TypographySpec {
-  name: string;
-  size: string;
-  px: string;
-  weight: string;
-  family: string;
-  lh: string;
-  usage: string;
-}
-
-interface ColorTokenSpec {
-  name: string;
-  value: string;
-  status: string;
-  hex: string;
-}
-
-interface SpacingSpec {
-  name: string;
-  value: string;
-  px: string;
-  token: string;
-}
-
-interface AuditResultsState {
-  typography: TypographySpec[];
-  colors: ColorTokenSpec[];
-  spacing: SpacingSpec[];
-  violations: number;
-  score: number;
-  scanning: boolean;
-  fontFamilies?: string[];
-}
-
-interface StatCardProps {
-  label: string;
-  value: string | number;
-  icon: React.ComponentType<{ className?: string }>;
-  color: 'primary' | 'warning';
-}
+import type { AuditResultsState } from './DesignSystemAudit.types';
+import { StatCard } from './StatCard';
 
 export const DesignSystemAudit = () => {
   const [auditResults, setAuditResults] = useState<AuditResultsState>({
@@ -255,7 +215,7 @@ export const DesignSystemAudit = () => {
 
         {/* Main Tabs */}
         <Tabs defaultValue="typography" className="w-full space-y-8">
-          <TabsList className="bg-card/5 border border-white/5 p-1 rounded-2xl w-full md:w-fit">
+          <TabsList className="bg-card/5 border border-line p-1 rounded-2xl w-full md:w-fit">
             <TabsTrigger
               value="typography"
               className="rounded-xl px-8 data-[state=active]:bg-card data-[state=active]:text-card-foreground font-bold uppercase text-[10px] tracking-widest transition-all"
@@ -291,7 +251,7 @@ export const DesignSystemAudit = () => {
                 {auditResults.typography.map((item, idx: number) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 md:grid-cols-12 items-center p-8 border-b border-white/5 last:border-0 group hover:bg-card/[0.02] transition-colors"
+                    className="grid grid-cols-1 md:grid-cols-12 items-center p-8 border-b border-line last:border-0 group hover:bg-card/[0.02] transition-colors"
                   >
                     <div className="md:col-span-3">
                       <p className="text-xs font-black text-foreground mb-1">{item.name}</p>
@@ -381,7 +341,7 @@ export const DesignSystemAudit = () => {
                     <div className="w-24 text-[10px] font-black uppercase tracking-widest text-foreground/20 group-hover:text-primary transition-colors">
                       {s.name}
                     </div>
-                    <div className="flex-1 h-12 bg-card/5 rounded-2xl relative overflow-hidden flex items-center px-4 border border-white/5">
+                    <div className="flex-1 h-12 bg-card/5 rounded-2xl relative overflow-hidden flex items-center px-4 border border-line">
                       <div
                         className="absolute left-0 top-0 bottom-0 bg-primary/20 border-r border-primary/30"
                         style={{ width: s.value }}
@@ -399,7 +359,7 @@ export const DesignSystemAudit = () => {
         </Tabs>
 
         {/* Action Footer */}
-        <footer className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+        <footer className="pt-12 border-t border-line flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-4">
             <div className="h-3 w-3 rounded-full bg-success animate-pulse" />
             <p className="text-xs font-bold text-foreground/60 tracking-tight">
@@ -432,24 +392,3 @@ export const DesignSystemAudit = () => {
     </div>
   );
 };
-
-const StatCard = ({ label, value, icon: Icon, color }: StatCardProps) => (
-  <Card className="bg-card/5 border-border rounded-3xl premium-card">
-    <CardContent className="p-6 flex items-center justify-between">
-      <div>
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/20 mb-1">
-          {label}
-        </p>
-        <p className="text-2xl font-black text-foreground">{value}</p>
-      </div>
-      <div
-        className={cn(
-          'p-3 rounded-2xl',
-          color === 'primary' ? 'bg-primary/10 text-primary' : 'bg-warning/10 text-warning'
-        )}
-      >
-        <Icon className="h-5 w-5" />
-      </div>
-    </CardContent>
-  </Card>
-);

@@ -3,6 +3,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 // --- Tipos e Cronograma (Sincronizado com lib/tributario/projecao-reforma.ts) ---
 interface AliquotaTransicao {
   ano: number;
@@ -113,7 +115,9 @@ Deno.serve(
       const authHeader = req.headers.get('Authorization');
       if (!authHeader) return new Response('Unauthorized', { status: 401, headers: corsHeaders });
 
-      const raw = await req.json();
+      const __json = await parseJsonBody(req, 'projecao-reforma');
+      if (!__json.success) return __json.response;
+      const raw = __json.data;
       const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
       const Schema = z
@@ -127,7 +131,7 @@ Deno.serve(
         })
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'projecao-reforma');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const {
         faturamentoAnual,
         percentualServicos,
@@ -155,7 +159,10 @@ Deno.serve(
         const pisCofins = faturamentoAnual * (pisCofinsAtual / 100) * (ano.pisCofinsResidual / 100);
         const icms = baseComercio * (icmsAtual / 100) * (ano.icmsResidual / 100);
         const iss = baseServicos * (issAtual / 100) * (ano.issResidual / 100);
-        const total = cbs + ibs + pisCofins + icms + iss;
+        // art. 343/348 LC 214/2025: 2026 é ano-teste — CBS/IBS são compensáveis/dispensados.
+        // A carga líquida de 2026 equivale ao regime antigo: somar CBS+IBS geraria pico artificial.
+        const total =
+          ano.ano === 2026 ? pisCofins + icms + iss : cbs + ibs + pisCofins + icms + iss;
         const carga = (total / faturamentoAnual) * 100;
 
         return {
@@ -177,6 +184,14 @@ Deno.serve(
         0
       );
 
+      // Pico tributário: exclui 2026 (ano-teste sem carga adicional real)
+      const candidatosPico = projecoes.filter((p) => p.ano !== 2026);
+      const basePico = candidatosPico.length > 0 ? candidatosPico : projecoes;
+      const picoTributario = basePico.reduce(
+        (max, p) => (p.totalTributos > max.totalTributos ? p : max),
+        basePico[0]
+      );
+
       logger.info('projecao_concluida', { duration_ms: Date.now() - t0 });
       await logger.flush();
 
@@ -185,6 +200,7 @@ Deno.serve(
           cargaAtual,
           projecoes,
           economiaAcumulada,
+          picoTributario,
           parametros: raw,
         }),
         {
@@ -197,10 +213,15 @@ Deno.serve(
         error_message: err instanceof Error ? err.message : String(err),
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno ao processar a projeção.' }), {
-        status: 500,
-        headers: corsHeaders,
-      });
+      return problem(
+        req,
+        'INTERNAL',
+        'Erro interno ao processar a projeção.',
+        undefined,
+        undefined,
+        undefined,
+        corsHeaders
+      );
     }
   })
 );

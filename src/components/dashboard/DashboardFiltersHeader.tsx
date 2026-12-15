@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/select';
 import { useAuth } from '@/hooks/useAuth';
 import { useEffect } from 'react';
-import { VisualValidator } from '@/components/ui/ux-validator';
+import { LazyVisualValidator } from '@/components/ui/visual-validator-lazy';
 
 const itemVariants = {
   hidden: { opacity: 0, y: 10 },
@@ -101,15 +101,18 @@ export function DashboardFiltersHeader({
         </Button>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-4 p-2.5 rounded-2xl glass-effect bg-card/40 dark:bg-zinc-900/40 border border-white/20 dark:border-white/5 shadow-xl backdrop-blur-xl">
+      <div className="flex flex-col sm:flex-row items-center gap-4 p-2.5 rounded-2xl glass-effect bg-card/40 dark:bg-zinc-900/40 border border-line-2 dark:border-white/5 shadow-xl backdrop-blur-xl">
         <div className="flex items-center px-2">
-          <VisualValidator />
+          <LazyVisualValidator />
         </div>
         <div className="w-px h-6 bg-border hidden sm:block" />
         <div className="flex items-center gap-2 flex-1 w-full px-2">
           <Building2 className="h-4 w-4 text-muted-foreground shrink-0" />
           <Select value={empresaFilter} onValueChange={setEmpresaFilter}>
-            <SelectTrigger className="w-full h-9 rounded-md border-transparent bg-transparent hover:bg-accent transition-all font-medium text-xs focus:ring-0">
+            <SelectTrigger
+              aria-label="Filtro de empresa do dashboard"
+              className="w-full h-9 rounded-md border-transparent bg-transparent hover:bg-accent transition-all font-medium text-xs focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
               <SelectValue placeholder="Empresa" />
             </SelectTrigger>
             <SelectContent>
@@ -128,7 +131,10 @@ export function DashboardFiltersHeader({
         <div className="flex items-center gap-2 flex-1 w-full px-2">
           <Target className="h-4 w-4 text-muted-foreground shrink-0" />
           <Select value={centroCustoFilter} onValueChange={setCentroCustoFilter}>
-            <SelectTrigger className="w-full h-9 rounded-md border-transparent bg-transparent hover:bg-muted/50 transition-all font-bold text-xs focus:ring-0">
+            <SelectTrigger
+              aria-label="Filtro de centro de custo do dashboard"
+              className="w-full h-9 rounded-md border-transparent bg-transparent hover:bg-muted/50 transition-all font-bold text-xs focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
               <SelectValue placeholder="Centro de Custos" />
             </SelectTrigger>
             <SelectContent>

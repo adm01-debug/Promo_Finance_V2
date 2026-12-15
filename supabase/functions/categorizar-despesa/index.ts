@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   CategorizarDespesaSchema,
   corsHeaders,
@@ -12,7 +12,15 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('categorizar-despesa');
+
+// E-157: lista vazia é falha de schema (422 com `fields`), não checagem manual
+// depois do parse.
+const CategorizarDespesaNaoVazia = CategorizarDespesaSchema.extend({
+  despesas: CategorizarDespesaSchema.shape.despesas.min(1, 'Nenhuma despesa fornecida'),
+});
 
 interface Despesa {
   id?: string;
@@ -58,22 +66,20 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const rawBody = await req.json();
-    const validation = validatePayload(CategorizarDespesaSchema, rawBody, 'categorizar-despesa');
+    const validation = validatePayload(
+      CategorizarDespesaNaoVazia,
+      rawBody,
+      'categorizar-despesa',
+      req
+    );
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const { despesas } = validation.data;
 
-    if (!despesas || despesas.length === 0) {
-      return new Response(JSON.stringify({ error: 'Nenhuma despesa fornecida' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY não configurada');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY não configurada');
     }
 
     // Preparar prompt para categorização
@@ -113,32 +119,35 @@ ${despesasTexto}
 
 Responda APENAS com o array JSON, sem texto adicional.`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        temperature: 0.3,
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+          temperature: 0.3,
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
+    if (!aiResp.ok) {
+      const errorText = aiText;
       log.error('Erro na API de IA:', {
         error_message: mensagemErro(errorText),
         context: contextoErro(errorText),
       });
-      throw new Error(`Erro na API de IA: ${response.status}`);
+      throw new Error(`Erro na API de IA: ${aiResp.status}`);
     }
 
-    const aiResponse = await response.json();
+    const aiResponse = JSON.parse(aiText);
     const content = aiResponse.choices?.[0]?.message?.content || '';
 
     log.info('Resposta da IA:', { context: { args: [content] } });
@@ -179,10 +188,7 @@ Responda APENAS com o array JSON, sem texto adicional.`;
       context: contextoErro(error),
     });
     const errorMessage = error instanceof Error ? error.message : 'Erro interno';
-    return new Response(JSON.stringify({ error: errorMessage }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', errorMessage);
   }
 };
 

@@ -1,0 +1,31 @@
+{
+  "descricao": "Transferência concluída: v1 sem id; v2 com id = transfer:<id>:<evento>.",
+  "headers": {
+    "asaas-access-token": "token-compat"
+  },
+  "v1": {
+    "event": "TRANSFER_DONE",
+    "transfer": {
+      "id": "tra_9",
+      "status": "DONE",
+      "transactionReceiptUrl": "https://asaas.test/r/9"
+    }
+  },
+  "v2": {
+    "event": "TRANSFER_DONE",
+    "transfer": {
+      "id": "tra_9",
+      "status": "DONE",
+      "transactionReceiptUrl": "https://asaas.test/r/9"
+    },
+    "id": "transfer:tra_9:TRANSFER_DONE"
+  },
+  "linhas": {
+    "asaas_transfers": {
+      "id": "lt-1",
+      "status": "PENDING",
+      "asaas_id": "tra_9"
+    }
+  },
+  "efeitos": ["PATCH asaas_transfers", "POST asaas_audit_trail"]
+}

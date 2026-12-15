@@ -6,6 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/formatters';
 import { CenarioTipo, CENARIOS_CONFIG } from '@/lib/cashflow-scenarios';
+import { clickable } from '@/lib/clickable';
 
 interface MetricaCenario {
   saldoFinal: number;
@@ -70,7 +71,7 @@ export function ResumosCenarios({
                 isMelhor && 'border-success/50',
                 isPior && metrica.diasCriticos > 0 && 'border-destructive/50'
               )}
-              onClick={() => onCenarioClick?.(cenario)}
+              {...clickable(onCenarioClick && (() => onCenarioClick(cenario)))}
             >
               <CardContent className="p-3 sm:p-4 lg:p-5">
                 {/* Header */}

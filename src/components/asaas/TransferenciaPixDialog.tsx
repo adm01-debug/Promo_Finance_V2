@@ -1,6 +1,6 @@
 // DIALOG: Transferência Pix ASAAS
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -40,6 +40,11 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
   const [descricao, setDescricao] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [isValidKey, setIsValidKey] = useState<boolean | null>(null);
+  // Chave de idempotência da INTENÇÃO de transferência: gerada ao confirmar e
+  // reusada em toda retentativa, porque o proxy deduplica por
+  // (idempotency_key, empresa_id) em asaas_transfers: chave nova a cada
+  // clique virava duas transferências reais (etapa 091).
+  const idempotencyKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!chavePix) {
@@ -66,6 +71,9 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
       toast.error(`A chave Pix informada não é um ${tipoChave} válido`);
       return;
     }
+    // Só gera chave nova quando não há intenção pendente: confirmar de novo a
+    // mesma transferência (o fluxo de retentativa) mantém a chave anterior.
+    if (!idempotencyKeyRef.current) idempotencyKeyRef.current = `pix_${crypto.randomUUID()}`;
     setConfirmOpen(true);
   };
 
@@ -75,10 +83,9 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
       return;
     }
     setConfirmOpen(false);
+    const idempotencyKey = idempotencyKeyRef.current ?? `pix_${crypto.randomUUID()}`;
+    idempotencyKeyRef.current = idempotencyKey;
     try {
-      // Gerar chave de idempotência (ex: timestamp + chave + valor)
-      const idempotencyKey = `pix_${Date.now()}_${chavePix}_${valor}`;
-
       await transferirPix.mutateAsync({
         valor: parseFloat(valor),
         chave_pix: chavePix,
@@ -87,6 +94,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
         empresa_id: empresaId,
         idempotency_key: idempotencyKey,
       });
+      idempotencyKeyRef.current = null;
       setValor('');
       setChavePix('');
       setDescricao('');

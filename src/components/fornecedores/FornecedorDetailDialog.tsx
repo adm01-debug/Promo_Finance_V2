@@ -1,5 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
+import { ChavePixFornecedorCard } from './ChavePixFornecedorCard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
@@ -76,7 +78,10 @@ export function FornecedorDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-4xl max-h-[90vh] overflow-hidden"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-primary" />
@@ -206,6 +211,14 @@ export function FornecedorDetailDialog({
               </ScrollArea>
             </CardContent>
           </Card>
+
+          <ChavePixFornecedorCard
+            fornecedorId={fornecedor.id}
+            fornecedorCnpj={fornecedor.cnpj_cpf}
+            fornecedorNome={fornecedor.nome_fantasia || fornecedor.razao_social}
+          />
+
+          <CustomFieldsPanel entityType="fornecedores" entityId={fornecedor.id} />
         </div>
       </DialogContent>
     </Dialog>

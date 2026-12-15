@@ -137,6 +137,7 @@ export const BitrixWebhookPanel = () => {
                   className="pr-10 font-mono text-sm"
                 />
                 <Button
+                  aria-label={showUrl ? 'Ocultar URL' : 'Mostrar URL'}
                   variant="ghost"
                   size="icon"
                   className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
@@ -145,7 +146,12 @@ export const BitrixWebhookPanel = () => {
                   {showUrl ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
               </div>
-              <Button variant="outline" size="icon" onClick={copyWebhookUrl}>
+              <Button
+                aria-label="Copiar URL do webhook"
+                variant="outline"
+                size="icon"
+                onClick={copyWebhookUrl}
+              >
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
@@ -230,7 +236,12 @@ export const BitrixWebhookPanel = () => {
                       <TableCell>
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <Button
+                              aria-label="Ver detalhes"
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                            >
                               <Eye className="h-4 w-4" />
                             </Button>
                           </DialogTrigger>

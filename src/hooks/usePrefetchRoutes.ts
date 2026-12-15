@@ -1,7 +1,6 @@
 import { useCallback, useEffect, type ComponentType } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { buscarAlertas } from '@/hooks/useAlertas';
 
 // Define a type for lazy-loaded React components
 interface LazyModule {
@@ -52,7 +51,8 @@ const routeDataPrefetchers: Record<
   string,
   Array<{ queryKey: string[]; queryFn: () => Promise<unknown> }>
 > = {
-  '/alertas': [{ queryKey: ['alertas'], queryFn: buscarAlertas }],
+  // '/alertas' saiu (E-051): a chave genérica ['alertas'] buscava sem empresa
+  // e nunca casava com a de useAlertas (['alertas', empresaId]).
 };
 
 const prefetchedRoutes = new Set<string>();

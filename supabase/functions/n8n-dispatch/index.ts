@@ -2,13 +2,15 @@
 // POST { event_type, risk_score?, payload, entity_id? }
 // Busca configs em n8n_workflow_configs (enabled + faixa de risco compatível),
 // envia webhook a cada uma com retry/backoff e loga em n8n_dispatch_logs.
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('n8n-dispatch');
 
 interface DispatchRequest {
@@ -96,17 +98,16 @@ Deno.serve(
       try {
         const expected = Deno.env.get('N8N_DISPATCH_SECRET');
         if (!expected || !segredosIguais(req.headers.get('x-n8n-secret'), expected)) {
-          return new Response(JSON.stringify({ error: 'unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'unauthorized');
         }
 
         // Depois da validação do secret — request sem o x-n8n-secret recebe 401 e não o 503 que vazaria a config do kill-switch.
         const inativa = respostaIntegracaoDesativada('n8n', corsHeaders);
         if (inativa) return inativa;
 
-        const raw = await req.json();
+        const __json = await parseJsonBody(req, 'n8n-dispatch');
+        if (!__json.success) return __json.response;
+        const raw = __json.data;
         const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
         const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
         const Schema = z
@@ -118,13 +119,10 @@ Deno.serve(
           })
           .passthrough();
         const parsed = validatePayload(Schema, raw, 'n8n-dispatch');
-        if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+        if (!parsed.success) return parsed.response;
         const body = parsed.data as DispatchRequest;
         if (!body.event_type || !body.payload) {
-          return new Response(JSON.stringify({ error: 'event_type e payload são obrigatórios' }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'VALIDATION_ERROR', 'event_type e payload são obrigatórios');
         }
         const risk =
           typeof body.risk_score === 'number' ? Math.max(0, Math.min(100, body.risk_score)) : 0;
@@ -200,10 +198,7 @@ Deno.serve(
           error_message: mensagemErro(msg),
           context: contextoErro(msg),
         });
-        return new Response(JSON.stringify({ error: 'Erro interno no dispatch.' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Erro interno no dispatch.');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

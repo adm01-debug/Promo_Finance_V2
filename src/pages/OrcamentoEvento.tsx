@@ -9,7 +9,8 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { MainLayout } from '@/components/layout/MainLayout';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
@@ -26,21 +27,41 @@ import {
 } from '@/components/orcamento/OrcamentoCardsView';
 import { OrcamentoChartsView } from '@/components/orcamento/OrcamentoChartsView';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function OrcamentoEvento() {
   const [filtroStatus, setFiltroStatus] = useState<string>('todos');
   const [ordenacao, setOrdenacao] = useState<string>('nome');
 
-  const { data: centrosComGastos, isLoading } = useQuery({
-    queryKey: ['orcamento-vs-realizado'],
+  const { currentEmpresaId } = useEmpresaScope();
+
+  // Escopo de empresa (E-052): antes lia centros e contas de todas as empresas
+  // e descartava `.error` (falha virava orçamento zerado). Agora filtra pela
+  // empresa ativa, não consulta sem empresa e propaga erro.
+  const consulta = useQuery({
+    queryKey: ['orcamento-vs-realizado', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const [centrosRes, pagarRes, receberRes] = await Promise.all([
-        supabase.from('centros_custo').select('*').eq('ativo', true).order('nome'),
-        supabase.from('contas_pagar').select('centro_custo_id, valor, valor_pago, status'),
+        supabase
+          .from('centros_custo')
+          .select('*')
+          .eq('empresa_id', empresaId)
+          .eq('ativo', true)
+          .order('nome'),
+        supabase
+          .from('contas_pagar')
+          .select('centro_custo_id, valor, valor_pago, status')
+          .eq('empresa_id', empresaId),
         supabase
           .from('contas_receber')
-          .select('centro_custo_id, valor, valor_recebido, status, metadata'),
+          .select('centro_custo_id, valor, valor_recebido, status, metadata')
+          .eq('empresa_id', empresaId),
       ]);
+      // E-118: o cliente não lança; sem isto a falha virava "nenhum centro".
+      const falha = centrosRes.error ?? pagarRes.error ?? receberRes.error;
+      if (falha) throw falha;
 
       const centros = centrosRes.data || [];
       const pagar = pagarRes.data || [];
@@ -78,6 +99,7 @@ export default function OrcamentoEvento() {
       });
     },
   });
+  const { data: centrosComGastos, isLoading } = consulta;
 
   const kpis = useMemo(() => {
     if (!centrosComGastos) return null;
@@ -128,103 +150,106 @@ export default function OrcamentoEvento() {
     }));
   }, [centrosFiltrados]);
 
+  // E-118: erro não vira "orçamento sem gastos".
+  if (consulta.isError) {
+    return (
+      <QueryErrorState queries={consulta} title="Não foi possível carregar o orçamento do evento" />
+    );
+  }
+
   if (isLoading) {
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </MainLayout>
+      <div className="flex items-center justify-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
     );
   }
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Target className="h-6 w-6 text-primary" />
-              Orçamento vs Realizado
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Acompanhe a execução orçamentária por centro de custo/evento em tempo real
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Select value={filtroStatus} onValueChange={setFiltroStatus}>
-              <SelectTrigger className="w-[150px]">
-                <Filter className="h-4 w-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="todos">Todos</SelectItem>
-                <SelectItem value="ok">No Orçamento</SelectItem>
-                <SelectItem value="atencao">Atenção</SelectItem>
-                <SelectItem value="estouro">Estourado</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={ordenacao} onValueChange={setOrdenacao}>
-              <SelectTrigger className="w-[160px]">
-                <ArrowUpDown className="h-4 w-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="nome">Por Nome</SelectItem>
-                <SelectItem value="percentual">Por % Usado</SelectItem>
-                <SelectItem value="orcamento">Por Orçamento</SelectItem>
-                <SelectItem value="gasto">Por Gasto</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+    <div className="space-y-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Target className="h-6 w-6 text-primary" />
+            Orçamento vs Realizado
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Acompanhe a execução orçamentária por centro de custo/evento em tempo real
+          </p>
         </div>
-
-        {kpis && <OrcamentoKPIs kpis={kpis} />}
-
-        {kpis && centrosComGastos && (
-          <InsightsIA
-            dados={{
-              total_centros: centrosComGastos.length,
-              orcamento_total: kpis.totalOrcamento,
-              gasto_total: kpis.totalGasto,
-              receita_total: kpis.totalReceita,
-              saldo_disponivel: kpis.disponivel,
-              centros_estourados: kpis.estourados,
-              centros_atencao: kpis.atencao,
-              detalhes: centrosComGastos.map((c) => ({
-                nome: c.nome,
-                orcamento: c.orcamento_previsto,
-                gasto: c.gasto_real_pagar,
-                receita: c.gasto_real_receber,
-                percentual: c.percentual_usado,
-                margem: c.margem,
-              })),
-            }}
-            contexto="Análise de orçamento vs realizado por centro de custo/evento. Empresa de eventos com prazos curtos."
-          />
-        )}
-
-        <Tabs defaultValue="cards" className="space-y-4">
-          <TabsList>
-            <TabsTrigger value="cards">
-              <BarChart3 className="h-4 w-4 mr-2" />
-              Cards
-            </TabsTrigger>
-            <TabsTrigger value="grafico">
-              <PieChartIcon className="h-4 w-4 mr-2" />
-              Gráficos
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="cards">
-            <OrcamentoCardsView centros={centrosFiltrados} />
-          </TabsContent>
-
-          <TabsContent value="grafico" className="space-y-4">
-            <OrcamentoChartsView chartData={chartData} />
-          </TabsContent>
-        </Tabs>
+        <div className="flex items-center gap-2">
+          <Select value={filtroStatus} onValueChange={setFiltroStatus}>
+            <SelectTrigger className="w-[150px]">
+              <Filter className="h-4 w-4 mr-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="todos">Todos</SelectItem>
+              <SelectItem value="ok">No Orçamento</SelectItem>
+              <SelectItem value="atencao">Atenção</SelectItem>
+              <SelectItem value="estouro">Estourado</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={ordenacao} onValueChange={setOrdenacao}>
+            <SelectTrigger className="w-[160px]">
+              <ArrowUpDown className="h-4 w-4 mr-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="nome">Por Nome</SelectItem>
+              <SelectItem value="percentual">Por % Usado</SelectItem>
+              <SelectItem value="orcamento">Por Orçamento</SelectItem>
+              <SelectItem value="gasto">Por Gasto</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
-    </MainLayout>
+
+      {kpis && <OrcamentoKPIs kpis={kpis} />}
+
+      {kpis && centrosComGastos && (
+        <InsightsIA
+          dados={{
+            total_centros: centrosComGastos.length,
+            orcamento_total: kpis.totalOrcamento,
+            gasto_total: kpis.totalGasto,
+            receita_total: kpis.totalReceita,
+            saldo_disponivel: kpis.disponivel,
+            centros_estourados: kpis.estourados,
+            centros_atencao: kpis.atencao,
+            detalhes: centrosComGastos.map((c) => ({
+              nome: c.nome,
+              orcamento: c.orcamento_previsto,
+              gasto: c.gasto_real_pagar,
+              receita: c.gasto_real_receber,
+              percentual: c.percentual_usado,
+              margem: c.margem,
+            })),
+          }}
+          contexto="Análise de orçamento vs realizado por centro de custo/evento. Empresa de eventos com prazos curtos."
+        />
+      )}
+
+      <Tabs defaultValue="cards" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="cards">
+            <BarChart3 className="h-4 w-4 mr-2" />
+            Cards
+          </TabsTrigger>
+          <TabsTrigger value="grafico">
+            <PieChartIcon className="h-4 w-4 mr-2" />
+            Gráficos
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="cards">
+          <OrcamentoCardsView centros={centrosFiltrados} />
+        </TabsContent>
+
+        <TabsContent value="grafico" className="space-y-4">
+          <OrcamentoChartsView chartData={chartData} />
+        </TabsContent>
+      </Tabs>
+    </div>
   );
 }

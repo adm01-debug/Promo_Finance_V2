@@ -2,10 +2,12 @@
 // Valida o token opaco de convite e efetiva o vínculo do usuário autenticado
 // com a organização. Precisa de service role porque o convidado ainda não
 // possui vínculo (e portanto não passa nas policies de RLS de leitura).
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const BodySchema = z.object({
   token: z
@@ -35,6 +37,18 @@ Deno.serve(
     if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
     const res = (payload: unknown, status = 200) => json(payload, status, cors);
 
+    // Antes de tocar no token: quem estoura o limite não consome banco nem
+    // força o Auth a validar JWT.
+    if (req.method !== 'OPTIONS') {
+      const excedido = await excedeuRateLimitAuth(
+        createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!),
+        req,
+        cors,
+        { endpoint: 'aceitar-convite', limit: 20 }
+      );
+      if (excedido) return excedido;
+    }
+
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) return res({ error: 'Unauthorized' }, 401);
@@ -53,10 +67,7 @@ Deno.serve(
 
       const parsed = BodySchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success) {
-        return res(
-          { error: 'Requisição inválida', detalhes: parsed.error.flatten().fieldErrors },
-          400
-        );
+        return problem(req, 'VALIDATION_ERROR', 'Requisição inválida', parsed.error);
       }
 
       // Cliente privilegiado: leitura do convite + escrita do vínculo.

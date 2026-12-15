@@ -150,7 +150,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                   Meta
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-xl p-6 max-w-sm">
+              <DialogContent aria-describedby={undefined} className="rounded-xl p-6 max-w-sm">
                 <DialogHeader className="mb-4">
                   <DialogTitle className="text-xl font-bold">Nova Meta</DialogTitle>
                 </DialogHeader>
@@ -273,20 +273,21 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                       </p>
                     </div>
                     <div className="space-y-2">
+                      {/* `metas_financeiras` não guarda valor realizado; sem essa
+                          fonte não há progresso real para exibir. */}
                       <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                        <m.div
-                          initial={{ width: 0 }}
-                          animate={{ width: '35%' }}
-                          className="h-full bg-primary rounded-full"
-                        />
+                        <div className="h-full w-0 bg-primary rounded-full" />
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-emerald-600">35% atingido</span>
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          Realizado não registrado
+                        </span>
                         <Button
+                          aria-label="Excluir meta"
                           variant="ghost"
                           size="icon"
                           onClick={() => deleteMeta.mutate(meta.id)}
-                          className="h-6 w-6 text-muted-foreground hover:text-rose-500 hover:bg-rose-50 rounded-md opacity-0 group-hover:opacity-100 transition-all"
+                          className="h-6 w-6 text-muted-foreground hover:text-rose-500 hover:bg-rose-50 rounded-md opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>

@@ -78,8 +78,10 @@ export function RelatoriosInadimplenciaCard({ dados }: RelatoriosInadimplenciaCa
                 tickLine={false}
               />
               <Tooltip
-                formatter={(value: number, name: string) =>
-                  name === 'Taxa de Risco (%)' ? `${value.toFixed(1)}%` : formatCurrency(value)
+                formatter={(value, name) =>
+                  name === 'Taxa de Risco (%)'
+                    ? `${Number(value).toFixed(1)}%`
+                    : formatCurrency(Number(value))
                 }
                 contentStyle={ESTILO_TOOLTIP_RELATORIOS}
               />

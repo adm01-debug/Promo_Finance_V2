@@ -5,22 +5,14 @@ import {
   Download,
   FileSpreadsheet,
   Filter,
-  Calendar,
-  TrendingUp,
-  TrendingDown,
   BarChart3,
-  PieChart as PieChartIcon,
   RefreshCw,
   Printer,
   Mail,
   ChevronDown,
-  CreditCard,
-  Users,
   ArrowUpDown,
   Clock,
   Sparkles,
-  Brain,
-  ShieldCheck,
 } from 'lucide-react';
 import { RelatoriosAgendados } from '@/components/relatorios/RelatoriosAgendados';
 import { RelatoriosResumosSemanais } from '@/components/relatorios/RelatoriosResumosSemanais';
@@ -52,25 +44,31 @@ import { RelatoriosVisaoGeral } from '@/components/relatorios/RelatoriosVisaoGer
 import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
-import { RelatoriosModelos } from '@/components/relatorios/RelatoriosModelos';
+import { RelatoriosModelos, type ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
+import { relatoriosDisponiveis } from './Relatorios.catalogo';
+import { useNavigate } from 'react-router-dom';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
+import { useUrlTab } from '@/hooks/useUrlTab';
 
-const relatoriosDisponiveis = [
-  { id: '1', nome: 'DRE - Demonstrativo de Resultados', categoria: 'Contábil', icon: FileText },
-  { id: '2', nome: 'Fluxo de Caixa Realizado', categoria: 'Financeiro', icon: TrendingUp },
-  { id: '3', nome: 'Contas a Receber por Vencimento', categoria: 'Financeiro', icon: Calendar },
-  { id: '4', nome: 'Contas a Pagar por Fornecedor', categoria: 'Financeiro', icon: Users },
-  { id: '5', nome: 'Análise de Inadimplência', categoria: 'Cobrança', icon: TrendingDown },
-  { id: '6', nome: 'Centro de Custos Detalhado', categoria: 'Gerencial', icon: PieChartIcon },
-  { id: '7', nome: 'Comparativo de Períodos', categoria: 'Gerencial', icon: BarChart3 },
-  { id: '8', nome: 'Conciliação Bancária', categoria: 'Financeiro', icon: CreditCard },
-  { id: '9', nome: 'Relatório Tributário Anual (Quantum)', categoria: 'Fiscal', icon: Sparkles },
-  { id: '10', nome: 'Auditoria de Compliance IA', categoria: 'Fiscal', icon: ShieldCheck },
-  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
-];
+// Só os modelos cuja exportação existe de fato nesta página. Os demais dizem isso
+// na interface em vez de fingir que geraram um arquivo.
+const MODELOS_EXPORTAVEIS = ['2'];
+
+// Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
+const RELATORIOS_TABS = [
+  'visao-geral',
+  'drill-down',
+  'comparativo',
+  'detalhado',
+  'modelos',
+  'agendados',
+  'resumos',
+] as const;
 
 export default function Relatorios() {
+  const [tab, setTab] = useUrlTab('visao-geral', RELATORIOS_TABS);
+  const navigate = useNavigate();
   const [periodoInicio, setPeriodoInicio] = useState(() => {
     const d = new Date();
     d.setMonth(d.getMonth() - 6);
@@ -84,30 +82,36 @@ export default function Relatorios() {
 
   const { data: empresas } = useEmpresas();
   const { data: contasBancarias } = useContasBancarias();
+  // E-051: "Todas" vira a lista explícita das empresas do seletor; sem lista,
+  // os hooks não disparam (antes a consulta saía sem filtro de empresa).
+  const escopoEmpresas = useMemo(
+    () => (empresaSelecionada === 'all' ? (empresas || []).map((e) => e.id) : empresaSelecionada),
+    [empresaSelecionada, empresas]
+  );
   const { data: comparativoPeriodos, isLoading: loadingComparativo } = useComparativoPeriodos(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
-  const { data: fluxoMensal, isLoading: loadingFluxo } = useFluxoMensal(6, empresaSelecionada);
+  const { data: fluxoMensal, isLoading: loadingFluxo } = useFluxoMensal(6, escopoEmpresas);
   const { data: despesasPorCategoria, isLoading: loadingDespesas } =
-    useDespesasPorCategoria(empresaSelecionada);
+    useDespesasPorCategoria(escopoEmpresas);
   const { data: receitasPorCliente, isLoading: loadingReceitas } = useReceitasPorCliente(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
   const { data: inadimplenciaPorMes, isLoading: loadingInadimplencia } = useInadimplenciaPorMes(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
   const {
     data: kpis,
     isLoading: loadingKpis,
     refetch: refetchKpis,
-  } = useRelatorioKPIs(periodoInicio, periodoFim, empresaSelecionada);
+  } = useRelatorioKPIs(periodoInicio, periodoFim, escopoEmpresas);
   const { data: transacoesDetalhadas, isLoading: loadingDetalhado } = useRelatorioDetalhado(
     periodoInicio,
     periodoFim,
-    empresaSelecionada
+    escopoEmpresas
   );
 
   const isLoading =
@@ -179,6 +183,24 @@ export default function Relatorios() {
   const handleRefresh = () => {
     refetchKpis();
     toast({ title: 'Atualizando dados', description: 'Os relatórios estão sendo recarregados.' });
+  };
+
+  const handleVisualizarModelo = (modelo: ModeloRelatorio) => {
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
+    if (!modelo.rota) return;
+    const [caminho, query] = modelo.rota.split('?');
+    const aba = new URLSearchParams(query).get('tab');
+    if (aba) setTab(aba as (typeof RELATORIOS_TABS)[number]);
+    navigate(caminho);
+  };
+
+  const handleGerarModelo = (modelo: { id: string }) => {
+    if (!MODELOS_EXPORTAVEIS.includes(modelo.id)) return;
+    void handleExport('pdf');
   };
 
   const totalReceitas = kpis?.totalReceitas || 0;
@@ -301,7 +323,7 @@ export default function Relatorios() {
           loadingComparativo={loadingComparativo}
         />
 
-        <Tabs defaultValue="visao-geral" className="space-y-6">
+        <Tabs value={tab} onValueChange={setTab} className="space-y-6">
           <TabsList>
             <TabsTrigger value="visao-geral" className="gap-2">
               <BarChart3 className="h-4 w-4" />
@@ -360,7 +382,12 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos modelos={relatoriosDisponiveis} />
+            <RelatoriosModelos
+              modelos={relatoriosDisponiveis}
+              onVisualizar={handleVisualizarModelo}
+              onGerar={handleGerarModelo}
+              exportaveis={MODELOS_EXPORTAVEIS}
+            />
           </TabsContent>
 
           <TabsContent value="agendados">

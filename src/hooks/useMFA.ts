@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { registrarSessaoMfa } from '@/lib/mfa-sessoes';
 
 interface MFAFactor {
   id: string;
@@ -18,6 +19,13 @@ export function useMFA() {
   const [factors, setFactors] = useState<MFAFactor[]>([]);
   const [isEnabled, setIsEnabled] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  /**
+   * E-056: antes a leitura dos fatores falhava em silêncio e `isEnabled` ficava
+   * em `false` — a tela anunciava "2FA inativo" para quem tinha 2FA ATIVO.
+   * Afirmar o estado errado de um controle de segurança é pior que admitir que
+   * não foi possível verificar.
+   */
+  const [erro, setErro] = useState<string | null>(null);
   const [enrollmentData, setEnrollmentData] = useState<{
     qrCode: string;
     secret: string;
@@ -35,14 +43,17 @@ export function useMFA() {
 
       if (error) {
         logger.error('[useMFA] Erro ao buscar fatores MFA:', error);
+        setErro('Não foi possível verificar o segundo fator desta conta.');
         return;
       }
 
       const verifiedFactors = data.totp.filter((f) => f.status === 'verified');
       setFactors(data.totp);
       setIsEnabled(verifiedFactors.length > 0);
-    } catch {
-      // Silently fail - MFA state will remain default
+      setErro(null);
+    } catch (e: unknown) {
+      logger.error('[useMFA] Falha ao buscar fatores MFA:', e);
+      setErro('Não foi possível verificar o segundo fator desta conta.');
     } finally {
       setIsLoading(false);
     }
@@ -100,6 +111,7 @@ export function useMFA() {
         throw verifyError;
       }
 
+      await registrarSessaoMfa(enrollmentData.factorId);
       toast.success('MFA ativado com sucesso!');
       setEnrollmentData(null);
       await fetchFactors();
@@ -157,6 +169,7 @@ export function useMFA() {
         throw verifyError;
       }
 
+      await registrarSessaoMfa(factorId);
       return true;
     } catch (error: unknown) {
       logger.error('[useMFA] Erro na verificação:', error);
@@ -172,6 +185,7 @@ export function useMFA() {
     factors,
     isEnabled,
     isLoading,
+    erro,
     enrollmentData,
     startEnrollment,
     verifyEnrollment,

@@ -10,7 +10,8 @@ import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 export function VendedorDashboard() {
   const { data: vendedores } = useVendedores();
-  const { data: contasReceber } = useContasReceber();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
 
   const performance = useMemo(() => {
     if (!vendedores?.length || !contasReceber?.length) return [];

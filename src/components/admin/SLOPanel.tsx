@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/table';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { todayISOLocal } from '@/lib/formatters';
 
 function exportCSV(rows: ReturnType<typeof useSLOMetrics>['data']) {
   if (!rows?.length) return;
@@ -58,7 +59,7 @@ function exportCSV(rows: ReturnType<typeof useSLOMetrics>['data']) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `slo_metrics_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `slo_metrics_${todayISOLocal()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }

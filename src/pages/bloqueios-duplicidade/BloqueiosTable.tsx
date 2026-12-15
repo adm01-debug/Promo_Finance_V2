@@ -16,6 +16,8 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import { itemVariants, type BloqueioRow } from './types';
+import { normalizarStatusBloqueio, rotuloStatusBloqueio } from '@/lib/duplicidade/bloqueios';
+import { clickable } from '@/lib/clickable';
 
 interface BloqueiosTableProps {
   bloqueios: BloqueioRow[] | undefined;
@@ -29,7 +31,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
       <Card className="border border-border bg-card/[0.01] backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent border-b border-white/5 bg-card/[0.02]">
+            <TableRow className="hover:bg-transparent border-b border-line bg-card/[0.02]">
               <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
                 Evento / Timestamp
               </TableHead>
@@ -53,7 +55,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
               </TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-white/5">
+          <TableBody className="divide-y divide-line">
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={7} className="h-64 text-center">
@@ -123,6 +125,16 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                             <span className="text-[11px] font-black text-primary">
                               {formatCurrency(b.valor_bloqueado)}
                             </span>
+                            <Badge
+                              variant="outline"
+                              className={`text-[8px] uppercase border-none ${
+                                normalizarStatusBloqueio(b.status) === 'ativo'
+                                  ? 'bg-amber-500/10 text-amber-500'
+                                  : 'bg-primary/10 text-primary'
+                              }`}
+                            >
+                              {rotuloStatusBloqueio(b.status)}
+                            </Badge>
                             {b.match_type === 'fuzzy' && (
                               <Badge className="bg-amber-500/20 text-amber-500 text-[8px] border-none uppercase">
                                 Fuzzy Match
@@ -167,15 +179,15 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                       {idempotencyKey ? (
                         <div
                           className="flex flex-col items-center gap-1 group/key cursor-help"
-                          onClick={() => {
+                          {...clickable(() => {
                             void navigator.clipboard.writeText(idempotencyKey);
                             toast.success('Chave copiada para o clipboard!');
-                          }}
+                          })}
                         >
                           <Badge className="bg-streak/20 text-streak text-[9px] border-none font-mono">
                             {idempotencyKey.substring(0, 12)}...
                           </Badge>
-                          <span className="text-[8px] text-muted-foreground uppercase opacity-0 group-hover/key:opacity-100 transition-opacity">
+                          <span className="text-[8px] text-muted-foreground uppercase opacity-0 group-hover/key:opacity-100 group-focus-within/key:opacity-100 transition-opacity">
                             Copy Key
                           </span>
                         </div>

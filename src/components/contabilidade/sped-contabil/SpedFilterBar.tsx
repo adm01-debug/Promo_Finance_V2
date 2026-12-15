@@ -32,7 +32,7 @@ export function SpedFilterBar({
 }: Props) {
   const hasFilters = !!searchAno || statusFilter !== 'all' || validacaoFilter !== 'all';
   return (
-    <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-card/5 p-4 mb-2">
+    <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-line-2 bg-card/5 p-4 mb-2">
       <div className="space-y-1.5 flex-1 min-w-[140px]">
         <Label className="text-[10px] font-black uppercase tracking-widest opacity-50 ml-1">
           Buscar Ano
@@ -43,7 +43,7 @@ export function SpedFilterBar({
             value={searchAno}
             onChange={(e) => onSearchAnoChange(e.target.value)}
             placeholder="Ex.: 2024"
-            className="h-10 pl-9 bg-black/20 border-white/5 rounded-xl text-xs"
+            className="h-10 pl-9 bg-black/20 border-line rounded-xl text-xs"
           />
         </div>
       </div>
@@ -53,7 +53,7 @@ export function SpedFilterBar({
           Status
         </Label>
         <Select value={statusFilter} onValueChange={(v) => onStatusFilterChange(v as StatusFilter)}>
-          <SelectTrigger className="h-10 bg-black/20 border-white/5 rounded-xl text-xs">
+          <SelectTrigger className="h-10 bg-black/20 border-line rounded-xl text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +73,7 @@ export function SpedFilterBar({
           value={validacaoFilter}
           onValueChange={(v) => onValidacaoFilterChange(v as ValidacaoFilter)}
         >
-          <SelectTrigger className="h-10 bg-black/20 border-white/5 rounded-xl text-xs">
+          <SelectTrigger className="h-10 bg-black/20 border-line rounded-xl text-xs">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

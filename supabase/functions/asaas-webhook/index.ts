@@ -8,81 +8,84 @@ import {
   validateVersionedContract,
 } from '../_shared/versioned-contract.ts';
 import { createLogger } from '../_shared/logger.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import {
-  processWithIdempotency,
-  RetryableError,
-  serviceClient,
-} from '../_shared/webhook-idempotency.ts';
-import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { rateLimitPorIp, webhookPipeline } from '../_shared/webhook-pipeline.ts';
+import { processWithIdempotency, RetryableError } from '../_shared/webhook-idempotency.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { confirmarComprovantePix } from '../_shared/comprovante-transferencia.ts';
 
 const logger = createLogger('asaas-webhook');
 
-export const handler = async (req: Request) => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   const startTime = Date.now();
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
+  }
+  // E-166: o Asaas só envia POST; outro método não passa pelo token nem pelo banco.
+  if (req.method !== 'POST') {
+    return problem(req, 'METHOD_NOT_ALLOWED', 'Use POST neste endpoint.');
   }
 
   const correlation_id = crypto.randomUUID();
   const ip_origem = req.headers.get('x-forwarded-for') || 'desconhecido';
 
   try {
-    const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN');
-    if (!WEBHOOK_TOKEN) {
-      logger.error('ASAAS_WEBHOOK_TOKEN não configurado — rejeitando webhook', { correlation_id });
-      return createErrorResponse('Webhook não configurado', 503, undefined, req);
-    }
-    const receivedToken = req.headers.get('asaas-access-token');
-    if (!segredosIguais(receivedToken, WEBHOOK_TOKEN)) {
-      logger.error('Token de webhook inválido', { ip_origem, correlation_id });
-      return createErrorResponse('Token inválido', 403, undefined, req);
-    }
+    let cliente: ReturnType<DepsServico['supabase']> | undefined;
+    const db = () => (cliente ??= deps.supabase());
 
-    const rawBody = await req.text();
-    let body: unknown;
-    try {
-      body = JSON.parse(rawBody);
-    } catch {
-      return createValidationErrorResponse(
-        [
-          {
-            path: '$',
-            message: 'JSON malformado',
-            code: 'invalid_json',
-          },
-        ],
-        corsHeaders
-      );
-    }
-    const validation = validateVersionedContract(req, body, {
-      v1: AsaasWebhookSchema,
-      v2: AsaasWebhookV2Schema,
-      functionName: 'asaas-webhook',
+    // E-171: auth → rate limit → parse → validate (idempotência logo abaixo).
+    const entrada = await webhookPipeline({
+      req,
+      corsHeaders,
+      auth: async () => {
+        const WEBHOOK_TOKEN = deps.env('ASAAS_WEBHOOK_TOKEN');
+        if (!WEBHOOK_TOKEN) {
+          logger.error('ASAAS_WEBHOOK_TOKEN não configurado — rejeitando webhook', {
+            correlation_id,
+          });
+          return createErrorResponse('Webhook não configurado', 503, undefined, req);
+        }
+        const receivedToken = req.headers.get('asaas-access-token');
+        if (!segredosIguais(receivedToken, WEBHOOK_TOKEN)) {
+          logger.error('Token de webhook inválido', { ip_origem, correlation_id });
+          return createErrorResponse('Token inválido', 403, undefined, req);
+        }
+        return null;
+      },
+      // Defesa em profundidade — o token continua sendo a defesa primária.
+      rateLimit: rateLimitPorIp(db, {
+        req,
+        endpoint: 'asaas-webhook',
+        corsHeaders,
+        ipPadrao: 'desconhecido',
+        aoBloquear: () => logger.warn('Rate limit atingido', { ip_origem, correlation_id }),
+      }),
+      validate: (payload) => {
+        const v = validateVersionedContract(req, payload, {
+          v1: AsaasWebhookSchema,
+          v2: AsaasWebhookV2Schema,
+          functionName: 'asaas-webhook',
+        });
+        return v.success ? { success: true, value: v } : v;
+      },
     });
-    if (!validation.success) {
-      return validation.response;
+    if (!entrada.ok) return entrada.response;
+    const body = entrada.payload;
+    const validation = entrada.validated;
+    // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
+    if (validation.unknownKeys.length > 0) {
+      logger.warn('Chaves desconhecidas no payload', {
+        correlation_id,
+        unknown_keys: validation.unknownKeys,
+      });
     }
     const { event, payment, transfer } = validation.data;
 
-    const supabase = serviceClient();
-
-    // Rate limit defensivo (defesa em profundidade — token continua sendo a defesa primária).
-    const rl = await checkRateLimit(supabase, {
-      endpoint: 'asaas-webhook',
-      ip: ip_origem.split(',')[0].trim(),
-      limit: 120,
-      windowSeconds: 60,
-      userAgent: req.headers.get('user-agent'),
-    });
-    if (!rl.allowed) {
-      logger.warn('Rate limit atingido', { ip_origem, correlation_id });
-      return rateLimitResponse(rl, corsHeaders);
-    }
+    const supabase = db();
 
     // Idempotência atômica + reprocessamento seguro
     const externalId: string | null =
@@ -99,7 +102,7 @@ export const handler = async (req: Request) => {
         if (payment) {
           const { data: localPayment, error: selErr } = await supabase
             .from('asaas_payments')
-            .select('id, status, asaas_id')
+            .select('id, status, asaas_id, conta_receber_id, valor')
             .eq('asaas_id', payment.id)
             .maybeSingle();
           if (selErr) throw new RetryableError(`select asaas_payments: ${selErr.message}`);
@@ -122,12 +125,37 @@ export const handler = async (req: Request) => {
               if (updErr) throw new RetryableError(`update asaas_payments: ${updErr.message}`);
 
               await supabase.from('asaas_audit_trail').insert({
-                payment_id: localPayment.id,
+                // A coluna é asaas_payment_id (FK -> asaas_payments.id); com
+                // `payment_id` o INSERT era recusado e nenhum evento de webhook
+                // do Asaas ficava registrado.
+                asaas_payment_id: localPayment.id,
                 action: 'WEBHOOK_PAYMENT',
                 previous_status: localPayment.status,
                 new_status: newStatus,
                 details: { event, message: `Status alterado via Webhook: ${event}` },
               });
+
+              // Baixa automática: cobrança confirmada/recebida no Asaas dá
+              // baixa na conta a receber vinculada (idempotente — só avança
+              // se ainda não estiver 'pago'/'cancelado').
+              if (
+                (newStatus === 'RECEIVED' || newStatus === 'CONFIRMED') &&
+                localPayment.conta_receber_id
+              ) {
+                const { error: baixaErr } = await supabase
+                  .from('contas_receber')
+                  .update({
+                    status: 'pago',
+                    data_recebimento: new Date().toISOString().slice(0, 10),
+                    valor_recebido: localPayment.valor,
+                  })
+                  .eq('id', localPayment.conta_receber_id)
+                  .neq('status', 'pago')
+                  .neq('status', 'cancelado');
+                if (baixaErr) {
+                  throw new RetryableError(`baixa contas_receber: ${baixaErr.message}`);
+                }
+              }
             }
           }
         }
@@ -169,6 +197,23 @@ export const handler = async (req: Request) => {
                   message: `Transferência alterada via Webhook: ${event}`,
                 },
               });
+            }
+
+            // RB-012: banco confirmou (DONE) → comprovante oficial + `pagamento.efetuado`.
+            // Roda também quando o status já era DONE: é o que faz o reenvio do
+            // webhook concluir um comprovante que falhou na tentativa anterior.
+            if (newStatus === 'DONE') {
+              const comprovante = await confirmarComprovantePix(
+                supabase,
+                { id: localTransfer.id },
+                { apiKey: deps.env('ASAAS_API_KEY') }
+              );
+              if (!comprovante.ok) {
+                const msg = `comprovante do pagamento ${localTransfer.id}: ${comprovante.motivo}`;
+                // Retentável volta à fila do webhook; o resto vai ao DLQ para alguém olhar.
+                if (comprovante.retentavel) throw new RetryableError(msg);
+                throw new Error(msg);
+              }
             }
           }
         }
@@ -224,12 +269,18 @@ export const handler = async (req: Request) => {
       error: (error as Error).message,
       duration_ms: Date.now() - startTime,
     });
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    // etapa 200: o detalhe do Postgres fica no log acima; a resposta carrega
+    // só uma frase estável (a função é pública, verify_jwt=false).
+    return problem(req, 'INTERNAL', 'Erro interno ao processar o webhook Asaas.');
   }
-};
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
 
 if (import.meta.main) {
   Deno.serve(withEdgeObservability('asaas-webhook', handler));

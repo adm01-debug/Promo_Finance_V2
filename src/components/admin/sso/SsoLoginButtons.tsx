@@ -4,6 +4,7 @@ import { Loader2, KeyRound } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { IDP_PRESETS } from './IdpPresets';
+import { logger } from '@/lib/logger';
 
 interface Provider {
   id: string;
@@ -28,7 +29,10 @@ export function SsoLoginButtons({ email }: { email: string }) {
       return;
     }
     (async () => {
-      const { data } = await supabase.rpc('resolve_sso_providers_for_domain', { p_domain: dom });
+      const { data, error: erroLeitura } = await supabase.rpc('resolve_sso_providers_for_domain', {
+        p_domain: dom,
+      });
+      if (erroLeitura) logger.warn('[SsoLoginButtons.tsx] leitura falhou', erroLeitura);
       setProviders((data ?? []) as Provider[]);
     })();
   }, [email]);

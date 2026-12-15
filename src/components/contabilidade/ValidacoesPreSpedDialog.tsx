@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ShieldAlert, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import { mustSucceed } from '@/lib/supabase-write';
+import { logger } from '@/lib/logger';
 import { agruparValidacoes } from '@/lib/sped-validacoes-categorias';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
@@ -16,6 +19,7 @@ import { CategoryList } from './validacoes-pre-sped/CategoryList';
 import { FooterActions } from './validacoes-pre-sped/FooterActions';
 import { exportarJson, exportarPdf } from './validacoes-pre-sped/exportUtils';
 import type { ValidacoesPreSpedArquivo } from './validacoes-pre-sped/types';
+import { todayISOLocal } from '@/lib/formatters';
 
 export type { ValidacoesPreSpedArquivo } from './validacoes-pre-sped/types';
 
@@ -79,13 +83,43 @@ export function ValidacoesPreSpedDialog({
   if (!arquivo) return null;
 
   const handleAiCorrection = async () => {
+    if (erros.length === 0 && avisos.length === 0) {
+      toast.info('Nenhuma inconsistência para enviar à Auditoria IA.');
+      return;
+    }
     setIsAiCorrecting(true);
-    await new Promise((r) => setTimeout(r, 2000));
-    setIsAiCorrecting(false);
-    toast.success('IA: Sugestões de correção enviadas para o Auditoria IA', {
-      description:
-        'As inconsistências detectadas foram mapeadas e enviadas para o módulo de correção automática.',
-    });
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      await mustSucceed(
+        supabase.from('historico_conciliacao_ia').insert({
+          tipo_lancamento: 'sped',
+          acao: 'pendente',
+          analise_ia: [
+            `Validações pré-SPED ${arquivo.tipo} ${arquivo.ano_calendario}`,
+            `Empresa: ${arquivo.razao_social ?? 'não informada'} (${arquivo.cnpj ?? 'sem CNPJ'})`,
+            `Hash: ${arquivo.hash_sha256 ?? 'não informado'}`,
+            `Erros bloqueantes (${erros.length}): ${erros.join(' | ') || 'nenhum'}`,
+            `Avisos (${avisos.length}): ${avisos.join(' | ') || 'nenhum'}`,
+          ].join('\n'),
+          motivos: [
+            ...erros.map((e) => ({ tipo: 'erro', peso: 10, detalhe: e })),
+            ...avisos.map((a) => ({ tipo: 'aviso', peso: 5, detalhe: a })),
+          ],
+          created_by: user?.id ?? null,
+        }),
+        'enviar validações pré-SPED para a Auditoria IA'
+      );
+      toast.success('Inconsistências enviadas para a Auditoria IA', {
+        description: `${erros.length} erro(s) e ${avisos.length} aviso(s) registrados na fila de auditoria.`,
+      });
+    } catch (error: unknown) {
+      logger.error('[ValidacoesPreSpedDialog] Falha ao enviar para Auditoria IA:', error);
+      toast.error('Não foi possível enviar as inconsistências para a Auditoria IA');
+    } finally {
+      setIsAiCorrecting(false);
+    }
   };
 
   const copyHash = async () => {
@@ -112,7 +146,7 @@ export function ValidacoesPreSpedDialog({
     onDownloadZip();
   };
 
-  const baseFilename = `validacoes-sped-${arquivo.tipo.toLowerCase()}-${arquivo.ano_calendario}-${new Date().toISOString().slice(0, 10)}`;
+  const baseFilename = `validacoes-sped-${arquivo.tipo.toLowerCase()}-${arquivo.ano_calendario}-${todayISOLocal()}`;
 
   const temFiltro = termo.length > 0;
   const podeExportarFiltrado =

@@ -19,9 +19,19 @@
 // deno-lint-ignore-file no-explicit-any
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
-import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import {
+  createValidationErrorResponse,
+  VALIDATION_ERROR_CODE,
+} from '../_shared/contract-response.ts';
 
-const RequestBodySchema = z.object({ empresa_id: z.string().uuid().optional() }).strict();
+const RequestBodySchema = z
+  .object({
+    empresa_id: z.string().uuid().optional(),
+    // Enviados pelo sefaz-dfe-dispatcher: restringe ao certificado do cursor elegível.
+    cnpj: z.string().optional(),
+    ambiente: z.enum(['producao', 'homologacao']).optional(),
+  })
+  .strict();
 
 import { loadCertificado, makeAdminClient, type CertificadoRow } from '../_shared/sefaz/pfx.ts';
 import { distDFeEndpoint } from '../_shared/sefaz/endpoints.ts';
@@ -35,9 +45,11 @@ import {
 import { gunzipBase64 } from '../_shared/sefaz/gunzip.ts';
 import { parseDoc, type ParsedDoc } from '../_shared/sefaz/parser.ts';
 import { buildXmlPath, uploadNfeXml } from '../_shared/nfe/xml-storage.ts';
+import { extrairIbscbs } from '../_shared/nfe/ibscbs.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
 
 const MAX_BATCHES_PER_CNPJ = 10;
 
@@ -89,7 +101,9 @@ function slog(level: LogLevel, event: string, fields: Record<string, unknown> = 
 
 async function fetchCertificados(
   admin: SupabaseClient,
-  empresaId?: string
+  empresaId?: string,
+  cnpj?: string,
+  ambiente?: 'producao' | 'homologacao'
 ): Promise<CertificadoRow[]> {
   let query = admin
     .from('empresas_certificados')
@@ -99,6 +113,8 @@ async function fetchCertificados(
     .eq('ativo', true)
     .gte('valido_ate', new Date().toISOString());
   if (empresaId) query = query.eq('empresa_id', empresaId);
+  if (cnpj) query = query.eq('cnpj', cnpj);
+  if (ambiente) query = query.eq('ambiente', ambiente);
   const { data, error } = await query;
   if (error) throw new Error(`fetch_certificados_failed: ${error.message}`);
   return (data ?? []) as CertificadoRow[];
@@ -222,6 +238,12 @@ async function stageDoc(
       chave: parsed.chaveAcesso,
       xml,
     });
+
+    // Etapa 49: `resNFe` (resumo) não traz itens nem impostos, então não há
+    // valor destacado — só `procNFe` (XML completo) alimenta o grupo IBS/CBS.
+    // Sem essa guarda o resumo viraria crédito "xml_destacado" zerado ou um
+    // crédito estimado disfarçado de destacado.
+    const ibscbs = parsed.xmlCompleto ? extrairIbscbs(xml) : null;
     return {
       kind: 'nfe',
       nsu,
@@ -242,6 +264,7 @@ async function stageDoc(
         schema_tipo: parsed.schemaTipo,
         xml_path: xmlPath,
         xml_completo: parsed.xmlCompleto,
+        raw_metadata: ibscbs ? { ibscbs } : null,
       },
     };
   }
@@ -525,18 +548,22 @@ Deno.serve(
 
     const cronSecret = Deno.env.get('SEFAZ_CRON_SECRET');
     const provided = req.headers.get('x-cron-secret');
-    if (!cronSecret || provided !== cronSecret) {
+    if (!cronSecret || !segredosIguais(provided, cronSecret)) {
       puxadorLog.warn('unauthorized_dispatch_attempt');
       await puxadorLog.flush();
       return res(401, { error: 'unauthorized' });
     }
 
-    let payload: { empresa_id?: string } = {};
+    let payload: { empresa_id?: string; cnpj?: string; ambiente?: 'producao' | 'homologacao' } = {};
     try {
       const text = await req.text();
       if (text) payload = JSON.parse(text);
     } catch {
-      return res(400, { error: 'invalid_json' });
+      return res(422, {
+        code: VALIDATION_ERROR_CODE,
+        message: 'JSON malformado',
+        fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+      });
     }
     const parsedPayload = RequestBodySchema.safeParse(payload);
     if (!parsedPayload.success)
@@ -544,7 +571,12 @@ Deno.serve(
     payload = parsedPayload.data;
 
     const admin = makeAdminClient();
-    const certs = await fetchCertificados(admin, payload.empresa_id);
+    const certs = await fetchCertificados(
+      admin,
+      payload.empresa_id,
+      payload.cnpj,
+      payload.ambiente
+    );
     const summaries: PullSummary[] = [];
 
     // Sequencial para evitar sobrecarga de sockets mTLS.

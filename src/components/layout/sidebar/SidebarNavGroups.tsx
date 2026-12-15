@@ -1,46 +1,7 @@
 import { useState, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  LayoutDashboard,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  Landmark,
-  FileText,
-  PieChart,
-  Palette,
-  Bell,
-  Settings,
-  Settings2,
-  ChevronDown,
-  ShoppingCart,
-  Key,
-  Building2,
-  CreditCard,
-  BarChart3,
-  Receipt,
-  RefreshCcw,
-  Users,
-  Zap,
-  ScrollText,
-  User,
-  Truck,
-  ShieldCheck,
-  Bot,
-  Shield,
-  Scale,
-  Wallet,
-  UserCog,
-  Calculator,
-  ArrowLeftRight,
-  Target,
-  Brain,
-  BrainCircuit,
-  MessageSquare,
-  Tag,
-  Code2,
-  ClipboardCheck,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -53,133 +14,9 @@ import { useWhatsAppUnreadCount } from '@/hooks/useWhatsAppUnreadCount';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { isSidebarNavItemActive, sidebarNavItemAriaCurrent } from './sidebarNavState';
-import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup, NavItem } from './sidebarNav.types';
-
-// Define navigation groups - Consolidado para 5 grupos (melhor UX)
-const navGroups: NavGroup[] = [
-  {
-    id: 'overview',
-    label: 'Visão Geral',
-    icon: LayoutDashboard,
-    items: [
-      { label: 'Dashboard Executivo', icon: LayoutDashboard, href: '/' },
-      { label: 'Dashboard Empresa', icon: Building2, href: '/dashboard-empresa' },
-      { label: 'BI Gestão Estratégica', icon: BarChart3, href: '/bi', highlight: true },
-      {
-        label: 'Inteligência Operacional 360°',
-        icon: BrainCircuit,
-        href: '/inteligencia',
-        highlight: true,
-      },
-      {
-        label: 'Action Matrix Audit',
-        icon: ClipboardCheck,
-        href: '/inteligencia#action-matrix',
-        highlight: true,
-      },
-      { label: 'Benchmarking Setorial', icon: Scale, href: '/benchmarking', highlight: true },
-      { label: 'EXPERT IA Financeira', icon: Bot, href: '/expert', highlight: true },
-      { label: 'Alertas do Sistema', icon: Bell, href: '/alertas', badgeKey: 'alertas' },
-    ],
-  },
-
-  {
-    id: 'financial',
-    label: 'Financeiro',
-    icon: Wallet,
-    items: [
-      {
-        label: 'Visão Geral Financeira',
-        icon: LayoutDashboard,
-        href: '/financeiro',
-        highlight: true,
-      },
-      { label: 'Contas a Pagar', icon: ArrowUpCircle, href: '/contas-pagar' },
-      { label: 'Contas a Receber', icon: ArrowDownCircle, href: '/contas-receber' },
-      { label: 'Movimentações', icon: ArrowLeftRight, href: '/movimentacoes' },
-      { label: 'Conciliação', icon: RefreshCcw, href: '/conciliacao' },
-      { label: 'Gestão de Cobrança', icon: Receipt, href: '/cobrancas' },
-      { label: 'Fluxo de Caixa', icon: BarChart3, href: '/fluxo-caixa' },
-      { label: 'Tesouraria Multi-CNPJ', icon: Landmark, href: '/tesouraria' },
-      { label: 'Simulador Antecipação', icon: Calculator, href: '/simulador-antecipacao' },
-      { label: 'Asaas Pagamentos', icon: CreditCard, href: '/asaas', highlight: true },
-      { label: 'Metas Financeiras', icon: Target, href: '/metas', highlight: true },
-      { label: 'Orçamentos', icon: Scale, href: '/orcamentos', highlight: true },
-      {
-        label: 'Quantum-Sentinel: Riscos',
-        icon: Brain,
-        href: '/inteligencia#alertas-preditivos',
-        highlight: true,
-      },
-      { label: 'Gestão de Compras', icon: ShoppingCart, href: '/compras', highlight: true },
-    ],
-  },
-  fiscalNavGroup,
-  {
-    id: 'records',
-    label: 'Cadastros',
-    icon: Users,
-    items: [
-      { label: 'Gestão de Clientes', icon: User, href: '/clientes' },
-      {
-        label: 'Histórico & Chat WA',
-        icon: MessageSquare,
-        href: '/cobrancas#whatsapp',
-        badgeKey: 'whatsapp',
-        highlight: true,
-      },
-      {
-        label: 'Scoring de Crédito & Risco',
-        icon: Target,
-        href: '/clientes/scoring',
-        highlight: true,
-      },
-      { label: 'Portal de Tokens API', icon: Key, href: '/clientes/portal-tokens' },
-      { label: 'Gestão de Fornecedores', icon: Truck, href: '/fornecedores' },
-      { label: 'Gestão de Vendedores', icon: UserCog, href: '/vendedores' },
-      { label: 'Empresas (Multicnpj)', icon: Building2, href: '/empresas' },
-      { label: 'Gestão de Contas Bancárias', icon: Landmark, href: '/contas-bancarias' },
-      { label: 'Centros de Custo', icon: PieChart, href: '/centro-custos' },
-      { label: 'Categorias de Lançamento', icon: Tag, href: '/categorias' },
-      { label: 'Orçamento vs Realizado', icon: Scale, href: '/orcamento-evento', highlight: true },
-      { label: 'Área de Gestão de Boletos', icon: FileText, href: '/boletos', highlight: true },
-    ],
-  },
-  {
-    id: 'admin',
-    label: 'Administração',
-    icon: ShieldCheck,
-    items: [
-      { label: 'Aprovações', icon: ShieldCheck, href: '/aprovacoes', badgeKey: 'aprovacoes' },
-      { label: 'Segurança', icon: Shield, href: '/seguranca', highlight: true },
-      { label: 'Logs de Auditoria', icon: ScrollText, href: '/audit-logs' },
-      { label: 'Eventos JIT (SSO)', icon: ShieldCheck, href: '/admin/sso-jit-events' },
-      {
-        label: 'Privacidade & LGPD',
-        icon: Shield,
-        href: '/configuracoes/privacidade',
-        highlight: true,
-      },
-      { label: 'Usuários', icon: UserCog, href: '/usuarios' },
-      { label: 'Organizações & Equipes', icon: Users, href: '/organizacoes', highlight: true },
-
-      { label: 'Integrações Hub', icon: Zap, href: '/integracoes', highlight: true },
-      { label: 'Configurações', icon: Settings, href: '/configuracoes' },
-      { label: 'Preferências', icon: Settings2, href: '/configuracoes/preferencias' },
-      { label: 'Meu Perfil', icon: User, href: '/meu-perfil' },
-      { label: 'Guia de Estilo', icon: Palette, href: '/style-guide', highlight: true },
-      { label: 'API & Integrações', icon: Code2, href: '/admin/api', highlight: true },
-      {
-        label: 'Campos Customizados',
-        icon: Settings2,
-        href: '/admin/campos-customizados',
-        highlight: true,
-      },
-      { label: 'Arquitetura Modular', icon: Code2, href: '/tributario/arquitetura' },
-    ],
-  },
-];
+import { navGroups } from './sidebarNavGroupsData';
+import { ROUTE_META, getRouteMenuLabel } from '@/lib/navigation';
 
 interface SidebarNavGroupsProps {
   collapsed: boolean;
@@ -193,7 +30,15 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
   const { data: alertasNaoLidos = 0 } = useAlertasNaoLidos();
   const { data: alertasTributarios = 0 } = useAlertasTributariosCount();
   const { data: whatsappUnread = 0 } = useWhatsAppUnreadCount();
-  const { user } = useAuth();
+  const { user, hasRole } = useAuth();
+
+  // Mesmo gate de ROUTE_META[href].requiredRoles que o ProtectedRoute aplica
+  // na rota (navigation.ts) — sem isso o menu mostra item de admin pra quem
+  // não tem o papel, que só descobre ao clicar e cair num 403.
+  const itemVisivel = (item: NavItem) => {
+    const requiredRoles = ROUTE_META[item.href]?.requiredRoles;
+    return !requiredRoles || hasRole(requiredRoles);
+  };
 
   useRealtimeAlertas();
   useRealtimeAnomalias();
@@ -203,7 +48,9 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
     const initial: Record<string, boolean> = {};
     navGroups.forEach((group) => {
       // Open group if it contains current route or is defaultOpen
-      const hasActiveItem = group.items.some((item) => isSidebarNavItemActive(item.href, location));
+      const hasActiveItem = group.items
+        .filter(itemVisivel)
+        .some((item) => isSidebarNavItemActive(item.href, location));
       initial[group.id] = hasActiveItem;
     });
     return initial;
@@ -239,7 +86,9 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
 
   // Check if group has active item
   const groupHasActiveItem = (group: NavGroup): boolean => {
-    return group.items.some((item) => isSidebarNavItemActive(item.href, location));
+    return group.items
+      .filter(itemVisivel)
+      .some((item) => isSidebarNavItemActive(item.href, location));
   };
 
   // Render nav item
@@ -247,6 +96,8 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
     const isActive = isSidebarNavItemActive(item.href, location);
     const Icon = item.icon;
     const badge = getBadgeCount(item.badgeKey);
+    const label = item.label ?? getRouteMenuLabel(item.href);
+    const translatedLabel = t(label.toLowerCase().replace(/\s+/g, '_'), label);
 
     const content = (
       <Link
@@ -256,9 +107,11 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
         aria-current={sidebarNavItemAriaCurrent(item.href, location)}
         className={cn(
           'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group relative text-[13px] font-medium tracking-tight',
+          // Barra à esquerda no ativo: "onde estou" não depende só de cor
+          // (WCAG 1.4.1); o inativo reserva a borda para não deslocar o texto.
           isActive
-            ? 'active-nav-item'
-            : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
+            ? 'bg-accent text-accent-foreground border-l-2 border-primary'
+            : 'border-l-2 border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground'
         )}
       >
         <Icon
@@ -268,9 +121,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
           )}
         />
         {!collapsed && (
-          <span className="flex-1 whitespace-nowrap overflow-hidden">
-            {t(item.label.toLowerCase().replace(/\s+/g, '_'), item.label)}
-          </span>
+          <span className="flex-1 whitespace-nowrap overflow-hidden">{translatedLabel}</span>
         )}
         {badge && !collapsed && (
           <Badge
@@ -293,9 +144,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
       return (
         <Tooltip delayDuration={0}>
           <TooltipTrigger asChild>{content}</TooltipTrigger>
-          <TooltipContent side="right">
-            {t(item.label.toLowerCase().replace(/\s+/g, '_'), item.label)}
-          </TooltipContent>
+          <TooltipContent side="right">{translatedLabel}</TooltipContent>
         </Tooltip>
       );
     }
@@ -340,6 +189,8 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
             ) : (
               <button
                 onClick={() => toggleGroup(group.id)}
+                aria-expanded={isOpen}
+                aria-controls={`sidebar-group-${group.id}`}
                 className={cn(
                   'w-full flex items-center justify-between px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors group mt-2 first:mt-0',
                   hasActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -372,6 +223,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
+                    id={`sidebar-group-${group.id}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -379,7 +231,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
                     className="overflow-hidden"
                   >
                     <div className="pl-3 space-y-0.5 mt-1 transition-all">
-                      {group.items.map((item) => (
+                      {group.items.filter(itemVisivel).map((item) => (
                         <Fragment key={item.href}>
                           {item.sectionHeader && (
                             <div className="border-t border-line my-2 px-3 py-2">
@@ -400,7 +252,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
             {/* Collapsed state - show items in tooltip */}
             {collapsed && (
               <div className="space-y-0.5">
-                {group.items.map((item) => (
+                {group.items.filter(itemVisivel).map((item) => (
                   <NavItemComponent key={item.href} item={item} />
                 ))}
               </div>

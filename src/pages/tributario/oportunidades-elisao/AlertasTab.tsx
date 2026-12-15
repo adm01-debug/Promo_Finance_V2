@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { TabsContent } from '@/components/ui/tabs';
 import { AlertCircle } from 'lucide-react';
 import type { Database } from '@/integrations/supabase/types';
+import { formatDateTime } from '@/lib/formatters';
 
 export function AlertasTab({
   alertas,
@@ -31,7 +32,7 @@ export function AlertasTab({
             <AlertDescription className="mt-2">
               <p className="text-sm">{a.descricao}</p>
               <div className="mt-2 text-[10px] opacity-70">
-                Detectado em {new Date(a.created_at).toLocaleString()}
+                Detectado em {formatDateTime(a.created_at)}
               </div>
             </AlertDescription>
           </Alert>

@@ -1,30 +1,18 @@
 // Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance.
 // Chamado por automações internas autenticadas via service_role ou x-cron-secret.
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { exigirChamadaInterna, type ChamadaInterna } from '../_shared/auth-guard.ts';
 import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
+import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { withTimeout } from '../_shared/resilience.ts';
+import { alertShape, schema } from './schema.ts';
 
-const alertShape = z
-  .object({
-    id: z.string().optional(),
-    source: z.string().optional(),
-    alert_key: z.string().optional(),
-    severity: z.string(),
-    reason: z.string().nullable().optional(),
-    current_value: z.number().nullable().optional(),
-    baseline_value: z.number().nullable().optional(),
-    ratio: z.number().nullable().optional(),
-    sample_count: z.number().nullable().optional(),
-    query_snippet: z.string().nullable().optional(),
-    created_at: z.string().optional(),
-  })
-  .passthrough();
-
-const schema = z.union([z.object({ alert: alertShape }).passthrough(), alertShape]);
+// Mesmo fornecedor (Resend) de monitor-health: guarda de tempo na mesma ordem.
+const RESEND_TIMEOUT_MS = 10000;
 
 type AlertBody = { alert: AlertPayload } | AlertPayload;
 
@@ -36,7 +24,16 @@ export interface HandlerDeps {
   ) => Promise<{ ok: true; dados: ChamadaInterna } | { ok: false; resposta: Response }>;
   readJson: (req: Request) => Promise<unknown>;
   fetch: typeof fetch;
-  telemetryInsert: (row: Record<string, unknown>) => Promise<void>;
+  /**
+   * Grava a trilha de entrega na própria linha do alerta. `entregueEm` vem
+   * nulo quando nenhum canal confirmou o envio — é assim que "ninguém foi
+   * avisado" fica registrado em vez de desaparecer.
+   */
+  registrarEntrega: (entrega: {
+    alertId: string | null;
+    canais: Record<string, unknown>;
+    entregueEm: string | null;
+  }) => Promise<void>;
   nowIso: () => string;
 }
 
@@ -57,12 +54,18 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = await deps.readJson(req);
     } catch (error) {
-      return res({ error: error instanceof Error ? error.message : 'invalid_json' }, 400);
+      return res(
+        {
+          code: VALIDATION_ERROR_CODE,
+          message: 'JSON malformado',
+          fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
+        },
+        422
+      );
     }
 
     const parsed = validatePayload(schema, raw, 'notify-performance-alert');
-    if (!parsed.success)
-      return withCors(createErrorResponse(parsed.error, 400, parsed.details, req));
+    if (!parsed.success) return withCors(parsed.response);
     const alert = extractAlert(parsed.data as AlertBody);
 
     if (!alert?.severity) {
@@ -117,34 +120,59 @@ export function createHandler(deps: HandlerDeps) {
         <p style="font-family:system-ui;font-size:12px;color:#666;margin-top:16px">Acesse o painel em <em>/admin/telemetria</em> para investigar.</p>
       `;
 
-      const resendRes = await deps.fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: emailFrom,
-          to: emailTo
-            .split(',')
-            .map((item) => item.trim())
-            .filter(Boolean),
-          subject: `${title}: ${summary.slice(0, 80)}`,
-          html,
-        }),
-      });
+      // `deps.fetch` continua preservando a injeção; a guarda de tempo usa withTimeout.
+      const resendRes = await withTimeout(
+        (signal) =>
+          deps.fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: emailFrom,
+              to: emailTo
+                .split(',')
+                .map((item) => item.trim())
+                .filter(Boolean),
+              subject: `${title}: ${summary.slice(0, 80)}`,
+              html,
+            }),
+            signal,
+          }),
+        RESEND_TIMEOUT_MS
+      );
       results.email = { status: resendRes.status, ok: resendRes.ok };
     }
 
+    // Entregue = algum canal confirmou. Sem canal configurado, `results` fica
+    // vazio e `entregueEm` nulo: o alerta registra que ninguém foi avisado.
+    const algumCanalOk = Object.values(results).some(
+      (r) => typeof r === 'object' && r !== null && (r as { ok?: boolean }).ok === true
+    );
+    const entregueEm = algumCanalOk ? deps.nowIso() : null;
+
+    if (!algumCanalOk) {
+      console.warn(
+        `[notify-performance-alert] nenhum canal confirmou o envio (canais=${JSON.stringify(results)}, origem=${auth.dados.origem})`
+      );
+    }
+
     try {
-      await deps.telemetryInsert({
-        source: 'performance_alert_notifier',
-        severity: 'info',
-        message: `Alerta ${alert.severity} notificado`,
-        metadata: { alert_id: alert.id, channels: results, origem: auth.dados.origem },
+      await deps.registrarEntrega({
+        alertId: alert.id ?? null,
+        canais: results,
+        entregueEm,
       });
-    } catch {
-      // Telemetria não deve bloquear a resposta.
+    } catch (erro) {
+      // A trilha não bloqueia a resposta, mas a falha dela precisa aparecer:
+      // engolir o erro em silêncio foi o que escondeu por meses que nenhuma
+      // notificação deixava rastro.
+      console.error(
+        `[notify-performance-alert] falha ao gravar a trilha de entrega do alerta ${alert.id ?? '(sem id)'}: ${
+          erro instanceof Error ? erro.message : String(erro)
+        }`
+      );
     }
 
     return res({ ok: true, results }, 200);
@@ -161,9 +189,16 @@ function defaultDeps(): HandlerDeps {
     guardInternal: (req, secretKey) => exigirChamadaInterna(req, secretKey),
     readJson: (req) => req.json(),
     fetch: globalThis.fetch,
-    telemetryInsert: async (row) => {
-      if (!admin) return;
-      await admin.from('query_telemetry').insert(row);
+    registrarEntrega: async ({ alertId, canais, entregueEm }) => {
+      if (!admin || !alertId) return;
+      // A trilha vive na linha do alerta (colunas `notified_at` e
+      // `notified_channels`, migration 20261201144000). `alerts_sent` não
+      // serve: `alert_id` é FK para public.alerts(id), outra tabela.
+      const { error } = await admin
+        .from('performance_alerts')
+        .update({ notified_at: entregueEm, notified_channels: canais })
+        .eq('id', alertId);
+      if (error) throw new Error(error.message);
     },
     nowIso: () => new Date().toISOString(),
   };
@@ -198,6 +233,6 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   Deno.serve(withEdgeObservability('notify-performance-alert', createHandler(defaultDeps())));
 }

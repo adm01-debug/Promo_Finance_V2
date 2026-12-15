@@ -156,6 +156,54 @@ describe('useConciliacaoPage — importação de extrato', () => {
       event_type: 'reconciliation.failed',
       status: 'error',
     });
+    // A falha NÃO pode sair da fila de revisão nem inflar o relatório:
+    expect(result.current.importReport?.autoConciliadas).toBe(0);
+    expect(result.current.importReport?.valorAutoConciliado).toBe(0);
+    expect(result.current.importReport?.matchesAlta).toHaveLength(0);
+    expect(result.current.transacoes.find((transacao) => transacao.id === 'tx-1')?.conciliada).toBe(
+      false
+    );
+    expect(result.current.transacoesImportadas.some((transacao) => transacao.id === 'tx-1')).toBe(
+      true
+    );
+  });
+
+  it('não reverte conciliação cuja persistência foi confirmada no banco (falha só de auditoria)', async () => {
+    // O proxy grava a conciliação e só depois o cliente registra o evento de
+    // auditoria. Se a auditoria falhar, a mutação rejeita MAS o banco já
+    // confirmou — a transação não pode voltar à revisão como pendente.
+    mocks.supabase.singleResp.contas_bancarias = {
+      data: { configuracoes_conciliacao: { tolerancia_centavos: 0.05, aceite_automatico: true } },
+      error: null,
+    };
+    vi.mocked(mocks.matcher.encontrarTodosMatches).mockReturnValue(
+      makeMatchAltaConfianca('receber')
+    );
+    mocks.supabase.singleResp.transacoes_bancarias = {
+      data: { id: 'tx-1', conciliada: true },
+      error: null,
+    };
+    vi.mocked(mocks.mutations.confirmarConciliacao.mutateAsync).mockRejectedValue(
+      new Error('auditoria offline')
+    );
+    const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
+    act(() => result.current.setSelectedBanco('bank-1'));
+    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+    // Soma como conciliada automaticamente mesmo com a falha de auditoria:
+    expect(result.current.importReport?.autoConciliadas).toBe(1);
+    expect(result.current.importReport?.matchesAlta).toHaveLength(1);
+    expect(result.current.transacoes.find((transacao) => transacao.id === 'tx-1')?.conciliada).toBe(
+      true
+    );
+    // E sai da fila de revisão (não volta como pendente):
+    expect(result.current.transacoesImportadas.some((transacao) => transacao.id === 'tx-1')).toBe(
+      false
+    );
+    // O erro de auditoria continua visível (não silencioso):
+    expect(mocks.toasts.error).toHaveBeenCalledWith(
+      'Conciliação gravada, auditoria falhou',
+      expect.any(Object)
+    );
   });
 
   it('continua apresentando o relatório se a auditoria do arquivo não puder ser persistida', async () => {
@@ -164,8 +212,13 @@ describe('useConciliacaoPage — importação de extrato', () => {
     );
     const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
     act(() => result.current.setSelectedBanco('bank-1'));
-    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+    let persistido: { saved: number; duplicates: number } | undefined;
+    await act(async () => {
+      persistido = await result.current.handleImportSuccess(makeExtrato());
+    });
     expect(mocks.mutations.salvarExtratoBanco.mutateAsync).toHaveBeenCalledOnce();
+    // O diálogo usa este retorno para não marcar como enviado o que falhou (N-131).
+    expect(persistido).toEqual({ saved: 0, duplicates: 0 });
     expect(result.current.importReport).not.toBeNull();
     expect(result.current.showReportDialog).toBe(true);
   });
@@ -184,5 +237,44 @@ describe('useConciliacaoPage — importação de extrato', () => {
     act(() => result.current.setSelectedBanco('bank-1'));
     await act(async () => result.current.handleImportSuccess(makeExtrato()));
     expect(result.current.importReport?.pendentesRevisao).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('useConciliacaoPage — o relatório só conta o que foi salvo', () => {
+  it('gravação que falha reporta 0 salvas, não o total do arquivo', async () => {
+    vi.mocked(mocks.mutations.salvarExtratoBanco.mutateAsync).mockRejectedValue(
+      new Error('violação de RLS')
+    );
+    const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
+    act(() => result.current.setSelectedBanco('bank-1'));
+    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+
+    // O relatório continua aparecendo (o usuário precisa ver os matches e a
+    // falha já vem no toast do onError de salvarExtratoBanco), mas o número de
+    // salvas não pode mentir.
+    expect(result.current.showReportDialog).toBe(true);
+    expect(result.current.importReport?.totalSalvas).toBe(0);
+    expect(result.current.importReport?.totalImportadas).toBeGreaterThan(0);
+  });
+
+  it('sem conta bancária selecionada nada é gravado e o relatório mostra 0 salvas', async () => {
+    const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
+    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+
+    expect(mocks.mutations.salvarExtratoBanco.mutateAsync).not.toHaveBeenCalled();
+    expect(result.current.importReport?.totalSalvas).toBe(0);
+  });
+
+  it('sucesso reporta exatamente o que o banco confirmou', async () => {
+    vi.mocked(mocks.mutations.salvarExtratoBanco.mutateAsync).mockResolvedValue({
+      saved: 1,
+      duplicates: 1,
+    });
+    const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
+    act(() => result.current.setSelectedBanco('bank-1'));
+    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+
+    expect(result.current.importReport?.totalSalvas).toBe(1);
+    expect(result.current.importReport?.totalDuplicadas).toBe(1);
   });
 });

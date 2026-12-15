@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import {
@@ -13,6 +13,8 @@ import {
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -123,10 +125,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       // Cliente vinculado ao JWT do chamador: valida a identidade de verdade.
@@ -140,16 +139,25 @@ Deno.serve(
       const { data: userData, error: userError } = await sbUser.auth.getUser();
       const userId = userData?.user?.id;
       if (userError || !userId) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const sb = createClient(
         Deno.env.get('SUPABASE_URL')!,
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
       );
+
+      // STEP 36: decisão de regime chama IA e é cara por chamada.
+      const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+      const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+      const rl = await checkRateLimit(sb, {
+        endpoint: 'decidir-regime',
+        ip,
+        limit: 30,
+        windowSeconds: 60,
+        userAgent: req.headers.get('user-agent'),
+      });
+      if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const raw = await req.json().catch(() => ({}));
       const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
@@ -168,7 +176,7 @@ Deno.serve(
         })
         .passthrough();
       const parsed = validatePayload(DecidirBodySchema, raw, 'decidir-regime');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const {
         empresaId,
         anoReferencia,
@@ -187,10 +195,7 @@ Deno.serve(
       if (empresaError)
         throw new Error(`Falha ao validar acesso a empresa: ${empresaError.message}`);
       if (!empresaPermitida) {
-        return new Response(JSON.stringify({ error: 'Forbidden' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Forbidden');
       }
 
       const hoje = new Date();
@@ -297,31 +302,34 @@ Deno.serve(
       // AI Justification logic kept...
       let justificativaIA = null;
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (LOVABLE_API_KEY) {
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        if (OPENROUTER_API_KEY) {
           const prompt = `Analise os cenários tributários abaixo e forneça uma recomendação executiva curta (máx 3 frases) em português:
         ${JSON.stringify(resultado.cenarios)}
         
         Regime Recomendado: ${resultado.recomendado.nome}
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
-          const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.0-flash-exp',
-              messages: [
-                { role: 'system', content: 'Você é um consultor tributário sênior.' },
-                { role: 'user', content: prompt },
-              ],
-            }),
-          });
+          const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
+            'https://openrouter.ai/api/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-3-flash-preview',
+                messages: [
+                  { role: 'system', content: 'Você é um consultor tributário sênior.' },
+                  { role: 'user', content: prompt },
+                ],
+              }),
+            }
+          );
 
           if (aiResponse.ok) {
-            const aiData = await aiResponse.json();
+            const aiData = JSON.parse(aiResponseText);
             justificativaIA = aiData.choices?.[0]?.message?.content;
           }
         }
@@ -376,10 +384,7 @@ Deno.serve(
       const message = e instanceof Error ? e.message : String(e);
       logger.error('decidir_regime_failed', { error_message: message });
       await logger.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno ao decidir regime' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao decidir regime');
     }
   })
 );

@@ -1,5 +1,6 @@
 // Painel de auditoria de códigos referenciais CFC. Mostra score, KPIs e lista
 // detalhada de problemas. Usado em modal (PlanoContasTab) e inline (SpedEcdWizard).
+
 import { useState } from 'react';
 import {
   AlertCircle,
@@ -25,53 +26,11 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import type { AuditoriaCFCResult } from '@/hooks/useAuditoriaCFC';
-import type { EmpresaHeader } from '@/lib/export-contabil';
 import { KPI, ProblemKPI, Row, EmptyOk } from './AuditoriaCFCKpis';
 import { exportAuditoriaCFCCSV, exportAuditoriaCFCPDF } from '@/lib/export-contabil';
 import { toast } from 'sonner';
-
-interface Props {
-  resultado: AuditoriaCFCResult;
-  empresa?: EmpresaHeader;
-  className?: string;
-  /** Modo compacto, sem ações de exportação (usado inline nos wizards) */
-  compact?: boolean;
-}
-
-function scoreColor(score: number) {
-  if (score >= 95)
-    return {
-      tone: 'text-success',
-      bg: 'bg-success/10',
-      border: 'border-success/20',
-      label: 'Excelente',
-      shadow: 'shadow-success/20',
-    };
-  if (score >= 80)
-    return {
-      tone: 'text-primary',
-      bg: 'bg-primary/10',
-      border: 'border-primary/20',
-      label: 'Bom',
-      shadow: 'shadow-primary/20',
-    };
-  if (score >= 60)
-    return {
-      tone: 'text-warning',
-      bg: 'bg-warning/10',
-      border: 'border-warning/20',
-      label: 'Atenção',
-      shadow: 'shadow-warning/20',
-    };
-  return {
-    tone: 'text-destructive',
-    bg: 'bg-destructive/10',
-    border: 'border-destructive/20',
-    label: 'Crítico',
-    shadow: 'shadow-destructive/20',
-  };
-}
+import type { Props } from './AuditoriaCFCPanel.types';
+import { scoreColor } from './AuditoriaCFCPanel.helpers';
 
 export function AuditoriaCFCPanel({ resultado, empresa, className, compact = false }: Props) {
   const [tab, setTab] = useState<'formato' | 'prefixo' | 'duplicidade' | 'sem-ref'>('formato');
@@ -97,11 +56,11 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
   return (
     <Card
       className={cn(
-        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 relative group',
+        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-line-2 relative group',
         className
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader className="p-8 pb-4">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -131,7 +90,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-xl font-bold gap-2 border-white/10 bg-card/5 hover:bg-card/10"
+                className="rounded-xl font-bold gap-2 border-line-2 bg-card/5 hover:bg-card/10"
                 onClick={() => exportAuditoriaCFCCSV(resultado, empresa)}
                 disabled={tudoOk}
               >
@@ -140,7 +99,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-xl font-bold gap-2 border-white/10 bg-card/5 hover:bg-card/10"
+                className="rounded-xl font-bold gap-2 border-line-2 bg-card/5 hover:bg-card/10"
                 onClick={() => exportAuditoriaCFCPDF(resultado, empresa)}
                 disabled={tudoOk}
               >

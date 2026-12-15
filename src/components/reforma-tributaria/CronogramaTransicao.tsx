@@ -7,6 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Calendar, CheckCircle2, Clock, ArrowRight, AlertCircle, Info } from 'lucide-react';
 import useReformaTributaria from '@/hooks/useReformaTributaria';
+import { obterLinhaCronograma } from '@/lib/reforma-tributaria/cronograma-oficial';
+import { GlossarioTooltip } from './GlossarioTooltip';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 
 const itemVariants = {
   hidden: { x: -20, opacity: 0 },
@@ -66,7 +69,7 @@ export function CronogramaTransicao() {
             'CBS assume alíquota cheia. PIS e COFINS são extintos para o regime não-cumulativo.',
           marcos: [
             'Extinção de PIS e COFINS (não-cumulativo)',
-            'CBS com alíquota de referência (~8.8%)',
+            `CBS com alíquota de referência (~${REF_CBS_2027.toFixed(1).replace('.', ',')}%)`,
             'Início da apuração centralizada na RFB',
           ],
         };
@@ -173,6 +176,7 @@ export function CronogramaTransicao() {
           {cronogramaTransicao.map((etapa, index) => {
             const info = getDescricaoFase(etapa.ano);
             const isAtual = etapa.ano === anoReferencia;
+            const linha = obterLinhaCronograma(etapa.ano);
 
             return (
               <motion.div
@@ -203,11 +207,27 @@ export function CronogramaTransicao() {
                     {/* Alíquotas */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <div className="text-center p-3 bg-primary/10 rounded-lg">
-                        <p className="text-xs text-muted-foreground mb-1">CBS</p>
+                        <p className="text-xs text-muted-foreground mb-1">
+                          <GlossarioTooltip
+                            termo="CBS"
+                            origem={linha.origem}
+                            fundamento={linha.fundamento}
+                          >
+                            CBS
+                          </GlossarioTooltip>
+                        </p>
                         <p className="text-lg font-bold text-primary">{etapa.cbs}%</p>
                       </div>
                       <div className="text-center p-3 bg-success/10 rounded-lg">
-                        <p className="text-xs text-muted-foreground mb-1">IBS</p>
+                        <p className="text-xs text-muted-foreground mb-1">
+                          <GlossarioTooltip
+                            termo="IBS"
+                            origem={linha.origemIbs}
+                            fundamento={linha.fundamentoIbs}
+                          >
+                            IBS
+                          </GlossarioTooltip>
+                        </p>
                         <p className="text-lg font-bold text-success">{etapa.ibs}%</p>
                       </div>
                       <div className="text-center p-3 bg-muted/50 rounded-lg">

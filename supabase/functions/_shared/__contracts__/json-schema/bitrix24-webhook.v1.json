@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "event": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "FIELDS": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": ["FIELDS"],
+      "additionalProperties": true
+    },
+    "ts": {
+      "type": "string"
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "client_endpoint": {
+          "type": "string"
+        },
+        "server_endpoint": {
+          "type": "string"
+        },
+        "member_id": {
+          "type": "string"
+        },
+        "application_token": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    }
+  },
+  "required": ["event", "data"],
+  "additionalProperties": true
+}

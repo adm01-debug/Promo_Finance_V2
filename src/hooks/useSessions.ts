@@ -21,6 +21,13 @@ export function useSessions() {
   const { user } = useAuth();
   const [sessions, setSessions] = useState<UserSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  /**
+   * E-056: antes a consulta falhava em silêncio e a lista ficava vazia — a tela
+   * dizia "nenhuma sessão ativa encontrada" para quem tinha outros logins
+   * abertos. Numa tela de segurança, afirmar que não há sessão é pior que
+   * admitir que não foi possível carregar.
+   */
+  const [erro, setErro] = useState<string | null>(null);
 
   const parseUserAgent = (ua: string | null): string => {
     if (!ua) return 'Dispositivo desconhecido';
@@ -79,13 +86,16 @@ export function useSessions() {
 
       if (error) {
         logger.error('[useSessions] Erro ao buscar sessões:', error);
+        setErro('Não foi possível carregar as sessões ativas desta conta.');
         return;
       }
 
       // ip_address vem como `unknown` do Postgrest (tipo inet do Postgres serializado como string).
       setSessions((data ?? []) as unknown as UserSession[]);
-    } catch {
-      // Silently fail - sessions will remain empty
+      setErro(null);
+    } catch (e: unknown) {
+      logger.error('[useSessions] Falha ao buscar sessões:', e);
+      setErro('Não foi possível carregar as sessões ativas desta conta.');
     } finally {
       setIsLoading(false);
     }
@@ -99,29 +109,35 @@ export function useSessions() {
     if (!user) return;
 
     try {
-      // Get IP
-      let ipAddress = null;
-      try {
-        const response = await fetch('https://api.ipify.org?format=json');
-        const data = await response.json();
-        ipAddress = data.ip;
-      } catch {
-        logger.debug('Could not fetch IP');
-      }
-
       const deviceInfo = parseUserAgent(navigator.userAgent);
 
-      const { error } = await supabase.from('user_sessions').insert({
-        user_id: user.id,
-        device_info: deviceInfo,
-        ip_address: ipAddress,
-        user_agent: navigator.userAgent,
-        is_current: true,
-        last_active: new Date().toISOString(),
-      });
+      // E-012: o navegador não consulta mais terceiros (ipify) para o IP. A
+      // linha nasce sem IP e a edge `validate-ip-geo` grava o IP lido dos
+      // headers do proxy. ATENÇÃO: isso não torna o IP confiável — as policies
+      // "Users can insert/update own sessions" ainda deixam o próprio usuário
+      // gravar `ip_address` via PostgREST. Falta revogar a coluna para
+      // `authenticated` (DDL) e a edge gravar com service_role após conferir o
+      // dono da sessão. Hoje `createSession` não tem chamador no app.
+      const { data: criada, error } = await supabase
+        .from('user_sessions')
+        .insert({
+          user_id: user.id,
+          device_info: deviceInfo,
+          ip_address: null,
+          user_agent: navigator.userAgent,
+          is_current: true,
+          last_active: new Date().toISOString(),
+        })
+        .select('id')
+        .single();
 
       if (error) {
         logger.error('[useSessions] Erro ao criar sessão:', error);
+      } else if (criada?.id) {
+        const { error: ipError } = await supabase.functions.invoke('validate-ip-geo', {
+          body: { session_id: criada.id },
+        });
+        if (ipError) logger.warn('[useSessions] IP da sessão não registrado', ipError);
       }
 
       await fetchSessions();
@@ -188,6 +204,7 @@ export function useSessions() {
   return {
     sessions,
     isLoading,
+    erro,
     parseUserAgent,
     createSession,
     revokeSession,

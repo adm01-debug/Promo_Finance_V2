@@ -1,12 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import { toISOLocal } from '@/lib/formatters';
-import {
-  ALIQUOTAS_TRANSICAO,
-  CONFIGURACOES_IS,
-  REGIMES_ESPECIAIS,
-} from '@/types/reforma-tributaria';
+import { toISOLocal, parseDateOnly } from '@/lib/formatters';
+import { ALIQUOTAS_TRANSICAO, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
 
 export interface OperacaoTributavel {
   id: string;
@@ -111,6 +108,8 @@ export interface CreateOperacaoInput {
   valor_desconto?: number;
   valor_frete?: number;
   is_categoria?: string;
+  /** % do IS informada pelo usuário — a lei não fixa alíquota por categoria (LC 214/2025 arts. 393-400). */
+  is_aliquota_customizada?: number;
   regime_especial?: string;
   isento?: boolean;
   motivo_isencao?: string;
@@ -134,11 +133,11 @@ function obterAliquotasAno(ano: number) {
   };
 }
 
-// Função para obter alíquota IS
-function obterAliquotaIS(categoria?: string) {
+// Função para obter alíquota IS — a lei não fixa alíquota por categoria
+// (LC 214/2025 arts. 393-400); usa só o que o usuário informar.
+function obterAliquotaIS(categoria?: string, aliquotaCustomizada?: number) {
   if (!categoria) return 0;
-  const config = CONFIGURACOES_IS.find((c) => c.categoria === categoria);
-  return config?.aliquotaMaxima || 0;
+  return aliquotaCustomizada ?? 0;
 }
 
 // Função para obter redução de regime especial
@@ -161,6 +160,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
     error,
   } = useQuery({
     queryKey: ['operacoes_tributaveis', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('operacoes_tributaveis')
@@ -168,9 +168,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
         .order('data_operacao', { ascending: false })
         .limit(500);
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -181,7 +179,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
   // Criar operação com cálculo automático
   const criarOperacao = useMutation({
     mutationFn: async (input: CreateOperacaoInput) => {
-      const ano = new Date(input.data_operacao).getFullYear();
+      const ano = parseDateOnly(input.data_operacao).getFullYear();
       const aliquotas = obterAliquotasAno(ano);
       const reducao = obterReducaoRegime(input.regime_especial);
 
@@ -218,8 +216,8 @@ export function useOperacoesTributaveis(empresaId?: string) {
         ibs_aliquota = aliquotas.ibs * (1 - reducao.ibs);
         ibs_valor = baseCalculo * ibs_aliquota;
 
-        // IS (Imposto Seletivo)
-        is_aliquota = obterAliquotaIS(input.is_categoria);
+        // IS (Imposto Seletivo) — alíquota em % (25 = 25%): /100 para fator
+        is_aliquota = obterAliquotaIS(input.is_categoria, input.is_aliquota_customizada) / 100;
         is_valor = baseCalculo * is_aliquota;
 
         // Tributos residuais
@@ -378,9 +376,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
           .lte('data_operacao', fimMes)
           .eq('status', 'processado');
 
-        if (empresaId) {
-          query = query.eq('empresa_id', empresaId);
-        }
+        query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
         const { data, error } = await query;
         if (error) throw error;
@@ -421,7 +417,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
 
         return stats;
       },
-      enabled: !!ano && !!mes,
+      enabled: !!empresaId && !!ano && !!mes,
     });
   };
 

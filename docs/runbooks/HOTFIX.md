@@ -14,9 +14,9 @@ Bug em produção com impacto real (S1/S2 do runbook INCIDENTES). Para qualquer 
    ```bash
    git fetch origin
    HOTFIX_ID="h$(od -An -N4 -tx1 /dev/urandom | tr -d ' ')"
-   git worktree add "$HOME/hermes-workspaces/hotfix-${HOTFIX_ID}-<slug>" \
+   git worktree add "$HOME/projetos/_worktrees/Promo_Finance_V2/hotfix-${HOTFIX_ID}-<slug>" \
      -b "hotfix/${HOTFIX_ID}-<slug>" origin/main
-   cd "$HOME/hermes-workspaces/hotfix-${HOTFIX_ID}-<slug>" && bun install
+   cd "$HOME/projetos/_worktrees/Promo_Finance_V2/hotfix-${HOTFIX_ID}-<slug>" && bun install
    ```
 2. **Diff mínimo**: só a correção. Refatoração e limpeza ficam para PR separado.
 3. **Commit convencional**: `fix(<escopo>): <o que corrige>` — hooks de husky rodam normalmente; `--no-verify` só se a emergência justificar e o PR documentar por quê.
@@ -28,7 +28,7 @@ Bug em produção com impacto real (S1/S2 do runbook INCIDENTES). Para qualquer 
 7. **Migration de emergência**: usar workflow `prod-migrate` (approval gate) — nunca `db push` da máquina local.
 8. **Cleanup**: após o merge, volte para o clone principal antes de remover
    o worktree (senão o shell fica sem diretório corrente e o `branch -D` falha):
-   `cd <clone-principal> && git worktree remove "$HOME/hermes-workspaces/hotfix-${HOTFIX_ID}-<slug>" --force && git branch -D "hotfix/${HOTFIX_ID}-<slug>" && git worktree prune`
+   `cd <clone-principal> && git worktree remove "$HOME/projetos/_worktrees/Promo_Finance_V2/hotfix-${HOTFIX_ID}-<slug>" --force && git branch -D "hotfix/${HOTFIX_ID}-<slug>" && git worktree prune`
    — os mesmos nomes derivados do `HOTFIX_ID` gerado no passo 1 (anotar o id
    no início da intervenção; sem ele o cleanup não encontra worktree nem branch).
 

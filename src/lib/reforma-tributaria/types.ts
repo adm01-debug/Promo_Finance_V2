@@ -20,6 +20,37 @@ export interface DadosOperacao {
   aliquotaISCustomizada?: number;
   isExportacao?: boolean;
   isImportacao?: boolean;
+  /**
+   * Alíquota ICMS da operação (%).
+   * Padrão: 18 se omitido (histórico nacional — ajuste conforme UF/NCM).
+   */
+  aliquotaICMS?: number;
+  /**
+   * Alíquota ISS do serviço (%).
+   * Padrão: 5 se omitido.
+   */
+  aliquotaISS?: number;
+  /**
+   * Alíquota PIS (%).
+   * Padrão: 1.65 se omitido (lucro real não-cumulativo).
+   */
+  aliquotaPIS?: number;
+  /**
+   * Alíquota COFINS (%).
+   * Padrão: 7.6 se omitido (lucro real não-cumulativo).
+   */
+  aliquotaCOFINS?: number;
+}
+
+/** Resultado de verificação de isenção ou imunidade */
+export interface ResultadoIsencao {
+  isento: boolean;
+  motivo?: string;
+  /**
+   * true quando há imunidade com manutenção de crédito
+   * (ex.: exportação, art. 65 LC 214/2025 — CFOP série 7xxx).
+   */
+  manutencaoCredito?: boolean;
 }
 
 export interface ResultadoCalculo {
@@ -43,6 +74,12 @@ export interface ResultadoCalculo {
   totalTributosNovos: number;
   cargaTributariaPercentual: number;
 
+  /**
+   * true em 2026: CBS e IBS são compensáveis/dispensados (art. 348 LC 214/2025).
+   * Neste caso NÃO compõem a carga tributária efetiva — apenas informativo.
+   */
+  cbsIbsCompensavel?: boolean;
+
   // Transição
   icmsResidual: number;
   issResidual: number;
@@ -60,7 +97,17 @@ export interface ResultadoCalculo {
   faseTransicao: FaseTransicao;
   anoCalculo: number;
   detalhamento: string[];
+
+  /**
+   * Alíquotas antigas (ICMS/ISS/PIS/COFINS) que o chamador não informou e que
+   * caíram no padrão do motor. Vazio = todas as alíquotas vieram da operação.
+   * Sem este sinal, o resultado não distingue "18% porque é do produto" de
+   * "18% porque ninguém informou" — e o tributo apurado sai errado em silêncio.
+   */
+  aliquotasPadrao: AliquotaAntiga[];
 }
+
+export type AliquotaAntiga = 'ICMS' | 'ISS' | 'PIS' | 'COFINS';
 
 export interface DadosCredito {
   valorAquisicao: number;
@@ -88,6 +135,16 @@ export interface DadosSimulacao {
   regimeEspecial?: RegimeEspecial;
   temProdutosIS?: boolean;
   categoriaIS?: CategoriaIS;
+  /** LC 214/2025 ainda não fixou alíquota por categoria — usuário informa a sua. */
+  aliquotaISCustomizada?: number;
+  /**
+   * Cenário de alíquota CBS: 'tcu' (referência TCU, `REF_CBS_2027` em
+   * src/config/reforma-tributaria.ts) ou 'livre' (campo livre).
+   * Se ausente, usa o valor da tabela de transição para o ano simulado.
+   */
+  cenarioCBS?: 'tcu' | 'livre';
+  /** Alíquota CBS customizada (% inteiro, ex.: 11.3). Usada quando cenarioCBS='livre'. */
+  aliquotaCBSOverride?: number;
 }
 
 export interface ResultadoSimulacao {

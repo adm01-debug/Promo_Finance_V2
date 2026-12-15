@@ -1,7 +1,9 @@
 // Hook: listagem de NF-e recebidas via puxador SEFAZ (Fase 3).
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 export type ManifestacaoStatus =
   | 'pendente'
@@ -46,6 +48,7 @@ export function useNfeRecebidas(filtros: NfeFiltros = {}) {
 
   return useQuery({
     queryKey: ['nfe-recebidas', empresaId, filtros],
+    enabled: !!empresaId,
     queryFn: async (): Promise<NfeRecebida[]> => {
       let q = supabase
         .from('nfe_recebidas')
@@ -55,12 +58,12 @@ export function useNfeRecebidas(filtros: NfeFiltros = {}) {
         .order('data_emissao', { ascending: false, nullsFirst: false })
         .limit(500);
 
-      if (empresaId) q = q.eq('empresa_id', empresaId);
+      q = q.eq('empresa_id', exigirEmpresa(empresaId));
       if (filtros.status && filtros.status !== 'todos')
         q = q.eq('manifestacao_status', filtros.status);
       if (filtros.emitente)
         q = q.or(
-          `cnpj_emitente.ilike.%${filtros.emitente}%,razao_emitente.ilike.%${filtros.emitente}%`
+          `cnpj_emitente.ilike.${padraoIlikeContem(filtros.emitente)},razao_emitente.ilike.${padraoIlikeContem(filtros.emitente)}`
         );
       if (filtros.dataInicio) q = q.gte('data_emissao', filtros.dataInicio);
       if (filtros.dataFim) q = q.lte('data_emissao', filtros.dataFim);

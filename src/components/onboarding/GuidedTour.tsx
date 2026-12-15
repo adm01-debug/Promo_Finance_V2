@@ -323,6 +323,7 @@ export const GuidedTour = () => {
                     </h3>
                   </div>
                   <Button
+                    aria-label="Sair do tour"
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 -mr-2 -mt-2"

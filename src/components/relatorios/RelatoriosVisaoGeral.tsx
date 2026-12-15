@@ -22,8 +22,7 @@ import { RelatoriosInadimplenciaCard } from './RelatoriosInadimplenciaCard';
 
 interface RelatoriosVisaoGeralProps {
   fluxoMensal:
-    | Array<{ mes: string; receitas: number; despesas: number; saldo: number }>
-    | undefined;
+    Array<{ mes: string; receitas: number; despesas: number; saldo: number }> | undefined;
   despesasPorCategoria: Array<{ nome: string; valor: number; percentual: number }> | undefined;
   receitasPorCliente: Array<{ cliente: string; valor: number }> | undefined;
   inadimplenciaPorMes: Array<{ mes: string; taxa: number; valor: number }> | undefined;
@@ -102,7 +101,7 @@ export function RelatoriosVisaoGeral({
                     tickLine={false}
                   />
                   <Tooltip
-                    formatter={(v: number) => formatCurrency(v)}
+                    formatter={(v) => formatCurrency(Number(v))}
                     contentStyle={ESTILO_TOOLTIP_RELATORIOS}
                     cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 }}
                   />
@@ -209,7 +208,7 @@ export function RelatoriosVisaoGeral({
                         ))}
                       </Pie>
                       <Tooltip
-                        formatter={(v: number) => formatCurrency(v)}
+                        formatter={(v) => formatCurrency(Number(v))}
                         contentStyle={ESTILO_TOOLTIP_RELATORIOS}
                       />
                     </PieChart>
@@ -305,7 +304,7 @@ export function RelatoriosVisaoGeral({
                   tickLine={false}
                 />
                 <Tooltip
-                  formatter={(v: number) => formatCurrency(v)}
+                  formatter={(v) => formatCurrency(Number(v))}
                   contentStyle={ESTILO_TOOLTIP_RELATORIOS}
                 />
                 <Bar dataKey="valor" fill="hsl(var(--primary))" radius={[0, 6, 6, 0]} barSize={18}>

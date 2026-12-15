@@ -75,8 +75,11 @@ describe('useDashboardMetrics', () => {
       ],
       isLoading: false,
     });
-    mockPagar.mockReturnValue({ data: [], isLoading: false });
-    mockReceber.mockReturnValue({ data: [], isLoading: false });
+    mockPagar.mockReturnValue({ data: { rows: [], total: 0, truncado: false }, isLoading: false });
+    mockReceber.mockReturnValue({
+      data: { rows: [], total: 0, truncado: false },
+      isLoading: false,
+    });
     mockClientes.mockReturnValue({ data: [], isLoading: false });
     mockAprovacoes.mockReturnValue({ count: 0 });
     mockDivergencias.mockReturnValue({ divergencias: [] });
@@ -195,7 +198,10 @@ describe('useDashboardMetrics', () => {
       status: 'pendente',
       data_vencimento: '2025-01-01',
     }));
-    mockReceber.mockReturnValue({ data: contas, isLoading: false });
+    mockReceber.mockReturnValue({
+      data: { rows: contas, total: contas.length, truncado: false },
+      isLoading: false,
+    });
     const { result } = renderHook(() => useDashboardMetrics(FILTERS_ALL));
     expect(result.current.topClientesReceita).toHaveLength(10);
     expect(result.current.topClientesReceita[0].receita).toBeGreaterThanOrEqual(

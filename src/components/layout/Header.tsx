@@ -12,7 +12,6 @@ import {
   Languages,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,12 +25,14 @@ import { useTheme } from '@/components/theme/ThemeContext';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { papelEfetivo } from '@/lib/papel-efetivo';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { useAlertas } from '@/hooks/useAlertas';
+import { LIMITE_ALERTAS_HEADER, useAlertas, useAlertasNaoLidos } from '@/hooks/useAlertas';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
+import { EmpresaSwitcher } from './EmpresaSwitcher';
 
 interface HeaderProps {
   sidebarCollapsed?: boolean;
@@ -64,7 +65,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   const { user, profile, role, roleAtual, currentEmpresaId, signOut } = useAuth();
   const navigate = useNavigate();
   const { i18n } = useTranslation();
-  const { data: alertas = [] } = useAlertas();
+  const { data: alertas = [] } = useAlertas({ limite: LIMITE_ALERTAS_HEADER });
   const { data: vinculos = [] } = useUserEmpresas();
 
   const changeLanguage = (lng: string) => {
@@ -74,7 +75,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
     );
   };
 
-  const unreadAlerts = useMemo(() => alertas.filter((a) => !a.lido).length, [alertas]);
+  // Selo pelo contador leve (head), não pela lista recortada em 20 (E-045).
+  const { data: unreadAlerts = 0 } = useAlertasNaoLidos();
 
   const handleSignOut = async () => {
     await signOut();
@@ -92,7 +94,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   };
 
   const ThemeIcon = getThemeIcon();
-  const effectiveRole = roleAtual ?? role;
+  const effectiveRole = papelEfetivo(role, roleAtual, currentEmpresaId);
   const roleInfo = effectiveRole ? roleLabels[effectiveRole] : null;
   const currentEmpresa = useMemo(
     () => vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa ?? null,
@@ -103,6 +105,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   return (
     <header
       ref={ref}
+      aria-label="Barra superior"
       className={cn(
         'fixed top-0 right-0 z-30 h-16 border-b border-border transition-all duration-200 glass-effect bg-background/60 backdrop-blur-xl',
         sidebarCollapsed ? 'left-[80px]' : 'left-[280px]'
@@ -111,24 +114,30 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
       <div className="h-full flex items-center justify-between px-8 gap-6">
         <div className="flex items-center flex-1 max-w-xl gap-4">
           <div className="relative w-full max-w-sm group">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-            <Input
-              placeholder="Comando (Ctrl+K)..."
-              className="pl-11 bg-muted/40 border-black/5 focus:bg-background focus:ring-1 focus:ring-primary/20 h-10 rounded-xl transition-all text-[13px] font-medium placeholder:text-muted-foreground/50 shadow-sm group-hover:bg-muted/60"
-              onFocus={(e) => {
-                e.preventDefault();
-                e.target.blur();
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
-              }}
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors"
             />
+            {/* Botão, não <input readOnly>: o leitor de tela anunciava "editar
+                texto" num campo que não aceita texto. Abre por ativação
+                (clique, Enter, Espaço), nunca ao receber foco. */}
+            <button
+              type="button"
+              aria-label="Comando (Ctrl+K): abrir paleta de comandos"
+              aria-haspopup="dialog"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+              className="flex w-full items-center text-left pl-11 pr-4 py-2 bg-muted/40 border border-black/5 dark:border-white/5 hover:bg-muted/60 focus-visible:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background h-10 rounded-xl transition-all text-[13px] font-medium text-muted-foreground/50 shadow-sm"
+            >
+              Comando (Ctrl+K)...
+            </button>
           </div>
 
           {empresaLabel && (
-            <div className="hidden xl:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-primary/5 border border-primary/10 shadow-sm transition-all hover:bg-primary/10 cursor-default">
-              <div className="h-2 w-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.5)]" />
-              <span className="text-caption text-primary truncate max-w-[200px]">
-                {empresaLabel}
-              </span>
+            <div className="hidden xl:flex items-center">
+              {/* Troca da empresa ativa. Antes o header só exibia o nome num
+                  <div> estático: não havia como mudar de empresa pela UI
+                  depois da primeira escolha. */}
+              <EmpresaSwitcher />
             </div>
           )}
         </div>
@@ -146,9 +155,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Idioma"
+                  title="Idioma"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <Languages className="h-4 w-4" />
+                  <Languages className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-40">
@@ -171,9 +182,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Tema"
+                  title="Tema"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <ThemeIcon className="h-4 w-4" />
+                  <ThemeIcon className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-40">
@@ -203,11 +216,18 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={
+                    unreadAlerts > 0 ? `Notificações (${unreadAlerts} não lidas)` : 'Notificações'
+                  }
+                  title="Notificações"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted relative"
                 >
-                  <Bell className="h-4 w-4" />
+                  <Bell className="h-4 w-4" aria-hidden="true" />
                   {unreadAlerts > 0 && (
-                    <span className="absolute top-2 right-2 h-2 w-2 bg-rose-500 rounded-full border-2 border-white" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 right-2 h-2 w-2 bg-rose-500 rounded-full border-2 border-white"
+                    />
                   )}
                 </Button>
               </DropdownMenuTrigger>
@@ -243,6 +263,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            {/* Fora do botão: o aria-label do botão sobrescreve o conteúdo, e a
+                região viva anuncia quando chega notificação nova. */}
+            <span className="sr-only" aria-live="polite">
+              {unreadAlerts > 0 ? `${unreadAlerts} notificações não lidas` : ''}
+            </span>
           </div>
 
           <div className="w-px h-6 bg-border mx-1 hidden lg:block" />

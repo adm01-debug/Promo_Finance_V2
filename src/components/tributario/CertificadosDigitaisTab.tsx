@@ -63,7 +63,10 @@ function statusVencimento(validoAte: string): {
 
 export function CertificadosDigitaisTab() {
   const { data: vinculos = [], isLoading: loadingEmpresas } = useUserEmpresas();
-  const { data: certificados = [], isLoading: loadingCerts } = useCertificadosDigitais();
+  // E-051: a aba lista as empresas do usuário em lista explícita.
+  const { data: certificados = [], isLoading: loadingCerts } = useCertificadosDigitais(
+    vinculos.map((v) => v.empresa_id)
+  );
   const upload = useUploadCertificado();
   const toggle = useToggleCertificado();
 

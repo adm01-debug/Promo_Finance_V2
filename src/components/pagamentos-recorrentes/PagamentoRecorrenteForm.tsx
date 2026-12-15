@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { z } from 'zod';
 import { format } from 'date-fns';
 import { CalendarIcon, Loader2, Repeat } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,7 @@ export function PagamentoRecorrenteForm({ onSuccess, onCancel }: PagamentoRecorr
   const { data: empresas = [] } = useAllEmpresas();
   const { data: centrosCusto = [] } = useAllCentrosCusto();
 
-  const form = useForm<FormValues>({
+  const form = useForm<z.input<typeof formSchema>, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       descricao: '',
@@ -223,7 +224,7 @@ export function PagamentoRecorrenteForm({ onSuccess, onCancel }: PagamentoRecorr
                       mode="single"
                       selected={field.value}
                       onSelect={field.onChange}
-                      initialFocus
+                      autoFocus
                     />
                   </PopoverContent>
                 </Popover>
@@ -258,7 +259,7 @@ export function PagamentoRecorrenteForm({ onSuccess, onCancel }: PagamentoRecorr
                       mode="single"
                       selected={field.value || undefined}
                       onSelect={field.onChange}
-                      initialFocus
+                      autoFocus
                     />
                   </PopoverContent>
                 </Popover>

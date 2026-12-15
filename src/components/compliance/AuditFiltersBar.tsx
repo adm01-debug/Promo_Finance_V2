@@ -11,6 +11,7 @@ import {
 import { CalendarIcon, RotateCcw, ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { usePersistedState } from '@/lib/persisted-ui-state';
+import { toISOLocal } from '@/lib/formatters';
 
 export interface FiltrosState {
   inicio: string;
@@ -53,7 +54,7 @@ const PRESETS: { label: string; dias: number }[] = [
 
 function isoDays(dias: number) {
   const d = new Date(Date.now() - dias * 24 * 3600 * 1000);
-  return d.toISOString().slice(0, 10);
+  return toISOLocal(d);
 }
 
 export function AuditFiltersBar({

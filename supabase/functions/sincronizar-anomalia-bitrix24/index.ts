@@ -1,6 +1,6 @@
 // Edge Function: sincronizar-anomalia-bitrix24
 // Cria/atualiza uma Tarefa no Bitrix24 quando uma anomalia é revisada
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -8,6 +8,7 @@ import { withEdgeObservability, segundoPlano } from '../_shared/edge-observabili
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const log = createLogger('sincronizar-anomalia-bitrix24');
 
@@ -47,6 +48,8 @@ async function bitrixCall(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
+    // Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.
+    signal: AbortSignal.timeout(15_000),
   });
 
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
@@ -97,10 +100,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -111,25 +111,18 @@ Deno.serve(
       const token = authHeader.replace('Bearer ', '');
       const { data: claimsData, error: claimsErr } = await supabaseAuth.auth.getClaims(token);
       if (claimsErr || !claimsData?.claims) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
       if (inativa) return inativa;
 
       const _raw = await req.json();
-      const _v = await validateContract(_SyncAnomSchema, _raw);
+      const _v = await validateContract(_SyncAnomSchema, _raw, req);
       if (!_v.success) return _v.response;
+      // anomaliaId (uuid) e evento (enum) são obrigatórios no schema: falta de
+      // campo já sai como 422 com `fields` (E-157).
       const body = _v.data as unknown as ReqBody;
-      if (!body.anomaliaId || !body.evento) {
-        return new Response(JSON.stringify({ error: 'Campos obrigatórios ausentes' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
 
       const domain = Deno.env.get('BITRIX24_DOMAIN');
       const bitrixToken = Deno.env.get('BITRIX24_ACCESS_TOKEN');
@@ -149,10 +142,7 @@ Deno.serve(
         .eq('id', body.anomaliaId)
         .maybeSingle();
       if (anomErr || !anomalia) {
-        return new Response(JSON.stringify({ error: 'Anomalia não encontrada' }), {
-          status: 404,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'NOT_FOUND', 'Anomalia não encontrada');
       }
 
       const tipoLabel = TIPO_LABEL[anomalia.tipo_anomalia] ?? anomalia.tipo_anomalia;
@@ -236,10 +226,7 @@ Deno.serve(
       await segundoPlano(log.flush());
       // Detalhe do erro (inclui error_description do Bitrix24) fica só no
       // log — ao cliente vai mensagem genérica, sem internals de terceiros.
-      return new Response(JSON.stringify({ error: 'Erro ao comunicar com o Bitrix24' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

@@ -108,7 +108,13 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
                 <code className="flex-1 text-xs bg-background p-2 rounded border border-border overflow-hidden text-ellipsis whitespace-nowrap">
                   {linkGerado}
                 </code>
-                <Button variant="outline" size="icon" onClick={copyLink} className="shrink-0">
+                <Button
+                  aria-label="Copiar link"
+                  variant="outline"
+                  size="icon"
+                  onClick={copyLink}
+                  className="shrink-0"
+                >
                   <Copy className="h-4 w-4" />
                 </Button>
               </div>

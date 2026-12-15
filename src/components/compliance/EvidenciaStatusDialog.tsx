@@ -22,6 +22,7 @@ import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { toast } from 'sonner';
 import type { GerarStatus, ProgressEvent, GerarResult } from '@/hooks/useGerarEvidenciasStream';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   open: boolean;
@@ -91,7 +92,10 @@ export function EvidenciaStatusDialog({
         if (status !== 'running') onOpenChange(v);
       }}
     >
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-2xl max-h-[85vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {status === 'running' && <Loader2 className="h-5 w-5 animate-spin text-primary" />}
@@ -256,7 +260,7 @@ export function EvidenciaStatusDialog({
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 Fechar
               </Button>
-              <Button onClick={() => window.open(result.signed_url, '_blank')}>
+              <Button onClick={() => openExternal(result.signed_url)}>
                 <Download className="h-4 w-4 mr-2" />
                 Baixar ZIP
               </Button>

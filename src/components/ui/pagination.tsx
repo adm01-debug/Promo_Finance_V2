@@ -122,7 +122,8 @@ export function Pagination({
                 onClick={() => onPageChange(page)}
                 className={cn(sizeClasses[size], isActive && 'pointer-events-none')}
                 aria-label={`Página ${page}`}
-                aria-current={isActive ? 'page' : undefined}
+                // "true", não "page": é a página da lista, não a tela atual (N-064).
+                aria-current={isActive ? 'true' : undefined}
               >
                 {page}
               </Button>

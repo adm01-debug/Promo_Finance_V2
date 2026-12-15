@@ -1,0 +1,31 @@
+{
+  "descricao": "Cobrança recebida: v1 sem id; a v2 leva id = payment:<id>:<evento> (chave que a v1 deriva).",
+  "headers": {
+    "asaas-access-token": "token-compat"
+  },
+  "v1": {
+    "event": "PAYMENT_RECEIVED",
+    "payment": {
+      "id": "pay_123",
+      "status": "RECEIVED"
+    }
+  },
+  "v2": {
+    "event": "PAYMENT_RECEIVED",
+    "payment": {
+      "id": "pay_123",
+      "status": "RECEIVED"
+    },
+    "id": "payment:pay_123:PAYMENT_RECEIVED"
+  },
+  "linhas": {
+    "asaas_payments": {
+      "id": "loc-1",
+      "status": "PENDING",
+      "asaas_id": "pay_123",
+      "conta_receber_id": "cr-1",
+      "valor": 10
+    }
+  },
+  "efeitos": ["PATCH asaas_payments", "POST asaas_audit_trail", "PATCH contas_receber"]
+}

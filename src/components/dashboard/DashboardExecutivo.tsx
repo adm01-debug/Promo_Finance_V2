@@ -1,27 +1,16 @@
 import { useState, ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Wallet,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  AlertTriangle,
-  BarChart3,
-  ShieldCheck,
-  ShieldAlert,
-  FileText,
-  Download,
-} from 'lucide-react';
+import { BarChart3, ShieldCheck, ShieldAlert, FileText, Download } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useDashboardConfig, DashboardWidget } from '@/hooks/useDashboardConfig';
-import { useDashboardMetrics } from '@/hooks/useDashboardMetrics';
+import { useDashboardMetrics, normalizeFilterSentinel } from '@/hooks/useDashboardMetrics';
 import { PrevisaoIA } from './PrevisaoIA';
 import { AlertasPreditivosPanel } from './AlertasPreditivosPanel';
 import { MetasFinanceirasPanel } from './MetasFinanceirasPanel';
 import { DashboardConfigDialog } from './DashboardConfigDialog';
 import { DashboardSkeleton } from './DashboardSkeleton';
-import { HeroKPICard, HeroKPIGrid } from './HeroKPICards';
 import { DashboardFiltersHeader } from './DashboardFiltersHeader';
 import { SecondaryKPICards } from './SecondaryKPICards';
 import { FluxoCaixaChart } from './FluxoCaixaChart';
@@ -36,35 +25,25 @@ import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSeg
 import { BenchmarkingSetorial } from '@/components/analytics/BenchmarkingSetorial';
 import { AlertasOrcamento } from './AlertasOrcamento';
 import { AlertasCatalogosFiscaisCard } from './AlertasCatalogosFiscaisCard';
-
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { containerVariants, itemVariants } from './DashboardExecutivo.helpers';
+import { SectionDivider } from './SectionDivider';
+import { DashboardExecutivoConteudo } from './DashboardExecutivoConteudo';
+import { exportarResumoDashboard } from './dashboard-executivo-export';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
-} as const;
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
-} as const;
-
-function SectionDivider({ label, icon: Icon }: { label: string; icon: React.ElementType }) {
-  return (
-    <div className="flex items-center gap-4 py-4">
-      <div className="flex items-center gap-3 shrink-0">
-        <div className="h-9 w-9 rounded-xl bg-primary/5 flex items-center justify-center border border-primary/10 shadow-sm">
-          <Icon className="h-4 w-4 text-primary" />
-        </div>
-        <span className="text-caption text-muted-foreground/80">{label}</span>
-      </div>
-      <div className="flex-1 h-[2px] bg-gradient-to-r from-border/50 to-transparent rounded-full" />
-    </div>
-  );
-}
+// FE-01: sm e md apontavam para a MESMA classe (`2xl:col-span-1`), então
+// "Pequeno" e "Médio" no dialog de configuração davam exatamente o mesmo
+// resultado visual. O grid tem 2 colunas a partir de 2xl; md ocupa as duas
+// em telas médias (lg) e volta a 1 coluna em 2xl, abrindo um degrau real
+// entre os três tamanhos.
+const WIDGET_SIZE_CLASS: Record<DashboardWidget['size'], string> = {
+  sm: '2xl:col-span-1',
+  md: 'lg:col-span-2 2xl:col-span-1',
+  lg: '2xl:col-span-2',
+};
 
 export const DashboardExecutivo = () => {
   const { currentEmpresaId } = useAuth();
@@ -73,7 +52,7 @@ export const DashboardExecutivo = () => {
   const [periodoFluxo, setPeriodoFluxo] = useState('30');
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
 
-  const { widgets, resetToDefault } = useDashboardConfig();
+  const { widgets, resetToDefault, toggleWidget, resizeWidget } = useDashboardConfig();
 
   const metrics = useDashboardMetrics({
     empresaFilter,
@@ -81,13 +60,24 @@ export const DashboardExecutivo = () => {
     periodoFluxo,
   });
 
+  // Mesmo criterio de empresa dos demais KPIs (useDashboardMetrics:88-90):
+  // sem este escopo o card somava os bloqueios de todas as empresas acessiveis
+  // mesmo com uma empresa selecionada no filtro.
+  const empresaDuplicidades = normalizeFilterSentinel(empresaFilter) ?? currentEmpresaId ?? null;
+
   const { data: duplicateStats } = useQuery({
-    queryKey: ['bloqueios-duplicidade-stats'],
+    queryKey: ['bloqueios-duplicidade-stats', empresaDuplicidades],
     queryFn: async () => {
-      const { data, error } = await supabase
+      let query = supabase
         .from('bloqueios_duplicidade')
         .select('valor_bloqueado')
         .order('created_at', { ascending: false });
+
+      if (empresaDuplicidades) {
+        query = query.eq('empresa_id', empresaDuplicidades);
+      }
+
+      const { data, error } = await query;
 
       if (error) throw error;
       return {
@@ -227,91 +217,11 @@ export const DashboardExecutivo = () => {
 
         {/* Hero KPIs Section */}
         <motion.div variants={itemVariants}>
-          <HeroKPIGrid layout="hero-first">
-            <HeroKPICard
-              title="Saldo Consolidado"
-              value={metrics.saldoTotal}
-              icon={Wallet}
-              iconColor="text-blue-600"
-              iconBg="bg-blue-50"
-              accentColor="hsl(221 100% 50%)"
-              href="/contas-bancarias"
-              size="hero"
-              badge={`${metrics.contasBancariasFiltradas.length} contas ativas`}
-              tooltip="Saldo total disponível em todas as contas conectadas"
-            />
-            <HeroKPICard
-              title="Previsão de Recebimento"
-              value={metrics.totalReceber}
-              previousValue={metrics.totalReceber - metrics.receitasMes}
-              icon={ArrowDownCircle}
-              iconColor="text-emerald-600"
-              iconBg="bg-emerald-50"
-              accentColor="hsl(150, 70%, 42%)"
-              href="/contas-receber"
-              size="primary"
-              badge={
-                metrics.receitasMes > 0
-                  ? formatCurrency(metrics.receitasMes) + ' recebido'
-                  : undefined
-              }
-            />
-            <HeroKPICard
-              title="Compromissos a Pagar"
-              value={metrics.totalPagar}
-              previousValue={metrics.totalPagar - metrics.despesasMes}
-              icon={ArrowUpCircle}
-              iconColor="text-rose-600"
-              iconBg="bg-rose-50"
-              accentColor="hsl(0, 78%, 55%)"
-              href="/contas-pagar"
-              size="primary"
-              badge={
-                metrics.despesasMes > 0 ? formatCurrency(metrics.despesasMes) + ' pago' : undefined
-              }
-            />
-            <HeroKPICard
-              title="Índice de Inadimplência"
-              value={metrics.inadimplencia}
-              icon={AlertTriangle}
-              iconColor={
-                metrics.inadimplencia > 10
-                  ? 'text-rose-600'
-                  : metrics.inadimplencia > 5
-                    ? 'text-amber-600'
-                    : 'text-emerald-600'
-              }
-              iconBg={
-                metrics.inadimplencia > 10
-                  ? 'bg-rose-50'
-                  : metrics.inadimplencia > 5
-                    ? 'bg-amber-50'
-                    : 'bg-emerald-50'
-              }
-              accentColor={
-                metrics.inadimplencia > 10
-                  ? 'hsl(0, 78%, 55%)'
-                  : metrics.inadimplencia > 5
-                    ? 'hsl(42, 95%, 48%)'
-                    : 'hsl(150, 70%, 42%)'
-              }
-              href="/cobrancas"
-              size="primary"
-              isPercentage
-              isCurrency={false}
-              badge={inadimplenciaBadge}
-              badgeVariant={inadimplenciaBadgeVariant}
-              riskLevel={
-                metrics.inadimplencia > 15
-                  ? 'critical'
-                  : metrics.inadimplencia > 10
-                    ? 'high'
-                    : metrics.inadimplencia > 5
-                      ? 'medium'
-                      : 'none'
-              }
-            />
-          </HeroKPIGrid>
+          <DashboardExecutivoConteudo
+            metrics={metrics}
+            inadimplenciaBadge={inadimplenciaBadge}
+            inadimplenciaBadgeVariant={inadimplenciaBadgeVariant}
+          />
         </motion.div>
 
         {/* Key Metrics Grid */}
@@ -335,7 +245,9 @@ export const DashboardExecutivo = () => {
             {/* Smart Actions Panel */}
             <motion.div variants={itemVariants}>
               <CentroAcoesInteligentes
-                empresaId={empresaFilter !== 'all' ? empresaFilter : undefined}
+                empresaId={
+                  empresaFilter !== 'all' ? empresaFilter : metrics.empresas.map((e) => e.id)
+                }
               />
             </motion.div>
 
@@ -411,12 +323,18 @@ export const DashboardExecutivo = () => {
                       Exporte trilhas de auditoria completas para conciliações bancárias impecáveis.
                     </p>
                     <div className="flex items-center gap-2 pt-2">
-                      <Button className="premium-button">Gerar PDF</Button>
+                      <Button
+                        className="premium-button"
+                        onClick={() => exportarResumoDashboard(metrics, duplicateStats, 'pdf')}
+                      >
+                        Gerar PDF
+                      </Button>
 
                       <Button
                         variant="ghost"
                         size="sm"
                         className="premium-button bg-transparent border-black/5 text-muted-foreground hover:text-foreground"
+                        onClick={() => exportarResumoDashboard(metrics, duplicateStats, 'csv')}
                       >
                         Outros formatos
                       </Button>
@@ -425,11 +343,17 @@ export const DashboardExecutivo = () => {
                 </motion.div>
               </div>
 
-              <motion.div variants={itemVariants} className="space-y-6">
+              <motion.div
+                variants={itemVariants}
+                className="grid grid-cols-1 2xl:grid-cols-2 gap-6"
+              >
                 {widgets
                   .filter((w) => w.visible)
                   .map((widget) => (
-                    <div key={widget.id} className="w-full">
+                    <div
+                      key={widget.id}
+                      className={`min-w-0 ${WIDGET_SIZE_CLASS[widget.size] ?? '2xl:col-span-2'}`}
+                    >
                       {renderWidget(widget)}
                     </div>
                   ))}
@@ -458,8 +382,8 @@ export const DashboardExecutivo = () => {
         open={configDialogOpen}
         onOpenChange={setConfigDialogOpen}
         widgets={widgets}
-        onToggleWidget={() => {}}
-        onResizeWidget={() => {}}
+        onToggleWidget={toggleWidget}
+        onResizeWidget={resizeWidget}
         onResetToDefault={resetToDefault}
       />
     </div>

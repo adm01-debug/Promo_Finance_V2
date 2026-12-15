@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import {
   Building2,
   Check,
@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { navigateWithUnsavedGuard, textoTrocaEmpresa } from '@/lib/unsaved-guard';
 
 function getInitials(label: string): string {
   return (
@@ -42,6 +43,7 @@ function getInitials(label: string): string {
 export function EmpresaSwitcher() {
   const { data: vinculos = [], isLoading } = useUserEmpresas();
   const [open, setOpen] = useState(false);
+  const listaId = useId();
   const [currentId, setCurrentId] = useState<string | null>(getCurrentEmpresaId());
 
   useEffect(() => {
@@ -66,12 +68,22 @@ export function EmpresaSwitcher() {
   if (isLoading || vinculos.length === 0) return null;
 
   const switchTo = (id: string) => {
-    setCurrentEmpresaId(id);
-    setCurrentId(id);
     setOpen(false);
-    toast.success('Empresa alterada com sucesso', {
-      description: 'Todos os dashboards e filtros foram sincronizados.',
-    });
+    const trocar = () => {
+      setCurrentEmpresaId(id);
+      setCurrentId(id);
+      toast.success('Empresa alterada com sucesso', {
+        description: 'Todos os dashboards e filtros foram sincronizados.',
+      });
+    };
+    if (id === currentId) return trocar();
+    // Formulário sujo: a troca resetaria o cache por baixo de um lançamento
+    // ainda na tela — confirma antes (N-123).
+    const atual = vinculos.find((v) => v.empresa_id === currentId)?.empresa;
+    navigateWithUnsavedGuard(
+      trocar,
+      textoTrocaEmpresa(atual?.nome_fantasia || atual?.razao_social)
+    );
   };
 
   const goTo = (path: string) => {
@@ -100,7 +112,7 @@ export function EmpresaSwitcher() {
   return (
     <div className="flex items-center gap-2">
       {/* Quick switch pills - 4 empresas do Grupo Promo Brindes */}
-      <div className="hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-card/5 border border-white/10 backdrop-blur-sm">
+      <div className="hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-card/5 border border-line-2 backdrop-blur-sm">
         {quickAccess.map((v) => {
           const label = v.empresa.nome_fantasia || v.empresa.razao_social;
           const isActive = v.empresa_id === currentId;
@@ -116,7 +128,7 @@ export function EmpresaSwitcher() {
                     'relative h-9 px-3 rounded-xl flex items-center gap-2 text-[10px] font-black transition-all duration-500 border group',
                     isActive
                       ? 'bg-primary text-primary-foreground border-primary shadow-[0_8px_20px_-4px_rgba(var(--primary),0.4)] scale-105 z-10'
-                      : 'bg-transparent text-foreground/40 border-transparent hover:bg-card/10 hover:text-white hover:border-white/10'
+                      : 'bg-transparent text-foreground/40 border-transparent hover:bg-card/10 hover:text-white hover:border-line-2'
                   )}
                 >
                   <span className="tracking-tighter uppercase whitespace-nowrap">
@@ -132,13 +144,13 @@ export function EmpresaSwitcher() {
                     </motion.span>
                   )}
                   {!isActive && (
-                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 blur-md rounded-xl transition-opacity" />
+                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 blur-md rounded-xl transition-opacity" />
                   )}
                 </button>
               </TooltipTrigger>
               <TooltipContent
                 side="bottom"
-                className="text-[10px] font-bold bg-background/95 backdrop-blur-md border-white/10"
+                className="text-[10px] font-bold bg-background/95 backdrop-blur-md border-line-2"
               >
                 <div className="flex flex-col gap-0.5">
                   <span className="text-foreground uppercase tracking-wider">{label}</span>
@@ -158,7 +170,9 @@ export function EmpresaSwitcher() {
           <Button
             variant="outline"
             role="combobox"
-            className="gap-2 max-w-[260px] h-10 rounded-xl border-white/10 bg-card/5 hover:bg-card/10 text-foreground transition-all duration-300"
+            aria-expanded={open}
+            aria-controls={listaId}
+            className="gap-2 max-w-[260px] h-10 rounded-xl border-line-2 bg-card/5 hover:bg-card/10 text-foreground transition-all duration-300"
             aria-label="Selecionar empresa"
           >
             <Building2 className="h-4 w-4 shrink-0 text-primary" />
@@ -175,6 +189,7 @@ export function EmpresaSwitcher() {
           </Button>
         </PopoverTrigger>
         <PopoverContent
+          id={listaId}
           className="w-[360px] p-0 rounded-2xl overflow-hidden border-border/40 shadow-2xl"
           align="end"
         >

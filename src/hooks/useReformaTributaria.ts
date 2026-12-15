@@ -5,6 +5,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { useToast } from '@/hooks/use-toast';
 import { secureRandomInt } from '@/lib/secure-random';
 import {
@@ -41,11 +42,17 @@ export function normalizarEmpresaId(value?: string | null): string | undefined {
 
 // HOOK PRINCIPAL
 
-export function useReformaTributaria(empresaIdFiltro?: string) {
+/**
+ * `empresaIdFiltro`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardReformaTributaria). Sem empresa, as métricas não consultam (E-051).
+ */
+export function useReformaTributaria(empresaIdFiltro?: EscopoEmpresas) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const empresaId = normalizarEmpresaId(empresaIdFiltro);
+  const empresaId =
+    typeof empresaIdFiltro === 'string' ? normalizarEmpresaId(empresaIdFiltro) : undefined;
+  const ids = idsDoEscopo(empresaIdFiltro);
 
   // Persistência do ano de referência
   const [anoReferencia, setAnoReferenciaState] = useState<number>(() => {
@@ -90,11 +97,13 @@ export function useReformaTributaria(empresaIdFiltro?: string) {
   // MÉTRICAS DO DASHBOARD (DADOS REAIS)
   // ========================
 
-  const queryKey = ['reforma-tributaria-metricas', anoReferencia, empresaId ?? 'all'] as const;
+  const queryKey = ['reforma-tributaria-metricas', anoReferencia, ids] as const;
 
   const { data: metricas, isLoading: isLoadingMetricas } = useQuery({
     queryKey,
+    enabled: ids.length > 0,
     queryFn: async (): Promise<MetricasReformaTributaria> => {
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
       const inicioAno = `${anoReferencia}-01-01`;
       const fimAno = `${anoReferencia}-12-31`;
 
@@ -106,7 +115,7 @@ export function useReformaTributaria(empresaIdFiltro?: string) {
         )
         .gte('data_operacao', inicioAno)
         .lte('data_operacao', fimAno);
-      if (empresaId) opsQuery = opsQuery.eq('empresa_id', empresaId);
+      opsQuery = opsQuery.in('empresa_id', ids);
       const { data: operacoes, error: errOps } = await opsQuery;
       if (errOps) throw errOps;
 
@@ -117,7 +126,7 @@ export function useReformaTributaria(empresaIdFiltro?: string) {
           'cbs_a_pagar, ibs_a_pagar, is_a_pagar, icms_residual, iss_residual, pis_residual, cofins_residual'
         )
         .eq('ano', anoReferencia);
-      if (empresaId) apQuery = apQuery.eq('empresa_id', empresaId);
+      apQuery = apQuery.in('empresa_id', ids);
       const { data: apuracoes, error: errAp } = await apQuery;
       if (errAp) throw errAp;
 

@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { parseDateOnly, toISOLocal, todayISOLocal } from '@/lib/formatters';
 import { useState, useEffect, useRef, type ComponentProps } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,6 +22,8 @@ import { sounds } from '@/lib/sound-feedback';
 import { logger } from '@/lib/logger';
 import { ConflitoVersaoError, updateComLockOtimista } from '@/lib/optimistic-lock';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
+import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
+import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Form } from '@/components/ui/form';
@@ -29,6 +31,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -42,7 +46,14 @@ const contaReceberSchema = z.object({
   categoria_id: z.string().optional(),
   conta_bancaria_id: z.string().optional(),
   vendedor_id: z.string().optional(),
-  tipo_cobranca: z.enum(['boleto', 'pix', 'cartao', 'transferencia', 'dinheiro']),
+  tipo_cobranca: z.enum([
+    'boleto',
+    'pix',
+    'cartao_credito',
+    'cartao_debito',
+    'transferencia',
+    'dinheiro',
+  ]),
   numero_documento: z.string().max(50).optional(),
   codigo_barras: z.string().max(100).optional(),
   chave_pix: z.string().max(100).optional(),
@@ -69,6 +80,8 @@ interface ContaReceber {
   categoria_id: string | null;
   conta_bancaria_id: string | null;
   tipo_cobranca: string;
+  codigo_barras: string | null;
+  link_boleto: string | null;
   updated_at: string;
 }
 
@@ -111,6 +124,12 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
 
   // Navegar fora com o form sujo pede confirmação ("Descartar alterações?")
   useUnsavedChangesGuard(open && form.formState.isDirty);
+  // Rascunho automático da criação (N-127).
+  const rascunho = useRascunhoFormulario({
+    tipo: 'conta-receber',
+    form,
+    ativo: open && !isEditing,
+  });
 
   // Fechar o Dialog (Escape, overlay, X, Cancelar) com o form sujo pede
   // confirmação — sem isto o descarte era silencioso. Usa o AlertDialog
@@ -148,6 +167,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         categoria_id: conta.categoria_id || undefined,
         conta_bancaria_id: conta.conta_bancaria_id || undefined,
         tipo_cobranca: conta.tipo_cobranca as ContaReceberFormData['tipo_cobranca'],
+        codigo_barras: conta.codigo_barras || undefined,
+        link_boleto: conta.link_boleto || undefined,
       });
       if (conta.cliente_id) setShowClienteSelect(true);
     } else if (!conta && open) {
@@ -172,12 +193,10 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       const finalContaId =
         data.conta_bancaria_id === 'none' ? null : data.conta_bancaria_id || null;
 
-      const { error } = await supabase.from('contas_receber').insert({
+      const base = {
         cliente_id: data.cliente_id || null,
         cliente_nome: data.cliente_nome,
         descricao: data.descricao,
-        valor: data.valor,
-        data_vencimento: data.data_vencimento,
         data_emissao: data.data_emissao || todayISOLocal(),
         empresa_id: data.empresa_id,
         centro_custo_id: data.centro_custo_id || null,
@@ -186,21 +205,52 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         vendedor_id: data.vendedor_id || null,
         tipo_cobranca: data.tipo_cobranca,
         numero_documento: data.numero_documento || null,
-        // TODO: colunas 'codigo_barras' e 'link_boleto' não existem em contas_receber no types.ts (removidas)
+        codigo_barras: data.codigo_barras || null,
+        link_boleto: data.link_boleto || null,
         chave_pix: data.chave_pix || null,
         observacoes: data.observacoes || null,
-        // TODO: coluna 'frequencia_recorrencia' não existe em contas_receber no types.ts (removida)
+        frequencia_recorrencia: data.recorrente ? data.frequencia_recorrencia || 'mensal' : null,
         user_id: user.id,
         status: 'pendente',
         etapa_cobranca: 'preventiva',
         recorrente: data.recorrente || false,
+      };
+
+      // CR-02: o formulário dizia "Criar N Parcelas" e gravava UM título pelo
+      // valor total. Cada parcela vira um título próprio em
+      // numero_parcela_atual/total_parcelas (é o que a listagem e o detalhe
+      // exibem como "3/6"); a última absorve o resto da divisão em centavos.
+      const numeroParcelas =
+        data.parcelado && (data.numero_parcelas ?? 0) >= 2 ? (data.numero_parcelas as number) : 1;
+      const valorCentavos = Math.round((data.valor || 0) * 100);
+      const centavosPorParcela = Math.floor(valorCentavos / numeroParcelas);
+      const vencimentoBase = parseDateOnly(data.data_vencimento);
+
+      const linhas = Array.from({ length: numeroParcelas }, (_, indice) => {
+        const ultima = indice === numeroParcelas - 1;
+        const centavos = ultima
+          ? valorCentavos - centavosPorParcela * (numeroParcelas - 1)
+          : centavosPorParcela;
+        const vencimento = new Date(vencimentoBase);
+        vencimento.setMonth(vencimento.getMonth() + indice);
+        return {
+          ...base,
+          valor: centavos / 100,
+          data_vencimento: toISOLocal(vencimento),
+          numero_parcela_atual: numeroParcelas > 1 ? indice + 1 : null,
+          total_parcelas: numeroParcelas > 1 ? numeroParcelas : null,
+          parcela_atual: numeroParcelas > 1 ? indice + 1 : null,
+        };
       });
+
+      const { error } = await supabase.from('contas_receber').insert(linhas);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
+      rascunho.limpar();
       form.reset();
       onOpenChange(false);
     },
@@ -235,7 +285,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
           conta_bancaria_id: data.conta_bancaria_id || null,
           tipo_cobranca: data.tipo_cobranca,
           numero_documento: data.numero_documento || null,
-          // TODO: colunas 'codigo_barras' e 'link_boleto' não existem em contas_receber no types.ts (removidas)
+          codigo_barras: data.codigo_barras || null,
+          link_boleto: data.link_boleto || null,
           chave_pix: data.chave_pix || null,
           observacoes: data.observacoes || null,
         }
@@ -248,7 +299,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       // Aguarda a recarga antes de fechar: reabrir o mesmo recebível com a
       // lista velha forneceria o updated_at pré-save e o próximo envio
       // cairia em falso conflito.
-      await queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      await invalidarContaReceber(queryClient);
       toast({ title: 'Conta atualizada', description: 'Alterações salvas.' });
       onOpenChange(false);
     },
@@ -256,7 +307,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       logger.error('Error updating conta receber:', error);
       if (error instanceof ConflitoVersaoError) {
         if (!conta) return;
-        queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+        invalidarContaReceber(queryClient);
         const contaId = conta.id;
         supabase
           .from('contas_receber')
@@ -290,6 +341,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
               conta_bancaria_id: row.conta_bancaria_id || undefined,
               tipo_cobranca: row.tipo_cobranca as ContaReceberFormData['tipo_cobranca'],
               numero_documento: row.numero_documento || undefined,
+              codigo_barras: row.codigo_barras || undefined,
+              link_boleto: row.link_boleto || undefined,
               chave_pix: row.chave_pix || undefined,
               observacoes: row.observacoes || undefined,
             });
@@ -330,7 +383,10 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   return (
     <>
       <Dialog open={open} onOpenChange={requestClose}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent
+          aria-describedby={undefined}
+          className="max-w-2xl max-h-[90vh] overflow-y-auto"
+        >
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-display">
               <div
@@ -348,6 +404,11 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
               {isEditing ? 'Editar Conta a Receber' : 'Nova Conta a Receber'}
             </DialogTitle>
           </DialogHeader>
+          <RascunhoBanner
+            em={rascunho.rascunhoEm}
+            onRecuperar={rascunho.recuperar}
+            onDescartar={rascunho.descartar}
+          />
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
@@ -366,10 +427,12 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
                 />
 
                 {isEditing && conta?.id && (
-                  <div className="pt-6 border-t border-white/5">
+                  <div className="pt-6 border-t border-line">
                     <AnexoList entidadeId={conta.id} entidadeTipo="contas_receber" />
                   </div>
                 )}
+
+                <CamposPersonalizados entityType="contas_receber" registro={conta} />
               </div>
 
               <div className="flex justify-end gap-3 pt-4 border-t">

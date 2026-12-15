@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-
 import {
   CheckCircle2,
   Download,
@@ -50,33 +49,18 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
-import {
-  getNfeXmlSignedUrl,
-  useNfeRecebidas,
-  type ManifestacaoStatus,
-  type NfeFiltros,
-  type NfeRecebida,
-} from '@/hooks/useNfeRecebidas';
-import {
-  MANIFESTACAO_LABEL,
-  useManifestarNfe,
-  type ManifestacaoTipo,
-} from '@/hooks/useManifestarNfe';
+import { getNfeXmlSignedUrl, useNfeRecebidas } from '@/hooks/useNfeRecebidas';
+import type { NfeFiltros, NfeRecebida } from '@/hooks/useNfeRecebidas';
+import { MANIFESTACAO_LABEL, useManifestarNfe } from '@/hooks/useManifestarNfe';
+import type { ManifestacaoTipo } from '@/hooks/useManifestarNfe';
 import { useDesvincularNfe } from '@/hooks/useNfeVinculo';
 import { NfeVinculoDialog } from '@/components/tributario/NfeVinculoDialog';
-
-const STATUS_LABELS: Record<
-  ManifestacaoStatus,
-  { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }
-> = {
-  pendente: { label: 'Pendente', variant: 'outline' },
-  ciencia: { label: 'Ciência', variant: 'secondary' },
-  confirmada: { label: 'Confirmada', variant: 'default' },
-  desconhecida: { label: 'Desconhecida', variant: 'secondary' },
-  nao_realizada: { label: 'Não realizada', variant: 'destructive' },
-};
-
-const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+import { CertificadoAusenteAlert } from '@/components/tributario/CertificadoAusenteAlert';
+import { useCertificadoAtivo } from '@/hooks/useCertificadoAtivo';
+import { KpiCard } from './KpiCard';
+import { currency, STATUS_LABELS } from './NfeRecebidas.helpers';
+import { openExternal } from '@/lib/open-external';
+import { parseDateOnly } from '@/lib/formatters';
 
 export default function NfeRecebidasPage() {
   const [filtros, setFiltros] = useState<NfeFiltros>({
@@ -85,6 +69,8 @@ export default function NfeRecebidasPage() {
   });
   const { data = [], isLoading, refetch, isFetching } = useNfeRecebidas(filtros);
   const manifestar = useManifestarNfe();
+  const { temCertificadoAtivo, verificado } = useCertificadoAtivo();
+  const semCertificado = verificado && !temCertificadoAtivo;
   const desvincular = useDesvincularNfe();
 
   const [justDialog, setJustDialog] = useState<{ nfe: NfeRecebida; tipo: ManifestacaoTipo } | null>(
@@ -110,7 +96,7 @@ export default function NfeRecebidasPage() {
       toast.error('Falha ao gerar link do XML');
       return;
     }
-    window.open(url, '_blank', 'noopener');
+    openExternal(url);
   }
 
   function iniciarManifestacao(nfe: NfeRecebida, tipo: ManifestacaoTipo) {
@@ -153,6 +139,8 @@ export default function NfeRecebidasPage() {
             Atualizar
           </Button>
         </header>
+
+        <CertificadoAusenteAlert />
 
         <div className="grid gap-4 md:grid-cols-4">
           <KpiCard
@@ -286,7 +274,7 @@ export default function NfeRecebidasPage() {
                       </TableCell>
                       <TableCell className="text-sm">
                         {n.data_emissao
-                          ? formatDistanceToNow(new Date(n.data_emissao), {
+                          ? formatDistanceToNow(parseDateOnly(n.data_emissao), {
                               addSuffix: true,
                               locale: ptBR,
                             })
@@ -332,7 +320,11 @@ export default function NfeRecebidasPage() {
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="outline" size="sm" disabled={manifestar.isPending}>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={manifestar.isPending || semCertificado}
+                              >
                                 {manifestar.isPending &&
                                 manifestar.variables?.chave_acesso === n.chave_acesso ? (
                                   <Loader2 className="mr-1 h-4 w-4 animate-spin" />
@@ -413,35 +405,5 @@ export default function NfeRecebidasPage() {
         onClose={() => setVincDialog(null)}
       />
     </>
-  );
-}
-
-function KpiCard({
-  label,
-  value,
-  icon,
-  tone,
-}: {
-  label: string;
-  value: string;
-  icon?: React.ReactNode;
-  tone?: 'warning' | 'muted';
-}) {
-  const valueClass =
-    tone === 'warning'
-      ? 'text-warning'
-      : tone === 'muted'
-        ? 'text-muted-foreground'
-        : 'text-foreground';
-  return (
-    <Card>
-      <CardContent className="flex items-center justify-between p-4">
-        <div>
-          <div className="text-xs text-muted-foreground">{label}</div>
-          <div className={`mt-1 text-2xl font-semibold ${valueClass}`}>{value}</div>
-        </div>
-        {icon && <div className="text-muted-foreground">{icon}</div>}
-      </CardContent>
-    </Card>
   );
 }

@@ -44,6 +44,10 @@ function severityBadge(sev: string) {
 }
 
 export default function AdminErrosFrontend() {
+  return <AdminErrosFrontendConteudo />;
+}
+
+function AdminErrosFrontendConteudo() {
   const [win, setWin] = useState<ErrorWindow>('7d');
   const [severity, setSeverity] = useState<string>('todos');
   const [busca, setBusca] = useState('');

@@ -172,7 +172,12 @@ export function InsightsFluxoIA({
                 )}
               </Button>
               {analise && (
-                <Button variant="ghost" size="icon" onClick={() => setIsExpanded(!isExpanded)}>
+                <Button
+                  aria-label={isExpanded ? 'Recolher insights' : 'Expandir insights'}
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsExpanded(!isExpanded)}
+                >
                   {isExpanded ? (
                     <ChevronUp className="h-4 w-4" />
                   ) : (

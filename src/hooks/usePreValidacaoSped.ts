@@ -104,13 +104,13 @@ export function usePreValidacaoSped(
         const v = Number(p.valor) || 0;
         totalPartidas++;
         if (!p.conta_id || !p.conta) partidasSemConta++;
-        if (p.tipo === 'D') {
+        if (p.tipo === 'debito') {
           dLanc += v;
           debitoRazao += v;
           // Heurística de classificação por código (3 = receita, 4/5 = despesa)
           const codigo = p.conta?.codigo || '';
           if (codigo.startsWith('3')) receitaRazao -= v;
-        } else if (p.tipo === 'C') {
+        } else if (p.tipo === 'credito') {
           cLanc += v;
           creditoRazao += v;
           const codigo = p.conta?.codigo || '';

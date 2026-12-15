@@ -4,6 +4,13 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('send-device-alert');
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
@@ -23,17 +30,16 @@ const handler = async (req: Request): Promise<Response> => {
     return new Response(null, { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
   }
 
   const auth = await exigirUsuario(req);
   if (!auth.ok) return auth.resposta;
 
   try {
-    const raw = await req.json();
+    const __json = await parseJsonBody(req, 'send-device-alert');
+    if (!__json.success) return __json.response;
+    const raw = __json.data;
     const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
     const Schema = z
@@ -47,21 +53,15 @@ const handler = async (req: Request): Promise<Response> => {
       })
       .passthrough();
     const parsed = validatePayload(Schema, raw, 'send-device-alert');
-    if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+    if (!parsed.success) return parsed.response;
     const { userId, email, browser, os, deviceType, timestamp } = parsed.data as DeviceAlertRequest;
     if (userId !== auth.dados.userId || !auth.dados.email) {
-      return new Response(JSON.stringify({ error: 'destinatario_nao_autorizado' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'destinatario_nao_autorizado');
     }
     // O email do body é apenas legado de contrato; a identidade autenticada é
     // a única fonte autorizada do destinatário.
     if (email.toLowerCase() !== auth.dados.email.toLowerCase()) {
-      return new Response(JSON.stringify({ error: 'destinatario_nao_autorizado' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'destinatario_nao_autorizado');
     }
 
     log.info(`Sending new device alert to authenticated user ${userId}`);
@@ -134,21 +134,25 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${RESEND_API_KEY}`,
+    const { text: resText } = await fetchComTimeout(
+      'https://api.resend.com/emails',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: Deno.env.get('RESEND_FROM') ?? 'Segurança <onboarding@resend.dev>',
+          to: [email],
+          subject: '⚠️ Novo dispositivo detectado em sua conta',
+          html: emailHtml,
+        }),
       },
-      body: JSON.stringify({
-        from: 'Segurança <onboarding@resend.dev>',
-        to: [email],
-        subject: '⚠️ Novo dispositivo detectado em sua conta',
-        html: emailHtml,
-      }),
-    });
+      RESEND_TIMEOUT_MS
+    );
 
-    const data = await res.json();
+    const data = JSON.parse(resText);
     log.info('Device alert email sent:', { context: { args: [data] } });
 
     return new Response(JSON.stringify({ success: true, data }), {
@@ -160,10 +164,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return problem(req, 'INTERNAL', error.message);
   }
 };
 

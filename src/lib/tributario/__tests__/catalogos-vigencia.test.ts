@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { normalizarReferencia } from '@/lib/tributario/catalogos/repositorio';
+import { todayISOLocal } from '@/lib/formatters';
 
-const HOJE = new Date().toISOString().slice(0, 10);
+const HOJE = todayISOLocal();
 
 describe('normalizarReferencia', () => {
   it('mantém datas ISO válidas', () => {

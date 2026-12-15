@@ -5,6 +5,9 @@ export interface BloqueioRow {
   motivo_bloqueio: string;
   valor_bloqueado: number | null;
   match_type: string | null;
+  status?: string | null;
+  resolvido_em?: string | null;
+  observacao_resolucao?: string | null;
   campos_conflitantes: unknown;
   dados_tentativa: {
     fornecedor_nome?: string;

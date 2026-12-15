@@ -19,13 +19,13 @@ import {
   useContasReceber,
   useDashboardKPIs,
 } from '@/hooks/useFinancialData';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { EmpresaKpiCards } from '@/components/dashboard-empresa/EmpresaKpis';
 import { EmpresaChartsSection } from '@/components/dashboard-empresa/EmpresaCharts';
 import { EmpresaDrillDownSection } from '@/components/dashboard-empresa/EmpresaDrillDown';
 import { useAuth } from '@/hooks/useAuth';
 import { toISOLocal } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -52,13 +52,25 @@ export default function DashboardEmpresa() {
     }
   }, [currentEmpresaId, selectedEmpresa]);
 
-  const { data: empresas = [], isLoading: loadingEmpresas } = useEmpresas();
-  const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: contasPagar = [] } = useContasPagar();
-  const { data: contasReceber = [] } = useContasReceber();
-  const { data: kpis } = useDashboardKPIs(
+  const consultaEmpresas = useEmpresas();
+  const { data: empresas = [], isLoading: loadingEmpresas } = consultaEmpresas;
+  const consultaBancarias = useContasBancarias();
+  const { data: contasBancarias = [] } = consultaBancarias;
+  const consultaPagar = useContasPagar();
+  const contasPagar = consultaPagar.data?.rows ?? [];
+  const consultaReceber = useContasReceber();
+  const contasReceber = consultaReceber.data?.rows ?? [];
+  const consultaKpis = useDashboardKPIs(
     selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '')
   );
+  const kpis = consultaKpis.data;
+  const consultasDoPainel = [
+    consultaEmpresas,
+    consultaBancarias,
+    consultaPagar,
+    consultaReceber,
+    consultaKpis,
+  ];
 
   const empresaId = selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '');
   const empresa = empresas.find((e) => e.id === empresaId);
@@ -237,134 +249,135 @@ export default function DashboardEmpresa() {
       .slice(0, 10);
   }, [contasReceberEmpresa, contasPagarEmpresa]);
 
+  // E-118: com a consulta de empresas falhando, `empresas` ficava vazio e a
+  // tela anunciava "Nenhuma empresa cadastrada" — e os KPIs saíam zerados.
+  if (consultasDoPainel.some((q) => q.isError))
+    return (
+      <QueryErrorState
+        queries={consultasDoPainel}
+        title="Não foi possível carregar o dashboard da empresa"
+      />
+    );
   if (loadingEmpresas)
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </MainLayout>
+      <div className="flex items-center justify-center h-96">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
     );
   if (empresas.length === 0)
     return (
-      <MainLayout>
-        <div className="flex flex-col items-center justify-center h-96 gap-4">
-          <Building2 className="h-16 w-16 text-muted-foreground" />
-          <h2 className="text-xl font-semibold">Nenhuma empresa cadastrada</h2>
-          <p className="text-muted-foreground">Cadastre uma empresa para visualizar o dashboard</p>
-          <Button asChild>
-            <Link to="/empresas">Ir para Empresas</Link>
-          </Button>
-        </div>
-      </MainLayout>
+      <div className="flex flex-col items-center justify-center h-96 gap-4">
+        <Building2 className="h-16 w-16 text-muted-foreground" />
+        <h2 className="text-xl font-semibold">Nenhuma empresa cadastrada</h2>
+        <p className="text-muted-foreground">Cadastre uma empresa para visualizar o dashboard</p>
+        <Button asChild>
+          <Link to="/empresas">Ir para Empresas</Link>
+        </Button>
+      </div>
     );
 
   return (
-    <MainLayout>
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
       <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
+        variants={itemVariants}
+        className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-        >
-          <div>
-            <h1 className="text-display-md text-foreground">Dashboard por Empresa</h1>
-            <p className="text-muted-foreground mt-1">
-              Análise detalhada com drill-down financeiro
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Select value={empresaId} onValueChange={setSelectedEmpresa}>
-              <SelectTrigger className="w-[280px]">
-                <Building2 className="h-4 w-4 mr-2" />
-                <SelectValue placeholder="Selecione a empresa" />
-              </SelectTrigger>
-              <SelectContent>
-                {empresas.map((e) => (
-                  <SelectItem key={e.id} value={e.id}>
-                    {e.nome_fantasia || e.razao_social}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select value={periodoAnalise} onValueChange={setPeriodoAnalise}>
-              <SelectTrigger className="w-[140px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="7">7 dias</SelectItem>
-                <SelectItem value="15">15 dias</SelectItem>
-                <SelectItem value="30">30 dias</SelectItem>
-                <SelectItem value="60">60 dias</SelectItem>
-                <SelectItem value="90">90 dias</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </motion.div>
+        <div>
+          <h1 className="text-display-md text-foreground">Dashboard por Empresa</h1>
+          <p className="text-muted-foreground mt-1">Análise detalhada com drill-down financeiro</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Select value={empresaId} onValueChange={setSelectedEmpresa}>
+            <SelectTrigger className="w-[280px]">
+              <Building2 className="h-4 w-4 mr-2" />
+              <SelectValue placeholder="Selecione a empresa" />
+            </SelectTrigger>
+            <SelectContent>
+              {empresas.map((e) => (
+                <SelectItem key={e.id} value={e.id}>
+                  {e.nome_fantasia || e.razao_social}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={periodoAnalise} onValueChange={setPeriodoAnalise}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="7">7 dias</SelectItem>
+              <SelectItem value="15">15 dias</SelectItem>
+              <SelectItem value="30">30 dias</SelectItem>
+              <SelectItem value="60">60 dias</SelectItem>
+              <SelectItem value="90">90 dias</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </motion.div>
 
-        {empresa && (
-          <motion.div variants={itemVariants}>
-            <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
-              <CardContent className="p-5">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="h-14 w-14 rounded-xl bg-primary/20 text-primary flex items-center justify-center">
-                      <Building2 className="h-7 w-7" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-bold">
-                        {empresa.nome_fantasia || empresa.razao_social}
-                      </h2>
-                      <p className="text-sm text-muted-foreground">CNPJ: {empresa.cnpj}</p>
-                    </div>
+      {empresa && (
+        <motion.div variants={itemVariants}>
+          <Card className="bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="p-5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-14 rounded-xl bg-primary/20 text-primary flex items-center justify-center">
+                    <Building2 className="h-7 w-7" />
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="gap-1">
-                      <CreditCard className="h-3 w-3" />
-                      {contasBancariasEmpresa.length} conta(s)
-                    </Badge>
-                    <Badge variant="outline" className="gap-1">
-                      <FileText className="h-3 w-3" />
-                      {contasReceberEmpresa.length + contasPagarEmpresa.length} lançamentos
-                    </Badge>
+                  <div>
+                    <h2 className="text-xl font-bold">
+                      {empresa.nome_fantasia || empresa.razao_social}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">CNPJ: {empresa.cnpj}</p>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="outline" className="gap-1">
+                    <CreditCard className="h-3 w-3" />
+                    {contasBancariasEmpresa.length} conta(s)
+                  </Badge>
+                  <Badge variant="outline" className="gap-1">
+                    <FileText className="h-3 w-3" />
+                    {contasReceberEmpresa.length + contasPagarEmpresa.length} lançamentos
+                  </Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+      )}
 
-        <EmpresaKpiCards
-          saldoTotal={saldoTotal}
-          saldoDisponivel={saldoDisponivel}
-          totalReceber={totalReceber}
-          totalPagar={totalPagar}
-          totalVencidasReceber={totalVencidasReceber}
-          totalVencidasPagar={totalVencidasPagar}
-          saldoProjetado={saldoProjetado}
-          boletosAbertos={kpis?.boletosAbertos}
-          divergenciasPendentes={kpis?.divergenciasPendentes}
-        />
+      <EmpresaKpiCards
+        saldoTotal={saldoTotal}
+        saldoDisponivel={saldoDisponivel}
+        totalReceber={totalReceber}
+        totalPagar={totalPagar}
+        totalVencidasReceber={totalVencidasReceber}
+        totalVencidasPagar={totalVencidasPagar}
+        saldoProjetado={saldoProjetado}
+        boletosAbertos={kpis?.boletosAbertos}
+        divergenciasPendentes={kpis?.divergenciasPendentes}
+      />
 
-        <EmpresaChartsSection
-          fluxoCaixaProjetado={fluxoCaixaProjetado}
-          statusReceberData={statusReceberData}
-          statusPagarData={statusPagarData}
-          periodoAnalise={periodoAnalise}
-        />
-        <EmpresaDrillDownSection
-          contasBancarias={contasBancariasEmpresa}
-          topClientesReceber={topClientesReceber}
-          topFornecedoresPagar={topFornecedoresPagar}
-          transacoesRecentes={transacoesRecentes}
-          totalReceber={totalReceber}
-          totalPagar={totalPagar}
-        />
-      </motion.div>
-    </MainLayout>
+      <EmpresaChartsSection
+        fluxoCaixaProjetado={fluxoCaixaProjetado}
+        statusReceberData={statusReceberData}
+        statusPagarData={statusPagarData}
+        periodoAnalise={periodoAnalise}
+      />
+      <EmpresaDrillDownSection
+        contasBancarias={contasBancariasEmpresa}
+        topClientesReceber={topClientesReceber}
+        topFornecedoresPagar={topFornecedoresPagar}
+        transacoesRecentes={transacoesRecentes}
+        totalReceber={totalReceber}
+        totalPagar={totalPagar}
+      />
+    </motion.div>
   );
 }

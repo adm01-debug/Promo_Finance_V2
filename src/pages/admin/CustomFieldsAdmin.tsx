@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Settings2, Plus, Trash2, Settings } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -127,7 +126,7 @@ export default function CustomFieldsAdmin() {
   };
 
   return (
-    <MainLayout>
+    <>
       <div className="relative min-h-screen">
         <PageBackground />
 
@@ -191,7 +190,7 @@ export default function CustomFieldsAdmin() {
                       definitions.map((def) => (
                         <TableRow
                           key={def.id}
-                          className="border-white/5 hover:bg-card/5 transition-colors"
+                          className="border-line hover:bg-card/5 transition-colors"
                         >
                           <TableCell>
                             <Badge
@@ -224,6 +223,7 @@ export default function CustomFieldsAdmin() {
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
                               <Button
+                                aria-label="Configurar campo"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-foreground"
@@ -232,6 +232,7 @@ export default function CustomFieldsAdmin() {
                                 <Settings className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label="Excluir campo"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-destructive"
@@ -368,6 +369,6 @@ export default function CustomFieldsAdmin() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </MainLayout>
+    </>
   );
 }

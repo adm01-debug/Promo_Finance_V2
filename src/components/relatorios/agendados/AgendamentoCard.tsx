@@ -109,6 +109,7 @@ export function AgendamentoCard({
                   onCheckedChange={(ativo) => onToggle(relatorio.id, ativo)}
                 />
                 <Button
+                  aria-label="Excluir agendamento"
                   variant="ghost"
                   size="icon"
                   className="text-destructive hover:text-destructive"

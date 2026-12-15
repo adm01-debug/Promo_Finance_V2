@@ -65,8 +65,18 @@ function normalizeRole(value: RawAppRole): AppRole | null {
 function normalizeUserEmpresa(row: UserEmpresaQueryRow): UserEmpresaLink | null {
   const role = normalizeRole(row.role);
   if (!role || !APP_ROLES.includes(role)) return null;
-  const empresa = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
-  if (!empresa) return null;
+  const bruto = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
+  // A policy de `empresas` esconde a empresa de quem não é operacional,
+  // financeiro ou admin (visualizador vê o vínculo, não o join). Descartar o
+  // vínculo aqui fazia `vinculos.length === 0` e a tela caía em "nenhuma
+  // empresa vinculada" mesmo com vínculo ativo. Mantém o vínculo com o
+  // empresa_id e um resumo mínimo; nome/CNPJ aparecem quando a RLS permitir.
+  const empresa: EmpresaSummary = bruto ?? {
+    id: row.empresa_id,
+    razao_social: '',
+    nome_fantasia: null,
+    cnpj: '',
+  };
 
   return {
     id: row.id,
@@ -111,15 +121,52 @@ export function useUserEmpresas() {
   });
 }
 
+/**
+ * Existe vínculo ativo em `user_empresas`, mesmo quando o join com `empresas`
+ * volta vazio (a policy de `empresas` exige perfil operacional, financeiro ou
+ * admin — visualizador não a enxerga). Sem esta consulta, `useUserEmpresas`
+ * devolve [] para quem tem vínculo e a tela cai em "nenhuma empresa vinculada".
+ */
+export function useTemVinculoAtivo() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['user-empresas-existe-vinculo', user?.id],
+    queryFn: async () => {
+      if (!user) return false;
+      const { count, error } = await supabase
+        .from('user_empresas')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id)
+        .eq('ativo', true)
+        .limit(1);
+
+      if (error) {
+        logger.warn('[useUserEmpresas] Falha ao checar vínculo ativo', error);
+        throw error;
+      }
+      return (count ?? 0) > 0;
+    },
+    enabled: !!user,
+    retry: 1,
+    staleTime: 60_000,
+  });
+}
+
 const STORAGE_KEY = 'pf:current-empresa-id';
 
+/**
+ * Empresa ativa DESTA aba (sessionStorage, gravado pelo EmpresaScopeContext),
+ * com fallback na chave global. Ler só o localStorage fazia uma aba seguir a
+ * troca de empresa feita em outra (evento 'storage' em useGlobalFinancialFilter).
+ */
 export function getCurrentEmpresaId(): string | null {
-  return localStorage.getItem(STORAGE_KEY);
+  return sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY);
 }
 export async function setCurrentEmpresaId(id: string) {
-  const previousId = localStorage.getItem(STORAGE_KEY);
+  const previousId = getCurrentEmpresaId();
   if (previousId === id) return;
 
+  sessionStorage.setItem(STORAGE_KEY, id);
   localStorage.setItem(STORAGE_KEY, id);
 
   // Registrar auditoria de troca de empresa
@@ -128,11 +175,13 @@ export async function setCurrentEmpresaId(id: string) {
       data: { user },
     } = await supabase.auth.getUser();
     if (user) {
-      const { data: empresa } = await supabase
+      const { data: empresa, error: erroEmpresa } = await supabase
         .from('empresas')
         .select('nome_fantasia, razao_social')
         .eq('id', id)
         .maybeSingle();
+      // Só nomeia a empresa no toast/auditoria: falha não impede a troca.
+      if (erroEmpresa) logger.warn('[useUserEmpresas] nome da empresa indisponível', erroEmpresa);
 
       const nomeEmpresa = empresa?.nome_fantasia || empresa?.razao_social || 'Desconhecida';
 

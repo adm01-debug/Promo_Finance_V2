@@ -1,15 +1,18 @@
 // Edge Function: log-sped-bitrix24
 // Registra no Bitrix24 (timeline + status do deal) o resultado de cada geração SPED ECF/ECD,
 // informando se foi BLOQUEADA ou GERADA e a quantidade de erros/avisos retornados.
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { integracaoDesativada } from '../_shared/resilience.ts';
+import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
+import { mensagemErro } from '../_shared/erros.ts';
+import { problem } from '../_shared/http-errors.ts';
 interface ReqBody {
   empresaId: string;
   empresaNome: string;
@@ -43,6 +46,8 @@ async function bitrixCall(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
+    // Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.
+    signal: AbortSignal.timeout(15_000),
   });
 
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
@@ -68,10 +73,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -82,16 +84,16 @@ Deno.serve(
       const token = authHeader.replace('Bearer ', '');
       const { data: claimsData, error: claimsErr } = await supabaseAuth.auth.getClaims(token);
       if (claimsErr || !claimsData?.claims) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
-      const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
-      if (inativa) return inativa;
+      // O kill-switch do Bitrix24 não fecha mais a função: desde 14/12/2026 o
+      // resumo da geração SPED sai pelo Zapp Web V2 e o deal passou a ser
+      // registro opcional. O switch agora só decide se o deal é tentado.
 
-      const body: ReqBody = await req.json();
+      const __json = await parseJsonBody(req, 'log-sped-bitrix24');
+      if (!__json.success) return __json.response;
+      const body = __json.data as ReqBody;
       const __contract = validatePayload(
         z
           .object({
@@ -103,10 +105,10 @@ Deno.serve(
           })
           .passthrough(),
         (typeof body === 'object' ? body : {}) as unknown,
-        'log-sped-bitrix24'
+        'log-sped-bitrix24',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
       if (
         !body.empresaId ||
@@ -115,10 +117,7 @@ Deno.serve(
         !body.anoCalendario ||
         !body.status
       ) {
-        return new Response(JSON.stringify({ error: 'Campos obrigatórios ausentes' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'Campos obrigatórios ausentes');
       }
 
       const statusLabel =
@@ -145,44 +144,55 @@ Deno.serve(
 
       const comentario = linhasComentario.join('\n');
 
+      // 1. Resumo ao time pelo Zapp Web V2 (decisão do dono, 14/12/2026).
+      // O Bitrix24 nunca foi conectado em produção, então a timeline nunca
+      // recebeu nada: o aviso de geração bloqueada não chegava a ninguém.
+      // Mesmo texto, no formato de negrito do WhatsApp.
+      const textoZapp = linhasComentario
+        .map((l) => l.replace('[B]', '*').replace('[/B]', '*'))
+        .join('\n');
+      const recado = await enviarRecadoZapp({ texto: textoZapp });
+
+      // 2. Deal no Bitrix24 é registro opcional; falha dele não invalida o aviso.
       let dealId = body.dealId ?? undefined;
-
-      if (!dealId) {
-        const dealRes = (await bitrixCall('crm.deal.add', {
-          fields: {
-            TITLE: titulo,
-            COMMENTS: comentario,
-            CURRENCY_ID: 'BRL',
-            STAGE_ID: body.status === 'bloqueado' ? 'NEW' : 'PREPARATION',
-            UF_CRM_SPED_TIPO: body.tipo,
-            UF_CRM_SPED_STATUS: body.status,
-          },
-        })) as { result?: number };
-        dealId = String(dealRes.result ?? '');
-      } else {
-        // Atualiza status do deal existente
-        await bitrixCall('crm.deal.update', {
-          id: dealId,
-          fields: {
-            TITLE: titulo,
-            STAGE_ID:
-              body.status === 'bloqueado'
-                ? 'NEW'
-                : body.status === 'transmitido'
-                  ? 'WON'
-                  : 'PREPARATION',
-          },
-        });
+      let dealUrl: string | null = null;
+      if (!integracaoDesativada('bitrix24')) {
+        try {
+          if (!dealId) {
+            const dealRes = (await bitrixCall('crm.deal.add', {
+              fields: {
+                TITLE: titulo,
+                COMMENTS: comentario,
+                CURRENCY_ID: 'BRL',
+                STAGE_ID: body.status === 'bloqueado' ? 'NEW' : 'PREPARATION',
+                UF_CRM_SPED_TIPO: body.tipo,
+                UF_CRM_SPED_STATUS: body.status,
+              },
+            })) as { result?: number };
+            dealId = String(dealRes.result ?? '');
+          } else {
+            // Atualiza status do deal existente
+            await bitrixCall('crm.deal.update', {
+              id: dealId,
+              fields: {
+                TITLE: titulo,
+                STAGE_ID:
+                  body.status === 'bloqueado'
+                    ? 'NEW'
+                    : body.status === 'transmitido'
+                      ? 'WON'
+                      : 'PREPARATION',
+              },
+            });
+          }
+          dealUrl = `https://${Deno.env.get('BITRIX24_DOMAIN')}/crm/deal/details/${dealId}/`;
+        } catch (dealErr) {
+          logger.warn('bitrix_deal_falhou', {
+            error_message: mensagemErro(dealErr),
+            context: { empresaId: body.empresaId, tipo: body.tipo },
+          });
+        }
       }
-
-      // Sempre adiciona timeline com o resumo desta geração
-      await bitrixCall('crm.timeline.comment.add', {
-        fields: {
-          ENTITY_ID: dealId,
-          ENTITY_TYPE: 'deal',
-          COMMENT: comentario,
-        },
-      });
 
       // Persiste log local em audit_logs (best-effort)
       const supabaseService = createClient(
@@ -208,19 +218,24 @@ Deno.serve(
         // log local é best-effort
       }
 
-      const dealUrl = `https://${Deno.env.get('BITRIX24_DOMAIN')}/crm/deal/details/${dealId}/`;
+      // Aqui a entrega é secundária: o objetivo desta edge é registrar a geração
+      // no audit_logs local, que já aconteceu. Aviso desligado não vira erro.
+      const canal = recado === 'enviado' ? 'zapp' : dealUrl ? 'bitrix24' : 'registro_local';
 
       logger.info('fn_success', {
         duration_ms: Date.now() - t0,
         status_code: 200,
-        context: { dealId, empresaId: body.empresaId, tipo: body.tipo, status: body.status },
+        context: { dealId, empresaId: body.empresaId, tipo: body.tipo, status: body.status, canal },
       });
       await segundoPlano(logger.flush());
 
-      return new Response(JSON.stringify({ success: true, dealId, dealUrl }), {
-        status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({ success: true, dealId: dealId ?? null, dealUrl, canal }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('fn_failure', {
@@ -231,10 +246,7 @@ Deno.serve(
       await segundoPlano(logger.flush());
       // Detalhe do erro (inclui error_description do Bitrix24) fica só no
       // log — ao cliente vai mensagem genérica, sem internals de terceiros.
-      return new Response(JSON.stringify({ error: 'Erro ao comunicar com o Bitrix24' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

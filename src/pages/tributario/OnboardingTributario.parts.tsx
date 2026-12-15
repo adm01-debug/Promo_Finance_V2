@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, FileSearch, SkipForward } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import type { CnpjaData } from '@/hooks/useCnpjaLookup';
 import { regimeLabel } from './OnboardingTributario.helpers';
@@ -18,33 +19,52 @@ export function StepIndicator({ current }: { current: Step }) {
     { n: 3, label: 'Importar histórico' },
     { n: 4, label: 'Convidar contador' },
   ];
+  const atual = steps.find((s) => s.n === current);
+  // Lista ordenada com o passo atual marcado e "Passo X de 4 — rótulo"
+  // falado sempre (visível a partir do md): no celular os rótulos das
+  // pílulas somem e sobravam só os números (N-128).
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1">
-      {steps.map((s, idx) => (
-        <div key={s.n} className="flex items-center gap-2 flex-1 min-w-fit">
-          <div
-            className={cn(
-              'flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap',
-              current === s.n
-                ? 'bg-primary text-primary-foreground border-primary'
-                : current > s.n
-                  ? 'bg-success/15 text-success border-success/30'
-                  : 'bg-muted/50 text-muted-foreground border-border'
-            )}
+    <div className="space-y-2">
+      <ol
+        role="list"
+        aria-label="Etapas do onboarding"
+        className="flex items-center gap-2 overflow-x-auto pb-1"
+      >
+        {steps.map((s, idx) => (
+          <li
+            key={s.n}
+            aria-current={current === s.n ? 'step' : undefined}
+            className="flex items-center gap-2 flex-1 min-w-fit"
           >
-            <span className="font-mono">{s.n}</span>
-            <span className="hidden sm:inline">{s.label}</span>
-          </div>
-          {idx < steps.length - 1 && (
             <div
               className={cn(
-                'h-px flex-1 transition-colors min-w-[12px]',
-                current > s.n ? 'bg-success/40' : 'bg-border'
+                'flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors whitespace-nowrap',
+                current === s.n
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : current > s.n
+                    ? 'bg-success/15 text-success border-success/30'
+                    : 'bg-muted/50 text-muted-foreground border-border'
               )}
-            />
-          )}
-        </div>
-      ))}
+            >
+              <span className="font-mono">{s.n}</span>
+              <span className="hidden sm:inline">{s.label}</span>
+            </div>
+            {idx < steps.length - 1 && (
+              <div
+                aria-hidden="true"
+                className={cn(
+                  'h-px flex-1 transition-colors min-w-[12px]',
+                  current > s.n ? 'bg-success/40' : 'bg-border'
+                )}
+              />
+            )}
+          </li>
+        ))}
+      </ol>
+      <p className="sr-only md:not-sr-only text-xs text-muted-foreground">
+        Passo {current} de {steps.length} — {atual?.label}
+      </p>
+      <Progress value={(current / steps.length) * 100} size="sm" />
     </div>
   );
 }

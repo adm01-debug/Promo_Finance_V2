@@ -16,8 +16,19 @@ runs:
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
         path: node_modules
+        # SEM `restore-keys` de propósito. Com um prefixo frouxo
+        # (`bun-${{ runner.os }}-`), uma branch cujo `bun.lock` mudou recebia o
+        # `node_modules` montado a partir de OUTRO lock. Isso quebra as
+        # dependências que o lock resolve de forma ANINHADA: o lock atual
+        # instala `cookie@1.1.1` dentro de `react-router/node_modules/` (o
+        # `react-router@7` pede `^1.0.1` e importa `{ parse, serialize }`),
+        # enquanto o topo tem `cookie@2.0.2`, que renomeou tudo para
+        # `parseCookie`/`stringifyCookie`. Com a árvore errada restaurada, o
+        # dev server do Vite morre na otimização de dependências com
+        # `[MISSING_EXPORT] "parse" is not exported by node_modules/cookie`
+        # — e os jobs de E2E reprovam sem nenhuma relação com a mudança da PR.
+        # Chave exata: na ausência de hit, o passo abaixo instala do zero.
         key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-        restore-keys: bun-${{ runner.os }}-
 
     - name: Install dependencies
       if: steps.bun-cache.outputs.cache-hit != 'true'

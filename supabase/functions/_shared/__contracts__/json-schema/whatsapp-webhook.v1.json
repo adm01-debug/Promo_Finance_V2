@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "event": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": ["event", "from"],
+  "additionalProperties": true
+}

@@ -3,7 +3,7 @@
  * bloqueante — isto é, a quarentena.
  *
  * Por que derivar em vez de listar: até a Etapa 31 o workflow trazia a lista de
- * exclusões cravada no YAML (`login|admin-rbac|visual-theme|logout-real`). Duas
+ * exclusões cravada no YAML (`login|admin-rbac|auth-visual|logout-real`). Duas
  * listas descrevendo o mesmo fato divergem, e a direção perigosa da divergência
  * é silenciosa: basta remover uma spec do `testMatch` de um config bloqueante e
  * esquecer o YAML para que ela deixe de rodar em QUALQUER job — some do gate e
@@ -31,6 +31,8 @@ interface ConfigParcial {
   testDir?: string;
   testMatch?: string | RegExp | Array<string | RegExp>;
   testIgnore?: string | RegExp | Array<string | RegExp>;
+  grep?: RegExp | RegExp[] | string;
+  grepInvert?: RegExp | RegExp[] | string;
 }
 
 /**
@@ -70,13 +72,19 @@ function globParaRegExp(glob: string): RegExp {
   return new RegExp(`^${re}$`);
 }
 
-function comoLista(v: ConfigParcial['testMatch']): Array<string | RegExp> {
+function comoLista<T>(v: T | T[] | undefined): Array<T> {
   if (v === undefined) return [];
   return Array.isArray(v) ? v : [v];
 }
 
 function casa(caminho: string, padrao: string | RegExp): boolean {
-  return padrao instanceof RegExp ? padrao.test(caminho) : globParaRegExp(padrao).test(caminho);
+  if (padrao instanceof RegExp) {
+    // RegExp com flag g/y guarda `lastIndex` entre chamadas: sem zerar, a mesma spec
+    // casa numa chamada e deixa de casar na seguinte.
+    padrao.lastIndex = 0;
+    return padrao.test(caminho);
+  }
+  return globParaRegExp(padrao).test(caminho);
 }
 
 function specsEmDisco(dir: string): string[] {
@@ -97,19 +105,32 @@ function morrer(msg: string): never {
 async function main() {
   // `git ls-files` é a fonte da verdade porque só o que está versionado chega
   // ao runner; o disco entra logo abaixo como conferência cruzada.
-  const rastreadas = execFileSync('git', ['ls-files', '--', 'e2e/*.e2e.ts'], { encoding: 'utf8' })
-    .split('\n')
+  // `-z`: sem ele o git devolve caminho com acento entre aspas e escapado, que não
+  // casa com padrão nenhum e iria para a quarentena como um caminho que não existe.
+  const rastreadas = execFileSync(
+    'git',
+    ['ls-files', '-z', '--', 'e2e/**/*.e2e.ts', 'e2e/*.e2e.ts'],
+    { encoding: 'utf8' }
+  )
+    .split('\0')
     .filter(Boolean)
     .sort();
 
   const emDisco = specsEmDisco('e2e').sort();
-  if (rastreadas.length !== emDisco.length) {
+  // Compara os CONJUNTOS, não só o tamanho: uma spec nova não rastreada mais uma
+  // spec apagada sem commit dão a mesma contagem e passavam.
+  const soNoDisco = emDisco.filter((s) => !rastreadas.includes(s));
+  const soNoGit = rastreadas.filter((s) => !emDisco.includes(s));
+  if (soNoDisco.length > 0 || soNoGit.length > 0) {
     // Só checar "> 0" foi exatamente o que deixou um pathspec quebrado passar
     // despercebido antes: havia 5 specs de 26 e o job reportava sucesso.
     morrer(
       `Descoberta de specs inconsistente: git=${rastreadas.length} vs disco=${emDisco.length}. ` +
         `Specs não rastreadas ou pathspec quebrado. Diferença: ` +
-        emDisco.filter((s) => !rastreadas.includes(s)).join(', ')
+        [
+          ...soNoDisco.map((s) => `${s} (só no disco)`),
+          ...soNoGit.map((s) => `${s} (só no git)`),
+        ].join(', ')
     );
   }
 
@@ -125,6 +146,18 @@ async function main() {
     const ignorados = comoLista(cfg.testIgnore);
     if (padroes.length === 0) {
       morrer(`${caminhoConfig} não declara testMatch — cobertura indeterminável.`);
+    }
+    // `grep`/`grepInvert` recortam por TÍTULO de teste, não por arquivo. Tratar o
+    // arquivo inteiro como coberto aqui é justamente a cobertura fantasma que este
+    // script existe para impedir: o bloco sai do gate pelo filtro e sai da
+    // quarentena por 'estar coberto'.
+    const filtrosDeTitulo = [cfg.grep, cfg.grepInvert].filter((f) => comoLista(f).length > 0);
+    if (filtrosDeTitulo.length > 0) {
+      morrer(
+        `${caminhoConfig} filtra por título via ${cfg.grepInvert ? 'grepInvert' : 'grep'}; ` +
+          `cobertura por arquivo é indeterminável. Mova o bloco excluído para spec própria ` +
+          `ou declare-o no testIgnore.`
+      );
     }
 
     const doConfig: string[] = [];
@@ -160,4 +193,4 @@ async function main() {
   process.stdout.write(quarentena.join('\n') + '\n');
 }
 
-void main();
+main().catch((erro: unknown) => morrer(erro instanceof Error ? erro.message : String(erro)));

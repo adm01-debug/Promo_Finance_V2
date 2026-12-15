@@ -8,7 +8,7 @@ import { DocumentAnalyzer } from './DocumentAnalyzer';
 interface ExpertPromptComposerProps {
   input: string;
   isLoading: boolean;
-  textareaRef: RefObject<HTMLTextAreaElement>;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
   showDocumentUpload: boolean;
   onInputChange: (value: string) => void;
   onInputKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -64,6 +64,7 @@ export function ExpertPromptComposer({
               disabled={isLoading}
             />
             <Button
+              aria-label="Enviar pergunta"
               type="submit"
               size="icon"
               disabled={!input.trim() || isLoading}

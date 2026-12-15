@@ -20,7 +20,7 @@ import { toast } from 'sonner';
 import { BoletoBarcode } from './BoletoBarcode';
 import { BoletoHistorico } from './BoletoHistorico';
 import { Badge } from '@/components/ui/badge';
-import type { Boleto as BoletoDb } from '@/hooks/useBoletos';
+import type { Boleto as BoletoDb } from '@/hooks/useBoletos.types';
 
 interface EventoPagamento {
   tipo?: string;
@@ -151,12 +151,15 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           </div>
         </div>
         <Separator />
+        {/*
+          Valores DO PROVEDOR. Antes este componente recebia banco/valor/
+          vencimento/numero e fabricava codigo de barras e linha digitavel --
+          invalidos para o banco e rejeitados pelo parser do proprio projeto
+          (achado F10, P0).
+        */}
         <BoletoBarcode
-          banco={boleto.banco}
-          valor={boleto.valor}
-          vencimento={boleto.vencimento}
-          cedenteCnpj={boleto.cedente_cnpj || undefined}
-          numero={boleto.numero}
+          codigoBarras={boleto.codigo_barras}
+          linhaDigitavel={boleto.linha_digitavel}
         />
       </div>
 
@@ -249,17 +252,19 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           <Printer className="h-4 w-4" />
           Imprimir
         </Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            onUpdateStatus({ id: boleto.id, status: 'enviado' });
-            toast.success('Boleto enviado!');
-          }}
-          className="gap-2"
-        >
-          <Mail className="h-4 w-4" />
-          Enviar
-        </Button>
+        {!boleto.asaas_id && (
+          <Button
+            variant="outline"
+            onClick={() => {
+              onUpdateStatus({ id: boleto.id, status: 'enviado' });
+              toast.success('Boleto enviado!');
+            }}
+            className="gap-2"
+          >
+            <Mail className="h-4 w-4" />
+            Enviar
+          </Button>
+        )}
 
         {boleto.asaas_id && (
           <Badge
@@ -289,7 +294,7 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           </Button>
         )}
 
-        {boleto.status !== 'pago' && boleto.status !== 'cancelado' && (
+        {!boleto.asaas_id && boleto.status !== 'pago' && boleto.status !== 'cancelado' && (
           <Button
             variant="outline"
             onClick={() => onUpdateStatus({ id: boleto.id, status: 'pago' })}

@@ -27,6 +27,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('gerar-snapshots-conformidade');
 
 /** Prefixo usado na coluna `tipo` para deduplicar alertas de conformidade. */
@@ -118,7 +119,8 @@ Deno.serve(
           raw = await req.json().catch(() => ({}));
         }
         const parsed = BodySchema.safeParse(raw ?? {});
-        if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
+        if (!parsed.success)
+          return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
         const { meses, empresaId, regime } = parsed.data;
 
         const hoje = new Date().toISOString().slice(0, 10);
@@ -275,7 +277,9 @@ Deno.serve(
         log.error('gerar-snapshots-conformidade falhou:', {
           error_message: mensagemErro((e as Error).message),
         });
-        return json({ error: 'Erro interno', details: (e as Error).message }, 500);
+        // etapa 201: `details` saiu — o campo serializava a mensagem crua do Postgres
+        // junto da frase generica; o detalhe fica no log acima.
+        return json({ error: 'Erro interno' }, 500);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

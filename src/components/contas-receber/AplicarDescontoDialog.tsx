@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { formatCurrency } from '@/lib/formatters';
 import { toast } from 'sonner';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 interface AplicarDescontoDialogProps {
   conta: {
@@ -48,14 +49,14 @@ export function AplicarDescontoDialog({ conta, open, onOpenChange }: AplicarDesc
         .from('contas_receber')
         .update({
           valor_desconto: descontoReal,
-          // TODO: coluna 'valor_final' não existe em contas_receber no types.ts (removida)
+          valor_final: valorFinal,
           observacoes: motivo ? `Desconto: ${motivo}` : undefined,
         })
         .eq('id', conta.id);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toast.success('Desconto aplicado com sucesso!');
       onOpenChange(false);
       setValorDesconto(0);

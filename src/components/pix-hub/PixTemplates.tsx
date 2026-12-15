@@ -28,6 +28,7 @@ import {
   useIncrementTemplateUso,
 } from '@/hooks/usePixTemplates';
 import { useEmpresas } from '@/hooks/useFinancialData';
+import { useConfirm } from '@/hooks/useConfirm';
 import { toast } from 'sonner';
 
 const TIPOS_CHAVE = [
@@ -44,6 +45,7 @@ export function PixTemplates() {
   const createMutation = useCreatePixTemplate();
   const deleteMutation = useDeletePixTemplate();
   const incrementUso = useIncrementTemplateUso();
+  const { confirmar, confirmDialog } = useConfirm();
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [busca, setBusca] = useState('');
@@ -53,6 +55,7 @@ export function PixTemplates() {
     favorecido_cpf_cnpj: '',
     chave_pix: '',
     tipo_chave_pix: 'cpf',
+    cidade: '',
     valor_padrao: 0,
     valor_fixo: false,
     empresa_id: '',
@@ -71,8 +74,8 @@ export function PixTemplates() {
   });
 
   const handleCreate = () => {
-    if (!form.nome || !form.favorecido_nome || !form.chave_pix) {
-      toast.error('Preencha nome, favorecido e chave PIX');
+    if (!form.nome || !form.favorecido_nome || !form.chave_pix || !form.cidade.trim()) {
+      toast.error('Preencha nome, favorecido, chave PIX e cidade');
       return;
     }
     createMutation.mutate(
@@ -85,6 +88,7 @@ export function PixTemplates() {
         favorecido_cpf_cnpj: form.favorecido_cpf_cnpj || null,
         chave_pix: form.chave_pix,
         tipo_chave_pix: form.tipo_chave_pix,
+        cidade: form.cidade.trim(),
         valor_padrao: form.valor_padrao,
         valor_fixo: form.valor_fixo,
         categoria: form.categoria || null,
@@ -100,6 +104,7 @@ export function PixTemplates() {
             favorecido_cpf_cnpj: '',
             chave_pix: '',
             tipo_chave_pix: 'cpf',
+            cidade: '',
             valor_padrao: 0,
             valor_fixo: false,
             empresa_id: '',
@@ -218,7 +223,12 @@ export function PixTemplates() {
                       size="sm"
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
-                      onClick={() => deleteMutation.mutate(template.id)}
+                      aria-label={`Excluir template ${template.nome}`}
+                      onClick={() =>
+                        confirmar({ title: `Excluir o template "${template.nome}"?` }, () =>
+                          deleteMutation.mutate(template.id)
+                        )
+                      }
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -232,43 +242,55 @@ export function PixTemplates() {
 
       {/* Create dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Novo Template PIX</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label>Nome do Template *</Label>
+              <Label htmlFor="pix-template-nome-do-template">Nome do Template *</Label>
               <Input
+                id="pix-template-nome-do-template"
                 placeholder="Ex: Fornecedor de Som"
                 value={form.nome}
                 onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
               />
             </div>
             <div>
-              <Label>Nome do Favorecido *</Label>
+              <Label htmlFor="pix-template-nome-do-favorecido">Nome do Favorecido *</Label>
               <Input
+                id="pix-template-nome-do-favorecido"
                 placeholder="Nome completo"
                 value={form.favorecido_nome}
                 onChange={(e) => setForm((f) => ({ ...f, favorecido_nome: e.target.value }))}
               />
             </div>
             <div>
-              <Label>CPF/CNPJ do Favorecido</Label>
+              <Label htmlFor="pix-template-cpf-cnpj-do-favorecido">CPF/CNPJ do Favorecido</Label>
               <Input
+                id="pix-template-cpf-cnpj-do-favorecido"
                 placeholder="Opcional"
                 value={form.favorecido_cpf_cnpj}
                 onChange={(e) => setForm((f) => ({ ...f, favorecido_cpf_cnpj: e.target.value }))}
               />
             </div>
+            <div>
+              <Label htmlFor="pix-template-cidade-do-favorecido">Cidade do Favorecido *</Label>
+              <Input
+                id="pix-template-cidade-do-favorecido"
+                placeholder="Ex: São Paulo"
+                value={form.cidade}
+                onChange={(e) => setForm((f) => ({ ...f, cidade: e.target.value }))}
+              />
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Tipo de Chave *</Label>
+                <Label htmlFor="pix-template-tipo-de-chave">Tipo de Chave *</Label>
                 <Select
                   value={form.tipo_chave_pix}
                   onValueChange={(v) => setForm((f) => ({ ...f, tipo_chave_pix: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="pix-template-tipo-de-chave">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -281,8 +303,9 @@ export function PixTemplates() {
                 </Select>
               </div>
               <div>
-                <Label>Chave PIX *</Label>
+                <Label htmlFor="pix-template-chave-pix">Chave PIX *</Label>
                 <Input
+                  id="pix-template-chave-pix"
                   placeholder="Chave"
                   value={form.chave_pix}
                   onChange={(e) => setForm((f) => ({ ...f, chave_pix: e.target.value }))}
@@ -291,8 +314,9 @@ export function PixTemplates() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Valor Padrão (R$)</Label>
+                <Label htmlFor="pix-template-valor-padrao-r">Valor Padrão (R$)</Label>
                 <Input
+                  id="pix-template-valor-padrao-r"
                   type="number"
                   min={0}
                   step={0.01}
@@ -303,12 +327,12 @@ export function PixTemplates() {
                 />
               </div>
               <div>
-                <Label>Empresa</Label>
+                <Label htmlFor="pix-template-empresa">Empresa</Label>
                 <Select
                   value={form.empresa_id}
                   onValueChange={(v) => setForm((f) => ({ ...f, empresa_id: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="pix-template-empresa">
                     <SelectValue placeholder="Opcional" />
                   </SelectTrigger>
                   <SelectContent>
@@ -322,8 +346,9 @@ export function PixTemplates() {
               </div>
             </div>
             <div>
-              <Label>Categoria / Evento</Label>
+              <Label htmlFor="pix-template-categoria-evento">Categoria / Evento</Label>
               <Input
+                id="pix-template-categoria-evento"
                 placeholder="Ex: Shows, Infraestrutura"
                 value={form.categoria}
                 onChange={(e) => setForm((f) => ({ ...f, categoria: e.target.value }))}
@@ -340,6 +365,7 @@ export function PixTemplates() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDialog}
     </div>
   );
 }

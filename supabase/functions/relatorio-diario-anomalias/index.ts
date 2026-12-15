@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
@@ -7,6 +7,12 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('relatorio-diario-anomalias');
 
 const _RelAnomSchema = z
@@ -54,7 +60,7 @@ serve(
         const supabase = createClient(url, key);
 
         const _raw = await req.json().catch(() => ({}));
-        const _v = await validateContract(_RelAnomSchema, _raw);
+        const _v = await validateContract(_RelAnomSchema, _raw, req);
         if (!_v.success) return _v.response;
         const body = _v.data;
         const destinatariosOverride: string[] | undefined = body?.destinatarios;
@@ -236,19 +242,23 @@ serve(
           envioStatus = 'simulado';
           log.info('RESEND_API_KEY ausente — relatório simulado');
         } else {
-          const resp = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              'Content-Type': 'application/json',
+          const { response: resp } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Anomalias <onboarding@resend.dev>',
+                to: destinatarios,
+                subject,
+                html,
+              }),
             },
-            body: JSON.stringify({
-              from: 'Anomalias <onboarding@resend.dev>',
-              to: destinatarios,
-              subject,
-              html,
-            }),
-          });
+            RESEND_TIMEOUT_MS
+          );
           if (!resp.ok) {
             const txt = await resp.text();
             log.error('Resend erro:', { context: { args: [resp.status, txt] } });
@@ -283,10 +293,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'unknown' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'unknown');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

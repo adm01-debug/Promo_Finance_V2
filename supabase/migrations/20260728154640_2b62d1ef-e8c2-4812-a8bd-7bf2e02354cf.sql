@@ -41,6 +41,23 @@ CREATE POLICY "oportunidades_elisao_acesso" ON public.oportunidades_elisao FOR A
 CREATE TRIGGER trg_oport_elisao_updated_at BEFORE UPDATE ON public.oportunidades_elisao
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
+-- Shim: drop preexisting TABLE or VIEW before creating view (older migration creates it as a table)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relname = 'estrategias_elisao_catalogo' AND n.nspname = 'public' AND c.relkind = 'r'
+  ) THEN
+    DROP TABLE public.estrategias_elisao_catalogo CASCADE;
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relname = 'estrategias_elisao_catalogo' AND n.nspname = 'public' AND c.relkind = 'v'
+  ) THEN
+    DROP VIEW public.estrategias_elisao_catalogo CASCADE;
+  END IF;
+END $$;
+
 -- ===== Catálogo (view de leitura) =====
 CREATE VIEW public.estrategias_elisao_catalogo
   WITH (security_invoker = true) AS
@@ -52,7 +69,7 @@ GRANT SELECT ON public.estrategias_elisao_catalogo TO authenticated;
 GRANT SELECT ON public.estrategias_elisao_catalogo TO service_role;
 
 -- ===== Notas fiscais processadas por OCR =====
-CREATE TABLE public.notas_fiscais_ocr (
+CREATE TABLE IF NOT EXISTS public.notas_fiscais_ocr (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   empresa_id UUID NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   arquivo_nome TEXT,
@@ -71,17 +88,19 @@ CREATE TABLE public.notas_fiscais_ocr (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_nf_ocr_empresa ON public.notas_fiscais_ocr(empresa_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_nf_ocr_empresa ON public.notas_fiscais_ocr(empresa_id, created_at DESC);
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.notas_fiscais_ocr TO authenticated;
 GRANT ALL ON public.notas_fiscais_ocr TO service_role;
 ALTER TABLE public.notas_fiscais_ocr ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "notas_fiscais_ocr_acesso" ON public.notas_fiscais_ocr;
 CREATE POLICY "notas_fiscais_ocr_acesso" ON public.notas_fiscais_ocr FOR ALL TO authenticated
   USING (public.empresa_acessivel(empresa_id)) WITH CHECK (public.empresa_acessivel(empresa_id));
+DROP TRIGGER IF EXISTS trg_nf_ocr_updated_at ON public.notas_fiscais_ocr;
 CREATE TRIGGER trg_nf_ocr_updated_at BEFORE UPDATE ON public.notas_fiscais_ocr
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== Regras de recuperação de crédito =====
-CREATE TABLE public.elisao_regras_creditos (
+CREATE TABLE IF NOT EXISTS public.elisao_regras_creditos (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   codigo TEXT NOT NULL UNIQUE,
   tipo_credito TEXT NOT NULL,
@@ -98,14 +117,17 @@ CREATE TABLE public.elisao_regras_creditos (
 GRANT SELECT ON public.elisao_regras_creditos TO authenticated;
 GRANT ALL ON public.elisao_regras_creditos TO service_role;
 ALTER TABLE public.elisao_regras_creditos ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "regras_creditos_leitura" ON public.elisao_regras_creditos;
 CREATE POLICY "regras_creditos_leitura" ON public.elisao_regras_creditos FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "regras_creditos_admin" ON public.elisao_regras_creditos;
 CREATE POLICY "regras_creditos_admin" ON public.elisao_regras_creditos FOR ALL TO authenticated
   USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+DROP TRIGGER IF EXISTS trg_regras_creditos_updated_at ON public.elisao_regras_creditos;
 CREATE TRIGGER trg_regras_creditos_updated_at BEFORE UPDATE ON public.elisao_regras_creditos
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== Créditos auditados =====
-CREATE TABLE public.elisao_creditos_auditoria (
+CREATE TABLE IF NOT EXISTS public.elisao_creditos_auditoria (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   empresa_id UUID NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   nota_id UUID REFERENCES public.notas_fiscais_ocr(id) ON DELETE SET NULL,
@@ -126,18 +148,20 @@ CREATE TABLE public.elisao_creditos_auditoria (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_cred_aud_empresa ON public.elisao_creditos_auditoria(empresa_id, created_at DESC);
-CREATE INDEX idx_cred_aud_status ON public.elisao_creditos_auditoria(empresa_id, status_aprovacao);
+CREATE INDEX IF NOT EXISTS idx_cred_aud_empresa ON public.elisao_creditos_auditoria(empresa_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_cred_aud_status ON public.elisao_creditos_auditoria(empresa_id, status_aprovacao);
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.elisao_creditos_auditoria TO authenticated;
 GRANT ALL ON public.elisao_creditos_auditoria TO service_role;
 ALTER TABLE public.elisao_creditos_auditoria ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "creditos_auditoria_acesso" ON public.elisao_creditos_auditoria;
 CREATE POLICY "creditos_auditoria_acesso" ON public.elisao_creditos_auditoria FOR ALL TO authenticated
   USING (public.empresa_acessivel(empresa_id)) WITH CHECK (public.empresa_acessivel(empresa_id));
+DROP TRIGGER IF EXISTS trg_cred_aud_updated_at ON public.elisao_creditos_auditoria;
 CREATE TRIGGER trg_cred_aud_updated_at BEFORE UPDATE ON public.elisao_creditos_auditoria
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== Tarefas acionáveis =====
-CREATE TABLE public.elisao_tarefas_acionaveis (
+CREATE TABLE IF NOT EXISTS public.elisao_tarefas_acionaveis (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   empresa_id UUID NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   titulo TEXT NOT NULL,
@@ -156,17 +180,19 @@ CREATE TABLE public.elisao_tarefas_acionaveis (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_tarefas_elisao_empresa ON public.elisao_tarefas_acionaveis(empresa_id, prazo);
+CREATE INDEX IF NOT EXISTS idx_tarefas_elisao_empresa ON public.elisao_tarefas_acionaveis(empresa_id, prazo);
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.elisao_tarefas_acionaveis TO authenticated;
 GRANT ALL ON public.elisao_tarefas_acionaveis TO service_role;
 ALTER TABLE public.elisao_tarefas_acionaveis ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "tarefas_elisao_acesso" ON public.elisao_tarefas_acionaveis;
 CREATE POLICY "tarefas_elisao_acesso" ON public.elisao_tarefas_acionaveis FOR ALL TO authenticated
   USING (public.empresa_acessivel(empresa_id)) WITH CHECK (public.empresa_acessivel(empresa_id));
+DROP TRIGGER IF EXISTS trg_tarefas_elisao_updated_at ON public.elisao_tarefas_acionaveis;
 CREATE TRIGGER trg_tarefas_elisao_updated_at BEFORE UPDATE ON public.elisao_tarefas_acionaveis
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== Alertas do módulo =====
-CREATE TABLE public.elisao_alertas (
+CREATE TABLE IF NOT EXISTS public.elisao_alertas (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   empresa_id UUID NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   tipo_divergencia TEXT NOT NULL,
@@ -181,17 +207,19 @@ CREATE TABLE public.elisao_alertas (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_elisao_alertas_empresa ON public.elisao_alertas(empresa_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_elisao_alertas_empresa ON public.elisao_alertas(empresa_id, created_at DESC);
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.elisao_alertas TO authenticated;
 GRANT ALL ON public.elisao_alertas TO service_role;
 ALTER TABLE public.elisao_alertas ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "elisao_alertas_acesso" ON public.elisao_alertas;
 CREATE POLICY "elisao_alertas_acesso" ON public.elisao_alertas FOR ALL TO authenticated
   USING (public.empresa_acessivel(empresa_id)) WITH CHECK (public.empresa_acessivel(empresa_id));
+DROP TRIGGER IF EXISTS trg_elisao_alertas_updated_at ON public.elisao_alertas;
 CREATE TRIGGER trg_elisao_alertas_updated_at BEFORE UPDATE ON public.elisao_alertas
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== Simulações de regime do módulo de elisão =====
-CREATE TABLE public.elisao_simulacoes_regime (
+CREATE TABLE IF NOT EXISTS public.elisao_simulacoes_regime (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   empresa_id UUID NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   regime_atual TEXT NOT NULL,
@@ -204,16 +232,19 @@ CREATE TABLE public.elisao_simulacoes_regime (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_elisao_sim_empresa ON public.elisao_simulacoes_regime(empresa_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_elisao_sim_empresa ON public.elisao_simulacoes_regime(empresa_id, created_at DESC);
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.elisao_simulacoes_regime TO authenticated;
 GRANT ALL ON public.elisao_simulacoes_regime TO service_role;
 ALTER TABLE public.elisao_simulacoes_regime ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "elisao_sim_regime_acesso" ON public.elisao_simulacoes_regime;
 CREATE POLICY "elisao_sim_regime_acesso" ON public.elisao_simulacoes_regime FOR ALL TO authenticated
   USING (public.empresa_acessivel(empresa_id)) WITH CHECK (public.empresa_acessivel(empresa_id));
+DROP TRIGGER IF EXISTS trg_elisao_sim_updated_at ON public.elisao_simulacoes_regime;
 CREATE TRIGGER trg_elisao_sim_updated_at BEFORE UPDATE ON public.elisao_simulacoes_regime
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ===== RPC: potencial de elisão consolidado =====
+DROP FUNCTION IF EXISTS public.calcular_potencial_elisao(UUID);
 CREATE OR REPLACE FUNCTION public.calcular_potencial_elisao(p_empresa_id UUID)
 RETURNS TABLE (
   tipo_oportunidade TEXT,
@@ -247,3 +278,42 @@ $$;
 REVOKE ALL ON FUNCTION public.calcular_potencial_elisao(UUID) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.calcular_potencial_elisao(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.calcular_potencial_elisao(UUID) TO service_role;
+
+-- Reconciliacao com o banco de PRODUCAO, no arquivo que CRIA a tabela.
+--
+-- Estas colunas existem no canonico bwwbeyolnnzppeuhgkcd e a cadeia nunca as
+-- criava. O numero veio de replay real (Postgres 16.15, os 1025 arquivos em
+-- ordem, 1 transacao por arquivo): a secao 4 de 20261116190000 imprimia
+--   NOTICE: indices de FK: 109 aplicados, 17 ignorados por coluna ou tabela ausente
+-- e 4 arquivos abortavam por coluna ausente.
+--
+-- A coluna entra AQUI, e nao num arquivo de timestamp novo, porque medi que um
+-- arquivo no fim da cadeia nao resolve: com a migration 20261116220000
+-- aplicada, os 126 nomes de indice presentes no replay seguiam 106, iguais a
+-- sem ela, porque ela roda DEPOIS de quem precisa da coluna. Mesmo padrao do
+-- indice da FK em 20260712223141.
+--
+-- Em producao e no-op: este arquivo ja foi aplicado, e migration-ledger.yml
+-- compara versao (nome do arquivo), nao checksum de conteudo.
+--
+-- Para asaas_audit_trail.asaas_payment_id, asaas_sync_queue.asaas_payment_id e
+-- fila_cobrancas.etapa_id esta e uma ADICAO, nao renomeacao: em producao a
+-- coluna antiga nao existe mais, mas 18 arquivos da cadeia ainda a usam (o
+-- ultimo em 20261102000000), e renomear aqui quebra 20260508183450 e
+-- 20260508184054 — medido. A remocao da coluna antiga e outra tarefa.
+
+ALTER TABLE public.oportunidades_elisao
+  ADD COLUMN IF NOT EXISTS estrategia_id uuid;
+DO $fk$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='oportunidades_elisao_estrategia_id_fkey'
+                   AND conrelid='public.oportunidades_elisao'::regclass)
+     AND EXISTS (SELECT 1 FROM pg_class cl JOIN pg_namespace ns ON ns.oid=cl.relnamespace
+                  WHERE ns.nspname='public' AND cl.relname='estrategias_elisao_catalogo'
+                    AND cl.relkind='r') THEN
+    ALTER TABLE public.oportunidades_elisao ADD CONSTRAINT oportunidades_elisao_estrategia_id_fkey
+      FOREIGN KEY (estrategia_id) REFERENCES public.estrategias_elisao_catalogo(id)
+      ON DELETE NO ACTION;
+  END IF;
+END
+$fk$;

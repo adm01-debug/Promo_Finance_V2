@@ -1,13 +1,11 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LogIn, UserPlus, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { AuthMobileHeader } from '@/components/auth/AuthBackground';
 import { AuroraBackground } from '@/components/effects/AuroraBackground';
 import { BlurText } from '@/components/effects/BlurText';
 import { LoginForm } from '@/components/auth/LoginForm';
 import { AccountLockoutBanner } from '@/components/auth/AccountLockoutBanner';
-import { RegisterForm } from '@/components/auth/RegisterForm';
 import { ForgotPasswordForm } from '@/components/auth/ForgotPasswordForm';
 import { SloFailureBanner } from '@/components/auth/SloFailureBanner';
 import { useAuthPage, containerVariants } from './Auth.hooks';
@@ -18,8 +16,6 @@ export default function Auth() {
     setEmail,
     password,
     setPassword,
-    fullName,
-    setFullName,
     errors,
     isLoading,
     showForgotPassword,
@@ -37,9 +33,7 @@ export default function Auth() {
     webAuthnLoading,
     handleSignIn,
     handleBiometricLogin,
-    handleSignUp,
     handleForgotPassword,
-    handlePasswordStrengthChange,
   } = useAuthPage();
 
   // Forgot Password View
@@ -124,79 +118,42 @@ export default function Auth() {
                   </CardDescription>
                 </CardHeader>
 
-                <CardContent>
+                <CardContent className="pt-6">
                   {sloFailure && (
                     <SloFailureBanner
                       failure={sloFailure}
                       onDismiss={() => setSloFailureState(null)}
                     />
                   )}
-                  <Tabs defaultValue="login" className="w-full">
-                    <TabsList
-                      className="grid w-full grid-cols-2 mb-8 bg-muted p-1 rounded-lg border border-border"
-                      variant="bordered"
-                    >
-                      <TabsTrigger
-                        value="login"
-                        className="gap-2 rounded-md py-2 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm"
-                      >
-                        <LogIn className="h-4 w-4" />
-                        Acessar
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="register"
-                        className="gap-2 rounded-md py-2 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm"
-                      >
-                        <UserPlus className="h-4 w-4" />
-                        Criar Conta
-                      </TabsTrigger>
-                    </TabsList>
-
-                    <TabsContent value="login">
-                      {accountLocked && (
-                        <AccountLockoutBanner
-                          locked={accountLocked}
-                          remainingMinutes={parseInt(
-                            lockoutMessage.match(/(\d+)\s*minuto/)?.[1] ?? '0'
-                          )}
-                        />
+                  {/* Sem autocadastro: sistema interno, conta nova só nasce por convite
+                      de admin (Usuários → Convidar, edge convidar-usuario). */}
+                  {accountLocked && (
+                    <AccountLockoutBanner
+                      locked={accountLocked}
+                      remainingMinutes={parseInt(
+                        lockoutMessage.match(/(\d+)\s*minuto/)?.[1] ?? '0'
                       )}
-                      <LoginForm
-                        email={email}
-                        setEmail={setEmail}
-                        password={password}
-                        setPassword={setPassword}
-                        errors={errors}
-                        isLoading={isLoading}
-                        accountLocked={accountLocked}
-                        lockoutMessage={lockoutMessage}
-                        ipBlocked={ipBlocked}
-                        geoBlocked={geoBlocked}
-                        userIp={geoData.ip}
-                        userCountry={geoData.country}
-                        biometricAvailable={biometricAvailable}
-                        webAuthnLoading={webAuthnLoading}
-                        onSubmit={handleSignIn}
-                        onBiometricLogin={handleBiometricLogin}
-                        onForgotPassword={() => setShowForgotPassword(true)}
-                      />
-                    </TabsContent>
-
-                    <TabsContent value="register">
-                      <RegisterForm
-                        email={email}
-                        setEmail={setEmail}
-                        password={password}
-                        setPassword={setPassword}
-                        fullName={fullName}
-                        setFullName={setFullName}
-                        errors={errors}
-                        isLoading={isLoading}
-                        onSubmit={handleSignUp}
-                        onPasswordStrengthChange={handlePasswordStrengthChange}
-                      />
-                    </TabsContent>
-                  </Tabs>
+                    />
+                  )}
+                  <LoginForm
+                    email={email}
+                    setEmail={setEmail}
+                    password={password}
+                    setPassword={setPassword}
+                    errors={errors}
+                    isLoading={isLoading}
+                    accountLocked={accountLocked}
+                    lockoutMessage={lockoutMessage}
+                    ipBlocked={ipBlocked}
+                    geoBlocked={geoBlocked}
+                    userIp={geoData.ip}
+                    userCountry={geoData.country}
+                    biometricAvailable={biometricAvailable}
+                    webAuthnLoading={webAuthnLoading}
+                    onSubmit={handleSignIn}
+                    onBiometricLogin={handleBiometricLogin}
+                    onForgotPassword={() => setShowForgotPassword(true)}
+                  />
                 </CardContent>
               </Card>
             </motion.div>

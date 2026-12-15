@@ -53,7 +53,9 @@ export interface DemonstrativosResult {
 }
 
 export interface PartidaRow {
-  tipo: 'D' | 'C' | string;
+  // partidas_contabeis.tipo grava 'debito'/'credito' (normalizado por
+  // trg_normalizar_tipo_partida mesmo quando quem grava envia 'D'/'C').
+  tipo: 'debito' | 'credito' | string;
   valor: number;
   conta: {
     id?: string;
@@ -156,8 +158,8 @@ export function calcularPorCompetencia(
 
     // Sinal contábil: receita aumenta com C; despesa aumenta com D
     let valor = 0;
-    if (isReceita) valor = p.tipo === 'C' ? p.valor : -p.valor;
-    if (isDespesa) valor = p.tipo === 'D' ? p.valor : -p.valor;
+    if (isReceita) valor = p.tipo === 'credito' ? p.valor : -p.valor;
+    if (isDespesa) valor = p.tipo === 'debito' ? p.valor : -p.valor;
 
     const semClassificacao = !p.conta.centro_resultado || p.conta.centro_resultado.trim() === '';
     if (semClassificacao) {
@@ -331,17 +333,17 @@ export function calcularPorCompetencia(
     if (!p.conta) continue;
     const tipo = p.conta.tipo.toLowerCase();
     if (tipo === 'receita') {
-      resultadoExercicioAcumulado += p.tipo === 'C' ? p.valor : -p.valor;
+      resultadoExercicioAcumulado += p.tipo === 'credito' ? p.valor : -p.valor;
       continue;
     }
     if (tipo === 'despesa') {
-      resultadoExercicioAcumulado -= p.tipo === 'D' ? p.valor : -p.valor;
+      resultadoExercicioAcumulado -= p.tipo === 'debito' ? p.valor : -p.valor;
       continue;
     }
     // ativo/passivo
     let saldo = 0;
-    if (tipo === 'ativo') saldo = p.tipo === 'D' ? p.valor : -p.valor;
-    else saldo = p.tipo === 'C' ? p.valor : -p.valor; // passivo/PL
+    if (tipo === 'ativo') saldo = p.tipo === 'debito' ? p.valor : -p.valor;
+    else saldo = p.tipo === 'credito' ? p.valor : -p.valor; // passivo/PL
 
     const grupo = classificarLinhaBP(tipo, p.conta.codigo);
     if (grupo === 'pl') {

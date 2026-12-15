@@ -154,67 +154,31 @@ function LargeList({ items }) {
 
 ## 6. PWA Optimization
 
-### Service Worker (Workbox)
-```javascript
-// public/sw.js
-import { precacheAndRoute } from 'workbox-precaching';
-import { registerRoute } from 'workbox-routing';
-import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
-import { BackgroundSyncPlugin } from 'workbox-background-sync';
-import { ExpirationPlugin } from 'workbox-expiration';
+O service worker **real** deste projeto é `public/sw.js`, escrito à mão em JavaScript puro —
+**sem Workbox** (`workbox-*` não está no `package.json`) e sem manifest de precache. Um documento
+anterior descrevia uma versão Workbox que não existe; o inventário abaixo é o que roda hoje.
 
-// Precache app shell
-precacheAndRoute(self.__WB_MANIFEST);
+| Bloco em `public/sw.js` | Linha | Comportamento |
+|---|---|---|
+| `install` | `:14` | abre `CACHE_NAME = 'promo-brindes-v3'` e guarda o app shell |
+| `activate` | `:26` | apaga caches de versões antigas (preserva `CACHE_NAME` e `API_CACHE_NAME`) |
+| `fetch` | `:43` | `cacheFirstStrategy` para assets (`:91`), `networkFirstStrategy` para API (`:116`) |
+| `push` | `:144` | monta a notificação a partir do payload Web Push e chama `showNotification` |
+| `notificationclick` | `:206` | foca uma janela existente ou abre `data.url` |
+| `notificationclose` | `:251` | esquece a notificação |
 
-// Cache images
-registerRoute(
-  ({ request }) => request.destination === 'image',
-  new CacheFirst({
-    cacheName: 'images',
-    plugins: [
-      new ExpirationPlugin({
-        maxEntries: 60,
-        maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
-      }),
-    ],
-  })
-);
+Cache da API: `API_CACHE_NAME = 'promo-brindes-api-v2'`, `API_CACHE_MAX_AGE` de 5 minutos (`:11-12`).
 
-// Cache API calls
-registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/'),
-  new NetworkFirst({
-    cacheName: 'api',
-    plugins: [
-      new ExpirationPlugin({
-        maxEntries: 50,
-        maxAgeSeconds: 5 * 60, // 5 minutes
-      }),
-    ],
-  })
-);
+**O que não existe (item 57 da auditoria):**
 
-// Cache static assets
-registerRoute(
-  ({ request }) => request.destination === 'style' ||
-                   request.destination === 'script',
-  new StaleWhileRevalidate({
-    cacheName: 'static-resources',
-  })
-);
-
-// Background sync
-const bgSyncPlugin = new BackgroundSyncPlugin('apiQueue', {
-  maxRetentionTime: 24 * 60, // Retry for max of 24 hours
-});
-
-registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/write'),
-  new NetworkOnly({
-    plugins: [bgSyncPlugin],
-  })
-);
-```
+- **Background Sync** — não há `self.addEventListener('sync', …)` nem `BackgroundSyncPlugin`. Uma
+  escrita que falha offline não é reenviada sozinha quando a conexão volta. É ausência de
+  recurso, não stub disfarçado. Para implementar: `navigator.serviceWorker.ready.then(r =>
+  r.sync.register('tag'))` no cliente e o handler `sync` no SW.
+- **Precache automático** — sem `self.__WB_MANIFEST` e sem `vite-plugin-pwa`; o app shell entra no
+  cache na primeira visita.
+- **Página offline dedicada** — com cache a estratégia responde; sem cache, o navegador mostra o
+  erro padrão.
 
 ---
 

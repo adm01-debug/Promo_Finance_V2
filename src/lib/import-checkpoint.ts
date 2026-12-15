@@ -13,7 +13,7 @@
 
 const PREFIX = 'import-checkpoint:';
 /** TTL padrão (7 dias). Checkpoints mais antigos são descartados. */
-const DEFAULT_TTL_MS = 7 * 24 * 3600 * 1000;
+export const DEFAULT_TTL_MS = 7 * 24 * 3600 * 1000;
 
 interface CheckpointPayload {
   /** Lista de refs já confirmadas com sucesso. */

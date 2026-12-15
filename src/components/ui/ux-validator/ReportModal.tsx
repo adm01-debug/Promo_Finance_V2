@@ -37,6 +37,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
             </div>
           </div>
           <Button
+            aria-label="Fechar relatório"
             variant="ghost"
             size="icon"
             onClick={onClose}
@@ -47,15 +48,15 @@ export function ReportModal({ validationSteps, onClose }: Props) {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-card/5 p-6 rounded-2xl border border-white/5">
+          <div className="bg-card/5 p-6 rounded-2xl border border-line">
             <p className="text-[10px] font-black text-foreground/20 uppercase mb-2">Páginas</p>
             <p className="text-3xl font-black text-foreground">08/08</p>
           </div>
-          <div className="bg-card/5 p-6 rounded-2xl border border-white/5">
+          <div className="bg-card/5 p-6 rounded-2xl border border-line">
             <p className="text-[10px] font-black text-foreground/20 uppercase mb-2">Breakpoints</p>
             <p className="text-3xl font-black text-foreground">24/24</p>
           </div>
-          <div className="bg-card/5 p-6 rounded-2xl border border-white/5">
+          <div className="bg-card/5 p-6 rounded-2xl border border-line">
             <p className="text-[10px] font-black text-foreground/20 uppercase mb-2">Status Geral</p>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-6 w-6 text-green-500" />
@@ -71,7 +72,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
               .map((step) => (
                 <div
                   key={step.id}
-                  className="p-4 bg-card/5 rounded-2xl border border-white/5 space-y-4"
+                  className="p-4 bg-card/5 rounded-2xl border border-line space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -100,7 +101,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
                     </Badge>
                   </div>
 
-                  <div className="flex items-center gap-4 bg-zinc-900/30 p-2 rounded-lg border border-white/5 mb-2 overflow-x-auto">
+                  <div className="flex items-center gap-4 bg-zinc-900/30 p-2 rounded-lg border border-line mb-2 overflow-x-auto">
                     <div className="flex -space-x-2">
                       {(['desktop', 'tablet', 'mobile'] as const).map((bp) => (
                         <div
@@ -157,7 +158,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
                               alt={bp}
                             />
                             {step.screenshots?.[diffKey] && (
-                              <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
+                              <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
                                 <img
                                   src={step.screenshots?.[diffKey]}
                                   className="w-full h-full object-cover mix-blend-screen bg-rose-600/20"

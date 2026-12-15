@@ -1,22 +1,16 @@
-import React, { memo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { memo, useState } from 'react';
 import {
   MoreVertical,
   Edit,
   Trash2,
   CheckCircle2,
   Clock,
-  AlertTriangle,
   ShieldCheck,
   Building2,
   Calendar,
   Repeat,
   Tag,
   Banknote,
-  QrCode,
-  CreditCard,
-  DollarSign,
-  TrendingUp,
   History,
 } from 'lucide-react';
 import { TableCell } from '@/components/ui/table';
@@ -39,110 +33,24 @@ import {
 } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import type { StatusPagamento, TipoCobranca } from '@/types/financial';
+import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
 import { ContaPagarRowAprovacaoBadge } from './ContaPagarRowAprovacaoBadge';
 import { CategorizacaoIABadge } from './CategorizacaoIABadge';
 import { VersionHistory } from '@/components/common/VersionHistory';
 import { supabase } from '@/integrations/supabase/client';
 import { DuplicateButton } from '@/components/common/DuplicateButton';
 import { toast } from 'sonner';
-
-interface ContaPagarView {
-  id: string;
-  status: string | null;
-  tipo_cobranca: string | null;
-  data_vencimento: string;
-  descricao: string;
-  fornecedor_nome: string | null;
-  categoria: string | null;
-  numero_documento: string | null;
-  valor: number;
-  recorrente: boolean | null;
-  centro_custo_nome?: string | null;
-  centros_custo?: { nome?: string | null } | null;
-  aprovado_por: string | null;
-  aprovado_em?: string | null;
-}
-
-interface SolicitacaoAprovacaoHistorico {
-  id: string;
-  status: string;
-  solicitado_em: string | null;
-  solicitado_por: string | null;
-  aprovado_em?: string | null;
-  aprovado_por?: string | null;
-  motivo_rejeicao?: string | null;
-  observacoes?: string | null;
-}
-
-interface ProfileMapItem {
-  id: string;
-  full_name: string | null;
-  email: string | null;
-}
-
-const statusConfig: Record<
-  StatusPagamento,
-  { label: string; color: string; icon: typeof CheckCircle2 }
-> = {
-  pago: {
-    label: 'Pago',
-    color: 'bg-success/10 text-success border-success/20',
-    icon: CheckCircle2,
-  },
-  pendente: {
-    label: 'Pendente',
-    color: 'bg-warning/10 text-warning border-warning/20',
-    icon: Clock,
-  },
-  vencido: {
-    label: 'Vencido',
-    color: 'bg-destructive/10 text-destructive border-destructive/20',
-    icon: AlertTriangle,
-  },
-  parcial: {
-    label: 'Parcial',
-    color: 'bg-secondary/10 text-secondary border-secondary/20',
-    icon: TrendingUp,
-  },
-  cancelado: {
-    label: 'Cancelado',
-    color: 'bg-muted text-muted-foreground border-muted',
-    icon: Trash2,
-  },
-};
-
-const tipoCobrancaIcons: Record<TipoCobranca, typeof CreditCard> = {
-  boleto: Banknote,
-  pix: QrCode,
-  cartao: CreditCard,
-  transferencia: Building2,
-  dinheiro: DollarSign,
-};
-
-interface ContasPagarTableRowProps {
-  conta: ContaPagarView;
-  index: number;
-  isSelected: boolean;
-  onToggleSelect: () => void;
-  onEdit: (data?: ContaPagarView) => void;
-  onDelete: () => void;
-  onRegistrarPagamento: () => void;
-  onSolicitarAprovacao: () => void;
-  estaAprovado: boolean;
-  temSolicitacaoPendente: boolean;
-  foiRejeitado: boolean;
-  aguardandoSolicitacao: boolean;
-  historico: SolicitacaoAprovacaoHistorico[];
-  profilesMap: Map<string, ProfileMapItem>;
-  valorMinimoAprovacao: number;
-  getRowAnimation: (index: number) => Record<string, unknown>;
-  isVirtual?: boolean;
-}
+import type { ContasPagarTableRowProps } from './ContasPagarTableRow.types';
+import {
+  ROTULO_NAO_REALIZADO,
+  filaDaConta,
+  statusConfig,
+  tipoCobrancaIcons,
+} from './ContasPagarTableRow.helpers';
 
 export const ContasPagarTableRow = memo(
   ({
     conta,
-    index,
     isSelected,
     onToggleSelect,
     onEdit,
@@ -156,8 +64,6 @@ export const ContasPagarTableRow = memo(
     historico,
     profilesMap,
     valorMinimoAprovacao,
-    getRowAnimation,
-    isVirtual = false,
   }: ContasPagarTableRowProps) => {
     const [historyOpen, setHistoryOpen] = useState(false);
     const status = statusConfig[conta.status as StatusPagamento];
@@ -165,6 +71,7 @@ export const ContasPagarTableRow = memo(
     const TipoIcon = tipoCobrancaIcons[conta.tipo_cobranca as TipoCobranca] || Banknote;
     // data_vencimento e date-only: passar a string direto para o helper (parse local)
     const overdueDays = calculateOverdueDays(conta.data_vencimento);
+    const fila = filaDaConta(conta);
 
     const Content = (
       <>
@@ -178,7 +85,7 @@ export const ContasPagarTableRow = memo(
 
         <TableCell className="p-6">
           <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-[1rem] bg-card/5 border border-white/10 flex items-center justify-center relative shadow-sm transition-transform group-hover:scale-110 duration-500">
+            <div className="h-12 w-12 rounded-[1rem] bg-card/5 border border-line-2 flex items-center justify-center relative shadow-sm transition-transform group-hover:scale-110 duration-500">
               <Building2 className="h-6 w-6 text-secondary/60" />
             </div>
             <div className="min-w-0">
@@ -188,7 +95,7 @@ export const ContasPagarTableRow = memo(
               <div className="flex items-center gap-2 mt-0.5">
                 <TipoIcon className="h-3 w-3 text-muted-foreground/40" />
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 capitalize">
-                  {conta.tipo_cobranca}
+                  {rotuloTipoCobranca(conta.tipo_cobranca)}
                 </span>
               </div>
             </div>
@@ -214,8 +121,7 @@ export const ContasPagarTableRow = memo(
                 onAplicar={async (cat) => {
                   const { error } = await supabase
                     .from('contas_pagar')
-                    // TODO: coluna 'tags' não existe em contas_pagar no types.ts (removida)
-                    .update({ categoria: cat.categoria })
+                    .update({ categoria: cat.categoria, tags: cat.tags ?? [] })
                     .eq('id', conta.id);
                   if (error) {
                     toast.error('Erro ao aplicar categoria');
@@ -235,10 +141,31 @@ export const ContasPagarTableRow = memo(
                   {conta.categoria}
                 </Badge>
               )}
+              {fila.ordem === 0 && (
+                <Badge className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md bg-destructive/10 text-destructive border-destructive/30 tracking-wider">
+                  Urgente
+                </Badge>
+              )}
+              {fila.ordem === 1 && (
+                <Badge
+                  variant="outline"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md tracking-wider"
+                >
+                  Fila diária
+                </Badge>
+              )}
+              {fila.naoRealizado && (
+                <Badge
+                  variant="outline"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-destructive/40 text-destructive tracking-wider"
+                >
+                  Não realizado: {ROTULO_NAO_REALIZADO[fila.naoRealizado] ?? fila.naoRealizado}
+                </Badge>
+              )}
               {conta.numero_documento && (
                 <Badge
                   variant="outline"
-                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-white/5 bg-card/5 text-muted-foreground/60 tracking-wider"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-line bg-card/5 text-muted-foreground/60 tracking-wider"
                 >
                   REF: {conta.numero_documento}
                 </Badge>
@@ -270,7 +197,7 @@ export const ContasPagarTableRow = memo(
                 'h-10 w-10 rounded-xl flex items-center justify-center border transition-all duration-500 shadow-sm',
                 overdueDays > 0 && conta.status !== 'pago'
                   ? 'bg-destructive/10 border-destructive/20 text-destructive'
-                  : 'bg-card/5 border-white/10 text-muted-foreground/40'
+                  : 'bg-card/5 border-line-2 text-muted-foreground/40'
               )}
             >
               <Calendar className="h-5 w-5" />
@@ -296,7 +223,7 @@ export const ContasPagarTableRow = memo(
           {conta.centro_custo_nome || conta.centros_custo?.nome ? (
             <Badge
               variant="outline"
-              className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 border-white/5 bg-card/5 px-2 py-0.5"
+              className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 border-line bg-card/5 px-2 py-0.5"
             >
               {conta.centro_custo_nome || conta.centros_custo?.nome}
             </Badge>
@@ -341,13 +268,18 @@ export const ContasPagarTableRow = memo(
         <TableCell className="p-6 text-right">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-card/5">
+              <Button
+                aria-label="Mais ações"
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-lg hover:bg-card/5"
+              >
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-56 bg-background/95 backdrop-blur-xl border-white/10 rounded-xl"
+              className="w-56 bg-background/95 backdrop-blur-xl border-line-2 rounded-xl"
             >
               <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest opacity-40">
                 Actions
@@ -414,28 +346,8 @@ export const ContasPagarTableRow = memo(
       </>
     );
 
-    if (isVirtual) {
-      return (
-        <tr className="group hover:bg-card/[0.03] transition-all duration-300 border-none">
-          {Content}
-        </tr>
-      );
-    }
-
-    const animation = getRowAnimation(index);
-    const isMotion = !!animation.transition;
-
-    if (isMotion) {
-      return (
-        <motion.tr
-          {...animation}
-          className="group hover:bg-card/[0.03] transition-all duration-300 border-none"
-        >
-          {Content}
-        </motion.tr>
-      );
-    }
-
+    // Sem motion por linha (E-069): a lista é virtualizada e a animação de
+    // entrada reanimava as linhas a cada scroll.
     return (
       <tr className="group hover:bg-card/[0.03] transition-all duration-300 border-none">
         {Content}

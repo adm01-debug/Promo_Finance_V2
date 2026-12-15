@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { logger } from '@/lib/logger';
+import { clickable } from '@/lib/clickable';
 
 interface DocumentAnalyzerProps {
   onAnalysisComplete: (analysis: string) => void;
@@ -169,7 +170,7 @@ export function DocumentAnalyzer({ onAnalysisComplete }: DocumentAnalyzerProps) 
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={() => fileInputRef.current?.click()}
+        {...clickable(() => fileInputRef.current?.click())}
         className={cn(
           'border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-all',
           isDragging

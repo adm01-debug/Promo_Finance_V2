@@ -81,11 +81,11 @@ export function PreValidacaoSpedPanel({ resultado, className }: Props) {
   return (
     <Card
       className={cn(
-        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10',
+        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2',
         className
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader className="p-8 pb-4 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-5">
@@ -215,7 +215,7 @@ export function PreValidacaoSpedPanel({ resultado, className }: Props) {
                         </span>
                         <Badge
                           variant="outline"
-                          className="text-[9px] font-black uppercase border-white/10 bg-card/5 opacity-60"
+                          className="text-[9px] font-black uppercase border-line-2 bg-card/5 opacity-60"
                         >
                           {CATEGORIA_LABEL[a.categoria] ?? a.categoria}
                         </Badge>
@@ -274,7 +274,7 @@ function ResumoBox({
         'rounded-2xl border bg-card/[0.03] p-5 transition-all duration-500 hover:bg-card/[0.06] shadow-xl group/box relative overflow-hidden',
         highlight
           ? 'border-destructive/40 bg-destructive/5 ring-1 ring-destructive/20'
-          : 'border-white/5'
+          : 'border-line'
       )}
     >
       <div className="flex items-center justify-between mb-2">

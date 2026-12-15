@@ -101,6 +101,9 @@ export function useAuditoriaIA() {
               error: null;
             }),
       ]);
+      if (profilesRes.error) throw profilesRes.error;
+      if (txsRes.error) throw txsRes.error;
+      if (feedbackRes.error) throw feedbackRes.error;
 
       const profileMap = new Map((profilesRes.data ?? []).map((p) => [p.id, p]));
       const txMap = new Map((txsRes.data ?? []).map((t) => [t.id, t]));

@@ -32,6 +32,7 @@ import {
 } from '@/hooks/useAlertas';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { AlertaKPICard, AlertaRow, AlertaEmptyState } from '@/components/alertas/AlertaComponents';
 import { prioridadeConfig, tipoConfig } from '@/components/alertas/alerta-components.config';
 
@@ -42,12 +43,16 @@ const containerVariants = {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+  },
 };
 
 export default function Alertas() {
   const navigate = useNavigate();
-  const { data: alertas = [], isLoading, refetch } = useAlertas();
+  const { data: alertas = [], isLoading, isError, error, refetch } = useAlertas();
   const marcarComoLido = useMarcarAlertaComoLido();
   const marcarTodosComoLidos = useMarcarTodosAlertasComoLidos();
   const [activeTab, setActiveTab] = useState('todos');
@@ -113,6 +118,16 @@ export default function Alertas() {
       if (route) navigate(route);
     }
   };
+
+  // E-118: falha na consulta não pode virar "nenhum alerta".
+  if (isError) {
+    return (
+      <QueryErrorState
+        queries={{ isError, error, refetch }}
+        title="Não foi possível carregar os alertas"
+      />
+    );
+  }
 
   if (isLoading) {
     return (
@@ -272,7 +287,7 @@ export default function Alertas() {
                         </div>
                         <Button
                           size="sm"
-                          className="gap-1 opacity-70 group-hover:opacity-100 transition-opacity"
+                          className="gap-1 opacity-70 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                           onClick={() => handleNavigate(alerta)}
                         >
                           Resolver<span className="h-3 w-3">→</span>

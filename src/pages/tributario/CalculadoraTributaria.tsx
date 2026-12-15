@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { Calculator, Save, RefreshCw, FileDown, Database } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 import { calcularTodosRegimes, type ResultadoRegime } from '@/lib/tributario/calculadora';
 import {
   derivarAtividadePresumido,
@@ -27,6 +28,7 @@ import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { gerarPdfMemorialCalculo } from '@/lib/tributario/relatorio-pdf/memorial';
 import { ParametrosCard } from './CalculadoraTributaria.parts';
 import { DEFAULT_INPUT, buildInput, type CampoInput } from './CalculadoraTributaria.helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 export default function CalculadoraTributaria() {
   const [form, setForm] = useState<CampoInput>(DEFAULT_INPUT);
@@ -96,10 +98,10 @@ export default function CalculadoraTributaria() {
   const resultadoAtivo: ResultadoRegime | undefined =
     resultado.cenarios.find((c) => c.regime === regimeSelecionado) ?? resultado.cenarios[0];
 
-  function exportarPDF() {
+  async function exportarPDF() {
     if (!resultadoAtivo) return;
     try {
-      const blob = gerarPdfMemorialCalculo(resultado, resultadoAtivo, {
+      const blob = await gerarPdfMemorialCalculo(resultado, resultadoAtivo, {
         nome: empresaSelecionada?.nome_fantasia ?? empresaSelecionada?.razao_social ?? 'Empresa',
         cnpj: empresaSelecionada?.cnpj ?? undefined,
         periodo: String(new Date().getFullYear()),
@@ -107,7 +109,7 @@ export default function CalculadoraTributaria() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `memorial-tributario-${new Date().toISOString().slice(0, 10)}.pdf`;
+      a.download = `memorial-tributario-${todayISOLocal()}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success('PDF gerado');
@@ -141,9 +143,8 @@ export default function CalculadoraTributaria() {
         economia_anual_estimada: resultado.economiaAnualVsPior,
         rbt12: form.rbt12,
         folha_12m: form.folha12m,
-        cenarios: cenariosResumo as unknown as import('@/integrations/supabase/types').Json,
-        alertas: (resultadoAtivo?.alertas ??
-          []) as unknown as import('@/integrations/supabase/types').Json,
+        cenarios: cenariosResumo as unknown as NonNullable<Json>,
+        alertas: (resultadoAtivo?.alertas ?? []) as unknown as NonNullable<Json>,
         parametros: {
           tipo_calculo: 'calculadora',
           inputs_completos: form,
@@ -154,7 +155,7 @@ export default function CalculadoraTributaria() {
             totalAPagar: resultadoAtivo?.totalAPagar ?? 0,
             cargaEfetiva: resultadoAtivo?.cargaEfetiva ?? 0,
           },
-        } as unknown as import('@/integrations/supabase/types').Json,
+        } as unknown as NonNullable<Json>,
       });
       if (error) throw error;
       toast.success('Cenário salvo com sucesso');

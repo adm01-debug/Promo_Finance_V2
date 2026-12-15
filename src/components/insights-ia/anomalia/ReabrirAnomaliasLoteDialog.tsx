@@ -104,7 +104,6 @@ export function ReabrirAnomaliasLoteDialog({ open, onOpenChange, ids, onConcluid
             placeholder="Ex.: Auditoria identificou nova evidência que invalida a classificação anterior."
             rows={4}
             maxLength={1000}
-            autoFocus
             aria-invalid={mostrarErro}
             aria-describedby={mostrarErro ? 'motivo-reabertura-lote-erro' : undefined}
             className={mostrarErro ? 'border-destructive focus-visible:ring-destructive' : ''}

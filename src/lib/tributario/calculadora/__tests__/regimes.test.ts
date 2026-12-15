@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calcularLucroPresumido } from '../lucro-presumido';
 import { calcularSimplesNacional } from '../simples-nacional';
 import { calcularReformaTributaria } from '../reforma-tributaria';
+import { REF_CBS_2027, REF_IBS } from '@/config/reforma-tributaria';
 
 describe('calcularLucroPresumido', () => {
   const base = {
@@ -91,8 +92,8 @@ describe('calcularReformaTributaria', () => {
     const r = calcularReformaTributaria(base);
     expect(r.tributos.find((t) => t.nome === 'ICMS residual')!.valor).toBe(0);
     expect(r.tributos.find((t) => t.nome === 'ISS residual')!.valor).toBe(0);
-    // CBS 8.8% + IBS 17.7% = 26.5%
-    expect(r.cargaEfetiva).toBeCloseTo(26.5, 1);
+    // CBS = REF_CBS_2027 (sem o -0.1 de transição, 2033 é pleno) + IBS = REF_IBS
+    expect(r.cargaEfetiva).toBeCloseTo(REF_CBS_2027 + REF_IBS, 1);
   });
 
   it('2026: alíquotas teste 0,9% + 0,1%', () => {
@@ -103,11 +104,39 @@ describe('calcularReformaTributaria', () => {
 
   it('regime reduzido aplica desconto', () => {
     const r = calcularReformaTributaria({ ...base, regimeEspecialReducao: 0.6 });
-    expect(r.tributos.find((t) => t.nome === 'CBS')!.aliquotaEfetiva).toBeCloseTo(0.088 * 0.4, 4);
+    expect(r.tributos.find((t) => t.nome === 'CBS')!.aliquotaEfetiva).toBeCloseTo(
+      (REF_CBS_2027 / 100) * 0.4,
+      4
+    );
   });
 
-  it('imposto seletivo aplica sobre categorias', () => {
-    const r = calcularReformaTributaria({ ...base, categoriaImpostoSeletivo: 'fumo' });
-    expect(r.tributos.find((t) => t.nome === 'Imposto Seletivo')!.valor).toBeCloseTo(250_000, 0);
+  it('imposto seletivo aplica sobre categorias com alíquota informada pelo usuário', () => {
+    const r = calcularReformaTributaria({
+      ...base,
+      categoriaImpostoSeletivo: 'produtos_fumigenos',
+      aliquotaISCustomizada: 25,
+    });
+    // base = vendas (1mi × 50% serviços) = 500k → 25% = 125k
+    expect(r.tributos.find((t) => t.nome === 'Imposto Seletivo')!.valor).toBeCloseTo(125_000, 0);
+  });
+
+  it('categoria de IS sem alíquota informada não aplica imposto — lei não fixa alíquota por categoria', () => {
+    const r = calcularReformaTributaria({
+      ...base,
+      categoriaImpostoSeletivo: 'produtos_fumigenos',
+    });
+    expect(r.tributos.find((t) => t.nome === 'Imposto Seletivo')!.valor).toBe(0);
+  });
+
+  it('categorias novas da LC 214/2025 aplicam alíquota na base de bens', () => {
+    const r = calcularReformaTributaria({
+      ...base,
+      categoriaImpostoSeletivo: 'embarcacoes_aeronaves',
+      aliquotaISCustomizada: 10,
+    });
+    // base = vendas 500k → 10% = 50k
+    const tributo = r.tributos.find((t) => t.nome === 'Imposto Seletivo')!;
+    expect(tributo.valor).toBeCloseTo(50_000, 0);
+    expect(tributo.base).toBeCloseTo(500_000, 0);
   });
 });

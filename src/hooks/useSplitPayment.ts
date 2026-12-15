@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 
@@ -46,15 +47,14 @@ export function useSplitPayment(empresaId?: string) {
   // Buscar transações de split payment
   const { data: transacoes = [], isLoading } = useQuery({
     queryKey: ['split-payment', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('split_payment_transacoes')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -139,8 +139,10 @@ export function useSplitPayment(empresaId?: string) {
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['split-payment'] });
-      toast.success('Split Payment registrado', {
-        description: `Tributos retidos: R$ ${(data.total_retido || 0).toFixed(2)}`,
+      // Split Payment ainda não está em vigor (ato conjunto pendente): o registro
+      // é uma projeção, nunca uma retenção efetiva.
+      toast.success('Simulação de Split Payment registrada', {
+        description: `Tributos projetados: R$ ${(data.total_retido || 0).toFixed(2)}`,
       });
     },
     onError: (error) => {

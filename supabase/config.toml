@@ -3,163 +3,175 @@ project_id = "bwwbeyolnnzppeuhgkcd"
 [functions.analise-preditiva]
 verify_jwt = true
 
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirInternaOuUsuario valida JWT do usuario via getUser no header Authorization ou service_role/x-cron-secret
 [functions.executar-relatorios]
 verify_jwt = false
 
+# verify_jwt=false: job interno de cobranca - guard compara x-cron-secret com REGUA_CRON_SECRET antes de rodar
 [functions.executar-regua-cobranca]
 verify_jwt = false
 
 [functions.bitrix24-sync]
 verify_jwt = true
 
+# verify_jwt=false: Webhook publico Bitrix24 - recebe POST do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bitrix-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.bitrix24-webhook]
 verify_jwt = false
 
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de gerar alertas
 [functions.gerar-alertas]
 verify_jwt = false
 
+# verify_jwt=false: Guard interno verifica userId via tabela de sessões da IA; tokens de sessão longos expiram no gateway antes do processamento.
 [functions.expert-agent]
 verify_jwt = false
 
 [functions.conciliacao-ia]
 verify_jwt = true
 
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirInternaOuUsuario + exigirPapel; usuario so envia para o proprio userId, service_role e restrito
 [functions.send-push-notification]
 verify_jwt = false
 
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirChamadaInterna exige service_role ou x-cron-secret antes da chamada paga ao LLM
 [functions.executar-analise-preditiva]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser no header Authorization e amarra o upload ao userId
 [functions.analyze-document]
 verify_jwt = false
 
 [functions.open-finance]
 verify_jwt = true
 
+# verify_jwt=false: Guard interno autentica via Authorization Bearer + validação de userId na sessão do scheduler; tokens de sessão de categorização têm ciclo de vida pr-prio.
 [functions.categorizar-despesa]
 verify_jwt = false
 
+# verify_jwt=false: automacao interna - guard exigirChamadaInterna exige service_role ou x-cron-secret/x-internal-secret antes de enviar e-mail
 [functions.enviar-alerta-email]
 verify_jwt = false
 
+# verify_jwt=false: guard exigirInternaOuUsuario aceita o app autenticado (botao de
+# cobranca) ou o cron; sem isso o JWT do usuario bastaria e a empresa nao seria checada.
+[functions.enviar-sms-cobranca]
+verify_jwt = false
+
+# verify_jwt=false: Guard interno autentica via Authorization Bearer + validação de userId; tokens de sessão de análise de fluxo têm ciclo de vida pr-prio.
 [functions.analise-fluxo-ia]
 verify_jwt = false
 
+# verify_jwt=false: chamado pelo job de CI - guard authorizeSharedSecret compara x-ci-gate-secret com CI_GATE_LOG_SECRET (comparacao em tempo constante)
 [functions.ci-security-gate-log]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser e exige que userId/e-mail do corpo coincidam com o token
 [functions.send-device-alert]
 verify_jwt = false
 
+# verify_jwt=false: SEM guard proprio - devolve apenas a chave publica VAPID (dado publico por definicao); nao expoe segredo nem dado de negocio
 [functions.get-vapid-key]
 verify_jwt = false
 
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirInternaOuUsuario (dependencia autorizar) valida JWT via getUser ou service_role/x-cron-secret; identidade vem do JWT, nunca do corpo
 [functions.whatsapp-ia-proativo]
 verify_jwt = false
 
+# verify_jwt=false: Guard interno exigirVinculoEmpresa + role check (admin/financeiro) via service_role antes de qualquer chamada - API paga Asaas.
 [functions.asaas-proxy]
 verify_jwt = false
 
+# verify_jwt=false: Webhook publico Asaas - recebe notificacoes de pagamento do provedor sem JWT; guard compara token estatico no header asaas-access-token com segredosIguais e responde 503 se ASAAS_WEBHOOK_TOKEN estiver ausente (nao ha HMAC).
 [functions.asaas-webhook]
 verify_jwt = false
 
+# verify_jwt=false: Guard interno autentica via supabase.auth.getUser() com Bearer do header antes de qualquer ação Bling.
 [functions.bling-proxy]
 verify_jwt = false
 
+# verify_jwt=false: Webhook publico Bling - recebe notificacoes de eventos ERP sem JWT; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bling-signature-256 ou token em x-webhook-token, falhando fechado em 503.
 [functions.bling-webhook]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard le Authorization Bearer, valida via supabase.auth.getUser() e exige vinculo ativo em user_empresas antes de consultar o CRM externo com service_role
 [functions.external-data]
 verify_jwt = false
 
+# verify_jwt=false: Webhook público N8N - recebe callback de workflows de automação sem JWT; guard valida x-n8n-signature (HMAC-SHA256 do corpo) ou x-n8n-secret no modo de migra--o, e a idempot-ncia usa claim at-mico webhook_claim (reentrega do N8N não duplica tarefa/alerta/log).
 [functions.n8n-callback]
 verify_jwt = false
 
+# verify_jwt=false: chamado pela administracao - guard exigirPapel valida JWT via getUser antes de comparar schemas e exige o segredo/role de administracao para consultar o banco
 [functions.compare-schemas]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser no header Authorization antes da chamada paga ao LLM
 [functions.insights-relatorio]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser no header Authorization antes da chamada paga ao LLM
 [functions.benchmarking-setorial]
 verify_jwt = false
 
+# verify_jwt=false: Guard em codigo via exigirChamadaInterna (_shared/auth-guard.ts) - chamada machine-to-machine do scheduler de alertas tributarios, com x-cron-secret ou x-internal-secret vindo de integration_secrets; sem JWT de usuario neste fluxo.
 [functions.gerar-alertas-tributarios]
 verify_jwt = false
 
+# verify_jwt=false: Guard interno valida JWT via getClaims + sub check (rejeita anon key sem subject); verify_jwt desabilitado para aceitar token fresco diretamente.
 [functions.gerar-pdf-tributario]
 verify_jwt = false
 
+# verify_jwt=false: chamado pelo job tributario - guard exige Authorization Bearer validado via getClaims com sub obrigatorio (rejeita a anon key, que nao tem subject)
 [functions.enviar-bitrix24-tributario]
 verify_jwt = false
 
+# verify_jwt=false: Guard interno valida Authorization Bearer + getClaims antes de processar; token pode vir de sessão de simulação tributária sem refresh obrigat-rio.
 [functions.decidir-regime]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exige Authorization Bearer validado via getClaims com sub obrigatorio (rejeita a anon key) e aplica rate limit antes de consultar a API paga CNPJa
 [functions.cnpja-lookup]
 verify_jwt = false
 
+# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
 [functions.validar-token-contador]
 verify_jwt = false
 
+# verify_jwt=false: fluxo pre-login de SSO - o usuario ainda nao tem JWT; a funcao so devolve provider ativo, valida redirect_to contra origens confiaveis e limita tentativas em auth_logs
 [functions.sso-initiate]
 verify_jwt = false
 
+# verify_jwt=false: Callback SSO - o JWT do usuário ainda não existe neste ponto do fluxo SAML/OIDC; autenticação ocorre via state parameter validado pela function.
 [functions.sso-callback]
 verify_jwt = false
 
+# verify_jwt=false: encerramento de SSO - guard valida Authorization Bearer via getClaims e usa o sub do token; logout de sessao inexistente seria idempotente, mas o guard fecha o acesso
 [functions.sso-logout]
 verify_jwt = false
 
+# verify_jwt=false: SCIM provisioning - autenticado via Bearer token SCIM propriet-rio (não JWT Supabase); requerido pelo protocolo SCIM 2.0 para IdP corporativos.
 [functions.scim-server]
 verify_jwt = false
 
+# verify_jwt=false: chamado antes do login - nao recebe JWT por desenho; nao devolve dado sensivel (so pais/cidade do IP) e aplica rate limit + registro em auth_logs
 [functions.validate-ip-geo]
 verify_jwt = false
 
+# verify_jwt=false: Guard em codigo comparando o header x-cron-secret - dispatcher SEFAZ chamado machine-to-machine pelo agendador de DFe; sem JWT de usuario neste fluxo.
 [functions.sefaz-dfe-dispatcher]
 verify_jwt = false
 
+# verify_jwt=false: Guard em codigo via exigirChamadaInterna (_shared/auth-guard.ts) - monitor de performance interno, autenticado por x-cron-secret ou x-internal-secret de integration_secrets; sem JWT de usuario neste fluxo de observabilidade.
 [functions.notify-performance-alert]
 verify_jwt = false
 
+# verify_jwt=false: Guard em codigo comparando o header x-cron-secret - puxada de DFe chamada machine-to-machine pelo agendador SEFAZ; sem JWT de usuario neste fluxo.
 [functions.sefaz-dfe-puxar]
 verify_jwt = false
 
-# Cobertura explícita: toda Edge Function do repositório precisa declarar
-# `verify_jwt`. As entradas abaixo agora refletem o estado canônico
-# validado em 2026-08-31; apenas `mcp-query` permanece localmente em
-# `false` porque o deploy desta rodada troca JWT de gateway por x-mcp-secret.
-
-[functions.aceitar-convite]
-verify_jwt = true
-
-[functions.calcular-health-score-operacional]
-verify_jwt = true
-
-[functions.calcular-slo-metrics-diario]
-verify_jwt = true
-
-[functions.calculo-iva]
-verify_jwt = true
-
-[functions.comparar-benchmark-setorial]
-verify_jwt = false
-
-[functions.conciliacao-proxy]
-verify_jwt = true
-
-[functions.consulta-tributaria]
-verify_jwt = true
-
-[functions.contabilizar-evento]
-verify_jwt = true
-
-[functions.convidar-contador]
-verify_jwt = true
-
 # O JWT é validado em código por exigirPapel(req, ['admin']). O gateway fica
 # desabilitado para preservar a validação centralizada das signing keys.
+# verify_jwt=false: guard exigirPapel(req, [admin]) em codigo valida o JWT do chamador
 [functions.convidar-usuario]
 verify_jwt = false
 
@@ -172,6 +184,7 @@ verify_jwt = true
 [functions.detectar-anomalias-financeiras]
 verify_jwt = true
 
+# verify_jwt=false: automacao interna - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de rodar com service role
 [functions.digest-silenciamentos-erro]
 verify_jwt = false
 
@@ -181,8 +194,13 @@ verify_jwt = true
 [functions.enviar-digest-conformidade]
 verify_jwt = true
 
+# verify_jwt=false: job do pg_cron sem JWT de usuario - exigirChamadaInterna com x-cron-secret (relatorios_tributarios_cron)
 [functions.enviar-relatorios-tributarios-agendados]
-verify_jwt = true
+# false: chamada por pg_cron (job `enviar-relatorios-tributarios`, migration
+# 20261126122000), que nao envia JWT. A prova de origem e o header
+# `x-cron-secret` conferido por `exigirChamadaInterna(req, 'relatorios_tributarios_cron')`
+# no handler — sem nenhuma chamada de usuario final.
+verify_jwt = false
 
 [functions.executar-fechamento-tributario]
 verify_jwt = true
@@ -193,20 +211,35 @@ verify_jwt = true
 [functions.gerar-acoes-recomendadas]
 verify_jwt = true
 
+# verify_jwt=false: repassa a chamada para a funcao de destino - encaminha o Authorization recebido e o guard real de autenticacao roda na funcao alvo
 [functions.gerar-alertas-dispatcher]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida o JWT via getUser no header Authorization; fail-closed 401
 [functions.gerar-dre-tributaria]
 verify_jwt = false
 
+# verify_jwt=false: app autenticado - guard exigirUsuario valida o JWT via getUser no header Authorization; fail-closed 401
 [functions.gerar-heatmap-tributario]
+verify_jwt = false
+
+# verify_jwt=false: o guard e feito em codigo por `exigirUsuarioComEmpresa`
+# (valida o JWT contra o Auth e o vinculo real em `user_empresas`), mesmo
+# padrao das demais funcoes do Lovable Cloud com signing keys.
+[functions.guardar-xml-nfe-autorizada]
 verify_jwt = false
 
 [functions.gerar-pacote-evidencias]
 verify_jwt = true
 
+# verify_jwt=false: chamado por usuario logado e pelo pg_cron - exigirInternaOuUsuarioComPapel valida JWT ou service_role
+# verify_jwt=false: a funcao tem dois chamadores (usuario logado e o job pg_cron
+# `enviar-relatorios-tributarios`, que a invoca com o client service_role) e a
+# prova de origem fica no codigo, em `exigirInternaOuUsuarioComPapel`
+# (supabase/functions/_shared/auth-guard.ts). Com `true` o pg_cron levava 401 no
+# gateway e o relatorio agendado nunca era enviado.
 [functions.gerar-relatorio-anual]
-verify_jwt = true
+verify_jwt = false
 
 [functions.gerar-resumo-executivo-semanal]
 verify_jwt = true
@@ -226,21 +259,26 @@ verify_jwt = true
 [functions.get-mapbox-token]
 verify_jwt = true
 
+# verify_jwt=false: guard exigirPapel em codigo (usuario + papel admin + vinculo ativo a empresa)
+# verify_jwt=false: guard exigirPapel em codigo (usuario + papel admin + vinculo ativo a empresa)
 [functions.api-keys-manage]
-# O guard em código valida usuário, papel admin e vínculo ativo à empresa.
 verify_jwt = false
 
+# verify_jwt=false: monitor externo de uptime sem JWT - resposta publica so com status dos servicos
 [functions.health]
 # Monitor externo de uptime precisa alcançar o endpoint sem JWT; a resposta
-# pública já é só {status, timestamp} — os detalhes de infra exigem login.
+# pública traz {status, timestamp, services} com o status por dependência
+# (database, realtime, ASAAS, Bling), praticamente igual à resposta logada.
 verify_jwt = false
 
 [functions.log-sped-bitrix24]
 verify_jwt = true
 
+# verify_jwt=false: superficie MCP - guard compara x-mcp-secret com MCP_SECRET em tempo constante (timingSafeEqual) e bloqueia DDL, multi-statement e privilegios antes de executar
 [functions.mcp-query]
 verify_jwt = false
 
+# verify_jwt=false: Aceita erros de JavaScript não autenticado do browser; sem JWT neste ponto do ciclo de erro de frontend.
 [functions.monitorar-erros-frontend]
 verify_jwt = false
 
@@ -256,9 +294,13 @@ verify_jwt = true
 [functions.notify-saved-filter]
 verify_jwt = true
 
+[functions.observabilidade-banco]
+verify_jwt = true
+
 [functions.overlay-rejeicoes-auditoria]
 verify_jwt = true
 
+# verify_jwt=false: Guard interno valida Authorization Bearer + user check via getUser() antes de processar; verify_jwt desabilitado para suportar token de simulação sem refresh obrigat-rio.
 [functions.prever-carga-tributaria]
 verify_jwt = false
 
@@ -292,6 +334,10 @@ verify_jwt = true
 [functions.sincronizar-anomalia-bitrix24]
 verify_jwt = true
 
+# verify_jwt=false: automacao interna de espelho entre sistemas - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de escrever nas tabelas de espelho
+[functions.sincronizar-espelho-fontes]
+verify_jwt = false
+
 [functions.sso-generate-metadata]
 verify_jwt = true
 
@@ -310,9 +356,11 @@ verify_jwt = true
 [functions.verificar-conformidade-fiscal]
 verify_jwt = true
 
+# verify_jwt=false: operacao administrativa - guard valida Authorization Bearer via getUser e depois exige has_role(admin) antes de repetir o webhook
 [functions.webhook-replay]
 verify_jwt = false
 
+# verify_jwt=false: worker interno - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de reprocessar webhooks
 [functions.webhook-retry-worker]
 verify_jwt = false
 
@@ -322,5 +370,109 @@ verify_jwt = true
 [functions.whatsapp-ai-analyzer]
 verify_jwt = true
 
+# verify_jwt=false: Webhook publico WhatsApp Evolution - recebe mensagens do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.whatsapp-webhook]
 verify_jwt = false
+
+# Job interno disparado pelo pg_cron a cada 30 min — sem JWT de usuário.
+# A autenticação é feita via x-cron-secret validado em código
+# contra a chave 'monitor_health_cron' em integration_secrets.
+# verify_jwt=false: job do pg_cron sem JWT de usuario - x-cron-secret validado contra monitor_health_cron em integration_secrets
+[functions.monitor-health]
+verify_jwt = false
+
+# verify_jwt=true explícito (padrão da CLI): funções que autenticam por JWT de usuário (getUser no código ou invocadas pelo front via
+# supabase.functions.invoke) ou por bearer da service key. Os guards em código seguem como defesa em profundidade.
+# Sem bloco, scripts/migrate-functions.sh abortava com exit 6 e a função não entrava no deploy em lote.
+[functions.aceitar-convite]
+verify_jwt = true
+
+[functions.calcular-health-score-operacional]
+verify_jwt = true
+
+# verify_jwt=false: job interno do pg_cron (migration
+# 20261216100000_cron_slo_metrics_diario.sql). O pg_cron nao envia JWT de
+# usuario nem a service key, entao o gateway rejeitava a chamada (401) antes do
+# handler; a prova de origem passa a ser o header `x-cron-secret` conferido por
+# `exigirChamadaInterna` (chave `internal_jobs`).
+[functions.calcular-slo-metrics-diario]
+verify_jwt = false
+
+# Job de backfill do grupo IBS/CBS (etapa 50). Chamado so pelo pg_cron com
+# x-cron-secret; verify_jwt=true nao atrapalha porque o cron manda a service key.
+[functions.reprocessar-creditos-ibscbs]
+# verify_jwt=false: job interno do pg_cron (etapa 50). O pg_cron nao envia JWT
+# de usuario e o gateway rejeitava a chamada (401) antes do handler; a
+# autorizacao e feita por exigirChamadaInterna contra x-cron-secret
+# (integration_secrets.internal_jobs).
+verify_jwt = false
+
+# verify_jwt=false: sync do catalogo cClassTrib da RFB (etapa 79), chamado so
+# pelo pg_cron com x-cron-secret; a guarda e exigirChamadaInterna.
+[functions.sync-catalogo-cclasstrib]
+verify_jwt = false
+
+# verify_jwt=false: sync dos catalogos NCM/NBS da RFB (etapa 80), pelo mesmo
+# motivo do cClassTrib acima.
+[functions.sync-catalogo-ncm-nbs]
+verify_jwt = false
+
+# verify_jwt=false: job interno - guard exigirChamadaInterna exige service_role ou o x-cron-secret do segredo internal_jobs
+[functions.sync-aliquota-referencia]
+verify_jwt = false
+
+# verify_jwt=false: sync das fundamentacoes legais por cClassTrib/CST da RFB
+# (etapa 82), pelo mesmo motivo dos catalogos acima.
+[functions.sync-fundamentacao-legal]
+verify_jwt = false
+
+# verify_jwt=false: chamada m-quina-a-m-quina do Promo Champions; a guarda - a
+# assinatura HMAC (CHAMPIONS_CREDITO_WEBHOOK_SECRET), fail-closed com 503.
+[functions.credito-solicitacao]
+verify_jwt = false
+
+# verify_jwt=false: chamada máquina-a-máquina do Promo Champions (venda
+# aprovada -> título a receber, ADR-0005); a guarda é a assinatura HMAC
+# (CHAMPIONS_VENDA_WEBHOOK_SECRET), fail-closed com 503.
+[functions.receber-venda-aprovada]
+verify_jwt = false
+
+# verify_jwt=false: a guarda - exigirPapel (JWT validado no Auth + user_roles,
+# papéis admin/financeiro), como nas demais funções da fila de crédito.
+[functions.credito-analise]
+verify_jwt = false
+
+[functions.calculo-iva]
+verify_jwt = true
+
+[functions.comparar-benchmark-setorial]
+verify_jwt = true
+
+[functions.conciliacao-proxy]
+verify_jwt = true
+
+[functions.consulta-tributaria]
+verify_jwt = true
+
+[functions.contabilizar-evento]
+verify_jwt = true
+
+[functions.convidar-contador]
+verify_jwt = true
+
+# verify_jwt=false: despachante da outbox chamado pelo cron (copia vendor do kit promo-tarefas 0.4.0, RB-004); a autenticacao e' o cabecalho x-cron-secret conferido em tempo constante (funcao iguais() em _shared/promo-tarefas/eventos.ts) antes de qualquer leitura da fila; sem PROMO_EVENTOS_CRON_SECRET responde 500 e nao despacha nada.
+[functions.eventos-despachante]
+verify_jwt = false
+
+# verify_jwt=false: recebedor de eventos de outros sistemas (kit do promo-tarefas, RB-004/RB-009); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
+[functions.eventos-inbox]
+verify_jwt = false
+
+[functions.webauthn-registro]
+verify_jwt = true
+
+[functions.webauthn-autenticacao]
+verify_jwt = true
+
+[functions.mfa-sessoes]
+verify_jwt = true

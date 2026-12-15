@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   ExecutarRelatoriosSchema,
   corsHeaders,
@@ -11,6 +11,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('executar-relatorios');
 
 serve(
@@ -42,7 +43,7 @@ serve(
         if (!validation.success) {
           // For this specific function, we might want to continue if it's a scheduled call with empty body
           // but let's be strict for manual calls.
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
         const relatorioId = validation.data.relatorio_id || null;
 
@@ -78,9 +79,10 @@ serve(
         // atravessando todos os tenants. Isso só pode partir do cron interno —
         // um usuário autenticado enviando corpo vazio pulava o guard inteiro.
         if (!relatorioId && guard.dados.origem !== 'interna') {
-          return new Response(
-            JSON.stringify({ error: 'relatorio_id obrigatório para chamadas de usuário' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'relatorio_id obrigatório para chamadas de usuário'
           );
         }
 
@@ -101,10 +103,7 @@ serve(
               .in('empresa_id', empresaIds);
             const permitidas = new Set((vinculos ?? []).map((v) => v.empresa_id));
             if (!empresaIds.every((id) => permitidas.has(id))) {
-              return new Response(JSON.stringify({ error: 'Sem permissão para este relatório' }), {
-                status: 403,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+              return problem(req, 'FORBIDDEN', 'Sem permissão para este relatório');
             }
           }
         }
@@ -226,6 +225,16 @@ serve(
 async function gerarDadosRelatorio(supabase: any, relatorio: any) {
   const empresaFilter = relatorio.empresa_id;
   const centroCustoFilter = relatorio.centro_custo_id;
+
+  // relatorios_agendados.empresa_id é nullable e as consultas abaixo só aplicam o
+  // filtro quando ele existe (`if (empresaId) query = query.eq(...)`). Um relatório
+  // gravado sem empresa_id somava todas as empresas do banco no mesmo PDF. Falhar
+  // alto é melhor que entregar número de outra empresa ao cliente.
+  if (!empresaFilter) {
+    throw new Error(
+      `Relatório ${relatorio.id ?? relatorio.nome} sem empresa_id: execução bloqueada para não agregar empresas`
+    );
+  }
 
   switch (relatorio.tipo_relatorio) {
     case 'fluxo_caixa':
@@ -424,13 +433,16 @@ async function gerarBalanco(supabase: any, empresaId: string | null) {
 
   let queryReceber = supabase
     .from('contas_receber')
+    // 'vencido' incluido: um recebivel em atraso continua sendo ativo circulante.
+    // A rotina marcar_contas_vencidas() passa 'pendente' -> 'vencido' no vencimento.
     .select('valor, valor_recebido')
-    .in('status', ['pendente', 'parcial']);
+    .in('status', ['pendente', 'vencido', 'parcial']);
 
   let queryPagar = supabase
     .from('contas_pagar')
+    // 'vencido' incluido: uma divida em atraso continua sendo passivo circulante.
     .select('valor, valor_pago')
-    .in('status', ['pendente', 'parcial']);
+    .in('status', ['pendente', 'vencido', 'parcial']);
 
   if (empresaId) {
     queryContas = queryContas.eq('empresa_id', empresaId);

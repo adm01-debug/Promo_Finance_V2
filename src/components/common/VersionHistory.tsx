@@ -72,7 +72,7 @@ export function VersionHistory({ open, onOpenChange, recordId, tableName }: Vers
               {logs.map((log) => (
                 <div key={log.id} className="relative pl-10">
                   <div className="absolute left-2 top-1.5 w-4 h-4 rounded-full bg-background border-2 border-primary z-10" />
-                  <Card className="border-white/5 bg-card/5 shadow-none hover:bg-card/10 transition-colors">
+                  <Card className="border-line bg-card/5 shadow-none hover:bg-card/10 transition-colors">
                     <CardContent className="p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <Badge variant="outline" className="text-[10px] uppercase font-bold">
@@ -103,7 +103,7 @@ export function VersionHistory({ open, onOpenChange, recordId, tableName }: Vers
                             return (
                               <div
                                 key={key}
-                                className="text-xs p-2 rounded bg-black/20 border border-white/5"
+                                className="text-xs p-2 rounded bg-black/20 border border-line"
                               >
                                 <p className="font-bold text-primary mb-1 uppercase tracking-tighter">
                                   {key.replace(/_/g, ' ')}
@@ -122,7 +122,7 @@ export function VersionHistory({ open, onOpenChange, recordId, tableName }: Vers
                       )}
 
                       {log.details && (
-                        <p className="text-xs text-muted-foreground italic mt-2 border-t border-white/5 pt-2">
+                        <p className="text-xs text-muted-foreground italic mt-2 border-t border-line pt-2">
                           {log.details}
                         </p>
                       )}

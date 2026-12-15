@@ -35,7 +35,7 @@ import {
 } from '@/hooks/useCategorias';
 import { useAuth } from '@/hooks/useAuth';
 import { useEffect } from 'react';
-import * as Icons from 'lucide-react';
+import { iconeCategoria } from './categoria-icones';
 import { cn } from '@/lib/utils';
 
 const categoriaSchema = z.object({
@@ -111,7 +111,7 @@ export function CategoriaForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent aria-describedby={undefined} className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{categoria ? 'Editar Categoria' : 'Nova Categoria'}</DialogTitle>
         </DialogHeader>
@@ -181,10 +181,10 @@ export function CategoriaForm({
                     .split('-')
                     .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
                     .join('');
-                  const IconComponent =
-                    (Icons as unknown as Record<string, Icons.LucideIcon>)[pascalName] || Icons.Tag;
+                  const IconComponent = iconeCategoria(pascalName);
                   return (
                     <Button
+                      aria-label={`Ícone ${iconName}`}
                       key={iconName}
                       type="button"
                       variant={form.watch('icone') === iconName ? 'default' : 'outline'}

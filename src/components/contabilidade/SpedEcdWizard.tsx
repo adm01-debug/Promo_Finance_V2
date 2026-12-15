@@ -41,7 +41,12 @@ import { SpedChecklistRow } from './SpedChecklistRow';
 import { PreValidacaoSpedPanel } from './PreValidacaoSpedPanel';
 import { AuditoriaCFCPanel } from './AuditoriaCFCPanel';
 import { cn } from '@/lib/utils';
-import { StepPills, MetaField, KpiChip, type Step } from './SpedEcdWizardBits';
+import { StepPills, MetaField, KpiChip, RascunhoRetomadoAviso } from './SpedEcdWizardBits';
+import { useSpedEcdRascunho } from './useSpedEcdRascunho';
+import {
+  useStepBackHandler,
+  useUnsavedChangesGuard,
+} from '@/components/navigation/unsaved-guard-context';
 import { SpedEcdWizardStep3 } from './SpedEcdWizardStep3';
 
 interface Props {
@@ -52,7 +57,7 @@ interface Props {
 }
 
 export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: Props) {
-  const [step, setStep] = useState<Step>(1);
+  const { step, setStep, rascunhoTs } = useSpedEcdRascunho({ open, empresaId, anoCalendario });
   const [resultado, setResultado] = useState<SpedGeracaoResult | null>(null);
   const [validacoesOpen, setValidacoesOpen] = useState(false);
   const validar = useSpedEcdValidacao();
@@ -60,9 +65,21 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
   const preValidacao = usePreValidacaoSped(empresaId, anoCalendario);
   const auditoriaCFC = useAuditoriaCFC(empresaId);
 
+  // Passo 2 é revisão em andamento (antes da geração): sair por Voltar,
+  // link ou fechar a aba pede confirmação (N-124). No passo 3 o arquivo
+  // já foi gerado e salvo — nada se perde.
+  useUnsavedChangesGuard(open && step === 2);
+  // Voltar do browser/swipe recua um passo em vez de fechar o wizard (N-125).
+  const stepBackRef = useStepBackHandler(open, () => {
+    if (step === 1) return false;
+    setStep(step === 3 ? 2 : 1);
+    return true;
+  });
+
   useEffect(() => {
+    // O passo vem de `useSpedEcdRascunho` (restaura rascunho): aqui só o
+    // resultado e a revalidação.
     if (open && empresaId && anoCalendario) {
-      setStep(1);
       setResultado(null);
       validar.mutate({ empresaId, anoCalendario });
     }
@@ -116,7 +133,7 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent ref={stepBackRef} className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="space-y-1">
           <DialogTitle className="text-xl font-display font-semibold tracking-tight flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
@@ -183,6 +200,7 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
               transition={{ duration: 0.25 }}
               className="space-y-4"
             >
+              <RascunhoRetomadoAviso ts={rascunhoTs} />
               <div className="grid grid-cols-3 gap-3">
                 <KpiChip
                   label="Erros"

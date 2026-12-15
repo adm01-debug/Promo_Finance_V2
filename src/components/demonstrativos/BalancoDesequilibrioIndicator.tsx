@@ -112,7 +112,7 @@ export function BalancoDesequilibrioIndicator({
           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
         </motion.button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[420px] p-0" sideOffset={8}>
+      <PopoverContent align="end" className="w-[min(420px,calc(100vw-2rem))] p-0" sideOffset={8}>
         <div className="p-4 border-b border-border/60 bg-destructive/5">
           <div className="flex items-center gap-2 mb-1">
             <AlertTriangle className="h-4 w-4 text-destructive" />

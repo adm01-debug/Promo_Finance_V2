@@ -13,9 +13,14 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { toast } from 'sonner';
+import { useAuth } from '@/hooks/useAuth';
+import { SalvarProjecaoButton } from '@/components/tributario/projecao-reforma/SalvarProjecaoButton';
+import { ProjecoesSalvasCard } from '@/components/tributario/projecao-reforma/ProjecoesSalvasCard';
 import { TrendingUp, AlertTriangle, ScrollText } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { projetarReforma, type ParametrosProjecao } from '@/lib/tributario/projecao-reforma';
+import { ProjecaoReformaPersistencia } from '@/components/reforma-tributaria/ProjecaoReformaPersistencia';
 import {
   ResponsiveContainer,
   LineChart,
@@ -40,6 +45,7 @@ const SETORES: Array<{ value: NonNullable<ParametrosProjecao['setor']>; label: s
 ];
 
 export default function ProjecaoReforma() {
+  const { currentEmpresaId } = useAuth();
   const [params, setParams] = useState<ParametrosProjecao>({
     faturamentoAnual: 1_200_000,
     percentualServicos: 60,
@@ -52,29 +58,38 @@ export default function ProjecaoReforma() {
 
   const projecao = useMemo(() => projetarReforma(params), [params]);
 
-  const dadosGrafico = projecao.projecoes.map((p) => ({
-    ano: p.ano,
-    'Carga Atual': Number(projecao.cargaAtual.toFixed(2)),
-    'Carga Projetada': Number(p.cargaEfetiva.toFixed(2)),
-    CBS: Number(((p.cbs / p.faturamento) * 100).toFixed(2)),
-    IBS: Number(((p.ibs / p.faturamento) * 100).toFixed(2)),
-    Antigos: Number((((p.pisCofins + p.icms + p.iss) / p.faturamento) * 100).toFixed(2)),
-  }));
+  const dadosGrafico = projecao.projecoes.map((p) => {
+    // 2026: CBS/IBS são compensáveis/dispensados (art. 348 LC 214/2025) e não
+    // entram em totalTributos/cargaEfetiva — a composição empilhada precisa
+    // refletir isso, senão soma mais do que a carga efetiva real do ano.
+    const cbsIbsContam = p.ano !== 2026;
+    return {
+      ano: p.ano,
+      'Carga Atual': Number(projecao.cargaAtual.toFixed(2)),
+      'Carga Projetada': Number(p.cargaEfetiva.toFixed(2)),
+      CBS: cbsIbsContam ? Number(((p.cbs / p.faturamento) * 100).toFixed(2)) : 0,
+      IBS: cbsIbsContam ? Number(((p.ibs / p.faturamento) * 100).toFixed(2)) : 0,
+      Antigos: Number((((p.pisCofins + p.icms + p.iss) / p.faturamento) * 100).toFixed(2)),
+    };
+  });
 
   const update = <K extends keyof ParametrosProjecao>(k: K, v: ParametrosProjecao[K]) =>
     setParams((p) => ({ ...p, [k]: v }));
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-3">
-          <TrendingUp className="h-8 w-8 text-primary" />
-          Projeção Reforma Tributária 2026-2033
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Simule o impacto da transição CBS/IBS na sua carga tributária ano a ano (EC 132/2023 + LC
-          214/2025).
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold flex items-center gap-3">
+            <TrendingUp className="h-8 w-8 text-primary" />
+            Projeção Reforma Tributária 2026-2033
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Simule o impacto da transição CBS/IBS na sua carga tributária ano a ano (EC 132/2023 +
+            LC 214/2025).
+          </p>
+        </div>
+        <SalvarProjecaoButton empresaId={currentEmpresaId} params={params} />
       </div>
 
       {/* Parâmetros */}
@@ -178,6 +193,9 @@ export default function ProjecaoReforma() {
             <p className="text-xs text-muted-foreground mt-1">
               Ano {projecao.picoTributario.ano} — {projecao.picoTributario.fase}
             </p>
+            <p className="text-[10px] text-muted-foreground mt-0.5">
+              Compara só 2027 em diante — 2026 é ano-teste (CBS/IBS compensáveis)
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -198,6 +216,15 @@ export default function ProjecaoReforma() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Cenário salvo — fecha o fluxo de `projecoes_reforma` */}
+      <ProjecaoReformaPersistencia
+        parametros={params}
+        cargaAtual={projecao.cargaAtual}
+        projecoes={projecao.projecoes}
+        economiaAcumulada={projecao.economiaAcumulada}
+        onCarregarParametros={setParams}
+      />
 
       {/* Alertas */}
       {projecao.picoTributario.variacaoVsAtual > 1 && (
@@ -344,6 +371,14 @@ export default function ProjecaoReforma() {
           </table>
         </CardContent>
       </Card>
+
+      <ProjecoesSalvasCard
+        empresaId={currentEmpresaId}
+        onAbrir={(salvos, rotulo) => {
+          setParams(salvos);
+          toast.success(`Parâmetros de "${rotulo}" carregados no formulário.`);
+        }}
+      />
 
       <Alert>
         <ScrollText className="h-4 w-4" />

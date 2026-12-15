@@ -7,6 +7,8 @@ import { toast } from 'sonner';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import { mustSucceed } from '@/lib/supabase-write';
 import { caminhoNoStorage, BUCKET_FINANCEIRO as BUCKET } from '@/lib/storage-path';
+import { abrirAbaVazia } from '@/lib/open-external';
+import { useConfirm } from '@/hooks/useConfirm';
 
 interface AnexoListProps {
   entidadeId: string;
@@ -17,6 +19,7 @@ interface AnexoListProps {
 export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoListProps) {
   const qc = useQueryClient();
   const [uploading, setUploading] = useState(false);
+  const { confirmar, confirmDialog } = useConfirm();
 
   const { data: anexos = [], isLoading } = useQuery({
     queryKey: ['anexos', entidadeTipo, entidadeId],
@@ -131,8 +134,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
     // bloqueado no Safari (mesmo padrão de DrawerAnexosTab.abrir). Sem
     // 'noopener' aqui — ele faz window.open retornar null e a referência se
     // perde; o opener é cortado manualmente logo abaixo.
-    const abaNova = window.open('', '_blank');
-    if (abaNova) abaNova.opener = null;
+    const abaNova = abrirAbaVazia();
     try {
       const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(caminho, 60);
       if (error || !data?.signedUrl) {
@@ -224,7 +226,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
 
       <div className="grid grid-cols-1 gap-2">
         {anexos.length === 0 && !uploading && (
-          <p className="text-[10px] text-muted-foreground italic bg-muted/20 p-3 rounded-lg border border-dashed border-white/5">
+          <p className="text-[10px] text-muted-foreground italic bg-muted/20 p-3 rounded-lg border border-dashed border-line">
             Nenhum comprovante anexado.
           </p>
         )}
@@ -232,7 +234,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
         {anexos.map((anexo) => (
           <div
             key={anexo.id}
-            className="group flex items-center justify-between p-2.5 rounded-xl bg-card/5 border border-white/5 hover:border-white/10 transition-all"
+            className="group flex items-center justify-between p-2.5 rounded-xl bg-card/5 border border-line hover:border-line-2 transition-all"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -248,6 +250,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
 
             <div className="flex items-center gap-1">
               <Button
+                aria-label="Baixar anexo"
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-foreground"
@@ -260,7 +263,17 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                  onClick={() => deleteMutation.mutate(anexo)}
+                  aria-label={`Excluir anexo ${anexo.nome_arquivo}`}
+                  onClick={() =>
+                    confirmar(
+                      {
+                        title: `Excluir o anexo "${anexo.nome_arquivo}"?`,
+                        description:
+                          'O arquivo é apagado do armazenamento e não pode ser recuperado.',
+                      },
+                      () => deleteMutation.mutate(anexo)
+                    )
+                  }
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -276,6 +289,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
           </div>
         )}
       </div>
+      {confirmDialog}
     </div>
   );
 }

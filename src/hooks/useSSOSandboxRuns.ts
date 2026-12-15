@@ -76,6 +76,7 @@ interface SaveRunInput {
 export function useSaveSSOSandboxRun() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (payload: SaveRunInput) => {
       const { data: userRes } = await supabase.auth.getUser();
       const user = userRes.user;
@@ -105,6 +106,7 @@ export function useSaveSSOSandboxRun() {
 export function useDeleteSSOSandboxRun() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (id: string) => {
       const { error } = await supabaseDyn.from('sso_sandbox_runs').delete().eq('id', id);
       if (error) throw error;

@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Edit, Truck } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { useConfetti } from '@/hooks/useConfetti';
@@ -15,9 +17,11 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { validateCnpjCpf } from '@/lib/masks';
 import { logger } from '@/lib/logger';
+import { useAuth } from '@/hooks/useAuth';
 import { FornecedorDadosBasicos } from './form/FornecedorDadosBasicos';
 import { FornecedorContatoEndereco } from './form/FornecedorContatoEndereco';
 import { FornecedorObservacoes } from './form/FornecedorObservacoes';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 
 const fornecedorSchema = z.object({
   razao_social: z.string().min(2, 'Razão social é obrigatória').max(200, 'Nome muito longo'),
@@ -88,10 +92,11 @@ const DEFAULT_VALUES: FornecedorFormData = {
 
 export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFormProps) {
   const queryClient = useQueryClient();
+  const { user, currentEmpresaId } = useAuth();
   const { customCelebration } = useConfetti();
   const isEditing = !!fornecedor;
 
-  const form = useForm<FornecedorFormData>({
+  const form = useForm<z.input<typeof fornecedorSchema>, unknown, FornecedorFormData>({
     resolver: zodResolver(fornecedorSchema),
     defaultValues: DEFAULT_VALUES,
   });
@@ -132,7 +137,18 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
 
   const createMutation = useMutation({
     mutationFn: async (data: FornecedorFormData) => {
-      const { error } = await supabase.from('fornecedores').insert(buildPayload(data));
+      if (!user?.id) throw new Error('Usuário não autenticado');
+      // empresa_id junto do user_id: sem ele o fornecedor nasce sem empresa e
+      // nenhuma consulta por empresa o alcança (useClientesFornecedores.ts:27 e
+      // PedidoCompraForm.tsx:68 não filtram por empresa, mas a policy por
+      // tenant depende da coluna). Mesmo padrão de ClienteForm.tsx:141,156.
+      // user_id continua obrigatório: é o que a policy
+      // fornecedores_owner_insert exige, e o que a regressão de 2026-07-28
+      // custou.
+      if (!currentEmpresaId) throw new Error('Empresa não selecionada');
+      const { error } = await supabase
+        .from('fornecedores')
+        .insert({ ...buildPayload(data), user_id: user.id, empresa_id: currentEmpresaId });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -199,9 +215,35 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
     typeof FornecedorDadosBasicos
   >['form'];
 
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+  /**
+   * N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`
+   * do react-hook-form é a fonte — só conta campo que a pessoa realmente
+   * mexeu, então formulário intocado não dispara alarme falso.
+   */
+  const sujo = form.formState.isDirty;
+  // Voltar, link e fechar a aba (N-124); o fechamento do próprio diálogo
+  // (Escape, overlay, X, Cancelar) passa por `pedirConfirmacao`.
+  useUnsavedChangesGuard(open && sujo);
+  const fechar = () => {
+    setConfirmarSaida(false);
+    onOpenChange(false);
+  };
+  const pedirConfirmacao = (aberto: boolean) => {
+    if (aberto) return;
+    if (sujo) {
+      setConfirmarSaida(true);
+      return;
+    }
+    fechar();
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+    <Dialog open={open} onOpenChange={pedirConfirmacao}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-2xl max-h-[90vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-display">
             <div
@@ -227,7 +269,7 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
             <FornecedorObservacoes form={formForFields} />
 
             <div className="flex justify-end gap-3 pt-4 border-t">
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              <Button type="button" variant="outline" onClick={() => pedirConfirmacao(false)}>
                 Cancelar
               </Button>
               <ActionButton
@@ -247,6 +289,23 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
             </div>
           </form>
         </Form>
+
+        <CamposPersonalizados
+          entityType="fornecedores"
+          registro={fornecedor}
+          empresaId={currentEmpresaId}
+        />
+
+        <ConfirmDialog
+          open={confirmarSaida}
+          onOpenChange={setConfirmarSaida}
+          variant="warning"
+          title="Descartar o cadastro em andamento?"
+          description="Os dados preenchidos neste formulário serão perdidos."
+          confirmText="Descartar"
+          cancelText="Continuar editando"
+          onConfirm={fechar}
+        />
       </DialogContent>
     </Dialog>
   );

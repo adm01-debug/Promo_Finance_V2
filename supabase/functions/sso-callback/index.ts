@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { resolveClaim, resolveClaimArray } from './claims.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
+import { OidcCallbackSchema, SamlFinalizeSchema } from './schema.ts';
+import { validatePayload } from '../_shared/validation.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -211,8 +213,14 @@ function normalizePhone(v: unknown): {
 // buildProfileSyncDelta foi extraída para ./profile-sync-delta.ts
 import { buildProfileSyncDelta } from './profile-sync-delta.ts';
 import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
+// validacao administrativa em sso-validate-config, que faz a MESMA chamada).
+const OIDC_DISCOVERY_TIMEOUT_MS = 5000;
 const log = createLogger('sso-callback');
 
 async function applyPipeline(opts: {
@@ -477,6 +485,8 @@ async function applyPipeline(opts: {
           user_id: userId,
           provider_id: providerId,
           groups: normalizedGroups,
+          // group_name é NOT NULL sem default; sem ele o upsert falhava em silêncio.
+          group_name: matchedGroup ?? normalizedGroups[0] ?? '',
           matched_group: matchedGroup,
           matched_role: role,
           last_synced_at: new Date().toISOString(),
@@ -629,9 +639,10 @@ async function handleSamlFinalize(
   }
   const userId = claimsResp.claims.sub as string;
 
-  const body = (await safeJson(req)) ?? {};
-  const providerId = body.provider_id as string | undefined;
-  if (!providerId) return jsonResp({ error: 'provider_id_required' }, 400, headers);
+  // E-167: contrato em Zod; falha é o 422 canônico (o app só registra o erro).
+  const corpo = validatePayload(SamlFinalizeSchema, await safeJson(req), 'sso-callback', req);
+  if (!corpo.success) return corpo.response;
+  const providerId = corpo.data.provider_id;
 
   // Busca provider
   const { data: provider } = await admin
@@ -827,6 +838,15 @@ Deno.serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
+      // callback de SSO: limite por IP antes de consultar state/IdP.
+      const excedido = await excedeuRateLimitAuth(
+        createClient(SUPABASE_URL, SERVICE_ROLE),
+        req,
+        corsHeaders,
+        { endpoint: 'sso-callback', limit: 60 }
+      );
+      if (excedido) return excedido;
+
       // Roteia POST com body { kind: 'saml-finalize' } para o branch SAML
       if (req.method === 'POST') {
         const peek = await safeJson(req);
@@ -862,11 +882,14 @@ Deno.serve(
         const bv = bodyJson?.[k];
         return typeof bv === 'string' ? bv : null;
       };
-      const code = param('code');
-      const state = param('state');
-      const verifier = param('verifier');
+      // E-167: code/state em Zod. Falha mantém o redirect de antes.
+      const oidc = OidcCallbackSchema.safeParse({
+        code: param('code'),
+        state: param('state'),
+        verifier: param('verifier'),
+      });
 
-      if (!code || !state) {
+      if (!oidc.success) {
         await logAttempt({
           admin,
           providerId: null,
@@ -880,6 +903,7 @@ Deno.serve(
         });
         return redirectErr(req, 'missing_code_or_state');
       }
+      const { code, state, verifier } = oidc.data;
 
       let appRedirect: string | null = null;
 
@@ -979,7 +1003,12 @@ Deno.serve(
         let tokenEndpoint = provider.token_endpoint;
         let userinfoEndpoint = provider.userinfo_endpoint;
         if ((!tokenEndpoint || !userinfoEndpoint) && provider.discovery_url) {
-          const meta = await (await fetch(provider.discovery_url)).json();
+          const { text: metaText } = await fetchComTimeout(
+            provider.discovery_url,
+            {},
+            OIDC_DISCOVERY_TIMEOUT_MS
+          );
+          const meta = JSON.parse(metaText);
           tokenEndpoint ??= meta.token_endpoint;
           userinfoEndpoint ??= meta.userinfo_endpoint;
         }

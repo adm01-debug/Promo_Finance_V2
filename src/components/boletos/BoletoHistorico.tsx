@@ -45,7 +45,7 @@ export function BoletoHistorico({ boletoId }: BoletoHistoricoProps) {
   };
 
   return (
-    <Card className="border-white/5 bg-card/[0.02] overflow-hidden">
+    <Card className="border-line bg-card/[0.02] overflow-hidden">
       <CardHeader className="pb-3">
         <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
           <History className="h-4 w-4 text-primary" />
@@ -76,7 +76,7 @@ export function BoletoHistorico({ boletoId }: BoletoHistoricoProps) {
                   transition={{ delay: index * 0.05 }}
                   className="relative pl-10"
                 >
-                  <div className="absolute left-2.5 top-1 -translate-x-1/2 h-3 w-3 rounded-full bg-background border border-white/20 z-10" />
+                  <div className="absolute left-2.5 top-1 -translate-x-1/2 h-3 w-3 rounded-full bg-background border border-line-2 z-10" />
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
                       {getEventoIcon(item.tipo_evento)}
@@ -88,7 +88,7 @@ export function BoletoHistorico({ boletoId }: BoletoHistoricoProps) {
                       {new Date(item.created_at).toLocaleString('pt-BR')}
                     </span>
                     {item.metadados && Object.keys(item.metadados).length > 0 && (
-                      <div className="mt-2 p-2 rounded-lg bg-card/[0.03] border border-white/5 text-[10px] font-mono text-muted-foreground break-all">
+                      <div className="mt-2 p-2 rounded-lg bg-card/[0.03] border border-line text-[10px] font-mono text-muted-foreground break-all">
                         {JSON.stringify(item.metadados, null, 2)}
                       </div>
                     )}
