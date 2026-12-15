@@ -626,6 +626,56 @@ Deno.test('whatsapp-ia-proativo: histórico usa empresa e cliente da conta autor
   assertEquals(calls.ai, 0);
 });
 
+Deno.test('whatsapp-ia-proativo: telefone sem link não grava histórico de cobrança', async () => {
+  const calls = counters();
+  const dbCalls: DbCall[] = [];
+  const handler = createHandler(
+    dependencies(
+      calls,
+      {},
+      {
+        contasPorId: {
+          [CONTA_AUTORIZADA]: {
+            data: {
+              id: CONTA_AUTORIZADA,
+              empresa_id: EMPRESA_AUTORIZADA,
+              cliente_id: CLIENTE_AUTORIZADO,
+            },
+            error: null,
+          },
+        },
+        clientesPorId: {
+          [CLIENTE_AUTORIZADO]: {
+            data: { id: CLIENTE_AUTORIZADO, empresa_id: EMPRESA_AUTORIZADA },
+            error: null,
+          },
+        },
+      },
+      dbCalls
+    )
+  );
+  const response = await handler(
+    post({
+      action: 'enviar-mensagem',
+      data: {
+        conta_receber_id: CONTA_AUTORIZADA,
+        telefone: '1234',
+        mensagem: 'mensagem que não sai',
+      },
+    })
+  );
+
+  // Sem link do Zapp não há envio: registrar a cobrança como gerada mentiria no
+  // histórico e a resposta `success: true` esconderia o telefone inválido.
+  assertEquals(response.status, 400);
+  assertEquals((await response.json()).error, 'telefone_invalido');
+  assertEquals(
+    dbCalls.filter((call) => call.table === 'historico_cobranca_whatsapp'),
+    []
+  );
+  assertEquals(calls.ai, 0);
+});
+
 Deno.test('whatsapp-ia-proativo: empresa alheia no contexto não chega à IA', async () => {
   await withAuthEnvironment(async () => {
     Deno.env.set('OPENROUTER_API_KEY', 'openrouter-teste');
