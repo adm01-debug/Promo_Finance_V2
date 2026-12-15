@@ -10622,6 +10622,7 @@
     "vw_transferencias_painel"
    ],
    "rpcs": [
+    "arquivar_competencia_financeira",
     "definir_empresa_padrao"
    ],
    "edges": [],

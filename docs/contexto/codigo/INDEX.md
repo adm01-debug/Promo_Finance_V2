@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2c23a580feafb8b9a65358e9d48c01cd95aa71a` (2026-12-15T13:29:21-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff95aa3b03d57c7aa1755bb51d28e51fe18619af` (2026-12-15T18:28:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3217), SQL (1340), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3218), SQL (1342), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5189 |
-| arquivos_codigo | 3362 |
-| linhas_codigo | 577981 |
+| arquivos_total | 5192 |
+| arquivos_codigo | 3363 |
+| linhas_codigo | 578048 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1100 |
 | hooks | 345 |
 | edge_functions | 123 |
-| tabelas | 341 |
-| migrations | 1247 |
+| tabelas | 342 |
+| migrations | 1249 |
 | cron_jobs | 40 |
-| testes | 989 |
+| testes | 990 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (871), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (334), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (675), outro (153), co-localizado (*.test) (106)
+- testes: co-localizado (__tests__) (676), outro (153), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `ff95aa3` fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)
 - 2026-12-15 `c2c23a5` fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)
 - 2026-12-15 `4700ebe` fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)
 - 2026-12-15 `ac060b0` fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `a360298` fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)
 - 2026-12-14 `98a53cb` feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)
 - 2026-12-14 `3cabd93` feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)
-- 2026-12-14 `0bace06` fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

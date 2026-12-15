@@ -76397,8 +76397,17 @@
       {
         "args": "p_tabela text, p_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useHistoricoFinanceiro.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -77524,9 +77533,13 @@
             {
               "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -79153,7 +79166,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 111,
+          "code_total_files": 112,
           "cron": [],
           "db": [
             "public.arquivar_competencia_financeira",
@@ -83159,7 +83172,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 60,
+          "code_total_files": 61,
           "cron": [],
           "db": [
             "public.arquivar_competencia_financeira",
@@ -85638,9 +85651,13 @@
             {
               "file": "supabase/migrations/20261204180100_drop_purge_old_rows_overload.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"

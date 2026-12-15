@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
+  "sha": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 19:17 UTC",
-  "files_total": 5223,
-  "code_files": 4703,
-  "code_lines": 669815
+  "generated_at": "2026-12-15 19:53 UTC",
+  "files_total": 5226,
+  "code_files": 4706,
+  "code_lines": 670127
  },
  "version": "1.3.2",
- "facts_hash": "06f768e7d9e0ca7e",
+ "facts_hash": "3dc354a9c19b6f8f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,8 +346,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1734,
-   ".tsx": 1482,
-   ".sql": 1340,
+   ".tsx": 1483,
+   ".sql": 1342,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -31311,6 +31311,77 @@
     "comment": "",
     "origin": "migration"
    },
+   "competencias_arquivadas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "tabela",
+      "type": "text NOT NULL CHECK (tabela IN ('folha_pagamento', 'faturamento_mensal'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "registro_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas (id)",
+      "fk": "empresas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "ano",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "mes",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "registro",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "arquivado_por",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+    "comment": "Meses de folha e faturamento retirados da tela: linha inteira, quem e quando. So inclui, nunca apaga.",
+    "origin": "migration"
+   },
    "acesso_usuario": {
     "columns": [
      {
@@ -41021,6 +41092,16 @@
     "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
+    "name": "competencias_arquivadas_select_financeiro",
+    "table": "competencias_arquivadas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -44031,13 +44112,12 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_count bigint; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receb …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_retroativa', 'eventos_c …",
     "raises": [],
     "tables": [
-     "audit_logs",
      "cron_job_logs",
      "retencao_politicas",
      "v_log_id"
@@ -49212,6 +49292,26 @@
      "user_empresas",
      "user_preferences",
      "v_inseridos"
+    ]
+   },
+   "arquivar_competencia_financeira": {
+    "args": "p_tabela text, p_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := (SELECT auth.uid()); v_linha jsonb; v_arquivo uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Somente administrador ou financeiro pode arquivar.' USING ERRCODE = '42501'; END IF; IF p_tabela IS NULL OR p_tabela NOT IN ('folha_pagamento', 'faturamento_mensal') THEN RAISE EXCEPTION 'Tabela não permitida.' USING ERRCODE = '22023'; END IF; EXECUTE format('SELECT to_jsonb(x) FROM public.%I x WHERE x.id = $1 FOR UPDATE', p_tabela) INTO v_linha USING p_id; IF v_linha IS NULL OR NOT public.empresa_acessivel((v_linha ->> 'empresa_id')::uuid) THEN RAISE EXCEPTION 'Mês não encontrado.' USING ERRC …",
+    "raises": [
+     "Somente administrador ou financeiro pode arquivar.",
+     "Tabela não permitida.",
+     "Mês não encontrado."
+    ],
+    "tables": [
+     "competencias_arquivadas",
+     "public",
+     "v_arquivo",
+     "v_linha"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -56420,6 +56520,14 @@
     "src": "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql"
    },
    {
+    "name": "idx_competencias_arquivadas_empresa",
+    "table": "competencias_arquivadas",
+    "columns": "empresa_id, tabela, ano, mes",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -58135,6 +58243,8 @@
    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
    "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql",
    "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
+   "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+   "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -58439,6 +58549,7 @@
    "pagamento_nao_realizado_motivos": "enabled",
    "pagamentos_nao_realizados": "enabled",
    "evento_publicacao_falha": "enabled",
+   "competencias_arquivadas": "enabled",
    "acesso_usuario": "enabled",
    "tarefa_quadros": "enabled",
    "tarefa_colunas": "enabled",
@@ -68430,6 +68541,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cleanup_log_tables",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_log_tables",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_competencia_financeira",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_competencia_financeira",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -70201,6 +70368,21 @@
     "src": "supabase/migrations/20261217100000_eventos_reenviar_janela.sql"
    },
    {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Somente administrador ou financeiro pode arquivar.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Tabela não permitida.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Mês não encontrado.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -70331,7 +70513,8 @@
    "table:pagamentos_nao_realizados": "RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta.",
    "column:asaas_transfers.comprovante_storage_path": "RB-012: caminho do comprovante oficial do Asaas no bucket privado comprovantes-financeiro.",
    "column:asaas_transfers.pagamento_efetuado_evento_id": "RB-012: evento_id do pagamento.efetuado publicado para esta transferência (null = ainda não publicado).",
-   "column:elisao_tarefas_acionaveis.checklist": "Itens de execucao da tarefa: [{ \"texto\": \"...\", \"done\": false }]"
+   "column:elisao_tarefas_acionaveis.checklist": "Itens de execucao da tarefa: [{ \"texto\": \"...\", \"done\": false }]",
+   "table:competencias_arquivadas": "Meses de folha e faturamento retirados da tela: linha inteira, quem e quando. So inclui, nunca apaga."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -70510,6 +70693,13 @@
      "rate_limit_logs",
      "runtime_error_logs",
      "webhook_events"
+    ]
+   },
+   {
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+    "tabelas": [
+     "faturamento_mensal",
+     "folha_pagamento"
     ]
    }
   ]
@@ -81884,8 +82074,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 475,
-   "lines": 68911,
+   "files": 476,
+   "lines": 68979,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -83152,8 +83342,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1247,
-   "lines": 100406,
+   "files": 1249,
+   "lines": 100650,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -84581,9 +84771,6 @@
     "upsert": [
      "src/hooks/useHistoricoFinanceiro.ts"
     ],
-    "delete": [
-     "src/hooks/useHistoricoFinanceiro.ts"
-    ],
     "ref": [
      "supabase/functions/comparar-benchmark-setorial/index.ts",
      "supabase/functions/gerar-dre-tributaria/index.ts"
@@ -84644,9 +84831,6 @@
      "supabase/functions/gerar-alertas-tributarios/index.ts"
     ],
     "upsert": [
-     "src/hooks/useHistoricoFinanceiro.ts"
-    ],
-    "delete": [
      "src/hooks/useHistoricoFinanceiro.ts"
     ]
    },
@@ -87075,7 +87259,6 @@
    "faturamento_mensal": [
     "ano",
     "empresa_id",
-    "id",
     "mes",
     "receita_bruta",
     "valor_impostos"
@@ -87103,7 +87286,6 @@
     "beneficios",
     "empresa_id",
     "encargos",
-    "id",
     "mes",
     "mes_referencia",
     "pro_labore",
@@ -88550,6 +88732,9 @@
     "src/hooks/expert-actions/financial-actions.ts",
     "src/hooks/useAprovacoes.ts"
    ],
+   "arquivar_competencia_financeira": [
+    "src/hooks/useHistoricoFinanceiro.ts"
+   ],
    "cadastrar_chave_pix_fornecedor": [
     "src/hooks/useChavesPixFornecedor.ts"
    ],
@@ -89458,6 +89643,7 @@
    "catalogos_fiscais_cargas",
    "catalogos_tributarios_health_history",
    "cnpja_rate_limit",
+   "competencias_arquivadas",
    "dispositivos_conhecidos",
    "drivers",
    "evento_destinos",
@@ -117996,6 +118182,41 @@
    {
     "table": "evento_publicacao_falha",
     "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "tabela",
+    "rule": "obrigatório; CHECK tabela IN ('folha_pagamento', 'faturamento_mensal')"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "registro_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "registro",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "arquivado_por",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "competencias_arquivadas",
+    "column": "arquivado_em",
     "rule": "default now()"
    },
    {
@@ -153873,6 +154094,18 @@
     "name": "deve remover o listener ao desmontar"
    },
    {
+    "file": "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+    "name": "useHistoricoFinanceiro: arquivar"
+   },
+   {
+    "file": "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+    "name": "%s chama a RPC com %s e não toca na tabela"
+   },
+   {
+    "file": "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+    "name": "mostra o motivo quando o banco recusa"
+   },
+   {
     "file": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
     "name": "persistirSimulacaoRegime"
    },
@@ -175259,6 +175492,10 @@
    {
     "file": "supabase/migrations/20261217091000_remove_trigger_boleto_orfao.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -183773,6 +184010,16 @@
     "src": "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
    },
    {
+    "name": "competencias_arquivadas_select_financeiro",
+    "table": "competencias_arquivadas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -186783,13 +187030,12 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_count bigint; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receb …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_retroativa', 'eventos_c …",
     "raises": [],
     "tables": [
-     "audit_logs",
      "cron_job_logs",
      "retencao_politicas",
      "v_log_id"
@@ -191966,6 +192212,26 @@
      "v_inseridos"
     ]
    },
+   "arquivar_competencia_financeira": {
+    "args": "p_tabela text, p_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := (SELECT auth.uid()); v_linha jsonb; v_arquivo uuid; BEGIN IF v_uid IS NULL OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Somente administrador ou financeiro pode arquivar.' USING ERRCODE = '42501'; END IF; IF p_tabela IS NULL OR p_tabela NOT IN ('folha_pagamento', 'faturamento_mensal') THEN RAISE EXCEPTION 'Tabela não permitida.' USING ERRCODE = '22023'; END IF; EXECUTE format('SELECT to_jsonb(x) FROM public.%I x WHERE x.id = $1 FOR UPDATE', p_tabela) INTO v_linha USING p_id; IF v_linha IS NULL OR NOT public.empresa_acessivel((v_linha ->> 'empresa_id')::uuid) THEN RAISE EXCEPTION 'Mês não encontrado.' USING ERRC …",
+    "raises": [
+     "Somente administrador ou financeiro pode arquivar.",
+     "Tabela não permitida.",
+     "Mês não encontrado."
+    ],
+    "tables": [
+     "competencias_arquivadas",
+     "public",
+     "v_arquivo",
+     "v_linha"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -194133,6 +194399,21 @@
     "function": "eventos_reenviar_janela",
     "msg": "janela_invalida",
     "src": "supabase/migrations/20261217100000_eventos_reenviar_janela.sql"
+   },
+   {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Somente administrador ou financeiro pode arquivar.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Tabela não permitida.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "arquivar_competencia_financeira",
+    "msg": "Mês não encontrado.",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -200382,6 +200663,15 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "competencias_arquivadas": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "conciliacoes": {
     "rls": "enabled",
     "SELECT": [
@@ -204459,6 +204749,8 @@
    "supabase/migrations/20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql",
    "supabase/migrations/20261219130000_evento_fila_saude_security_invoker.sql",
    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
+   "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+   "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -204477,6 +204769,7 @@
    "admin_tabelas_particionadas",
    "anexo_comprovante_so_servidor",
    "aprovador_na_alcada",
+   "arquivar_competencia_financeira",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
    "audit_trigger_generic",
@@ -214797,6 +215090,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cleanup_log_tables",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_log_tables",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "competencias_arquivadas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_competencia_financeira",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_competencia_financeira",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -216716,7 +217065,8 @@
    "pagamento_solicitado_parcelas",
    "fornecedor_creditos",
    "fornecedor_credito_usos",
-   "pagamentos_nao_realizados"
+   "pagamentos_nao_realizados",
+   "competencias_arquivadas"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.46,
@@ -218001,6 +218351,7 @@
    "evento_publicacao_falha": [
     "criado_em"
    ],
+   "competencias_arquivadas": [],
    "acesso_usuario": [
     "atualizado_em"
    ],
@@ -220224,7 +220575,7 @@
    "`fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "290/308 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "290/309 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -257161,7 +257512,7 @@
   },
   "src/hooks/useHistoricoFinanceiro.ts": {
    "path": "src/hooks/useHistoricoFinanceiro.ts",
-   "lines": 146,
+   "lines": 161,
    "exports": [
     "interface FaturamentoRow",
     "interface FolhaRow",
@@ -257183,26 +257534,19 @@
     {
      "table": "folha_pagamento",
      "op": "upsert"
-    },
-    {
-     "table": "faturamento_mensal",
-     "op": "delete"
-    },
-    {
-     "table": "folha_pagamento",
-     "op": "delete"
     }
    ],
    "table_cols": {
     "faturamento_mensal": [
-     "empresa_id",
-     "id"
+     "empresa_id"
     ],
     "folha_pagamento": [
-     "empresa_id",
-     "id"
+     "empresa_id"
     ]
    },
+   "rpc": [
+    "arquivar_competencia_financeira"
+   ],
    "doc": "HOOK: CRUD Faturamento + Folha mensal",
    "hooks": [
     "useHistoricoFinanceiro"
@@ -265618,6 +265962,17 @@
     "deve disparar toast quando o evento current-empresa-changed ocorre",
     "não deve disparar se o detalhe do evento estiver vazio",
     "deve remover o listener ao desmontar"
+   ]
+  },
+  "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx": {
+   "path": "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "doc": "O botão da linha arquiva o mês pela RPC; a tela nunca apaga folha nem faturamento.",
+   "tests": [
+    "useHistoricoFinanceiro: arquivar",
+    "%s chama a RPC com %s e não toca na tabela",
+    "mostra o motivo quando o banco recusa"
    ]
   },
   "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx": {
@@ -315274,6 +315629,19 @@
    "path": "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
    "lines": 9
   },
+  "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql": {
+   "path": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+   "lines": 123,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql": {
+   "path": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+   "lines": 121,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -315503,10 +315871,26 @@
   }
  },
  "git": {
-  "sha": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
+  "sha": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ff95aa3",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)",
+    "files": [
+     ".lovable/memory/architecture/retencao-de-dados.md",
+     "src/components/tributario/historico/FaturamentoTab.tsx",
+     "src/components/tributario/historico/FolhaTab.tsx",
+     "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
+     "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+     "src/hooks/useHistoricoFinanceiro.ts",
+     "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+     "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+    ]
+   },
    {
     "sha": "c2c23a5",
     "date": "2026-12-15",
@@ -315933,16 +316317,6 @@
      "src/components/contas-receber/WebhookConfigPanel.tsx",
      "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx"
     ]
-   },
-   {
-    "sha": "7c90b6e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)",
-    "files": [
-     "src/components/financeiro/TransferenciaDialog.tsx",
-     "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315995,35 +316369,35 @@
     2
    ],
    [
-    "src/components/compliance/EvidenciasTab.tsx",
+    ".lovable/memory/architecture/retencao-de-dados.md",
     1
    ],
    [
-    "src/hooks/useEvidenciasPack.ts",
+    "src/components/tributario/historico/FaturamentoTab.tsx",
     1
    ],
    [
-    "src/hooks/useGerarEvidenciasStream.ts",
+    "src/components/tributario/historico/FolhaTab.tsx",
     1
    ],
    [
-    "supabase/functions/gerar-pacote-evidencias/index.ts",
+    "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
     1
    ],
    [
-    "supabase/functions/enviar-alerta-email/index.ts",
+    "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useOperacoesTributaveis.fis34.test.tsx",
+    "src/hooks/useHistoricoFinanceiro.ts",
     1
    ],
    [
-    "src/hooks/useOperacoesTributaveis.ts",
+    "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
     1
    ],
    [
-    "src/hooks/useConciliacaoTributaria.ts",
+    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
     1
    ]
   ]

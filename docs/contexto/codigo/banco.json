@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1247,
+ "migrations": 1249,
  "seeds": [],
  "avisos": [
-  "221 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "223 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -319,6 +319,7 @@
   "admin_tabelas_particionadas",
   "analisar_sentimento_whatsapp",
   "aprovar_solicitacao_pagamento",
+  "arquivar_competencia_financeira",
   "audit_trigger_function",
   "audit_trigger_generic",
   "auditar_acessos_cross_tenant",
@@ -15460,6 +15461,98 @@
     "so_na_migration": [],
     "so_no_types": []
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "competencias_arquivadas": {
+   "colunas": {
+    "ano": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "mes": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "registro": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "registro_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "competencias_arquivadas_select_financeiro",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_competencias_arquivadas_empresa",
+     "colunas": "empresa_id, tabela, ano, mes",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261220130000_folha_faturamento_acesso_e_arquivo.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -53692,6 +53785,11 @@
    "nome": "aprovar_solicitacao_pagamento",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "arquivar_competencia_financeira",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "cadastrar_chave_pix_fornecedor",

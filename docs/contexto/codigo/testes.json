@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 989,
+ "total": 990,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 887
+  "unit": 888
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 675
+   "arquivos": 676
   },
   {
    "padrao": "outro",
@@ -3797,6 +3797,15 @@
     "src/hooks/useGlobalFilterSync.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/hooks/useHistoricoFinanceiro.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
@@ -9483,6 +9492,7 @@
   "src/hooks/useGeoBlocks.ts": 1,
   "src/hooks/useGlobalFilterSync.ts": 1,
   "src/hooks/useHealthScoreOperacional.ts": 1,
+  "src/hooks/useHistoricoFinanceiro.ts": 1,
   "src/hooks/useHistoricoSimulacoesRegime.ts": 1,
   "src/hooks/useIRPJCSLL.ts": 1,
   "src/hooks/useImportacaoXMLNFe.ts": 6,
@@ -10172,7 +10182,6 @@
    "src/hooks/useHighlightFromUrl.ts",
    "src/hooks/useHistoricoBoletos.ts",
    "src/hooks/useHistoricoConciliacaoIA.ts",
-   "src/hooks/useHistoricoFinanceiro.ts",
    "src/hooks/useImportPlanoContas.ts",
    "src/hooks/useIncentivosFiscais.ts",
    "src/hooks/useInstallPrompt.ts",

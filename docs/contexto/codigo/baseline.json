@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
+  "commit": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
   "branch": "main",
-  "data_commit": "2026-12-15T13:29:21-03:00",
+  "data_commit": "2026-12-15T18:28:25Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff95aa3",
+    "data": "2026-12-15",
+    "assunto": "fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)"
+   },
    {
     "sha": "c2c23a5",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "9e1b6f2",
     "data": "2026-12-14",
     "assunto": "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)"
-   },
-   {
-    "sha": "5a90a68",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)"
    }
   ],
-  "arquivos_mudados_7d": 718,
+  "arquivos_mudados_7d": 726,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,19 +153,19 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/pages/tributario",
     "mudancas": 157
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "src/components/tributario",
     "mudancas": 140
    },
    {
-    "pasta": "src/components/tributario",
-    "mudancas": 137
+    "pasta": "src/components/ui",
+    "mudancas": 140
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 124
+    "mudancas": 122
    },
    {
     "pasta": "src/components/contas-receber",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 328
+    "commits": 329
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 51
+    "commits": 50
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5189,
-  "arquivos_codigo": 3362,
-  "linhas_codigo": 577981,
+  "arquivos_total": 5192,
+  "arquivos_codigo": 3363,
+  "linhas_codigo": 578048,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -337,10 +337,10 @@
   "componentes": 1100,
   "hooks": 345,
   "edge_functions": 123,
-  "tabelas": 341,
-  "migrations": 1247,
+  "tabelas": 342,
+  "migrations": 1249,
   "cron_jobs": 40,
-  "testes": 989,
+  "testes": 990,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -723,8 +723,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 475,
-   "linhas": 68436
+   "arquivos": 476,
+   "linhas": 68503
   },
   "src/i18n.ts": {
    "arquivos": 1,

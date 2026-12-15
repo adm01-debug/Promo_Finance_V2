@@ -7082,6 +7082,7 @@
     "vw_tributario_dashboard"
    ],
    "rpcs": [
+    "arquivar_competencia_financeira",
     "get_retencoes_pendentes_count",
     "registrar_auditoria_config"
    ],
@@ -7751,7 +7752,7 @@
    "modulo": "hooks",
    "arquivos": 292,
    "testes": 12,
-   "linhas": 43942,
+   "linhas": 43957,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9189,6 +9190,7 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "arquivar_competencia_financeira",
     "cadastrar_chave_pix_fornecedor",
     "cancelar_nfe_estornar_xml_destacado",
     "compare_pg_stat_baseline",
@@ -9548,6 +9550,7 @@
     ],
     "rpcs": [
      "aprovar_solicitacao_pagamento",
+     "arquivar_competencia_financeira",
      "cadastrar_chave_pix_fornecedor",
      "cancelar_nfe_estornar_xml_destacado",
      "compare_pg_stat_baseline",
@@ -9714,7 +9717,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 125,
+   "testes": 126,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -14373,6 +14376,7 @@
     "vw_tributario_dashboard"
    ],
    "rpcs": [
+    "arquivar_competencia_financeira",
     "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
@@ -15409,6 +15413,7 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "arquivar_competencia_financeira",
     "cadastrar_chave_pix_fornecedor",
     "calcular_potencial_elisao",
     "cancelar_nfe_estornar_xml_destacado",
