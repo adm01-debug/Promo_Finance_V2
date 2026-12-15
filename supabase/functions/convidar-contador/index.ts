@@ -140,7 +140,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       .replace(/=+$/, '');
 
     // JWT assinado contém payload, mas o que vai por e-mail é o rawToken
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    // FIN-21: link do contador vale 7 dias. O token existia para durar um mes
+    // inteiro mesmo depois do aceite, e nao havia como encurtar sem reemitir.
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     const key = await importHmacKey(JWT_SECRET);
     const signedJwt = await createJwt(
       { alg: 'HS256', typ: 'JWT' },
@@ -148,7 +150,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         sub: rawToken,
         empresa_id,
         role: 'contador_readonly',
-        exp: getNumericDate(60 * 60 * 24 * 30),
+        exp: getNumericDate(60 * 60 * 24 * 7),
       },
       key
     );
