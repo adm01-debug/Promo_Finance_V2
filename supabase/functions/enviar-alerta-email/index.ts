@@ -69,11 +69,18 @@ export const handler = async (req: Request): Promise<Response> => {
 
       return new Response(
         JSON.stringify({
-          success: true,
+          // OBS-08: sem provedor o e-mail NÃO saiu. Antes a resposta dizia
+          // `success: true` + `simulated: true`, e quem gateia só em `success`
+          // (ou só no `error` do `functions.invoke`) acreditava na entrega. O
+          // alerta continua registrado em `alertas`, mas a entrega é declarada
+          // como não feita para monitoramento e chamadores enxergarem a falha.
+          success: false,
+          delivered: false,
           simulated: true,
-          message: 'Email simulado - configure RESEND_API_KEY para envio real',
+          motivo: 'resend_nao_configurado',
+          message: 'Email não enviado - configure RESEND_API_KEY para envio real',
         }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
