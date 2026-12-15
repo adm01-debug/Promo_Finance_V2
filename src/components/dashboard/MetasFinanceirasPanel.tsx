@@ -27,6 +27,13 @@ import {
   useHistoricoScoreSaude,
   useRecomendacoesIA,
 } from '@/hooks/useMetasFinanceiras';
+import type { MetaFinanceira } from '@/hooks/useMetasFinanceiras';
+import { useRealizadoMetas } from '@/hooks/useRealizadoMetas';
+import {
+  calcularAtingimento,
+  realizadoDaMeta,
+  type ResumoMetasPeriodo,
+} from '@/lib/metas-realizado';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { motion as m, AnimatePresence } from 'framer-motion';
@@ -36,6 +43,10 @@ const currentMonth = new Date().getMonth() + 1;
 
 export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
   const { data: metas, isLoading } = useMetasFinanceiras(currentYear);
+  const { data: realizadoAtual, isLoading: loadingRealizado } = useRealizadoMetas(
+    currentYear,
+    currentMonth,
+  );
   const { data: scoreHistory } = useHistoricoScoreSaude();
   const { data: recomendacoes } = useRecomendacoesIA();
   const createMeta = useCreateMeta();
@@ -272,16 +283,12 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         {formatCurrency(meta.valor_meta)}
                       </p>
                     </div>
-                    <div className="space-y-2">
-                      {/* `metas_financeiras` não guarda valor realizado; sem essa
-                          fonte não há progresso real para exibir. */}
-                      <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                        <div className="h-full w-0 bg-primary rounded-full" />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-medium text-muted-foreground">
-                          Realizado não registrado
-                        </span>
+                    <MetaProgresso
+                      meta={meta}
+                      resumo={realizadoAtual ?? null}
+                      loading={loadingRealizado}
+                    />
+                    <div className="flex items-center justify-end">
                         <Button
                           aria-label="Excluir meta"
                           variant="ghost"
@@ -291,7 +298,6 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
-                      </div>
                     </div>
                   </m.div>
                 ))}
@@ -345,6 +351,76 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
           </CardContent>
         </Card>
       )}
+    </div>
+  );
+}
+
+interface MetaProgressoProps {
+  meta: MetaFinanceira;
+  resumo: ResumoMetasPeriodo | null;
+  loading: boolean;
+}
+
+function MetaProgresso({ meta, resumo, loading }: MetaProgressoProps) {
+  if (loading) {
+    return (
+      <div className="space-y-2">
+        <Skeleton className="h-1.5 w-full rounded-full bg-muted/50" />
+        <Skeleton className="h-2.5 w-24 rounded-sm bg-muted/50" />
+      </div>
+    );
+  }
+
+  const realizado = resumo ? realizadoDaMeta(meta.tipo, resumo) : null;
+
+  if (realizado === null) {
+    return (
+      <div className="space-y-2">
+        <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+          <div className="h-full w-0 bg-primary rounded-full" />
+        </div>
+        <span className="text-[10px] font-medium text-muted-foreground">
+          Tipo de meta sem fonte de realizado
+        </span>
+      </div>
+    );
+  }
+
+  const semMovimento = (resumo?.totalMovimentos ?? 0) === 0;
+  const atingimento = calcularAtingimento(realizado, meta.valor_meta);
+  const largura = Math.min(100, Math.max(0, atingimento));
+  const metaBatida = atingimento >= 100;
+
+  return (
+    <div className="space-y-2">
+      <div
+        role="progressbar"
+        aria-label={`Progresso da meta ${meta.titulo}`}
+        aria-valuenow={atingimento}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        className="h-1.5 rounded-full bg-muted overflow-hidden"
+      >
+        <div
+          className={cn(
+            'h-full rounded-full transition-all',
+            metaBatida ? 'bg-emerald-500' : 'bg-primary',
+          )}
+          style={{ width: `${largura}%` }}
+        />
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[10px] font-medium text-muted-foreground tabular-nums">
+          {semMovimento
+            ? 'Sem movimentação no mês'
+            : `${formatCurrency(realizado)} de ${formatCurrency(meta.valor_meta)} · ${atingimento}% atingido`}
+        </span>
+        {metaBatida && (
+          <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600">
+            <CheckCircle2 className="h-3 w-3" /> Meta batida
+          </span>
+        )}
+      </div>
     </div>
   );
 }
