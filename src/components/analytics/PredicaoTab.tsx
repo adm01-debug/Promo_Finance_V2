@@ -17,7 +17,6 @@ import {
   DollarSign,
   Clock,
   ArrowRight,
-  TrendingUp,
   Sparkles,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -116,21 +115,25 @@ export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-                Tendência de Risco
+                Probabilidade por Alerta
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[200px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={[
-                      { name: 'Jan', value: 12 },
-                      { name: 'Fev', value: 15 },
-                      { name: 'Mar', value: 10 },
-                      { name: 'Abr', value: 18 },
-                      { name: 'Mai', value: taxaGeralRamo },
-                    ]}
-                  >
+                {alertas.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-center px-4">
+                    <p className="text-xs text-muted-foreground">
+                      Sem previsões registradas para plotar.
+                    </p>
+                  </div>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={alertas.map((p) => ({
+                        name: p.titulo,
+                        value: p.probabilidade,
+                      }))}
+                    >
                     <defs>
                       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
@@ -155,6 +158,7 @@ export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
                     />
                   </AreaChart>
                 </ResponsiveContainer>
+                )}
               </div>
               <div className="mt-4 p-4 rounded-lg bg-primary/5 border border-primary/10">
                 <h5 className="text-xs font-bold text-primary flex items-center gap-1 mb-1">
