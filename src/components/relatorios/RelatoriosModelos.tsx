@@ -8,7 +8,7 @@ export interface ModeloRelatorio {
   nome: string;
   categoria: string;
   icon: LucideIcon;
-  /** Tela que entrega este relatorio; sem ela o modelo ainda nao e geravel. */
+  /** Tela que entrega este relatório; sem ela o modelo ainda não é gerável. */
   rota?: string;
 }
 
@@ -34,7 +34,7 @@ export function RelatoriosModelos({ modelos, onVisualizar, onGerar, exportaveis 
         const podeGerar = Boolean(onGerar) && exportaveis.includes(relatorio.id);
         return (
           <motion.div key={relatorio.id} variants={itemVariants}>
-            <Card className="hover:shadow-lg transition-all cursor-pointer group">
+            <Card className="hover:shadow-lg transition-all group h-full">
               <CardContent className="p-6">
                 <div className="flex flex-col items-center text-center space-y-3">
                   <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
