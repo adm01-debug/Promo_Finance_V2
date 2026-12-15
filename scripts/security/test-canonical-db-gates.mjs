@@ -235,7 +235,7 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
     'ALL',
     'service_role'
   ),
-  // promo-tarefas 0.17.1 (20261222100000_promo_tarefas.sql): espelho dos feriados
+  // promo-tarefas 0.17.1 (20261222200000_promo_tarefas.sql): espelho dos feriados
   // do DP V3; data e nome do feriado não são dado de ninguém.
   allowPolicy('tarefa_feriados', 'tarefa_feriados_ler', 'SELECT', 'authenticated'),
 ]);

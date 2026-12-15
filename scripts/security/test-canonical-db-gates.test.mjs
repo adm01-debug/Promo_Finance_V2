@@ -137,7 +137,7 @@ test("evaluateLiteralTruePolicies tolera policy literal-true de tabela criada pe
 
 test("pendingPrTables lê o create table das migrations adicionadas pelo PR", () => {
   const runGit = (args) => {
-    if (args[0] === "diff") return "supabase/migrations/20261222100000_promo_tarefas.sql\n";
+    if (args[0] === "diff") return "supabase/migrations/20261222200000_promo_tarefas.sql\n";
     if (args[0] === "show")
       return [
         "-- comentário qualquer",
