@@ -17,6 +17,12 @@
  *  3) admin — proxy para storage/v1 e auth/v1 usando a SERVICE_ROLE_KEY.
  *     O worker MCP só tem a anon key; sem esse proxy as tools de storage e de
  *     admin de auth respondem 403/vazio silenciosamente.
+ *
+ * SOMENTE LEITURA POR PADRÃO (FIN-02): com o secret vazado, qualquer cliente
+ * conseguia ler qualquer tabela. Agora toda escrita (SQL, transação, admin
+ * não-GET) exige `MCP_ALLOW_WRITE=true` no ambiente, e as rotas que apagam ou
+ * criam acesso (DELETE de usuário/bucket/objeto, esvaziar bucket, generate_link)
+ * ficam permanentemente bloqueadas.
  */
 
 import * as postgresModule from 'npm:postgres@3.4.5';
@@ -41,6 +47,8 @@ export interface RuntimeDeps {
   supabaseUrl?: string | null;
   getSql?: (url: string) => SqlClient;
   fetchImpl?: typeof fetch;
+  /** `MCP_ALLOW_WRITE` — sem `true` a função só lê. */
+  allowWrite?: string | null;
 }
 
 const postgres = (postgresModule as unknown as { default: PostgresFactory }).default;
@@ -319,6 +327,21 @@ async function handleAdmin(admin: Record<string, unknown>, deps: RuntimeDeps): P
   if (erroPath) return json({ error: erroPath }, 400);
 
   const method = String(admin.method ?? 'GET').toUpperCase();
+  const rotaProibida = ADMIN_ROTAS_PROIBIDAS.find(
+    (r) => r.method === method && r.pattern.test(path)
+  );
+  if (rotaProibida) {
+    return json({ error: rotaProibida.motivo, motivo: 'rota_proibida' }, 403);
+  }
+  if (method !== 'GET' && !escritaPermitida(deps.allowWrite)) {
+    return json(
+      {
+        error: 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
+        motivo: 'somente_leitura',
+      },
+      403
+    );
+  }
   const erroRota = validarAdminMetodoERota(path, method);
   if (erroRota) return json({ error: erroRota }, 400);
   const payload = admin.body;
@@ -521,8 +544,26 @@ export function createHandler(deps: RuntimeDeps = {}) {
     const body = parsed.data;
     const erroModo = validarModo(body);
     if (erroModo) return json({ error: erroModo }, 400);
-    if (body.admin) return await handleAdmin(body.admin, deps);
+
+    // FIN-02: sem MCP_ALLOW_WRITE=true o gateway é somente leitura.
+    const modoEscrita = escritaPermitida(deps.allowWrite);
+    const bloqueioEscrita = (): Response =>
+      json(
+        {
+          error: 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
+          motivo: 'somente_leitura',
+        },
+        403
+      );
+
+    if (body.admin) {
+      if (!modoEscrita && String(body.admin.method ?? 'GET').toUpperCase() !== 'GET') {
+        return bloqueioEscrita();
+      }
+      return await handleAdmin(body.admin, deps);
+    }
     if (body.stmts_b64) {
+      if (!modoEscrita) return bloqueioEscrita();
       return await handleTransaction(body.stmts_b64, !!body.allow_all_rows, deps);
     }
 
@@ -565,6 +606,9 @@ export function createHandler(deps: RuntimeDeps = {}) {
         },
         400
       );
+    }
+    if (!modoEscrita && !avaliacao.somenteLeitura) {
+      return bloqueioEscrita();
     }
 
     try {
