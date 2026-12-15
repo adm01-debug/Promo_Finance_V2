@@ -91,6 +91,14 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
       return;
     }
 
+    if (!empresaSelecionada.estado) {
+      toast.error('Empresa selecionada não possui UF cadastrada', {
+        description:
+          'A UF é obrigatória no registro 0000 do SPED. Cadastre o estado da empresa antes de gerar o arquivo.',
+      });
+      return;
+    }
+
     setGerando(true);
     setProgresso(10);
 
@@ -103,7 +111,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
         cnpj: empresaSelecionada.cnpj,
         razaoSocial: empresaSelecionada.razao_social,
         inscricaoEstadual: empresaSelecionada.inscricao_estadual || undefined,
-        uf: empresaSelecionada.estado || 'SP',
+        uf: empresaSelecionada.estado,
       };
 
       // Filtrar operações da competência
