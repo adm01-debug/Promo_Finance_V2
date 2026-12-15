@@ -80,6 +80,7 @@
 | public.budgets | budgets_company_id_fkey | company_id | NO ACTION |
 | public.categorias | categorias_empresa_id_fkey | empresa_id | NO ACTION |
 | public.clientes | fk_clientes_empresa | empresa_id | CASCADE |
+| public.competencias_arquivadas | competencias_arquivadas_empresa_id_fkey | empresa_id | NO ACTION |
 | public.conciliacoes | fk_conciliacoes_empresa | empresa_id | CASCADE |
 | public.configuracoes_aprovacao | configuracoes_aprovacao_empresa_id_fkey | empresa_id | NO ACTION |
 | public.conformidade_snapshots | conformidade_snapshots_empresa_id_fkey | empresa_id | CASCADE |

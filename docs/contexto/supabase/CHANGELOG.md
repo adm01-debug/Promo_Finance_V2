@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 19:19 UTC
+
+- **colunas** adicionado (9): `public.competencias_arquivadas.ano`, `public.competencias_arquivadas.arquivado_em`, `public.competencias_arquivadas.arquivado_por`, `public.competencias_arquivadas.empresa_id`, `public.competencias_arquivadas.id`, `public.competencias_arquivadas.mes`, `public.competencias_arquivadas.registro`, `public.competencias_arquivadas.registro_id`, `public.competencias_arquivadas.tabela`
+- **constraints** adicionado (3): `public.competencias_arquivadas.competencias_arquivadas_empresa_id_fkey`, `public.competencias_arquivadas.competencias_arquivadas_pkey`, `public.competencias_arquivadas.competencias_arquivadas_tabela_check`
+- **functions** adicionado (1): `public.arquivar_competencia_financeira(p_tabela text, p_id uuid)`
+- **functions** alterado (3): `public.cleanup_log_tables()`, `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`
+- **grants** adicionado (2): `public.competencias_arquivadas:authenticated`, `public.competencias_arquivadas:service_role`
+- **grants** alterado (2): `public.faturamento_mensal:authenticated`, `public.folha_pagamento:authenticated`
+- **indexes** adicionado (2): `public.competencias_arquivadas_pkey`, `public.idx_competencias_arquivadas_empresa`
+- **migrations** adicionado (2): `20261219160000_auditoria_guardada_para_sempre`, `20261220130000_folha_faturamento_acesso_e_arquivo`
+- **policies (RLS)** adicionado (7): `public.competencias_arquivadas.competencias_arquivadas_select_financeiro`, `public.faturamento_mensal.faturamento_mensal_insert_financeiro`, `public.faturamento_mensal.faturamento_mensal_select_financeiro`, `public.faturamento_mensal.faturamento_mensal_update_financeiro`, `public.folha_pagamento.folha_pagamento_insert_financeiro`, `public.folha_pagamento.folha_pagamento_select_financeiro`, `public.folha_pagamento.folha_pagamento_update_financeiro`
+- **policies (RLS)** removido (2): `public.faturamento_mensal.Empresa-based access`, `public.folha_pagamento.Empresa-based access`
+- **tabelas** adicionado (1): `public.competencias_arquivadas`
+
 ## 2026-12-15 10:23 UTC
 
 - **config: storage_config** alterado (1): `storage_config`

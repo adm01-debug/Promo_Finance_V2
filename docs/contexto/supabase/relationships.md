@@ -62,6 +62,7 @@
 | public.centros_custo | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.clientes | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.clientes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.competencias_arquivadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.conciliacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.conciliacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.configuracoes_aprovacao | empresa_id | public.empresas | id | NO ACTION | NO ACTION |

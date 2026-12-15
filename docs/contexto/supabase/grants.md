@@ -143,6 +143,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cnpja_cache | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cnpja_rate_limit | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cnpja_rate_limit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.competencias_arquivadas | authenticated | SELECT |
+| public.competencias_arquivadas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.conciliacoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.conciliacoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.conciliacoes_parciais | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -238,7 +240,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.extratos_bancarios_importados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.faixas_simples_nacional | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.faixas_simples_nacional | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.faturamento_mensal | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.faturamento_mensal | authenticated | INSERT, SELECT, UPDATE |
 | public.faturamento_mensal | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fechamentos_tributarios | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.fechamentos_tributarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -248,7 +250,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.fila_cobrancas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fluxos_aprovacao_niveis | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.fluxos_aprovacao_niveis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.folha_pagamento | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.folha_pagamento | authenticated | INSERT, SELECT, UPDATE |
 | public.folha_pagamento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.formas_pagamento | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.formas_pagamento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

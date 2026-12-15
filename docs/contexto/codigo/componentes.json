@@ -4021,7 +4021,7 @@
     "EvidenciasTab"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 328,
    "dominio": "components/compliance",
    "hooks_locais": [
     "useAuth",
@@ -13837,7 +13837,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {

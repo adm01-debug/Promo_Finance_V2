@@ -2512,7 +2512,7 @@
    "nome": "gerar-pacote-evidencias",
    "entrada": "supabase/functions/gerar-pacote-evidencias/index.ts",
    "arquivos": 1,
-   "linhas": 396,
+   "linhas": 406,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

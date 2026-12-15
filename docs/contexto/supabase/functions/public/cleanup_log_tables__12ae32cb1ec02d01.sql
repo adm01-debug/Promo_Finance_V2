@@ -8,9 +8,28 @@ DECLARE
   v_start   timestamptz := now();
   v_result  jsonb := '{}'::jsonb;
   v_log_id  uuid;
-  v_count   bigint;
   v_rec     RECORD;
   v_deleted bigint;
+  -- Nunca apagadas, mesmo com prazo em retencao_politicas (regra do dono).
+  v_protegidas CONSTANT text[] := ARRAY[
+    -- auditoria, acesso e seguranca
+    'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit',
+    'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail',
+    'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs',
+    'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events',
+    'integrity_alerts',
+    -- historico financeiro e fiscal
+    'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos',
+    'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude',
+    'logs_baixa_automatica', 'logs_conciliacao_retroativa', 'eventos_contabilizacao_log',
+    'nfe_eventos', 'conformidade_snapshots', 'catalogos_tributarios_health_history',
+    -- eventos de negocio e comunicacao
+    'lalamove_status_history', 'tracking_events', 'notification_history',
+    'digest_envios_log', 'alerts_sent',
+    -- registro de integracao
+    'webhooks_log', 'bitrix_sync_logs', 'bitrix_webhook_events', 'bling_sync_logs',
+    'bling_webhook_events', 'n8n_dispatch_logs'
+  ];
 BEGIN
   IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN
     RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held');
@@ -20,27 +39,11 @@ BEGIN
   VALUES ('daily-log-retention', v_start)
   RETURNING id INTO v_log_id;
 
-  DELETE FROM public.audit_logs
-   WHERE (
-     table_name IN (
-       'contas_pagar', 'contas_receber', 'transacoes_bancarias',
-       'contas_bancarias', 'boletos', 'lancamentos_contabeis'
-     )
-     AND created_at < now() - INTERVAL '5 years'
-   ) OR (
-     (table_name IS NULL OR table_name NOT IN (
-       'contas_pagar', 'contas_receber', 'transacoes_bancarias',
-       'contas_bancarias', 'boletos', 'lancamentos_contabeis'
-     ))
-     AND created_at < now() - INTERVAL '180 days'
-   );
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('audit_logs', v_count);
-
   FOR v_rec IN
     SELECT tabela, coluna, dias, filtro
       FROM public.retencao_politicas
      WHERE ativo IS TRUE AND dias IS NOT NULL
+       AND split_part(tabela, '.', -1) <> ALL (v_protegidas)
      ORDER BY tabela
   LOOP
     IF to_regclass(v_rec.tabela) IS NULL THEN
@@ -64,7 +67,10 @@ BEGIN
   END LOOP;
 
   v_result := v_result || jsonb_build_object(
-    'politicas_aplicadas', (SELECT count(*) FROM public.retencao_politicas WHERE ativo AND dias IS NOT NULL),
+    'politicas_aplicadas', (
+      SELECT count(*) FROM public.retencao_politicas
+       WHERE ativo AND dias IS NOT NULL AND split_part(tabela, '.', -1) <> ALL (v_protegidas)
+    ),
     'duration_ms', (EXTRACT(EPOCH FROM (now() - v_start)) * 1000)::integer,
     'success', true
   );

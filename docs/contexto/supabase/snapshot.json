@@ -14554,6 +14554,123 @@
         "type": "integer"
       },
       {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mes",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.conciliacoes. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -60260,6 +60377,59 @@
       },
       {
         "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id)",
+        "name": "competencias_arquivadas_empresa_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "competencias_arquivadas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tabela"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tabela = ANY (ARRAY['folha_pagamento'::text, 'faturamento_mensal'::text]))",
+        "name": "competencias_arquivadas_tabela_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "conta_bancaria_id"
         ],
         "deferrable": false,
@@ -76225,6 +76395,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_tabela text, p_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "88d740f80ba74d5c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_competencia_financeira",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -77334,12 +77534,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Retenção diária (cron daily-log-retention): audit_logs tratada à parte (5 anos para contas_pagar/contas_receber/transacoes_bancarias/contas_bancarias/boletos/lancamentos_contabeis, 180d pro resto — retencao_politicas não suporta 2 TTLs por tabela). Todas as outras tabelas (58 políticas ativas em 2026-11-30, incluindo ~50 antes sem nenhuma purga) via loop data-driven sobre public.retencao_politicas + public.purge_old_rows() (Gate #35). maintain_monthly_partitions() já roda em cron próprio (maintain-monthly-partitions, mensal) — não duplicado aqui.",
+        "comment": "Limpeza diaria de lixo tecnico (cron daily-log-retention): aplica public.retencao_politicas via public.purge_old_rows(), exceto nas tabelas de v_protegidas. Auditoria, historico financeiro/fiscal, evento de negocio e registro de integracao nunca sao apagados (regra do dono, 12/2026).",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "661c8c5efd1d0322",
+        "definition_sha": "abc5aab4e95149b0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -78956,6 +79156,7 @@
           "code_total_files": 111,
           "cron": [],
           "db": [
+            "public.arquivar_competencia_financeira",
             "public.cadastrar_chave_pix_fornecedor",
             "public.cancelar_nfe_estornar_xml_destacado",
             "public.certificado_get_password",
@@ -82961,6 +83162,7 @@
           "code_total_files": 60,
           "cron": [],
           "db": [
+            "public.arquivar_competencia_financeira",
             "public.cadastrar_chave_pix_fornecedor",
             "public.gerar_alertas_pendencias_conciliacao",
             "public.registrar_pagamento_nao_realizado",
@@ -90467,6 +90669,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "competencias_arquivadas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "competencias_arquivadas"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "conciliacoes"
@@ -91037,7 +91251,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "faturamento_mensal"
         },
@@ -91097,7 +91311,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "folha_pagamento"
         },
@@ -96215,6 +96429,37 @@
         "predicate": null,
         "schema": "public",
         "table": "cnpja_rate_limit"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX competencias_arquivadas_pkey ON public.competencias_arquivadas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "competencias_arquivadas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "competencias_arquivadas"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "tabela",
+          "ano",
+          "mes"
+        ],
+        "definition": "CREATE INDEX idx_competencias_arquivadas_empresa ON public.competencias_arquivadas USING btree (empresa_id, tabela, ano, mes)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_competencias_arquivadas_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "competencias_arquivadas"
       },
       {
         "columns": [
@@ -114013,6 +114258,18 @@
         "statements": 1,
         "statements_sha": "da474353b858d3b7",
         "version": "20261219150000"
+      },
+      {
+        "name": "auditoria_guardada_para_sempre",
+        "statements": 4,
+        "statements_sha": "0933869875b9960d",
+        "version": "20261219160000"
+      },
+      {
+        "name": "folha_faturamento_acesso_e_arquivo",
+        "statements": 13,
+        "statements_sha": "38e71f6b4171e923",
+        "version": "20261220130000"
       }
     ],
     "policies": [
@@ -115889,6 +116146,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "competencias_arquivadas_select_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "competencias_arquivadas",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Fin users can manage conciliacoes",
         "permissive": "PERMISSIVE",
@@ -116981,16 +117250,40 @@
         "with_check": "has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "Empresa-based access",
+        "cmd": "INSERT",
+        "name": "faturamento_mensal_insert_financeiro",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "faturamento_mensal",
-        "using": "empresa_acessivel(empresa_id)",
+        "using": null,
+        "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "faturamento_mensal_select_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faturamento_mensal",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "faturamento_mensal_update_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faturamento_mensal",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -117113,16 +117406,40 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Empresa-based access",
+        "cmd": "INSERT",
+        "name": "folha_pagamento_insert_financeiro",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "folha_pagamento",
-        "using": "empresa_acessivel(empresa_id)",
+        "using": null,
+        "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "folha_pagamento_select_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folha_pagamento",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "folha_pagamento_update_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folha_pagamento",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "ALL",
@@ -123092,6 +123409,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "cnpja_rate_limit",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Meses de folha e faturamento retirados da tela: linha inteira, quem e quando. So inclui, nunca apaga.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "competencias_arquivadas",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

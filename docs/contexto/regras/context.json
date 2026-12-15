@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
+  "sha": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 12:06 UTC",
+  "generated_at": "2026-12-15 19:17 UTC",
   "files_total": 5223,
   "code_files": 4703,
-  "code_lines": 669773
+  "code_lines": 669815
  },
  "version": "1.3.2",
- "facts_hash": "bb683b2c14fd4d60",
+ "facts_hash": "06f768e7d9e0ca7e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81591,7 +81591,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209135,
+   "lines": 209160,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81885,7 +81885,7 @@
   {
    "module": "src/hooks",
    "files": 475,
-   "lines": 68904,
+   "lines": 68911,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82865,7 +82865,7 @@
   {
    "module": "supabase/functions",
    "files": 403,
-   "lines": 77049,
+   "lines": 77059,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -90619,7 +90619,7 @@
     "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
     "name": "_EvidBodySchema",
     "kind": "object",
-    "body": "{ periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). \"sistema\" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), }",
+    "body": "{ periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). \"sistema\" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), // FIN-08: o pacote tem até 50.000 linhas por escopo de trilha/dado // financeiro. Gerar sem justificativa registrada impedia saber por que // alguém tirou o dado da plataforma. justificativa: z.string().trim().min(10).max(500), }",
     "refines": [],
     "chain": []
    },
@@ -94510,6 +94510,10 @@
    {
     "file": "src/components/compliance/EvidenciaStatusDialog.tsx",
     "msg": ";\nimport { toast } from "
+   },
+   {
+    "file": "src/components/compliance/EvidenciasTab.tsx",
+    "msg": "Descreva a finalidade do pacote (mínimo ${JUSTIFICATIVA_MIN} caracteres)."
    },
    {
     "file": "src/components/compliance/EvidenciasTab.tsx",
@@ -100100,6 +100104,14 @@
     "text": "`horas_restantes` é negativo quando o prazo já venceu."
    },
    {
+    "file": "src/hooks/useGerarEvidenciasStream.ts",
+    "text": "* Mínimo aceito pelo servidor (zod `.min(10)`) — validado antes do request. */"
+   },
+   {
+    "file": "src/hooks/useGerarEvidenciasStream.ts",
+    "text": "por 10 minutos, então o snapshot não deve prometer mais que isso."
+   },
+   {
     "file": "src/hooks/useHighlightFromUrl.ts",
     "text": "permissão, ou registro removido). Avisa e limpa o param."
    },
@@ -103018,6 +103030,10 @@
    {
     "file": "supabase/functions/gerar-heatmap-tributario/index.ts",
     "text": "Calcula intensidade (0-1 normalizado pelo máximo do mês+tributo) e variação MoM"
+   },
+   {
+    "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
+    "text": "* FIN-08: o link expira em minutos — o download tem de ser imediato. */"
    },
    {
     "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
@@ -118830,6 +118846,11 @@
     "value": "100"
    },
    {
+    "file": "src/hooks/useGerarEvidenciasStream.ts",
+    "name": "JUSTIFICATIVA_MIN",
+    "value": "10"
+   },
+   {
     "file": "src/hooks/useIRPJCSLL.ts",
     "name": "LIMITE_ADICIONAL_MES",
     "value": "20000"
@@ -120583,6 +120604,11 @@
     "file": "supabase/functions/gerar-alertas-tributarios/index.ts",
     "name": "DIAS_VENCIMENTO_ALERTA",
     "value": "5"
+   },
+   {
+    "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
+    "name": "VALIDADE_LINK_SEGUNDOS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/mcp-query/index.ts",
@@ -141133,6 +141159,10 @@
    {
     "file": "src/hooks/useFluxoCaixa.ts",
     "line": "const limite30d = format(addDays(new Date(), 30), 'yyyy-MM-dd');"
+   },
+   {
+    "file": "src/hooks/useGerarEvidenciasStream.ts",
+    "line": "const STORAGE_TTL_MS = 10 * 60 * 1000;"
    },
    {
     "file": "src/hooks/useHeatmapTributario.ts",
@@ -232853,11 +232883,12 @@
   },
   "src/components/compliance/EvidenciasTab.tsx": {
    "path": "src/components/compliance/EvidenciasTab.tsx",
-   "lines": 304,
+   "lines": 329,
    "exports": [
     "function EvidenciasTab"
    ],
    "errors": [
+    "Descreva a finalidade do pacote (mínimo ${JUSTIFICATIVA_MIN} caracteres).",
     "Nada para exportar com os filtros atuais.",
     "Selecione uma empresa para incluir trilhas financeira/tributária/conformidade."
    ],
@@ -256064,7 +256095,7 @@
   },
   "src/hooks/useEvidenciasPack.ts": {
    "path": "src/hooks/useEvidenciasPack.ts",
-   "lines": 77,
+   "lines": 78,
    "exports": [
     "interface EvidenciaPacote",
     "function useEvidenciasPacotes"
@@ -256926,12 +256957,13 @@
   },
   "src/hooks/useGerarEvidenciasStream.ts": {
    "path": "src/hooks/useGerarEvidenciasStream.ts",
-   "lines": 263,
+   "lines": 269,
    "exports": [
     "interface ProgressEvent",
     "interface GerarResult",
     "type GerarStatus",
     "interface GerarInput",
+    "const JUSTIFICATIVA_MIN",
     "function useGerarEvidenciasStream"
    ],
    "errors": [
@@ -256945,6 +256977,12 @@
     {
      "name": "GerarStatus",
      "values": "idle | running | success | error"
+    }
+   ],
+   "params": [
+    {
+     "name": "JUSTIFICATIVA_MIN",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -256964,8 +257002,15 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "* Mínimo aceito pelo servidor (zod `.min(10)`) — validado antes do request. */",
+    "por 10 minutos, então o snapshot não deve prometer mais que isso."
+   ],
    "hooks": [
     "useGerarEvidenciasStream"
+   ],
+   "temporal": [
+    "const STORAGE_TTL_MS = 10 * 60 * 1000;"
    ]
   },
   "src/hooks/useGlobalFilterSync.ts": {
@@ -302346,7 +302391,7 @@
   },
   "supabase/functions/gerar-pacote-evidencias/index.ts": {
    "path": "supabase/functions/gerar-pacote-evidencias/index.ts",
-   "lines": 397,
+   "lines": 407,
    "tables": [
     {
      "table": "evidencias_pacotes",
@@ -302389,9 +302434,15 @@
     {
      "name": "_EvidBodySchema",
      "kind": "object",
-     "body": "{ periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). \"sistema\" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), }",
+     "body": "{ periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). \"sistema\" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), // FIN-08: o pacote tem até 50.000 linhas por escopo de trilha/dado // financeiro. Gerar sem justificativa registrada impedia saber por que // alguém tirou o dado da plataforma. justificativa: z.string().trim().min(10).max(500), }",
      "refines": [],
      "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_LINK_SEGUNDOS",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -302407,6 +302458,7 @@
     }
    ],
    "rule_comments": [
+    "* FIN-08: o link expira em minutos — o download tem de ser imediato. */",
     "Não bloqueia a geração — apenas loga, sinaliza ao cliente e segue"
    ],
    "side_effects": [
@@ -315451,10 +315503,22 @@
   }
  },
  "git": {
-  "sha": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
+  "sha": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c2c23a5",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)",
+    "files": [
+     "src/components/compliance/EvidenciasTab.tsx",
+     "src/hooks/useEvidenciasPack.ts",
+     "src/hooks/useGerarEvidenciasStream.ts",
+     "supabase/functions/gerar-pacote-evidencias/index.ts"
+    ]
+   },
    {
     "sha": "4700ebe",
     "date": "2026-12-15",
@@ -315879,16 +315943,6 @@
      "src/components/financeiro/TransferenciaDialog.tsx",
      "src/components/financeiro/__tests__/TransferenciaDialog.saldo.test.tsx"
     ]
-   },
-   {
-    "sha": "825e612",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)",
-    "files": [
-     "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-     "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315941,6 +315995,22 @@
     2
    ],
    [
+    "src/components/compliance/EvidenciasTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/useEvidenciasPack.ts",
+    1
+   ],
+   [
+    "src/hooks/useGerarEvidenciasStream.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-pacote-evidencias/index.ts",
+    1
+   ],
+   [
     "supabase/functions/enviar-alerta-email/index.ts",
     1
    ],
@@ -315954,22 +316024,6 @@
    ],
    [
     "src/hooks/useConciliacaoTributaria.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/conciliacao-tributaria.test.ts",
-    1
-   ],
-   [
-    "src/lib/conciliacao-tributaria.ts",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/sped-generator.test.ts",
     1
    ]
   ]

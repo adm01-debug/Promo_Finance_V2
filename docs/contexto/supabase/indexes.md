@@ -197,6 +197,8 @@ Uso e tamanho em `stats.md`.
 | public.cnpja_cache | cnpja_cache_pkey | btree | cnpj | sim | sim |  |
 | public.cnpja_rate_limit | cnpja_rate_limit_pkey | btree | user_id, window_start | sim | sim |  |
 | public.cnpja_rate_limit | idx_cnpja_rate_limit_window | btree | window_start | não | sim |  |
+| public.competencias_arquivadas | competencias_arquivadas_pkey | btree | id | sim | sim |  |
+| public.competencias_arquivadas | idx_competencias_arquivadas_empresa | btree | empresa_id, tabela, ano, mes | não | sim |  |
 | public.conciliacoes | conciliacoes_pkey | btree | id | sim | sim |  |
 | public.conciliacoes | idx_conciliacoes_conta_bancaria_id_fk | btree | conta_bancaria_id | não | sim |  |
 | public.conciliacoes | idx_conciliacoes_empresa_id_fk | btree | empresa_id | não | sim |  |

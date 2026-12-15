@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4700ebea6e` · branch `main` · 2026-12-15 12:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2c23a580f` · branch `main` · 2026-12-15 19:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2511,7 +2511,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **_EvidBodySchema** (`supabase/functions/gerar-pacote-evidencias/index.ts`, z.object):
   ```ts
-  { periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). "sistema" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), }
+  { periodo_inicio: z.string().min(1), periodo_fim: z.string().min(1), escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1), // Obrigatório quando o pacote inclui algum escopo com dado por empresa // (financeiro/tributario/conformidade). "sistema" (audit_logs) não tem // empresa_id — é trilha de plataforma, não de tenant. empresa_id: z.string().uuid().optional(), // FIN-08: o pacote tem até 50.000 linhas por escopo de trilha/dado // financeiro. Gerar sem justificativa registrada impedia saber por que // alguém tirou o dado da plataforma. justificativa: z.string().trim().min(10).max(500), }
   ```
 - **PdfTributarioBodySchema** (`supabase/functions/gerar-pdf-tributario/index.ts`, z.object):
   ```ts
@@ -5113,6 +5113,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
 | `MOVIMENTACOES_SAFETY_CAP` | `5000` | `src/hooks/useFinancialOperations.ts` |
 | `LIMITE_LINHAS` | `100` | `src/hooks/useGateSegurancaCi.ts` |
+| `JUSTIFICATIVA_MIN` | `10` | `src/hooks/useGerarEvidenciasStream.ts` |
 | `LIMITE_ADICIONAL_MES` | `20000` | `src/hooks/useIRPJCSLL.ts` |
 | `ALIQUOTA_IRPJ` | `0.15` | `src/hooks/useIRPJCSLL.ts` |
 | `ALIQUOTA_IRPJ_ADICIONAL` | `0.1` | `src/hooks/useIRPJCSLL.ts` |
@@ -5336,8 +5337,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_INTERESTADUAL_IMPORTADO` | `0.04` | `src/lib/tributario/icms/tabelas.ts` |
 | `TOLERANCIA` | `5` | `src/lib/tributario/ipi-iss/overlay-iss.ts` |
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
-| `EPSILON` | `1` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
-| … +208 linhas — lista completa em `context.json` | | |
+| … +210 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5447,6 +5447,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useFinancialOperations.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useFinancialOperations.ts` |
 | `const limite30d = format(addDays(new Date(), 30), 'yyyy-MM-dd');` | `src/hooks/useFluxoCaixa.ts` |
+| `const STORAGE_TTL_MS = 10 * 60 * 1000;` | `src/hooks/useGerarEvidenciasStream.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHeatmapTributario.ts` |
 | `(1000 * 60 * 60 * 24)` | `src/hooks/useInadimplenciaSegmentada.ts` |
 | `const desde24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useInsightsIA.ts` |
@@ -6067,6 +6068,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao enviar mensagem | `src/components/cobranca/WhatsAppProativoPanel.tsx` |
 | >               <p className= | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
 | ; import { toast } from  | `src/components/compliance/EvidenciaStatusDialog.tsx` |
+| Descreva a finalidade do pacote (mínimo ${JUSTIFICATIVA_MIN} caracteres). | `src/components/compliance/EvidenciasTab.tsx` |
 | Nada para exportar com os filtros atuais. | `src/components/compliance/EvidenciasTab.tsx` |
 | Selecione uma empresa para incluir trilhas financeira/tributária/conformidade. | `src/components/compliance/EvidenciasTab.tsx` |
 | Exportação limitada a ${cap.toLocaleString( | `src/components/compliance/TrilhaTable.tsx` |
@@ -6102,8 +6104,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
-| … +1004 linhas — lista completa em `context.json` | |
+| … +1005 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7094,6 +7095,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | vencimento no passado, e os dois números da mesma tela divergiriam. | `src/hooks/useFluxoCaixa.ts` |
 | E-118: falha em qualquer das duas consultas (a tela não pode projetar com saldo 0). | `src/hooks/useFluxoCaixaPage.ts` |
 | `horas_restantes` é negativo quando o prazo já venceu. | `src/hooks/useFrontendErrorLogs.ts` |
+| * Mínimo aceito pelo servidor (zod `.min(10)`) — validado antes do request. */ | `src/hooks/useGerarEvidenciasStream.ts` |
+| por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
 | Compensação de prejuízos (máximo 30%) | `src/hooks/useIRPJCSLL.ts` |
@@ -7112,6 +7115,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| * Exclui uma NF processada por OCR (RLS: somente admin). */ | `src/hooks/useNotasFiscaisOCRGestao.ts` |
-| * Dados do painel de observabilidade do banco (somente admin). | `src/hooks/useObservabilidadeBanco.ts` |
-| … +844 linhas — lista completa em `context.json` | |
+| … +847 linhas — lista completa em `context.json` | |

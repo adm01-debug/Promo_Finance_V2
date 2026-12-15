@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
+  "commit": "c2c23a580feafb8b9a65358e9d48c01cd95aa71a",
   "branch": "main",
-  "data_commit": "2026-12-15T12:00:31Z",
+  "data_commit": "2026-12-15T13:29:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c2c23a5",
+    "data": "2026-12-15",
+    "assunto": "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)"
+   },
    {
     "sha": "4700ebe",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "5a90a68",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)"
-   },
-   {
-    "sha": "a03ea50",
-    "data": "2026-12-14",
-    "assunto": "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)"
    }
   ],
-  "arquivos_mudados_7d": 1106,
+  "arquivos_mudados_7d": 718,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 327
+    "commits": 328
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 52
+    "commits": 51
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5189,
   "arquivos_codigo": 3362,
-  "linhas_codigo": 577939,
+  "linhas_codigo": 577981,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1274,
-   "linhas": 207861
+   "linhas": 207886
   },
   "src/config": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/hooks": {
    "arquivos": 475,
-   "linhas": 68429
+   "linhas": 68436
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 76646
+   "linhas": 76656
   },
   "supabase/tests": {
    "arquivos": 2,

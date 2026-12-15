@@ -1251,3 +1251,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219140000 | [gate25_fecha_3_gaps_producao](migrations/20261219140000_gate25_fecha_3_gaps_producao.sql) | 4 |
 | 20261219140200 | [elisao_tarefas_checklist](migrations/20261219140200_elisao_tarefas_checklist.sql) | 2 |
 | 20261219150000 | [fk_notas_fiscais_ocr_conta_pagar](migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql) | 1 |
+| 20261219160000 | [auditoria_guardada_para_sempre](migrations/20261219160000_auditoria_guardada_para_sempre.sql) | 4 |
+| 20261220130000 | [folha_faturamento_acesso_e_arquivo](migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql) | 13 |
