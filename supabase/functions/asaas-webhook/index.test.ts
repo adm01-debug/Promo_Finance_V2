@@ -204,3 +204,61 @@ Deno.test('Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica eve
   assertEquals(banco.tabelas.asaas_transfers[0].status, 'FAILED');
   assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 0);
 });
+
+Deno.test(
+  'Asaas Webhook: COB-06 pagamento sem título local é registrado como órfão, não descartado',
+  async () => {
+    const { handler, banco } = cenarioAsaas();
+    const r = await invoke(handler, {
+      body: {
+        id: 'evt_orfao',
+        event: 'PAYMENT_RECEIVED',
+        payment: {
+          id: 'pay_sem_titulo',
+          status: 'RECEIVED',
+          customer: 'cus_9',
+          billingType: 'PIX',
+          value: 320.5,
+          netValue: 315.2,
+          dueDate: '2026-12-10',
+          paymentDate: '2026-12-09',
+          externalReference: 'pedido-9981',
+        },
+      },
+      headers: headersAsaas(),
+    });
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo, { success: true });
+
+    const orfao = banco.tabelas.asaas_payments.find((p) => p.asaas_id === 'pay_sem_titulo');
+    assertEquals(!!orfao, true);
+    assertEquals(orfao?.status, 'RECEIVED');
+    assertEquals(orfao?.tipo, 'pix');
+    assertEquals(orfao?.valor, 320.5);
+    assertEquals(orfao?.data_pagamento, '2026-12-09');
+
+    assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
+    const aviso = banco.chamadas.find(
+      (c) =>
+        String((c.args as { msg?: string } | undefined)?.msg ?? '').includes('órfão')
+    );
+    assertEquals(!!aviso, true);
+  }
+);
+
+Deno.test('Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão', async () => {
+  const { handler, banco } = cenarioAsaas();
+  const r = await invoke(handler, {
+    body: {
+      id: 'evt_venc',
+      event: 'PAYMENT_OVERDUE',
+      payment: { id: 'pay_desconhecido', status: 'OVERDUE' },
+    },
+    headers: headersAsaas(),
+  });
+  assertEquals(r.corpo, { success: true });
+  assertEquals(
+    banco.tabelas.asaas_payments.some((p) => p.asaas_id === 'pay_desconhecido'),
+    false
+  );
+});
