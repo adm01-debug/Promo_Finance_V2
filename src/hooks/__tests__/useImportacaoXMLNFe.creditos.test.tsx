@@ -14,8 +14,9 @@
  * falhar, e para o qual existia uma mensagem de "remova manualmente".
  *
  * A função ainda valida cada chave do payload contra `information_schema`:
- * chave que não é coluna levanta `colunas_inexistentes_em_notas_fiscais` em vez
- * de descartar o campo em silêncio. Por isso o payload só leva colunas reais.
+ * deriva de schema levanta `colunas_inexistentes_em_notas_fiscais` em vez de
+ * descartar o campo em silêncio. `natureza_operacao` e `created_by`, que o
+ * types.ts canônico não lista, são exatamente os casos em risco.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
@@ -153,11 +154,9 @@ describe('importarNFes — créditos CBS/IBS', () => {
     });
   });
 
-  it('manda só colunas reais em notas_fiscais, sem natureza_operacao nem created_by', async () => {
-    // A função confere as chaves contra `information_schema.columns` e levanta
-    // 42703 para qualquer chave desconhecida. Enquanto o payload levava
-    // `natureza_operacao` e `created_by` — que não são colunas da tabela — toda
-    // importação de XML abortava. Omitir aqui o que não existe é o contrato.
+  it('manda natureza_operacao e created_by para a função decidir, não os descarta', async () => {
+    // A função confere as chaves contra `information_schema.columns`. Omitir
+    // aqui o que o types.ts não lista esconderia a deriva em vez de expô-la.
     const { result } = await montaHook({});
 
     await act(async () => {
@@ -169,9 +168,9 @@ describe('importarNFes — créditos CBS/IBS', () => {
       // O parser tira o prefixo `NFe` do atributo `Id`: o que vai para o banco
       // são os 44 dígitos, que é o formato da coluna UNIQUE.
       chave_acesso: '35260312345678000199550010000000011000000017',
+      natureza_operacao: 'Compra',
+      created_by: 'user-1',
     });
-    expect(nota).not.toHaveProperty('natureza_operacao');
-    expect(nota).not.toHaveProperty('created_by');
   });
 
   it('usa a data local da emissão, não a conversão para UTC', async () => {
