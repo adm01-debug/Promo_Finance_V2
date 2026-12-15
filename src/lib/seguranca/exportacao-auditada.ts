@@ -70,11 +70,22 @@ async function carregarDadosAutorizacao(): Promise<DadosSessao> {
       .eq('user_id', userId),
   ]);
 
-  const papeis = (perfis.data ?? []) as Array<{ role: string | null }>;
+  if (perfis.error) logger.warn('[exportacao] falha ao ler user_roles', perfis.error);
+  if (vinculos.error) logger.warn('[exportacao] falha ao ler user_empresas', vinculos.error);
+
+  const papeis = (perfis.error ? [] : (perfis.data ?? [])) as Array<{ role: string | null }>;
   const admin = papeis.some((p) => p.role === 'admin' || p.role === 'master');
+  const ativos = vinculos.error
+    ? []
+    : ((vinculos.data ?? []) as Array<{
+        empresa_id: string;
+        role: string | null;
+        ativo: boolean;
+        is_default: boolean | null;
+      }>);
   const empresaId =
-    (vinculos.data ?? []).find((v) => v.ativo && v.is_default)?.empresa_id ??
-    (vinculos.data ?? []).find((v) => v.ativo)?.empresa_id ??
+    ativos.find((v) => v.ativo && v.is_default)?.empresa_id ??
+    ativos.find((v) => v.ativo)?.empresa_id ??
     null;
 
   return {
