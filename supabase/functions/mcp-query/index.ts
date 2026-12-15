@@ -49,10 +49,6 @@ export interface RuntimeDeps {
   fetchImpl?: typeof fetch;
   /** `MCP_ALLOW_WRITE` — sem `true` a função só lê. */
   allowWrite?: string | null;
-  /** `SUPABASE_URL`/`SUPABASE_PROJECT_REF` de onde a função está rodando. */
-  projetoRef?: string | null;
-  /** `MCP_PRODUCAO_REF` — ref do projeto de produção; com ela, só esse ref é tratado como produção. */
-  producaoRef?: string | null;
 }
 
 const postgres = (postgresModule as unknown as { default: PostgresFactory }).default;
@@ -192,28 +188,6 @@ function escritaPermitida(override?: string | null): boolean {
   return (runtimeValue(override, 'MCP_ALLOW_WRITE') ?? '').trim().toLowerCase() === 'true';
 }
 
-/** Ref do projeto Supabase a partir de SUPABASE_URL/SUPABASE_PROJECT_REF. */
-function refDoProjeto(override?: string | null): string | null {
-  const direto = runtimeValue(override, 'SUPABASE_PROJECT_REF');
-  if (direto) return direto;
-  const url = Deno.env.get('SUPABASE_URL') ?? '';
-  const casamento = /^https?:\/\/([a-z0-9-]+)\./i.exec(url);
-  return casamento?.[1] ?? null;
-}
-
-/**
- * Escrita liberada só quando `MCP_ALLOW_WRITE=true` E o projeto não é produção.
- * Em produção o gateway fica somente leitura (ver escritaBloqueadaPorAmbiente).
- */
-function modoEscritaAtivo(deps: RuntimeDeps): boolean {
-  if (!escritaPermitida(deps.allowWrite)) return false;
-  const producao = ehProducao(
-    runtimeValue(deps.projetoRef, 'SUPABASE_PROJECT_REF') ?? refDoProjeto(deps.projetoRef),
-    runtimeValue(deps.producaoRef, 'MCP_PRODUCAO_REF')
-  );
-  return escritaBloqueadaPorAmbiente(producao) === null;
-}
-
 /** Rotas administrativas que apagam, esvaziam ou criam acesso — nunca liberadas. */
 const ADMIN_ROTAS_PROIBIDAS: Array<{ method: string; pattern: RegExp; motivo: string }> = [
   {
@@ -250,28 +224,6 @@ const ADMIN_ROTAS_PROIBIDAS: Array<{ method: string; pattern: RegExp; motivo: st
 
 function medirBytes(texto: string): number {
   return new TextEncoder().encode(texto).byteLength;
-}
-
-/**
- * FIN-02: mesmo com MCP_ALLOW_WRITE=true, escrita em producao nao e liberada
- * por variavel de ambiente. O gateway que executa SQL livre, apaga registro e
- * gera link de login fica somente leitura ate o dono revisar o desenho; o modo
- * de escrita continua valendo em desenvolvimento (outro projeto/ref).
- */
-export function escritaBloqueadaPorAmbiente(producao: boolean): string | null {
-  if (!producao) return null;
-  return (
-    'mcp-query em modo somente leitura: producao nao aceita escrita ' +
-    '(MCP_ALLOW_WRITE_PRODUCAO exige revisao do desenho do gateway)'
-  );
-}
-
-/** Referencia de producao vem de MCP_PRODUCAO_REF; sem ela, qualquer projeto real conta como producao. */
-export function ehProducao(projetoRef: string | null | undefined, producaoRef?: string | null): boolean {
-  const ref = (projetoRef ?? '').trim().toLowerCase();
-  const prod = (producaoRef ?? '').trim().toLowerCase();
-  if (prod) return ref === prod;
-  return !/^(localhost|127\.0\.0\.1|host\.docker\.internal)$/.test(ref);
 }
 
 function validarCargaBase64(payload: string, maxBytes: number, label: string): string | null {
