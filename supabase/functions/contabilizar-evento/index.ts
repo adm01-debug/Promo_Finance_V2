@@ -85,20 +85,13 @@ export function handler(req: Request): Promise<Response> {
     }
 
     // Idempotência: já contabilizado?
-    const { data: existente, error: existenteErr } = await admin
+    const { data: existente } = await admin
       .from('eventos_contabilizacao_log')
       .select('id, lancamento_id')
       .eq('tipo_evento', body.tipo_evento)
       .eq('evento_id', body.evento_id)
       .eq('status', 'sucesso')
       .maybeSingle();
-
-    // Ignorar este erro transformava falha de leitura em "nunca contabilizado"
-    // e gerava lançamento duplicado no plano de contas.
-    if (existenteErr) {
-      console.error('[contabilizar-evento] falha ao consultar idempotência:', existenteErr.message);
-      return problem(req, 'INTERNAL', `Falha na checagem de idempotência: ${existenteErr.message}`);
-    }
 
     if (existente) {
       return new Response(
@@ -135,8 +128,8 @@ export function handler(req: Request): Promise<Response> {
     if (!regra) {
       // Simulação (dry_run) não grava no histórico: o painel lê os últimos eventos
       // e o contador "Sem regra" desta tabela.
-      if (!body.dry_run) {
-        const { error: semRegraErr } = await admin.from('eventos_contabilizacao_log').insert({
+      if (!body.dry_run)
+        await admin.from('eventos_contabilizacao_log').insert({
           evento: `${body.tipo_evento}.manual`,
           empresa_id: body.empresa_id,
           tipo_evento: body.tipo_evento,
@@ -144,10 +137,6 @@ export function handler(req: Request): Promise<Response> {
           status: 'sem_regra',
           detalhe: 'Nenhuma regra ativa encontrada',
         });
-        if (semRegraErr) {
-          console.error('[contabilizar-evento] falha ao registrar sem_regra:', semRegraErr.message);
-        }
-      }
       return new Response(JSON.stringify({ status: 'sem_regra' }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -236,7 +225,7 @@ export function handler(req: Request): Promise<Response> {
       return problem(req, 'INTERNAL', partErr.message);
     }
 
-    const { error: logErr } = await admin.from('eventos_contabilizacao_log').insert({
+    await admin.from('eventos_contabilizacao_log').insert({
       evento: `${body.tipo_evento}.manual`,
       empresa_id: body.empresa_id,
       tipo_evento: body.tipo_evento,
@@ -245,18 +234,6 @@ export function handler(req: Request): Promise<Response> {
       lancamento_id: lanc.id,
       status: 'sucesso',
     });
-
-    // Este registro é o marcador de idempotência: sem ele, reprocessar o mesmo
-    // evento cria um segundo lançamento. O lançamento é preservado (não é dado
-    // inválido), mas o chamador precisa saber que a marcação falhou.
-    if (logErr) {
-      console.error('[contabilizar-evento] falha ao registrar idempotência:', logErr.message);
-      return problem(
-        req,
-        'INTERNAL',
-        `Lançamento ${lanc.id} criado, mas o registro de idempotência falhou: ${logErr.message}`
-      );
-    }
 
     return new Response(
       JSON.stringify({
