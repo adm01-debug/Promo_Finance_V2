@@ -27,7 +27,7 @@ vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 
 const { queryClient } = await import('@/lib/queryClient');
 const { useLogAudit } = await import('@/hooks/useAuditLog');
-const { useExcluirOrganizacao } = await import('@/hooks/useOrganizacoes');
+const { useDesativarOrganizacao } = await import('@/hooks/useOrganizacoes');
 const { useResolverRejeicaoOverlay } = await import('@/hooks/useOverlayRejeicoesAuditoria');
 
 function wrapper({ children }: { children: ReactNode }) {
@@ -109,7 +109,7 @@ describe('E-054 — erro global de mutação', () => {
     from.mockReturnValue({
       delete: () => ({ eq: async () => ({ error: { message: 'violates foreign key' } }) }),
     });
-    const { result } = renderHook(() => useExcluirOrganizacao(), { wrapper });
+    const { result } = renderHook(() => useDesativarOrganizacao(), { wrapper });
     act(() => result.current.mutate('org-1', { onError: () => toast.error('Erro da tela') }));
     await waitFor(() => expect(result.current.isError).toBe(true));
     await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
