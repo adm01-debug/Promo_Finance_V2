@@ -9,6 +9,7 @@ import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
 
 const log = createLogger('sincronizar-anomalia-bitrix24');
 
@@ -150,15 +151,15 @@ Deno.serve(
       const drillUrl = `${supabaseUrl.replace(/\/+$/, '')}`.includes('supabase.co')
         ? `/admin/insights-ia/anomalia/${anomalia.id}`
         : `/admin/insights-ia/anomalia/${anomalia.id}`;
+      // FIN-18: task no Bitrix e registro operacional. Vai identificador,
+      // severidade e status; o texto do parecer fica no sistema.
       const description =
-        `[B]${tipoLabel}[/B]\n\n` +
+        `${tipoLabel}\n\n` +
         `Severidade: ${anomalia.severidade}\n` +
         `Status: ${anomalia.status}\n` +
         `Detectada em: ${new Date(anomalia.detectada_em).toLocaleString('pt-BR')}\n\n` +
-        `[B]Descrição:[/B] ${anomalia.descricao}\n\n` +
-        (anomalia.observacoes ? `[B]Parecer:[/B]\n${anomalia.observacoes}\n\n` : '') +
-        `[B]Evento:[/B] ${eventoLabel(body.evento)}\n` +
-        `[B]Drill-down:[/B] ${drillUrl}`;
+        `Evento: ${eventoLabel(body.evento)}\n` +
+        `Detalhes: ${drillUrl}`;
 
       const tags = ['lovable-anomalia', anomalia.tipo_anomalia, anomalia.severidade];
       const status = statusBitrix(body.evento);
@@ -209,7 +210,7 @@ Deno.serve(
       // Comentário no histórico (formato posicional: [taskId, fields])
       await bitrixCall(domain, bitrixToken, 'task.commentitem.add', [
         taskId,
-        { POST_MESSAGE: `${eventoLabel(body.evento)}\n\n${anomalia.observacoes ?? ''}`.trim() },
+        { POST_MESSAGE: eventoLabel(body.evento) },
       ]).catch(() => undefined);
 
       const taskUrl = `https://${domain}/company/personal/user/0/tasks/task/view/${taskId}/`;
