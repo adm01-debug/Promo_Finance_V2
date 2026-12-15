@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -13,7 +14,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useEvidenciasPacotes } from '@/hooks/useEvidenciasPack';
-import { useGerarEvidenciasStream } from '@/hooks/useGerarEvidenciasStream';
+import {
+  useGerarEvidenciasStream,
+  JUSTIFICATIVA_MIN,
+} from '@/hooks/useGerarEvidenciasStream';
 import { EvidenciaStatusDialog } from './EvidenciaStatusDialog';
 import { AuditFiltersBar, type FiltrosState } from './AuditFiltersBar';
 import { exportToCSV, exportToPDF, type ExportColumn } from '@/lib/export-utils';
@@ -51,6 +55,7 @@ export function EvidenciasTab() {
   const { data, isLoading, baixar } = useEvidenciasPacotes();
   const stream = useGerarEvidenciasStream();
   const [statusOpen, setStatusOpen] = useState(false);
+  const [justificativa, setJustificativa] = useState('');
 
   const exigeEmpresa = escopos.some(
     (e) => e === 'financeiro' || e === 'tributario' || e === 'conformidade'
@@ -61,12 +66,17 @@ export function EvidenciasTab() {
       toast.error('Selecione uma empresa para incluir trilhas financeira/tributária/conformidade.');
       return;
     }
+    if (justificativa.trim().length < JUSTIFICATIVA_MIN) {
+      toast.error(`Descreva a finalidade do pacote (mínimo ${JUSTIFICATIVA_MIN} caracteres).`);
+      return;
+    }
     setStatusOpen(true);
     stream.start({
       periodo_inicio: inicio,
       periodo_fim: fim,
       escopos,
       empresa_id: currentEmpresaId ?? undefined,
+      justificativa: justificativa.trim(),
     });
   };
 
@@ -173,10 +183,27 @@ export function EvidenciasTab() {
               ))}
             </div>
           </div>
+          <div>
+            <label htmlFor="justificativa-pacote" className="text-sm font-medium block mb-2">
+              Finalidade do pacote
+            </label>
+            <Textarea
+              id="justificativa-pacote"
+              value={justificativa}
+              onChange={(e) => setJustificativa(e.target.value)}
+              maxLength={500}
+              rows={2}
+              placeholder="Ex.: atender fiscalização do município, processo 123/2026"
+            />
+            <p className="text-xs text-muted-foreground mt-1">
+              Fica registrada na trilha de auditoria junto com o pacote.
+            </p>
+          </div>
           <div className="bg-muted/30 p-3 rounded text-xs text-muted-foreground">
             O pacote ZIP contém um CSV por escopo, um <code>manifest.json</code> com hashes SHA-256
-            para validação de integridade e um <code>README.txt</code> com instruções. URL assinada
-            válida por 7 dias.
+            para validação de integridade e um <code>README.txt</code> com instruções. O link assinado
+            expira em 10 minutos — baixe o pacote imediatamente; depois disso, gere o download de novo
+            pelo histórico.
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -186,6 +213,7 @@ export function EvidenciasTab() {
                 escopos.length === 0 ||
                 !inicio ||
                 !fim ||
+                justificativa.trim().length < JUSTIFICATIVA_MIN ||
                 (exigeEmpresa && !currentEmpresaId)
               }
             >
