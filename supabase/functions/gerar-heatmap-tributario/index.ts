@@ -1,12 +1,62 @@
-// Edge: gerar-heatmap-tributario — versão determinística (stub)
-// Substitui a versão com Lovable AI Gateway.
-// Gera heatmap 12m × 8 tributos com intensidade normalizada e variação MoM.
+// Edge: gerar-heatmap-tributario — mapa de calor da carga tributária real.
+// Fonte: `apuracoes_tributarias` (tributo gerado por competência). Nenhuma
+// alíquota é aplicada aqui: os valores vêm do que foi apurado, mês a mês.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { z } from '../_shared/zod.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+
+interface CelulaHeatmap {
+  mes: number;
+  tributo: string;
+  valor: number;
+  intensidade: number;
+  variacao_mom: number | null;
+}
+
+/**
+ * Espécies que existem em `apuracoes_tributarias`. IRPJ/CSLL saiu do mapa: não
+ * há coluna apurada para ele em nenhuma tabela, então a célula só poderia ser
+ * inventada (era `receita * 3,4%`).
+ *
+ * PIS/COFINS usam as colunas `*_residual`: na transição da reforma a apuração
+ * guarda o resíduo dessas duas, não um débito próprio.
+ */
+const TRIBUTOS = ['cbs', 'ibs', 'imposto_seletivo', 'pis', 'cofins', 'icms', 'iss'] as const;
+type Tributo = (typeof TRIBUTOS)[number];
+const COLUNA_POR_TRIBUTO: Record<Tributo, string> = {
+  cbs: 'cbs_debitos',
+  ibs: 'ibs_debitos',
+  imposto_seletivo: 'is_debitos',
+  pis: 'pis_residual',
+  cofins: 'cofins_residual',
+  icms: 'icms_debitos',
+  iss: 'iss_debitos',
+};
+const SELECT_APURACAO = ['mes', ...Object.values(COLUNA_POR_TRIBUTO)].join(', ');
+
+function respostaVazia(
+  ano: number,
+  empresaId: string,
+  motivo: 'sem_faturamento_no_ano' | 'sem_apuracao_no_ano',
+  detalhe: string
+) {
+  return {
+    success: true as const,
+    ano,
+    empresa_id: empresaId,
+    celulas: [] as CelulaHeatmap[],
+    meses_com_lancamento: [] as number[],
+    total_por_mes: Array.from({ length: 12 }, () => 0),
+    total_ano: 0,
+    max_valor: 0,
+    insights: { mes_pico: null as number | null, mes_vale: null as number | null },
+    motivo,
+    detalhe,
+  };
+}
 
 /**
  * Contrato COMPLETO (com zeros) para ano sem nenhum lancamento de faturamento.
@@ -19,20 +69,25 @@ import { problem } from '../_shared/http-errors.ts';
  * `mes_vale` vao nulos de proposito: nao existe pico num ano sem lancamento.
  */
 export function respostaSemFaturamento(ano: number, empresaId: string) {
-  return {
-    success: true as const,
+  return respostaVazia(
     ano,
-    empresa_id: empresaId,
-    celulas: [] as CelulaHeatmap[],
-    meses_com_lancamento: [] as number[],
-    total_por_mes: Array.from({ length: 12 }, () => 0),
-    total_ano: 0,
-    max_valor: 0,
-    insights: { mes_pico: null as number | null, mes_vale: null as number | null },
-    motivo: 'sem_faturamento_no_ano' as const,
-    detalhe:
-      'Nao ha faturamento lancado para o ano informado. Lance o faturamento mensal para o mapa de calor ser calculado.',
-  };
+    empresaId,
+    'sem_faturamento_no_ano',
+    'Nao ha faturamento lancado para o ano informado. Lance o faturamento mensal para o mapa de calor ser calculado.'
+  );
+}
+
+/**
+ * Há faturamento no ano, mas a apuração por tributo não foi calculada: sem ela
+ * as células seriam receita × alíquota fixa, ou seja, número inventado.
+ */
+export function respostaSemApuracao(ano: number, empresaId: string) {
+  return respostaVazia(
+    ano,
+    empresaId,
+    'sem_apuracao_no_ano',
+    'Ha faturamento no ano, mas nenhuma apuracao tributaria por tributo foi calculada. Rode a apuracao mensal para o mapa de calor ser preenchido.'
+  );
 }
 
 const ReqBodySchema = z.object({
@@ -44,34 +99,7 @@ const ReqBodySchema = z.object({
     .max(2100)
     .default(() => new Date().getFullYear()),
 });
-interface CelulaHeatmap {
-  mes: number;
-  tributo: string;
-  valor: number;
-  intensidade: number;
-  variacao_mom: number | null;
-}
 
-const TRIBUTOS = [
-  'cbs',
-  'ibs',
-  'imposto_seletivo',
-  'pis',
-  'cofins',
-  'icms',
-  'iss',
-  'irpj_csll',
-] as const;
-const ALIQUOTAS: Record<string, number> = {
-  cbs: 0.012,
-  ibs: 0.017,
-  imposto_seletivo: 0.004,
-  pis: 0.0165,
-  cofins: 0.076,
-  icms: 0.04,
-  iss: 0.025,
-  irpj_csll: 0.034,
-};
 
 Deno.serve(
   withEdgeObservability('gerar-heatmap-tributario', async (req) => {
@@ -92,8 +120,9 @@ Deno.serve(
       const supabaseUrl = Deno.env.get('SUPABASE_URL');
       const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
-      // Buscar faturamento mensal real do ano (se houver)
-      let receitaPorMes: Record<number, number> = {};
+      // Tributo apurado por mês (`mes` -> espécie -> valor). Vazio quando não há
+      // apuração ou quando a função roda sem service key.
+      const valoresPorMes = new Map<number, Record<string, number>>();
       if (supabaseUrl && serviceKey) {
         const supa = createClient(supabaseUrl, serviceKey);
 
@@ -114,49 +143,72 @@ Deno.serve(
           if (!vinculo) return jsonComCors({ error: 'Sem permissão para esta empresa' }, 403, req);
         }
 
-        const { data: fat } = await supa
+        // Faturamento real do ano: só serve para explicar a ausência de apuração
+        // (mensagem diferente de "não há faturamento").
+        const { data: fat, error: erroFat } = await supa
           .from('faturamento_mensal')
-          .select('mes, receita_bruta')
+          .select('mes')
           .eq('empresa_id', empresaId)
           .eq('ano', ano);
+        if (erroFat) {
+          console.error('gerar-heatmap-tributario: falha ao ler faturamento_mensal', erroFat);
+          return jsonComCors(
+            { error: 'Erro ao consultar o faturamento do ano' },
+            500,
+            req
+          );
+        }
 
-        if (fat && fat.length > 0) {
-          for (const r of fat) receitaPorMes[r.mes] = Number(r.receita_bruta || 0);
+        // Apuração por tributo — a única fonte real de valor por espécie. Aqui
+        // não existe alíquota: o que entrou na apuração é o que aparece.
+        const { data: apuracoes, error: erroApuracao } = await supa
+          .from('apuracoes_tributarias')
+          .select(SELECT_APURACAO)
+          .eq('empresa_id', empresaId)
+          .eq('ano', ano);
+        if (erroApuracao) {
+          console.error('gerar-heatmap-tributario: falha ao ler apuracoes_tributarias', erroApuracao);
+          return jsonComCors(
+            { error: 'Erro ao consultar a apuracao tributaria do ano' },
+            500,
+            req
+          );
+        }
+
+        for (const row of apuracoes ?? []) {
+          const mes = Number(row.mes);
+          if (!(mes >= 1 && mes <= 12)) continue;
+          const porTributo: Record<string, number> = {};
+          for (const t of TRIBUTOS) porTributo[t] = Number(row[COLUNA_POR_TRIBUTO[t]] ?? 0);
+          valoresPorMes.set(mes, porTributo);
+        }
+
+        if (valoresPorMes.size === 0) {
+          const temFaturamento = (fat ?? []).length > 0;
+          return jsonComCors(
+            temFaturamento
+              ? respostaSemApuracao(ano, empresaId)
+              : respostaSemFaturamento(ano, empresaId),
+            200,
+            req
+          );
         }
       }
 
-      // Mes sem faturamento lancado fica vazio, e nao preenchido com receita
-      // ficticia. Antes, cada mes sem dado recebia 285000 fixos multiplicados
-      // por uma curva de sazonalidade escrita no codigo, e o mapa de calor saia
-      // inteiro preenchido -- indistinguivel de um ano de dados reais.
-      // O painel ja trata a ausencia (HeatmapTributarioAnual.tsx:102).
-      const mesesComLancamento = Object.keys(receitaPorMes)
-        .map(Number)
-        .filter((m) => m >= 1 && m <= 12)
-        .sort((a, b) => a - b);
-
-      if (mesesComLancamento.length === 0) {
-        return jsonComCors(respostaSemFaturamento(ano, empresaId), 200, req);
-      }
+      // Mês sem apuração não é tributo zero: ele é desconhecido. Preencher com
+      // zero fazia a ausência virar vale do ano e variação de -100% no mês
+      // seguinte. O painel lê `meses_com_lancamento` para desenhar a célula
+      // tracejada de "sem dado".
+      const mesesComLancamento = [...valoresPorMes.keys()].sort((a, b) => a - b);
 
       // Gerar células
       const celulas: CelulaHeatmap[] = [];
       let maxValor = 0;
-      const totaisPorTributo: Record<string, number> = {};
-      for (const t of TRIBUTOS) totaisPorTributo[t] = 0;
 
-      const variacoesMesAnterior: Record<string, number | null> = {};
-      for (const t of TRIBUTOS) variacoesMesAnterior[t] = null;
-
-      // So gera celula para mes COM lancamento. Preencher mes ausente com receita
-      // zero fazia a ausencia virar vale do ano e variacao de -100% em relacao ao
-      // mes anterior -- ausencia de dado lida como queda real de tributo. Sem
-      // celula, o mes nao entra em pico/vale e a variacao do mes seguinte fica
-      // nula, porque nao existe celula anterior para comparar.
       for (const mes of mesesComLancamento) {
-        const receita = receitaPorMes[mes] ?? 0;
+        const porTributo = valoresPorMes.get(mes)!;
         for (const t of TRIBUTOS) {
-          const valor = receita * ALIQUOTAS[t];
+          const valor = porTributo[t] ?? 0;
           if (valor > maxValor) maxValor = valor;
           celulas.push({
             mes,
