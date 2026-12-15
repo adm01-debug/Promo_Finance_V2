@@ -5,6 +5,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
+<<<<<<< HEAD
 import {
   calcularDivergenciasConciliacao,
   type ApuracaoParaConciliacao,
@@ -12,6 +13,9 @@ import {
   type DiferencaConciliacao,
   type OperacaoParaConciliacao,
 } from '@/lib/conciliacao-tributaria';
+=======
+import { conciliarTributosDaNota } from '@/lib/reforma-tributaria/conciliacao-nota';
+>>>>>>> 16e3675d3 (fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo)
 
 export type { DiferencaConciliacao };
 
@@ -115,9 +119,52 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       // Obter alíquotas do ano
       const aliquotas = ALIQUOTAS_TRANSICAO.find((a) => a.ano === ano) || ALIQUOTAS_TRANSICAO[0];
 
+<<<<<<< HEAD
       // FIS-25: `notas_fiscais` não guarda CBS/IBS (só `valor_icms`, de outro
       // regime). A fonte real do tributo destacado é `operacoes_tributaveis`,
       // então a conta vive em `@/lib/conciliacao-tributaria`.
+=======
+      // Filtrar NFs do período
+      const nfsDoPerido =
+        notasFiscais?.filter((nf) => {
+          const dataNf = new Date(nf.data_emissao ?? '');
+          return dataNf.getFullYear() === ano && dataNf.getMonth() + 1 === mes;
+        }) || [];
+
+      // Calcular totais esperados das NF-e
+      let totalCBSEsperado = 0;
+
+      nfsDoPerido.forEach((nf) => {
+        const baseCalculo = nf.valor_total || 0;
+        const cbsCalculado = baseCalculo * (aliquotas.cbs / 100);
+
+        totalCBSEsperado += cbsCalculado;
+
+        // Compara o IBS/CBS que a nota destacou (v_cbs + v_ibs) com o esperado
+        // para o ano — comparar valor_icms com CBS+IBS acusava divergencia em
+        // toda nota e escondia os erros reais.
+        const divergencia = conciliarTributosDaNota(nf, aliquotas);
+        if (divergencia) {
+          novasDivergencias.push({
+            id: `nfe-tributos-${nf.id}`,
+            tipo: 'nfe',
+            documento: nf.numero ?? '',
+            competencia: competenciaStr,
+            descricao: `Tributos divergentes na NF-e ${nf.numero}`,
+            valorEsperado: divergencia.esperado,
+            valorEncontrado: divergencia.encontrado,
+            diferenca: divergencia.diferenca,
+            percentualDiferenca:
+              divergencia.esperado > 0 ? (divergencia.diferenca / divergencia.esperado) * 100 : 0,
+            status: 'divergente',
+            gravidade: divergencia.gravidade,
+            dataIdentificacao: new Date(),
+          });
+        }
+      });
+
+      // Verificar apuração do período
+>>>>>>> 16e3675d3 (fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo)
       const apuracaoPeriodo = apuracoes?.find((a) => a.competencia === competenciaStr);
       const novasDivergencias = calcularDivergenciasConciliacao({
         competencia: competenciaStr,
