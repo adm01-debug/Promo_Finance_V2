@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
 import { formatCurrency, formatDate, todayISOLocal } from './formatters';
 import { abrirAbaVazia } from '@/lib/open-external';
+import { prepararExportacao } from '@/lib/seguranca/exportacao-auditada';
 
 export interface ExportColumn<T> {
   key: keyof T | string;
@@ -38,11 +39,24 @@ function celulaCsv(value: string, numerico = false): string {
 }
 
 // Exportar para CSV (Excel compatível)
-export function exportToCSV<T extends object>(
+// FIN-06: exige `relatorios.export` e registra quem exportou quantas linhas.
+export async function exportToCSV<T extends object>(
   data: T[],
   columns: ExportColumn<T>[],
-  filename: string
-): void {
+  filename: string,
+  recurso = filename
+): Promise<void> {
+  if (
+    !(await prepararExportacao({
+      recurso,
+      formato: 'csv',
+      linhas: data.length,
+      arquivo: filename,
+    }))
+  ) {
+    return;
+  }
+
   // BOM para UTF-8 (Excel reconhecer acentos)
   const BOM = '\uFEFF';
 
@@ -85,11 +99,22 @@ export function exportToCSV<T extends object>(
 }
 
 // Exportar para JSON (uso em auditoria/investigação — preserva estrutura completa)
-export function exportToJSON<T extends object>(
+export async function exportToJSON<T extends object>(
   data: T[],
   filename: string,
-  metadata?: Record<string, unknown>
-): void {
+  metadata?: Record<string, unknown>,
+  recurso = filename
+): Promise<void> {
+  if (
+    !(await prepararExportacao({
+      recurso,
+      formato: 'json',
+      linhas: data.length,
+      arquivo: filename,
+    }))
+  ) {
+    return;
+  }
   const payload = {
     exported_at: new Date().toISOString(),
     total_records: data.length,
@@ -106,7 +131,8 @@ export function exportToJSON<T extends object>(
 }
 
 // Exportar para PDF (usando print do browser)
-export function exportToPDF<T extends object>(
+// FIN-06: exige `relatorios.export` e registra quem exportou quantas linhas.
+export async function exportToPDF<T extends object>(
   data: T[],
   columns: ExportColumn<T>[],
   title: string,
@@ -122,8 +148,20 @@ export function exportToPDF<T extends object>(
       totalRecebidoMes?: number;
       taxaInadimplencia?: number;
     };
+    recurso?: string;
   }
-): void {
+): Promise<void> {
+  const recurso = options?.recurso ?? title;
+  if (
+    !(await prepararExportacao({
+      recurso,
+      formato: 'pdf',
+      linhas: data.length,
+      arquivo: title,
+    }))
+  ) {
+    return;
+  }
   // Criar HTML para impressão
   // abrirAbaVazia já corta o opener ('noopener' faria window.open devolver null).
   const printWindow = abrirAbaVazia();
