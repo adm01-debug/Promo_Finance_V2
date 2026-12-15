@@ -209,9 +209,9 @@ const opcionais = new Set([
   // _shared/zapp-notify.ts: sem URL, segredo ou destino o recado fica 'desligado'
   // e o canal simplesmente não envia -- a operação financeira que o disparou
   // segue normalmente.
-  'ZAPP_NOTIFY_URL',
-  'ZAPP_NOTIFY_SECRET',
-  'ZAPP_NOTIFY_TO',
+  'ZAPP_MENSAGENS_URL',
+  'ZAPP_MENSAGENS_SECRET',
+  'ZAPP_MENSAGENS_TO',
   // _shared/zapp-link cai no endereco de producao do Zapp quando ausente
   'ZAPP_URL',
 ]);
