@@ -144,16 +144,16 @@ async function temPapelDeCadastro(
   const vinculosAtivos = papeisDosVinculos.filter((v) => v.ativo);
   if (vinculosAtivos.length === 0) return false;
 
-  // Papel por empresa (mesma fonte do App: `user_empresas.papel`).
+  // Papel por empresa (mesma fonte do App: `user_empresas.role`).
   const idsAtivos = vinculosAtivos.map((v) => v.empresa_id);
   const { data: empresas, error: erroEmpresas } = await client
     .from('user_empresas')
-    .select('empresa_id, papel')
+    .select('empresa_id, role')
     .eq('ativo', true);
   const papeis = new Set<string>();
   if (!erroEmpresas) {
-    for (const linha of (empresas ?? []) as Array<{ empresa_id: string; papel: string | null }>) {
-      if (idsAtivos.includes(linha.empresa_id) && linha.papel) papeis.add(linha.papel);
+    for (const linha of (empresas ?? []) as Array<{ empresa_id: string; role: string | null }>) {
+      if (idsAtivos.includes(linha.empresa_id) && linha.role) papeis.add(linha.role);
     }
   }
 
