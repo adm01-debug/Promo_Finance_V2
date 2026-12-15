@@ -172,6 +172,8 @@ export function useOperacoesTributaveis(empresaId?: string) {
   // Criar operação com cálculo automático
   const criarOperacao = useMutation({
     mutationFn: async (input: CreateOperacaoInput) => {
+      // `taxas_residuais` é insumo do cálculo, não coluna da tabela.
+      const { taxas_residuais, ...registro } = input;
       const ano = parseDateOnly(input.data_operacao).getFullYear();
       const reducao = obterReducaoRegime(input.regime_especial);
 
@@ -184,7 +186,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
         isento,
         isAliquotaPercentual: obterAliquotaIS(input.is_categoria, input.is_aliquota_customizada),
         reducaoRegime: reducao,
-        taxasResiduais: input.taxas_residuais,
+        taxasResiduais: taxas_residuais,
         gerarCredito: ['compra', 'servico_tomado'].includes(input.tipo_operacao),
         splitPayment: ['venda', 'servico_prestado'].includes(input.tipo_operacao) && ano >= 2026,
       });
@@ -194,7 +196,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
       const { data, error } = await supabase
         .from('operacoes_tributaveis')
         .insert({
-          ...input,
+          ...registro,
           valor_desconto: input.valor_desconto || 0,
           valor_frete: input.valor_frete || 0,
           base_calculo: baseCalculo,
