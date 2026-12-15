@@ -41,7 +41,7 @@ Deno.test('fora de producao MCP_ALLOW_WRITE=true libera a escrita (checklist do 
     projetoRef: 'ref-de-desenvolvimento',
     producaoRef: 'bwwbeynolnnzppeuhgkcd',
   });
-  const r = await h(postar(SQL_ESCRITA));
+  const r = await h(postar(SQL_ADMIN_ESCRITA));
   assertEquals(r.status === 403, false);
 });
 
@@ -49,6 +49,17 @@ Deno.test('leitura continua funcionando sem MCP_ALLOW_WRITE', async () => {
   const h = createHandler({ ...BASE, allowWrite: 'false', projetoRef: 'qualquer' });
   const r = await h(postar(SQL_LEITURA));
   assertEquals(r.status === 403, false);
+});
+
+Deno.test('em producao a transacao tambem e recusada', async () => {
+  const h = createHandler({
+    ...BASE,
+    allowWrite: 'true',
+    projetoRef: 'bwwbeynolnnzppeuhgkcd',
+    producaoRef: 'bwwbeynolnnzppeuhgkcd',
+  });
+  const r = await h(postar({ stmts_b64: btoa(JSON.stringify([SQL_ESCRITA.sql])) }));
+  assertEquals(r.status, 403);
 });
 
 Deno.test('escritaBloqueadaPorAmbiente so bloqueia producao', () => {

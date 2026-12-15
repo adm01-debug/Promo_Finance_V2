@@ -43,6 +43,8 @@ Deno.test('handler retorna 401 quando o segredo não é enviado', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     allowWrite: 'true',
+    projetoRef: 'projeto-de-teste',
+    producaoRef: 'bwwbeynolnnzppeuhgkcd',
     dbUrl: 'postgres://mock',
   });
   const response = await handler(makeRequest({ sql: 'SELECT 1' }, null));
