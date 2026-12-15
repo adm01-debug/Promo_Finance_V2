@@ -452,32 +452,15 @@ Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker',
     },
   });
 
-  const respostaEsvaziarBucket = await handler(
-    makeRequest({
-      admin: { path: 'storage/v1/bucket/arquivos/empty', method: 'POST' },
-    })
-  );
-  const respostaDeletePrefixos = await handler(
-    makeRequest({
-      admin: {
-        path: 'storage/v1/object/arquivos',
-        method: 'DELETE',
-        body: { prefixes: ['empresa-1/', 'empresa-2/tmp/'] },
-      },
-    })
+  const listarBucket = await handler(
+    makeRequest({ admin: { path: 'storage/v1/object/list/arquivos', method: 'POST', body: {} } })
   );
 
-  assertEquals(respostaEsvaziarBucket.status, 200);
-  assertEquals(respostaDeletePrefixos.status, 200);
+  assertEquals(listarBucket.status, 200);
   assertEquals(chamadas[0], {
-    url: 'https://supabase.local/storage/v1/bucket/arquivos/empty',
+    url: 'https://supabase.local/storage/v1/object/list/arquivos',
     method: 'POST',
-    body: undefined,
-  });
-  assertEquals(chamadas[1], {
-    url: 'https://supabase.local/storage/v1/object/arquivos',
-    method: 'DELETE',
-    body: '{"prefixes":["empresa-1/","empresa-2/tmp/"]}',
+    body: '{}',
   });
 });
 
@@ -520,7 +503,6 @@ Deno.test('handler em modo somente leitura recusa POST no proxy admin (FIN-02)',
   const chamadas: string[] = [];
   const handler = createHandler({
     secret: 'segredo-correto',
-    allowWrite: 'true',
     serviceKey: 'srv',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async (input) => {
@@ -570,7 +552,7 @@ Deno.test('handler em modo somente leitura recusa transação e DML (FIN-02)', a
   assertEquals(consultas, 1);
 });
 
-Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<bucket>', async () => {
+Deno.test('handler bloqueia remoção em storage mesmo com escrita liberada (FIN-02)', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     allowWrite: 'true',
@@ -594,8 +576,8 @@ Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<buck
     })
   );
 
-  assertEquals(semPrefixes.status, 400);
-  assertEquals(prefixosInvalidos.status, 400);
+  assertEquals(semPrefixes.status, 403);
+  assertEquals(prefixosInvalidos.status, 403);
 });
 
 Deno.test('handler aborta proxy admin em timeout', async () => {
