@@ -235,6 +235,13 @@
       "arquivos": {
         "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
       }
+    },
+    "edge/eventos-despachante": {
+      "destino": "supabase/functions/eventos-despachante",
+      "hash": "8a8f29239e7793f5e8d357830d6cd03155f69fec9d4553e8942bb8c4d30d99f6",
+      "arquivos": {
+        "index.ts": "d9bfb8731a141e9a1aded417c4ff0c321e9ad5a3ab32eea23a38adf03a51a0e2"
+      }
     }
   }
 }
