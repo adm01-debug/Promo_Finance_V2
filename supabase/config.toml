@@ -468,6 +468,14 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# Módulo de tarefas (kit promo-tarefas): a autenticação é a assinatura HMAC do
+# corpo (PROMO_TAREFAS_WEBHOOK_SECRETS), então o JWT da plataforma fica fora.
+[functions.tarefas-api]
+verify_jwt = false
+
+[functions.tarefas-inbox]
+verify_jwt = false
+
 [functions.webauthn-registro]
 verify_jwt = true
 
