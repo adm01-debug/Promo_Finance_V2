@@ -5,13 +5,37 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/comp
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
+import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
+import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
+import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
+import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
+import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf, maskPhone } from '@/lib/masks';
 
 interface Props {
   form: UseFormReturn<FieldValues>;
 }
 
-export function ClienteFormFields({ form }: Props) {
+/** Campos do cliente que a consulta de CNPJ pode preencher. */
+const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado', 'ramo_atividade'];
+
+interface SeloCnpjProps {
+  cnpj: string;
+  consulta: CnpjaLookupResult | null;
+  onResultado: (resultado: CnpjaLookupResult) => void;
+  campos: readonly string[];
+}
+
+/**
+ * Selo de situação cadastral + busca de CNPJ.
+ * A situação aparece já na abertura (vinda do cache) e passa a refletir a
+ * consulta manual assim que ela responde.
+ */
+function SeloCnpj({ cnpj, consulta, onResultado, campos }: SeloCnpjProps) {ClienteFormFields({ form }: Props) {
   return (
     <>
       {/* Razão Social e Nome Fantasia */}
