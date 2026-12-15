@@ -57,7 +57,7 @@ export function WhatsAppProativoPanel() {
   const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [editText, setEditText] = useState('');
   // Índices já abertos no WhatsApp nesta sessão. Nada é enviado pelo sistema:
-  // o edge só devolve o link wa.me e grava `status: 'gerado'`.
+  // o edge devolve o link do Zapp (canal da empresa) e grava `status: 'gerado'`.
   const [sentIds, setSentIds] = useState<Set<number>>(new Set());
 
   const analisarAlertas = async () => {

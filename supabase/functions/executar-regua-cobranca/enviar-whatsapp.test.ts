@@ -35,9 +35,12 @@ const contaWhatsapp = {
 const regra = { nome: 'Regua', descricao: null };
 const origem = { empresaId: '11111111-1111-1111-1111-111111111111', etapa: 'D3' };
 
-Deno.test('E-103: resposta só com link wa.me não conta como envio', async () => {
+Deno.test('E-103: resposta só com link do Zapp não conta como envio', async () => {
   const { supabase } = fakeSupabase({
-    data: { success: true, whatsapp_link: 'https://wa.me/5511999990000?text=oi' },
+    data: {
+      success: true,
+      whatsapp_link: 'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999990000&texto=oi',
+    },
     error: null,
   });
   const erro = await enviarCobranca(

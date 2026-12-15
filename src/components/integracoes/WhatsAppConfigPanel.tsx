@@ -11,10 +11,11 @@ import { openExternal } from '@/lib/open-external';
 
 /**
  * Sem Cloud API da Meta no projeto: `whatsapp-ia-proativo` (action `test` e
- * `enviar-mensagem`) devolve um link `wa.me` montado no servidor e quem envia é
- * o usuario, pelo proprio WhatsApp. Antes desta correcao o painel mostrava
- * "Integracao configurada e funcionando" so porque a edge respondeu 200 — nada
- * era enviado e os campos de credencial eram digitados e descartados.
+ * `enviar-mensagem`) devolve o link do Zapp Web V2 (canal de atendimento da
+ * empresa) e quem envia é o usuario, pelo Zapp. Antes desta correcao o painel
+ * mostrava "Integracao configurada e funcionando" so porque a edge respondeu
+ * 200 — nada era enviado e os campos de credencial eram digitados e
+ * descartados.
  */
 const MENSAGEM_TESTE = 'Teste de integracao WhatsApp - Promo Finance';
 
@@ -38,10 +39,10 @@ export function WhatsAppConfigPanel() {
       const link = typeof data?.whatsapp_link === 'string' ? data.whatsapp_link : null;
       if (!link) throw new Error('A funcao nao devolveu o link de envio.');
       if (!openExternal(link)) {
-        throw new Error('O navegador bloqueou a abertura do WhatsApp.');
+        throw new Error('O navegador bloqueou a abertura do Zapp Web.');
       }
       setUltimoTeste({ telefone, link });
-      toast.success('Conversa aberta no WhatsApp - conclua o envio no aplicativo.');
+      toast.success('Conversa aberta no Zapp Web - conclua o envio por la.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Falha ao gerar o link de teste.');
     } finally {
@@ -62,10 +63,11 @@ export function WhatsAppConfigPanel() {
         <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
           <Info className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="text-sm font-medium">Envio por link (wa.me), sem Cloud API da Meta</p>
+            <p className="text-sm font-medium">Envio pelo Zapp Web V2, sem Cloud API da Meta</p>
             <p className="text-sm text-muted-foreground">
-              O sistema monta a mensagem com os dados da cobranca e abre a conversa no WhatsApp
-              Web/App. O disparo final e feito por voce, na propria conversa.
+              O sistema monta a mensagem com os dados da cobranca e abre a conversa no Zapp Web V2,
+              o canal oficial da empresa. O disparo final e feito por voce, na propria conversa, e
+              fica registrado no atendimento.
             </p>
           </div>
         </div>
@@ -97,7 +99,7 @@ export function WhatsAppConfigPanel() {
               id="whatsapp-phone-id"
               value=""
               disabled
-              title="Disponivel apenas quando a Cloud API da Meta for habilitada; hoje o envio usa link wa.me."
+              title="Disponivel apenas quando a Cloud API da Meta for habilitada; hoje o envio usa o link do Zapp Web V2."
               placeholder="Reservado para a Cloud API"
             />
           </div>
