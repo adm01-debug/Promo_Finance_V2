@@ -24,6 +24,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/useAuth';
 import { TableShimmerSkeleton } from '@/components/ui/loading-skeleton';
 import type { DateRange } from 'react-day-picker';
 import { AuditSecurityAlerts } from '@/components/audit/AuditSecurityAlerts';
@@ -111,6 +112,11 @@ export function AuditLogsFiltros({
   refetch,
   isLoading,
 }: AuditLogsFiltrosProps) {
+  // FIN-07: baixar a trilha inteira (até 50.000 linhas com e-mail, IP e
+  // valores antes/depois) tira o rastro de qualquer fiscalização. É
+  // ferramenta de auditoria, não de operação — só o admin global vê.
+  const { isAdminGlobal } = useAuth();
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -321,15 +327,18 @@ export function AuditLogsFiltros({
               <Download className="h-4 w-4 mr-2" />
               JSON
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportJSONFull}
-              disabled={isExportingFull}
-            >
-              <Download className="h-4 w-4 mr-2" />
-              {isExportingFull ? 'Exportando…' : 'JSON completo'}
-            </Button>
+            {isAdminGlobal && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleExportJSONFull}
+                disabled={isExportingFull}
+                title="Baixa a trilha inteira para o período e filtros atuais (até 50.000 registros)"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                {isExportingFull ? 'Exportando…' : 'JSON completo'}
+              </Button>
+            )}
             <Button variant="outline" size="sm" onClick={handleExportPDF}>
               <Download className="h-4 w-4 mr-2" />
               PDF
