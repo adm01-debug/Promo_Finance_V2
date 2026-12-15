@@ -34,6 +34,49 @@ interface WorkflowConfig {
   timeout_ms: number;
 }
 
+/**
+ * FIN-17 — sem allowlist o cadastro de webhook vira canal de saída: quem edita
+ * `n8n_workflow_configs` escolhe o destino do payload. `N8N_ALLOWED_HOSTS`
+ * (separada por vírgula) fixa os domínios aceitos; sem ela, nenhum destino
+ * passa (falha fechada) — a integração nunca fica aberta por omissão.
+ */
+export function hostPermitido(url: string, allowlist: string | undefined): boolean {
+  const hosts = (allowlist ?? '')
+    .split(',')
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  if (hosts.length === 0) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  if (parsed.port && parsed.port !== '443') return false;
+  if (parsed.username || parsed.password) return false;
+  const host = parsed.hostname.toLowerCase();
+  return hosts.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+/**
+ * O fetch segue redirecionamento por padrao: um host da allowlist podia
+ * devolver 302 para fora dela e a allowlist seria contornada. 'error' corta
+ * na primeira resposta 3xx, antes de qualquer envio para outro destino.
+ */
+export const OPCOES_REDIRECT: RequestRedirect = 'error';
+
+const CABECALHOS_PERMITIDOS = new Set(['content-type', 'accept', 'user-agent', 'x-webhook-token']);
+
+/** Cabecalhos livres permitidos na config descartam credenciais de outro servico. */
+export function filtrarCabecalhos(headers: Record<string, string> | null | undefined) {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(headers ?? {})) {
+    if (CABECALHOS_PERMITIDOS.has(k.toLowerCase()) && typeof v === 'string') out[k] = v;
+  }
+  return out;
+}
+
 function matchesFilters(
   filters: Record<string, unknown>,
   payload: Record<string, unknown>
@@ -71,6 +114,7 @@ async function dispatchWithRetry(
         headers: { 'Content-Type': 'application/json', ...(cfg.headers ?? {}) },
         body: JSON.stringify(body),
         signal: ctrl.signal,
+        redirect: OPCOES_REDIRECT,
       });
       clearTimeout(timer);
       const text = await res.text().catch(() => '');
