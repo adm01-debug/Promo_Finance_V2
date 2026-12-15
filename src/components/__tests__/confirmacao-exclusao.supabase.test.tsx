@@ -207,13 +207,13 @@ describe('confirmação antes de excluir via Supabase (E-117)', () => {
     expect(cadeiaDelete.in).toHaveBeenCalledWith('id', [rpId]);
   });
 
-  it('AdminTelemetria: limpar telemetria antiga pede confirmação', async () => {
+  // FIN-15: a exclusão manual de telemetria antiga deixou de existir — o
+  // expurgo é só pela retenção automática. Guarda contra o botão voltar.
+  it('AdminTelemetria: não oferece mais apagar telemetria antiga', async () => {
     const { default: AdminTelemetriaPage } = await import('@/pages/AdminTelemetria');
     render(<AdminTelemetriaPage />, { wrapper });
-    fireEvent.click(await screen.findByRole('button', { name: /Limpar \+7d/ }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Apagar a telemetria com mais de 7 dias?');
+    expect(await screen.findByRole('heading', { name: 'Telemetria de Queries' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Limpar \+7d/ })).not.toBeInTheDocument();
     expect(deletes).toEqual([]);
-    fireEvent.click(screen.getByRole('button', { name: 'Apagar' }));
-    await waitFor(() => expect(deletes).toEqual(['query_telemetry']));
   });
 });
