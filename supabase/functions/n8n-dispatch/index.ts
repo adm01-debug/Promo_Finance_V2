@@ -186,7 +186,7 @@ Deno.serve(
           return true;
         });
         if (bloqueadas.length > 0) {
-          log.warn('n8n-dispatch: destinos bloqueados pela allowlist', { bloqueadas });
+          log.warn('n8n-dispatch: destinos bloqueados pela allowlist', { context: { bloqueadas } });
           await log.flush();
         }
 
