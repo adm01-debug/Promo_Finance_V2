@@ -78,6 +78,8 @@ export function useScoringClientes() {
         .select('id, razao_social, nome_fantasia, score, limite_credito, created_at')
         .eq('empresa_id', empresaId)
         .eq('ativo', true)
+        // FIN-12: cliente arquivado nao entra no scoring nem na inadimplencia.
+        .is('deleted_at', null)
         .order('razao_social');
 
       if (clientesError) throw clientesError;
