@@ -3,12 +3,22 @@ import { fakeEnv, fakeSupabase, invoke } from '../_shared/testing/contract-harne
 import { createHandler } from './index.ts';
 
 function cenario(
-  opts: { usuario?: boolean; empresaAtiva?: boolean; env?: Record<string, string> } = {}
+  opts: {
+    usuario?: boolean;
+    empresaAtiva?: boolean;
+    env?: Record<string, string>;
+    /** Vínculos do usuário (padrão: admin ativo na empresa-1). */
+    vinculos?: Array<{ empresa_id: string; ativo: boolean; papel?: string }>;
+  } = {}
 ) {
   const externos: string[] = [];
   const local = fakeSupabase({
     tabelas: {
-      user_empresas: opts.empresaAtiva === false ? [] : [{ empresa_id: 'empresa-1', ativo: true }],
+      user_empresas: opts.empresaAtiva === false ? [] : (opts.vinculos ?? [
+        { empresa_id: 'empresa-1', ativo: true },
+      ]),
+      // Padrão dos testes: usuário admin (o cenário de papel negado é explícito).
+      ...(opts.vinculos === undefined ? { user_roles: [{ role: 'admin' }] } : {}),
     },
     auth: {
       getUser: async () =>
@@ -49,6 +59,23 @@ Deno.test('external-data: usuário sem empresa ativa é 403', async () => {
   assertEquals(externos, []);
 });
 
+Deno.test('external-data: usuário sem papel de cadastro é 403 e não abre o banco externo (FIN-01)', async () => {
+  const { handler, externos } = cenario({
+    vinculos: [{ empresa_id: 'empresa-1', ativo: true }],
+  });
+  const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
+  assertEquals(r.status, 403);
+  assertEquals(externos, []);
+});
+
+Deno.test('external-data: papel do vínculo é suficiente mesmo sem user_roles (FIN-01)', async () => {
+  const { handler } = cenario({
+    vinculos: [{ empresa_id: 'empresa-1', ativo: true, papel: 'financeiro' }],
+  });
+  const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
+  assertEquals(r.status, 200);
+});
+
 Deno.test('external-data: tabela fora da lista é 422', async () => {
   const { handler } = cenario();
   const r = await invoke(handler, {
@@ -80,7 +107,10 @@ Deno.test(
   async () => {
     const capturado: unknown[] = [];
     const base = fakeSupabase({
-      tabelas: { user_empresas: [{ empresa_id: 'empresa-1', ativo: true }] },
+      tabelas: {
+        user_empresas: [{ empresa_id: 'empresa-1', ativo: true }],
+        user_roles: [{ role: 'admin' }],
+      },
       auth: {
         getUser: async () => ({ data: { user: { id: 'user-1' } }, error: null }),
       },

@@ -19,10 +19,8 @@ interface ExportMenuEmpresa {
 }
 
 interface ExportMenuKpis {
-  totalReceber?: number;
-  totalVencido?: number;
-  totalRecebidoMes?: number;
-  taxaInadimplencia?: number;
+  label: string;
+  value: string;
 }
 
 interface ExportMenuProps<T extends object> {
@@ -72,7 +70,7 @@ export function ExportMenu<T extends object>({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="outline" size="lg" className="gap-2">
           <Download className="h-4 w-4" />
           Exportar
         </Button>
@@ -97,7 +95,8 @@ export function ExportMenu<T extends object>({
           onClick={() => {
             exportToPDF(data, columns, title, {
               empresa: empresa as
-                { nome_fantasia?: string; razao_social?: string; cnpj?: string } | undefined,
+                | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
+                | undefined,
               kpis,
             });
             registrar('pdf');
