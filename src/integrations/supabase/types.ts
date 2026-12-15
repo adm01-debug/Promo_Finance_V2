@@ -6377,6 +6377,7 @@ export type Database = {
           bitrix_sync_erro: string | null
           bitrix_sync_status: string | null
           bitrix_task_id: string | null
+          checklist: NonNullable<Json>
           created_at: string
           data_vencimento: string | null
           descricao: string | null
@@ -6398,6 +6399,7 @@ export type Database = {
           bitrix_sync_erro?: string | null
           bitrix_sync_status?: string | null
           bitrix_task_id?: string | null
+          checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
           descricao?: string | null
@@ -6418,6 +6420,7 @@ export type Database = {
           bitrix_sync_erro?: string | null
           bitrix_sync_status?: string | null
           bitrix_task_id?: string | null
+          checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
           descricao?: string | null
