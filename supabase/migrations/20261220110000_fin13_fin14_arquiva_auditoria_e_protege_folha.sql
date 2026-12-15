@@ -167,10 +167,7 @@ BEGIN
       CREATE POLICY %I ON public.%I
         FOR SELECT TO authenticated
         USING (
-          empresa_id IN (
-            SELECT ue.empresa_id FROM public.user_empresas ue
-             WHERE ue.user_id = (SELECT auth.uid()) AND ue.ativo = true
-          )
+          public.empresa_acessivel(empresa_id)
           AND (
             public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
             OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
@@ -183,20 +180,14 @@ BEGIN
       CREATE POLICY %I ON public.%I
         FOR ALL TO authenticated
         USING (
-          empresa_id IN (
-            SELECT ue.empresa_id FROM public.user_empresas ue
-             WHERE ue.user_id = (SELECT auth.uid()) AND ue.ativo = true
-          )
+          public.empresa_acessivel(empresa_id)
           AND (
             public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
             OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
           )
         )
         WITH CHECK (
-          empresa_id IN (
-            SELECT ue.empresa_id FROM public.user_empresas ue
-             WHERE ue.user_id = (SELECT auth.uid()) AND ue.ativo = true
-          )
+          public.empresa_acessivel(empresa_id)
           AND (
             public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
             OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
