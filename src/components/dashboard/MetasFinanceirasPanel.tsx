@@ -27,6 +27,8 @@ import {
   useHistoricoScoreSaude,
   useRecomendacoesIA,
 } from '@/hooks/useMetasFinanceiras';
+import { useRealizadoMetas } from '@/hooks/useRealizadoMetas';
+import { calcularAtingimento, realizadoDaMeta } from '@/lib/metas-realizado';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { motion as m, AnimatePresence } from 'framer-motion';
@@ -36,6 +38,10 @@ const currentMonth = new Date().getMonth() + 1;
 
 export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
   const { data: metas, isLoading } = useMetasFinanceiras(currentYear);
+  const { data: realizadoAtual, isLoading: loadingRealizado } = useRealizadoMetas(
+    currentYear,
+    currentMonth,
+  );
   const { data: scoreHistory } = useHistoricoScoreSaude();
   const { data: recomendacoes } = useRecomendacoesIA();
   const createMeta = useCreateMeta();
@@ -272,16 +278,12 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         {formatCurrency(meta.valor_meta)}
                       </p>
                     </div>
-                    <div className="space-y-2">
-                      {/* `metas_financeiras` não guarda valor realizado; sem essa
-                          fonte não há progresso real para exibir. */}
-                      <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                        <div className="h-full w-0 bg-primary rounded-full" />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-medium text-muted-foreground">
-                          Realizado não registrado
-                        </span>
+                    <MetaProgresso
+                      meta={meta}
+                      resumo={realizadoAtual ?? null}
+                      loading={loadingRealizado}
+                    />
+                    <div className="flex items-center justify-end">
                         <Button
                           aria-label="Excluir meta"
                           variant="ghost"
@@ -291,7 +293,6 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
-                      </div>
                     </div>
                   </m.div>
                 ))}
