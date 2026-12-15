@@ -37,6 +37,7 @@ export function useEvidenciasPacotes() {
       periodo_fim: string;
       escopos: string[];
       empresa_id?: string;
+      justificativa: string;
     }) => {
       const { data, error } = await supabase.functions.invoke('gerar-pacote-evidencias', {
         body: input,
@@ -64,7 +65,7 @@ export function useEvidenciasPacotes() {
     mutationFn: async (storagePath: string) => {
       const { data, error } = await supabase.storage
         .from('relatorios-tributarios')
-        .createSignedUrl(storagePath, 60 * 60);
+        .createSignedUrl(storagePath, 10 * 60);
       if (error) throw error;
       return data.signedUrl;
     },
