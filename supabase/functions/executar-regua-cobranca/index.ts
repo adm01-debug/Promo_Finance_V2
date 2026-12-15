@@ -357,7 +357,7 @@ export async function enviarCobranca(
       body: { action: 'enviar-mensagem', data: { telefone: cliente.telefone, mensagem } },
     });
     if (error) return error.message;
-    // A action não manda mensagem: formata o número e devolve um link wa.me.
+    // A action não manda mensagem: formata o número e devolve o link do Zapp.
     // Sem id do provedor não há envio — registrar 'sucesso' aqui mentia.
     const confirmacao = (data ?? {}) as { whatsapp_link?: unknown; message_id?: unknown };
     if (!confirmacao.message_id) {
