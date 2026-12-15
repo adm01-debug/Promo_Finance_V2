@@ -91,23 +91,25 @@ export function ValidacoesPreSpedDialog({
     }
     setIsAiCorrecting(true);
     try {
-      const { error } = await supabase.from('historico_conciliacao_ia').insert({
-        tipo_lancamento: 'sped',
-        acao: 'pendente',
-        analise_ia: [
-          `Validações pré-SPED ${arquivo.tipo} ${arquivo.ano_calendario}`,
-          `Empresa: ${arquivo.razao_social ?? 'não informada'} (${arquivo.cnpj ?? 'sem CNPJ'})`,
-          `Hash: ${arquivo.hash_sha256 ?? 'não informado'}`,
-          `Erros bloqueantes (${erros.length}): ${erros.join(' | ') || 'nenhum'}`,
-          `Avisos (${avisos.length}): ${avisos.join(' | ') || 'nenhum'}`,
-        ].join('\n'),
-        motivos: [
-          ...erros.map((e) => ({ tipo: 'erro', peso: 10, detalhe: e })),
-          ...avisos.map((a) => ({ tipo: 'aviso', peso: 5, detalhe: a })),
-        ],
-        created_by: user?.id ?? null,
-      });
-      if (error) throw error;
+      await mustSucceed(
+        supabase.from('historico_conciliacao_ia').insert({
+          tipo_lancamento: 'sped',
+          acao: 'pendente',
+          analise_ia: [
+            `Validações pré-SPED ${arquivo.tipo} ${arquivo.ano_calendario}`,
+            `Empresa: ${arquivo.razao_social ?? 'não informada'} (${arquivo.cnpj ?? 'sem CNPJ'})`,
+            `Hash: ${arquivo.hash_sha256 ?? 'não informado'}`,
+            `Erros bloqueantes (${erros.length}): ${erros.join(' | ') || 'nenhum'}`,
+            `Avisos (${avisos.length}): ${avisos.join(' | ') || 'nenhum'}`,
+          ].join('\n'),
+          motivos: [
+            ...erros.map((e) => ({ tipo: 'erro', peso: 10, detalhe: e })),
+            ...avisos.map((a) => ({ tipo: 'aviso', peso: 5, detalhe: a })),
+          ],
+          created_by: user?.id ?? null,
+        }),
+        'enviar validações pré-SPED para a Auditoria IA'
+      );
       toast.success('Inconsistências enviadas para a Auditoria IA', {
         description: `${erros.length} erro(s) e ${avisos.length} aviso(s) registrados na fila de auditoria.`,
       });
