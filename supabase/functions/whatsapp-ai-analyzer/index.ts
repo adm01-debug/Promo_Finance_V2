@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
+import { exigirInternaOuUsuario, exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
@@ -90,8 +90,34 @@ serve(
       const content = aiData.choices[0].message.content;
       const insights = JSON.parse(content.replace(/```json|```/g, ''));
 
+      // SEG-02: o UPDATE roda com service_role, que ignora RLS. Sem conferir a
+      // empresa do registro, qualquer usuário logado sobrescrevia a análise de
+      // outro tenant. Usuário só alcança registro de empresa vinculada a ele;
+      // chamada interna (service_role/cron) mantém o comportamento anterior.
+      const filtroEmpresas: string[] = [];
+      const usuarioId = guard.dados.userId;
+      if (guard.dados.origem === 'usuario' && usuarioId) {
+        const { data: registro, error: erroRegistro } = await supabaseClient
+          .from('historico_cobranca_whatsapp')
+          .select('id, empresa_id')
+          .eq('id', id)
+          .maybeSingle();
+        if (erroRegistro) throw erroRegistro;
+        if (!registro) {
+          return problem(req, 'NOT_FOUND', 'Registro de cobrança não encontrado.');
+        }
+        // empresa_id nulo é registro sem tenant declarado: ninguém reivindica.
+        const empresaDoRegistro = registro.empresa_id as string | null;
+        if (!empresaDoRegistro) {
+          return problem(req, 'FORBIDDEN', 'Registro sem empresa vinculada.');
+        }
+        const vinculo = await exigirVinculoEmpresa(guard.dados.userId, empresaDoRegistro, req);
+        if (!vinculo.ok) return vinculo.resposta;
+        filtroEmpresas.push(...vinculo.dados.empresaIds);
+      }
+
       // Update the record in Supabase
-      const { error: updateError } = await supabaseClient
+      let updateQuery = supabaseClient
         .from('historico_cobranca_whatsapp')
         .update({
           ia_sentimento: insights.sentimento,
@@ -99,15 +125,22 @@ serve(
           ia_proxima_acao: insights.proxima_acao,
         })
         .eq('id', id);
+      // Cinto e suspensórios: se empresa_id mudou entre o SELECT e o UPDATE,
+      // nenhuma linha é atingida em vez de gravar em outro tenant.
+      if (filtroEmpresas.length > 0) updateQuery = updateQuery.in('empresa_id', filtroEmpresas);
 
+      const { data: atualizados, error: updateError } = await updateQuery.select('id');
       if (updateError) throw updateError;
+      if (!atualizados || atualizados.length === 0) {
+        return problem(req, 'CONFLICT', 'Registro de cobrança alterado durante a análise.');
+      }
 
       return new Response(JSON.stringify({ success: true, insights }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 200,
       });
     } catch (error) {
-      return problem(req, 'INTERNAL', error.message);
+      return problem(req, 'INTERNAL', (error as Error).message);
     }
   })
 );
