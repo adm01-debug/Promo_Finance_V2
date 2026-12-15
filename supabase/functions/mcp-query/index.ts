@@ -171,6 +171,49 @@ function runtimeValue(override: string | null | undefined, envName: string): str
   return Deno.env.get(envName) ?? null;
 }
 
+/**
+ * FIN-02 (auditoria de saída de informação, 15/12/2026): por padrão a função
+ * roda em SOMENTE LEITURA. Escrita exige `MCP_ALLOW_WRITE=true` no ambiente,
+ * decisão explícita de infraestrutura — não basta o segredo do header.
+ */
+function escritaPermitida(override?: string | null): boolean {
+  return (runtimeValue(override, 'MCP_ALLOW_WRITE') ?? '').trim().toLowerCase() === 'true';
+}
+
+/** Rotas administrativas que apagam, esvaziam ou criam acesso — nunca liberadas. */
+const ADMIN_ROTAS_PROIBIDAS: Array<{ method: string; pattern: RegExp; motivo: string }> = [
+  {
+    method: 'DELETE',
+    pattern: /^auth\/v1\/admin\/users\//i,
+    motivo: 'exclusao de usuario nao e permitida',
+  },
+  {
+    method: 'POST',
+    pattern: /^auth\/v1\/admin\/generate_link$/i,
+    motivo: 'link de login nao e permitido',
+  },
+  {
+    method: 'DELETE',
+    pattern: /^storage\/v1\/bucket\//i,
+    motivo: 'exclusao de bucket nao e permitida',
+  },
+  {
+    method: 'POST',
+    pattern: /^storage\/v1\/bucket\/[a-z0-9._-]+\/empty$/i,
+    motivo: 'esvaziar bucket nao e permitido',
+  },
+  {
+    method: 'POST',
+    pattern: /^storage\/v1\/object\/remove$/i,
+    motivo: 'remocao de objeto nao e permitida',
+  },
+  {
+    method: 'DELETE',
+    pattern: /^storage\/v1\/object\//i,
+    motivo: 'remocao de objeto nao e permitida',
+  },
+];
+
 function medirBytes(texto: string): number {
   return new TextEncoder().encode(texto).byteLength;
 }
