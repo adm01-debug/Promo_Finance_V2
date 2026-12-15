@@ -190,6 +190,7 @@ export default function ContasReceber() {
           title="Relatório de Contas a Receber"
           empresa={empresas.find((e) => e.id === empresaFilter)}
           kpis={kpis}
+          recurso="contas_receber"
         />
         <Button
           variant="outline"
