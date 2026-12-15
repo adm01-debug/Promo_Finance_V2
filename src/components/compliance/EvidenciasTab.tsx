@@ -14,10 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useEvidenciasPacotes } from '@/hooks/useEvidenciasPack';
-import {
-  useGerarEvidenciasStream,
-  JUSTIFICATIVA_MIN,
-} from '@/hooks/useGerarEvidenciasStream';
+import { useGerarEvidenciasStream, JUSTIFICATIVA_MIN } from '@/hooks/useGerarEvidenciasStream';
 import { EvidenciaStatusDialog } from './EvidenciaStatusDialog';
 import { AuditFiltersBar, type FiltrosState } from './AuditFiltersBar';
 import { exportToCSV, exportToPDF, type ExportColumn } from '@/lib/export-utils';
@@ -201,9 +198,9 @@ export function EvidenciasTab() {
           </div>
           <div className="bg-muted/30 p-3 rounded text-xs text-muted-foreground">
             O pacote ZIP contém um CSV por escopo, um <code>manifest.json</code> com hashes SHA-256
-            para validação de integridade e um <code>README.txt</code> com instruções. O link assinado
-            expira em 10 minutos — baixe o pacote imediatamente; depois disso, gere o download de novo
-            pelo histórico.
+            para validação de integridade e um <code>README.txt</code> com instruções. O link
+            assinado expira em 10 minutos — baixe o pacote imediatamente; depois disso, gere o
+            download de novo pelo histórico.
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
