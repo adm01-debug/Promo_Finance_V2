@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)",
    "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)",
    "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)",
    "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)",
-   "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)",
-   "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)"
+   "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0ea76b42fb5e9e46ebc11061c91337741295083e` (2026-12-15T03:47:16Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2dc380a4a4683cc583f3b2919ffbdc36646e8891` (2026-12-15T01:38:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `2dc380a` chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)
 - 2026-12-15 `0ea76b4` chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)
 - 2026-12-14 `a360298` fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)
 - 2026-12-14 `98a53cb` feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `52e9f16` fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)
 - 2026-12-14 `75cddfa` docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)
 - 2026-12-14 `9e1b6f2` fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)
-- 2026-12-14 `5a90a68` docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

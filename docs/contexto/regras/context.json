@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0ea76b42fb5e9e46ebc11061c91337741295083e",
+  "sha": "2dc380a4a4683cc583f3b2919ffbdc36646e8891",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 03:57 UTC",
+  "generated_at": "2026-12-15 05:20 UTC",
   "files_total": 5216,
   "code_files": 4696,
   "code_lines": 668914
@@ -315197,10 +315197,20 @@
   }
  },
  "git": {
-  "sha": "0ea76b42fb5e9e46ebc11061c91337741295083e",
+  "sha": "2dc380a4a4683cc583f3b2919ffbdc36646e8891",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2dc380a",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/lib/zappWeb.ts"
+    ]
+   },
    {
     "sha": "0ea76b4",
     "date": "2026-12-15",
@@ -315633,18 +315643,6 @@
      "src/hooks/useDadosAlertasPreditivos.ts",
      "src/pages/InteligenciaOperacional.tsx"
     ]
-   },
-   {
-    "sha": "82b0df2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs: atualiza stack, catalogo de edges e Node, e reconfere as 20 dimensoes (#1006)",
-    "files": [
-     "docs/ARCHITECTURE.md",
-     "docs/DEPLOYMENT.md",
-     "docs/EDGE_FUNCTIONS_CATALOG.md",
-     "docs/auditoria/AUDITORIA_20_DIMENSOES_RECONFERIDA_2026-12-13.md"
-    ]
    }
   ],
   "hot_files": [
@@ -315705,15 +315703,7 @@
     2
    ],
    [
-    "docs/DEPLOYMENT.md",
-    2
-   ],
-   [
     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
-    2
-   ],
-   [
-    "docs/ARCHITECTURE.md",
     2
    ],
    [
@@ -315726,6 +315716,14 @@
    ],
    [
     "supabase/functions/decidir-regime/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     2
    ]
   ]
