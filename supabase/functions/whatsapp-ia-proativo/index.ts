@@ -693,13 +693,11 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         // uma cobrança que ninguém conseguiu enviar (CORRIGIR do coordenador na
         // #1085). Mesmo desfecho do `action: 'test'`.
         if (!whatsappLink) {
-          return respostaJson(
-            {
-              error: 'telefone_invalido',
-              message: 'telefone inválido: informe DDD + número do WhatsApp',
-            },
-            400,
-            corsHeaders
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'telefone inválido: informe DDD + número do WhatsApp',
+            [{ path: 'data.telefone', message: 'telefone brasileiro incompleto', code: 'invalid' }]
           );
         }
 
