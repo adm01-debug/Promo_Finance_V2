@@ -235,9 +235,6 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
     'ALL',
     'service_role'
   ),
-  // promo-tarefas 0.17.1 (20261222100000_promo_tarefas.sql): espelho dos feriados
-  // do DP V3; data e nome do feriado não são dado de ninguém.
-  allowPolicy('tarefa_feriados', 'tarefa_feriados_ler', 'SELECT', 'authenticated'),
 ]);
 
 // Policies que ainda repetem a subconsulta de pertencimento inline em vez de
@@ -480,48 +477,6 @@ function defaultRunGit(args) {
   return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 }
 
-/**
- * Tabelas criadas por migrations ADICIONADAS pelo próprio PR.
- *
- * Mesmo deadlock estrutural de `pendingPrMigrations`, agora para policies: uma
- * policy literal-true nova só passa a existir no canônico DEPOIS do merge, mas
- * o gate compara a allowlist com o banco ao vivo e acusava "ausentes" — nenhum
- * PR conseguia adicionar policy literal-true. Tabelas nessa condição são
- * "pendentes esperadas", não "ausentes".
- */
-export function pendingPrTables(env = process.env, runGit = defaultRunGit) {
-  const baseRef = env.GITHUB_BASE_REF;
-  if (!baseRef) return new Set();
-
-  try {
-    const arquivos = runGit([
-      'diff',
-      '--name-only',
-      '--diff-filter=A',
-      `origin/${baseRef}...HEAD`,
-      '--',
-      'supabase/migrations/',
-    ])
-      .split('\n')
-      .map((linha) => linha.trim())
-      .filter(Boolean);
-
-    const tabelas = new Set();
-    for (const arquivo of arquivos) {
-      const conteudo = runGit(['show', `HEAD:${arquivo}`]);
-      for (const achado of conteudo.matchAll(
-        /create\s+table\s+(?:if\s+not\s+exists\s+)?public\."?([a-z_][a-z0-9_]*)"?/gi
-      )) {
-        tabelas.add(achado[1].toLowerCase());
-      }
-    }
-    return tabelas;
-  } catch {
-    // Sem git utilizável, comportamento estrito: nada é perdoado.
-    return new Set();
-  }
-}
-
 export function evaluateRequiredMigrations(
   rows,
   required = REQUIRED_MIGRATIONS,
@@ -657,42 +612,28 @@ export function hasTrueDisjunction(value) {
   return /\bor\s*\(*\s*true\b/.test(texto) || /\btrue\s*\)*\s*or\b/.test(texto);
 }
 
-export function evaluateLiteralTruePolicies(
-  rows,
-  allowlist = ALLOWED_LITERAL_TRUE_POLICIES,
-  pendingTables = new Set()
-) {
+export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TRUE_POLICIES) {
   const expectedKeys = new Set(allowlist.map(policyKey));
   const actualKeys = new Set(rows.map(policyKey));
   const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
   const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
-  const esperadas = missing.filter((row) => pendingTables.has(String(row.tableName)));
-  const ausentes = missing.filter((row) => !pendingTables.has(String(row.tableName)));
 
-  if (unexpected.length > 0 || ausentes.length > 0) {
+  if (unexpected.length > 0 || missing.length > 0) {
     const parts = [];
     if (unexpected.length > 0) {
       parts.push(
         `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(', ')}`
       );
     }
-    if (ausentes.length > 0) {
+    if (missing.length > 0) {
       parts.push(
-        `ausentes: ${ausentes.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`
+        `ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`
       );
     }
     throw new Error(`Policies literal-true fora do baseline: ${parts.join(' | ')}.`);
   }
 
-  if (esperadas.length > 0) {
-    console.warn(
-      `[canonical-db-gates] Policies literal-true de tabelas introduzidas por este PR e ainda não aplicadas ao canônico (esperado): ${esperadas
-        .map((row) => `${row.tableName}.${row.policyName}`)
-        .join(', ')}.`
-    );
-  }
-
-  return { checked: allowlist.length, pendingFromPr: esperadas.length };
+  return { checked: allowlist.length };
 }
 
 export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
@@ -1098,35 +1039,6 @@ export async function runCanonicalDbGates({
     `,
   });
 
-  // `pendingPrTables` depende de `origin/<base>`, ref que não existe no
-  // checkout raso do CI (fetch-depth 1) — sem ele o gate acusava "ausentes" a
-  // policy de toda tabela que o PR cria e nenhum PR conseguia adicionar policy
-  // literal-true. A existência da tabela no canônico é prova direta e não
-  // depende de git.
-  const publicTableRows = await queryReadOnlyCatalog({
-    fetchImpl,
-    accessToken,
-    projectRef,
-    queryName: 'public-tables',
-    sql: `
-      /* public-tables */
-      SELECT c.relname AS tablename
-      FROM pg_catalog.pg_class AS c
-      JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
-      WHERE n.nspname = 'public'
-        AND c.relkind IN ('r', 'p')
-      ORDER BY tablename;
-    `,
-  });
-
-  const tabelasNoCanonico = new Set(publicTableRows.map((row) => String(row.tablename)));
-  const tabelasPendentes = new Set([
-    ...pendingPrTables(env),
-    ...ALLOWED_LITERAL_TRUE_POLICIES.map((entry) => String(entry.tableName)).filter(
-      (tableName) => !tabelasNoCanonico.has(tableName)
-    ),
-  ]);
-
   const summary = {
     projectRef,
     migrations: evaluateRequiredMigrations(
@@ -1142,9 +1054,7 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
-      })),
-      ALLOWED_LITERAL_TRUE_POLICIES,
-      tabelasPendentes
+      }))
     ),
     nullEmpresaPolicies: evaluateNullEmpresaPolicies(
       nullEmpresaPolicyRows.map((row) => ({

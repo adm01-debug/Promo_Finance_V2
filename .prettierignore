@@ -29,11 +29,3 @@ supabase/functions/_shared/promo-tarefas/
 supabase/functions/eventos-inbox/
 supabase/functions/eventos-despachante/
 supabase/promo-tarefas/
-
-# Cópias vendor do kit promo-tarefas (adm01-debug/Promo_Tarefas_Integra-o_Sistemas):
-# o `vendor-sync` restaura byte a byte o que o lock registra, então formatar aqui
-# quebraria `node scripts/check-promo-tarefas.mjs` (SSOT do módulo). A formatação
-# dessas cópias é propriedade do kit; o gate de format não se aplica a elas.
-supabase/functions/tarefas-api
-supabase/functions/tarefas-inbox
-supabase/functions/_shared/promo-tarefas

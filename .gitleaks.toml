@@ -56,14 +56,3 @@ regexes = [
   '''p13_resumo_executivo_semanal''',
   '''p13_gerar_acoes_recomendadas''',
 ]
-
-[[allowlists]]
-description = "Hashes SHA256 do .promo-tarefas.lock (um por arquivo da copia vendor do kit; a chave \"api.ts\" mais 64 hex acende generic-api-key) nao sao segredos"
-targetRules = ["generic-api-key"]
-condition = "AND"
-paths = [
-  '''^\.promo-tarefas\.lock$''',
-]
-regexes = [
-  '''(?i)^[0-9a-f]{64}$''',
-]
