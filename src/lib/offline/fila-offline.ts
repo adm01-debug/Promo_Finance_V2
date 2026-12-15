@@ -72,7 +72,7 @@ function abrir(): Promise<IDBDatabase | null> {
 
 function transacionar<R>(
   modo: IDBTransactionMode,
-  fn: (store: IDBObjectStore) => IDBRequest<R>,
+  fn: (store: IDBObjectStore) => IDBRequest<R>
 ): Promise<R | null> {
   return abrir().then(
     (db) =>
@@ -87,7 +87,7 @@ function transacionar<R>(
         } catch {
           resolve(null);
         }
-      }),
+      })
   );
 }
 
@@ -135,7 +135,7 @@ export async function removerOperacao(id: string): Promise<void> {
 async function registrarFalha(op: OperacaoOffline, erro: unknown): Promise<void> {
   const mensagem = erro instanceof Error ? erro.message : String(erro);
   await transacionar('readwrite', (store) =>
-    store.put({ ...op, tentativas: op.tentativas + 1, ultimoErro: mensagem }),
+    store.put({ ...op, tentativas: op.tentativas + 1, ultimoErro: mensagem })
   );
 }
 

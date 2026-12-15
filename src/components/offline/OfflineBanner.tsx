@@ -23,11 +23,7 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
   const { isOnline } = useNetworkStatus();
   const [wasOffline, setWasOffline] = useState(false);
   const [showReconnected, setShowReconnected] = useState(false);
-  const {
-    pendentes,
-    sincronizando: isSyncing,
-    sincronizar,
-  } = useOfflineSync();
+  const { pendentes, sincronizando: isSyncing, sincronizar } = useOfflineSync();
   const totalPendentes = pendingChanges ?? pendentes;
 
   useEffect(() => {

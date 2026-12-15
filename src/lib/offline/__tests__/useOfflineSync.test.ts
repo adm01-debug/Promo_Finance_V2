@@ -3,9 +3,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const supabaseMock = { from: vi.fn() };
 vi.mock('@/integrations/supabase/client', () => ({ supabase: supabaseMock }));
 
-type Executar = typeof import('@/hooks/useOfflineSync')['executarOperacaoOffline'];
-type Listar = typeof import('@/lib/offline/fila-offline')['listarOperacoesPendentes'];
-type Drenar = typeof import('@/lib/offline/fila-offline')['drenarFilaOffline'];
+type Executar = (typeof import('@/hooks/useOfflineSync'))['executarOperacaoOffline'];
+type Listar = (typeof import('@/lib/offline/fila-offline'))['listarOperacoesPendentes'];
+type Drenar = (typeof import('@/lib/offline/fila-offline'))['drenarFilaOffline'];
 
 let executarOperacaoOffline: Executar;
 let listarOperacoesPendentes: Listar;
@@ -65,7 +65,11 @@ function instalarIndexedDBFalso(persistente: Map<string, unknown>) {
 
   (globalThis as unknown as { indexedDB: unknown }).indexedDB = {
     open: () => {
-      const req: Record<string, unknown> = { onsuccess: null, onupgradeneeded: null, onerror: null };
+      const req: Record<string, unknown> = {
+        onsuccess: null,
+        onupgradeneeded: null,
+        onerror: null,
+      };
       setTimeout(() => (req.onsuccess as (() => void) | null)?.(), 0);
       req.result = db;
       return req;
@@ -79,9 +83,7 @@ describe('fila offline (UX-04)', () => {
     supabaseMock.from.mockReset();
     delete (globalThis as unknown as { indexedDB?: unknown }).indexedDB;
     ({ executarOperacaoOffline } = await import('@/hooks/useOfflineSync'));
-    ({ listarOperacoesPendentes, drenarFilaOffline } = await import(
-      '@/lib/offline/fila-offline'
-    ));
+    ({ listarOperacoesPendentes, drenarFilaOffline } = await import('@/lib/offline/fila-offline'));
   });
 
   afterEach(() => {
@@ -105,7 +107,7 @@ describe('fila offline (UX-04)', () => {
       });
 
       await expect(
-        executarOperacaoOffline({ ...base, id: '2', chaveIdempotencia: 'k2' }),
+        executarOperacaoOffline({ ...base, id: '2', chaveIdempotencia: 'k2' })
       ).rejects.toThrow('RLS bloqueou');
     });
 
@@ -118,7 +120,7 @@ describe('fila offline (UX-04)', () => {
           tipo: 'generico',
           tabela: 'usuarios_roles',
           acao: 'delete',
-        }),
+        })
       ).rejects.toThrow('nao suportada');
       expect(supabaseMock.from).not.toHaveBeenCalled();
     });
@@ -131,7 +133,7 @@ describe('fila offline (UX-04)', () => {
           chaveIdempotencia: 'k4',
           acao: 'update',
           payload: { valor_meta: 1 },
-        }),
+        })
       ).rejects.toThrow('sem filtro');
     });
   });

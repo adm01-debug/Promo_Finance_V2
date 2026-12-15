@@ -77,7 +77,7 @@ export function useCreateMeta() {
       toast.success(
         offline
           ? `Meta "${variables.titulo}" salva offline e será sincronizada ao reconectar`
-          : 'Meta criada!',
+          : 'Meta criada!'
       );
     },
     onError: (e: Error) => toast.error(`Erro: ${e.message}`),
