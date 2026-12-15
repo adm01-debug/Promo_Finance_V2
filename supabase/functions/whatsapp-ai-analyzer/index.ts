@@ -21,9 +21,7 @@ const WhatsappAnalyzerBodySchema = z.object({
 type VerificarVinculo = typeof import('../_shared/auth-guard.ts').exigirVinculoEmpresa;
 type Autorizar = (
   req: Request
-) => Promise<
-  Awaited<ReturnType<typeof import('../_shared/auth-guard.ts').exigirInternaOuUsuario>>
->;
+) => Promise<Awaited<ReturnType<typeof import('../_shared/auth-guard.ts').exigirInternaOuUsuario>>>;
 
 export interface DepsAnalise extends DepsServico {
   /** Autenticação da chamada; injetada para o teste exercitar os dois caminhos. */
