@@ -121,6 +121,55 @@ async function emitTelemetry(opts: {
 }
 
 // ── Main handler (v2: graceful fallback when EXTERNAL_* secrets missing) ──
+
+/** FIN-01: papéis com acesso legítimo ao cadastro externo de clientes/fornecedores. */
+const PAPEIS_CADASTRO_EXTERNO = new Set([
+  'admin',
+  'financeiro',
+  'operacional',
+  'comercial',
+  'vendedor',
+  'vendas',
+  'gestor',
+  'gerente',
+]);
+
+/** FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
+ * membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
+ * listagem exige papel com acesso comercial/operacional no vínculo ativo. */
+async function temPapelDeCadastro(
+  client: SupabaseClient,
+  papeisDosVinculos: ReadonlyArray<{ empresa_id: string; ativo: boolean }>
+): Promise<boolean> {
+  const vinculosAtivos = papeisDosVinculos.filter((v) => v.ativo);
+  if (vinculosAtivos.length === 0) return false;
+
+  // Papel por empresa (mesma fonte do App: `user_empresas.papel`).
+  const idsAtivos = vinculosAtivos.map((v) => v.empresa_id);
+  const { data: empresas, error: erroEmpresas } = await client
+    .from('user_empresas')
+    .select('empresa_id, papel')
+    .eq('ativo', true);
+  const papeis = new Set<string>();
+  if (!erroEmpresas) {
+    for (const linha of (empresas ?? []) as Array<{ empresa_id: string; papel: string | null }>) {
+      if (idsAtivos.includes(linha.empresa_id) && linha.papel) papeis.add(linha.papel);
+    }
+  }
+
+  // Papel global (`user_roles`), usado por admin/master.
+  const { data: roles, error: erroRoles } = await client.from('user_roles').select('role');
+  if (!erroRoles) {
+    for (const linha of (roles ?? []) as Array<{ role: string | null }>) {
+      if (linha.role) papeis.add(linha.role);
+    }
+  }
+
+  return [...papeis].some((papel) =>
+    PAPEIS_CADASTRO_EXTERNO.has(papel.trim().toLowerCase())
+  );
+}
+
 async function processar(req: Request, deps: DepsExternalData): Promise<Response> {
   const _t0 = Date.now();
   try {
@@ -157,16 +206,26 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // (read-only). All empresas in Promo Finance share the same external client/supplier
       // dataset. empresa_id is captured for audit trails and telemetry, not for row-level
       // filtering in the external DB (which has no per-empresa partition).
-      const { data: activeEmpresa } = await localSupabase
+      const { data: vinculos } = await localSupabase
         .from('user_empresas')
-        .select('empresa_id')
-        .eq('ativo', true)
-        .limit(1)
-        .maybeSingle();
-      if (!activeEmpresa) {
+        .select('empresa_id, ativo')
+        .eq('ativo', true);
+      const vinculosAtivos = (vinculos ?? []) as Array<{ empresa_id: string; ativo: boolean }>;
+      if (vinculosAtivos.length === 0) {
         return problem(req, 'FORBIDDEN', 'Sem empresa ativa associada ao usuário.');
       }
-      const empresaId = activeEmpresa.empresa_id as string;
+      const empresaId = vinculosAtivos[0].empresa_id;
+
+      // FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
+      // membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
+      // listagem exige papel com acesso comercial/operacional.
+      if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {
+        return problem(
+          req,
+          'FORBIDDEN',
+          'Papel sem permissão para consultar o cadastro externo de clientes e fornecedores.'
+        );
+      }
 
       // Parse request
       const url = new URL(req.url);
@@ -178,7 +237,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         .trim()
         .slice(0, 100);
       const page = parseInt(url.searchParams.get('page') || '1');
-      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 200);
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 50);
       const offset = (page - 1) * limit;
 
       if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {
@@ -240,7 +299,9 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       const filterField = isCliente ? 'is_customer' : 'is_supplier';
       const joinTable = isCliente ? 'customers' : 'suppliers';
 
-      const selectFields = `*,${joinTable}(*),contacts(id,first_name,last_name,full_name)`;
+      // FIN-01: `*` trazia a linha inteira da empresa externa (e-mails, telefones,
+      // campos internos). Só vai para o navegador a lista mínima usada pela UI.
+      const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade,observacoes${isCliente ? ',vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
 
       // Measure external query time
       const queryStart = performance.now();
@@ -309,8 +370,6 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       const linhas = (data ?? []) as unknown as Array<Record<string, unknown>>;
       const mappedData = linhas.map((company) => {
         const subData = company[joinTable] as Record<string, unknown> | null;
-        const contacts = company.contacts as Array<Record<string, unknown>> | null;
-        const primaryContact = contacts && contacts.length > 0 ? contacts[0] : null;
 
         return {
           id: company.id,
@@ -320,7 +379,8 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
           nome: company.nome_crm || company.nome_fantasia || company.razao_social || '',
           email: null,
           telefone: null,
-          contato: primaryContact ? primaryContact.full_name : null,
+          // FIN-01: o nome do contato é dado pessoal e não é usado pela listagem.
+          contato: null,
           ativo: company.status === 'ativo',
           ramo_atividade: company.ramo_atividade || (subData ? subData.ramo_atividade : null),
           observacoes: subData ? subData.observacoes : null,
