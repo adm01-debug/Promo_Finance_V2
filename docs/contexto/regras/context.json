@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a360298818dbcf3bf8a79424c08234c82ac3c625",
+  "sha": "0ea76b42fb5e9e46ebc11061c91337741295083e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 03:33 UTC",
+  "generated_at": "2026-12-15 03:57 UTC",
   "files_total": 5216,
   "code_files": 4696,
   "code_lines": 668914
@@ -315197,10 +315197,21 @@
   }
  },
  "git": {
-  "sha": "a360298818dbcf3bf8a79424c08234c82ac3c625",
+  "sha": "0ea76b42fb5e9e46ebc11061c91337741295083e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0ea76b4",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)",
+    "files": [
+     "docs/ci/README.md",
+     "docs/ci/kpi.json",
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "a360298",
     "date": "2026-12-14",
@@ -315634,15 +315645,6 @@
      "docs/EDGE_FUNCTIONS_CATALOG.md",
      "docs/auditoria/AUDITORIA_20_DIMENSOES_RECONFERIDA_2026-12-13.md"
     ]
-   },
-   {
-    "sha": "b9950cc",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconfere os 13 itens de maior severidade de 2026-12-05 (#1003)",
-    "files": [
-     "docs/auditoria/AUDITORIA_RECONFERIDA_2026-12-13.md"
-    ]
    }
   ],
   "hot_files": [
@@ -315665,6 +315667,14 @@
    [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     3
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
+    "docs/ci/kpi.json",
+    2
    ],
    [
     "docs/INVENTARIO_FUNCIONALIDADES.md",
@@ -315716,14 +315726,6 @@
    ],
    [
     "supabase/functions/decidir-regime/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gerar-acoes-recomendadas/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     2
    ]
   ]

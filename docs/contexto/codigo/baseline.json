@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a360298818dbcf3bf8a79424c08234c82ac3c625",
+  "commit": "0ea76b42fb5e9e46ebc11061c91337741295083e",
   "branch": "main",
-  "data_commit": "2026-12-14T23:35:26-03:00",
+  "data_commit": "2026-12-15T03:47:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ea76b4",
+    "data": "2026-12-15",
+    "assunto": "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)"
+   },
    {
     "sha": "a360298",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "2aec09d",
     "data": "2026-12-13",
     "assunto": "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)"
-   },
-   {
-    "sha": "913b9e4",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#101"
    }
   ],
   "arquivos_mudados_7d": 1089,
@@ -258,6 +258,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/ci/kpi.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 7
    },
@@ -283,14 +291,6 @@
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/ci/kpi.json",
     "mudancas": 6
    },
    {
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5182,
   "arquivos_codigo": 3355,
-  "linhas_codigo": 577084,
+  "linhas_codigo": 577087,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -732,7 +732,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22341
+   "linhas": 22344
   },
   "src/lib": {
    "arquivos": 595,
@@ -782,7 +782,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22205
+   "linhas": 22208
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
