@@ -26,20 +26,30 @@ export async function executarOperacaoOffline(op: OperacaoOffline): Promise<void
     throw new Error(`Tabela nao suportada na fila offline: ${op.tabela}`);
   }
 
+  // Tabela vem da lista fechada acima: o cliente tipado não conhece nome dinâmico.
+  const tabela = supabase.from(op.tabela as never) as unknown as {
+    insert: (v: unknown) => Promise<{ error: { message: string } | null }>;
+    update: (v: unknown) => {
+      eq: (c: string, v: string | number) => Promise<{ error: { message: string } | null }>;
+    };
+    delete: () => {
+      eq: (c: string, v: string | number) => Promise<{ error: { message: string } | null }>;
+    };
+  };
+
   if (op.acao === 'insert') {
-    const { error } = await supabase.from(op.tabela).insert(op.payload as never);
+    const { error } = await tabela.insert(op.payload);
     if (error) throw new Error(error.message);
     return;
   }
 
   if (!op.filtro) throw new Error('Operacao sem filtro para update/delete');
-  const query = supabase.from(op.tabela);
   if (op.acao === 'update') {
-    const { error } = await query.update(op.payload as never).eq(op.filtro.coluna, op.filtro.valor);
+    const { error } = await tabela.update(op.payload).eq(op.filtro.coluna, op.filtro.valor);
     if (error) throw new Error(error.message);
     return;
   }
-  const { error } = await query.delete().eq(op.filtro.coluna, op.filtro.valor);
+  const { error } = await tabela.delete().eq(op.filtro.coluna, op.filtro.valor);
   if (error) throw new Error(error.message);
 }
 

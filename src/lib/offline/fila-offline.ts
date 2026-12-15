@@ -99,7 +99,10 @@ export function criarChaveIdempotencia(): string {
   return `off-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export type NovaOperacao = Omit<OperacaoOffline, 'id' | 'criadoEm' | 'tentativas'> & {
+export type NovaOperacao = Omit<
+  OperacaoOffline,
+  'id' | 'criadoEm' | 'tentativas' | 'chaveIdempotencia'
+> & {
   chaveIdempotencia?: string;
 };
 
