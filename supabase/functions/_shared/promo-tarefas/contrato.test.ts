@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 52 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 53 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 52);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
+  assertEquals(tipos.length, 53);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -905,4 +905,60 @@ Deno.test('excecao_comercial.decidida: Champions devolve ao Gifts a decisao da a
   assertEquals(semDecisao.ok, false);
   const decisaoSolta = validarContrato('excecao_comercial.decidida', 1, { ...decisao, dados: { ...decisao.dados, decisao: 'talvez' } });
   assertEquals(decisaoSolta.ok, false);
+});
+
+// --- 0.19.12: formato de data simples e cliente.respondeu ---
+Deno.test("format 'date': so AAAA-MM-DD que existe no calendario passa", () => {
+  const prazo = {
+    ids: { champions_pedido_id: UUID_A },
+    dados: {
+      contagem_iniciada_em: AGORA, entrega_prometida_ate: '2028-02-29', despacho_limite_sugerido: '2026-12-23',
+      prioridade: 'normal',
+    },
+  };
+  const r = validarContrato('pedido.prazo_iniciado', 1, prazo);
+  assertEquals(r.ok, true, erro(r));
+  for (const ruim of ['2026-02-30', '2027-02-29', '2026-13-01', '2026-00-10', '30/12/2026', '2026-12-30T00:00:00Z', '2026-1-05', '0000000000']) {
+    const entrega = validarContrato('pedido.prazo_iniciado', 1, { ...prazo, dados: { ...prazo.dados, entrega_prometida_ate: ruim } });
+    assertEquals(entrega.ok, false, ruim);
+    assert(erro(entrega).includes('entrega_prometida_ate: nao e data'), erro(entrega));
+    const sugerido = validarContrato('pedido.prazo_iniciado', 1, { ...prazo, dados: { ...prazo.dados, despacho_limite_sugerido: ruim } });
+    assertEquals(sugerido.ok, false, ruim);
+    const despacho = validarContrato('despacho.data_confirmada', 1, {
+      ids: { champions_pedido_id: UUID_A }, dados: { despacho_limite: ruim, ajustada: false, confirmado_em: AGORA },
+    });
+    assertEquals(despacho.ok, false, ruim);
+    assert(erro(despacho).includes('despacho_limite: nao e data'), erro(despacho));
+  }
+});
+
+Deno.test('cliente.respondeu: Zapp avisa Champions e Gifts para parar a cadencia; texto, telefone ou nome reprovam', () => {
+  const reg = registroDo('cliente.respondeu', 1)!;
+  assertEquals(reg.dono, 'Zapp_Web_V2');
+  assertEquals(reg.destinos, ['Promo_Champions_V2.1', 'Promo_Gifts_V4']);
+  assertEquals(reg.chave_negocio, 'resposta:{zapp_mensagem_id}');
+  assertEquals(reg.evento_matriz, 0);
+  const resposta = {
+    ids: { zapp_mensagem_id: UUID_A, zapp_conversa_id: UUID_B },
+    dados: { recebido_em: AGORA },
+  };
+  const minimo = validarContrato('cliente.respondeu', 1, resposta);
+  assertEquals(minimo.ok, true, erro(minimo));
+  const completo = validarContrato('cliente.respondeu', 1, {
+    ids: {
+      ...resposta.ids, zapp_conexao_id: UUID_A, singu_empresa_id: UUID_B, singu_contato_id: UUID_A, gifts_orcamento_id: UUID_B,
+    },
+    dados: { recebido_em: AGORA, canal: 'whatsapp' },
+  });
+  assertEquals(completo.ok, true, erro(completo));
+  for (const extra of ['texto', 'telefone', 'nome']) {
+    const ruim = validarContrato('cliente.respondeu', 1, { ...resposta, dados: { ...resposta.dados, [extra]: 'x' } });
+    assertEquals(ruim.ok, false, extra);
+  }
+  const semConversa = validarContrato('cliente.respondeu', 1, { ...resposta, ids: { zapp_mensagem_id: UUID_A } });
+  assertEquals(semConversa.ok, false);
+  const semHora = validarContrato('cliente.respondeu', 1, { ...resposta, dados: { canal: 'whatsapp' } });
+  assertEquals(semHora.ok, false);
+  const idSolto = validarContrato('cliente.respondeu', 1, { ...resposta, ids: { ...resposta.ids, telefone: 'x' } });
+  assertEquals(idSolto.ok, false);
 });

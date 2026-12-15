@@ -1,11 +1,11 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.19.11",
-  "commit": "e4521b5fc680eabe7d2d02517c0e0812f7db54ba",
+  "versao": "0.19.12",
+  "commit": "64f5260d504786c9d4ddb97ee1cede0d010971e6",
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "b35aed8a7d0e9dedf7307401c4725f9ddf941699c55e3af7f2f6e35a0c28385a",
+      "hash": "102158c94f7933ddbcac52d06d9aeb371e76f956dd7b6bf56c3bfff475155ae7",
       "arquivos": {
         "api.ts": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
@@ -15,9 +15,9 @@
         "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
         "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
-        "contrato.test.ts": "767d336f7441ec55fc6b2748f0de2197de31d32b404c879dc17cc29e5af6b270",
-        "contrato.ts": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8",
-        "contratos.gerado.ts": "add1f77df6e664593947d68c3336a9cc3b3d14a2f15d0882ac1bc39cf4ce1974",
+        "contrato.test.ts": "95ed388095585acb9bbb5c76ed83aaa8c5efe63086fd867205b5ca6e85cf1e6a",
+        "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
+        "contratos.gerado.ts": "988edc6806021142f4f215fbc8f23251e1369dd09d8259403ec27ac19e89f3bb",
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
         "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
         "eventos.ts": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5",
