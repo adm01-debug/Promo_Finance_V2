@@ -79,8 +79,7 @@ export function ExportMenu<T extends object>({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-          <ShieldAlert className="h-3.5 w-3.5" />
-          A exportação fica registrada na trilha de auditoria
+          <ShieldAlert className="h-3.5 w-3.5" />A exportação fica registrada na trilha de auditoria
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -98,8 +97,7 @@ export function ExportMenu<T extends object>({
           onClick={() => {
             exportToPDF(data, columns, title, {
               empresa: empresa as
-                | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
-                | undefined,
+                { nome_fantasia?: string; razao_social?: string; cnpj?: string } | undefined,
               kpis,
             });
             registrar('pdf');

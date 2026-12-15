@@ -552,9 +552,15 @@ export function createHandler(deps: RuntimeDeps = {}) {
     // FIN-02: sem MCP_ALLOW_WRITE=true o gateway é somente leitura.
     const modoEscrita = escritaPermitida(deps.allowWrite);
     const bloqueioEscrita = (): Response =>
-      problem(req, 'FORBIDDEN', 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado', undefined, {
-        motivo: 'somente_leitura',
-      });
+      problem(
+        req,
+        'FORBIDDEN',
+        'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
+        undefined,
+        {
+          motivo: 'somente_leitura',
+        }
+      );
 
     if (body.admin) {
       if (!modoEscrita && String(body.admin.method ?? 'GET').toUpperCase() !== 'GET') {
