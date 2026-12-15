@@ -49,7 +49,7 @@ export function ExportMenu<T extends object>({
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
-          onClick={() => exportToCSV(data, columns, filename)}
+          onClick={() => void exportToCSV(data, columns, filename)}
         >
           <FileSpreadsheet className="h-4 w-4" />
           Exportar Excel (CSV)
@@ -57,7 +57,7 @@ export function ExportMenu<T extends object>({
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
           onClick={() =>
-            exportToPDF(data, columns, title, {
+            void exportToPDF(data, columns, title, {
               empresa: empresa as
                 | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
                 | undefined,
