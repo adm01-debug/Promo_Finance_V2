@@ -9,6 +9,9 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+// Espécies que existem em `apuracoes_tributarias`. IRPJ/CSLL saiu: não há
+// valor apurado para ele em nenhuma tabela, então a linha só poderia ser
+// inventada (antes era receita × 3,4%).
 const TRIBUTOS = [
   { key: 'cbs', label: 'CBS', token: 'cbs' },
   { key: 'ibs', label: 'IBS', token: 'ibs' },
@@ -17,7 +20,6 @@ const TRIBUTOS = [
   { key: 'cofins', label: 'COFINS', token: 'primary' },
   { key: 'icms', label: 'ICMS', token: 'secondary' },
   { key: 'iss', label: 'ISS', token: 'secondary' },
-  { key: 'irpj_csll', label: 'IRPJ/CSLL', token: 'destructive' },
 ];
 
 interface Props {
@@ -28,7 +30,7 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
   const [ano, setAno] = useState(new Date().getFullYear());
   const [modo, setModo] = useState<'absoluto' | 'relativo'>('relativo');
   const gridRef = useRef<HTMLDivElement>(null);
-  const { data, isLoading } = useHeatmapTributario(empresaId, ano);
+  const { data, isLoading, isError } = useHeatmapTributario(empresaId, ano);
 
   const fmtBRL = (v: number) =>
     v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
@@ -105,6 +107,10 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
       <CardContent>
         {isLoading ? (
           <Skeleton className="h-64 w-full" />
+        ) : isError ? (
+          <p className="text-sm text-destructive">
+            Não foi possível carregar o mapa de calor tributário. Tente novamente.
+          </p>
         ) : !data || data.celulas.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {data?.detalhe ?? 'Selecione uma empresa e ano para visualizar.'}
@@ -148,7 +154,7 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
                           transition={{ delay: i * 0.02 }}
                           title={
                             semLancamento
-                              ? `${trib.label} ${MESES[i]}/${ano}\nSem lançamento de faturamento neste mês`
+                              ? `${trib.label} ${MESES[i]}/${ano}\nSem apuração tributária neste mês`
                               : `${trib.label} ${MESES[i]}/${ano}\nValor: ${fmtBRL(c?.valor ?? 0)}${c?.variacao_mom != null ? `\nMoM: ${c.variacao_mom.toFixed(1)}%` : ''}`
                           }
                           className={cn(
@@ -175,6 +181,10 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
                 ))}
               </tbody>
             </table>
+            <p className="px-1 pt-2 text-[11px] text-muted-foreground">
+              Valores das apurações tributárias de cada competência. Célula tracejada é mês sem
+              apuração, não tributo zero. PIS/COFINS mostram o resíduo da transição da reforma.
+            </p>
           </div>
         )}
       </CardContent>

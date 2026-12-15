@@ -35,7 +35,10 @@ const COLUNA_POR_TRIBUTO: Record<Tributo, string> = {
   icms: 'icms_debitos',
   iss: 'iss_debitos',
 };
-const SELECT_APURACAO = ['mes', ...Object.values(COLUNA_POR_TRIBUTO)].join(', ');
+// Precisa listar toda coluna de COLUNA_POR_TRIBUTO: o select é literal porque o
+// cliente sem generics devolve GenericStringError quando a string é composta.
+const SELECT_APURACAO =
+  'mes, cbs_debitos, ibs_debitos, is_debitos, pis_residual, cofins_residual, icms_debitos, iss_debitos' as const;
 
 function respostaVazia(
   ano: number,
@@ -176,10 +179,11 @@ Deno.serve(
         }
 
         for (const row of apuracoes ?? []) {
-          const mes = Number(row.mes);
+          const reg = row as unknown as Record<string, unknown>;
+          const mes = Number(reg.mes);
           if (!(mes >= 1 && mes <= 12)) continue;
           const porTributo: Record<string, number> = {};
-          for (const t of TRIBUTOS) porTributo[t] = Number(row[COLUNA_POR_TRIBUTO[t]] ?? 0);
+          for (const t of TRIBUTOS) porTributo[t] = Number(reg[COLUNA_POR_TRIBUTO[t]] ?? 0);
           valoresPorMes.set(mes, porTributo);
         }
 
@@ -200,6 +204,12 @@ Deno.serve(
       // seguinte. O painel lê `meses_com_lancamento` para desenhar a célula
       // tracejada de "sem dado".
       const mesesComLancamento = [...valoresPorMes.keys()].sort((a, b) => a - b);
+
+      // Sem service key não houve leitura: devolve o contrato vazio em vez de
+      // estourar no reduce de pico/vale.
+      if (mesesComLancamento.length === 0) {
+        return jsonComCors(respostaSemFaturamento(ano, empresaId), 200, req);
+      }
 
       // Gerar células
       const celulas: CelulaHeatmap[] = [];
