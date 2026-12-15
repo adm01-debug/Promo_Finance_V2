@@ -238,7 +238,6 @@ export default function Clientes() {
                   columns={clientesColumns}
                   filename="clientes"
                   title="Relatório de Clientes"
-                  recurso="clientes"
                 />
                 <Button
                   size="lg"

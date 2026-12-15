@@ -1,16 +1,12 @@
-import { Download, FileSpreadsheet, FileText, ShieldAlert } from 'lucide-react';
+import { Download, FileSpreadsheet, FileText } from 'lucide-react';
 import { Button } from './button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './dropdown-menu';
 import { exportToCSV, exportToPDF, ExportColumn } from '@/lib/export-utils';
-import { useAuth } from '@/hooks/useAuth';
-import { registrarEventoExportacao } from '@/lib/seguranca/registrar-evento-exportacao';
 
 interface ExportMenuEmpresa {
   nome_fantasia?: string | null;
@@ -32,19 +28,8 @@ interface ExportMenuProps<T extends object> {
   title: string;
   empresa?: ExportMenuEmpresa;
   kpis?: ExportMenuKpis;
-  /**
-   * Identificador do recurso na trilha de auditoria (`audit_logs.table_name`).
-   * Sem ele a exportação não é registrada — informe sempre que exportar dado
-   * de cadastro ou financeiro.
-   */
-  recurso?: string;
 }
 
-/**
- * FIN-03/FIN-04/FIN-06: exportar dado de cadastro é operação sensível. O menu
- * só aparece para administrador ou financeiro e cada exportação vai para a
- * trilha de auditoria (`audit_logs`, action `EXPORT`).
- */
 export function ExportMenu<T extends object>({
   data,
   columns,
@@ -52,23 +37,7 @@ export function ExportMenu<T extends object>({
   title,
   empresa,
   kpis,
-  recurso,
 }: ExportMenuProps<T>) {
-  const { isAdmin, isFinanceiro, currentEmpresaId } = useAuth();
-  const podeExportar = isAdmin || isFinanceiro;
-
-  if (!podeExportar) return null;
-
-  const registrar = (formato: 'csv' | 'pdf') => {
-    if (!recurso) return;
-    void registrarEventoExportacao({
-      recurso,
-      formato,
-      registros: data.length,
-      empresaId: currentEmpresaId,
-    });
-  };
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -78,30 +47,23 @@ export function ExportMenu<T extends object>({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-          <ShieldAlert className="h-3.5 w-3.5" />A exportação fica registrada na trilha de auditoria
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
-          onClick={() => {
-            exportToCSV(data, columns, filename);
-            registrar('csv');
-          }}
+          onClick={() => exportToCSV(data, columns, filename)}
         >
           <FileSpreadsheet className="h-4 w-4" />
           Exportar Excel (CSV)
         </DropdownMenuItem>
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
-          onClick={() => {
+          onClick={() =>
             exportToPDF(data, columns, title, {
               empresa: empresa as
-                { nome_fantasia?: string; razao_social?: string; cnpj?: string } | undefined,
+                | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
+                | undefined,
               kpis,
-            });
-            registrar('pdf');
-          }}
+            })
+          }
         >
           <FileText className="h-4 w-4" />
           Exportar PDF
