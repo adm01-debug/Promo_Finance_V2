@@ -103,6 +103,7 @@ export default function ContasPagar() {
           columns={contasPagarColumns}
           filename="contas_pagar"
           title="Relatório de Contas a Pagar"
+          recurso="contas_pagar"
         />
         <Button
           size="lg"
