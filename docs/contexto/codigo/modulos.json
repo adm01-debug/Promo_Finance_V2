@@ -561,7 +561,7 @@
    "modulo": "components/analytics",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1052,
+   "linhas": 1065,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1056,19 +1056,44 @@
    "modulo": "components/bi",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1371,
+   "linhas": 1389,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 5,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useCreateMeta",
+    "useDeleteMeta",
+    "useHistoricoScoreSaude",
+    "useMetasFinanceiras",
+    "useRecomendacoesIA",
+    "useUpdateMeta"
+   ],
    "hooks_definidos": [],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "historico_score_saude",
+    "metas_financeiras",
+    "recomendacoes_metas_ia"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV",
+    "VITE_BLING_CLIENT_ID",
+    "VITE_RT_REF_CBS",
+    "VITE_RT_REF_IBS",
+    "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY",
+    "VITE_ZAPP_URL"
+   ],
    "flags": [],
    "papeis": [
     "button",
@@ -1084,6 +1109,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks",
     "lib"
    ],
    "pacotes_externos": [
@@ -2464,8 +2490,8 @@
   {
    "modulo": "components/contabilidade",
    "arquivos": 113,
-   "testes": 17,
-   "linhas": 19020,
+   "testes": 18,
+   "linhas": 19064,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9568,6 +9594,7 @@
     "components/asaas",
     "components/audit",
     "components/auth",
+    "components/bi",
     "components/bling",
     "components/boletos",
     "components/categorias",
@@ -11803,7 +11830,7 @@
    "modulo": "pages",
    "arquivos": 110,
    "testes": 1,
-   "linhas": 21358,
+   "linhas": 21351,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

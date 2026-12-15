@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
+  "commit": "d917968d7b773af45e78615351fd0f020413066b",
   "branch": "main",
-  "data_commit": "2026-12-15T06:44:58Z",
+  "data_commit": "2026-12-15T07:32:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d917968",
+    "data": "2026-12-15",
+    "assunto": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)"
+   },
    {
     "sha": "700f654",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "99cd820",
     "data": "2026-12-14",
     "assunto": "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)"
-   },
-   {
-    "sha": "0ce6c91",
-    "data": "2026-12-14",
-    "assunto": "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)"
    }
   ],
-  "arquivos_mudados_7d": 1089,
+  "arquivos_mudados_7d": 1098,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 197
+    "mudancas": 202
    },
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 162
+    "mudancas": 161
    },
    {
     "pasta": "src/pages/tributario",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 58
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 320
+    "commits": 321
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 59
+    "commits": 58
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5182,
-  "arquivos_codigo": 3355,
-  "linhas_codigo": 577152,
+  "arquivos_total": 5183,
+  "arquivos_codigo": 3356,
+  "linhas_codigo": 577245,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1247,
   "cron_jobs": 40,
-  "testes": 983,
+  "testes": 984,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1271,
-   "linhas": 207505
+   "arquivos": 1272,
+   "linhas": 207605
   },
   "src/config": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53946
+   "linhas": 53939
   },
   "src/routes": {
    "arquivos": 19,

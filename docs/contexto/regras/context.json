@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
+  "sha": "d917968d7b773af45e78615351fd0f020413066b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 07:25 UTC",
-  "files_total": 5216,
-  "code_files": 4696,
-  "code_lines": 668979
+  "generated_at": "2026-12-15 07:59 UTC",
+  "files_total": 5217,
+  "code_files": 4697,
+  "code_lines": 669073
  },
  "version": "1.3.2",
- "facts_hash": "273b17307001ad4b",
+ "facts_hash": "cae7e05fff08fa6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,7 +346,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1732,
-   ".tsx": 1477,
+   ".tsx": 1478,
    ".sql": 1340,
    ".mjs": 84,
    ".py": 46,
@@ -70584,6 +70584,9 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "historico_analises_preditivas",
+     "historico_score_saude",
+     "metas_financeiras",
+     "recomendacoes_metas_ia",
      "user_empresas",
      "vendedores",
      "vw_webhooks_recentes",
@@ -70593,7 +70596,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -71403,6 +71406,9 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "historico_analises_preditivas",
+     "historico_score_saude",
+     "metas_financeiras",
+     "recomendacoes_metas_ia",
      "user_empresas",
      "vendedores",
      "vw_contas_pagar_painel",
@@ -71414,7 +71420,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "/bitrix24",
@@ -77867,7 +77873,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1274,
+  "components_count": 1275,
   "hooks": [
    {
     "name": "useContacts",
@@ -81583,8 +81589,8 @@
   },
   {
    "module": "src/components",
-   "files": 1271,
-   "lines": 208776,
+   "files": 1272,
+   "lines": 208877,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82472,7 +82478,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54271,
+   "lines": 54264,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -141907,10 +141913,6 @@
    },
    {
     "file": "src/components/analytics/InadimplenciaKpis.tsx",
-    "line": "<span>-2.4% vs mês anterior</span>"
-   },
-   {
-    "file": "src/components/analytics/InadimplenciaKpis.tsx",
     "line": "Estimado via IA (72% de confiança)"
    },
    {
@@ -141920,10 +141922,6 @@
    {
     "file": "src/components/analytics/InadimplenciaSegmentada.tsx",
     "line": "transition={{ delay: index * 0.05 }}"
-   },
-   {
-    "file": "src/components/analytics/PredicaoTab.tsx",
-    "line": "O setor de \"Construção Civil\" apresentou um aumento de 15% na propensão de atraso"
    },
    {
     "file": "src/components/analytics/PredicaoTab.tsx",
@@ -143544,10 +143542,6 @@
    {
     "file": "src/pages/Configuracoes.tsx",
     "line": "<span>Atual: 20%</span>"
-   },
-   {
-    "file": "src/pages/Configuracoes.tsx",
-    "line": "<strong>12.4%</strong> ao centralizar compras de insumos via fornecedores em"
    },
    {
     "file": "src/pages/ContabilidadeHome.tsx",
@@ -146242,6 +146236,18 @@
    {
     "file": "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
     "name": "mostra estado vazio sem simulações"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
+    "name": "ElisaoStatCards — dados reais"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
+    "name": "não afirma gap de eficiência quando não há simulação salva"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
+    "name": "mostra o gap calculado e o regime da simulação mais recente"
    },
    {
     "file": "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
@@ -229345,12 +229351,11 @@
   },
   "src/components/analytics/InadimplenciaKpis.tsx": {
    "path": "src/components/analytics/InadimplenciaKpis.tsx",
-   "lines": 114,
+   "lines": 113,
    "exports": [
     "function InadimplenciaKpis"
    ],
    "percents": [
-    "<span>-2.4% vs mês anterior</span>",
     "Estimado via IA (72% de confiança)",
     "{formatCurrency((totaisRamo?.valor_vencido || 0) * 0.72)}"
    ]
@@ -229367,12 +229372,11 @@
   },
   "src/components/analytics/PredicaoTab.tsx": {
    "path": "src/components/analytics/PredicaoTab.tsx",
-   "lines": 194,
+   "lines": 208,
    "exports": [
     "function PredicaoTab"
    ],
    "percents": [
-    "O setor de \"Construção Civil\" apresentou um aumento de 15% na propensão de atraso",
     "transition={{ delay: idx * 0.1 }}"
    ]
   },
@@ -230711,7 +230715,7 @@
   },
   "src/components/bi/FuturisticDashboard.tsx": {
    "path": "src/components/bi/FuturisticDashboard.tsx",
-   "lines": 326,
+   "lines": 344,
    "exports": [
     "function FuturisticDashboard"
    ]
@@ -234780,7 +234784,7 @@
   },
   "src/components/contabilidade/LancamentosTab.tsx": {
    "path": "src/components/contabilidade/LancamentosTab.tsx",
-   "lines": 255,
+   "lines": 257,
    "exports": [
     "function LancamentosTab"
    ],
@@ -235248,7 +235252,7 @@
   },
   "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx": {
    "path": "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx",
-   "lines": 374,
+   "lines": 373,
    "exports": [
     "function VerificacaoIntegracoesPanel"
    ],
@@ -235866,7 +235870,7 @@
   },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "lines": 416,
+   "lines": 430,
    "exports": [
     "function ElisaoFiscalTab"
    ],
@@ -235917,7 +235921,7 @@
   },
   "src/components/contabilidade/elisao/ElisaoStatCards.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoStatCards.tsx",
-   "lines": 62,
+   "lines": 91,
    "exports": [
     "function ElisaoStatCards"
    ]
@@ -236087,6 +236091,16 @@
     "ElisaoDashboardCharts",
     "renderiza os dois gráficos quando há simulações",
     "mostra estado vazio sem simulações"
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "ElisaoStatCards — dados reais",
+    "não afirma gap de eficiência quando não há simulação salva",
+    "mostra o gap calculado e o regime da simulação mais recente"
    ]
   },
   "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx": {
@@ -285627,7 +285641,7 @@
   },
   "src/pages/ConciliacaoPendentes.tsx": {
    "path": "src/pages/ConciliacaoPendentes.tsx",
-   "lines": 244,
+   "lines": 238,
    "exports": [
     "function ConciliacaoPendentes"
    ],
@@ -285681,7 +285695,7 @@
   },
   "src/pages/Configuracoes.tsx": {
    "path": "src/pages/Configuracoes.tsx",
-   "lines": 409,
+   "lines": 408,
    "exports": [
     "function Configuracoes"
    ],
@@ -285692,8 +285706,7 @@
     "Erro ao salvar preferências"
    ],
    "percents": [
-    "<span>Atual: 20%</span>",
-    "<strong>12.4%</strong> ao centralizar compras de insumos via fornecedores em"
+    "<span>Atual: 20%</span>"
    ],
    "side_effects": [
     "asaas"
@@ -315197,10 +315210,29 @@
   }
  },
  "git": {
-  "sha": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
+  "sha": "d917968d7b773af45e78615351fd0f020413066b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d917968",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)",
+    "files": [
+     "src/components/analytics/InadimplenciaKpis.tsx",
+     "src/components/analytics/PredicaoTab.tsx",
+     "src/components/bi/FuturisticDashboard.tsx",
+     "src/components/contabilidade/LancamentosTab.tsx",
+     "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+     "src/components/contabilidade/elisao/ElisaoStatCards.tsx",
+     "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
+     "src/components/dashboard/MetasFinanceirasPanel.tsx",
+     "src/pages/ConciliacaoPendentes.tsx",
+     "src/pages/Configuracoes.tsx"
+    ]
+   },
    {
     "sha": "700f654",
     "date": "2026-12-15",
@@ -315632,17 +315664,6 @@
      "docs/ci/README.md",
      "docs/ci/kpi.json"
     ]
-   },
-   {
-    "sha": "7032b30",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)",
-    "files": [
-     "src/components/relatorios/RelatoriosModelos.tsx",
-     "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
-     "src/pages/Relatorios.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315675,6 +315696,10 @@
     3
    ],
    [
+    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+    2
+   ],
+   [
     ".impeccable/hook.cache.json",
     2
    ],
@@ -315699,14 +315724,6 @@
     2
    ],
    [
-    "src/components/relatorios/RelatoriosModelos.tsx",
-    2
-   ],
-   [
-    "src/pages/Relatorios.tsx",
-    2
-   ],
-   [
     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
     2
    ],
@@ -315724,6 +315741,10 @@
    ],
    [
     "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     2
    ]
   ]

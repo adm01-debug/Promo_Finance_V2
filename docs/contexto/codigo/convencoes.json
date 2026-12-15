@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (669)",
+   "co-localizado (__tests__) (670)",
    "outro (153)",
    "co-localizado (*.test) (106)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)",
    "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)",
    "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)",
    "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)",
-   "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)",
-   "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)"
+   "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

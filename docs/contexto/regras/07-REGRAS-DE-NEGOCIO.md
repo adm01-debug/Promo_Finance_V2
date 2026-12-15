@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `700f654bdc` · branch `main` · 2026-12-15 07:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d917968d7b` · branch `main` · 2026-12-15 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4734,11 +4734,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `transition={{ delay: i * 0.05 }}` | `src/components/admin/sso/SSOProvidersList.tsx` |
 | `(média ≥ 20% pior, ao menos 5 chamadas agora; ordenadas pelo tempo extra acumulado)` | `src/components/admin/telemetry/BaselineQueriesPanel.tsx` |
 | `transition={{ delay: 0.3 + i * 0.1 }}` | `src/components/alertas/AlertaComponents.tsx` |
-| `<span>-2.4% vs mês anterior</span>` | `src/components/analytics/InadimplenciaKpis.tsx` |
 | `Estimado via IA (72% de confiança)` | `src/components/analytics/InadimplenciaKpis.tsx` |
 | `{formatCurrency((totaisRamo?.valor_vencido \|\| 0) * 0.72)}` | `src/components/analytics/InadimplenciaKpis.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/analytics/InadimplenciaSegmentada.tsx` |
-| `O setor de "Construção Civil" apresentou um aumento de 15% na propensão de atraso` | `src/components/analytics/PredicaoTab.tsx` |
 | `transition={{ delay: idx * 0.1 }}` | `src/components/analytics/PredicaoTab.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/aprovacoes/AprovacoesPendentes.tsx` |
 | `transition={{ delay: index * 0.03 }}` | `src/components/aprovacoes/HistoricoAprovacoes.tsx` |
@@ -5025,7 +5023,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irpjBase = lucroReal * 0.15;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisCredito = baseCreditos * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisDebito = baseNormalPisCofins * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| … +202 linhas — lista completa em `context.json` | |
+| `if (baseCreditos < receitaLiquida * 0.3)` | `src/lib/tributario/calculadora/lucro-real.ts` |
+| `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
+| … +199 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6183,7 +6183,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7439 testes em 762 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7442 testes em 763 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6487,7 +6487,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
-| … +462 linhas — lista completa em `context.json` | | |
+| … +463 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

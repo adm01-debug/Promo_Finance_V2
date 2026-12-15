@@ -1895,7 +1895,7 @@
     "InadimplenciaKpis"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 112,
    "dominio": "components/analytics",
    "hooks_locais": [],
    "tabelas": [],
@@ -1927,7 +1927,7 @@
     "PredicaoTab"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 207,
    "dominio": "components/analytics",
    "hooks_locais": [],
    "tabelas": [],
@@ -2868,9 +2868,11 @@
     "FuturisticDashboard"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 343,
    "dominio": "components/bi",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useHistoricoScoreSaude"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -5212,7 +5214,7 @@
     "ElisaoFiscalTab"
    ],
    "export_default": null,
-   "linhas": 415,
+   "linhas": 429,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [
@@ -5230,7 +5232,7 @@
     "ElisaoStatCards"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 90,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [],
@@ -5509,7 +5511,7 @@
     "LancamentosTab"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 256,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useAuth",
@@ -6156,7 +6158,7 @@
     "VerificacaoIntegracoesPanel"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 372,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useVerificacaoIntegracoes"
@@ -15311,7 +15313,7 @@
     "ConciliacaoPendentes"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 237,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -15370,7 +15372,7 @@
     "Configuracoes"
    ],
    "export_default": "Configuracoes",
-   "linhas": 408,
+   "linhas": 407,
    "dominio": "pages",
    "hooks_locais": [
     "usePreferenciasSistema",
