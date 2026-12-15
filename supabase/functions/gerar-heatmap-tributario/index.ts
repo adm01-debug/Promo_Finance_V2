@@ -33,7 +33,6 @@ const TRIBUTOS = [
   'iss',
   'irpj_csll',
 ] as const;
-type Tributo = (typeof TRIBUTOS)[number];
 const COLUNA_POR_TRIBUTO: Record<string, string> = {
   cbs: 'cbs_debitos',
   ibs: 'ibs_debitos',
@@ -111,7 +110,6 @@ const ReqBodySchema = z.object({
     .default(() => new Date().getFullYear()),
 });
 
-
 Deno.serve(
   withEdgeObservability('gerar-heatmap-tributario', async (req) => {
     if (req.method === 'OPTIONS') return respostaPreflight(req);
@@ -163,11 +161,7 @@ Deno.serve(
           .eq('ano', ano);
         if (erroFat) {
           console.error('gerar-heatmap-tributario: falha ao ler faturamento_mensal', erroFat);
-          return jsonComCors(
-            { error: 'Erro ao consultar o faturamento do ano' },
-            500,
-            req
-          );
+          return jsonComCors({ error: 'Erro ao consultar o faturamento do ano' }, 500, req);
         }
 
         // Apuração por tributo — a única fonte real de valor por espécie. Aqui
@@ -178,12 +172,11 @@ Deno.serve(
           .eq('empresa_id', empresaId)
           .eq('ano', ano);
         if (erroApuracao) {
-          console.error('gerar-heatmap-tributario: falha ao ler apuracoes_tributarias', erroApuracao);
-          return jsonComCors(
-            { error: 'Erro ao consultar a apuracao tributaria do ano' },
-            500,
-            req
+          console.error(
+            'gerar-heatmap-tributario: falha ao ler apuracoes_tributarias',
+            erroApuracao
           );
+          return jsonComCors({ error: 'Erro ao consultar a apuracao tributaria do ano' }, 500, req);
         }
 
         for (const row of apuracoes ?? []) {
@@ -191,9 +184,8 @@ Deno.serve(
           const mes = Number(reg.mes);
           if (!(mes >= 1 && mes <= 12)) continue;
           const porTributo: Record<string, number> = {};
-          for (const t of TRIBUTOS)
-            porTributo[t] =
-              t === 'irpj_csll' ? (porTributo[t] ?? 0) : Number(reg[COLUNA_POR_TRIBUTO[t]] ?? 0);
+          for (const t of Object.keys(COLUNA_POR_TRIBUTO))
+            porTributo[t] = Number(reg[COLUNA_POR_TRIBUTO[t]] ?? 0);
           valoresPorMes.set(mes, porTributo);
         }
 

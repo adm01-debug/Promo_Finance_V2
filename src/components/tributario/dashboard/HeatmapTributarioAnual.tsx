@@ -9,9 +9,6 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-// Espécies que existem em `apuracoes_tributarias`. IRPJ/CSLL saiu: não há
-// valor apurado para ele em nenhuma tabela, então a linha só poderia ser
-// inventada (antes era receita × 3,4%).
 const TRIBUTOS = [
   { key: 'cbs', label: 'CBS', token: 'cbs' },
   { key: 'ibs', label: 'IBS', token: 'ibs' },
@@ -20,6 +17,7 @@ const TRIBUTOS = [
   { key: 'cofins', label: 'COFINS', token: 'primary' },
   { key: 'icms', label: 'ICMS', token: 'secondary' },
   { key: 'iss', label: 'ISS', token: 'secondary' },
+  { key: 'irpj_csll', label: 'IRPJ/CSLL', token: 'destructive' },
 ];
 
 interface Props {
@@ -184,7 +182,7 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
             <p className="px-1 pt-2 text-[11px] text-muted-foreground">
               Valores das apurações tributárias de cada competência. Célula tracejada é mês sem
               apuração, não tributo zero. PIS/COFINS mostram o resíduo da transição da reforma.
-            </p>
+            </p>{' '}
           </div>
         )}
       </CardContent>
