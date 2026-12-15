@@ -313,7 +313,11 @@ async function executarConsultaComTimeouts(
   });
 }
 
-async function handleAdmin(admin: Record<string, unknown>, deps: RuntimeDeps): Promise<Response> {
+async function handleAdmin(
+  admin: Record<string, unknown>,
+  deps: RuntimeDeps,
+  req?: Request
+): Promise<Response> {
   const serviceKey = runtimeValue(deps.serviceKey, 'SUPABASE_SERVICE_ROLE_KEY');
   const supabaseUrl = runtimeValue(deps.supabaseUrl, 'SUPABASE_URL');
   const fetchImpl = deps.fetchImpl ?? fetch;
@@ -331,15 +335,15 @@ async function handleAdmin(admin: Record<string, unknown>, deps: RuntimeDeps): P
     (r) => r.method === method && r.pattern.test(path)
   );
   if (rotaProibida) {
-    return json({ error: rotaProibida.motivo, motivo: 'rota_proibida' }, 403);
+    return problem(req, 'FORBIDDEN', rotaProibida.motivo, undefined, { motivo: 'rota_proibida' });
   }
   if (method !== 'GET' && !escritaPermitida(deps.allowWrite)) {
-    return json(
-      {
-        error: 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
-        motivo: 'somente_leitura',
-      },
-      403
+    return problem(
+      req,
+      'FORBIDDEN',
+      'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
+      undefined,
+      { motivo: 'somente_leitura' }
     );
   }
   const erroRota = validarAdminMetodoERota(path, method);
@@ -548,19 +552,15 @@ export function createHandler(deps: RuntimeDeps = {}) {
     // FIN-02: sem MCP_ALLOW_WRITE=true o gateway é somente leitura.
     const modoEscrita = escritaPermitida(deps.allowWrite);
     const bloqueioEscrita = (): Response =>
-      json(
-        {
-          error: 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado',
-          motivo: 'somente_leitura',
-        },
-        403
-      );
+      problem(req, 'FORBIDDEN', 'mcp-query em modo somente leitura: MCP_ALLOW_WRITE nao habilitado', undefined, {
+        motivo: 'somente_leitura',
+      });
 
     if (body.admin) {
       if (!modoEscrita && String(body.admin.method ?? 'GET').toUpperCase() !== 'GET') {
         return bloqueioEscrita();
       }
-      return await handleAdmin(body.admin, deps);
+      return await handleAdmin(body.admin, deps, req);
     }
     if (body.stmts_b64) {
       if (!modoEscrita) return bloqueioEscrita();
