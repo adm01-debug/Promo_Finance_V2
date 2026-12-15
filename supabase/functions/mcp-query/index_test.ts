@@ -42,6 +42,7 @@ class MockSqlClient implements SqlClient {
 Deno.test('handler retorna 401 quando o segredo não é enviado', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
   const response = await handler(makeRequest({ sql: 'SELECT 1' }, null));
@@ -51,6 +52,7 @@ Deno.test('handler retorna 401 quando o segredo não é enviado', async () => {
 Deno.test('handler retorna 401 quando o segredo é inválido', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
   const response = await handler(makeRequest({ sql: 'SELECT 1' }, 'segredo-errado'));
@@ -61,6 +63,7 @@ Deno.test('handler bloqueia ataque antes de tocar no banco', async () => {
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -84,6 +87,7 @@ Deno.test('handler aceita SELECT legítimo e executa em transação READ ONLY', 
   const client = new MockSqlClient();
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => client,
   });
@@ -107,6 +111,7 @@ Deno.test('handler aplica timeout também em escrita única', async () => {
   const client = new MockSqlClient();
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => client,
   });
@@ -129,6 +134,7 @@ Deno.test('handler limita quantidade de statements na transação antes do banco
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -153,6 +159,7 @@ Deno.test('handler rejeita stmt transacional não-string antes do banco', async 
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -173,6 +180,7 @@ Deno.test('handler rejeita stmt transacional não-string antes do banco', async 
 Deno.test('handler rejeita transação só com statements vazios', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => new MockSqlClient(),
   });
@@ -192,6 +200,7 @@ Deno.test('handler rejeita sql acima do limite de bytes antes do banco', async (
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -213,6 +222,7 @@ Deno.test('handler rejeita sql_b64 superdimensionado antes de decodificar', asyn
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -234,6 +244,7 @@ Deno.test('handler rejeita stmts_b64 superdimensionado antes de decodificar', as
   let tocouNoBanco = false;
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => {
       tocouNoBanco = true;
@@ -254,6 +265,7 @@ Deno.test('handler rejeita stmts_b64 superdimensionado antes de decodificar', as
 Deno.test('handler rejeita payload bruto acima de 2 MiB antes do parse', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
 
@@ -266,6 +278,7 @@ Deno.test('handler rejeita payload bruto acima de 2 MiB antes do parse', async (
 Deno.test('handler rejeita content-length inválido antes do parse', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
 
@@ -279,6 +292,7 @@ Deno.test('handler rejeita content-length inválido antes do parse', async () =>
 Deno.test('handler rejeita body vazio com invalid json', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
 
@@ -292,6 +306,7 @@ Deno.test('handler rejeita body vazio com invalid json', async () => {
 Deno.test('handler exige exatamente um modo por request', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
   });
 
@@ -318,6 +333,7 @@ Deno.test('handler aplica timeout também em transação mista', async () => {
   const client = new MockSqlClient();
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => client,
   });
@@ -341,6 +357,7 @@ Deno.test('handler aplica timeout também em transação mista', async () => {
 Deno.test('handler rejeita bypass de escrita ampla com predicado não-identitário', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     dbUrl: 'postgres://mock',
     getSql: () => new MockSqlClient(),
   });
@@ -359,6 +376,7 @@ Deno.test(
   async () => {
     const handler = createHandler({
       secret: 'segredo-correto',
+      allowWrite: 'true',
       serviceKey: 'srv',
       supabaseUrl: 'https://supabase.local',
       fetchImpl: async () => new Response('{}'),
@@ -389,6 +407,7 @@ Deno.test(
 Deno.test('handler limita body e resposta do proxy admin', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     serviceKey: 'srv',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async () => new Response('x'.repeat(1024 * 1024 + 1)),
@@ -501,6 +520,7 @@ Deno.test('handler em modo somente leitura recusa POST no proxy admin (FIN-02)',
   const chamadas: string[] = [];
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     serviceKey: 'srv',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async (input) => {
@@ -581,6 +601,7 @@ Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<buck
 Deno.test('handler aborta proxy admin em timeout', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
+    allowWrite: 'true',
     serviceKey: 'srv',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: (_input, init) =>
