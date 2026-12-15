@@ -18,6 +18,10 @@ const _EvidBodySchema = z.object({
   // (financeiro/tributario/conformidade). "sistema" (audit_logs) não tem
   // empresa_id — é trilha de plataforma, não de tenant.
   empresa_id: z.string().uuid().optional(),
+  // FIN-08: o pacote tem até 50.000 linhas por escopo de trilha/dado
+  // financeiro. Gerar sem justificativa registrada impedia saber por que
+  // alguém tirou o dado da plataforma.
+  justificativa: z.string().trim().min(10).max(500),
 });
 
 type Escopo = 'financeiro' | 'tributario' | 'sistema' | 'conformidade';
@@ -27,7 +31,11 @@ interface Body {
   periodo_fim: string;
   escopos: Escopo[];
   empresa_id?: string;
+  justificativa: string;
 }
+
+/** FIN-08: o link expira em minutos — o download tem de ser imediato. */
+const VALIDADE_LINK_SEGUNDOS = 10 * 60;
 
 // "sistema" (audit_logs) é trilha de plataforma, sem empresa_id — os
 // outros 3 escopos têm dado por empresa e vazam cross-tenant sem filtro.
@@ -196,7 +204,7 @@ Windows: Get-FileHash trilha-financeira.csv -Algorithm SHA256
 
   const { data: signed, error: signErr } = await admin.storage
     .from('relatorios-tributarios')
-    .createSignedUrl(storagePath, 60 * 60 * 24 * 7);
+    .createSignedUrl(storagePath, VALIDADE_LINK_SEGUNDOS);
   if (signErr) throw signErr;
 
   const { data: pacote, error: insErr } = await admin
@@ -224,7 +232,7 @@ Windows: Get-FileHash trilha-financeira.csv -Algorithm SHA256
     `Pacote de evidências gerado | período=${body.periodo_inicio}→${body.periodo_fim} | ` +
     `escopos=${escopos.join(',')} | arquivos=${Object.keys(arquivos).length} | ` +
     `linhas_total=${totalLinhas} | tamanho=${(zipBytes.byteLength / 1024 / 1024).toFixed(2)}MB | ` +
-    `storage=${storagePath}`;
+    `storage=${storagePath} | justificativa=${body.justificativa}`;
 
   const { error: auditErr } = await admin.rpc('log_audit', {
     _action: 'EXPORT',
@@ -238,6 +246,8 @@ Windows: Get-FileHash trilha-financeira.csv -Algorithm SHA256
       periodo_inicio: body.periodo_inicio,
       periodo_fim: body.periodo_fim,
       escopos,
+      justificativa: body.justificativa,
+      validade_link_segundos: VALIDADE_LINK_SEGUNDOS,
       manifest, // contém arquivos + sha256 + gerado_em
     },
     _details: detalhes,
