@@ -206,6 +206,8 @@ const opcionais = new Set([
   'TWILIO_FROM',
   'ZENVIA_TOKEN',
   'ZENVIA_FROM',
+  // _shared/zapp-link cai no endereco de producao do Zapp quando ausente
+  'ZAPP_URL',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,
