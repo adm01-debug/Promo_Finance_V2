@@ -1,11 +1,11 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { exigirInternaOuUsuario, exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
+import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 
 const WhatsappAnalyzerBodySchema = z.object({
   record: z.object({
@@ -14,8 +14,19 @@ const WhatsappAnalyzerBodySchema = z.object({
   }),
 });
 
-serve(
-  withEdgeObservability('whatsapp-ai-analyzer', async (req) => {
+/**
+ * Vínculo do usuário com a empresa do registro. Injetado para o teste exercitar
+ * o caminho de usuário sem montar o Supabase de serviço.
+ */
+type VerificarVinculo = typeof import('../_shared/auth-guard.ts').exigirVinculoEmpresa;
+
+export interface DepsAnalise extends DepsServico {
+  verificarVinculo: VerificarVinculo;
+  fetch: typeof fetch;
+}
+
+export function createHandler(deps: DepsAnalise = depsPadrao()) {
+  return async (req: Request): Promise<Response> => {
     const corsHeaders = corsHeadersPara(req);
 
     if (req.method === 'OPTIONS') {
@@ -31,10 +42,7 @@ serve(
       const guard = await exigirInternaOuUsuario(req, 'whatsapp-ai-analyzer');
       if (!guard.ok) return guard.resposta;
 
-      const supabaseClient = createClient(
-        Deno.env.get('SUPABASE_URL') ?? '',
-        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-      );
+      const supabaseClient = deps.supabase();
 
       // STEP 36: só a chamada de usuário é limitada; a interna roda por evento.
       if (guard.dados.origem === 'usuario') {
@@ -54,41 +62,6 @@ serve(
       const validation = await validateContract(WhatsappAnalyzerBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const { id, mensagem } = validation.data.record;
-
-      // Call AI Gateway (OpenAI)
-      const prompt = `Analise a seguinte mensagem de cobrança enviada via WhatsApp para um cliente inadimplente e forneça um JSON com:
-    1. sentimento: (positivo, neutro, negativo, agressivo)
-    2. resumo: Um resumo curto (máx 100 caracteres) da intenção da mensagem.
-    3. proxima_acao: Uma sugestão de próxima etapa (ex: "Aguardar 24h", "Ligar para o financeiro", "Enviar para protesto").
-
-    Mensagem: "${mensagem}"
-
-    Retorne APENAS o JSON no formato:
-    {"sentimento": "...", "resumo": "...", "proxima_acao": "..."}`;
-
-      const aiResponse = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${Deno.env.get('OPENAI_API_KEY')}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'openai/gpt-4o-mini',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é um assistente especialista em recuperação de crédito e análise de comunicação de cobrança.',
-            },
-            { role: 'user', content: prompt },
-          ],
-          temperature: 0.3,
-        }),
-      });
-
-      const aiData = await aiResponse.json();
-      const content = aiData.choices[0].message.content;
-      const insights = JSON.parse(content.replace(/```json|```/g, ''));
 
       // SEG-02: o UPDATE roda com service_role, que ignora RLS. Sem conferir a
       // empresa do registro, qualquer usuário logado sobrescrevia a análise de
@@ -111,10 +84,45 @@ serve(
         if (!empresaDoRegistro) {
           return problem(req, 'FORBIDDEN', 'Registro sem empresa vinculada.');
         }
-        const vinculo = await exigirVinculoEmpresa(guard.dados.userId, empresaDoRegistro, req);
+        const vinculo = await deps.verificarVinculo(usuarioId, empresaDoRegistro, req);
         if (!vinculo.ok) return vinculo.resposta;
         filtroEmpresas.push(...vinculo.dados.empresaIds);
       }
+
+      // Call AI Gateway (OpenAI)
+      const prompt = `Analise a seguinte mensagem de cobrança enviada via WhatsApp para um cliente inadimplente e forneça um JSON com:
+    1. sentimento: (positivo, neutro, negativo, agressivo)
+    2. resumo: Um resumo curto (máx 100 caracteres) da intenção da mensagem.
+    3. proxima_acao: Uma sugestão de próxima etapa (ex: "Aguardar 24h", "Ligar para o financeiro", "Enviar para protesto").
+
+    Mensagem: "${mensagem}"
+
+    Retorne APENAS o JSON no formato:
+    {"sentimento": "...", "resumo": "...", "proxima_acao": "..."}`;
+
+      const aiResponse = await deps.fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${deps.env('OPENAI_API_KEY')}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'openai/gpt-4o-mini',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um assistente especialista em recuperação de crédito e análise de comunicação de cobrança.',
+            },
+            { role: 'user', content: prompt },
+          ],
+          temperature: 0.3,
+        }),
+      });
+
+      const aiData = await aiResponse.json();
+      const content = aiData.choices[0].message.content;
+      const insights = JSON.parse(content.replace(/```json|```/g, ''));
 
       // Update the record in Supabase
       let updateQuery = supabaseClient
@@ -125,8 +133,8 @@ serve(
           ia_proxima_acao: insights.proxima_acao,
         })
         .eq('id', id);
-      // Cinto e suspensórios: se empresa_id mudou entre o SELECT e o UPDATE,
-      // nenhuma linha é atingida em vez de gravar em outro tenant.
+      // Cinto e suspensórios: se a empresa do registro mudasse entre o SELECT e
+      // o UPDATE, nenhuma linha é atingida em vez de gravar em outro tenant.
       if (filtroEmpresas.length > 0) updateQuery = updateQuery.in('empresa_id', filtroEmpresas);
 
       const { data: atualizados, error: updateError } = await updateQuery.select('id');
@@ -142,5 +150,27 @@ serve(
     } catch (error) {
       return problem(req, 'INTERNAL', (error as Error).message);
     }
-  })
-);
+  };
+}
+
+function depsPadrao(): DepsAnalise {
+  return {
+    supabase: () =>
+      createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+      ) as unknown as SupabaseClient,
+    env: depsServicoPadrao.env,
+    verificarVinculo: async (userId, empresaId, req) => {
+      const { exigirVinculoEmpresa } = await import('../_shared/auth-guard.ts');
+      return exigirVinculoEmpresa(userId, empresaId, req);
+    },
+    fetch: (...args) => fetch(...args),
+  };
+}
+
+export const handler = createHandler();
+
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability('whatsapp-ai-analyzer', handler));
+}
