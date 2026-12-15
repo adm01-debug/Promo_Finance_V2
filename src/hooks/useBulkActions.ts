@@ -283,7 +283,9 @@ export function useBulkActions<T extends { id: string }>({
         icon: Trash2,
         variant: 'destructive' as const,
         confirm: {
-          title: TABELAS_DE_NEGOCIO.has(tableName) ? 'Confirmar arquivamento' : 'Confirmar exclusão',
+          title: TABELAS_DE_NEGOCIO.has(tableName)
+            ? 'Confirmar arquivamento'
+            : 'Confirmar exclusão',
           description: TABELAS_DE_NEGOCIO.has(tableName)
             ? `Deseja arquivar ${selectionCount} item(s) selecionado(s)? Eles saem da lista, mas o histórico é preservado.`
             : `Deseja excluir ${selectionCount} item(s) selecionado(s)? Esta ação não pode ser desfeita.`,
