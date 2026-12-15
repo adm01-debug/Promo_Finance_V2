@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4953867b1b` · branch `main` · 2026-12-15 08:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e822a36a02` · branch `main` · 2026-12-15 08:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5380,7 +5380,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ini = toIsoDate(startOfDay(subDays(hoje, 29)));` | `src/components/contabilidade/RazaoDiarioTab.tsx` |
 | `ini = toIsoDate(startOfDay(subDays(hoje, 6)));` | `src/components/contabilidade/RazaoDiarioTab.tsx` |
 | `copyTimer.current = setTimeout(() => setHashCopied(false), 2000);` | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
-| `await new Promise((r) => setTimeout(r, 2000));` | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
 | `copyTimerRef.current = setTimeout(() => setIsCopied(false), 2000);` | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
 | `const t = setTimeout(() => setRascunhoRestaurado(false), 4000);` | `src/components/contabilidade/sped-contabil/useSpedContabilState.ts` |
 | `setTimeout(() => setExportStatus('idle'), 4000);` | `src/components/contabilidade/sped-contabil/useSpedContabilState.ts` |
@@ -6100,7 +6099,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
-| … +1002 linhas — lista completa em `context.json` | |
+| … +1003 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6183,7 +6182,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7445 testes em 764 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7452 testes em 766 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6487,7 +6486,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
-| … +464 linhas — lista completa em `context.json` | | |
+| … +466 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

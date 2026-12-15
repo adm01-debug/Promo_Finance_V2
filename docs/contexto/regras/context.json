@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4953867b1b47b66148b390ace02457baf7cfa4e4",
+  "sha": "e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 08:20 UTC",
-  "files_total": 5218,
-  "code_files": 4698,
-  "code_lines": 669210
+  "generated_at": "2026-12-15 08:42 UTC",
+  "files_total": 5220,
+  "code_files": 4700,
+  "code_lines": 669471
  },
  "version": "1.3.2",
- "facts_hash": "108211632baf4f2e",
+ "facts_hash": "727235141ee0c4f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,7 +346,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1732,
-   ".tsx": 1479,
+   ".tsx": 1481,
    ".sql": 1340,
    ".mjs": 84,
    ".py": 46,
@@ -71734,6 +71734,7 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "historico_conciliacao_ia",
      "lancamentos_contabeis",
      "notas_fiscais",
      "partidas_contabeis",
@@ -77873,7 +77874,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1275,
+  "components_count": 1277,
   "hooks": [
    {
     "name": "useContacts",
@@ -81589,8 +81590,8 @@
   },
   {
    "module": "src/components",
-   "files": 1272,
-   "lines": 208877,
+   "files": 1274,
+   "lines": 209127,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -81628,6 +81629,7 @@
     "feedback_conciliacao_ia",
     "fornecedores",
     "historico_cobrancas_boletos",
+    "historico_conciliacao_ia",
     "itens_pedido_compra",
     "login_attempts",
     "logs_baixa_automatica",
@@ -82478,7 +82480,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54264,
+   "lines": 54275,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -84755,6 +84757,9 @@
     ]
    },
    "historico_conciliacao_ia": {
+    "ref": [
+     "src/components/contabilidade/ValidacoesPreSpedDialog.tsx"
+    ],
     "select": [
      "src/hooks/useAuditoriaIA.ts",
      "src/hooks/useHistoricoConciliacaoIA.ts",
@@ -94724,6 +94729,10 @@
    {
     "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
     "msg": "Erro ao copiar hash"
+   },
+   {
+    "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+    "msg": "Não foi possível enviar as inconsistências para a Auditoria IA"
    },
    {
     "file": "src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts",
@@ -124337,6 +124346,18 @@
    },
    {
     "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+    "field": "tipo",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+    "field": "tipo",
+    "value": "aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
     "field": "status",
     "value": "rejeitado",
     "kind": "compara"
@@ -140843,10 +140864,6 @@
    },
    {
     "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
-    "line": "await new Promise((r) => setTimeout(r, 2000));"
-   },
-   {
-    "file": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
     "line": "copyTimerRef.current = setTimeout(() => setIsCopied(false), 2000);"
    },
    {
@@ -145350,6 +145367,18 @@
     "name": "preenchido, "
    },
    {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+    "name": "AcordoParcelamentoDialog — proposta aceita na Negociacao IA"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+    "name": "pre-preenche desconto, parcelas e observacoes da proposta"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+    "name": "abre com desconto zero e 3 parcelas quando nao ha proposta"
+   },
+   {
     "file": "src/components/cobranca/__tests__/AcordosAtivosPanel.test.tsx",
     "name": "AcordosAtivosPanel"
    },
@@ -146144,6 +146173,22 @@
    {
     "file": "src/components/contabilidade/__tests__/LivroRazaoTab.test.tsx",
     "name": "mostra o erro do banco"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+    "name": "ValidacoesPreSpedDialog — Corrigir com IA persiste as inconsistencias"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+    "name": "grava erros e avisos em historico_conciliacao_ia"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+    "name": "nao grava nada nem reporta sucesso quando a escrita falha"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+    "name": "informa quando nao ha inconsistencias a enviar"
    },
    {
     "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.test.tsx",
@@ -198122,6 +198167,15 @@
       "escreve:supabase/functions/log-sped-bitrix24/index.ts",
       "filtra:src/hooks/useSpedEcfHistorico.ts"
      ],
+     "erro": [
+      "compara:supabase/functions/credito-analise/index.ts",
+      "escreve:src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+      "escreve:supabase/functions/credito-analise/index.ts"
+     ],
+     "aviso": [
+      "escreve:src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+      "escreve:src/lib/sefaz-rejection-monitor.ts"
+     ],
      "receita": [
       "compara:src/components/contabilidade/dre-balanco/DreView.tsx",
       "compara:src/components/demonstrativos/ContasNaoClassificadasDialog.tsx",
@@ -198500,9 +198554,6 @@
       "escreve:src/lib/magic-bytes.ts",
       "escreve:supabase/functions/_shared/magic-bytes.ts"
      ],
-     "aviso": [
-      "escreve:src/lib/sefaz-rejection-monitor.ts"
-     ],
      "Tipo": [
       "escreve:src/lib/conciliacao/mapeamento-extrato.ts"
      ],
@@ -198742,10 +198793,6 @@
       "escreve:supabase/functions/credito-analise/index.ts"
      ],
      "sem_destino": [
-      "escreve:supabase/functions/credito-analise/index.ts"
-     ],
-     "erro": [
-      "compara:supabase/functions/credito-analise/index.ts",
       "escreve:supabase/functions/credito-analise/index.ts"
      ],
      "twilio": [
@@ -231633,14 +231680,14 @@
   },
   "src/components/cobranca/AcordoParcelamentoDialog.tsx": {
    "path": "src/components/cobranca/AcordoParcelamentoDialog.tsx",
-   "lines": 421,
+   "lines": 446,
    "exports": [
     "function AcordoParcelamentoDialog"
    ]
   },
   "src/components/cobranca/AcordoParcelamentoDialog.types.ts": {
    "path": "src/components/cobranca/AcordoParcelamentoDialog.types.ts",
-   "lines": 14,
+   "lines": 18,
    "exports": [
     "type FormValues",
     "interface AcordoParcelamentoDialogProps"
@@ -231781,6 +231828,7 @@
    "path": "src/components/cobranca/NegociacaoIA.tsx",
    "lines": 353,
    "exports": [
+    "interface PropostaNegociacao",
     "function NegociacaoIA"
    ],
    "invokes": [
@@ -232149,6 +232197,21 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx": {
+   "path": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "rule_comments": [
+    "abria com desconto 0 e 3 parcelas — o acordo criado ignorava a proposta. Este",
+    "teste garante que desconto, parcelas e observacoes sao pre-preenchidos a"
+   ],
+   "doc": "A proposta aceita na Negociacao IA precisa chegar ao formulario do acordo. Antes, `onPropostaAceita` nao era ligado em Cobrancas.tsx e o dialogo sempre abria com desconto 0 e 3 parcelas — o acordo criado ignorava a proposta. Este teste garante que desconto, parcelas e observacoes sao pre-preenchidos …",
+   "tests": [
+    "AcordoParcelamentoDialog — proposta aceita na Negociacao IA",
+    "pre-preenche desconto, parcelas e observacoes da proposta",
+    "abre com desconto zero e 3 parcelas quando nao ha proposta"
    ]
   },
   "src/components/cobranca/__tests__/AcordosAtivosPanel.test.tsx": {
@@ -235228,15 +235291,32 @@
   },
   "src/components/contabilidade/ValidacoesPreSpedDialog.tsx": {
    "path": "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
-   "lines": 211,
+   "lines": 244,
    "exports": [
     "function ValidacoesPreSpedDialog"
    ],
+   "tables": [
+    {
+     "table": "historico_conciliacao_ia",
+     "op": "ref"
+    }
+   ],
    "errors": [
     ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogHeader,\n  DialogTitle,\n} from ",
-    "Erro ao copiar hash"
+    "Erro ao copiar hash",
+    "Não foi possível enviar as inconsistências para a Auditoria IA"
    ],
    "status_values": [
+    {
+     "field": "tipo",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "aviso",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "rejeitado",
@@ -235251,7 +235331,6 @@
     }
    ],
    "temporal": [
-    "await new Promise((r) => setTimeout(r, 2000));",
     "copyTimerRef.current = setTimeout(() => setIsCopied(false), 2000);"
    ]
   },
@@ -235348,6 +235427,22 @@
     "pede a seleção de empresa quando não há empresa",
     "pede a seleção de conta e mantém CSV/Imprimir desabilitados",
     "mostra o erro do banco"
+   ]
+  },
+  "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx": {
+   "path": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "rule_comments": [
+    "* Antes o handler apenas esperava 2s e mostrava toast de sucesso, sem gravar",
+    "alcancavel apenas pela guarda interna do handler."
+   ],
+   "doc": "\"Corrigir com IA\" precisa PERSISTIR as inconsistencias. Antes o handler apenas esperava 2s e mostrava toast de sucesso, sem gravar nada: o usuario acreditava que as validacoes tinham ido para a Auditoria IA e nada chegava la. Este teste prova a escrita em historico_conciliacao_ia com os erros e avis …",
+   "tests": [
+    "ValidacoesPreSpedDialog — Corrigir com IA persiste as inconsistencias",
+    "grava erros e avisos em historico_conciliacao_ia",
+    "nao grava nada nem reporta sucesso quando a escrita falha",
+    "informa quando nao ha inconsistencias a enviar"
    ]
   },
   "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.test.tsx": {
@@ -285552,7 +285647,7 @@
   },
   "src/pages/Cobrancas.tsx": {
    "path": "src/pages/Cobrancas.tsx",
-   "lines": 421,
+   "lines": 432,
    "exports": [
     "function Cobrancas"
    ],
@@ -315233,10 +315328,25 @@
   }
  },
  "git": {
-  "sha": "4953867b1b47b66148b390ace02457baf7cfa4e4",
+  "sha": "e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e822a36",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)",
+    "files": [
+     "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+     "src/components/cobranca/AcordoParcelamentoDialog.types.ts",
+     "src/components/cobranca/NegociacaoIA.tsx",
+     "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+     "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
+     "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
+     "src/pages/Cobrancas.tsx"
+    ]
+   },
    {
     "sha": "4953867",
     "date": "2026-12-15",
@@ -315671,23 +315781,6 @@
      "supabase/functions/processar-nf-ocr/index.ts",
      "supabase/functions/whatsapp-ai-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "913b9e4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#1017)",
-    "files": [
-     "docs/CSP_REVISAO.md",
-     "docs/MIGRATION_CHECKLIST.md",
-     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
-     "docs/SECURITY.md",
-     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-     "docs/migracao/PLANO-CORRECAO-60-ETAPAS.md",
-     "src/components/contas-pagar/ContaPagarFormFields.tsx",
-     "src/components/ui/info-tooltip.tsx",
-     "src/components/ui/table.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315716,8 +315809,8 @@
     3
    ],
    [
-    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-    3
+    "src/pages/Cobrancas.tsx",
+    2
    ],
    [
     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
@@ -315740,7 +315833,7 @@
     2
    ],
    [
-    "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
+    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     2
    ],
    [

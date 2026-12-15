@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4953867b1b47b66148b390ace02457baf7cfa4e4",
+  "commit": "e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06",
   "branch": "main",
-  "data_commit": "2026-12-15T07:58:17Z",
+  "data_commit": "2026-12-15T08:39:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e822a36",
+    "data": "2026-12-15",
+    "assunto": "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)"
+   },
    {
     "sha": "4953867",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "7c90b6e",
     "data": "2026-12-14",
     "assunto": "fix(tesouraria): transferencia recusa saldo insuficiente e invalida views (etapa 042) (#1047)"
-   },
-   {
-    "sha": "825e612",
-    "data": "2026-12-14",
-    "assunto": "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)"
    }
   ],
-  "arquivos_mudados_7d": 1101,
+  "arquivos_mudados_7d": 1107,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 202
+    "mudancas": 204
    },
    {
     "pasta": "src/components/admin",
@@ -230,11 +230,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 10
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/Cobrancas.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 323
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 57
+    "commits": 56
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5184,
-  "arquivos_codigo": 3357,
-  "linhas_codigo": 577381,
+  "arquivos_total": 5186,
+  "arquivos_codigo": 3359,
+  "linhas_codigo": 577640,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1247,
   "cron_jobs": 40,
-  "testes": 985,
+  "testes": 987,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1272,
-   "linhas": 207605
+   "arquivos": 1274,
+   "linhas": 207853
   },
   "src/config": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53939
+   "linhas": 53950
   },
   "src/routes": {
    "arquivos": 19,

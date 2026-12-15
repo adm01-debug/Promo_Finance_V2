@@ -1668,8 +1668,8 @@
   {
    "modulo": "components/cobranca",
    "arquivos": 25,
-   "testes": 11,
-   "linhas": 5378,
+   "testes": 12,
+   "linhas": 5407,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2490,8 +2490,8 @@
   {
    "modulo": "components/contabilidade",
    "arquivos": 113,
-   "testes": 18,
-   "linhas": 19064,
+   "testes": 19,
+   "linhas": 19097,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2587,6 +2587,7 @@
     "fornecedores",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "historico_conciliacao_ia",
     "lancamentos_contabeis",
     "notas_fiscais",
     "partidas_contabeis",
@@ -2650,6 +2651,7 @@
      "elisao_tarefas_acionaveis",
      "empresas",
      "eventos_contabilizacao_log",
+     "historico_conciliacao_ia",
      "plano_contas",
      "regras_contabilizacao_automatica",
      "simulacao_tributos_detalhados"
@@ -11830,7 +11832,7 @@
    "modulo": "pages",
    "arquivos": 110,
    "testes": 1,
-   "linhas": 21351,
+   "linhas": 21362,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

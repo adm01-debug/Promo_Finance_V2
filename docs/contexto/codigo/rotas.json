@@ -5073,6 +5073,7 @@
     "fornecedores",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "historico_conciliacao_ia",
     "lancamentos_contabeis",
     "notas_fiscais",
     "partidas_contabeis",

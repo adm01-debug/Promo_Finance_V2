@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4953867b1b47b66148b390ace02457baf7cfa4e4` (2026-12-15T07:58:17Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06` (2026-12-15T08:39:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3212), SQL (1340), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3214), SQL (1340), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5184 |
-| arquivos_codigo | 3357 |
-| linhas_codigo | 577381 |
+| arquivos_total | 5186 |
+| arquivos_codigo | 3359 |
+| linhas_codigo | 577640 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1247 |
 | cron_jobs | 40 |
-| testes | 985 |
+| testes | 987 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (871), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (671), outro (153), co-localizado (*.test) (106)
+- testes: co-localizado (__tests__) (673), outro (153), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -84,7 +84,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
 | components/conciliacao | 0 | 0 | 33 | 49 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 3 | 14 |
-| components/contabilidade | 0 | 0 | 113 | 55 | 5 | 33 |
+| components/contabilidade | 0 | 0 | 113 | 55 | 5 | 34 |
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 19 | 48 | 4 | 26 |
 | components/contas-receber | 0 | 0 | 40 | 47 | 4 | 31 |
@@ -507,8 +507,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (10)
-- supabase/config.toml (10)
 - src/integrations/supabase/types.ts (9)
+- supabase/config.toml (9)
 - supabase/functions/_shared/contract-coverage_test.ts (9)
 - supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `e822a36` fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)
 - 2026-12-15 `4953867` fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)
 - 2026-12-15 `d917968` Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)
 - 2026-12-15 `700f654` fix(zapp): telefone sem link nao grava historico de cobranca (#1090)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `695a6e6` feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)
 - 2026-12-14 `8012b2a` feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)
 - 2026-12-14 `a47bb7c` fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)
-- 2026-12-14 `d8c3b94` fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

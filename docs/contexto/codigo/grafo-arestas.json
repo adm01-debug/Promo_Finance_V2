@@ -2027,7 +2027,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/cobranca/AcordoParcelamentoDialog.types.ts": [
-   "src/components/cobranca/AcordoParcelamentoDialog.helpers.ts"
+   "src/components/cobranca/AcordoParcelamentoDialog.helpers.ts",
+   "src/components/cobranca/NegociacaoIA.tsx"
   ],
   "src/components/cobranca/AcordosAtivosPanel.tsx": [
    "src/components/cobranca/ParcelasAcordoDialog.tsx",
@@ -3222,8 +3223,11 @@
    "src/components/contabilidade/validacoes-pre-sped/types.ts",
    "src/components/ui/alert.tsx",
    "src/components/ui/dialog.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
-   "src/lib/sped-validacoes-categorias.ts"
+   "src/lib/logger.ts",
+   "src/lib/sped-validacoes-categorias.ts",
+   "src/lib/supabase-write.ts"
   ],
   "src/components/contabilidade/VerificacaoIntegracoesPanel.helpers.tsx": [
    "src/components/ui/badge.tsx",

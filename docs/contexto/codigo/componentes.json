@@ -3512,7 +3512,7 @@
     "AcordoParcelamentoDialog"
    ],
    "export_default": null,
-   "linhas": 420,
+   "linhas": 445,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAcordosParcelamento",
@@ -3630,7 +3630,8 @@
   {
    "arquivo": "src/components/cobranca/NegociacaoIA.tsx",
    "exports": [
-    "NegociacaoIA"
+    "NegociacaoIA",
+    "PropostaNegociacao"
    ],
    "export_default": null,
    "linhas": 352,
@@ -3640,7 +3641,7 @@
    "edges": [
     "expert-agent"
    ],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6144,10 +6145,12 @@
     "ValidacoesPreSpedDialog"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 243,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "historico_conciliacao_ia"
+   ],
    "edges": [],
    "usado_por": 3,
    "orfao": false
@@ -15189,7 +15192,7 @@
     "Cobrancas"
    ],
    "export_default": "Cobrancas",
-   "linhas": 420,
+   "linhas": 431,
    "dominio": "pages",
    "hooks_locais": [
     "useAgingData",
