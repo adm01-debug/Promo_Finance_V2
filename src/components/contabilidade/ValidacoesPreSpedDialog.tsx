@@ -43,7 +43,6 @@ export function ValidacoesPreSpedDialog({
   const [isAiCorrecting, setIsAiCorrecting] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { user } = useAuth();
 
   const erros = useMemo(() => arquivo?.validacoes?.erros ?? [], [arquivo]);
   const avisos = useMemo(() => arquivo?.validacoes?.avisos ?? [], [arquivo]);
@@ -90,6 +89,9 @@ export function ValidacoesPreSpedDialog({
     }
     setIsAiCorrecting(true);
     try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       await mustSucceed(
         supabase.from('historico_conciliacao_ia').insert({
           tipo_lancamento: 'sped',
