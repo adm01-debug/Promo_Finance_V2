@@ -17,6 +17,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { cn } from '@/lib/utils';
 import { clickable } from '@/lib/clickable';
+import { useHistoricoScoreSaude } from '@/hooks/useMetasFinanceiras';
 
 interface FuturisticMetricCardProps {
   title: string;
@@ -24,6 +25,7 @@ interface FuturisticMetricCardProps {
   icon: LucideIcon;
   glowColor: string;
   trend?: number;
+  hint?: string;
   onClick?: () => void;
 }
 
@@ -41,6 +43,8 @@ interface FuturisticDashboardProps {
     variacaoReceita: number;
     inadimplencia: number;
   };
+  /** Percentual real de transações conciliadas; `null`/ausente = sem medição. */
+  taxaConciliacao?: number | null;
   evolucaoMensal: EvolucaoMensalItem[];
   onMetricClick: (metric: string) => void;
 }
@@ -50,6 +54,7 @@ const FuturisticMetricCard = ({
   value,
   icon: Icon,
   trend,
+  hint,
   glowColor,
   onClick,
 }: FuturisticMetricCardProps) => (
@@ -76,6 +81,10 @@ const FuturisticMetricCard = ({
       </div>
 
       <h3 className="text-3xl font-bold tracking-tight text-foreground mb-4">{value}</h3>
+
+      {hint && (
+        <p className="text-[10px] text-muted-foreground font-medium -mt-3 mb-4">{hint}</p>
+      )}
 
       {trend !== undefined && (
         <div className="flex items-center gap-2 bg-background/40 backdrop-blur-sm w-fit px-2 py-1 rounded-lg border border-line">
@@ -108,9 +117,14 @@ const FuturisticMetricCard = ({
 
 export function FuturisticDashboard({
   kpis,
+  taxaConciliacao,
   evolucaoMensal,
   onMetricClick,
 }: FuturisticDashboardProps) {
+  const { data: scoreHistory } = useHistoricoScoreSaude();
+  const scoreSaude = scoreHistory?.[0]?.score ?? null;
+  const totalReceitasPeriodo = evolucaoMensal.reduce((acc, m) => acc + (m.receitas || 0), 0);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -154,15 +168,14 @@ export function FuturisticDashboard({
           value={formatCurrency(kpis.totalPagar)}
           icon={TrendingDown}
           glowColor="var(--bad)"
-          trend={-1.2}
           onClick={() => onMetricClick('pagar')}
         />
         <FuturisticMetricCard
           title="Eficiência de Conciliação"
-          value="98.5%"
+          value={taxaConciliacao == null ? '—' : `${taxaConciliacao.toFixed(1)}%`}
+          hint={taxaConciliacao == null ? 'Sem medição registrada' : undefined}
           icon={CheckCircle2}
           glowColor="var(--acc)"
-          trend={0.5}
           onClick={() => onMetricClick('conciliacao')}
         />
         <FuturisticMetricCard
@@ -296,8 +309,10 @@ export function FuturisticDashboard({
                   <p className="text-sm font-black text-foreground">
                     {formatCurrency(item.receitas)}
                   </p>
-                  <p className="text-[10px] font-bold text-success">
-                    +{((item.receitas / 10000) * 10).toFixed(1)}%
+                  <p className="text-[10px] font-bold text-muted-foreground">
+                    {totalReceitasPeriodo > 0
+                      ? `${((item.receitas / totalReceitasPeriodo) * 100).toFixed(1)}% do período`
+                      : 'sem receita no período'}
                   </p>
                 </div>
               </div>
@@ -307,16 +322,23 @@ export function FuturisticDashboard({
           <div className="mt-6 pt-6 border-t border-line">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
               <span>Score de Saúde Global</span>
-              <span className="text-primary">94/100</span>
+              <span className="text-primary">
+                {scoreSaude == null ? '—' : `${scoreSaude}/100`}
+              </span>
             </div>
             <div className="h-2 w-full bg-line rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
-                animate={{ width: '94%' }}
+                animate={{ width: `${scoreSaude ?? 0}%` }}
                 transition={{ duration: 1.5, ease: 'easeOut' }}
                 className="h-full bg-gradient-to-r from-primary to-success shadow-[0_0_10px_rgba(var(--primary),0.5)]"
               />
             </div>
+            {scoreSaude == null && (
+              <p className="text-[10px] text-muted-foreground mt-2">
+                Nenhum cálculo de saúde registrado ainda.
+              </p>
+            )}
           </div>
         </div>
       </div>
