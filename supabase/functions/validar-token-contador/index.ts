@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
@@ -85,7 +86,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
     const rawToken = String(payload.sub ?? '');
     const empresaId = String(payload.empresa_id ?? '');
-    if (!rawToken || !empresaId) return res({ error: 'Token malformado' }, 400);
+    if (!rawToken || !empresaId) return problem(req, 'VALIDATION_ERROR', 'Token malformado');
 
     const tokenHash = await sha256Hex(rawToken);
     const admin = deps.supabase();
