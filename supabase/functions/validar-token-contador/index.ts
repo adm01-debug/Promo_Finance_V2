@@ -102,12 +102,18 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       return res({ error: 'Convite expirado' }, 403);
     }
 
-    // Marca aceite na primeira visita
+    // Marca aceite na primeira visita. FIN-21: o convite guarda um JWT de 7 a
+    // 30 dias — depois do aceite ele deixa de servir e o contador entra pela
+    // propria conta. Sem isso, link vazado continuava valido por semanas e
+    // revogar nao fechava a porta que ja estava aberta.
     if (!convite.accepted_at) {
       await admin
         .from('convites_contador')
         .update({ accepted_at: new Date().toISOString() })
         .eq('id', convite.id);
+    } else {
+      log.warn('convite_ja_utilizado', { context: { convite_id: convite.id } });
+      return res({ error: 'Este convite já foi utilizado. Entre com sua conta.' }, 403);
     }
 
     // Busca dados read-only da empresa
