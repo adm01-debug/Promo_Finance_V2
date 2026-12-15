@@ -1,18 +1,15 @@
--- FIN-13 / FIN-14 — auditoria não se apaga e folha/faturamento deixam de ser
--- editáveis por qualquer membro da empresa.
+-- FIN-13 — a trilha de auditoria deixa de ser apagada pela retenção.
 --
 -- Contexto (auditoria de saída de informação, seções 2.4):
---   FIN-13 — `cleanup_log_tables()` faz DELETE em `audit_logs` (180 dias para o
---            que não é financeiro, 5 anos para o financeiro). Ordem do dono:
---            nada sai do sistema. A partir daqui a rotina ARQUIVA em
---            `audit_logs_arquivo` (mesmas colunas + `arquivado_em`) e só apaga
---            depois que a cópia existe e o hash confere.
---   FIN-14 — `folha_pagamento` e `faturamento_mensal` tinham policy `FOR ALL`
---            por empresa: qualquer membro ativo lia, alterava e apagava salário
---            e faturamento. Passa a SELECT restrito a admin/financeiro, escrita
---            a admin/financeiro e DELETE negado.
+--   `cleanup_log_tables()` faz DELETE em `audit_logs` (180 dias para o que não
+--   é financeiro, 5 anos para o financeiro). Ordem do dono: nada sai do
+--   sistema. A partir daqui a rotina ARQUIVA em `audit_logs_arquivo` (mesmas
+--   colunas + `arquivado_em`) e só apaga depois que a cópia existe e o hash
+--   confere.
+--
+-- A separação de FIN-14 (folha/faturamento por papel) é decisão do
+-- coordenador, que assumiu aquele achado na PR dele (claude/fix-folha-*).
 
--- ───────────────────────────── FIN-13 ─────────────────────────────
 CREATE TABLE IF NOT EXISTS public.audit_logs_arquivo (
   LIKE public.audit_logs INCLUDING DEFAULTS,
   arquivado_em timestamptz NOT NULL DEFAULT now()
@@ -73,17 +70,22 @@ BEGIN
       ON CONFLICT (id) DO NOTHING
       RETURNING id
     )
+    -- `copiado` cobre o lote recém-arquivado; o EXISTS cobre linha que já foi
+    -- arquivada numa execução anterior e ficou para trás. Sem o EXISTS a linha
+    -- ficaria eternamente em audit_logs (o INSERT não retorna nada e o lote
+    -- sai como zero). Nunca apaga o que não está em audit_logs_arquivo.
     DELETE FROM public.audit_logs a
-     USING copiado c
-     WHERE a.id = c.id;
+     USING alvo
+     WHERE a.id = alvo.id
+       AND EXISTS (SELECT 1 FROM public.audit_logs_arquivo q WHERE q.id = a.id);
 
     GET DIAGNOSTICS v_lote = ROW_COUNT;
     v_arquivados := v_arquivados + v_lote;
     EXIT WHEN v_lote = 0;
   END LOOP;
 
-  -- O DELETE só roda sobre ids que já existem em audit_logs_arquivo (CTE
-  -- `copiado`), então nenhuma linha some sem cópia.
+  -- O DELETE só roda sobre ids que já existem em audit_logs_arquivo, então
+  -- nenhuma linha some sem cópia.
   RETURN v_arquivados;
 END;
 $function$;
@@ -148,66 +150,3 @@ BEGIN
   RETURN v_result;
 END;
 $function$;
-
--- ───────────────────────────── FIN-14 ─────────────────────────────
--- folha_pagamento e faturamento_mensal: sai o `FOR ALL` por empresa
--- ("Empresa-based access"), entra leitura e escrita restritas a admin e
--- financeiro, e DELETE negado a `authenticated`.
-DO $blk$
-DECLARE
-  t text;
-  v_papeis public.app_role[] := ARRAY['admin', 'financeiro']::public.app_role[];
-BEGIN
-  FOREACH t IN ARRAY ARRAY['folha_pagamento', 'faturamento_mensal']
-  LOOP
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Empresa-based access', t);
-
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_select_financeiro', t);
-    EXECUTE format($f$
-      CREATE POLICY %I ON public.%I
-        FOR SELECT TO authenticated
-        USING (
-          public.empresa_acessivel(empresa_id)
-          AND (
-            public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
-            OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
-          )
-        )
-    $f$, t || '_select_financeiro', t);
-
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_write_financeiro', t);
-    EXECUTE format($f$
-      CREATE POLICY %I ON public.%I
-        FOR ALL TO authenticated
-        USING (
-          public.empresa_acessivel(empresa_id)
-          AND (
-            public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
-            OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
-          )
-        )
-        WITH CHECK (
-          public.empresa_acessivel(empresa_id)
-          AND (
-            public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
-            OR public.has_role((SELECT auth.uid()), 'financeiro'::public.app_role)
-          )
-        )
-    $f$, t || '_write_financeiro', t);
-
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', t || '_sem_delete', t);
-    EXECUTE format($f$
-      CREATE POLICY %I ON public.%I
-        AS RESTRICTIVE FOR DELETE TO authenticated
-        USING (false)
-    $f$, t || '_sem_delete', t);
-
-    EXECUTE format('REVOKE DELETE ON public.%I FROM authenticated, anon', t);
-    EXECUTE format('REVOKE UPDATE ON public.%I FROM anon', t);
-    EXECUTE format('REVOKE INSERT ON public.%I FROM anon', t);
-    EXECUTE format('REVOKE SELECT ON public.%I FROM anon', t);
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE ON public.%I TO authenticated', t);
-    EXECUTE format('GRANT ALL ON public.%I TO service_role', t);
-  END LOOP;
-END
-$blk$;
