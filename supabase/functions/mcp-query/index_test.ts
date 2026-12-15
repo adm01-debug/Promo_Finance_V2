@@ -464,40 +464,43 @@ Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker',
   });
 });
 
-Deno.test('handler bloqueia rotas admin que apagam dados mesmo com escrita liberada (FIN-02)', async () => {
-  const chamadas: string[] = [];
-  const handler = createHandler({
-    secret: 'segredo-correto',
-    allowWrite: 'true',
-    serviceKey: 'srv',
-    supabaseUrl: 'https://supabase.local',
-    fetchImpl: async (input) => {
-      chamadas.push(String(input));
-      return new Response('{}');
-    },
-  });
+Deno.test(
+  'handler bloqueia rotas admin que apagam dados mesmo com escrita liberada (FIN-02)',
+  async () => {
+    const chamadas: string[] = [];
+    const handler = createHandler({
+      secret: 'segredo-correto',
+      allowWrite: 'true',
+      serviceKey: 'srv',
+      supabaseUrl: 'https://supabase.local',
+      fetchImpl: async (input) => {
+        chamadas.push(String(input));
+        return new Response('{}');
+      },
+    });
 
-  const esvaziarBucket = await handler(
-    makeRequest({ admin: { path: 'storage/v1/bucket/arquivos/empty', method: 'POST' } })
-  );
-  const apagarObjeto = await handler(
-    makeRequest({
-      admin: { path: 'storage/v1/object/arquivos', method: 'DELETE', body: { prefixes: ['a/'] } },
-    })
-  );
-  const apagarUsuario = await handler(
-    makeRequest({ admin: { path: 'auth/v1/admin/users/abc', method: 'DELETE' } })
-  );
-  const gerarLink = await handler(
-    makeRequest({ admin: { path: 'auth/v1/admin/generate_link', method: 'POST' } })
-  );
+    const esvaziarBucket = await handler(
+      makeRequest({ admin: { path: 'storage/v1/bucket/arquivos/empty', method: 'POST' } })
+    );
+    const apagarObjeto = await handler(
+      makeRequest({
+        admin: { path: 'storage/v1/object/arquivos', method: 'DELETE', body: { prefixes: ['a/'] } },
+      })
+    );
+    const apagarUsuario = await handler(
+      makeRequest({ admin: { path: 'auth/v1/admin/users/abc', method: 'DELETE' } })
+    );
+    const gerarLink = await handler(
+      makeRequest({ admin: { path: 'auth/v1/admin/generate_link', method: 'POST' } })
+    );
 
-  assertEquals(esvaziarBucket.status, 403);
-  assertEquals(apagarObjeto.status, 403);
-  assertEquals(apagarUsuario.status, 403);
-  assertEquals(gerarLink.status, 403);
-  assertEquals(chamadas.length, 0);
-});
+    assertEquals(esvaziarBucket.status, 403);
+    assertEquals(apagarObjeto.status, 403);
+    assertEquals(apagarUsuario.status, 403);
+    assertEquals(gerarLink.status, 403);
+    assertEquals(chamadas.length, 0);
+  }
+);
 
 Deno.test('handler em modo somente leitura recusa POST no proxy admin (FIN-02)', async () => {
   const chamadas: string[] = [];
@@ -528,22 +531,23 @@ Deno.test('handler em modo somente leitura recusa transação e DML (FIN-02)', a
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://local',
-    getSql: () => ({
-      unsafe: async () => {
-        consultas += 1;
-        return [];
-      },
-      begin: async <T>(cb: (tx: unknown) => Promise<T>) => {
-        consultas += 1;
-        return cb({ unsafe: async () => [] });
-      },
-    }) as never,
+    getSql: () =>
+      ({
+        unsafe: async () => {
+          consultas += 1;
+          return [];
+        },
+        begin: async <T>(cb: (tx: unknown) => Promise<T>) => {
+          consultas += 1;
+          return cb({ unsafe: async () => [] });
+        },
+      }) as never,
   });
 
   const transacao = await handler(
     makeRequest({ stmts_b64: btoa(JSON.stringify(['UPDATE a SET b = 1 WHERE id = 2'])) })
   );
-  const dml = await handler(makeRequest({ sql: "UPDATE a SET b = 1 WHERE id = 2" }));
+  const dml = await handler(makeRequest({ sql: 'UPDATE a SET b = 1 WHERE id = 2' }));
   const select = await handler(makeRequest({ sql: 'SELECT 1' }));
 
   assertEquals(transacao.status, 403);
