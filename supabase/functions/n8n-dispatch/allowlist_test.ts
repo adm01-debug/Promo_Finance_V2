@@ -1,5 +1,5 @@
 import { assertEquals } from 'jsr:@std/assert@1';
-import { hostPermitido, filtrarCabecalhos } from './index.ts';
+import { hostPermitido, filtrarCabecalhos, OPCOES_REDIRECT } from './index.ts';
 
 const LISTA = 'n8n.promobrindes.com.br, automacoes.local';
 
@@ -29,4 +29,14 @@ Deno.test('filtrarCabecalhos descarta cabecalhos fora da lista', () => {
     { 'X-Webhook-Token': 't' }
   );
   assertEquals(filtrarCabecalhos(null), {});
+});
+
+Deno.test('porta fora da 443 e credencial na url sao recusadas', () => {
+  assertEquals(hostPermitido('https://n8n.promobrindes.com.br:8443/x', LISTA), false);
+  assertEquals(hostPermitido('https://n8n.promobrindes.com.br:443/x', LISTA), true);
+  assertEquals(hostPermitido('https://user:senha@n8n.promobrindes.com.br/x', LISTA), false);
+});
+
+Deno.test('redirecionamento e cortado, nao seguido (allowlist nao pode ser contornada por 302)', () => {
+  assertEquals(OPCOES_REDIRECT, 'error');
 });
