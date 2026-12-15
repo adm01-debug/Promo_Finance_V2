@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98a53cb788` · branch `main` · 2026-12-15 02:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a360298818` · branch `main` · 2026-12-15 03:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5333,7 +5333,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `EPSILON` | `1` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `ISS_ALIQUOTA_MINIMA` | `0.02` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +204 linhas — lista completa em `context.json` | | |
+| … +207 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6707,7 +6707,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify` | `supabase/functions/_shared/sql-write-guard.ts` |
 | `asaas` | `supabase/functions/_shared/validation.ts` |
 | `asaas` | `supabase/functions/_shared/validation_test.ts` |
-| `notify` | `supabase/functions/_shared/zapp-notify.ts` |
 | `notify` | `supabase/functions/_shared/zapp-notify_test.ts` |
 | `enqueue(` | `supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts` |
 | `asaas` | `supabase/functions/_shared/testing/contract-harness.ts` |
@@ -6805,7 +6804,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
 | `asaas` | `supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql` |
 | `asaas` | `supabase/migrations/20260728130820_c525ef8a-673f-4f31-a5cb-b2f7eea6fa35.sql` |
-| … +61 linhas — lista completa em `context.json` | |
+| `asaas` | `supabase/migrations/20260728154640_2b62d1ef-e8c2-4812-a8bd-7bf2e02354cf.sql` |
+| … +60 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

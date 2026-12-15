@@ -8046,11 +8046,11 @@
   {
    "arquivo": "supabase/functions/_shared/zapp-notify_test.ts",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 258,
    "testa": [
     "supabase/functions/_shared/zapp-notify.ts"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/analise-fluxo-ia/auth_test.ts",

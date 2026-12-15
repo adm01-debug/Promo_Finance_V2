@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98a53cb788170796612696dc37cbe2aa1638f312",
+  "commit": "a360298818dbcf3bf8a79424c08234c82ac3c625",
   "branch": "main",
-  "data_commit": "2026-12-14T22:45:49-03:00",
+  "data_commit": "2026-12-14T23:35:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a360298",
+    "data": "2026-12-14",
+    "assunto": "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)"
+   },
    {
     "sha": "98a53cb",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "913b9e4",
     "data": "2026-12-13",
     "assunto": "docs(auditoria): reconfere itens contra o banco de producao + fix(a11y) de campo obrigatorio e cabecalho de tabela (#101"
-   },
-   {
-    "sha": "5d5c637",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#994)"
    }
   ],
   "arquivos_mudados_7d": 1089,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 203
+    "mudancas": 205
    },
    {
     "pasta": "src/components/contabilidade",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "bun.lock",
@@ -254,6 +254,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/generate-env-manifest.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/query-keys.ts",
     "mudancas": 7
    },
@@ -274,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
@@ -290,18 +294,14 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/security/test-privilege-baseline.sql",
+    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 318
+    "commits": 319
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 61
+    "commits": 60
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5182,
   "arquivos_codigo": 3355,
-  "linhas_codigo": 576947,
+  "linhas_codigo": 577084,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 76437
+   "linhas": 76574
   },
   "supabase/tests": {
    "arquivos": 2,
