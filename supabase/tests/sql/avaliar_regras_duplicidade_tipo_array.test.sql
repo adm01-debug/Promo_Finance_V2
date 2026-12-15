@@ -4,7 +4,7 @@
 -- e `jsonb_typeof(text[])` não existe, derrubando TODO INSERT em
 -- `contas_pagar` (o pedido de pagamento do Supply nunca virava conta).
 --
--- Migration sob teste: 20261219170000_coleta_autorizada_e_duplicidade_tipo_array.sql
+-- Migration sob teste: 20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql
 --   psql "$DATABASE_URL" -f supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql
 -- ============================================================
 

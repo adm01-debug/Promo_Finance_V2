@@ -503,7 +503,7 @@ jobs:
           echo "✅ has_any_role e has_role exigem is_active e expires_at."
 
       - name: Guarda — pedido de pagamento do Supply vira conta (pgTAP estático)
-        # Regressão de 20261219170000: `avaliar_regras_duplicidade_pagar` chamava
+        # Regressão de 20261222110000: `avaliar_regras_duplicidade_pagar` chamava
         # `jsonb_typeof` sobre `campos_validacao` (text[]) e derrubava todo
         # INSERT em contas_pagar. Estático e bloqueante: lê a definição viva.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
