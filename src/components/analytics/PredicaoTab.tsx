@@ -37,6 +37,13 @@ interface Props {
 }
 
 export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
+  const alertas = previsoes ?? [];
+  const maiorRisco = alertas.reduce<PredicaoInadimplencia | null>(
+    (maior, atual) => (!maior || atual.impacto_estimado > maior.impacto_estimado ? atual : maior),
+    null,
+  );
+  const riscoEstimado = alertas.reduce((acc, p) => acc + (p.impacto_estimado || 0), 0);
+
   return (
     <TabsContent value="predicao" className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -151,14 +158,19 @@ export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
               </div>
               <div className="mt-4 p-4 rounded-lg bg-primary/5 border border-primary/10">
                 <h5 className="text-xs font-bold text-primary flex items-center gap-1 mb-1">
-                  <TrendingUp className="h-3 w-3" />
-                  INSIGHT IA DO DIA
+                  <BrainCircuit className="h-3 w-3" />
+                  MAIOR RISCO NO RADAR
                 </h5>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  O setor de "Construção Civil" apresentou um aumento de 15% na propensão de atraso
-                  para os próximos 15 dias. Recomenda-se reforçar a régua de cobrança preventiva
-                  para este grupo.
-                </p>
+                {maiorRisco ? (
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">
+                    {maiorRisco.titulo}: {maiorRisco.probabilidade}% de probabilidade, risco estimado
+                    de {formatCurrency(maiorRisco.impacto_estimado)}.
+                  </p>
+                ) : (
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">
+                    Nenhuma previsão de risco registrada para este ramo.
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -166,23 +178,30 @@ export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-                Confiabilidade da Predição
+                Sinais da Engine
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-semibold">
-                  <span>Precisão Histórica</span>
-                  <span className="text-success">94.2%</span>
+                  <span>Alertas Ativos</span>
+                  <span className="text-primary tabular-nums">{alertas.length}</span>
                 </div>
-                <Progress value={94} className="h-1.5" />
+                <div className="flex justify-between text-xs font-semibold">
+                  <span>Risco Estimado</span>
+                  <span className="text-destructive tabular-nums">
+                    {formatCurrency(riscoEstimado)}
+                  </span>
+                </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-semibold">
-                  <span>Volume de Dados Processado</span>
-                  <span className="text-primary">124k registros</span>
+                  <span>Taxa de Risco Atual</span>
+                  <span className="text-success tabular-nums">
+                    {taxaGeralRamo.toFixed(1)}%
+                  </span>
                 </div>
-                <Progress value={85} className="h-1.5" />
+                <Progress value={Math.min(100, Math.max(0, taxaGeralRamo))} className="h-1.5" />
               </div>
             </CardContent>
           </Card>
