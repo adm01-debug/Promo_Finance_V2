@@ -563,6 +563,9 @@
 | `BITRIX24_CLIENT_ID` | Client ID OAuth |
 | `BITRIX24_CLIENT_SECRET` | Client Secret |
 | `BITRIX24_REFRESH_TOKEN` | Refresh token |
+| `ZAPP_NOTIFY_URL` | URL da edge `zapp-notify` do Zapp Web V2 — canal dos recados a colaborador (tributário/SPED). Opcional: sem ela o recado fica desligado e nada quebra |
+| `ZAPP_NOTIFY_SECRET` | Segredo `x-zapp-notify-secret` da `zapp-notify` (o mesmo do lado do Zapp) |
+| `ZAPP_NOTIFY_TO` | Destino padrão do recado: telefone ou JID de grupo `...@g.us` |
 | `LOVABLE_API_KEY` | Chave Lovable AI |
 
 ---
