@@ -20,9 +20,10 @@ import { useOperacoesTributaveis } from '../useOperacoesTributaveis';
 
 function montaBuilder() {
   const builder: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'order', 'limit']) {
+  for (const m of ['select', 'eq', 'order']) {
     builder[m] = () => builder;
   }
+  builder.limit = async () => ({ data: [], error: null });
   builder.insert = (payload: Record<string, unknown>) => {
     inseridos.push(payload);
     builder.single = async () => ({ data: { ...payload, id: 'op-1' }, error: null });
