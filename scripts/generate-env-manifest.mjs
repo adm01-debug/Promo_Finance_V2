@@ -212,6 +212,8 @@ const opcionais = new Set([
   'ZAPP_MENSAGENS_URL',
   'ZAPP_MENSAGENS_SECRET',
   'ZAPP_MENSAGENS_TO',
+  // _shared/zapp-link cai no endereco de producao do Zapp quando ausente
+  'ZAPP_URL',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,
