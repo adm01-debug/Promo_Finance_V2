@@ -28,6 +28,8 @@ interface ExportMenuProps<T extends object> {
   title: string;
   empresa?: ExportMenuEmpresa;
   kpis?: ExportMenuKpis;
+  /** Nome do recurso na trilha de exportação (default: `title`). */
+  recurso?: string;
 }
 
 export function ExportMenu<T extends object>({
@@ -37,6 +39,7 @@ export function ExportMenu<T extends object>({
   title,
   empresa,
   kpis,
+  recurso = title,
 }: ExportMenuProps<T>) {
   return (
     <DropdownMenu>
@@ -49,7 +52,7 @@ export function ExportMenu<T extends object>({
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
-          onClick={() => void exportToCSV(data, columns, filename)}
+          onClick={() => void exportToCSV(data, columns, filename, recurso)}
         >
           <FileSpreadsheet className="h-4 w-4" />
           Exportar Excel (CSV)
@@ -58,6 +61,7 @@ export function ExportMenu<T extends object>({
           className="gap-2 cursor-pointer"
           onClick={() =>
             void exportToPDF(data, columns, title, {
+              recurso,
               empresa: empresa as
                 | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
                 | undefined,
