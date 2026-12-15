@@ -2530,7 +2530,7 @@
         "manual"
       ],
       "reason": "O ci.yml e o workflow que executa os gates; nao tem runner interno do automation.mjs. Verificado no Actions."
-        },
+    },
     {
       "id": "gate-branch-podaveis",
       "kind": "helper",
