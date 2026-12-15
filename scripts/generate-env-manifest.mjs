@@ -206,6 +206,12 @@ const opcionais = new Set([
   'TWILIO_FROM',
   'ZENVIA_TOKEN',
   'ZENVIA_FROM',
+  // _shared/zapp-notify.ts: sem URL, segredo ou destino o recado fica 'desligado'
+  // e o canal simplesmente não envia -- a operação financeira que o disparou
+  // segue normalmente.
+  'ZAPP_NOTIFY_URL',
+  'ZAPP_NOTIFY_SECRET',
+  'ZAPP_NOTIFY_TO',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,
