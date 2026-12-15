@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 354,
+ "total": 355,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 333,
+  "lib": 334,
   "python": 15
  },
  "arquivos": [
@@ -1906,6 +1906,34 @@
     "pages"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/conciliacao-tributaria.ts",
+   "camada": "lib",
+   "exports": [
+    "ApuracaoParaConciliacao",
+    "CreditoParaConciliacao",
+    "DiferencaConciliacao",
+    "EntradaConciliacao",
+    "OperacaoParaConciliacao",
+    "calcularDivergenciasConciliacao"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 987,
+ "total": 988,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 885
+  "unit": 886
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 673
+   "arquivos": 674
   },
   {
    "padrao": "outro",
@@ -4564,6 +4564,15 @@
     "src/lib/transaction-matcher.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/lib/conciliacao-tributaria.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/concurrency-limiter.test.ts",
@@ -9556,6 +9565,7 @@
   "src/lib/compras/conferencia-recebimento.ts": 1,
   "src/lib/compras/pedidos.ts": 1,
   "src/lib/conciliacao-page-helpers.ts": 2,
+  "src/lib/conciliacao-tributaria.ts": 1,
   "src/lib/conciliacao/importar-extrato-banco.ts": 1,
   "src/lib/conciliacao/mapeamento-extrato.ts": 1,
   "src/lib/conciliacao/sessoes.ts": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f50defd3b4` · branch `main` · 2026-12-15 10:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db18303bb9` · branch `main` · 2026-12-15 10:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1576,7 +1576,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `dispensada` | compara | `src/components/reforma-tributaria/ObrigacoesAcessorias.tsx`<br>`src/lib/tributario/obrigacoes/conformidade.ts`<br>`src/pages/tributario/ObrigacoesAcessorias.tsx`<br>`supabase/functions/_shared/obrigacoes/conformidade.ts` |
 | `status` | `disponivel` | compara, escreve, filtra | `src/components/reforma-tributaria/DashboardMetricasTributarias.helpers.ts`<br>`src/components/reforma-tributaria/GestorCreditosTributarios.tsx`<br>`src/components/reforma-tributaria/PerDcompPanel.tsx`<br>`src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx`<br>`src/hooks/useAlertasTributarios.ts`<br>… +5 |
 | `status` | `divergencia` | compara | `src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx` |
-| `status` | `divergente` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts`<br>`src/hooks/useConciliacaoTributaria.ts`<br>`src/lib/tributario/ipi-iss/overlay-iss.ts`<br>… +1 |
+| `status` | `divergente` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts`<br>`src/lib/conciliacao-tributaria.ts`<br>`src/lib/tributario/ipi-iss/overlay-iss.ts`<br>… +1 |
 | `status` | `done` | compara | `src/components/contabilidade/elisao/ElisaoFiscalTab.tsx` |
 | `status` | `duplicado` | escreve | `supabase/functions/contabilizar-evento/index.ts` |
 | `status` | `duplicate_ignored` | escreve | `supabase/functions/credito-solicitacao/index.ts` |
@@ -3548,6 +3548,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   Promise<unknown> };
   ```
+- **calcularDivergenciasConciliacao({ competencia, aliquotas, operacoes, apuracao, creditos, agora = ()** — `src/lib/conciliacao-tributaria.ts`
+  ```
+  new Date(),
+  ```
 - **generateId(prefix?: string)** — `src/lib/correlation-id.ts`
   ```
   const rnd = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; return prefix ? `${prefix}:${rnd}` : rnd;
@@ -4886,9 +4890,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const cofinsAntigo = params.faturamentoAnual * 0.076;` | `src/hooks/useComparativoRegimes.ts` |
 | `const cpp = params.folhaPagamento * 0.2;` | `src/hooks/useComparativoRegimes.ts` |
 | `const creditosPisCofins = (params.comprasCredito + params.servicosCredito) * 0.0925;` | `src/hooks/useComparativoRegimes.ts` |
-| `diferenca: totalCreditosCBS - totalCBSEsperado * 0.5,` | `src/hooks/useConciliacaoTributaria.ts` |
-| `if (totalCreditosCBS > 0 && Math.abs(totalCreditosCBS - totalCBSEsperado * 0.5) > 100) {` | `src/hooks/useConciliacaoTributaria.ts` |
-| `valorEsperado: totalCBSEsperado * 0.5,` | `src/hooks/useConciliacaoTributaria.ts` |
 | `// zero real por 95% do mês atual. ContasPagarKPIs.tsx:30 já exige` | `src/hooks/useContasPagarLogic.calculos.ts` |
 | `// Sem `\|\| totalRecebidoMes * 0.95`: o fallback disparava exatamente quando` | `src/hooks/useContasReceberLogic.calculos.ts` |
 | `// falsy), trocando o zero real por 95% do mês atual.` | `src/hooks/useContasReceberLogic.calculos.ts` |
@@ -4919,6 +4920,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `probabilidadeAtraso: 0.05, // 5% de atrasos` | `src/lib/cashflow-scenarios.ts` |
 | `probabilidadeAtraso: 0.15, // 15% de atrasos` | `src/lib/cashflow-scenarios.ts` |
 | `probabilidadeAtraso: 0.3, // 30% de atrasos` | `src/lib/cashflow-scenarios.ts` |
+| `diferenca: totalCreditosCbs - totalCbs * 0.5,` | `src/lib/conciliacao-tributaria.ts` |
+| `if (totalCreditosCbs > 0 && Math.abs(totalCreditosCbs - totalCbs * 0.5) > 100) {` | `src/lib/conciliacao-tributaria.ts` |
+| `valorEsperado: totalCbs * 0.5,` | `src/lib/conciliacao-tributaria.ts` |
 | `// Amostragem conservadora: captura 100% dos erros (não são muitos eventos` | `src/lib/error-tracking.ts` |
 | `// num SPA interno), mas só 10% das transações de performance para não` | `src/lib/error-tracking.ts` |
 | `/** Remove o checkpoint manualmente (ex.: ao concluir 100% com sucesso). */` | `src/lib/import-checkpoint.ts` |
@@ -5160,6 +5164,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MAX_PAGINAS_CONTAS_RECEBER` | `10` | `src/hooks/financial/useContasReceber.ts` |
 | `ANOMALIA_DRAWER_EVENT` | `'open-anomalia-drawer'` | `src/lib/anomalia-routes.ts` |
 | `CICLO_DIAS` | `9000` | `src/lib/barcode-parser.ts` |
+| `TOLERANCIA` | `1` | `src/lib/conciliacao-tributaria.ts` |
 | `CUSTOM_FIELD_TEXT_MAX` | `500` | `src/lib/custom-field-values.ts` |
 | `CHAVE_HISTORICO_GATES` | `'db-gates:ultima-execucao'` | `src/lib/db-gates.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `src/lib/edge-function-error.ts` |
@@ -5332,8 +5337,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TOLERANCIA` | `5` | `src/lib/tributario/ipi-iss/overlay-iss.ts` |
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `EPSILON` | `1` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
-| `ISS_ALIQUOTA_MINIMA` | `0.02` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +207 linhas — lista completa em `context.json` | | |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6182,7 +6186,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7453 testes em 766 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7459 testes em 767 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6486,7 +6490,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
-| … +466 linhas — lista completa em `context.json` | | |
+| … +467 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

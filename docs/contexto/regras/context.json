@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f50defd3b450493e9573c6dd6069008c7e4b623a",
+  "sha": "db18303bb91a2084f3aa1dd6d579e2451c71c6c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 10:27 UTC",
-  "files_total": 5220,
-  "code_files": 4700,
-  "code_lines": 669490
+  "generated_at": "2026-12-15 10:44 UTC",
+  "files_total": 5222,
+  "code_files": 4702,
+  "code_lines": 669695
  },
  "version": "1.3.2",
- "facts_hash": "2bd3f173f91907c6",
+ "facts_hash": "36447144c1b98429",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1732,
+   ".ts": 1734,
    ".tsx": 1481,
    ".sql": 1340,
    ".mjs": 84,
@@ -72386,7 +72386,7 @@
      "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 163
+    "deps_count": 164
    },
    {
     "path": "/relatorios",
@@ -81885,7 +81885,7 @@
   {
    "module": "src/hooks",
    "files": 474,
-   "lines": 68903,
+   "lines": 68833,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82271,8 +82271,8 @@
   },
   {
    "module": "src/lib",
-   "files": 595,
-   "lines": 83651,
+   "files": 597,
+   "lines": 83926,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82321,6 +82321,7 @@
     "clickable.ts: clickable",
     "collection-engine.ts: COLLECTION_STAGES, CollectionStage, calculateCollectionStage, calculateDynamicScore",
     "conciliacao-page-helpers.ts: TransacaoImportada, ConfigConciliacaoConta, montarLancamentosSistema, carregarTransacoesBanco, persistirExtratoImportado, buscarConfigConciliacao",
+    "conciliacao-tributaria.ts: DiferencaConciliacao, OperacaoParaConciliacao, ApuracaoParaConciliacao, CreditoParaConciliacao, EntradaConciliacao, calcularDivergenciasConciliacao",
     "concurrency-limiter.ts: LimitedRunner, ConcurrencyLimiter, createConcurrencyLimiter, runWithConcurrency",
     "confetti-lazy.ts: ConfettiOptions, confetti",
     "correlation-id.ts: newCorrelationId, getCorrelationId, withCorrelationHeader, CORRELATION_HEADER",
@@ -82346,8 +82347,7 @@
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
     "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
     "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask",
-    "mfa-sessoes.ts: registrarSessaoMfa",
-    "navigation-intent.ts: NovoRegistroNavigationState, navegarParaNovoRegistro, deveAbrirNovoRegistro"
+    "mfa-sessoes.ts: registrarSessaoMfa"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -82409,6 +82409,7 @@
     "src/lib/clickable.ts",
     "src/lib/collection-engine.ts",
     "src/lib/conciliacao-page-helpers.ts",
+    "src/lib/conciliacao-tributaria.ts",
     "src/lib/concurrency-limiter.ts",
     "src/lib/confetti-lazy.ts",
     "src/lib/console-guard.ts",
@@ -82473,8 +82474,7 @@
     "src/lib/sped-validacoes-categorias.ts",
     "src/lib/sped-zip.ts",
     "src/lib/sso-error-messages.ts",
-    "src/lib/sso-logout-url.ts",
-    "src/lib/sso-slo-audit.ts"
+    "src/lib/sso-logout-url.ts"
    ]
   },
   {
@@ -85045,6 +85045,7 @@
    "operacoes_tributaveis": {
     "select": [
      "src/hooks/useApuracoesTributarias.ts",
+     "src/hooks/useConciliacaoTributaria.ts",
      "src/hooks/useOperacoesTributaveis.ts",
      "src/hooks/useReformaTributaria.ts"
     ],
@@ -119084,6 +119085,11 @@
     "value": "9000"
    },
    {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "name": "TOLERANCIA",
+    "value": "1"
+   },
+   {
     "file": "src/lib/custom-field-values.ts",
     "name": "CUSTOM_FIELD_TEXT_MAX",
     "value": "500"
@@ -129100,54 +129106,6 @@
    },
    {
     "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "tipo",
-    "value": "nfe",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "status",
-    "value": "divergente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "tipo",
-    "value": "nfe",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "status",
-    "value": "divergente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "tipo",
-    "value": "apuracao",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "status",
-    "value": "divergente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "tipo",
-    "value": "credito",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "field": "status",
-    "value": "divergente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
     "field": "status",
     "value": "justificado",
     "kind": "escreve"
@@ -131161,6 +131119,54 @@
     "field": "tipo",
     "value": "todos",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "tipo",
+    "value": "nfe",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "tipo",
+    "value": "nfe",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "tipo",
+    "value": "apuracao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "tipo",
+    "value": "credito",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/edge-function-error.ts",
@@ -138947,6 +138953,12 @@
     "body": "Promise<unknown> };"
    },
    {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "name": "calcularDivergenciasConciliacao",
+    "params": "{ competencia, aliquotas, operacoes, apuracao, creditos, agora = (",
+    "body": "new Date(),"
+   },
+   {
     "file": "src/lib/correlation-id.ts",
     "name": "generateId",
     "params": "prefix?: string",
@@ -142545,18 +142557,6 @@
     "line": "const creditosPisCofins = (params.comprasCredito + params.servicosCredito) * 0.0925;"
    },
    {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "line": "diferenca: totalCreditosCBS - totalCBSEsperado * 0.5,"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "line": "if (totalCreditosCBS > 0 && Math.abs(totalCreditosCBS - totalCBSEsperado * 0.5) > 100) {"
-   },
-   {
-    "file": "src/hooks/useConciliacaoTributaria.ts",
-    "line": "valorEsperado: totalCBSEsperado * 0.5,"
-   },
-   {
     "file": "src/hooks/useContasPagarLogic.calculos.ts",
     "line": "// zero real por 95% do mês atual. ContasPagarKPIs.tsx:30 já exige"
    },
@@ -142675,6 +142675,18 @@
    {
     "file": "src/lib/cashflow-scenarios.ts",
     "line": "probabilidadeAtraso: 0.3, // 30% de atrasos"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "line": "diferenca: totalCreditosCbs - totalCbs * 0.5,"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "line": "if (totalCreditosCbs > 0 && Math.abs(totalCreditosCbs - totalCbs * 0.5) > 100) {"
+   },
+   {
+    "file": "src/lib/conciliacao-tributaria.ts",
+    "line": "valorEsperado: totalCbs * 0.5,"
    },
    {
     "file": "src/lib/error-tracking.ts",
@@ -156413,6 +156425,30 @@
    {
     "file": "src/lib/__tests__/conciliacao-e2e.test.ts",
     "name": "deve identificar divergência quando o saldo final do OFX não bate com a soma das transações"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "calcularDivergenciasConciliacao (FIS-25)"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "não acusa divergência quando CBS/IBS destacado bate com a base"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "acusa divergência de apuração apenas de CBS"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "acusa divergência de apuração apenas de IBS"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "acusa operação com tributo destacado fora da base"
+   },
+   {
+    "file": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    "name": "ignora operações de outra competência"
    },
    {
     "file": "src/lib/__tests__/concurrency-limiter.test.ts",
@@ -197224,7 +197260,7 @@
       "compara:src/pages/tributario/IssSimulador.tsx",
       "escreve:src/components/compliance/verificar-integridade/types.ts",
       "escreve:src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts",
-      "escreve:src/hooks/useConciliacaoTributaria.ts",
+      "escreve:src/lib/conciliacao-tributaria.ts",
       "escreve:src/lib/tributario/ipi-iss/overlay-iss.ts"
      ],
      "ausente": [
@@ -198068,7 +198104,7 @@
       "escreve:src/components/conciliacao/ConciliacaoSplitDialog.tsx",
       "escreve:src/hooks/conciliacaoPage.types.ts",
       "escreve:src/hooks/saved-filter-alerts/types.ts",
-      "escreve:src/hooks/useConciliacaoTributaria.ts",
+      "escreve:src/lib/conciliacao-tributaria.ts",
       "escreve:src/lib/ofx-parser/csv.ts",
       "escreve:src/lib/ofx-parser/ofx-sgml.ts",
       "escreve:src/lib/ofx-parser/types.ts",
@@ -198449,12 +198485,6 @@
      "tipo": [
       "escreve:src/hooks/useConciliacaoPageState.ts"
      ],
-     "nfe": [
-      "escreve:src/hooks/useConciliacaoTributaria.ts"
-     ],
-     "apuracao": [
-      "escreve:src/hooks/useConciliacaoTributaria.ts"
-     ],
      "resultado": [
       "escreve:src/hooks/useDemonstrativosContabeis.ts",
       "escreve:src/lib/contabilidade/demonstrativos-competencia.ts",
@@ -198515,6 +198545,12 @@
      ],
      "pessimista": [
       "escreve:src/lib/cashflow-scenarios.ts"
+     ],
+     "nfe": [
+      "escreve:src/lib/conciliacao-tributaria.ts"
+     ],
+     "apuracao": [
+      "escreve:src/lib/conciliacao-tributaria.ts"
      ],
      "pdf": [
       "escreve:src/lib/magic-bytes.ts",
@@ -254203,9 +254239,8 @@
   },
   "src/hooks/useConciliacaoTributaria.ts": {
    "path": "src/hooks/useConciliacaoTributaria.ts",
-   "lines": 252,
+   "lines": 182,
    "exports": [
-    "interface DiferencaConciliacao",
     "interface ResumoConciliacao",
     "function useConciliacaoTributaria"
    ],
@@ -254219,55 +254254,24 @@
      "op": "select"
     },
     {
+     "table": "operacoes_tributaveis",
+     "op": "select"
+    },
+    {
      "table": "creditos_tributarios",
      "op": "select"
     }
    ],
+   "table_cols": {
+    "operacoes_tributaveis": [
+     "empresa_id"
+    ]
+   },
    "errors": [
     "Erro na conciliação: ",
     "Selecione uma empresa válida antes de executar a conciliação"
    ],
    "status_values": [
-    {
-     "field": "tipo",
-     "value": "nfe",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "divergente",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "nfe",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "divergente",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "apuracao",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "divergente",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "credito",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "divergente",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "justificado",
@@ -254277,11 +254281,6 @@
    "doc": "Cruza NF-e emitidas/recebidas vs cálculos tributários",
    "hooks": [
     "useConciliacaoTributaria"
-   ],
-   "percents": [
-    "diferenca: totalCreditosCBS - totalCBSEsperado * 0.5,",
-    "if (totalCreditosCBS > 0 && Math.abs(totalCreditosCBS - totalCBSEsperado * 0.5) > 100) {",
-    "valorEsperado: totalCBSEsperado * 0.5,"
    ]
   },
   "src/hooks/useConfetti.ts": {
@@ -268285,6 +268284,79 @@
     "500"
    ]
   },
+  "src/lib/conciliacao-tributaria.ts": {
+   "path": "src/lib/conciliacao-tributaria.ts",
+   "lines": 147,
+   "exports": [
+    "interface DiferencaConciliacao",
+    "interface OperacaoParaConciliacao",
+    "interface ApuracaoParaConciliacao",
+    "interface CreditoParaConciliacao",
+    "interface EntradaConciliacao",
+    "function calcularDivergenciasConciliacao"
+   ],
+   "params": [
+    {
+     "name": "TOLERANCIA",
+     "value": "1"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "nfe",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "nfe",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "apuracao",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Cálculo puro da conciliação tributária: operações × apuração × créditos. FIS-25 — a conciliação comparava `notas_fiscais.valor_icms` (ICMS, regime antigo) com o CBS+IBS calculado a partir de `valor_total`. `notas_fiscais` não guarda CBS/IBS em coluna nenhuma, então a conta nunca podia bater: toda NF …",
+   "calc_fns": [
+    {
+     "name": "calcularDivergenciasConciliacao",
+     "params": "{ competencia, aliquotas, operacoes, apuracao, creditos, agora = (",
+     "body": "new Date(),"
+    }
+   ],
+   "percents": [
+    "diferenca: totalCreditosCbs - totalCbs * 0.5,",
+    "if (totalCreditosCbs > 0 && Math.abs(totalCreditosCbs - totalCbs * 0.5) > 100) {",
+    "valorEsperado: totalCbs * 0.5,"
+   ]
+  },
   "src/lib/concurrency-limiter.ts": {
    "path": "src/lib/concurrency-limiter.ts",
    "lines": 84,
@@ -270654,6 +270726,19 @@
     "deve permitir match com pequena divergência de centavos",
     "deve separar corretamente transações de crédito e débito para diferentes tipos de lançamento",
     "deve identificar divergência quando o saldo final do OFX não bate com a soma das transações"
+   ]
+  },
+  "src/lib/__tests__/conciliacao-tributaria.test.ts": {
+   "path": "src/lib/__tests__/conciliacao-tributaria.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "calcularDivergenciasConciliacao (FIS-25)",
+    "não acusa divergência quando CBS/IBS destacado bate com a base",
+    "acusa divergência de apuração apenas de CBS",
+    "acusa divergência de apuração apenas de IBS",
+    "acusa operação com tributo destacado fora da base",
+    "ignora operações de outra competência"
    ]
   },
   "src/lib/__tests__/concurrency-limiter.test.ts": {
@@ -315343,10 +315428,21 @@
   }
  },
  "git": {
-  "sha": "f50defd3b450493e9573c6dd6069008c7e4b623a",
+  "sha": "db18303bb91a2084f3aa1dd6d579e2451c71c6c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "db18303",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)",
+    "files": [
+     "src/hooks/useConciliacaoTributaria.ts",
+     "src/lib/__tests__/conciliacao-tributaria.test.ts",
+     "src/lib/conciliacao-tributaria.ts"
+    ]
+   },
    {
     "sha": "f50defd",
     "date": "2026-12-15",
@@ -315772,25 +315868,6 @@
      "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
      "src/components/layout/sidebar/sidebarFiscalNavGroup.ts"
     ]
-   },
-   {
-    "sha": "786aad6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)",
-    "files": [
-     "docs/ARCHITECTURE_GRAPH.md",
-     "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
-     "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
-     "docs/archive/PLANO_CORRECAO_MELHORIAS_50_ETAPAS.md",
-     "docs/archive/analise-prs/validacao-exaustiva.md",
-     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-     "docs/auditoria/INVENTARIO_TRABALHO_INACABADO_2026-11-17.md",
-     "docs/execucao-cline/baseline-lote-a.md",
-     "docs/prod-readiness.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/07-DRIFT-PRODUCAO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -315843,8 +315920,16 @@
     2
    ],
    [
-    "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-    2
+    "src/hooks/useConciliacaoTributaria.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/conciliacao-tributaria.test.ts",
+    1
+   ],
+   [
+    "src/lib/conciliacao-tributaria.ts",
+    1
    ],
    [
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
@@ -315864,14 +315949,6 @@
    ],
    [
     "src/components/cobranca/AcordoParcelamentoDialog.types.ts",
-    1
-   ],
-   [
-    "src/components/cobranca/NegociacaoIA.tsx",
-    1
-   ],
-   [
-    "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
     1
    ]
   ]
