@@ -3,7 +3,6 @@ import { ShieldAlert, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { mustSucceed } from '@/lib/supabase-write';
-import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
 import { agruparValidacoes } from '@/lib/sped-validacoes-categorias';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';

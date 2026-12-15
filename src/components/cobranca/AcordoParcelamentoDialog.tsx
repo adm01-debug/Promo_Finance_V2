@@ -56,6 +56,7 @@ export function AcordoParcelamentoDialog({
   valorTotal = 0,
   clienteNome = '',
   empresaId,
+  propostaIA = null,
 }: AcordoParcelamentoDialogProps) {
   const { criarAcordo, isCriando } = useAcordosParcelamento();
   const { customCelebration } = useConfetti();
@@ -79,18 +80,27 @@ export function AcordoParcelamentoDialog({
 
   useEffect(() => {
     if (open) {
+      const parcelasProposta = propostaIA
+        ? Number(/\d+/.exec(propostaIA.condicoes.join(' '))?.[0] ?? 3)
+        : 3;
+      const numeroParcelasInicial = Math.min(60, Math.max(1, parcelasProposta));
       form.reset({
         cliente_nome: clienteNome,
         valor_original: valorTotal,
-        numero_parcelas: 3,
+        numero_parcelas: numeroParcelasInicial,
         data_primeiro_vencimento: new Date(),
         dia_vencimento: 10,
-        desconto_percentual: 0,
+        desconto_percentual: propostaIA
+          ? Number((((propostaIA.valorOriginal - propostaIA.valorProposto) / propostaIA.valorOriginal) * 100).toFixed(2))
+          : 0,
         juros_percentual: 0,
+        observacoes: propostaIA
+          ? `Proposta IA aceita: ${propostaIA.descricao} (${propostaIA.condicoes.join('; ')})`
+          : '',
       });
-      setNumeroParcelas(3);
+      setNumeroParcelas(numeroParcelasInicial);
     }
-  }, [open, clienteNome, valorTotal, form]);
+  }, [open, clienteNome, valorTotal, propostaIA, form]);
 
   const valorOriginal = form.watch('valor_original');
   const descontoPercentual = form.watch('desconto_percentual');
@@ -150,6 +160,16 @@ export function AcordoParcelamentoDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {propostaIA && (
+              <div className="rounded-md border border-primary/20 bg-primary/5 p-3 text-sm flex items-start gap-2">
+                <FileText className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
+                <span>
+                  Acordo originado da proposta aceita na Negociação IA:{' '}
+                  <strong>{propostaIA.descricao}</strong> — valor proposto{' '}
+                  {formatCurrency(propostaIA.valorProposto)}. Revise as condições antes de salvar.
+                </span>
+              </div>
+            )}
             {contasReceberId.length === 0 && clienteNome.length > 0 && (
               <div className="rounded-md border border-yellow-200 bg-yellow-50 p-3 text-sm text-yellow-800 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
