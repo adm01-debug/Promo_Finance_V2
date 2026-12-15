@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 982,
+ "total": 983,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 880
+  "unit": 881
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 152
+   "arquivos": 153
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2064,7 +2064,7 @@
   {
    "arquivo": "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 67,
    "testa": [
     "src/components/integracoes/WhatsAppConfigPanel.tsx"
    ],
@@ -8035,6 +8035,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/zapp-link_test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/zapp-link.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/zapp-notify_test.ts",
    "tipo": "unit",
    "linhas": 175,
@@ -8318,7 +8327,7 @@
   {
    "arquivo": "supabase/functions/executar-regua-cobranca/enviar-whatsapp.test.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 84,
    "testa": [
     "supabase/functions/executar-regua-cobranca/index.ts"
    ],
@@ -9817,6 +9826,7 @@
   "supabase/functions/_shared/webhook-auth.ts": 3,
   "supabase/functions/_shared/webhook-idempotency.ts": 1,
   "supabase/functions/_shared/webhook-pipeline.ts": 1,
+  "supabase/functions/_shared/zapp-link.ts": 1,
   "supabase/functions/_shared/zapp-notify.ts": 1,
   "supabase/functions/_shared/zod-json-schema.ts": 1,
   "supabase/functions/_shared/zod.ts": 7,

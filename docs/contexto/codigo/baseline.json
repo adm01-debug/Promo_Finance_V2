@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3cabd93638a2bdc5f241096a1ba7da6f340a7d2b",
+  "commit": "98a53cb788170796612696dc37cbe2aa1638f312",
   "branch": "main",
-  "data_commit": "2026-12-14T21:23:47-03:00",
+  "data_commit": "2026-12-14T22:45:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "98a53cb",
+    "data": "2026-12-14",
+    "assunto": "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)"
+   },
    {
     "sha": "3cabd93",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "5d5c637",
     "data": "2026-12-13",
     "assunto": "chore(docs): estado real do CI e das edge functions [auto] (#994)"
-   },
-   {
-    "sha": "7032b30",
-    "data": "2026-12-13",
-    "assunto": "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)"
    }
   ],
-  "arquivos_mudados_7d": 1087,
+  "arquivos_mudados_7d": 1089,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 201
+    "mudancas": 203
    },
    {
     "pasta": "src/components/contabilidade",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 68
+    "mudancas": 66
    },
    {
     "pasta": "src/components/conciliacao",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "bun.lock",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -286,22 +290,18 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/generate-env-manifest.mjs",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 317
+    "commits": 318
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 62
+    "commits": 61
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5180,
-  "arquivos_codigo": 3353,
-  "linhas_codigo": 576821,
+  "arquivos_total": 5182,
+  "arquivos_codigo": 3355,
+  "linhas_codigo": 576947,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1247,
   "cron_jobs": 40,
-  "testes": 982,
+  "testes": 983,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -592,7 +592,7 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "arquivos": 1,
-   "linhas": 374
+   "linhas": 376
   },
   "scripts/generate-env-manifest.unit.mjs": {
    "arquivos": 1,
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1271,
-   "linhas": 207499
+   "linhas": 207505
   },
   "src/config": {
    "arquivos": 3,
@@ -759,8 +759,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 401,
-   "linhas": 76319
+   "arquivos": 403,
+   "linhas": 76437
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -794,7 +794,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1517
+   "linhas": 1518
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
@@ -842,7 +842,7 @@
   },
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "linhas": 902
+   "linhas": 905
   },
   {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
@@ -940,7 +940,7 @@
   },
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "linha": 269,
+   "linha": 270,
    "tipo": "TODO",
    "texto": "acesso de usuário precisa do"
   },

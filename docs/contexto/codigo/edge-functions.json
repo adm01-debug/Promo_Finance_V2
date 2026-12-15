@@ -214,6 +214,8 @@
   "supabase/functions/_shared/webhook-idempotency.ts",
   "supabase/functions/_shared/webhook-pipeline.ts",
   "supabase/functions/_shared/webhook-pipeline_test.ts",
+  "supabase/functions/_shared/zapp-link.ts",
+  "supabase/functions/_shared/zapp-link_test.ts",
   "supabase/functions/_shared/zapp-notify.ts",
   "supabase/functions/_shared/zapp-notify_test.ts",
   "supabase/functions/_shared/zod-json-schema.ts",
@@ -424,7 +426,7 @@
    "nome": "asaas-proxy",
    "entrada": "supabase/functions/asaas-proxy/index.ts",
    "arquivos": 4,
-   "linhas": 1597,
+   "linhas": 1598,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5188,7 +5190,7 @@
    "nome": "whatsapp-ia-proativo",
    "entrada": "supabase/functions/whatsapp-ia-proativo/index.ts",
    "arquivos": 1,
-   "linhas": 902,
+   "linhas": 905,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5208,8 +5210,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai",
-    "wa.me"
+    "openrouter.ai"
    ],
    "usa_shared": [
     "auth-guard.ts",
@@ -5220,7 +5221,8 @@
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zapp-link.ts"
    ],
    "chamada_pelo_front": [
     "src/components/cobranca/WhatsAppProativoPanel.tsx",

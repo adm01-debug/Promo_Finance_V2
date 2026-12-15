@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cabd93638` · branch `main` · 2026-12-15 00:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98a53cb788` · branch `main` · 2026-12-15 02:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5333,7 +5333,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `EPSILON` | `1` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `ISS_ALIQUOTA_MINIMA` | `0.02` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +203 linhas — lista completa em `context.json` | | |
+| … +204 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7111,4 +7111,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
 | * Exclui uma NF processada por OCR (RLS: somente admin). */ | `src/hooks/useNotasFiscaisOCRGestao.ts` |
 | * Dados do painel de observabilidade do banco (somente admin). | `src/hooks/useObservabilidadeBanco.ts` |
-| … +844 linhas — lista completa em `context.json` | |
+| … +843 linhas — lista completa em `context.json` | |
