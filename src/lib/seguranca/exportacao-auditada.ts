@@ -95,21 +95,22 @@ async function carregarPermissoes(userId: string): Promise<string[]> {
     logger.warn('[exportacao] não foi possível ler os papéis do usuário', erroPapeis);
     return [];
   }
-  const roles = (papeis ?? []).map((p) => p.role).filter((r): r is string => !!r);
+  type AppRole = Database['public']['Enums']['app_role'];
+  const roles = (papeis ?? [])
+    .map((p) => p.role)
+    .filter((r): r is AppRole => r !== null);
   if (roles.length === 0) return [];
 
   const { data: vinculos, error: erroVinculos } = await supabase
     .from('role_permissions')
     .select('permissions(name)')
-    .in('role', roles as Database['public']['Enums']['app_role'][]);
+    .in('role', roles);
   if (erroVinculos) {
     logger.warn('[exportacao] não foi possível ler as permissões dos papéis', erroVinculos);
     return [];
   }
-  return (vinculos ?? [])
-    .flatMap((v) => v.permissions ?? [])
-    .map((p) => p?.name)
-    .filter((n): n is string => !!n);
+  const linhas = (vinculos ?? []) as Array<{ permissions?: { name: string } | null }>;
+  return linhas.map((v) => v.permissions?.name).filter((n): n is string => !!n);
 }
 
 /**
