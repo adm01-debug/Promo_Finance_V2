@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0bace0602a` · branch `main` · 2026-12-14 23:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cabd93638` · branch `main` · 2026-12-15 00:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1970,7 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DivergenceDirection | in-sync \| remote-newer \| local-newer \| remote-only \| local-only \| none \| unknown | `src/pages/configuracoes/filtros-salvos/types.ts` |
 | UFS | 'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO', | `src/pages/tributario/consulta-rapida/ufs.ts` |
 | RISCOS | 'BAIXO', 'MEDIO', 'ALTO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| … +56 linhas — lista completa em `context.json` | | |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5333,7 +5333,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `EPSILON` | `1` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
 | `ISS_ALIQUOTA_MINIMA` | `0.02` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
-| … +202 linhas — lista completa em `context.json` | | |
+| … +203 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6100,7 +6100,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
-| … +1003 linhas — lista completa em `context.json` | |
+| … +1002 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6707,6 +6707,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify` | `supabase/functions/_shared/sql-write-guard.ts` |
 | `asaas` | `supabase/functions/_shared/validation.ts` |
 | `asaas` | `supabase/functions/_shared/validation_test.ts` |
+| `notify` | `supabase/functions/_shared/zapp-notify.ts` |
+| `notify` | `supabase/functions/_shared/zapp-notify_test.ts` |
 | `enqueue(` | `supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts` |
 | `asaas` | `supabase/functions/_shared/testing/contract-harness.ts` |
 | `invoke(` | `supabase/functions/_shared/testing/contract-harness.ts` |
@@ -6723,11 +6725,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/functions/asaas-proxy/test_plan.ts` |
 | `asaas` | `supabase/functions/asaas-webhook/compat_test.ts` |
 | `asaas` | `supabase/functions/asaas-webhook/index.ts` |
+| `notify` | `supabase/functions/bitrix24-sync/index.ts` |
 | `asaas` | `supabase/functions/bling-proxy/index.ts` |
 | `invoke(` | `supabase/functions/conciliacao-proxy/index_test.ts` |
 | `enqueue(` | `supabase/functions/copilot-global/index.ts` |
 | `asaas` | `supabase/functions/enviar-alerta-email/html.ts` |
 | `asaas` | `supabase/functions/enviar-alerta-email/index.ts` |
+| `notify` | `supabase/functions/enviar-bitrix24-tributario/index.ts` |
 | `invoke(` | `supabase/functions/enviar-relatorios-tributarios-agendados/index.ts` |
 | `notify_sms` | `supabase/functions/enviar-sms-cobranca/index.ts` |
 | `invoke(` | `supabase/functions/executar-analise-preditiva/index.ts` |
@@ -6737,6 +6741,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/functions/gerar-resumo-financeiro-diario/index.ts` |
 | `invoke(` | `supabase/functions/gerar-resumo-financeiro-diario/index.ts` |
 | `asaas` | `supabase/functions/health/index.ts` |
+| `notify` | `supabase/functions/log-sped-bitrix24/index.ts` |
 | `notify` | `supabase/functions/monitor-health/index.ts` |
 | `notify` | `supabase/functions/notify-performance-alert/index.ts` |
 | `notify` | `supabase/functions/notify-saved-filter/index.ts` |
@@ -6800,12 +6805,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
 | `asaas` | `supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql` |
 | `asaas` | `supabase/migrations/20260728130820_c525ef8a-673f-4f31-a5cb-b2f7eea6fa35.sql` |
-| `asaas` | `supabase/migrations/20260728154640_2b62d1ef-e8c2-4812-a8bd-7bf2e02354cf.sql` |
-| `asaas` | `supabase/migrations/20260728164313_0d1a1fc8-b3cf-4a88-a13f-c86a7782048a.sql` |
-| `asaas` | `supabase/migrations/20260728165000_afddf160-b74b-4f3d-8aa5-d7f5595b55ee.sql` |
-| `asaas` | `supabase/migrations/20260728205900_714b52da-cd26-4bbd-a858-21aab10b0756.sql` |
-| `notify` | `supabase/migrations/20260728210937_aa8871bf-bdb9-412b-b5c1-dea538b3ee8d.sql` |
-| … +56 linhas — lista completa em `context.json` | |
+| … +61 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7111,4 +7111,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
 | * Exclui uma NF processada por OCR (RLS: somente admin). */ | `src/hooks/useNotasFiscaisOCRGestao.ts` |
 | * Dados do painel de observabilidade do banco (somente admin). | `src/hooks/useObservabilidadeBanco.ts` |
-| … +841 linhas — lista completa em `context.json` | |
+| … +844 linhas — lista completa em `context.json` | |

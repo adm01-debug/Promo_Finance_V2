@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0bace0602a60d080e87bc190086bf5499b2f8a64",
+  "sha": "3cabd93638a2bdc5f241096a1ba7da6f340a7d2b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-14 23:01 UTC",
-  "files_total": 5212,
-  "code_files": 4692,
-  "code_lines": 668345
+  "generated_at": "2026-12-15 00:36 UTC",
+  "files_total": 5214,
+  "code_files": 4694,
+  "code_lines": 668649
  },
  "version": "1.3.2",
- "facts_hash": "c219edf312407b53",
+ "facts_hash": "817883eaa6871edc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1728,
+   ".ts": 1730,
    ".tsx": 1477,
    ".sql": 1340,
    ".mjs": 84,
@@ -72854,10 +72854,12 @@
      "Bitrix24 indisponível para renovar o token (${response.status}) — tente novamente em instantes",
      "Bitrix24 indisponível para renovar o token — tente novamente em instantes",
      "Bitrix24 não conectado para esta empresa — conecte a integração",
-     "Deal Bitrix24 não encontrado para este boleto",
-     "Falha ao ler a conexão do Bitrix24: ${error.message}"
+     "Falha ao ler a conexão do Bitrix24: ${error.message}",
+     "Invalid authentication token"
     ],
-    "side_effects": [],
+    "side_effects": [
+     "notify"
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -73591,7 +73593,9 @@
      "Bitrix erro: ${data.error_description ?? data.error}",
      "Bitrix24 não configurado"
     ],
-    "side_effects": [],
+    "side_effects": [
+     "notify"
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -74568,7 +74572,9 @@
      "Bitrix erro: ${data.error_description ?? data.error}",
      "Bitrix24 não configurado"
     ],
-    "side_effects": [],
+    "side_effects": [
+     "notify"
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -81268,7 +81274,7 @@
   {
    "module": "scripts",
    "files": 177,
-   "lines": 54854,
+   "lines": 54860,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -81871,7 +81877,7 @@
   {
    "module": "src/hooks",
    "files": 473,
-   "lines": 68761,
+   "lines": 68766,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82850,8 +82856,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 399,
-   "lines": 76427,
+   "files": 401,
+   "lines": 76720,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83129,11 +83135,11 @@
     "supabase/functions/_shared/webhook-idempotency.ts",
     "supabase/functions/_shared/webhook-pipeline.ts",
     "supabase/functions/_shared/webhook-pipeline_test.ts",
+    "supabase/functions/_shared/zapp-notify.ts",
+    "supabase/functions/_shared/zapp-notify_test.ts",
     "supabase/functions/_shared/zod-json-schema.ts",
     "supabase/functions/_shared/zod.ts",
-    "supabase/functions/_shared/contador/assinatura.ts",
-    "supabase/functions/_shared/contador/assinatura_test.ts",
-    "supabase/functions/_shared/credito/cnpja.ts"
+    "supabase/functions/_shared/contador/assinatura.ts"
    ]
   },
   {
@@ -88507,6 +88513,15 @@
    "WEBHOOK_AUTH_LEGADO": [
     "supabase/functions/_shared/webhook-auth.ts"
    ],
+   "ZAPP_NOTIFY_SECRET": [
+    "supabase/functions/_shared/zapp-notify.ts"
+   ],
+   "ZAPP_NOTIFY_TO": [
+    "supabase/functions/_shared/zapp-notify.ts"
+   ],
+   "ZAPP_NOTIFY_URL": [
+    "supabase/functions/_shared/zapp-notify.ts"
+   ],
    "ZENVIA_FROM": [
     "supabase/functions/enviar-sms-cobranca/index.ts"
    ],
@@ -93278,6 +93293,11 @@
     "values": "nao_encontrado | tipo_incorreto | usuario_incorreto | expirado"
    },
    {
+    "file": "supabase/functions/_shared/zapp-notify.ts",
+    "name": "ResultadoRecado",
+    "values": "enviado | desligado | erro"
+   },
+   {
     "file": "supabase/functions/_shared/contador/assinatura.ts",
     "name": "OrigemChave",
     "values": "dedicada | jwt_legado | ausente"
@@ -96649,7 +96669,7 @@
    },
    {
     "file": "src/hooks/usePdfTributario.ts",
-    "msg": "Erro Bitrix24: ${e.message}"
+    "msg": "Erro ao enviar a análise: ${e.message}"
    },
    {
     "file": "src/hooks/usePdfTributario.ts",
@@ -96657,7 +96677,7 @@
    },
    {
     "file": "src/hooks/usePdfTributario.ts",
-    "msg": "Falha ao enviar para Bitrix24"
+    "msg": "Falha ao enviar a análise"
    },
    {
     "file": "src/hooks/usePdfTributario.ts",
@@ -98134,10 +98154,6 @@
    {
     "file": "supabase/functions/bitrix24-sync/index.ts",
     "msg": "Bitrix24 não conectado para esta empresa — conecte a integração"
-   },
-   {
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "msg": "Deal Bitrix24 não encontrado para este boleto"
    },
    {
     "file": "supabase/functions/bitrix24-sync/index.ts",
@@ -102272,6 +102288,10 @@
     "text": "* Rate limit por IP de origem (primeiro `x-forwarded-for`). */"
    },
    {
+    "file": "supabase/functions/_shared/zapp-notify.ts",
+    "text": "Recado que falha não pode derrubar a operação financeira que o disparou."
+   },
+   {
     "file": "supabase/functions/_shared/zod.ts",
     "text": "criado em `_shared/validation.ts` não era atribuível a um schema declarado"
    },
@@ -102854,6 +102874,14 @@
    {
     "file": "supabase/functions/enviar-bitrix24-tributario/index.ts",
     "text": "Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite."
+   },
+   {
+    "file": "supabase/functions/enviar-bitrix24-tributario/index.ts",
+    "text": "decide apenas se o deal é tentado, mais abaixo."
+   },
+   {
+    "file": "supabase/functions/enviar-bitrix24-tributario/index.ts",
+    "text": "2. Deal no Bitrix24 é registro opcional: ele não pode ser pré-requisito"
    },
    {
     "file": "supabase/functions/enviar-convite-organizacao/index.ts",
@@ -120266,6 +120294,11 @@
     "file": "supabase/functions/_shared/webhook-auth.ts",
     "name": "NONCE_HEADER",
     "value": "'x-webhook-nonce'"
+   },
+   {
+    "file": "supabase/functions/_shared/zapp-notify.ts",
+    "name": "TIMEOUT_MS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/_shared/credito/regras.ts",
@@ -174423,6 +174456,14 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/functions/_shared/zapp-notify.ts",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/functions/_shared/zapp-notify_test.ts",
+    "call": "notify"
+   },
+   {
     "file": "supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts",
     "call": "enqueue("
    },
@@ -174487,6 +174528,10 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/functions/bitrix24-sync/index.ts",
+    "call": "notify"
+   },
+   {
     "file": "supabase/functions/bling-proxy/index.ts",
     "call": "asaas"
    },
@@ -174505,6 +174550,10 @@
    {
     "file": "supabase/functions/enviar-alerta-email/index.ts",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/functions/enviar-bitrix24-tributario/index.ts",
+    "call": "notify"
    },
    {
     "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
@@ -174541,6 +174590,10 @@
    {
     "file": "supabase/functions/health/index.ts",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/functions/log-sped-bitrix24/index.ts",
+    "call": "notify"
    },
    {
     "file": "supabase/functions/monitor-health/index.ts",
@@ -221686,7 +221739,7 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "path": "scripts/generate-env-manifest.mjs",
-   "lines": 369,
+   "lines": 375,
    "errors": [
     "ALERTS_EMAIL_FROM"
    ],
@@ -259487,7 +259540,7 @@
   },
   "src/hooks/usePdfTributario.ts": {
    "path": "src/hooks/usePdfTributario.ts",
-   "lines": 86,
+   "lines": 91,
    "exports": [
     "function useGerarPdfTributario",
     "function useEnviarBitrix24Tributario"
@@ -259497,9 +259550,9 @@
     "gerar-pdf-tributario"
    ],
    "errors": [
-    "Erro Bitrix24: ${e.message}",
+    "Erro ao enviar a análise: ${e.message}",
     "Erro ao gerar PDF: ${e.message}",
-    "Falha ao enviar para Bitrix24",
+    "Falha ao enviar a análise",
     "Falha ao gerar PDF"
    ],
    "hooks": [
@@ -294328,6 +294381,47 @@
    "path": "supabase/functions/_shared/webhook-pipeline_test.ts",
    "lines": 78
   },
+  "supabase/functions/_shared/zapp-notify.ts": {
+   "path": "supabase/functions/_shared/zapp-notify.ts",
+   "lines": 62,
+   "exports": [
+    "type ResultadoRecado",
+    "interface RecadoZapp",
+    "function destinoPadraoZapp",
+    "function enviarRecadoZapp"
+   ],
+   "env": [
+    "ZAPP_NOTIFY_SECRET",
+    "ZAPP_NOTIFY_TO",
+    "ZAPP_NOTIFY_URL"
+   ],
+   "enums": [
+    {
+     "name": "ResultadoRecado",
+     "values": "enviado | desligado | erro"
+    }
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "Recado que falha não pode derrubar a operação financeira que o disparou."
+   ],
+   "doc": "Recado a colaborador da Promo Brindes sai pelo Zapp Web V2, nunca pelo Bitrix24. Decisão do dono (14/12/2026): o Bitrix24 será descomissionado e a mensagem ao time passa a sair pela edge `zapp-notify` do Zapp. Este módulo não sabe nada de WhatsApp: entrega `{ to, text }` para a porta do Zapp, que re …",
+   "side_effects": [
+    "notify"
+   ]
+  },
+  "supabase/functions/_shared/zapp-notify_test.ts": {
+   "path": "supabase/functions/_shared/zapp-notify_test.ts",
+   "lines": 176,
+   "side_effects": [
+    "notify"
+   ]
+  },
   "supabase/functions/_shared/zod-json-schema.ts": {
    "path": "supabase/functions/_shared/zod-json-schema.ts",
    "lines": 82,
@@ -297030,7 +297124,7 @@
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 1158,
+   "lines": 1165,
    "tables": [
     {
      "table": "bitrix_oauth_tokens",
@@ -297232,7 +297326,6 @@
     "Bitrix24 indisponível para renovar o token (${response.status}) — tente novamente em instantes",
     "Bitrix24 indisponível para renovar o token — tente novamente em instantes",
     "Bitrix24 não conectado para esta empresa — conecte a integração",
-    "Deal Bitrix24 não encontrado para este boleto",
     "Falha ao ler a conexão do Bitrix24: ${error.message}",
     "Invalid authentication token",
     "Tarefa não encontrada",
@@ -297349,6 +297442,9 @@
    ],
    "temporal": [
     "if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {"
+   ],
+   "side_effects": [
+    "notify"
    ],
    "uses_service_role": true
   },
@@ -299668,7 +299764,7 @@
   },
   "supabase/functions/enviar-bitrix24-tributario/index.ts": {
    "path": "supabase/functions/enviar-bitrix24-tributario/index.ts",
-   "lines": 189,
+   "lines": 218,
    "tables": [
     {
      "table": "user_empresas",
@@ -299702,9 +299798,14 @@
     }
    ],
    "rule_comments": [
-    "Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite."
+    "Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.",
+    "decide apenas se o deal é tentado, mais abaixo.",
+    "2. Deal no Bitrix24 é registro opcional: ele não pode ser pré-requisito"
    ],
-   "doc": "Edge Function: enviar-bitrix24-tributario Cria Deal no Bitrix24 + anexa PDF tributário + comentário com resumo"
+   "doc": "Edge Function: enviar-bitrix24-tributario Cria Deal no Bitrix24 + anexa PDF tributário + comentário com resumo",
+   "side_effects": [
+    "notify"
+   ]
   },
   "supabase/functions/enviar-convite-organizacao/index.ts": {
    "path": "supabase/functions/enviar-convite-organizacao/index.ts",
@@ -303176,7 +303277,7 @@
   },
   "supabase/functions/log-sped-bitrix24/index.ts": {
    "path": "supabase/functions/log-sped-bitrix24/index.ts",
-   "lines": 234,
+   "lines": 253,
    "tables": [
     {
      "table": "audit_logs",
@@ -303235,6 +303336,9 @@
     "Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite."
    ],
    "doc": "Edge Function: log-sped-bitrix24 Registra no Bitrix24 (timeline + status do deal) o resultado de cada geração SPED ECF/ECD, informando se foi BLOQUEADA ou GERADA e a quantidade de erros/avisos retornados.",
+   "side_effects": [
+    "notify"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/mcp-query/index.ts": {
@@ -315041,10 +315145,30 @@
   }
  },
  "git": {
-  "sha": "0bace0602a60d080e87bc190086bf5499b2f8a64",
+  "sha": "3cabd93638a2bdc5f241096a1ba7da6f340a7d2b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3cabd93",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)",
+    "files": [
+     ".env.example",
+     "docs/INVENTARIO_FUNCIONALIDADES.md",
+     "docs/RUNBOOK.md",
+     "env.manifest.json",
+     "scripts/generate-env-manifest.mjs",
+     "src/hooks/usePdfTributario.ts",
+     "src/pages/tributario/RecomendacaoExecutiva.tsx",
+     "supabase/functions/_shared/zapp-notify.ts",
+     "supabase/functions/_shared/zapp-notify_test.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/enviar-bitrix24-tributario/index.ts",
+     "supabase/functions/log-sped-bitrix24/index.ts"
+    ]
+   },
    {
     "sha": "0bace06",
     "date": "2026-12-14",
@@ -315448,21 +315572,24 @@
      "docs/DB_HEALTH.md",
      "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
     ]
-   },
-   {
-    "sha": "6240220",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(orfãos): triagem dos 4 arquivos sem consumidor com veredito e evidência arquivo:linha (#999)",
-    "files": [
-     "docs/ORFAOS_TRIAGEM.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "docs/RUNBOOK.md",
+    2
+   ],
+   [
+    "env.manifest.json",
+    2
    ],
    [
     "src/components/relatorios/RelatoriosModelos.tsx",
@@ -315517,27 +315644,15 @@
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
+    "docs/INVENTARIO_FUNCIONALIDADES.md",
     1
    ],
    [
-    "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
+    "scripts/generate-env-manifest.mjs",
     1
    ],
    [
-    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
-    1
-   ],
-   [
-    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
-    1
-   ],
-   [
-    "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
-    1
-   ],
-   [
-    "src/components/cobranca/ReguaStatusPanel.tsx",
+    "src/hooks/usePdfTributario.ts",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0bace0602a60d080e87bc190086bf5499b2f8a64` (2026-12-14T21:37:32Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3cabd93638a2bdc5f241096a1ba7da6f340a7d2b` (2026-12-14T21:23:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3206), SQL (1340), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3208), SQL (1340), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5178 |
-| arquivos_codigo | 3351 |
-| linhas_codigo | 576519 |
+| arquivos_total | 5180 |
+| arquivos_codigo | 3353 |
+| linhas_codigo | 576821 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 341 |
 | migrations | 1247 |
 | cron_jobs | 40 |
-| testes | 981 |
+| testes | 982 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (871), src/pages (222), src/hooks (3)
 - hooks: src/hooks (307), src/components (28), src/pages (6)
 - servicos_logica: src/lib (333), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (669), outro (151), co-localizado (*.test) (106)
+- testes: co-localizado (__tests__) (669), outro (152), co-localizado (*.test) (106)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -470,7 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, i18next, react-query, zod
 - hosts mais citados: openrouter.ai, api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, api.supabase.com, exemplo.com, x.supabase.co, bwwbeyolnnzppeuhgkcd.supabase.co, api.asaas.com, app.test, exemplo.test, wa.me, x.test, idp.acme
 - webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, calcular-slo-metrics-diario, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
-- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPENROUTER_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZENVIA_TOKEN
+- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPENROUTER_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_NOTIFY_SECRET, ZENVIA_TOKEN
 
 ## Permissões / papéis
 - papéis no código: admin (49), alert (45), status (28), user (24), system (19), financeiro (16), visualizador (10), list (8), presentation (8), dialog (6), AMBOS (5), ORIGEM (5), assistant (5), group (4), img (4), progressbar (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), operacional (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
@@ -501,8 +501,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (26)
 - scripts/integrity/baseline/schema-counts.json (20)
+- env.manifest.json (13)
 - bun.lock (12)
-- env.manifest.json (12)
 - package.json (12)
 - scripts/integrity/baseline/expected-policies.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
@@ -644,7 +644,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_PLANO_50_ETAPAS.md` — Graphify no Promo Finance V2 — implementação em 50 etapas (420 linhas)
 - `docs/GRAPHIFY_VALIDACAO_2026-09-11.md` — Validação Graphify e catálogo canônico — 11/09/2026 (202 linhas)
 - `docs/HEALTHCHECK.md` — Healthcheck pós-corte (68 linhas)
-- `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (586 linhas)
+- `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (589 linhas)
 - `docs/INVENTARIO_REPOSITORIO.md` — 📋 INVENTÁRIO COMPLETO DO PROJETO FINANCEIRO (181 linhas)
 - `docs/MATRIZ_PAPEIS.md` — Matriz papel × rota × acesso a dados (104 linhas)
 - `docs/MIGRATIONS_ADR.md` — ADR — Migrations Consolidadas (356 migrations) (79 linhas)
@@ -667,7 +667,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md` — Estratégia para 5 migrations só no remoto (43 linhas)
 - `docs/REVISAO_PLANO_IMPLEMENTACOES_2026-09-12.md` — Revisão do plano e das implementações — 12/09/2026 (579 linhas)
 - `docs/RLS_MATRIZ_NEGATIVA.md` — Matriz RLS negativa — o que o banco DEVE negar (137 linhas)
-- `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (234 linhas)
+- `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (235 linhas)
 - `docs/SCENARIOS.md` — Scenario Harness (102 linhas)
 - `docs/SECURITY.md` — Segurança (74 linhas)
 - `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (257 linhas)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `3cabd93` feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)
 - 2026-12-14 `0bace06` fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)
 - 2026-12-14 `33be65d` fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)
 - 2026-12-14 `74fcd7e` fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `a03ea50` fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)
 - 2026-12-14 `86ede6e` fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)
 - 2026-12-14 `e463f58` fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)
-- 2026-12-14 `c629b27` fix(ui): botões de API saem do vazio e ganham destino real (#1010)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -575,7 +575,7 @@
   {
    "arquivo": "scripts/generate-env-manifest.mjs",
    "descricao": "* scripts/generate-env-manifest.mjs",
-   "linhas": 368,
+   "linhas": 374,
    "env": [],
    "npm_scripts": [],
    "workflows": [

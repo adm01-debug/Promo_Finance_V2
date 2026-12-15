@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0bace0602a` · branch `main` · 2026-12-14 23:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cabd93638` · branch `main` · 2026-12-15 00:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `vendedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `verificacoes_conformidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +364 linhas — lista completa em `context.json` | | | |
+| … +365 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

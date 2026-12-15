@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0bace0602a60d080e87bc190086bf5499b2f8a64",
+  "commit": "3cabd93638a2bdc5f241096a1ba7da6f340a7d2b",
   "branch": "main",
-  "data_commit": "2026-12-14T21:37:32Z",
+  "data_commit": "2026-12-14T21:23:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "3cabd93",
+    "data": "2026-12-14",
+    "assunto": "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)"
+   },
    {
     "sha": "0bace06",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "7032b30",
     "data": "2026-12-13",
     "assunto": "fix(relatorios): botoes Visualizar e Gerar dos 11 modelos passam a funcionar (#1009)"
-   },
-   {
-    "sha": "292dbe8",
-    "data": "2026-12-13",
-    "assunto": "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)"
    }
   ],
-  "arquivos_mudados_7d": 1082,
+  "arquivos_mudados_7d": 1087,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 199
+    "mudancas": 201
    },
    {
     "pasta": "src/components/contabilidade",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 156
+    "mudancas": 157
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 142
+    "mudancas": 140
    },
    {
     "pasta": "src/components/tributario",
@@ -206,11 +206,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 12
+    "arquivo": "env.manifest.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Cobrancas.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 316
+    "commits": 317
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 63
+    "commits": 62
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5178,
-  "arquivos_codigo": 3351,
-  "linhas_codigo": 576519,
+  "arquivos_total": 5180,
+  "arquivos_codigo": 3353,
+  "linhas_codigo": 576821,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1247,
   "cron_jobs": 40,
-  "testes": 981,
+  "testes": 982,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -592,7 +592,7 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "arquivos": 1,
-   "linhas": 368
+   "linhas": 374
   },
   "scripts/generate-env-manifest.unit.mjs": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/hooks": {
    "arquivos": 473,
-   "linhas": 68288
+   "linhas": 68293
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -759,8 +759,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 399,
-   "linhas": 76028
+   "arquivos": 401,
+   "linhas": 76319
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -818,7 +818,7 @@
   },
   {
    "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 1157
+   "linhas": 1164
   },
   {
    "arquivo": "supabase/functions/bling-proxy/index.ts",

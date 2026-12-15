@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3206)",
+   "TypeScript (3208)",
    "SQL (1340)",
    "Markdown (256)",
    "JSON (103)",
@@ -1122,7 +1122,7 @@
   {
    "arquivo": "docs/INVENTARIO_FUNCIONALIDADES.md",
    "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
-   "linhas": 586
+   "linhas": 589
   },
   {
    "arquivo": "docs/INVENTARIO_REPOSITORIO.md",
@@ -1237,7 +1237,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "Runbook Operacional — Promo Finance",
-   "linhas": 234
+   "linhas": 235
   },
   {
    "arquivo": "docs/SCENARIOS.md",
@@ -1415,7 +1415,10 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY",
-   "VITE_ZAPP_URL"
+   "VITE_ZAPP_URL",
+   "ZAPP_NOTIFY_SECRET",
+   "ZAPP_NOTIFY_TO",
+   "ZAPP_NOTIFY_URL"
   ],
   "usadas_no_front": [
    "DEV",
@@ -1496,6 +1499,9 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "WEBHOOK_AUTH_LEGADO",
+   "ZAPP_NOTIFY_SECRET",
+   "ZAPP_NOTIFY_TO",
+   "ZAPP_NOTIFY_URL",
    "ZENVIA_FROM",
    "ZENVIA_TOKEN"
   ],
@@ -2176,6 +2182,10 @@
    {
     "host": "www.santander.com.br",
     "arquivos": 1
+   },
+   {
+    "host": "zapp.example",
+    "arquivos": 1
    }
   ],
   "env_de_integracao": [
@@ -2213,6 +2223,7 @@
    "VITE_BLING_CLIENT_ID",
    "VITE_SENTRY_DSN",
    "WEBHOOK_AUTH_LEGADO",
+   "ZAPP_NOTIFY_SECRET",
    "ZENVIA_TOKEN"
   ],
   "webhooks_recebidos": [

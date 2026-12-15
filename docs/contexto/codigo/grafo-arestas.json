@@ -13267,7 +13267,8 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/zapp-notify.ts"
   ],
   "supabase/functions/bitrix24-webhook/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -13540,9 +13541,11 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts"
+   "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/_shared/zapp-notify.ts"
   ],
   "supabase/functions/enviar-convite-organizacao/index.ts": [
    "supabase/functions/_shared/app-url.ts",
@@ -13845,10 +13848,12 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/zapp-notify.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
    "supabase/functions/_shared/cors.ts",

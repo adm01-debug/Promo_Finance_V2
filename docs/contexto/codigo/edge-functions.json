@@ -214,6 +214,8 @@
   "supabase/functions/_shared/webhook-idempotency.ts",
   "supabase/functions/_shared/webhook-pipeline.ts",
   "supabase/functions/_shared/webhook-pipeline_test.ts",
+  "supabase/functions/_shared/zapp-notify.ts",
+  "supabase/functions/_shared/zapp-notify_test.ts",
   "supabase/functions/_shared/zod-json-schema.ts",
   "supabase/functions/_shared/zod.ts"
  ],
@@ -571,7 +573,7 @@
    "nome": "bitrix24-sync",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 1157,
+   "linhas": 1164,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -605,7 +607,8 @@
     "erros.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zapp-notify.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useBitrix24.ts",
@@ -1657,7 +1660,7 @@
    "nome": "enviar-bitrix24-tributario",
    "entrada": "supabase/functions/enviar-bitrix24-tributario/index.ts",
    "arquivos": 1,
-   "linhas": 188,
+   "linhas": 217,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1680,9 +1683,11 @@
     "correlation.ts",
     "cors.ts",
     "edge-observability.ts",
+    "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zapp-notify.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/usePdfTributario.ts"
@@ -3045,7 +3050,7 @@
    "nome": "log-sped-bitrix24",
    "entrada": "supabase/functions/log-sped-bitrix24/index.ts",
    "arquivos": 1,
-   "linhas": 233,
+   "linhas": 252,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3068,10 +3073,12 @@
     "correlation.ts",
     "cors.ts",
     "edge-observability.ts",
+    "erros.ts",
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zapp-notify.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSpedContabil.ts"

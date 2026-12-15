@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (669)",
-   "outro (151)",
+   "outro (152)",
    "co-localizado (*.test) (106)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)",
    "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)",
    "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)",
    "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)",
-   "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)",
-   "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)"
+   "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

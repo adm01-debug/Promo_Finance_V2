@@ -6361,7 +6361,7 @@
     "useEnviarBitrix24Tributario",
     "useGerarPdfTributario"
    ],
-   "linhas": 85,
+   "linhas": 90,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

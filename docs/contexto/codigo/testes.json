@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 981,
+ "total": 982,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 879
+  "unit": 880
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 151
+   "arquivos": 152
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8035,6 +8035,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/zapp-notify_test.ts",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "supabase/functions/_shared/zapp-notify.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "supabase/functions/analise-fluxo-ia/auth_test.ts",
    "tipo": "unit",
    "linhas": 141,
@@ -9808,6 +9817,7 @@
   "supabase/functions/_shared/webhook-auth.ts": 3,
   "supabase/functions/_shared/webhook-idempotency.ts": 1,
   "supabase/functions/_shared/webhook-pipeline.ts": 1,
+  "supabase/functions/_shared/zapp-notify.ts": 1,
   "supabase/functions/_shared/zod-json-schema.ts": 1,
   "supabase/functions/_shared/zod.ts": 7,
   "supabase/functions/analise-fluxo-ia/index.ts": 1,
