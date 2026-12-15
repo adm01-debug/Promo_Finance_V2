@@ -1,48 +1,49 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.4.0",
-  "commit": "510470027b1d1f14e0b920b553b99a64695794f5",
+  "versao": "0.17.1",
+  "commit": "59ea58ec644620933c36966f4fe37b609b0485fb",
+  "extensoes_locais": {
+    "supabase/functions/eventos-despachante": "Fora do vendor-sync desde a 0.17.1 (--pastas sem edge/eventos-despachante): continua a copia da 0.4.0 + PR #970 (segredo do cron resolvido de integration_secrets.promo_eventos_cron quando PROMO_EVENTOS_CRON_SECRET nao existe na Edge), com o supabase-js fixado na versao canonica do Finance (2.49.4). O kit 0.17.1 nao tem a melhoria da #970; ela deve subir para adm01-debug/Promo_Tarefas_Integra-o_Sistemas e voltar pelo vendor-sync. Importa criarFilaSupabase/criarHandlerDespachante do _shared 0.17.1, com a mesma assinatura."
+  },
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "d0cc0a019c5ce034a0d2188ebcff32545cb48aaf6e29f525da9ba8f0dd8c0863",
+      "hash": "9ac139d65ed418040a4e0caf6d05d6a85175e8ae315577271b88ce051d17be2d",
       "arquivos": {
-        "api.ts": "ef319e8c56659ea59848a460b3f51b2739db43379a4c0ecaf5a82b10b837048c",
-        "assinatura.ts": "7d6f137b24bdb3f774d93ba8d795fa14da749cb7ada74460592a2c6ec9285a1e",
-        "banco.ts": "f148d3a799628a1e8fe6720a4bed3f20cd09e6747cbf86d1bfdcb9797bf65129",
+        "api.ts": "01275a29dd56860abf98530af8f30b9d2937d5d62e45adf038dba85f8df11a89",
+        "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
+        "assinatura.ts": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2",
+        "banco.ts": "e3500756000189440cb811ead9a5e02c9dc37c1eaf3967c0ab8de11ca4440154",
         "bancoSupabase.ts": "8aaa2187cd58f3917ab6c4134851c699c7bff5e2ad26287c474fc1116421a686",
-        "eventos.ts": "b717c88ed1072ca75a263616c0374a0996df0c09e1bc68b095cbb966d6abd596",
-        "http.ts": "944827b420e6cf206d53eefd53f222f1499c619b2f42dcb671ecd0e59b7dc835",
-        "inbox.ts": "182a3f940306b3614fe9bae77ab320595381950e4f523a3a3d02485ce1cc9593"
+        "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
+        "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
+        "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
+        "contrato.test.ts": "ea9eb740de95427bae2145a1f67a4bea0433ddeb3cdf46fe0e362cce8ba35214",
+        "contrato.ts": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8",
+        "contratos.gerado.ts": "b2c04325e80b381bc9e8575bf05c77824964e4f7f83d8a0b730f1893b9e6d757",
+        "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
+        "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
+        "eventos.ts": "1e3ec5c960df1b12755ac1f64fbc2b4b6c46685d67447040e93cf848d42d13d2",
+        "http.ts": "d485eddebfe21a58196ea3148a927e514a5d5b7df8ff31bddfe5680f64a1ffe0",
+        "inbox.ts": "570e33c3dfb4a11aa7ed03f6fa3c49fde30c053162c67439adb84eff59d726c7",
+        "recebedor.dialeto.test.ts": "76585ee5ace22ebd41ad83440b4d8c2c4279902b34ec7b45dd42742e1b0b0868"
       }
     },
     "edge/eventos-inbox": {
       "destino": "supabase/functions/eventos-inbox",
-      "hash": "38f3450ea472d62bc2948fee1a929e61c31a535007aeb926f125ac6ad9c7d888",
+      "hash": "b9a21ed2dae32ba893c7e640ea69079d709cf148c92fa6210c77f519630d3059",
       "arquivos": {
-        "index.ts": "4a2e0b142f1117fb6d4f55c0e277c445435d128eca68ad66ec2408993f791b52"
-      }
-    },
-    "edge/eventos-despachante": {
-      "destino": "supabase/functions/eventos-despachante",
-      "hash": "aaeaa8f985c6a2cc7ffeb809e36b0f9a329bff10bfe0f6905986c85ddfde7886",
-      "arquivos": {
-        "index.ts": "3b18a45dfbdcf43aafcb6a0ab22804362fde7cf08b7dcc5dde9c7cf5bb69ad85",
-        "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d",
-        "segredo-cron_test.ts": "952fcce8fee95a417ec3bdc958d2147548bdd85ed54854cbd603d3903eefe011"
+        "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
       }
     },
     "sql": {
       "destino": "supabase/promo-tarefas",
-      "hash": "8c31b194c945c088896c94717b5e545b20b1228e28f47b3fc5f543d6126b7905",
+      "hash": "79f5542f9a010c75135226ee96984f3ab90763d50c46a8e2df0ecf3110d1a27a",
       "arquivos": {
-        "promo_eventos_modelo.sql": "8842efae92b837b4faf62e5ef9b16b35619cbb6eda52cdc407cda42d4d837655",
-        "promo_tarefas_modelo.sql": "a50a025b99b1977d7b7369fbd45a5da1f22134a3888c8642d1a6e7b04b29d0e4"
+        "modelo_chaves_mestras.sql": "b83622d7d0f9b2bf84f1550c6857a94f93b04849c3899db7acd7283eeba217ec",
+        "promo_eventos_modelo.sql": "6805626a28ff35a61eccfb0b8a9b01c60e89756c0c4bd69e36408ecd9dc6ae9b",
+        "promo_tarefas_modelo.sql": "4a95d433d297c0d9ffc5a525bcb3999b5720ff34801bc5b3b17fc15b80a123e6"
       }
     }
-  },
-  "extensoes_locais": {
-    "supabase/functions/eventos-despachante": "PR #970: segredo do cron resolvido do banco (integration_secrets.promo_eventos_cron) quando PROMO_EVENTOS_CRON_SECRET nao existe na Edge. Melhoria aprovada e testada localmente; deve subir para adm01-debug/Promo_Tarefas_Integra-o_Sistemas e voltar pelo vendor-sync.",
-    "supabase/functions/_shared/promo-tarefas": "Sem alteracao — hash continua o do vendor-sync."
   }
 }
