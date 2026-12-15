@@ -66,8 +66,8 @@ export function WhatsAppConfigPanel() {
             <p className="text-sm font-medium">Envio pelo Zapp Web V2, sem Cloud API da Meta</p>
             <p className="text-sm text-muted-foreground">
               O sistema monta a mensagem com os dados da cobranca e abre a conversa no Zapp Web V2,
-              o canal oficial da empresa. O disparo final e feito por voce, na propria conversa,
-              e fica registrado no atendimento.
+              o canal oficial da empresa. O disparo final e feito por voce, na propria conversa, e
+              fica registrado no atendimento.
             </p>
           </div>
         </div>

@@ -62,8 +62,6 @@ describe('WhatsAppConfigPanel', () => {
     render(<WhatsAppConfigPanel />);
     expect(screen.getByLabelText(/Phone Number ID/i)).toBeDisabled();
     expect(screen.getByLabelText(/Access Token/i)).toBeDisabled();
-    expect(
-      screen.getByText(/Envio pelo Zapp Web V2, sem Cloud API da Meta/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Envio pelo Zapp Web V2, sem Cloud API da Meta/i)).toBeInTheDocument();
   });
 });
