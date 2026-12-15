@@ -18,10 +18,12 @@
 --    de "já anunciei". Trocado isso, cada chamada anuncia de novo e o payload do
 --    evento não fica em lugar nenhum.
 --
---    Também NÃO se remove a assinatura de 5 argumentos (o kit faz `drop`): ela é
---    o default de p_versao aqui, e 13 chamadas de migrations em produção usam só
---    5 argumentos. Criar as duas no banco seria ambíguo; uma só, com default,
---    atende as duas formas.
+--    A assinatura de 5 argumentos SAI antes do create, como no kit. As 13
+--    chamadas de 5 argumentos que já existem nas migrations continuam valendo
+--    pelo DEFAULT de p_versao — mas com as duas no banco toda chamada de 5
+--    argumentos vira `function ... is not unique` (testado: argumentos literais
+--    entram como `unknown` e a resolução cai no passe de defaults, onde as duas
+--    casam). Uma assinatura só, com default, atende as duas formas.
 --
 -- 2. `eventos_republicar_sem_destino()`: o fato (dados e ids) passa a ficar
 --    guardado junto da tentativa sem destino, e volta para a outbox quando o
@@ -36,6 +38,11 @@ alter table public.evento_publicacao_falha
 
 create index if not exists evento_publicacao_falha_aberta_idx
   on public.evento_publicacao_falha (tipo, id) where republicado_em is null;
+
+-- Uma assinatura por nome: com a de 5 argumentos no banco, a de 6 com default
+-- deixa a chamada de 5 ambígua (ver o comentário do topo). Reaplicável: na 2ª
+-- vez o drop não acha nada.
+drop function if exists public.eventos_publicar(text, text, jsonb, jsonb, text);
 
 create or replace function public.eventos_publicar(
   p_tipo text,
