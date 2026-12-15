@@ -5190,7 +5190,7 @@
    "nome": "whatsapp-ia-proativo",
    "entrada": "supabase/functions/whatsapp-ia-proativo/index.ts",
    "arquivos": 1,
-   "linhas": 905,
+   "linhas": 918,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -8943,11 +8943,11 @@
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index_test.ts",
    "tipo": "unit",
-   "linhas": 826,
+   "linhas": 878,
    "testa": [
     "supabase/functions/whatsapp-ia-proativo/index.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/whatsapp-webhook/atribuicao-empresa.test.ts",

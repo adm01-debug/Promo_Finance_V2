@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2dc380a4a4683cc583f3b2919ffbdc36646e8891",
+  "commit": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
   "branch": "main",
-  "data_commit": "2026-12-15T01:38:04-03:00",
+  "data_commit": "2026-12-15T06:44:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "700f654",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)"
+   },
    {
     "sha": "2dc380a",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "0ce6c91",
     "data": "2026-12-14",
     "assunto": "feat(menu): sete telas tributárias prontas passam a ter entrada no menu Fiscal (#1033)"
-   },
-   {
-    "sha": "786aad6",
-    "data": "2026-12-13",
-    "assunto": "docs(auditoria): reconfere a validacao exaustiva contra o codigo de hoje (resgata #1018) (#1029)"
    }
   ],
   "arquivos_mudados_7d": 1089,
@@ -286,22 +286,22 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 319
+    "commits": 320
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 60
+    "commits": 59
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5182,
   "arquivos_codigo": 3355,
-  "linhas_codigo": 577087,
+  "linhas_codigo": 577152,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 76574
+   "linhas": 76639
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -842,7 +842,7 @@
   },
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "linhas": 905
+   "linhas": 918
   },
   {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",

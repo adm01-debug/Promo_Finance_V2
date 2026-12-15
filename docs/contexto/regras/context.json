@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2dc380a4a4683cc583f3b2919ffbdc36646e8891",
+  "sha": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 05:20 UTC",
+  "generated_at": "2026-12-15 07:25 UTC",
   "files_total": 5216,
   "code_files": 4696,
-  "code_lines": 668914
+  "code_lines": 668979
  },
  "version": "1.3.2",
- "facts_hash": "649b045d21c1ff22",
+ "facts_hash": "273b17307001ad4b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82857,7 +82857,7 @@
   {
    "module": "supabase/functions",
    "files": 403,
-   "lines": 76977,
+   "lines": 77042,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -308656,7 +308656,7 @@
   },
   "supabase/functions/whatsapp-ia-proativo/index.ts": {
    "path": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "lines": 906,
+   "lines": 919,
    "exports": [
     "interface WhatsappIaProativoDependencies",
     "function createHandler",
@@ -308838,7 +308838,7 @@
   },
   "supabase/functions/whatsapp-ia-proativo/index_test.ts": {
    "path": "supabase/functions/whatsapp-ia-proativo/index_test.ts",
-   "lines": 827,
+   "lines": 879,
    "errors": [
     "A IA não deveria ser chamada neste cenário"
    ],
@@ -315197,10 +315197,21 @@
   }
  },
  "git": {
-  "sha": "2dc380a4a4683cc583f3b2919ffbdc36646e8891",
+  "sha": "700f654bdc54af5b518cf15a32b17c3d9c6597c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "700f654",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "supabase/functions/whatsapp-ia-proativo/index.ts",
+     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
+    ]
+   },
    {
     "sha": "2dc380a",
     "date": "2026-12-15",
@@ -315632,23 +315643,20 @@
      "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
      "src/pages/Relatorios.tsx"
     ]
-   },
-   {
-    "sha": "292dbe8",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(inteligencia): matriz de riscos deixa de usar caixa ficticio de R$ 100 mil (#1007)",
-    "files": [
-     "src/hooks/__tests__/useDadosAlertasPreditivos.test.ts",
-     "src/hooks/useDadosAlertasPreditivos.ts",
-     "src/pages/InteligenciaOperacional.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     4
+   ],
+   [
+    "supabase/functions/whatsapp-ia-proativo/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
+    3
    ],
    [
     ".env.example",
@@ -315665,6 +315673,10 @@
    [
     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
     3
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    2
    ],
    [
     "docs/ci/README.md",
@@ -315684,14 +315696,6 @@
    ],
    [
     "supabase/functions/_shared/zapp-notify_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-ia-proativo/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
     2
    ],
    [
@@ -315720,10 +315724,6 @@
    ],
    [
     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     2
    ]
   ]
