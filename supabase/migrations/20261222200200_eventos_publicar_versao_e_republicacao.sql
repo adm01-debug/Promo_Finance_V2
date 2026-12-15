@@ -6,7 +6,7 @@
 -- 1. `eventos_publicar` com p_versao (a versão do CONTRATO do evento, que vai
 --    em outbox.versao e no envelope) — a assinatura de 6 argumentos que a ponte
 --    do módulo de tarefas exige (`to_regprocedure(...text,integer)` em
---    20261222100000_promo_tarefas.sql:678 e :996). Sem ela a ponte nasce inerte
+--    20261222200000_promo_tarefas.sql:678 e :996). Sem ela a ponte nasce inerte
 --    e tarefa.concluida/cancelada/reaberta nunca saem.
 --
 --    ADAPTAÇÃO DELIBERADA ao que já roda aqui (20261216090000_eventos_publicar_

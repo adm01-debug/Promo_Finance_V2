@@ -2,7 +2,7 @@
 -- Kit promo-tarefas 0.19.12 no Finance (TAREFA do coordenador: "levar a #1043 à
 -- versão corrente do kit").
 --
--- A #1043 copiou o MODELO 0.17.1 inteiro para 20261222100000/00050/00100. Esta
+-- A #1043 copiou o MODELO 0.17.1 inteiro para 20261222200000/00050/00100. Esta
 -- migration reaplica o mesmo modelo na versão que está na main do kit
 -- (adm01-debug/promo-tarefas, commit 64f5260 da 0.19.12), que é tudo aditivo em
 -- relação ao 0.17.1: `create ... if not exists`, `alter ... add column if not

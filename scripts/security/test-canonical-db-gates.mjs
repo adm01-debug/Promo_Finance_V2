@@ -138,12 +138,7 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   // 20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql: a motor de
   // duplicidade grava o bloqueio via service_role, que ja ignora RLS — `true`
   // aqui e a forma explicita, nao uma policy aberta a usuario final.
-  allowPolicy(
-    'bloqueios_duplicidade',
-    'bloqueios_duplicidade_service_all',
-    'ALL',
-    'service_role'
-  ),
+  allowPolicy('bloqueios_duplicidade', 'bloqueios_duplicidade_service_all', 'ALL', 'service_role'),
   allowPolicy(
     'bitrix_oauth_tokens',
     'bitrix_oauth_tokens_service_role_only',
@@ -235,7 +230,7 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
     'ALL',
     'service_role'
   ),
-  // promo-tarefas 0.17.1 (20261222100000_promo_tarefas.sql): espelho dos feriados
+  // promo-tarefas 0.17.1 (20261222200000_promo_tarefas.sql): espelho dos feriados
   // do DP V3; data e nome do feriado não são dado de ninguém.
   allowPolicy('tarefa_feriados', 'tarefa_feriados_ler', 'SELECT', 'authenticated'),
 ]);
@@ -310,33 +305,98 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('clientes', 'clientes_tenant_update', 'UPDATE', 'authenticated'),
   allowPolicy('conciliacoes', 'conciliacoes_owner_all', 'ALL', 'authenticated'),
   allowPolicy('configuracoes_duplicidade', 'Empresa-based access', 'ALL', 'authenticated'),
-  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'conformidade_snapshots',
+    'conformidade_snapshots_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'conformidade_snapshots',
+    'conformidade_snapshots_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('elisao_creditos_auditoria', 'creditos_auditoria_insert', 'INSERT', 'authenticated'),
   allowPolicy('elisao_regras_creditos', 'elisao_regras_creditos_admin', 'ALL', 'authenticated'),
-  allowPolicy('email_verifications', 'Users can insert own verifications', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'email_verifications',
+    'Users can insert own verifications',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('empresas', 'Owner manage empresas', 'ALL', 'authenticated'),
   allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_admin_all', 'ALL', 'authenticated'),
-  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'entregas_obrigacoes',
+    'entregas_obrigacoes_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'entregas_obrigacoes',
+    'entregas_obrigacoes_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('execucoes_cobranca', 'execucoes_cobranca_empresa_all', 'ALL', 'authenticated'),
-  allowPolicy('fechamentos_tributarios', 'fechamentos_tributarios_all_admin', 'ALL', 'authenticated'),
+  allowPolicy(
+    'fechamentos_tributarios',
+    'fechamentos_tributarios_all_admin',
+    'ALL',
+    'authenticated'
+  ),
   allowPolicy('historico_analises_preditivas', 'hap_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('mfa_sessions', 'Users can manage own MFA sessions', 'ALL', 'authenticated'),
-  allowPolicy('new_device_alerts', 'Users can insert their device alerts', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'new_device_alerts',
+    'Users can insert their device alerts',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('notas_fiscais_ocr', 'notas_fiscais_ocr_all_admin', 'ALL', 'authenticated'),
   allowPolicy('organizacoes', 'organizacoes_insert_proprio', 'INSERT', 'authenticated'),
-  allowPolicy('pagamentos_recorrentes', 'Usuários podem criar pagamentos recorrentes', 'INSERT', 'authenticated'),
-  allowPolicy('password_reset_requests', 'Users can request own password reset', 'INSERT', 'authenticated'),
-  allowPolicy('password_reset_tokens', 'Authenticated can insert own reset tokens', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'pagamentos_recorrentes',
+    'Usuários podem criar pagamentos recorrentes',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'password_reset_requests',
+    'Users can request own password reset',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'password_reset_tokens',
+    'Authenticated can insert own reset tokens',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('profiles', 'Users can update own profile', 'UPDATE', 'authenticated'),
   allowPolicy('regimes_simulados', 'regimes_simulados_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('runtime_error_logs', 'Authenticated can insert error logs', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'runtime_error_logs',
+    'Authenticated can insert error logs',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('saved_filters', 'saved_filters_owner_all', 'ALL', 'authenticated'),
   allowPolicy('solicitacoes_lgpd', 'solicitacoes_lgpd_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('sped_contabil_arquivos', 'sped_arquivos_insert', 'INSERT', 'authenticated'),
-  allowPolicy('split_payment_transacoes', 'split_payment_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('split_payment_transacoes', 'split_payment_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'split_payment_transacoes',
+    'split_payment_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'split_payment_transacoes',
+    'split_payment_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('ufs', 'admin_all', 'ALL', 'authenticated'),
   allowPolicy('user_active_filters', 'user_active_filters_owner', 'ALL', 'authenticated'),
   allowPolicy('user_devices', 'Users can insert their devices', 'INSERT', 'authenticated'),
@@ -344,9 +404,24 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('user_passkeys', 'Users can delete own passkeys', 'DELETE', 'authenticated'),
   allowPolicy('user_passkeys', 'Users can insert own passkeys', 'INSERT', 'authenticated'),
   allowPolicy('user_passkeys', 'Users can update own passkeys', 'UPDATE', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Authenticated can create challenges', 'INSERT', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Users can insert their challenges', 'INSERT', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Users can update their challenges', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'webauthn_challenges',
+    'Authenticated can create challenges',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'webauthn_challenges',
+    'Users can insert their challenges',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'webauthn_challenges',
+    'Users can update their challenges',
+    'UPDATE',
+    'authenticated'
+  ),
 ]);
 
 // Vazio de proposito: o ultimo grant anonimo de escrita era frontend_error_logs:INSERT,
@@ -709,9 +784,13 @@ export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRE
       );
     }
     if (missing.length > 0) {
-      parts.push(`ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`);
+      parts.push(
+        `ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`
+      );
     }
-    throw new Error(`Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(' | ')}.`);
+    throw new Error(
+      `Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(' | ')}.`
+    );
   }
 
   return { checked: allowlist.length };

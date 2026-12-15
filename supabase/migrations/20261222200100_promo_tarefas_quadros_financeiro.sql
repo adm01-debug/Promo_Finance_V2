@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Quadros do Financeiro no motor promo-tarefas (plano 100 E075; plano 200 B5-01,
 -- B5-07 e B5-10). Só dados de configuração: nenhuma tabela, GRANT ou policy nova
--- (vêm de 20261222100000_promo_tarefas.sql, cópia sem divergência do kit 0.17.1).
+-- (vêm de 20261222200000_promo_tarefas.sql, cópia sem divergência do kit 0.17.1).
 --
 -- Reaplicável: quadro pelo (sistema, slug) único, coluna pelo (quadro, nome) e
 -- motivo pelo índice único do kit. Reaplicar não duplica nada e não desfaz o que
