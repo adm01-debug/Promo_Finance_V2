@@ -10183,7 +10183,7 @@
     "ExportacaoSPED"
    ],
    "export_default": "ExportacaoSPED",
-   "linhas": 337,
+   "linhas": 345,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06",
+  "sha": "f50defd3b450493e9573c6dd6069008c7e4b623a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 08:42 UTC",
+  "generated_at": "2026-12-15 10:27 UTC",
   "files_total": 5220,
   "code_files": 4700,
-  "code_lines": 669471
+  "code_lines": 669490
  },
  "version": "1.3.2",
- "facts_hash": "727235141ee0c4f0",
+ "facts_hash": "2bd3f173f91907c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81591,7 +81591,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209127,
+   "lines": 209135,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82272,7 +82272,7 @@
   {
    "module": "src/lib",
    "files": 595,
-   "lines": 83640,
+   "lines": 83651,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -95420,6 +95420,10 @@
    },
    {
     "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    "msg": "Empresa selecionada não possui UF cadastrada"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     "msg": "Erro ao gerar arquivo"
    },
    {
@@ -101073,6 +101077,10 @@
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "text": "EFD-Contribuições válida e não deve ser transmitido ao Fisco — a UI de"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "text": "FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a"
    },
    {
     "file": "src/lib/sso/consistency.ts",
@@ -139626,7 +139634,7 @@
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "name": "gerarEFD_Contribuicoes",
     "params": "empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
-    "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), empresa.uf || 'SP', empresa.codMunicipio || '', '', '1', '1', ], }) ); linhas.push(gerarLinhaSPED({ tipo: '0001', campos: ['0'] })); linhas.push(gerarLinhaSPED({ …"
+    "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …"
    },
    {
     "file": "src/lib/sped-generator/io.ts",
@@ -160289,6 +160297,10 @@
    {
     "file": "src/lib/__tests__/sped-generator.test.ts",
     "name": "gera arquivo válido"
+   },
+   {
+    "file": "src/lib/__tests__/sped-generator.test.ts",
+    "name": "não inventa UF quando a empresa não tem estado (FIS-19)"
    },
    {
     "file": "src/lib/__tests__/sped-generator.test.ts",
@@ -244452,7 +244464,7 @@
   },
   "src/components/reforma-tributaria/ExportacaoSPED.tsx": {
    "path": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-   "lines": 338,
+   "lines": 346,
    "exports": [
     "function ExportacaoSPED"
    ],
@@ -244461,6 +244473,7 @@
     "Arquivo gerado com avisos",
     "EFD-Contribuições sem lançamentos",
     "Empresa selecionada não possui CNPJ cadastrado",
+    "Empresa selecionada não possui UF cadastrada",
     "Erro ao gerar arquivo",
     "Selecione uma empresa"
    ],
@@ -272602,12 +272615,13 @@
   },
   "src/lib/__tests__/sped-generator.test.ts": {
    "path": "src/lib/__tests__/sped-generator.test.ts",
-   "lines": 92,
+   "lines": 100,
    "is_test": true,
    "tests": [
     "SPED Generator",
     "gerarEFD_Contribuicoes",
     "gera arquivo válido",
+    "não inventa UF quando a empresa não tem estado (FIS-19)",
     "validarArquivoSPED",
     "arquivo válido retorna sucesso",
     "arquivo sem 0000 retorna erro",
@@ -276832,7 +276846,7 @@
   },
   "src/lib/sped-generator/efd-contribuicoes.ts": {
    "path": "src/lib/sped-generator/efd-contribuicoes.ts",
-   "lines": 72,
+   "lines": 75,
    "exports": [
     "function gerarEFD_Contribuicoes"
    ],
@@ -276919,13 +276933,14 @@
     }
    ],
    "rule_comments": [
-    "EFD-Contribuições válida e não deve ser transmitido ao Fisco — a UI de"
+    "EFD-Contribuições válida e não deve ser transmitido ao Fisco — a UI de",
+    "FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a"
    ],
    "calc_fns": [
     {
      "name": "gerarEFD_Contribuicoes",
      "params": "empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
-     "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), empresa.uf || 'SP', empresa.codMunicipio || '', '', '1', '1', ], }) ); linhas.push(gerarLinhaSPED({ tipo: '0001', campos: ['0'] })); linhas.push(gerarLinhaSPED({ …"
+     "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …"
     }
    ]
   },
@@ -315328,10 +315343,21 @@
   }
  },
  "git": {
-  "sha": "e822a36a02db8f98f1e6c9d7fdeeaa7e1ce9fe06",
+  "sha": "f50defd3b450493e9573c6dd6069008c7e4b623a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f50defd",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)",
+    "files": [
+     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+     "src/lib/__tests__/sped-generator.test.ts",
+     "src/lib/sped-generator/efd-contribuicoes.ts"
+    ]
+   },
    {
     "sha": "e822a36",
     "date": "2026-12-15",
@@ -315765,22 +315791,6 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/07-DRIFT-PRODUCAO.md"
     ]
-   },
-   {
-    "sha": "2aec09d",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(merge): absorve #1004 e #1014 sobre a main e destrava as duas PRs (#1015)",
-    "files": [
-     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/whatsapp-ai-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315837,32 +315847,32 @@
     2
    ],
    [
-    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-    2
+    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    1
    ],
    [
-    "supabase/functions/calcular-health-score-operacional/index.ts",
-    2
+    "src/lib/__tests__/sped-generator.test.ts",
+    1
    ],
    [
-    "supabase/functions/decidir-regime/index.ts",
-    2
+    "src/lib/sped-generator/efd-contribuicoes.ts",
+    1
    ],
    [
-    "supabase/functions/gerar-acoes-recomendadas/index.ts",
-    2
+    "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+    1
    ],
    [
-    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-    2
+    "src/components/cobranca/AcordoParcelamentoDialog.types.ts",
+    1
    ],
    [
-    "supabase/functions/processar-nf-ocr/index.ts",
-    2
+    "src/components/cobranca/NegociacaoIA.tsx",
+    1
    ],
    [
-    "supabase/functions/whatsapp-ai-analyzer/index.ts",
-    2
+    "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
+    1
    ]
   ]
  }

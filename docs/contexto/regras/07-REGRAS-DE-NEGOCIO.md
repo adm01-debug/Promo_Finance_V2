@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e822a36a02` · branch `main` · 2026-12-15 08:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f50defd3b4` · branch `main` · 2026-12-15 10:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4006,7 +4006,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **gerarEFD_Contribuicoes(empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[])** — `src/lib/sped-generator/efd-contribuicoes.ts`
   ```
-  const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), empresa.uf || 'SP', empresa.codMunicipio || '', '', '1', '1', ], }) ); linhas.push(gerarLinhaSPED({ tipo: '0001', campos: ['0'] })); linhas.push(gerarLinhaSPED({ …
+  const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …
   ```
 - **validarArquivoSPED(conteudo: string)** — `src/lib/sped-generator/io.ts`
   ```
@@ -6099,7 +6099,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
-| … +1003 linhas — lista completa em `context.json` | |
+| … +1004 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6182,7 +6182,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7452 testes em 766 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7453 testes em 766 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6462,6 +6462,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/regua-cobranca-mensagem.test.ts` | 9 | executar-regua-cobranca — texto da cobrança · substitui as variáveis do catálogo no corpo e no assunto · mantém o texto quando o assunto não tem variável · normaliza os dias de gatilho (inteiros, faixa, sem repetição, ordenado) … |
 | `src/lib/__tests__/sefaz-contingency-state.test.ts` | 9 | sefaz-contingency :: state · activateContingency salva modo, motivo e activatedAt · deactivateContingency reseta modo e contadores · registerCommunicationFailure ativa offline após 3 falhas … |
 | `src/lib/__tests__/sharedFiltersExport.test.ts` | 9 | sharedFiltersExport > buildBundle · constrói bundle limpo, ignorando papéis inválidos · sharedFiltersExport > parseBundle · aceita bundle válido e higieniza papéis … |
+| `src/lib/__tests__/sped-generator.test.ts` | 9 | SPED Generator · gerarEFD_Contribuicoes · gera arquivo válido · não inventa UF quando a empresa não tem estado (FIS-19) … |
 | `src/lib/__tests__/storage-path.test.ts` | 9 | caminhoNoStorage · extrai o caminho de uma URL pública · extrai o caminho de uma URL assinada, descartando o token · decodifica nomes com espaço e acento … |
 | `src/lib/__tests__/transaction-matcher-multi.test.ts` | 9 | encontrarTodosMatches - alocação gulosa · não reutiliza lançamento já matcheado com score alto · ordena transações por valor absoluto decrescente · mantém sugestão sem consumir lançamento quando score < 80 … |
 | `src/lib/bitrix/__tests__/conexao.test.ts` | 9 | classificarConexaoBitrix · sem registro: não conectado (nunca  · token válido: conectado e operacional · dentro da janela de 5 min já conta como renovação pendente (igual à edge) … |
@@ -6485,7 +6486,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
-| `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | … +466 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -7110,4 +7110,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
 | * Exclui uma NF processada por OCR (RLS: somente admin). */ | `src/hooks/useNotasFiscaisOCRGestao.ts` |
 | * Dados do painel de observabilidade do banco (somente admin). | `src/hooks/useObservabilidadeBanco.ts` |
-| … +843 linhas — lista completa em `context.json` | |
+| … +844 linhas — lista completa em `context.json` | |

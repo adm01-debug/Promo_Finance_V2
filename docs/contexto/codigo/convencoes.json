@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)",
    "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)",
    "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)",
    "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)",
-   "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)",
-   "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)"
+   "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

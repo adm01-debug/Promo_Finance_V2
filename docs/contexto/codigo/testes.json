@@ -5276,11 +5276,11 @@
   {
    "arquivo": "src/lib/__tests__/sped-generator.test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 99,
    "testa": [
     "src/lib/sped-generator.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/sso-error-messages.test.ts",
