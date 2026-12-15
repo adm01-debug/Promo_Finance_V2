@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 984,
+ "total": 985,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 882
+  "unit": 883
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 670
+   "arquivos": 671
   },
   {
    "padrao": "outro",
@@ -3794,7 +3794,7 @@
   {
    "arquivo": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
    "tipo": "unit",
-   "linhas": 250,
+   "linhas": 251,
    "testa": [
     "src/hooks/useImportacaoXMLNFe.ts",
     "src/hooks/useNotasFiscaisLocais.ts"
@@ -3818,6 +3818,15 @@
     "src/hooks/useImportacaoXMLNFe.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/hooks/useImportacaoXMLNFe.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx",
@@ -9439,7 +9448,7 @@
   "src/hooks/useHealthScoreOperacional.ts": 1,
   "src/hooks/useHistoricoSimulacoesRegime.ts": 1,
   "src/hooks/useIRPJCSLL.ts": 1,
-  "src/hooks/useImportacaoXMLNFe.ts": 5,
+  "src/hooks/useImportacaoXMLNFe.ts": 6,
   "src/hooks/useInadimplenciaSegmentada.ts": 1,
   "src/hooks/useIndexUsage.ts": 1,
   "src/hooks/useIndicesContabeis.ts": 2,

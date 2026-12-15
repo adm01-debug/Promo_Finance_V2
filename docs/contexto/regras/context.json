@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d917968d7b773af45e78615351fd0f020413066b",
+  "sha": "4953867b1b47b66148b390ace02457baf7cfa4e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 07:59 UTC",
-  "files_total": 5217,
-  "code_files": 4697,
-  "code_lines": 669073
+  "generated_at": "2026-12-15 08:20 UTC",
+  "files_total": 5218,
+  "code_files": 4698,
+  "code_lines": 669210
  },
  "version": "1.3.2",
- "facts_hash": "cae7e05fff08fa6c",
+ "facts_hash": "108211632baf4f2e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -346,7 +346,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1732,
-   ".tsx": 1478,
+   ".tsx": 1479,
    ".sql": 1340,
    ".mjs": 84,
    ".py": 46,
@@ -81882,8 +81882,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 473,
-   "lines": 68766,
+   "files": 474,
+   "lines": 68903,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -153803,7 +153803,7 @@
    },
    {
     "file": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
-    "name": "manda natureza_operacao e created_by para a função decidir, não os descarta"
+    "name": "manda só colunas reais em notas_fiscais, sem natureza_operacao nem created_by"
    },
    {
     "file": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
@@ -153880,6 +153880,18 @@
    {
     "file": "src/hooks/__tests__/useImportacaoXMLNFe.itens.test.tsx",
     "name": "preserva a alíquota específica do IS (pISEspec) em ad_rem_is, sem dividir por 100"
+   },
+   {
+    "file": "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+    "name": "useImportacaoXMLNFe — p_nota só com colunas reais"
+   },
+   {
+    "file": "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+    "name": "não manda chave que não existe em notas_fiscais"
+   },
+   {
+    "file": "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+    "name": "mantém os dados da nota que a RPC grava"
    },
    {
     "file": "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx",
@@ -257289,7 +257301,7 @@
   },
   "src/hooks/useImportacaoXMLNFe.ts": {
    "path": "src/hooks/useImportacaoXMLNFe.ts",
-   "lines": 691,
+   "lines": 693,
    "exports": [
     "const FUSO_PADRAO_BR",
     "const ANO_INICIO_APROPRIACAO",
@@ -265456,7 +265468,7 @@
   },
   "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx": {
    "path": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
-   "lines": 251,
+   "lines": 252,
    "is_test": true,
    "rule_comments": [
     "A aba Notas Fiscais consulta `['notas-fiscais-locais', empresaId, limite]`"
@@ -265465,7 +265477,7 @@
     "importarNFes — créditos CBS/IBS",
     "grava nota e créditos numa chamada só, e contabiliza depois de confirmado",
     "invalida a lista de notas fiscais para a nota importada aparecer",
-    "manda natureza_operacao e created_by para a função decidir, não os descarta",
+    "manda só colunas reais em notas_fiscais, sem natureza_operacao nem created_by",
     "usa a data local da emissão, não a conversão para UTC",
     "não contabiliza crédito quando a função recusa a gravação",
     "não tenta compensar nada: a falha é desfeita pelo ROLLBACK",
@@ -265507,6 +265519,17 @@
     "manda um item por det da nota, com o grupo IBS/CBS em fração decimal",
     "não manda v_ibs: a RPC deriva de v_ibs_uf + v_ibs_mun pela constraint",
     "preserva a alíquota específica do IS (pISEspec) em ad_rem_is, sem dividir por 100"
+   ]
+  },
+  "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx": {
+   "path": "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+   "lines": 134,
+   "is_test": true,
+   "doc": "Testes — useImportacaoXMLNFe: payload de `p_nota` A RPC `registrar_nfe_com_creditos` rejeita (42703) qualquer chave de `p_nota` que não exista em `notas_fiscais`. O payload mandava `natureza_operacao` e `created_by`, que não são colunas da tabela, e por isso toda importação de XML de compra abortava …",
+   "tests": [
+    "useImportacaoXMLNFe — p_nota só com colunas reais",
+    "não manda chave que não existe em notas_fiscais",
+    "mantém os dados da nota que a RPC grava"
    ]
   },
   "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx": {
@@ -315210,10 +315233,21 @@
   }
  },
  "git": {
-  "sha": "d917968d7b773af45e78615351fd0f020413066b",
+  "sha": "4953867b1b47b66148b390ace02457baf7cfa4e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4953867",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)",
+    "files": [
+     "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
+     "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
+     "src/hooks/useImportacaoXMLNFe.ts"
+    ]
+   },
    {
     "sha": "d917968",
     "date": "2026-12-15",
@@ -315654,16 +315688,6 @@
      "src/components/ui/info-tooltip.tsx",
      "src/components/ui/table.tsx"
     ]
-   },
-   {
-    "sha": "5d5c637",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): estado real do CI e das edge functions [auto] (#994)",
-    "files": [
-     "docs/ci/README.md",
-     "docs/ci/kpi.json"
-    ]
    }
   ],
   "hot_files": [
@@ -315704,14 +315728,6 @@
     2
    ],
    [
-    "docs/ci/README.md",
-    2
-   ],
-   [
-    "docs/ci/kpi.json",
-    2
-   ],
-   [
     "docs/INVENTARIO_FUNCIONALIDADES.md",
     2
    ],
@@ -315745,6 +315761,14 @@
    ],
    [
     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/processar-nf-ocr/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-ai-analyzer/index.ts",
     2
    ]
   ]

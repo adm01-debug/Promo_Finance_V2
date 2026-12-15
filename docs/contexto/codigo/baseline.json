@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d917968d7b773af45e78615351fd0f020413066b",
+  "commit": "4953867b1b47b66148b390ace02457baf7cfa4e4",
   "branch": "main",
-  "data_commit": "2026-12-15T07:32:15Z",
+  "data_commit": "2026-12-15T07:58:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4953867",
+    "data": "2026-12-15",
+    "assunto": "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)"
+   },
    {
     "sha": "d917968",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "825e612",
     "data": "2026-12-14",
     "assunto": "fix(fluxo-caixa): semente real na simulacao Monte Carlo (etapa 046) (#1046)"
-   },
-   {
-    "sha": "99cd820",
-    "data": "2026-12-14",
-    "assunto": "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)"
    }
   ],
-  "arquivos_mudados_7d": 1098,
+  "arquivos_mudados_7d": 1101,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 161
+    "mudancas": 163
    },
    {
     "pasta": "src/pages/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 321
+    "commits": 322
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 58
+    "commits": 57
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5183,
-  "arquivos_codigo": 3356,
-  "linhas_codigo": 577245,
+  "arquivos_total": 5184,
+  "arquivos_codigo": 3357,
+  "linhas_codigo": 577381,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 341,
   "migrations": 1247,
   "cron_jobs": 40,
-  "testes": 984,
+  "testes": 985,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -723,8 +723,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 473,
-   "linhas": 68293
+   "arquivos": 474,
+   "linhas": 68429
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -866,7 +866,7 @@
   },
   {
    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
-   "linhas": 690
+   "linhas": 692
   },
   {
    "arquivo": "supabase/functions/credito-analise/index.ts",
