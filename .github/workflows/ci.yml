@@ -502,6 +502,24 @@ jobs:
           fi
           echo "✅ has_any_role e has_role exigem is_active e expires_at."
 
+      - name: Guarda — pedido de pagamento do Supply vira conta (pgTAP estático)
+        # Regressão de 20261219170000: `avaliar_regras_duplicidade_pagar` chamava
+        # `jsonb_typeof` sobre `campos_validacao` (text[]) e derrubava todo
+        # INSERT em contas_pagar. Estático e bloqueante: lê a definição viva.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql 2>&1 | tee duplicidade_tipo.tap
+          if grep -q "not ok" duplicidade_tipo.tap; then
+            echo "::error::avaliar_regras_duplicidade_pagar voltou a chamar jsonb_typeof sobre text[] — pedido de pagamento não vira conta."
+            grep "not ok" duplicidade_tipo.tap
+            exit 1
+          fi
+          echo "✅ avaliar_regras_duplicidade_pagar usa o array nativo."
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou
