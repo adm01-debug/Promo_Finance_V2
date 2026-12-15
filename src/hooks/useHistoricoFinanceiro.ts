@@ -5,6 +5,23 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 
+// A RPC ainda não consta em types.ts, que é gerado do banco.
+type ClienteArquivo = {
+  rpc: (
+    nome: 'arquivar_competencia_financeira',
+    args: { p_tabela: 'faturamento_mensal' | 'folha_pagamento'; p_id: string }
+  ) => PromiseLike<{ error: { message: string } | null }>;
+};
+
+/** Retira o mês da tela e guarda a linha inteira no arquivo. Nada é apagado. */
+async function arquivarCompetencia(tabela: 'faturamento_mensal' | 'folha_pagamento', id: string) {
+  const { error } = await (supabase as unknown as ClienteArquivo).rpc(
+    'arquivar_competencia_financeira',
+    { p_tabela: tabela, p_id: id }
+  );
+  if (error) throw new Error(error.message);
+}
+
 export interface FaturamentoRow {
   id: string;
   empresa_id: string;
@@ -111,26 +128,24 @@ export function useHistoricoFinanceiro(empresaId?: string) {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const deleteFaturamento = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('faturamento_mensal').delete().eq('id', id);
-      if (error) throw error;
-    },
+  const arquivarFaturamento = useMutation({
+    mutationFn: (id: string) => arquivarCompetencia('faturamento_mensal', id),
     onSuccess: () => {
-      toast.success('Removido');
+      toast.success('Faturamento arquivado');
       queryClient.invalidateQueries({ queryKey: ['historico-faturamento', empresaId] });
+      queryClient.invalidateQueries({ queryKey: ['faturamento-mensal', empresaId] });
     },
+    onError: (e: Error) => toast.error(e.message),
   });
 
-  const deleteFolha = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('folha_pagamento').delete().eq('id', id);
-      if (error) throw error;
-    },
+  const arquivarFolha = useMutation({
+    mutationFn: (id: string) => arquivarCompetencia('folha_pagamento', id),
     onSuccess: () => {
-      toast.success('Removido');
+      toast.success('Folha arquivada');
       queryClient.invalidateQueries({ queryKey: ['historico-folha', empresaId] });
+      queryClient.invalidateQueries({ queryKey: ['folha-pagamento', empresaId] });
     },
+    onError: (e: Error) => toast.error(e.message),
   });
 
   return {
@@ -139,7 +154,7 @@ export function useHistoricoFinanceiro(empresaId?: string) {
     isLoading: faturamentoQuery.isLoading || folhaQuery.isLoading,
     upsertFaturamento,
     upsertFolha,
-    deleteFaturamento,
-    deleteFolha,
+    arquivarFaturamento,
+    arquivarFolha,
   };
 }

@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Trash2, Upload, Download } from 'lucide-react';
+import { Plus, Archive, Upload, Download } from 'lucide-react';
 import { useHistoricoFinanceiro } from '@/hooks/useHistoricoFinanceiro';
 import { formatCurrency } from '@/lib/formatters';
 import { toast } from 'sonner';
@@ -32,7 +32,7 @@ import { EvolucaoChart } from '@/components/tributario/historico/EvolucaoChart';
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
 export function FaturamentoTab({ empresaId }: { empresaId: string }) {
-  const { faturamento, upsertFaturamento, deleteFaturamento } = useHistoricoFinanceiro(empresaId);
+  const { faturamento, upsertFaturamento, arquivarFaturamento } = useHistoricoFinanceiro(empresaId);
   const [importOpen, setImportOpen] = useState(false);
   const [novo, setNovo] = useState({
     ano: new Date().getFullYear(),
@@ -215,10 +215,10 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        onClick={() => deleteFaturamento.mutate(f.id)}
-                        aria-label={`Remover faturamento ${MESES[f.mes - 1]}/${f.ano}`}
+                        onClick={() => arquivarFaturamento.mutate(f.id)}
+                        aria-label={`Arquivar faturamento ${MESES[f.mes - 1]}/${f.ano}`}
                       >
-                        <Trash2 className="h-4 w-4 text-destructive" />
+                        <Archive className="h-4 w-4" />
                       </Button>
                     </TableCell>
                   </TableRow>
