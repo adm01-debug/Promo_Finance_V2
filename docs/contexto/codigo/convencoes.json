@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)",
    "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)",
    "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)",
    "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)",
-   "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)",
-   "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)"
+   "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

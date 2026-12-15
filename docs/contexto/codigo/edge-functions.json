@@ -1617,7 +1617,7 @@
    "nome": "enviar-alerta-email",
    "entrada": "supabase/functions/enviar-alerta-email/index.ts",
    "arquivos": 2,
-   "linhas": 335,
+   "linhas": 342,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

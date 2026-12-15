@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac060b00ec50e6cd1e72d5cbd84bcbcbe39f413b",
+  "commit": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
   "branch": "main",
-  "data_commit": "2026-12-15T11:41:59Z",
+  "data_commit": "2026-12-15T12:00:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4700ebe",
+    "data": "2026-12-15",
+    "assunto": "fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)"
+   },
    {
     "sha": "ac060b0",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a03ea50",
     "data": "2026-12-14",
     "assunto": "fix(edge): gerar-alertas-dispatcher deixa de ser endpoint aberto e passa a ser testavel (#1008)"
-   },
-   {
-    "sha": "86ede6e",
-    "data": "2026-12-14",
-    "assunto": "fix(reforma-tributaria): sinaliza aliquota assumida no calculo (ADR-003 #9) (#1049)"
    }
   ],
-  "arquivos_mudados_7d": 1115,
+  "arquivos_mudados_7d": 1106,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "src/pages/tributario",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 59
+    "mudancas": 57
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 326
+    "commits": 327
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 53
+    "commits": 52
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5189,
   "arquivos_codigo": 3362,
-  "linhas_codigo": 577932,
+  "linhas_codigo": 577939,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 76639
+   "linhas": 76646
   },
   "supabase/tests": {
    "arquivos": 2,

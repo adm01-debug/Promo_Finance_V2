@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ac060b00ec50e6cd1e72d5cbd84bcbcbe39f413b` (2026-12-15T11:41:59Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9` (2026-12-15T12:00:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5189 |
 | arquivos_codigo | 3362 |
-| linhas_codigo | 577932 |
+| linhas_codigo | 577939 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `4700ebe` fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)
 - 2026-12-15 `ac060b0` fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)
 - 2026-12-15 `db18303` fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)
 - 2026-12-15 `f50defd` fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `3cabd93` feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)
 - 2026-12-14 `0bace06` fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)
 - 2026-12-14 `33be65d` fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)
-- 2026-12-14 `74fcd7e` fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

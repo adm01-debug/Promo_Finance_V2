@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac060b00ec50e6cd1e72d5cbd84bcbcbe39f413b",
+  "sha": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 11:43 UTC",
+  "generated_at": "2026-12-15 12:06 UTC",
   "files_total": 5223,
   "code_files": 4703,
-  "code_lines": 669766
+  "code_lines": 669773
  },
  "version": "1.3.2",
- "facts_hash": "e666705e78d49c92",
+ "facts_hash": "bb683b2c14fd4d60",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82865,7 +82865,7 @@
   {
    "module": "supabase/functions",
    "files": 403,
-   "lines": 77042,
+   "lines": 77049,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -300011,7 +300011,7 @@
   },
   "supabase/functions/enviar-alerta-email/index.ts": {
    "path": "supabase/functions/enviar-alerta-email/index.ts",
-   "lines": 299,
+   "lines": 306,
    "exports": [
     "const handler"
    ],
@@ -315451,10 +315451,19 @@
   }
  },
  "git": {
-  "sha": "ac060b00ec50e6cd1e72d5cbd84bcbcbe39f413b",
+  "sha": "4700ebea6e7564fd1ccfcbac8ccaefbd0bd2a4f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4700ebe",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)",
+    "files": [
+     "supabase/functions/enviar-alerta-email/index.ts"
+    ]
+   },
    {
     "sha": "ac060b0",
     "date": "2026-12-15",
@@ -315880,17 +315889,6 @@
      "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
      "src/components/fluxo-caixa/__tests__/SimulacaoMonteCarlo.test.ts"
     ]
-   },
-   {
-    "sha": "99cd820",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(a11y+docs): absorve rotulos de formulario e reauditoria de estado real (#1032)",
-    "files": [
-     "docs/REAUDITORIA_FINAL.md",
-     "src/components/asaas/CobrancaCardForm.tsx",
-     "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315943,6 +315941,10 @@
     2
    ],
    [
+    "supabase/functions/enviar-alerta-email/index.ts",
+    1
+   ],
+   [
     "src/hooks/__tests__/useOperacoesTributaveis.fis34.test.tsx",
     1
    ],
@@ -315968,10 +315970,6 @@
    ],
    [
     "src/lib/__tests__/sped-generator.test.ts",
-    1
-   ],
-   [
-    "src/lib/sped-generator/efd-contribuicoes.ts",
     1
    ]
   ]
