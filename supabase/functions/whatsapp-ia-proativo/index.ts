@@ -688,6 +688,21 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           ref: typeof contaReceberId === 'string' ? contaReceberId : null,
         });
 
+        // Telefone que não vira link fecha antes do histórico: gravar a linha e
+        // responder `success: true` com `whatsapp_link: null` deixava registrada
+        // uma cobrança que ninguém conseguiu enviar (CORRIGIR do coordenador na
+        // #1085). Mesmo desfecho do `action: 'test'`.
+        if (!whatsappLink) {
+          return respostaJson(
+            {
+              error: 'telefone_invalido',
+              message: 'telefone inválido: informe DDD + número do WhatsApp',
+            },
+            400,
+            corsHeaders
+          );
+        }
+
         // O schema canônico não possui conta_receber_id nem telefone como
         // colunas. Mantemos essas referências em metadata, preservando campos
         // adicionais do caller, mas sobrescrevendo os dois valores sensíveis
