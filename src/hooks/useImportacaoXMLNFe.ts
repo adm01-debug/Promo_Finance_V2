@@ -553,9 +553,11 @@ export function useImportacaoXMLNFe(empresaId: string) {
                 valor_produtos: nfe.valorProdutos,
                 valor_icms: nfe.valorICMS,
                 chave_acesso: nfe.chaveAcesso,
-                natureza_operacao: nfe.naturezaOperacao || 'Compra para comercialização',
+                // Só colunas que existem em `notas_fiscais`: a RPC rejeita
+                // (42703) qualquer chave desconhecida, e por isso a importação
+                // abortava em toda nota. `natureza_operacao` e `created_by` não
+                // são colunas da tabela e a RPC já carimba o autor.
                 status: 'autorizada',
-                created_by: userData.user.id,
               },
               p_creditos: creditos,
               p_itens: itens,
