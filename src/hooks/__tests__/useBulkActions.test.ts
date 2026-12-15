@@ -147,7 +147,7 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
-  it('ação default delete chama supabase.from(table).delete().in(id, ids)', async () => {
+  it('ação default em conta a pagar arquiva (soft delete) em vez de apagar', async () => {
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
@@ -155,7 +155,8 @@ describe('useBulkActions', () => {
 
     const del = result.current.defaultActions.find((a) => a.id === 'delete');
     expect(del).toBeDefined();
-    expect(del?.confirm?.title).toBe('Confirmar exclusão');
+    expect(del?.label).toBe('Arquivar');
+    expect(del?.confirm?.title).toBe('Confirmar arquivamento');
 
     const chain = criarChain({ error: null });
     mockFrom.mockReturnValue(chain);
@@ -165,8 +166,52 @@ describe('useBulkActions', () => {
     });
 
     expect(mockFrom).toHaveBeenCalledWith('contas_pagar');
-    expect(chain.delete).toHaveBeenCalledTimes(1);
+    expect(chain.delete).not.toHaveBeenCalled();
+    expect(chain.update).toHaveBeenCalledWith({ deleted_at: expect.any(String) });
     expect(chain.in).toHaveBeenCalledWith('id', ['a', 'b']);
+  });
+
+  it.each(['contas_receber', 'boletos', 'notas_fiscais', 'clientes', 'fornecedores'] as const)(
+    'ação default em %s também arquiva em vez de apagar',
+    async (tabela) => {
+      const { result } = renderHook(() => useBulkActions({ ...props, tableName: tabela }));
+
+      act(() => result.current.select('a'));
+
+      const del = result.current.defaultActions.find((a) => a.id === 'delete');
+      expect(del?.label).toBe('Arquivar');
+
+      const chain = criarChain({ error: null });
+      mockFrom.mockReturnValue(chain);
+
+      await act(async () => {
+        await del!.handler([{ id: 'a' }]);
+      });
+
+      expect(chain.delete).not.toHaveBeenCalled();
+      expect(chain.update).toHaveBeenCalledWith({ deleted_at: expect.any(String) });
+    }
+  );
+
+  it('ação default em cadastro auxiliar (centros_custo) continua apagando de fato', async () => {
+    const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'centros_custo' }));
+
+    act(() => result.current.select('a'));
+
+    const del = result.current.defaultActions.find((a) => a.id === 'delete');
+    expect(del?.label).toBe('Excluir');
+    expect(del?.confirm?.title).toBe('Confirmar exclusão');
+
+    const chain = criarChain({ error: null });
+    mockFrom.mockReturnValue(chain);
+
+    await act(async () => {
+      await del!.handler([{ id: 'a' }]);
+    });
+
+    expect(chain.update).not.toHaveBeenCalled();
+    expect(chain.delete).toHaveBeenCalledTimes(1);
+    expect(chain.in).toHaveBeenCalledWith('id', ['a']);
   });
 
   it('ação default mark-done chama update({status:pago}).in(id, ids)', async () => {
