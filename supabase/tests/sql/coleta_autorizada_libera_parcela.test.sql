@@ -2,7 +2,7 @@
 -- pgTAP: evento 18 do kit (`compra.coleta_autorizada`) libera a parcela de
 -- gravação externa, e o nome antigo (`coleta.liberada`) continua valendo.
 --
--- Migration sob teste: 20261219160000_coleta_autorizada_libera_parcela.sql
+-- Migration sob teste: 20261219170000_coleta_autorizada_e_duplicidade_tipo_array.sql
 --   psql "$DATABASE_URL" -f supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql
 -- ============================================================
 
@@ -10,7 +10,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(8);
+SELECT plan(9);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -60,7 +60,7 @@ RETURNS boolean LANGUAGE sql AS $fn$
     jsonb_build_object('supply_pedido_compra_id', p_oc::text), p_dados)
 $fn$;
 
--- 1..2: as duas OCs nascem com a parcela presa no gatilho de coleta
+-- 1..3: as duas OCs nascem com a parcela presa no gatilho de coleta
 SELECT ok(pg_temp.receber(ev_pag_kit, 'pagamento.solicitado', oc_kit,
   pg_temp.oc_com_coleta(oc_kit, 'OC-KIT')), 'OC do kit é recebida') FROM _fx;
 SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p, _fx
@@ -70,7 +70,7 @@ SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p
 SELECT ok(pg_temp.receber(ev_pag_antigo, 'pagamento.solicitado', oc_antigo,
   pg_temp.oc_com_coleta(oc_antigo, 'OC-ANTIGA')), 'OC do nome antigo é recebida') FROM _fx;
 
--- 3..4: `compra.coleta_autorizada` (evento 18) libera
+-- 4..5: `compra.coleta_autorizada` (evento 18) libera
 SELECT ok(pg_temp.receber(ev_coleta_kit, 'compra.coleta_autorizada', oc_kit,
   jsonb_build_object('autorizada_em', now(), 'tipo_coleta', 'externa')),
   'compra.coleta_autorizada é processado') FROM _fx;
@@ -78,7 +78,7 @@ SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p
             WHERE p.supply_pedido_compra_id = oc_kit),
   'liberada', 'evento 18 do kit libera a parcela de gravação externa') FROM _fx;
 
--- 5..6: nome antigo continua valendo (retrocompatibilidade)
+-- 6..7: nome antigo continua valendo (retrocompatibilidade)
 SELECT ok(pg_temp.receber(ev_coleta_antigo, 'coleta.liberada', oc_antigo,
   jsonb_build_object('compra', jsonb_build_object('id', oc_antigo))),
   'coleta.liberada continua processado') FROM _fx;
@@ -86,7 +86,7 @@ SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p
             WHERE p.supply_pedido_compra_id = oc_antigo),
   'liberada', 'nome antigo não regrediu') FROM _fx;
 
--- 7..8: a conta perde a tag de espera e ganha a marca de liberação
+-- 8..9: a conta perde a tag de espera e ganha a marca de liberação
 SELECT ok((SELECT NOT ('aguardando_coleta_liberada' = ANY (c.tags))
              FROM public.contas_pagar c, _fx
             WHERE c.metadata ->> 'supply_pedido_compra_id' = oc_kit::text),

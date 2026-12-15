@@ -103,3 +103,34 @@ BEGIN
     WHERE cp.empresa_id = p_novo.empresa_id
       AND cp.id IS DISTINCT FROM p_novo.id
       AND cp.deleted_at IS NULL
+      AND COALESCE(cp.status, 'pendente') <> 'cancelado'
+      AND (v_regra.tempo IS NULL OR cp.created_at >= now() - make_interval(mins => v_regra.tempo))
+      AND ('fornecedor_id' <> ALL (v_regra.campos)
+           OR (p_novo.fornecedor_id IS NOT NULL AND cp.fornecedor_id = p_novo.fornecedor_id))
+      AND ('valor' <> ALL (v_regra.campos) OR cp.valor = p_novo.valor)
+      AND ('numero_documento' <> ALL (v_regra.campos)
+           OR (p_novo.numero_documento IS NOT NULL AND cp.numero_documento = p_novo.numero_documento))
+      AND ('mes_vencimento' <> ALL (v_regra.campos)
+           OR date_trunc('month', cp.data_vencimento) = date_trunc('month', p_novo.data_vencimento))
+      AND ('data_vencimento' <> ALL (v_regra.campos) OR cp.data_vencimento = p_novo.data_vencimento)
+      AND ('cnpj_cpf' <> ALL (v_regra.campos)
+           OR (v_cnpj IS NOT NULL AND EXISTS (
+                 SELECT 1 FROM public.fornecedores f2
+                 WHERE f2.id = cp.fornecedor_id
+                   AND regexp_replace(COALESCE(to_jsonb(f2)->>'cnpj_cpf', to_jsonb(f2)->>'cnpj', ''), '\D', '', 'g') = v_cnpj)))
+      -- parcelas da mesma série não são duplicidade
+      AND NOT COALESCE(
+            p_novo.total_parcelas > 1
+            AND cp.total_parcelas = p_novo.total_parcelas
+            AND cp.fornecedor_id IS NOT DISTINCT FROM p_novo.fornecedor_id
+            AND cp.parcela_atual IS DISTINCT FROM p_novo.parcela_atual, false)
+    ORDER BY cp.created_at DESC
+    LIMIT 1;
+
+    IF v_conflito IS NOT NULL THEN
+      RETURN QUERY SELECT v_conflito, v_regra.origem, v_regra.campos, v_regra.tempo;
+      RETURN;
+    END IF;
+  END LOOP;
+END;
+$fn$;
