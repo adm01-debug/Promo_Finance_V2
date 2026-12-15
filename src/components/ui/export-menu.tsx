@@ -9,6 +9,8 @@ import {
   DropdownMenuTrigger,
 } from './dropdown-menu';
 import { exportToCSV, exportToPDF, ExportColumn } from '@/lib/export-utils';
+import { useAuth } from '@/hooks/useAuth';
+import { registrarEventoExportacao } from '@/lib/seguranca/registrar-evento-exportacao';
 
 interface ExportMenuEmpresa {
   nome_fantasia?: string | null;
@@ -30,13 +32,18 @@ interface ExportMenuProps<T extends object> {
   title: string;
   empresa?: ExportMenuEmpresa;
   kpis?: ExportMenuKpis;
-  /** Nome do recurso na trilha de exportação (default: `title`). */
+  /**
+   * Identificador do recurso na trilha de auditoria (`audit_logs.table_name`).
+   * Sem ele a exportação não é registrada — informe sempre que exportar dado
+   * de cadastro ou financeiro.
+   */
   recurso?: string;
 }
 
 /**
- * FIN-06: a porta de saída é `export-utils` — ela exige papel de exportação e
- * grava a trilha antes de o arquivo ir para o disco. O menu só informa isso.
+ * FIN-03/FIN-04/FIN-06: exportar dado de cadastro é operação sensível. O menu
+ * só aparece para administrador ou financeiro e cada exportação vai para a
+ * trilha de auditoria (`audit_logs`, action `EXPORT`).
  */
 export function ExportMenu<T extends object>({
   data,
@@ -47,10 +54,15 @@ export function ExportMenu<T extends object>({
   kpis,
   recurso = title,
 }: ExportMenuProps<T>) {
+  const { isAdmin, isFinanceiro } = useAuth();
+  const podeExportar = isAdmin || isFinanceiro;
+
+  if (!podeExportar) return null;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="outline" size="lg" className="gap-2">
           <Download className="h-4 w-4" />
           Exportar
         </Button>
