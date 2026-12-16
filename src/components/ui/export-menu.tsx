@@ -1,9 +1,11 @@
-import { Download, FileSpreadsheet, FileText } from 'lucide-react';
+import { Download, FileSpreadsheet, FileText, ShieldAlert } from 'lucide-react';
 import { Button } from './button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './dropdown-menu';
 import { exportToCSV, exportToPDF, ExportColumn } from '@/lib/export-utils';
@@ -28,8 +30,14 @@ interface ExportMenuProps<T extends object> {
   title: string;
   empresa?: ExportMenuEmpresa;
   kpis?: ExportMenuKpis;
+  /** Nome do recurso na trilha de exportação (default: `title`). */
+  recurso?: string;
 }
 
+/**
+ * FIN-06: a porta de saída é `export-utils` — ela exige papel de exportação e
+ * grava a trilha antes de o arquivo ir para o disco. O menu só informa isso.
+ */
 export function ExportMenu<T extends object>({
   data,
   columns,
@@ -37,6 +45,7 @@ export function ExportMenu<T extends object>({
   title,
   empresa,
   kpis,
+  recurso = title,
 }: ExportMenuProps<T>) {
   return (
     <DropdownMenu>
@@ -47,9 +56,13 @@ export function ExportMenu<T extends object>({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
+        <DropdownMenuLabel className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
+          <ShieldAlert className="h-3.5 w-3.5" />A exportação fica registrada na trilha de auditoria
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
-          onClick={() => exportToCSV(data, columns, filename)}
+          onClick={() => void exportToCSV(data, columns, filename, recurso)}
         >
           <FileSpreadsheet className="h-4 w-4" />
           Exportar Excel (CSV)
@@ -57,10 +70,10 @@ export function ExportMenu<T extends object>({
         <DropdownMenuItem
           className="gap-2 cursor-pointer"
           onClick={() =>
-            exportToPDF(data, columns, title, {
+            void exportToPDF(data, columns, title, {
+              recurso,
               empresa: empresa as
-                | { nome_fantasia?: string; razao_social?: string; cnpj?: string }
-                | undefined,
+                { nome_fantasia?: string; razao_social?: string; cnpj?: string } | undefined,
               kpis,
             })
           }
