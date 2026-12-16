@@ -5,15 +5,23 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
-import {
-  calcularDivergenciasConciliacao,
-  type ApuracaoParaConciliacao,
-  type CreditoParaConciliacao,
-  type DiferencaConciliacao,
-  type OperacaoParaConciliacao,
-} from '@/lib/conciliacao-tributaria';
+import { conciliarTributosDaNota } from '@/lib/reforma-tributaria/conciliacao-nota';
 
-export type { DiferencaConciliacao };
+export interface DiferencaConciliacao {
+  id: string;
+  tipo: 'nfe' | 'apuracao' | 'credito';
+  documento: string;
+  competencia: string;
+  descricao: string;
+  valorEsperado: number;
+  valorEncontrado: number;
+  diferenca: number;
+  percentualDiferenca: number;
+  status: 'divergente' | 'conciliado' | 'justificado';
+  justificativa?: string;
+  gravidade: 'baixa' | 'media' | 'alta' | 'critica';
+  dataIdentificacao: Date;
+}
 
 export interface ResumoConciliacao {
   totalNFesEmitidas: number;
@@ -68,22 +76,6 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
     },
   });
 
-  // Buscar operações tributáveis (única fonte com CBS/IBS gravado)
-  const { data: operacoes } = useQuery({
-    queryKey: ['operacoes-conciliacao', empresaId, competencia],
-    enabled: empresaValida,
-    queryFn: async () => {
-      if (!empresaValida) return [];
-      const { data, error } = await supabase
-        .from('operacoes_tributaveis')
-        .select('*')
-        .eq('empresa_id', empresaId!)
-        .order('data_operacao', { ascending: false });
-      if (error) throw error;
-      return data || [];
-    },
-  });
-
   // Buscar créditos
   const { data: creditos } = useQuery({
     queryKey: ['creditos-conciliacao', empresaId, competencia],
@@ -109,23 +101,101 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       if (!empresaValida)
         throw new Error('Selecione uma empresa válida antes de executar a conciliação');
       setIsAnalisando(true);
+      const novasDivergencias: DiferencaConciliacao[] = [];
       const { ano, mes } = config;
       const competenciaStr = `${ano}-${String(mes).padStart(2, '0')}`;
 
       // Obter alíquotas do ano
       const aliquotas = ALIQUOTAS_TRANSICAO.find((a) => a.ano === ano) || ALIQUOTAS_TRANSICAO[0];
 
-      // FIS-25: `notas_fiscais` não guarda CBS/IBS (só `valor_icms`, de outro
-      // regime). A fonte real do tributo destacado é `operacoes_tributaveis`,
-      // então a conta vive em `@/lib/conciliacao-tributaria`.
-      const apuracaoPeriodo = apuracoes?.find((a) => a.competencia === competenciaStr);
-      const novasDivergencias = calcularDivergenciasConciliacao({
-        competencia: competenciaStr,
-        aliquotas,
-        operacoes: (operacoes ?? []) as unknown as OperacaoParaConciliacao[],
-        apuracao: (apuracaoPeriodo as unknown as ApuracaoParaConciliacao | undefined) ?? null,
-        creditos: (creditos ?? []) as unknown as CreditoParaConciliacao[],
+      // Filtrar NFs do período
+      const nfsDoPerido =
+        notasFiscais?.filter((nf) => {
+          const dataNf = new Date(nf.data_emissao ?? '');
+          return dataNf.getFullYear() === ano && dataNf.getMonth() + 1 === mes;
+        }) || [];
+
+      // Calcular totais esperados das NF-e
+      let totalCBSEsperado = 0;
+
+      nfsDoPerido.forEach((nf) => {
+        const baseCalculo = nf.valor_total || 0;
+        const cbsCalculado = baseCalculo * (aliquotas.cbs / 100);
+
+        totalCBSEsperado += cbsCalculado;
+
+        // Compara o IBS/CBS que a nota destacou (v_cbs + v_ibs) com o esperado
+        // para o ano — comparar valor_icms com CBS+IBS acusava divergencia em
+        // toda nota e escondia os erros reais.
+        const divergencia = conciliarTributosDaNota(nf, aliquotas);
+        if (divergencia) {
+          novasDivergencias.push({
+            id: `nfe-tributos-${nf.id}`,
+            tipo: 'nfe',
+            documento: nf.numero ?? '',
+            competencia: competenciaStr,
+            descricao: `Tributos divergentes na NF-e ${nf.numero}`,
+            valorEsperado: divergencia.esperado,
+            valorEncontrado: divergencia.encontrado,
+            diferenca: divergencia.diferenca,
+            percentualDiferenca:
+              divergencia.esperado > 0 ? (divergencia.diferenca / divergencia.esperado) * 100 : 0,
+            status: 'divergente',
+            gravidade: divergencia.gravidade,
+            dataIdentificacao: new Date(),
+          });
+        }
       });
+
+      // Verificar apuração do período
+      const apuracaoPeriodo = apuracoes?.find((a) => a.competencia === competenciaStr);
+      if (apuracaoPeriodo) {
+        const cbsApuracao = apuracaoPeriodo.cbs_debitos || 0;
+        if (Math.abs(cbsApuracao - totalCBSEsperado) > 1) {
+          novasDivergencias.push({
+            id: `apuracao-cbs-${apuracaoPeriodo.id}`,
+            tipo: 'apuracao',
+            documento: `Apuração ${competenciaStr}`,
+            competencia: competenciaStr,
+            descricao: `Total CBS na apuração diverge das NF-e`,
+            valorEsperado: totalCBSEsperado,
+            valorEncontrado: cbsApuracao,
+            diferenca: cbsApuracao - totalCBSEsperado,
+            percentualDiferenca:
+              totalCBSEsperado > 0
+                ? ((cbsApuracao - totalCBSEsperado) / totalCBSEsperado) * 100
+                : 0,
+            status: 'divergente',
+            gravidade: Math.abs(cbsApuracao - totalCBSEsperado) > 1000 ? 'critica' : 'alta',
+            dataIdentificacao: new Date(),
+          });
+        }
+      }
+
+      // Verificar créditos do período
+      const creditosPeriodo =
+        creditos?.filter((c) => c.competencia_origem === competenciaStr) || [];
+
+      const totalCreditosCBS = creditosPeriodo
+        .filter((c) => c.tipo_tributo === 'CBS')
+        .reduce((acc, c) => acc + (c.valor_credito || 0), 0);
+
+      if (totalCreditosCBS > 0 && Math.abs(totalCreditosCBS - totalCBSEsperado * 0.5) > 100) {
+        novasDivergencias.push({
+          id: `creditos-cbs-${competenciaStr}`,
+          tipo: 'credito',
+          documento: `Créditos CBS ${competenciaStr}`,
+          competencia: competenciaStr,
+          descricao: `Créditos CBS podem estar inconsistentes com operações`,
+          valorEsperado: totalCBSEsperado * 0.5,
+          valorEncontrado: totalCreditosCBS,
+          diferenca: totalCreditosCBS - totalCBSEsperado * 0.5,
+          percentualDiferenca: 10,
+          status: 'divergente',
+          gravidade: 'media',
+          dataIdentificacao: new Date(),
+        });
+      }
 
       setDivergencias(novasDivergencias);
       return novasDivergencias;
@@ -151,8 +221,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
   // Resumo
   const resumo = useMemo((): ResumoConciliacao => {
     const totalNFs = notasFiscais?.length || 0;
-    const totalDebitos =
-      operacoes?.reduce((acc, op) => acc + (op.cbs_valor || 0) + (op.ibs_valor || 0), 0) || 0;
+    const totalDebitos = notasFiscais?.reduce((acc, nf) => acc + (nf.valor_icms || 0), 0) || 0;
     const totalCreditos = creditos?.reduce((acc, c) => acc + (c.valor_credito || 0), 0) || 0;
 
     return {
@@ -164,7 +233,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       valorTotalDivergencias: divergencias.reduce((acc, d) => acc + Math.abs(d.diferenca), 0),
       percentualAcuracia: Math.max(0, 100 - divergencias.length * 5),
     };
-  }, [notasFiscais, operacoes, creditos, divergencias]);
+  }, [notasFiscais, creditos, divergencias]);
 
   return {
     notasFiscais,
