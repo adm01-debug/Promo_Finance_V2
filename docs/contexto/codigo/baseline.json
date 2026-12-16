@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
+  "commit": "6ee345c6f1ddf0324c777d4906a0e133e9a727b0",
   "branch": "main",
-  "data_commit": "2026-12-16T05:43:22Z",
+  "data_commit": "2026-12-16T07:08:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ee345c",
+    "data": "2026-12-16",
+    "assunto": "fix(test): drena timers do unmount no afterEach global (#1232)"
+   },
    {
     "sha": "5bd0268",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "33be65d",
     "data": "2026-12-14",
     "assunto": "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)"
-   },
-   {
-    "sha": "74fcd7e",
-    "data": "2026-12-14",
-    "assunto": "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)"
    }
   ],
-  "arquivos_mudados_7d": 716,
+  "arquivos_mudados_7d": 717,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 336
+    "commits": 337
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 43
+    "commits": 42
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5197,
   "arquivos_codigo": 3368,
-  "linhas_codigo": 578990,
+  "linhas_codigo": 578997,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -752,7 +752,7 @@
   },
   "src/test": {
    "arquivos": 28,
-   "linhas": 2742
+   "linhas": 2749
   },
   "src/types": {
    "arquivos": 17,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
+  "sha": "6ee345c6f1ddf0324c777d4906a0e133e9a727b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 07:16 UTC",
+  "generated_at": "2026-12-16 07:18 UTC",
   "files_total": 5231,
   "code_files": 4711,
-  "code_lines": 671074
+  "code_lines": 671081
  },
  "version": "1.3.2",
- "facts_hash": "07b8b7ca77dfc194",
+ "facts_hash": "ca4f0da5a492d0f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82961,7 +82961,7 @@
   {
    "module": "src/test",
    "files": 29,
-   "lines": 2781,
+   "lines": 2788,
    "tables": [],
    "exports": [
     "faults.ts: reorder, duplicate, shouldFail",
@@ -292466,7 +292466,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 89,
+   "lines": 96,
    "is_test": true
   },
   "src/test/vitest-axe.d.ts": {
@@ -316192,10 +316192,19 @@
   }
  },
  "git": {
-  "sha": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
+  "sha": "6ee345c6f1ddf0324c777d4906a0e133e9a727b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6ee345c",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(test): drena timers do unmount no afterEach global (#1232)",
+    "files": [
+     "src/test/setup.ts"
+    ]
+   },
    {
     "sha": "5bd0268",
     "date": "2026-12-16",
@@ -316563,62 +316572,9 @@
      "src/components/cobranca/__tests__/FilaCobrancasPanel.execucoes-regua.test.tsx",
      "src/hooks/useReguaCobranca.ts"
     ]
-   },
-   {
-    "sha": "52e9f16",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)",
-    "files": [
-     "docs/COMPONENTS.md",
-     "docs/GAP_ANALYSIS_ZAPP_PF.md",
-     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-     "package.json",
-     "src/components/auth/PermissionGate.hoc.tsx",
-     "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
-     "src/components/contabilidade/dre-balanco/DreView.tsx",
-     "src/components/contabilidade/dre-balanco/__tests__/DreView.plano.test.tsx",
-     "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.columns.ts",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
-     "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
-     "src/components/contabilidade/elisao/NovaTarefaElisaoDialog.tsx",
-     "src/components/contabilidade/elisao/ValidarNotasDialog.tsx",
-     "src/components/contabilidade/elisao/__tests__/ElisaoDashboardCharts.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/GerenciarTarefaElisaoDialog.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/NovaTarefaElisaoDialog.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/ValidarNotasDialog.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/laudo-pdf.test.tsx",
-     "src/components/integracoes/open-finance/OpenFinanceConsentList.tsx",
-     "src/components/integracoes/open-finance/__tests__/OpenFinanceConsentList.test.tsx",
-     "src/components/layout/sidebar/QuickCreateButton.tsx",
-     "src/components/reforma-tributaria/ApuracaoMensal.columns.ts",
-     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-     "src/components/reforma-tributaria/CreditoManualDialog.tsx",
-     "src/components/reforma-tributaria/GestorCreditosTributarios.columns.ts",
-     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-     "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
-     "src/components/reforma-tributaria/__tests__/CreditoManualDialog.test.tsx",
-     "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
-     "src/components/relatorios/RelatoriosModelos.tsx",
-     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
-     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-     "src/components/relatorios/__tests__/ResumosSemanais.acoes.test.tsx",
-     "src/components/simuladores/SimuladorAntecipacao.tsx",
-     "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
-     "src/pages/Relatorios.catalogo.ts",
-     "src/pages/Relatorios.tsx",
-     "supabase/functions/gerar-alertas-tributarios/index.ts",
-     "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-    3
-   ],
    [
     "env.manifest.json",
     3
@@ -316636,19 +316592,7 @@
     2
    ],
    [
-    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    2
-   ],
-   [
-    "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-    2
-   ],
-   [
-    "src/components/simuladores/SimuladorAntecipacao.tsx",
-    2
-   ],
-   [
-    "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     2
    ],
    [
@@ -316692,7 +316636,23 @@
     2
    ],
    [
+    "src/test/setup.ts",
+    1
+   ],
+   [
     "scripts/ci/fila-merge.mjs",
+    1
+   ],
+   [
+    "scripts/ci/fila-merge.unit.mjs",
+    1
+   ],
+   [
+    "src/hooks/useRealizadoMetas.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/metas-realizado.test.ts",
     1
    ]
   ]

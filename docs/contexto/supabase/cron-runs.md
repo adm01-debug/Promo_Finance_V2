@@ -184,9 +184,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 07:19:00 | succeeded | 0.03 | 1 row |
+| 2026-12-16 07:18:00 | succeeded | 0.02 | 1 row |
 | 2026-12-16 07:17:00 | succeeded | 0.04 | 1 row |
-| 2026-12-16 07:16:00 | succeeded | 0.03 | 1 row |
-| 2026-12-16 07:15:00 | succeeded | 0.03 | 1 row |
 
 
 ## 34 · auditar-acessos-cross-tenant
@@ -376,9 +376,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 07:19:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 07:18:00 | succeeded | 0.02 | 1 row |
 | 2026-12-16 07:17:00 | succeeded | 0.04 | 1 row |
-| 2026-12-16 07:16:00 | succeeded | 0.02 | 1 row |
-| 2026-12-16 07:15:00 | succeeded | 0.06 | 1 row |
 
 
 ## 71 · calcular-slo-metrics-diario

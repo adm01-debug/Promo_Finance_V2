@@ -7679,7 +7679,7 @@
   {
    "arquivo": "src/test/setup.ts",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 95,
    "testa": [],
    "casos": 0
   },

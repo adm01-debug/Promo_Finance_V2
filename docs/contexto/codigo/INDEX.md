@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5bd0268d2ae3d16588be6ccd70d666a803af230c` (2026-12-16T05:43:22Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6ee345c6f1ddf0324c777d4906a0e133e9a727b0` (2026-12-16T07:08:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5197 |
 | arquivos_codigo | 3368 |
-| linhas_codigo | 578990 |
+| linhas_codigo | 578997 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `6ee345c` fix(test): drena timers do unmount no afterEach global (#1232)
 - 2026-12-16 `5bd0268` fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)
 - 2026-12-16 `ed6aa78` fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)
 - 2026-12-16 `55645cb` feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `db18303` fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)
 - 2026-12-15 `f50defd` fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)
 - 2026-12-15 `e822a36` fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)
-- 2026-12-15 `4953867` fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
