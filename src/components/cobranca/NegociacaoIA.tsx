@@ -20,7 +20,7 @@ interface ContaVencida {
   diasAtraso: number;
 }
 
-interface PropostaNegociacao {
+export interface PropostaNegociacao {
   tipo: 'desconto' | 'parcelamento' | 'misto';
   descricao: string;
   valorOriginal: number;

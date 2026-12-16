@@ -1,8 +1,9 @@
 /**
  * O painel anunciava "Integracao configurada e funcionando" porque a edge
- * respondeu 200, mas `whatsapp-ia-proativo` so devolve um link wa.me (nao ha
- * Cloud API no projeto). Estes testes travam o comportamento honesto: abrir o
- * link de verdade, avisar o usuario e nao prometer integracao configurada.
+ * respondeu 200, mas `whatsapp-ia-proativo` so devolve o link do Zapp Web V2
+ * (nao ha Cloud API no projeto). Estes testes travam o comportamento honesto:
+ * abrir o link de verdade, avisar o usuario e nao prometer integracao
+ * configurada.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
@@ -34,7 +35,10 @@ describe('WhatsAppConfigPanel', () => {
 
   it('abre o link devolvido pela edge e nao anuncia integracao configurada', async () => {
     mockInvoke.mockResolvedValue({
-      data: { success: true, whatsapp_link: 'https://wa.me/5511999999999?text=oi' },
+      data: {
+        success: true,
+        whatsapp_link: 'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999999999&texto=oi',
+      },
       error: null,
     });
     mockOpenExternal.mockReturnValue(true);
@@ -43,10 +47,12 @@ describe('WhatsAppConfigPanel', () => {
     await userEvent.click(screen.getByRole('button', { name: /Enviar Teste/i }));
 
     await waitFor(() =>
-      expect(mockOpenExternal).toHaveBeenCalledWith('https://wa.me/5511999999999?text=oi')
+      expect(mockOpenExternal).toHaveBeenCalledWith(
+        'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999999999&texto=oi'
+      )
     );
     expect(mockToast.success).toHaveBeenCalledWith(
-      'Conversa aberta no WhatsApp - conclua o envio no aplicativo.'
+      'Conversa aberta no Zapp Web - conclua o envio por la.'
     );
     expect(screen.queryByText(/Integra..o configurada e funcionando/i)).toBeNull();
     expect(screen.getByText(/Link de teste aberto para 5511999999999/i)).toBeInTheDocument();
@@ -56,8 +62,6 @@ describe('WhatsAppConfigPanel', () => {
     render(<WhatsAppConfigPanel />);
     expect(screen.getByLabelText(/Phone Number ID/i)).toBeDisabled();
     expect(screen.getByLabelText(/Access Token/i)).toBeDisabled();
-    expect(
-      screen.getByText(/Envio por link \(wa\.me\), sem Cloud API da Meta/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Envio pelo Zapp Web V2, sem Cloud API da Meta/i)).toBeInTheDocument();
   });
 });

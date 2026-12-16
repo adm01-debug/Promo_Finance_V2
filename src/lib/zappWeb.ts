@@ -9,7 +9,7 @@
  *
  * O Zapp resolve o telefone para o contato e preenche a mensagem na rota
  * `?view=inbox&telefone=<numero>&texto=<mensagem>`
- * (Zapp_Web_V2, src/hooks/system/useDeepLinkTelefone.ts).
+ * (Zapp_Web_V2, src/lib/deepLinkZapp.ts e src/components/system/EntradaDeepLinkZapp.tsx).
  */
 
 import { env } from '@/config/env';
