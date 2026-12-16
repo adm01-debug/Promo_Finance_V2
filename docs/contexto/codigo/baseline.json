@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4343af624bffb75fbf9061458aea74fc4f684dc0",
+  "commit": "746e0b0d952faf8912e565cac4c5b3890a8f1684",
   "branch": "main",
-  "data_commit": "2026-12-16T10:25:28Z",
+  "data_commit": "2026-12-16T10:56:13Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "746e0b0",
+    "data": "2026-12-16",
+    "assunto": "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)"
+   },
    {
     "sha": "4343af6",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "d917968",
     "data": "2026-12-15",
     "assunto": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)"
-   },
-   {
-    "sha": "700f654",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)"
    }
   ],
-  "arquivos_mudados_7d": 666,
+  "arquivos_mudados_7d": 654,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 215
+    "mudancas": 212
    },
    {
     "pasta": "src/components/contabilidade",
@@ -234,15 +234,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 344
+    "commits": 345
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 35
+    "commits": 34
    },
    {
     "autor": "Copilot App",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5201,
+  "arquivos_total": 5202,
   "arquivos_codigo": 3369,
   "linhas_codigo": 579418,
   "rotas": 134,
@@ -338,7 +338,7 @@
   "hooks": 346,
   "edge_functions": 123,
   "tabelas": 342,
-  "migrations": 1250,
+  "migrations": 1251,
   "cron_jobs": 40,
   "testes": 995,
   "workflows": 20,

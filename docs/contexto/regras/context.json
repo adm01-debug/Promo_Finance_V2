@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4343af624bffb75fbf9061458aea74fc4f684dc0",
+  "sha": "746e0b0d952faf8912e565cac4c5b3890a8f1684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 10:26 UTC",
-  "files_total": 5235,
-  "code_files": 4715,
-  "code_lines": 672021
+  "generated_at": "2026-12-16 11:03 UTC",
+  "files_total": 5236,
+  "code_files": 4716,
+  "code_lines": 672045
  },
  "version": "1.3.2",
- "facts_hash": "7896a70f565b1491",
+ "facts_hash": "fa881e6f7a82d8c3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
   "languages": {
    ".ts": 1740,
    ".tsx": 1483,
-   ".sql": 1345,
+   ".sql": 1346,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -58300,6 +58300,7 @@
    "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+   "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -83475,8 +83476,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1250,
-   "lines": 100942,
+   "files": 1251,
+   "lines": 100966,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -316257,6 +316258,10 @@
    "lines": 292,
    "uses_service_role": true
   },
+  "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql": {
+   "path": "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
+   "lines": 24
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -316502,10 +316507,19 @@
   }
  },
  "git": {
-  "sha": "4343af624bffb75fbf9061458aea74fc4f684dc0",
+  "sha": "746e0b0d952faf8912e565cac4c5b3890a8f1684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "746e0b0",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)",
+    "files": [
+     "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql"
+    ]
+   },
    {
     "sha": "4343af6",
     "date": "2026-12-16",
@@ -316875,37 +316889,9 @@
      "supabase/functions/whatsapp-ia-proativo/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index_test.ts"
     ]
-   },
-   {
-    "sha": "3cabd93",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)",
-    "files": [
-     ".env.example",
-     "docs/INVENTARIO_FUNCIONALIDADES.md",
-     "docs/RUNBOOK.md",
-     "env.manifest.json",
-     "scripts/generate-env-manifest.mjs",
-     "src/hooks/usePdfTributario.ts",
-     "src/pages/tributario/RecomendacaoExecutiva.tsx",
-     "supabase/functions/_shared/zapp-notify.ts",
-     "supabase/functions/_shared/zapp-notify_test.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-     "supabase/functions/log-sped-bitrix24/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "env.manifest.json",
-    3
-   ],
-   [
-    "scripts/generate-env-manifest.mjs",
-    3
-   ],
    [
     "supabase/functions/asaas-webhook/index.test.ts",
     2
@@ -316939,24 +316925,16 @@
     2
    ],
    [
-    ".env.example",
+    "env.manifest.json",
     2
    ],
    [
-    "docs/INVENTARIO_FUNCIONALIDADES.md",
+    "scripts/generate-env-manifest.mjs",
     2
    ],
    [
-    "docs/RUNBOOK.md",
-    2
-   ],
-   [
-    "supabase/functions/_shared/zapp-notify.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/zapp-notify_test.ts",
-    2
+    "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
+    1
    ],
    [
     "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
@@ -316976,6 +316954,22 @@
    ],
    [
     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    1
+   ],
+   [
+    "src/pages/Relatorios.catalogo.ts",
+    1
+   ],
+   [
+    "src/pages/Relatorios.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
     1
    ]
   ]
