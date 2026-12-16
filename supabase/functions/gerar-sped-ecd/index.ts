@@ -6,6 +6,9 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
+/** FIN-11: arquivo de obrigação legal — o link serve para baixar agora, não para circular. */
+const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
+
 // Os tipos de dados vêm de `layout.ts` — única definição da forma dos
 // registros ECD, compartilhada entre o fetch (aqui) e a montagem pura das
 // linhas (lá), para as duas nunca divergirem silenciosamente.
@@ -286,9 +289,12 @@ Deno.serve(
           upsert: true,
           contentType: 'text/plain',
         });
+      // O link não é persistido: o histórico reemite um novo a cada clique
+      // (SpedEcfHistorico). Guardar a URL congelada num registro histórico é
+      // justamente o que fazia o arquivo circular por dias.
       const { data: signed } = await supabase.storage
         .from('relatorios-tributarios')
-        .createSignedUrl(storage_path, 60 * 60 * 24 * 7);
+        .createSignedUrl(storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
 
       await supabase.from('sped_contabil_arquivos').insert({
         empresa_id,
