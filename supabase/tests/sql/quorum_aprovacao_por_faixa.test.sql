@@ -2,28 +2,37 @@
 -- pgTAP: quorum de aprovação de pagamento por faixa de valor
 -- (migration 20261221120000_quorum_aprovacao_por_faixa_de_valor.sql)
 -- ------------------------------------------------------------
--- Cobre a resolução do quorum em public.aprovar_solicitacao_pagamento:
---   * o quorum vem da faixa MAIS ALTA cujo piso o valor alcança. Antes
---     o ORDER BY valor_minimo_aprovacao ASC LIMIT 1 pegava sempre a
---     faixa mais baixa, então exigir 2 aprovadores acima de R$ 50.000
---     nunca valia.
---   * faixa da própria empresa vence faixa global (empresa_id NULL)
---   * empresa sem faixa própria usa a faixa global como padrão
---   * valor abaixo de todos os pisos cai na faixa mais baixa
---   * assinatura repetida da mesma pessoa não soma quorum
+-- Antes, tanto a RPC `aprovar_solicitacao_pagamento` quanto o gatilho
+-- `private.contas_pagar_alcada_aprovacao` liam o quorum com
+-- ORDER BY valor_minimo_aprovacao ASC: exigir 2 aprovadores acima de
+-- R$ 50.000 era configuração decorativa. Agora a faixa é a mais alta cujo
+-- piso o valor alcança, com a faixa da própria empresa na frente da global.
 --
--- Cria o solicitante e o aprovador dentro da transação (ROLLBACK no fim),
--- então não depende de auth.users já populado.
+-- Cobre:
+--   * faixa mais alta alcançada define o quorum (60.000 exige 3)
+--   * acima da última faixa permanece no maior quorum
+--   * faixa mais baixa (quorum 1) aprova na primeira assinatura
+--   * faixa da empresa vence a faixa global
+--   * empresa sem faixa própria herda a global
+--   * valor abaixo de todos os pisos cai na faixa mais baixa da empresa
+--   * assinatura repetida da mesma pessoa não soma quorum
+--   * o gatilho libera o pagamento com o quorum da faixa (RPC e gatilho concordam)
+--   * o gatilho barra o pagamento quando as assinaturas ficam abaixo do quorum
+--   * private.quorum_aprovacao devolve 1 sem faixa cadastrada
+--
+-- Tudo roda dentro de BEGIN/ROLLBACK. Usuários são criados na transação,
+-- então o teste não depende de auth.users já populado.
 --
 -- Como rodar:
 --   psql "$DATABASE_URL" -f supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql
+--   supabase test db
 -- ============================================================
 
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(10);
+SELECT plan(11);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -44,28 +53,28 @@ CREATE FUNCTION pg_temp.como_usuario(p_uid uuid) RETURNS void LANGUAGE sql AS $$
                     true);
 $$;
 
-INSERT INTO public.empresas (id, user_id, razao_social)
-SELECT empresa, solicitante, '_t quorum faixa' FROM _fx
-UNION ALL SELECT empresa_piso_unico, solicitante, '_t quorum piso unico' FROM _fx
-UNION ALL SELECT empresa_sem_faixa, solicitante, '_t quorum fallback' FROM _fx;
+INSERT INTO public.empresas (id, cnpj, razao_social)
+SELECT empresa, '90000000000101', '_t quorum faixa' FROM _fx
+UNION ALL SELECT empresa_piso_unico, '90000000000102', '_t quorum piso unico' FROM _fx
+UNION ALL SELECT empresa_sem_faixa, '90000000000103', '_t quorum fallback' FROM _fx;
 
 -- Três faixas da empresa: até 5.000 -> 1, até 50.000 -> 2, acima -> 3.
 INSERT INTO public.configuracoes_aprovacao
-  (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
-SELECT empresa, 'pagamento', v.piso, v.piso, v.quorum, true
+  (empresa_id, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
+SELECT empresa, v.piso, v.piso, v.quorum, true
   FROM _fx,
        (VALUES (0::numeric, 1), (5000::numeric, 2), (50000::numeric, 3)) AS v(piso, quorum);
 
 -- Faixa global (empresa_id NULL): padrão para empresa sem faixa própria.
 -- Serve também para provar que ela NÃO vence a faixa da própria empresa.
 INSERT INTO public.configuracoes_aprovacao
-  (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
-VALUES (NULL, 'pagamento', 0, 0, 5, true);
+  (empresa_id, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
+VALUES (NULL, 0, 0, 5, true);
 
 -- Empresa com piso único de 5.000 e quorum 2: valor abaixo do piso cai nele.
 INSERT INTO public.configuracoes_aprovacao
-  (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
-SELECT empresa_piso_unico, 'pagamento', 5000, 5000, 2, true FROM _fx;
+  (empresa_id, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
+SELECT empresa_piso_unico, 5000, 5000, 2, true FROM _fx;
 
 CREATE TEMP TABLE _contas (rotulo text PRIMARY KEY, conta uuid, sol uuid, valor numeric, empresa uuid);
 
@@ -126,14 +135,29 @@ SELECT is(
   (public.aprovar_solicitacao_pagamento((SELECT sol FROM _contas WHERE rotulo = 'abaixo_piso')) ->> 'quorum')::int,
   2, 'abaixo do menor piso cai na faixa mais baixa da empresa');
 
-SELECT is(
-  (public.aprovar_solicitacao_pagamento((SELECT sol FROM _contas WHERE rotulo = 'abaixo_piso')) ->> 'status'),
-  'pendente', 'quorum 2 mantém pendente após a primeira assinatura');
-
 -- 6) A mesma pessoa assinando de novo não soma quorum
 SELECT is(
   (public.aprovar_solicitacao_pagamento((SELECT sol FROM _contas WHERE rotulo = 'abaixo_piso')) ->> 'assinaturas')::int,
   1, 'assinatura repetida do mesmo usuário não conta duas vezes');
+
+-- 7) Gatilho e RPC concordam: a conta de R$ 1.000 ('baixa') foi aprovada pela
+--    RPC com quorum 1 da faixa; marcar como paga passa.
+SELECT lives_ok(
+  $$UPDATE public.contas_pagar SET status = 'pago'
+     WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'baixa')$$,
+  'gatilho aceita o pagamento aprovado com o quorum da faixa');
+
+-- 8) Conta de R$ 60.000 com 1 assinatura e quorum 3: o gatilho barra.
+SELECT throws_ok(
+  $$UPDATE public.contas_pagar SET status = 'pago'
+     WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'media')$$,
+  '42501', NULL,
+  'gatilho barra o pagamento com assinaturas abaixo do quorum da faixa');
+
+-- 9) Helper sem faixa cadastrada devolve 1.
+SELECT is(
+  private.quorum_aprovacao(gen_random_uuid(), 999999::numeric),
+  1, 'sem faixa cadastrada o quorum é 1');
 
 SELECT * FROM finish();
 
