@@ -88,7 +88,7 @@
 | public.contratos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.contratos | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |
 | public.contratos | user_id | auth.users | id | NO ACTION | NO ACTION |
-| public.convites | organizacao_id | public.organizacoes | id | CASCADE | NO ACTION |
+| public.convites | organizacao_id | public.organizacoes | id | RESTRICT | NO ACTION |
 | public.convites_contador | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.creditos_tributarios | apuracao_id | public.apuracoes_tributarias | id | SET NULL | NO ACTION |
 | public.creditos_tributarios | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -202,7 +202,7 @@
 | public.operacoes_tributaveis | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.oportunidades_elisao | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.oportunidades_elisao | estrategia_id | public.estrategias_elisao_catalogo | id | NO ACTION | NO ACTION |
-| public.organizacao_membros | organizacao_id | public.organizacoes | id | CASCADE | NO ACTION |
+| public.organizacao_membros | organizacao_id | public.organizacoes | id | RESTRICT | NO ACTION |
 | public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
 | public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.pagamento_solicitado_parcelas | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |

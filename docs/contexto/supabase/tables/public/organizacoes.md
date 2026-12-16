@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -25,7 +25,7 @@
 | 5 | `telefone` | `text` | sim |  |  | Dicionário estrutural da coluna telefone em public.organizacoes. Papel funcional indicado pelo identificador: telefone; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 6 | `plano` | `text` | não | `'trial'::text` |  | Dicionário estrutural da coluna plano em public.organizacoes. Papel funcional indicado pelo identificador: plano; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: 'trial'::text. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 7 | `max_empresas` | `integer` | não | `1` |  | Dicionário estrutural da coluna max_empresas em public.organizacoes. Papel funcional indicado pelo identificador: max_empresas; o catálogo não especifica significado adicional. Tipo: integer. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: 1. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Unidade, escala ou interpretação de negócio não determinadas pelo tipo PostgreSQL; usar apenas limites explicitamente registrados nas restrições. Comentário anterior no catálogo: nenhum |
-| 8 | `ativo` | `boolean` | não | `true` |  | Dicionário estrutural da coluna ativo em public.organizacoes. Papel funcional indicado pelo identificador: ativo; o catálogo não especifica significado adicional. Tipo: boolean. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: true. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 8 | `ativo` | `boolean` | não | `true` |  | false = organização desativada. Apagar de fato é bloqueado (FIN-23): o vinculo com membros e convites e RESTRICT e nao ha policy de DELETE. |
 | 9 | `created_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna created_at em public.organizacoes. Papel funcional indicado pelo identificador: created_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 10 | `updated_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna updated_at em public.organizacoes. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 11 | `tipo` | `text` | não | `'OUTRO'::text` |  | Dicionário estrutural da coluna tipo em public.organizacoes. Papel funcional indicado pelo identificador: tipo; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: 'OUTRO'::text. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (tipo = ANY (ARRAY['ESCRITORIO_CONTABIL'::text, 'EMPRESA'::text, 'CONSULTORIA'::text, 'OUTRO'::text])). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
@@ -45,8 +45,8 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.convites | convites_organizacao_id_fkey | organizacao_id | CASCADE |
-| public.organizacao_membros | organizacao_membros_organizacao_id_fkey | organizacao_id | CASCADE |
+| public.convites | convites_organizacao_id_fkey | organizacao_id | RESTRICT |
+| public.organizacao_membros | organizacao_membros_organizacao_id_fkey | organizacao_id | RESTRICT |
 
 
 ## Índices
@@ -58,16 +58,6 @@
 
 
 ## Policies (RLS)
-
-### `organizacoes_delete_responsavel`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((responsavel_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
-| WITH CHECK |  |
 
 ### `organizacoes_insert_proprio`
 

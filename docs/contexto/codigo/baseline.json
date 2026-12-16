@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
+  "commit": "94ecd9881cff240392732644e90c82c8958e574d",
   "branch": "main",
-  "data_commit": "2026-12-16T16:37:10Z",
+  "data_commit": "2026-12-16T16:50:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "94ecd98",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)"
+   },
    {
     "sha": "d036981",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "ff95aa3",
     "data": "2026-12-15",
     "assunto": "fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)"
-   },
-   {
-    "sha": "c2c23a5",
-    "data": "2026-12-15",
-    "assunto": "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)"
    }
   ],
-  "arquivos_mudados_7d": 596,
+  "arquivos_mudados_7d": 578,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "env.manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -246,10 +246,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 7
    },
@@ -278,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 7
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 351
+    "commits": 352
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 28
+    "commits": 27
    },
    {
     "autor": "Copilot App",

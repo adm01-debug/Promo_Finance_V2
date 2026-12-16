@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)",
    "feat(fin23): organizacao desativa em vez de apagar (#1237)",
    "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)",
    "fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)",
-   "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)",
-   "fix(ci): evita tempestade de runs no auto-update de branches (#1211)"
+   "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

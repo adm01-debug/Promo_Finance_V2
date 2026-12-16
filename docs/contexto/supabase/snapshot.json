@@ -36070,7 +36070,7 @@
         "type": "integer"
       },
       {
-        "comment": "Dicionário estrutural da coluna ativo em public.organizacoes. Papel funcional indicado pelo identificador: ativo; o catálogo não especifica significado adicional. Tipo: boolean. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: true. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
+        "comment": "false = organização desativada. Apagar de fato é bloqueado (FIN-23): o vinculo com membros e convites e RESTRICT e nao ha policy de DELETE.",
         "default": "true",
         "generated": null,
         "identity": null,
@@ -61285,9 +61285,9 @@
           "organizacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE RESTRICT",
         "name": "convites_organizacao_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "RESTRICT",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -67931,9 +67931,9 @@
           "organizacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE RESTRICT",
         "name": "organizacao_membros_organizacao_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "RESTRICT",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -114482,6 +114482,12 @@
         "statements": 12,
         "statements_sha": "776347ecf1652a17",
         "version": "20261224000100"
+      },
+      {
+        "name": "fin23_organizacao_desativa_em_vez_de_cascatear",
+        "statements": 9,
+        "statements_sha": "521c2f162d2ba990",
+        "version": "20261224000200"
       }
     ],
     "policies": [
@@ -119032,18 +119038,6 @@
         "schema": "public",
         "table": "organizacao_membros",
         "using": "((usuario_id = ( SELECT auth.uid() AS uid)) OR is_org_membro(organizacao_id, ( SELECT auth.uid() AS uid)) OR is_org_responsavel(organizacao_id, ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "organizacoes_delete_responsavel",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "organizacoes",
-        "using": "((responsavel_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
         "with_check": null
       },
       {

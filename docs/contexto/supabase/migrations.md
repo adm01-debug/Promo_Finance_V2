@@ -1257,3 +1257,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221130000 | [alcada_regra_da_empresa_antes_da_geral](migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql) | 1 |
 | 20261222110000 | [coleta_autorizada_e_duplicidade_tipo_array](migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql) | 2 |
 | 20261224000100 | [fin12_soft_delete_tabelas_de_negocio](migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql) | 12 |
+| 20261224000200 | [fin23_organizacao_desativa_em_vez_de_cascatear](migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql) | 9 |

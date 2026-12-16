@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 17:12 UTC
+
+- **colunas** alterado (1): `public.organizacoes.ativo`
+- **constraints** alterado (2): `public.convites.convites_organizacao_id_fkey`, `public.organizacao_membros.organizacao_membros_organizacao_id_fkey`
+- **migrations** adicionado (1): `20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear`
+- **policies (RLS)** removido (1): `public.organizacoes.organizacoes_delete_responsavel`
+
 ## 2026-12-16 14:16 UTC
 
 - **colunas** adicionado (4): `public.boletos.deleted_at`, `public.clientes.deleted_at`, `public.fornecedores.deleted_at`, `public.notas_fiscais.deleted_at`

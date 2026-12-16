@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0369813cc1eb35e592b4f59b0801ff3b5a63fdf` (2026-12-16T16:37:10Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94ecd9881cff240392732644e90c82c8958e574d` (2026-12-16T16:50:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -500,9 +500,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (26)
-- scripts/integrity/baseline/schema-counts.json (22)
+- scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (15)
-- scripts/integrity/baseline/expected-policies.json (13)
+- scripts/integrity/baseline/expected-policies.json (14)
 - supabase/functions/_shared/testing/contracts.registry.ts (13)
 - bun.lock (12)
 - package.json (12)
@@ -511,9 +511,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/config.toml (8)
-- supabase/functions/asaas-webhook/index.test.ts (8)
 - .env.example (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (7)
+- docs/ci/README.md (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
 - 2026-12-16 `d036981` feat(fin23): organizacao desativa em vez de apagar (#1237)
 - 2026-12-16 `dbcc4bf` fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)
 - 2026-12-16 `993233a` fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
 - 2026-12-16 `6b3d690` fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)
 - 2026-12-16 `2da6a69` fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)
-- 2026-12-16 `5b47f48` fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

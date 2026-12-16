@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
+  "sha": "94ecd9881cff240392732644e90c82c8958e574d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 16:37 UTC",
+  "generated_at": "2026-12-16 17:12 UTC",
   "files_total": 5250,
   "code_files": 4730,
   "code_lines": 673127
@@ -316913,10 +316913,20 @@
   }
  },
  "git": {
-  "sha": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
+  "sha": "94ecd9881cff240392732644e90c82c8958e574d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "94ecd98",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "d036981",
     "date": "2026-12-16",
@@ -317271,26 +317281,15 @@
      "src/lib/__tests__/sped-generator.test.ts",
      "src/lib/sped-generator/efd-contribuicoes.ts"
     ]
-   },
-   {
-    "sha": "e822a36",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)",
-    "files": [
-     "src/components/cobranca/AcordoParcelamentoDialog.tsx",
-     "src/components/cobranca/AcordoParcelamentoDialog.types.ts",
-     "src/components/cobranca/NegociacaoIA.tsx",
-     "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
-     "src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
-     "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
-     "src/pages/Cobrancas.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
+    3
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
     2
    ],
    [
@@ -317363,10 +317362,6 @@
    ],
    [
     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-    1
-   ],
-   [
-    "src/components/shared/BotaoBuscarCnpj.tsx",
     1
    ]
   ]

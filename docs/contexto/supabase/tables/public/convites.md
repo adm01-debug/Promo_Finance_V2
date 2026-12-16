@@ -33,7 +33,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| convites_organizacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| convites_organizacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | convites_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | convites_token_key | UNIQUE | `UNIQUE (token)` |  |  | sim |
 

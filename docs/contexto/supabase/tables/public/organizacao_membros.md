@@ -33,7 +33,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| organizacao_membros_organizacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| organizacao_membros_organizacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (organizacao_id) REFERENCES organizacoes(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | organizacao_membros_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | uq_org_membro | UNIQUE | `UNIQUE (organizacao_id, usuario_id)` |  |  | sim |
 
