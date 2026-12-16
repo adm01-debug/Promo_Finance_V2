@@ -72,9 +72,7 @@ const SIMPLES_ANEXO_III = [
   { faixa: 6, ate: 4800000, aliquota: 33.0, deducao: 648000 },
 ];
 
-export function useComparativoRegimes(
-  regimesEspeciais: RegimeEspecialEmpresaParaCalculo[] = []
-) {
+export function useComparativoRegimes(regimesEspeciais: RegimeEspecialEmpresaParaCalculo[] = []) {
   const reducaoRegimes = useMemo(
     () => reducaoEfetivaRegimesEspeciais(regimesEspeciais),
     [regimesEspeciais]
