@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6628f1b5664ec0efd6ac05333dd5bbc797a5ea7",
+  "commit": "23454d2bde8060febb52a84508aa12d81c13672c",
   "branch": "main",
-  "data_commit": "2026-12-16T17:33:54-03:00",
+  "data_commit": "2026-12-16T20:53:07Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "23454d2",
+    "data": "2026-12-16",
+    "assunto": "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)"
+   },
    {
     "sha": "c6628f1",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "55645cb",
     "data": "2026-12-16",
     "assunto": "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)"
-   },
-   {
-    "sha": "eb4d770",
-    "data": "2026-12-16",
-    "assunto": "fix(auditoria): trilha deixa de ser exportavel (FIN-07) (#1224)"
    }
   ],
-  "arquivos_mudados_7d": 570,
+  "arquivos_mudados_7d": 572,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -214,15 +214,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
     "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 356
+    "commits": 357
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 23
+    "commits": 22
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5220,
-  "arquivos_codigo": 3382,
-  "linhas_codigo": 580377,
+  "arquivos_total": 5222,
+  "arquivos_codigo": 3384,
+  "linhas_codigo": 580520,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1003,
+  "testes": 1004,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -759,8 +759,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 406,
-   "linhas": 77269
+   "arquivos": 408,
+   "linhas": 77412
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -882,7 +882,7 @@
   }
  ],
  "qualidade": {
-  "any": 414,
+  "any": 416,
   "console_log": 252,
   "ts_ignore": 2,
   "eslint_disable": 1,

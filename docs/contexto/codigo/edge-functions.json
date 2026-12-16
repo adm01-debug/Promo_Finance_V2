@@ -118,6 +118,8 @@
   "supabase/functions/_shared/credito/regras.ts",
   "supabase/functions/_shared/credito/regras_test.ts",
   "supabase/functions/_shared/credito/schemas.ts",
+  "supabase/functions/_shared/destinatarios-internos.ts",
+  "supabase/functions/_shared/destinatarios-internos_test.ts",
   "supabase/functions/_shared/dre-tributaria.ts",
   "supabase/functions/_shared/dre-tributaria_test.ts",
   "supabase/functions/_shared/edge-observability.ts",
@@ -1803,7 +1805,7 @@
    "nome": "enviar-relatorios-tributarios-agendados",
    "entrada": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
    "arquivos": 1,
-   "linhas": 260,
+   "linhas": 279,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1832,6 +1834,7 @@
     "auth-guard.ts",
     "correlation.ts",
     "cors.ts",
+    "destinatarios-internos.ts",
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",

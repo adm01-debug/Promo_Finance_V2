@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6628f1b5664ec0efd6ac05333dd5bbc797a5ea7",
+  "sha": "23454d2bde8060febb52a84508aa12d81c13672c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 20:42 UTC",
-  "files_total": 5254,
-  "code_files": 4734,
-  "code_lines": 673386
+  "generated_at": "2026-12-16 20:53 UTC",
+  "files_total": 5256,
+  "code_files": 4736,
+  "code_lines": 673531
  },
  "version": "1.3.2",
- "facts_hash": "bc469d561e6708ff",
+ "facts_hash": "ca5daeaa28f1cb2e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1749,
+   ".ts": 1751,
    ".tsx": 1487,
    ".sql": 1351,
    ".mjs": 84,
@@ -74084,6 +74084,7 @@
      "edge_function_logs",
      "empresas",
      "integration_secrets",
+     "profiles",
      "relatorios_tributarios_agendados",
      "user_empresas",
      "user_roles"
@@ -83277,8 +83278,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 406,
-   "lines": 77675,
+   "files": 408,
+   "lines": 77820,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83433,6 +83434,7 @@
     "contract-validator.ts: CommonSchemas, validateContract, contractSuccess",
     "correlation.ts: CORRELATION_HEADER, getRequestId, correlationResponseHeaders, correlationHeaders",
     "cors.ts: ambienteLocal, resolverOrigens, origensPermitidas, origemCorsPermitida, origemCors, corsHeadersPara",
+    "destinatarios-internos.ts: FiltroDestinatarios, filtrarDestinatariosInternos",
     "dre-tributaria.ts: DecomposicaoTributos, EsferaDreMensal, DeducoesDre, DRETributariaCalculada, EntradaDreTributaria, esferaConfiavel",
     "edge-observability.ts: ObservabilityContext, framesDo, capturarExcecaoSentry, segundoPlano, withEdgeObservability",
     "empresa-usuario.ts: resolverEmpresaDoUsuario",
@@ -83455,8 +83457,7 @@
     "string-utils.ts: timingSafeEqual",
     "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
     "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
-    "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec",
-    "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge"
+    "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -83512,6 +83513,8 @@
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/create-handler-gate_test.ts",
+    "supabase/functions/_shared/destinatarios-internos.ts",
+    "supabase/functions/_shared/destinatarios-internos_test.ts",
     "supabase/functions/_shared/dre-tributaria.ts",
     "supabase/functions/_shared/dre-tributaria_test.ts",
     "supabase/functions/_shared/edge-observability.ts",
@@ -83558,9 +83561,7 @@
     "supabase/functions/_shared/webhook-idempotency.ts",
     "supabase/functions/_shared/webhook-pipeline.ts",
     "supabase/functions/_shared/webhook-pipeline_test.ts",
-    "supabase/functions/_shared/zapp-link.ts",
-    "supabase/functions/_shared/zapp-link_test.ts",
-    "supabase/functions/_shared/zapp-notify.ts"
+    "supabase/functions/_shared/zapp-link.ts"
    ]
   },
   {
@@ -85714,6 +85715,7 @@
      "src/pages/Usuarios.tsx",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
      "supabase/functions/_shared/alertas-integracao.ts",
+     "supabase/functions/_shared/destinatarios-internos.ts",
      "supabase/functions/convidar-usuario/index.ts",
      "supabase/functions/digest-silenciamentos-erro/index.ts",
      "supabase/functions/enviar-digest-conformidade/index.ts",
@@ -86473,6 +86475,7 @@
      "src/lib/seguranca/exportacao-auditada.ts",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
      "supabase/functions/_shared/auth-guard.ts",
+     "supabase/functions/_shared/destinatarios-internos.ts",
      "supabase/functions/_shared/empresa-usuario.ts",
      "supabase/functions/api-keys-manage/index.ts",
      "supabase/functions/asaas-proxy/index.ts",
@@ -98371,6 +98374,14 @@
    {
     "file": "supabase/functions/_shared/cors.ts",
     "msg": "ALLOWED_ORIGINS="
+   },
+   {
+    "file": "supabase/functions/_shared/destinatarios-internos.ts",
+    "msg": "destinatarios internos: ${errPerfis.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatarios-internos.ts",
+    "msg": "destinatarios internos: ${error.message}"
    },
    {
     "file": "supabase/functions/_shared/edge-observability_test.ts",
@@ -294734,6 +294745,44 @@
     "notify"
    ]
   },
+  "supabase/functions/_shared/destinatarios-internos.ts": {
+   "path": "supabase/functions/_shared/destinatarios-internos.ts",
+   "lines": 60,
+   "exports": [
+    "interface FiltroDestinatarios",
+    "function filtrarDestinatariosInternos"
+   ],
+   "tables": [
+    {
+     "table": "user_empresas",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_empresas": [
+     "ativo",
+     "empresa_id",
+     "user_id"
+    ],
+    "profiles": [
+     "email",
+     "id"
+    ]
+   },
+   "errors": [
+    "destinatarios internos: ${errPerfis.message}",
+    "destinatarios internos: ${error.message}"
+   ],
+   "doc": "Destinatários de relatório por e-mail: só gente da própria empresa. FIN-09/FIN-10 da auditoria de saída de informação: o agendamento aceitava qualquer e-mail digitado na tela e mandava PDF + link assinado para fora. Aqui a lista é filtrada pelos e-mails dos usuários ativos vinculados à empresa; ende …"
+  },
+  "supabase/functions/_shared/destinatarios-internos_test.ts": {
+   "path": "supabase/functions/_shared/destinatarios-internos_test.ts",
+   "lines": 66
+  },
   "supabase/functions/_shared/dre-tributaria.ts": {
    "path": "supabase/functions/_shared/dre-tributaria.ts",
    "lines": 153,
@@ -301907,7 +301956,7 @@
   },
   "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts": {
    "path": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
-   "lines": 261,
+   "lines": 280,
    "tables": [
     {
      "table": "relatorios_tributarios_agendados",
@@ -317105,10 +317154,21 @@
   }
  },
  "git": {
-  "sha": "c6628f1b5664ec0efd6ac05333dd5bbc797a5ea7",
+  "sha": "23454d2bde8060febb52a84508aa12d81c13672c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "23454d2",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)",
+    "files": [
+     "supabase/functions/_shared/destinatarios-internos.ts",
+     "supabase/functions/_shared/destinatarios-internos_test.ts",
+     "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts"
+    ]
+   },
    {
     "sha": "c6628f1",
     "date": "2026-12-16",
@@ -317465,18 +317525,6 @@
      "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
      "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
     ]
-   },
-   {
-    "sha": "c2c23a5",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)",
-    "files": [
-     "src/components/compliance/EvidenciasTab.tsx",
-     "src/hooks/useEvidenciasPack.ts",
-     "src/hooks/useGerarEvidenciasStream.ts",
-     "supabase/functions/gerar-pacote-evidencias/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317505,8 +317553,16 @@
     2
    ],
    [
-    "src/components/compliance/EvidenciasTab.tsx",
-    2
+    "supabase/functions/_shared/destinatarios-internos.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/destinatarios-internos_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+    1
    ],
    [
     "src/hooks/useConciliacaoTributaria.ts",
@@ -317550,14 +317606,6 @@
    ],
    [
     "supabase/functions/validar-token-contador/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/validar-token-contador/index.ts",
-    1
-   ],
-   [
-    "src/hooks/useOrganizacoes.ts",
     1
    ]
   ]

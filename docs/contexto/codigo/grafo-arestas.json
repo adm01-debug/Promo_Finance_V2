@@ -13617,6 +13617,7 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/destinatarios-internos.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",

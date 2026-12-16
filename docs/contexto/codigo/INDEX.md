@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6628f1b5664ec0efd6ac05333dd5bbc797a5ea7` (2026-12-16T17:33:54-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `23454d2bde8060febb52a84508aa12d81c13672c` (2026-12-16T20:53:07Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3237), SQL (1351), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3239), SQL (1351), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5220 |
-| arquivos_codigo | 3382 |
-| linhas_codigo | 580377 |
+| arquivos_total | 5222 |
+| arquivos_codigo | 3384 |
+| linhas_codigo | 580520 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1003 |
+| testes | 1004 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (873), src/pages (222), src/hooks (3)
 - hooks: src/hooks (308), src/components (28), src/pages (6)
 - servicos_logica: src/lib (339), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (683), outro (154), co-localizado (*.test) (107)
+- testes: co-localizado (__tests__) (683), outro (155), co-localizado (*.test) (107)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -503,9 +503,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (14)
-- supabase/functions/_shared/testing/contracts.registry.ts (13)
 - bun.lock (12)
 - package.json (12)
+- supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (11)
 - src/integrations/supabase/types.ts (9)
 - supabase/functions/asaas-webhook/index.ts (9)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `23454d2` fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)
 - 2026-12-16 `c6628f1` fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)
 - 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
 - 2026-12-16 `a15bcb1` fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `d9aad10` fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)
 - 2026-12-16 `746e0b0` fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)
 - 2026-12-16 `4343af6` fix(financeiro): quorum de aprovacao por faixa de valor (#1222)
-- 2026-12-16 `4d6284f` fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

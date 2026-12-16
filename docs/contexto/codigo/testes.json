@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1003,
+ "total": 1004,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 897
+  "unit": 898
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 154
+   "arquivos": 155
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7892,6 +7892,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/destinatarios-internos_test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "supabase/functions/_shared/destinatarios-internos.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/dre-tributaria_test.ts",
    "tipo": "unit",
    "linhas": 102,
@@ -9951,6 +9960,7 @@
   "supabase/functions/_shared/contract-validator.ts": 2,
   "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
+  "supabase/functions/_shared/destinatarios-internos.ts": 1,
   "supabase/functions/_shared/dre-tributaria.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
   "supabase/functions/_shared/empresa-usuario.ts": 1,
