@@ -95,9 +95,9 @@ export function exportarResumoDashboard(
   const kpis = kpisDoDashboard(metrics, bloqueios);
   const titulo = 'Resumo Executivo Financeiro';
   if (formato === 'pdf') {
-    exportToPDF(kpis, COLUNAS_KPI_DASHBOARD, titulo);
+    void exportToPDF(kpis, COLUNAS_KPI_DASHBOARD, titulo);
   } else {
-    exportToCSV(kpis, COLUNAS_KPI_DASHBOARD, titulo);
+    void exportToCSV(kpis, COLUNAS_KPI_DASHBOARD, titulo);
   }
   return kpis;
 }
