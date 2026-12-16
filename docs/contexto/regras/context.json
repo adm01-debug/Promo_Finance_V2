@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a15bcb10af8ba5ca5093a36b07079b5988ccac28",
+  "sha": "8ee46760d8bce8a1c64e2ed9050bf2349d340905",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 20:01 UTC",
-  "files_total": 5250,
-  "code_files": 4730,
-  "code_lines": 673156
+  "generated_at": "2026-12-16 20:20 UTC",
+  "files_total": 5252,
+  "code_files": 4732,
+  "code_lines": 673197
  },
  "version": "1.3.2",
- "facts_hash": "363b44c873ed1eba",
+ "facts_hash": "141a74afc9e07481",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1745,
+   ".ts": 1747,
    ".tsx": 1487,
    ".sql": 1351,
    ".mjs": 84,
@@ -83277,8 +83277,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 404,
-   "lines": 77634,
+   "files": 406,
+   "lines": 77675,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83422,6 +83422,7 @@
     "asaas-config.ts: ConfiguracoesAsaas, lerConfigAsaas, resolverEncargo, pareceIdClienteAsaas, achatarInstrumentosBoleto",
     "auth-guard.ts: corsHeadersComSegredoPara, corsHeadersComSegredo, segredosIguais, UsuarioAutenticado, ResultadoGuard, exigirUsuario",
     "bitrix-estagios.ts: LinhaMapeamentoEtapa, resolverEstagioParaStatus",
+    "bitrix-ip.ts: mascararCnpj, semQuebraDeLinha",
     "carga-tributaria.ts: LinhaFaturamento, cargaEfetivaDeFaturamento, Competencia, competenciasConsecutivas",
     "cnae.ts: prefixosCnaeCandidatos, porPrefixoMaisEspecifico, REGIMES_CANONICOS, RegimeCanonico, regimeParaBenchmark, chaveReferenciaInterna",
     "compat-harness.ts: ChamadaDb, FixtureCompat, executarComBancoFalso, lerFixtures, normalizar, registrarTesteCompat",
@@ -83455,16 +83456,15 @@
     "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
     "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
     "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec",
-    "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge",
-    "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS"
+    "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
     "asaas-config.ts: Leitura das configurações do Asaas. A tela de configuração (src/hooks/useAsaas.ts) grava tudo dentro da coluna JSONB `asaas_config.configuracoes` — a tabela não tem colunas planas para esses parâmetros. As edge functions, porém, liam `config?.retry_limit`, `config?.alert_email_address` e companhia d …",
     "bitrix-estagios.ts: Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …",
+    "bitrix-ip.ts: Dado pessoal fora do Bitrix: só identificador e nome. FIN-18 da auditoria de saída de informação: o CRM e as tasks recebiam texto livre com CNPJ, URL assinada de PDF, parecer de anomalia e descrição crua de entidade. Aqui o texto é montado com campos fixos, sem `[B]...[/B]` (que não existe na timeli …",
     "carga-tributaria.ts: Helpers de carga tributária compartilhados entre o benchmark setorial e o detector de anomalias. Estão aqui, e não dentro de cada `index.ts`, porque os dois arquivos chamam `serve` no topo e não podem ser importados por teste.",
-    "compat-harness.ts: E-174: harness dos testes de retrocompatibilidade v1 → v2 (só testes). Roda o handler real com um PostgREST falso no `fetch` e registra toda chamada ao banco (tabela/RPC, método, filtros e corpo). O `compat_test.ts` de cada função versionada executa a fixture congelada v1 e a v2 equivalente e exige …",
-    "comprovante-transferencia.ts: RB-012: comprovante OFICIAL do PIX a fornecedor + evento `pagamento.efetuado`. Chamado pelas edges `asaas-webhook` (TRANSFER_DONE) e `asaas-proxy` (`sincronizar_transferencia`). Só age quando o banco confirmou (status DONE na transferência E no retorno do Asaas), baixa o comprovante do Asaas, guarda …"
+    "compat-harness.ts: E-174: harness dos testes de retrocompatibilidade v1 → v2 (só testes). Roda o handler real com um PostgREST falso no `fetch` e registra toda chamada ao banco (tabela/RPC, método, filtros e corpo). O `compat_test.ts` de cada função versionada executa a fixture congelada v1 e a v2 equivalente e exige …"
    ],
    "deps": [
     "https:",
@@ -83490,6 +83490,8 @@
     "supabase/functions/_shared/auth-guard.ts",
     "supabase/functions/_shared/auth-guard_test.ts",
     "supabase/functions/_shared/bitrix-estagios.ts",
+    "supabase/functions/_shared/bitrix-ip.ts",
+    "supabase/functions/_shared/bitrix-ip_test.ts",
     "supabase/functions/_shared/carga-tributaria.test.ts",
     "supabase/functions/_shared/carga-tributaria.ts",
     "supabase/functions/_shared/cnae.ts",
@@ -83558,9 +83560,7 @@
     "supabase/functions/_shared/webhook-pipeline_test.ts",
     "supabase/functions/_shared/zapp-link.ts",
     "supabase/functions/_shared/zapp-link_test.ts",
-    "supabase/functions/_shared/zapp-notify.ts",
-    "supabase/functions/_shared/zapp-notify_test.ts",
-    "supabase/functions/_shared/zod-json-schema.ts"
+    "supabase/functions/_shared/zapp-notify.ts"
    ]
   },
   {
@@ -294126,6 +294126,19 @@
    ],
    "doc": "Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …"
   },
+  "supabase/functions/_shared/bitrix-ip.ts": {
+   "path": "supabase/functions/_shared/bitrix-ip.ts",
+   "lines": 20,
+   "exports": [
+    "function mascararCnpj",
+    "function semQuebraDeLinha"
+   ],
+   "doc": "Dado pessoal fora do Bitrix: só identificador e nome. FIN-18 da auditoria de saída de informação: o CRM e as tasks recebiam texto livre com CNPJ, URL assinada de PDF, parecer de anomalia e descrição crua de entidade. Aqui o texto é montado com campos fixos, sem `[B]...[/B]` (que não existe na timeli …"
+  },
+  "supabase/functions/_shared/bitrix-ip_test.ts": {
+   "path": "supabase/functions/_shared/bitrix-ip_test.ts",
+   "lines": 17
+  },
   "supabase/functions/_shared/carga-tributaria.test.ts": {
    "path": "supabase/functions/_shared/carga-tributaria.test.ts",
    "lines": 60,
@@ -301456,7 +301469,7 @@
   },
   "supabase/functions/enviar-bitrix24-tributario/index.ts": {
    "path": "supabase/functions/enviar-bitrix24-tributario/index.ts",
-   "lines": 218,
+   "lines": 220,
    "tables": [
     {
      "table": "user_empresas",
@@ -304977,7 +304990,7 @@
   },
   "supabase/functions/log-sped-bitrix24/index.ts": {
    "path": "supabase/functions/log-sped-bitrix24/index.ts",
-   "lines": 253,
+   "lines": 255,
    "tables": [
     {
      "table": "audit_logs",
@@ -316928,10 +316941,23 @@
   }
  },
  "git": {
-  "sha": "a15bcb10af8ba5ca5093a36b07079b5988ccac28",
+  "sha": "8ee46760d8bce8a1c64e2ed9050bf2349d340905",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8ee4676",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)",
+    "files": [
+     "supabase/functions/_shared/bitrix-ip.ts",
+     "supabase/functions/_shared/bitrix-ip_test.ts",
+     "supabase/functions/enviar-bitrix24-tributario/index.ts",
+     "supabase/functions/log-sped-bitrix24/index.ts",
+     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts"
+    ]
+   },
    {
     "sha": "a15bcb1",
     "date": "2026-12-16",
@@ -317285,16 +317311,6 @@
     "files": [
      "supabase/functions/enviar-alerta-email/index.ts"
     ]
-   },
-   {
-    "sha": "ac060b0",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)",
-    "files": [
-     "src/hooks/__tests__/useOperacoesTributaveis.fis34.test.tsx",
-     "src/hooks/useOperacoesTributaveis.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317327,6 +317343,26 @@
     2
    ],
    [
+    "supabase/functions/_shared/bitrix-ip.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/bitrix-ip_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/enviar-bitrix24-tributario/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/log-sped-bitrix24/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
+    1
+   ],
+   [
     "src/components/tributario/onboarding/StepConvidarContador.tsx",
     1
    ],
@@ -317356,26 +317392,6 @@
    ],
    [
     "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useBulkActions.test.ts",
-    1
-   ],
-   [
-    "src/hooks/financial/useClientesFornecedores.ts",
-    1
-   ],
-   [
-    "src/hooks/useBoletos.ts",
-    1
-   ],
-   [
-    "src/hooks/useBulkActions.ts",
-    1
-   ],
-   [
-    "src/hooks/useNotasFiscaisLocais.ts",
     1
    ]
   ]

@@ -90,6 +90,8 @@
   "supabase/functions/_shared/auth-guard.ts",
   "supabase/functions/_shared/auth-guard_test.ts",
   "supabase/functions/_shared/bitrix-estagios.ts",
+  "supabase/functions/_shared/bitrix-ip.ts",
+  "supabase/functions/_shared/bitrix-ip_test.ts",
   "supabase/functions/_shared/carga-tributaria.test.ts",
   "supabase/functions/_shared/carga-tributaria.ts",
   "supabase/functions/_shared/cnae.ts",
@@ -1664,7 +1666,7 @@
    "nome": "enviar-bitrix24-tributario",
    "entrada": "supabase/functions/enviar-bitrix24-tributario/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 219,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1683,6 +1685,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "bitrix-ip.ts",
     "contract-validator.ts",
     "correlation.ts",
     "cors.ts",
@@ -3054,7 +3057,7 @@
    "nome": "log-sped-bitrix24",
    "entrada": "supabase/functions/log-sped-bitrix24/index.ts",
    "arquivos": 1,
-   "linhas": 252,
+   "linhas": 254,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3074,6 +3077,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "bitrix-ip.ts",
     "correlation.ts",
     "cors.ts",
     "edge-observability.ts",

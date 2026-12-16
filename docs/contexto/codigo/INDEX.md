@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a15bcb10af8ba5ca5093a36b07079b5988ccac28` (2026-12-16T20:00:40Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ee46760d8bce8a1c64e2ed9050bf2349d340905` (2026-12-16T20:18:57Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3233), SQL (1351), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3235), SQL (1351), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5216 |
-| arquivos_codigo | 3378 |
-| linhas_codigo | 580151 |
+| arquivos_total | 5218 |
+| arquivos_codigo | 3380 |
+| linhas_codigo | 580190 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1001 |
+| testes | 1002 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (873), src/pages (222), src/hooks (3)
 - hooks: src/hooks (308), src/components (28), src/pages (6)
 - servicos_logica: src/lib (338), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (682), outro (153), co-localizado (*.test) (107)
+- testes: co-localizado (__tests__) (682), outro (154), co-localizado (*.test) (107)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
 - 2026-12-16 `a15bcb1` fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)
 - 2026-12-16 `7ca650a` fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)
 - 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `4343af6` fix(financeiro): quorum de aprovacao por faixa de valor (#1222)
 - 2026-12-16 `4d6284f` fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)
 - 2026-12-16 `bb706fc` fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)
-- 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

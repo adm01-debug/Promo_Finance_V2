@@ -13581,6 +13581,7 @@
    "supabase/functions/enviar-alerta-email/html.ts"
   ],
   "supabase/functions/enviar-bitrix24-tributario/index.ts": [
+   "supabase/functions/_shared/bitrix-ip.ts",
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
@@ -13889,6 +13890,7 @@
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/log-sped-bitrix24/index.ts": [
+   "supabase/functions/_shared/bitrix-ip.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
