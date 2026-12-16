@@ -37,6 +37,9 @@ Deno.test('porta fora da 443 e credencial na url sao recusadas', () => {
   assertEquals(hostPermitido('https://user:senha@n8n.promobrindes.com.br/x', LISTA), false);
 });
 
-Deno.test('redirecionamento e cortado, nao seguido (allowlist nao pode ser contornada por 302)', () => {
-  assertEquals(OPCOES_REDIRECT, 'error');
-});
+Deno.test(
+  'redirecionamento e cortado, nao seguido (allowlist nao pode ser contornada por 302)',
+  () => {
+    assertEquals(OPCOES_REDIRECT, 'error');
+  }
+);
