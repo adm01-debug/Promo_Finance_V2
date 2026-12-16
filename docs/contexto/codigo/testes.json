@@ -8297,11 +8297,11 @@
   {
    "arquivo": "supabase/functions/contabilizar-evento/index.test.ts",
    "tipo": "unit",
-   "linhas": 480,
+   "linhas": 567,
    "testa": [
     "supabase/functions/contabilizar-evento/index.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/convidar-contador/index.test.ts",

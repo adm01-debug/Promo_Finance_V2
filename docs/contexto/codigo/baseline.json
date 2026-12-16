@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18341a5093150a4753f86989221e83a96b6fd4b5",
+  "commit": "30816f49f6189c2f35cd1be7df49baad62eda526",
   "branch": "main",
-  "data_commit": "2026-12-15T23:14:35-03:00",
+  "data_commit": "2026-12-15T23:55:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "30816f4",
+    "data": "2026-12-15",
+    "assunto": "fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia falha (CT-04) (#1230)"
+   },
    {
     "sha": "18341a5",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "d8c3b94",
     "data": "2026-12-14",
     "assunto": "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)"
-   },
-   {
-    "sha": "52e9f16",
-    "data": "2026-12-14",
-    "assunto": "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)"
    }
   ],
-  "arquivos_mudados_7d": 710,
+  "arquivos_mudados_7d": 711,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 331
+    "commits": 332
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 48
+    "commits": 47
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5192,
   "arquivos_codigo": 3363,
-  "linhas_codigo": 578048,
+  "linhas_codigo": 578158,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 76656
+   "linhas": 76766
   },
   "supabase/tests": {
    "arquivos": 2,
