@@ -3,9 +3,10 @@ import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { format, subDays, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
-import { exportToCSV, exportToPDF, exportToJSON, ExportColumn } from '@/lib/export-utils';
+import { exportToPDF, ExportColumn } from '@/lib/export-utils';
 import { formatDate } from '@/lib/formatters';
 import { toast } from 'sonner';
+import { bestEffort } from '@/lib/supabase-write';
 import type { DateRange } from 'react-day-picker';
 import { useIpMaskPreference } from '@/hooks/useIpMaskPreference';
 import { maskIp } from '@/lib/ip-mask';
@@ -189,115 +190,44 @@ export default function AuditLogs() {
     },
   ];
 
-  const buildExportMetadata = () => ({
-    filtros: {
-      busca: searchTerm || null,
-      acao: actionFilter,
-      tabela: tableFilter,
-      usuario: userFilter,
-      periodo: {
-        de: dateRange?.from ? startOfDay(dateRange.from).toISOString() : null,
-        ate: dateRange?.to ? endOfDay(dateRange.to).toISOString() : null,
-      },
-      ...(isSsoProfileSyncScope ? { provider: providerFilter, campo_sso: ssoFieldFilter } : {}),
-    },
-    mascarar_ips: maskIpsEnabled,
-    gerado_em: new Date().toISOString(),
-  });
-
-  const logExportAction = async (
-    formato: 'CSV' | 'JSON' | 'PDF' | 'JSON_COMPLETO',
-    total: number
-  ) => {
-    try {
-      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase.rpc('log_audit', {
+  /*
+   * FIN-07: a trilha de auditoria NÃO é exportável. Baixar a trilha em CSV, JSON
+   * ou PDF (até 50.000 linhas com e-mail, IP e valores antes/depois) tira o
+   * rastro de qualquer fiscalização e vira o próprio buraco que a trilha existe
+   * para fechar. Restou só a impressão da tela filtrada, que continua registrada
+   * pelo `log_audit` com `p_record_id` nulo (uuid não aceita texto como 'export').
+   */
+  const handlePrint = () => {
+    if (!filteredLogs?.length) {
+      toast.error('Nenhum registro para imprimir');
+      return;
+    }
+    // Falha em registro de auditoria não bloqueia a impressão (bestEffort loga).
+    void bestEffort(
+      supabase.rpc('log_audit', {
         p_action: 'EXPORT',
         p_table_name: 'audit_logs',
-        p_record_id: 'export',
-        p_details: `Exportação de trilha de auditoria (${formato}) — ${total} registros`,
-        p_new_data: buildExportMetadata() as never,
-      });
-    } catch {
-      // Falha em log de auditoria não deve bloquear a exportação
-    }
-  };
-
-  const handleExportCSV = () => {
-    if (!filteredLogs?.length) {
-      toast.error('Nenhum registro para exportar');
-      return;
-    }
-    void exportToCSV(filteredLogs, auditColumns, 'logs_auditoria');
-    void logExportAction('CSV', filteredLogs.length);
-    toast.success('Exportado para CSV com sucesso!');
-  };
-  const handleExportPDF = () => {
-    if (!filteredLogs?.length) {
-      toast.error('Nenhum registro para exportar');
-      return;
-    }
-    void exportToPDF(filteredLogs, auditColumns, 'Logs de Auditoria');
-    void logExportAction('PDF', filteredLogs.length);
+        p_record_id: null as unknown as string,
+        p_details: `Impressão da trilha de auditoria — ${filteredLogs.length} registros`,
+        p_new_data: {
+          filtros: {
+            busca: searchTerm || null,
+            acao: actionFilter,
+            tabela: tableFilter,
+            usuario: userFilter,
+            periodo: {
+              de: dateRange?.from ? startOfDay(dateRange.from).toISOString() : null,
+              ate: dateRange?.to ? endOfDay(dateRange.to).toISOString() : null,
+            },
+          },
+          mascarar_ips: maskIpsEnabled,
+          gerado_em: new Date().toISOString(),
+        } as never,
+      }),
+      'registrar impressão da trilha de auditoria'
+    );
+    exportToPDF(filteredLogs, auditColumns, 'Logs de Auditoria');
     toast.success('PDF gerado para impressão!');
-  };
-  const handleExportJSON = () => {
-    if (!filteredLogs?.length) {
-      toast.error('Nenhum registro para exportar');
-      return;
-    }
-    const sanitized = maskIpsEnabled
-      ? filteredLogs.map((l) => ({ ...l, ip_address: maskIp(l.ip_address, true) }))
-      : filteredLogs;
-    void exportToJSON(sanitized, 'logs_auditoria', buildExportMetadata());
-    void logExportAction('JSON', sanitized.length);
-    toast.success('Exportado para JSON com sucesso!');
-  };
-
-  const [isExportingFull, setIsExportingFull] = useState(false);
-  const handleExportJSONFull = async () => {
-    setIsExportingFull(true);
-    const HARD_CAP = 50000;
-    const PAGE = 1000;
-    const collected: AuditLog[] = [];
-    try {
-      for (let from = 0; from < HARD_CAP; from += PAGE) {
-        let query = supabase
-          .from('audit_logs')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .range(from, from + PAGE - 1);
-        if (actionFilter !== 'all') query = query.eq('action', actionFilter);
-        if (tableFilter !== 'all') query = query.eq('table_name', tableFilter);
-        if (userFilter !== 'all') query = query.eq('user_email', userFilter);
-        if (dateRange?.from)
-          query = query.gte('created_at', startOfDay(dateRange.from).toISOString());
-        if (dateRange?.to) query = query.lte('created_at', endOfDay(dateRange.to).toISOString());
-        const { data, error } = await query;
-        if (error) throw error;
-        const batch = (data ?? []) as unknown as AuditLog[];
-        collected.push(...batch);
-        if (batch.length < PAGE) break;
-      }
-      if (!collected.length) {
-        toast.error('Nenhum registro encontrado para o período/filtros');
-        return;
-      }
-      const sanitized = maskIpsEnabled
-        ? collected.map((l) => ({ ...l, ip_address: maskIp(l.ip_address, true) }))
-        : collected;
-      void exportToJSON(sanitized, 'logs_auditoria_completo', {
-        ...buildExportMetadata(),
-        truncado: collected.length >= HARD_CAP,
-        limite: HARD_CAP,
-      });
-      void logExportAction('JSON_COMPLETO', sanitized.length);
-      toast.success(`Exportação completa concluída (${sanitized.length} registros)`);
-    } catch (e) {
-      toast.error(`Falha ao exportar: ${(e as Error).message}`);
-    } finally {
-      setIsExportingFull(false);
-    }
   };
 
   const filtersController = useManagedFilters({
@@ -351,11 +281,7 @@ export default function AuditLogs() {
       securityAlerts={securityAlerts}
       setDismissedAlerts={setDismissedAlerts}
       filteredLogs={filteredLogs}
-      handleExportCSV={handleExportCSV}
-      handleExportJSON={handleExportJSON}
-      handleExportJSONFull={handleExportJSONFull}
-      isExportingFull={isExportingFull}
-      handleExportPDF={handleExportPDF}
+      handlePrint={handlePrint}
       refetch={refetch}
       isLoading={isLoading}
     />
