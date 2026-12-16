@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 18:16 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+- **edge functions** alterado (78): `analise-fluxo-ia`, `analise-preditiva`, `analyze-document`, `asaas-proxy`, `asaas-webhook`, `benchmarking-setorial`, `bitrix24-sync`, `bitrix24-webhook`, `bling-proxy`, `bling-webhook`, `calcular-health-score-operacional`, `calcular-slo-metrics-diario`, `calculo-iva`, `categorizar-despesa`, `cnpja-lookup`, `conciliacao-ia`, `conciliacao-proxy`, `contabilizar-evento`, `copilot-global`, `copilot-tributario`, `credito-analise`, `credito-solicitacao`, `decidir-regime`, `enviar-alerta-email`, `enviar-bitrix24-tributario`, `enviar-sms-cobranca`, `executar-analise-preditiva`, `executar-regua-cobranca`, `executar-relatorios`, `expert-agent`, `exportar-sped-contribuicoes`, `external-data`, `gerar-acoes-recomendadas`, `gerar-alertas-dispatcher`, `gerar-alertas-tributarios`, `gerar-dre-tributaria`, `gerar-pacote-evidencias`, `gerar-resumo-executivo-semanal`, `gerar-sped-ecd`, `gerar-sped-ecf` … (+38)
+
 ## 2026-12-16 17:12 UTC
 
 - **colunas** alterado (1): `public.organizacoes.ativo`

@@ -4,9 +4,9 @@
 |---|---|
 | nome | asaas-proxy |
 | status | ACTIVE |
-| versão | 173 |
+| versão | 174 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/asaas-proxy/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/asaas-proxy/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/asaas-proxy |
 | fonte no repo | `supabase/functions/asaas-proxy/` |

@@ -4,9 +4,9 @@
 |---|---|
 | nome | calcular-slo-metrics-diario |
 | status | ACTIVE |
-| versão | 170 |
+| versão | 171 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/calcular-slo-metrics-diario/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calcular-slo-metrics-diario/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/calcular-slo-metrics-diario |
 | fonte no repo | `supabase/functions/calcular-slo-metrics-diario/` |
