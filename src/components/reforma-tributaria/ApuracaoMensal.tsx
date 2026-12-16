@@ -360,7 +360,11 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                           aria-label={`Baixar apuração de ${meses[ap.mes - 1]}/${ap.ano}`}
                           onClick={(e) => {
                             e.stopPropagation();
-                            exportToCSV([ap], COLUNAS_APURACAO, `apuracao-${ap.ano}-${ap.mes}`);
+                            void exportToCSV(
+                              [ap],
+                              COLUNAS_APURACAO,
+                              `apuracao-${ap.ano}-${ap.mes}`
+                            );
                           }}
                         >
                           <Download className="h-3 w-3" />
