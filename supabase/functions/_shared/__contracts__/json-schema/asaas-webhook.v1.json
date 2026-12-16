@@ -12,9 +12,50 @@
         },
         "status": {
           "type": "string"
+        },
+        "customer": {
+          "type": "string"
+        },
+        "billingType": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "netValue": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string"
+        },
+        "paymentDate": {
+          "type": "string"
+        },
+        "confirmedDate": {
+          "type": "string"
+        },
+        "clientPaymentDate": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "externalReference": {
+          "type": "string"
+        },
+        "invoiceUrl": {
+          "type": "string"
+        },
+        "invoiceNumber": {
+          "type": "string"
+        },
+        "bankSlipUrl": {
+          "type": "string"
         }
       },
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "additionalProperties": true
     },
     "transfer": {
@@ -30,13 +71,17 @@
           "type": "string"
         }
       },
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "additionalProperties": true
     },
     "id": {
       "type": "string"
     }
   },
-  "required": ["event"],
+  "required": [
+    "event"
+  ],
   "additionalProperties": true
 }
