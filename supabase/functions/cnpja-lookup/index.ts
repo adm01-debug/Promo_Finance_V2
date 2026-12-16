@@ -77,6 +77,20 @@ async function fetchCnpjaWithRetry(
   throw lastError ?? new Error('CNPJá: falha desconhecida após retries');
 }
 
+/** Lê o cache vigente sem chamar o provedor. Devolve `null` quando não há entrada válida. */
+async function lerCache(
+  admin: ReturnType<typeof createClient>,
+  cnpj: string
+): Promise<{ data: unknown; fetched_at: string } | null> {
+  const { data } = await admin
+    .from('cnpja_cache')
+    .select('data, fetched_at, expires_at')
+    .eq('cnpj', cnpj)
+    .gt('expires_at', new Date().toISOString())
+    .maybeSingle();
+  return (data as { data: unknown; fetched_at: string } | null) ?? null;
+}
+
 Deno.serve(
   withEdgeObservability('cnpja-lookup', async (req: Request) => {
     const corsHeaders = corsHeadersPara(req);
@@ -133,17 +147,17 @@ Deno.serve(
 
       // Cliente admin para cache e rate limit
       const admin = createClient(supabaseUrl, serviceRoleKey);
-      // 1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).
+
+      // `somenteCache`: o cadastro já aberto quer só a situação já conhecida —
+      // não gasta rate limit nem chama o provedor.
+      const somenteCache = validation.data.somenteCache === true;
+      // `force`: reconsulta manual — pula o cache, mas o rate limit segue valendo.
       const forcarReconsulta = validation.data.force === true;
+
+      // 1) Cache persistente (pulado quando `force`)
       let cached: { data: unknown; fetched_at: string } | null = null;
       if (!forcarReconsulta) {
-        const { data } = await admin
-          .from('cnpja_cache')
-          .select('data, fetched_at, expires_at')
-          .eq('cnpj', cnpj)
-          .gt('expires_at', new Date().toISOString())
-          .maybeSingle();
-        cached = data ?? null;
+        cached = await lerCache(admin, cnpj);
       }
 
       if (cached) {
@@ -159,6 +173,23 @@ Deno.serve(
             cached: true,
             cached_at: cached.fetched_at,
           }),
+          {
+            status: 200,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      if (somenteCache) {
+        // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
+        logger.info('cache_miss_somente_cache', {
+          duration_ms: Date.now() - t0,
+          status_code: 200,
+          context: { cnpj },
+        });
+        await logger.flush();
+        return new Response(
+          JSON.stringify({ data: null, cached: false, sem_cache: true }),
           {
             status: 200,
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },
