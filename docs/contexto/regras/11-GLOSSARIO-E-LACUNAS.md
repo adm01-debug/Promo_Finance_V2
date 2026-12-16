@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a94d28e83` · branch `main` · 2026-12-16 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `993233a818` · branch `main` · 2026-12-16 13:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -62,7 +62,7 @@
 | `bloat_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `bloqueios_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
-| `boletos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
+| `boletos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 39 colunas | migration |
 | `budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `catalogo_aliquota_referencia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `catalogo_cclasstrib` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -74,7 +74,7 @@
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `centros_custo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `ci_security_gate_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `clientes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `clientes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `cnpja_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `cnpja_rate_limit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -140,7 +140,7 @@
 | `fornecedor_chaves_pix` | Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada  | 15 colunas | migration |
 | `fornecedor_credito_usos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `fornecedor_creditos` | Saldo a favor da Promo com o fornecedor (devolução aceita). Abatido nas próximas parcelas  | 11 colunas | migration |
-| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `frontend_error_alert_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `frontend_error_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `frontend_error_logs_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -190,7 +190,7 @@
 | `new_device_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `nfe_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `nfe_recebidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
-| `notas_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `notas_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `notas_fiscais_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `notas_fiscais_ocr` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notification_history` | Histórico unificado de notificações enviadas ao usuário (in-app/push/e-mail), com status e metadata para auditoria e UI de "central de notificações" | 12 colunas | migration |
@@ -432,7 +432,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint-rules/no-unchecked-supabase-result.js` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/relatorios/RelatorioDrillDown.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useAnomaliaDetalhe.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBulkActions.ts` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBulkActions.ts` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useN8nWorkflowConfigs.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/optimistic-lock.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/tributario/catalogos/cclasstrib.ts` |

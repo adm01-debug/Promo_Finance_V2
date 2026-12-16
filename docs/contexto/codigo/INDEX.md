@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a94d28e83c7e6dd8c6388337e29687aaff1a55f` (2026-12-16T09:44:19-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `993233a81833e999479ccea45b4c0a5a90cc7ece` (2026-12-16T13:15:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3233), SQL (1349), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3233), SQL (1350), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5214 |
+| arquivos_total | 5215 |
 | arquivos_codigo | 3378 |
-| linhas_codigo | 579992 |
+| linhas_codigo | 580110 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 346 |
 | edge_functions | 123 |
 | tabelas | 342 |
-| migrations | 1252 |
+| migrations | 1253 |
 | cron_jobs | 40 |
 | testes | 1001 |
 | workflows | 20 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `993233a` fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)
 - 2026-12-16 `8a94d28` feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)
 - 2026-12-16 `4784f6e` fix(ci): evita tempestade de runs no auto-update de branches (#1211)
 - 2026-12-16 `2c4d1ec` docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `5b47f48` fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)
 - 2026-12-16 `6ee345c` fix(test): drena timers do unmount no afterEach global (#1232)
 - 2026-12-16 `5bd0268` fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)
-- 2026-12-16 `ed6aa78` fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1252,
+ "migrations": 1253,
  "seeds": [],
  "avisos": [
   "224 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -12960,6 +12960,13 @@
      "default": null,
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "desconto": {
      "tipo": "numeric",
      "nn": false,
@@ -13150,6 +13157,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_boletos_ativos",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_boletos_conta_bancaria_id",
      "colunas": "conta_bancaria_id",
      "unico": false
@@ -13247,7 +13259,8 @@
    },
    "drift": {
     "so_na_migration": [
-     "transacao_conciliada_id"
+     "transacao_conciliada_id",
+     "deleted_at"
     ],
     "so_no_types": []
    },
@@ -14834,6 +14847,13 @@
      "default": null,
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "email": {
      "tipo": "varchar(255)",
      "nn": false,
@@ -15051,6 +15071,11 @@
      "unico": false
     },
     {
+     "nome": "idx_clientes_ativos",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_clientes_bitrix_company_id",
      "colunas": "bitrix_company_id",
      "unico": false
@@ -15143,7 +15168,8 @@
      "serasa_score",
      "boa_vista_score",
      "data_ultima_consulta_externa",
-     "ia_risco_comportamental"
+     "ia_risco_comportamental",
+     "deleted_at"
     ],
     "so_no_types": []
    },
@@ -26795,6 +26821,13 @@
      "default": "'{}'::JSONB",
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "email": {
      "tipo": "text",
      "nn": false,
@@ -26973,6 +27006,11 @@
      "unico": false
     },
     {
+     "nome": "idx_fornecedores_ativos",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_fornecedores_categoria",
      "colunas": "categoria",
      "unico": false
@@ -27052,7 +27090,8 @@
      "contato_telefone",
      "contato_financeiro_id",
      "bitrix_company_id",
-     "custom_fields"
+     "custom_fields",
+     "deleted_at"
     ],
     "so_no_types": []
    },
@@ -33477,6 +33516,13 @@
      "default": null,
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "descricao_servico": {
      "tipo": "text",
      "nn": false,
@@ -33714,6 +33760,11 @@
      "unico": false
     },
     {
+     "nome": "idx_notas_fiscais_ativos",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_notas_fiscais_data",
      "colunas": "data_emissao",
      "unico": false
@@ -33786,7 +33837,8 @@
      "asaas_xml_url",
      "asaas_rps_number",
      "bitrix_deal_id",
-     "observacoes"
+     "observacoes",
+     "deleted_at"
     ],
     "so_no_types": []
    },
@@ -54126,7 +54178,7 @@
   {
    "nome": "log_audit",
    "definida": true,
-   "usada_em": 8
+   "usada_em": 9
   },
   {
    "nome": "log_sso_onboarding_event",

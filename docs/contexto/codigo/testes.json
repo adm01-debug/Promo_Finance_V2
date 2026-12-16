@@ -3455,11 +3455,11 @@
   {
    "arquivo": "src/hooks/__tests__/useBulkActions.test.ts",
    "tipo": "unit",
-   "linhas": 273,
+   "linhas": 333,
    "testa": [
     "src/hooks/useBulkActions.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/__tests__/useCashbackSimulador.test.ts",

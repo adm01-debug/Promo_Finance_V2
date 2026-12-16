@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a94d28e83` · branch `main` · 2026-12-16 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `993233a818` · branch `main` · 2026-12-16 13:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6205,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7514 testes em 776 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7516 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6318,6 +6318,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/n8n-callback/index.test.ts` | 17 | n8n-callback: OPTIONS responde 200 sem tocar body ou DB · n8n-callback: 405 para método inválido · n8n-callback: 503 quando o segredo não está configurado · n8n-callback: 401 com segredo incorreto … |
 | `src/components/contas-receber/__tests__/ContasReceberFilters.test.tsx` | 16 | ContasReceberFilters · Busca textual · renderiza input de busca · chama onSearchChange ao digitar … |
 | `src/components/ui/__tests__/alert.test.tsx` | 16 | Alert · renders with children · has role= · renders default variant with bg-muted … |
+| `src/hooks/__tests__/useBulkActions.test.ts` | 16 | useBulkActions · toggle adiciona e remove id da seleção · selectAll seleciona todos e limpa quando já estão todos selecionados · deselectAll/clearSelection limpa a seleção … |
 | `src/lib/__tests__/regua-cobranca-template.contract.test.ts` | 16 | executar-regua-cobranca — usa o template real · consulta templates_cobranca · carrega o template em cada envio (chamada real, não código morto) · seleciona assunto e corpo do template … |
 | `src/lib/contabil/__tests__/livro-razao.test.ts` | 16 | calcularLivroRazao · acumula saldo a partir do saldo anterior (débito soma, crédito subtrai) · saldo final = saldo anterior + débitos - créditos, sem deriva de ponto flutuante · período sem movimento mantém o saldo anterior … |
 | `src/lib/contabilidade/__tests__/tributos-detalhados.test.ts` | 16 | regimeParaEnum · mapeia os rotulos do dialogo para o enum do banco · recusa regime desconhecido em vez de gravar valor invalido · montarLinhasTributos … |
@@ -6343,7 +6344,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/robustness-consistency.test.ts` | 15 | Testes de Robustez e Casos de Borda Tributários · Valores Extremos e Arredondamentos · deve lidar com faturamento zero corretamente · deve lidar com margem de lucro de 100% corretamente … |
 | `src/components/contabilidade/validacoes-pre-sped/__tests__/exportUtils.test.ts` | 14 | exportarJson · baixa o arquivo completo com metadados, totais e listas · no modo filtrado exporta só o recorte, marca o termo e muda o nome do arquivo · completa o período e os opcionais ausentes a partir do ano-calendário … |
 | `src/hooks/useBoletos.validation.test.ts` | 14 | validarEmissaoBoletoConfirmada · aceita uma confirmação completa do provedor · impede criar boleto sem identificador externo · impede criar boleto sem instrumentos de pagamento … |
-| `src/hooks/__tests__/useBulkActions.test.ts` | 14 | useBulkActions · toggle adiciona e remove id da seleção · selectAll seleciona todos e limpa quando já estão todos selecionados · deselectAll/clearSelection limpa a seleção … |
 | `src/hooks/__tests__/usePasskeys.test.tsx` | 14 | usePasskeys: leitura · lista só as passkeys do próprio usuário, da mais nova para a mais antiga · erro de leitura vira erro da consulta, não lista vazia · sem usuário logado não consulta o banco … |
 | `src/hooks/__tests__/usePreferenciasSistema.test.tsx` | 14 | usePreferenciasSistema — estados de leitura · carregado=false enquanto a leitura está pendente · carregado=true com os defaults quando não há registro · carrega o payload salvo mesclado aos defaults … |
 | `src/lib/__tests__/collection-engine.test.ts` | 14 | collection-engine :: calculateCollectionStage · retorna null para status pago ou cancelado · classifica como PREVENTIVA quando ainda não venceu · classifica como LEMBRETE entre 0 e 5 dias de atraso … |
@@ -7054,6 +7054,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `invalidarContaReceber` cobre apenas as leituras por conta. | `src/hooks/useBoletos.ts` |
 | VAL-GAP-04: proxy não lança em 400/422 (negócio ASAAS) — sem esta | `src/hooks/useBoletos.ts` |
 | validação o boleto nasceria sem vínculo ASAAS silenciosamente. | `src/hooks/useBoletos.ts` |
+| * Tabelas de negócio: apagar de vez significa reescrever o histórico de | `src/hooks/useBulkActions.ts` |
 | * @default false — deve ser true apenas com resposta SEFAZ homologada real */ | `src/hooks/useCancelamentoNFe.ts` |
 | Leitura vazia significa "nao consegui carregar" e nao pode apagar um | `src/hooks/useCatalogoCclasstrib.ts` |
 | catalogo ou da norma). Quando o vencimento chega com a aba aberta, a consulta | `src/hooks/useCatalogoCclasstrib.ts` |
@@ -7132,5 +7133,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `limiter.limit()` deles executam simultaneamente. Cada lançamento | `src/hooks/useLancamentosContabeis.ts` |
 | - limit 1, mais recente | `src/hooks/useLastSsoProfileSync.ts` |
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
-| permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +858 linhas — lista completa em `context.json` | |
+| … +859 linhas — lista completa em `context.json` | |

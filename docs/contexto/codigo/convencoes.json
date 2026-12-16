@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)",
    "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)",
    "fix(ci): evita tempestade de runs no auto-update de branches (#1211)",
    "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)",
-   "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)",
-   "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)"
+   "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

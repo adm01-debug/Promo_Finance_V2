@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a94d28e83` · branch `main` · 2026-12-16 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `993233a818` · branch `main` · 2026-12-16 13:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1072,7 +1072,9 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Coluna |
 |---|---|
 | `clientes` | `ativo` |
+| `clientes` | `deleted_at` |
 | `fornecedores` | `ativo` |
+| `fornecedores` | `deleted_at` |
 | `contas_pagar` | `deleted_at` |
 | `contas_receber` | `deleted_at` |
 | `categorias` | `ativo` |
@@ -1081,9 +1083,11 @@ Middleware matcher (Next.js): nenhum
 | `contas_bancarias` | `ativo` |
 | `centros_custo` | `ativo` |
 | `transacoes_bancarias` | `deleted_at` |
+| `notas_fiscais` | `deleted_at` |
 | `configuracoes_aprovacao` | `ativo` |
 | `relatorios_agendados` | `ativo` |
 | `bitrix_field_mappings` | `ativo` |
+| `boletos` | `deleted_at` |
 | `push_subscriptions` | `ativo` |
 | `metas_financeiras` | `ativo` |
 | `portal_cliente_tokens` | `ativo` |

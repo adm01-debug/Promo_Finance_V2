@@ -2266,6 +2266,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [],
