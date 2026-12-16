@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d9aad106f58b7428b0b6638e839ced4e97e291ac",
+  "commit": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
   "branch": "main",
-  "data_commit": "2026-12-16T11:21:58Z",
+  "data_commit": "2026-12-16T11:57:39Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c4d1ec",
+    "data": "2026-12-16",
+    "assunto": "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)"
+   },
    {
     "sha": "d9aad10",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "e822a36",
     "data": "2026-12-15",
     "assunto": "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)"
-   },
-   {
-    "sha": "4953867",
-    "data": "2026-12-15",
-    "assunto": "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)"
    }
   ],
   "arquivos_mudados_7d": 626,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 212
+    "mudancas": 211
    },
    {
     "pasta": "src/components/contabilidade",
@@ -231,14 +231,10 @@
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 9
    },
    {
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 8
    },
    {
@@ -259,6 +259,10 @@
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 7
    },
    {
@@ -282,20 +286,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 7
+    "arquivo": "src/components/configuracoes/SistemaTab.tsx",
+    "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
-    "mudancas": 7
+    "arquivo": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+    "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-    "mudancas": 7
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
    }
   ],
   "autores_30d": [

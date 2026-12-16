@@ -12,6 +12,7 @@ BEGIN
   IF p_novo.empresa_id IS NULL THEN
     RETURN;
   END IF;
+
   FOR v_regra IN
     WITH ativas AS (
       SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo,
@@ -22,6 +23,9 @@ BEGIN
         AND cardinality(r.campos_validacao) > 0
         AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[]
     ), legado AS (
+      -- configuracoes_duplicidade.campos_validacao e jsonb no ambiente real
+      -- (20260518173107); so regras_duplicidade e text[]. Mantem o cast do
+      -- jsonb para o array nativo.
       SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array'
                   THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao))
                   ELSE ARRAY[]::text[] END AS campos,
@@ -45,11 +49,13 @@ BEGIN
   LOOP
     v_cnpj := NULL;
     IF 'cnpj_cpf' = ANY (v_regra.campos) AND p_novo.fornecedor_id IS NOT NULL THEN
+      -- to_jsonb(): não depende de qual das colunas (cnpj / cnpj_cpf) existe no ambiente.
       SELECT NULLIF(regexp_replace(COALESCE(to_jsonb(f)->>'cnpj_cpf', to_jsonb(f)->>'cnpj', ''), '\D', '', 'g'), '')
         INTO v_cnpj
       FROM public.fornecedores f
       WHERE f.id = p_novo.fornecedor_id;
     END IF;
+
     SELECT cp.id INTO v_conflito
     FROM public.contas_pagar cp
     WHERE cp.empresa_id = p_novo.empresa_id
@@ -70,6 +76,7 @@ BEGIN
                  SELECT 1 FROM public.fornecedores f2
                  WHERE f2.id = cp.fornecedor_id
                    AND regexp_replace(COALESCE(to_jsonb(f2)->>'cnpj_cpf', to_jsonb(f2)->>'cnpj', ''), '\D', '', 'g') = v_cnpj)))
+      -- parcelas da mesma série não são duplicidade
       AND NOT COALESCE(
             p_novo.total_parcelas > 1
             AND cp.total_parcelas = p_novo.total_parcelas
@@ -77,6 +84,7 @@ BEGIN
             AND cp.parcela_atual IS DISTINCT FROM p_novo.parcela_atual, false)
     ORDER BY cp.created_at DESC
     LIMIT 1;
+
     IF v_conflito IS NOT NULL THEN
       RETURN QUERY SELECT v_conflito, v_regra.origem, v_regra.campos, v_regra.tempo;
       RETURN;

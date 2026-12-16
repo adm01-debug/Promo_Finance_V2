@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d9aad106f58b7428b0b6638e839ced4e97e291ac",
+  "sha": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 11:24 UTC",
+  "generated_at": "2026-12-16 12:19 UTC",
   "files_total": 5239,
   "code_files": 4719,
   "code_lines": 672334
@@ -316568,10 +316568,20 @@
   }
  },
  "git": {
-  "sha": "d9aad106f58b7428b0b6638e839ced4e97e291ac",
+  "sha": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2c4d1ec",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)",
+    "files": [
+     "docs/FUNCIONALIDADES_SEM_UI.md",
+     "docs/REAUDITORIA_FINAL.md"
+    ]
+   },
    {
     "sha": "d9aad10",
     "date": "2026-12-16",
@@ -316925,21 +316935,6 @@
      "docs/ci/kpi.json",
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "a360298",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)",
-    "files": [
-     ".env.example",
-     "docs/INVENTARIO_FUNCIONALIDADES.md",
-     "docs/RUNBOOK.md",
-     "env.manifest.json",
-     "scripts/generate-env-manifest.mjs",
-     "supabase/functions/_shared/zapp-notify.ts",
-     "supabase/functions/_shared/zapp-notify_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316966,6 +316961,14 @@
    [
     ".impeccable/hook.cache.json",
     2
+   ],
+   [
+    "docs/FUNCIONALIDADES_SEM_UI.md",
+    1
+   ],
+   [
+    "docs/REAUDITORIA_FINAL.md",
+    1
    ],
    [
     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
@@ -317013,14 +317016,6 @@
    ],
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v2.json",
     1
    ]
   ]

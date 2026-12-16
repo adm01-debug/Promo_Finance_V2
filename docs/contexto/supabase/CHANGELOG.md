@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 12:20 UTC
+
+- **functions** alterado (2): `private.gatilho_do_evento(p_tipo text)`, `public.avaliar_regras_duplicidade_pagar(p_novo contas_pagar)`
+- **migrations** adicionado (1): `20261222110000_coleta_autorizada_e_duplicidade_tipo_array`
+
 ## 2026-12-16 11:21 UTC
 
 - **functions** adicionado (1): `private.quorum_aprovacao(p_empresa_id uuid, p_valor numeric)`

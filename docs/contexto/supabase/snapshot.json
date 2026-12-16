@@ -75749,7 +75749,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "c38ebf7f9b8736dc",
+        "definition_sha": "5038d122e69943c4",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -76669,7 +76669,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "cde364ed5dbd516a",
+        "definition_sha": "4799b531f57a8e7e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114357,6 +114357,12 @@
         "statements": 1,
         "statements_sha": "55ed908925e7435f",
         "version": "20261221130000"
+      },
+      {
+        "name": "coleta_autorizada_e_duplicidade_tipo_array",
+        "statements": 2,
+        "statements_sha": "2f1f74c59cb8c390",
+        "version": "20261222110000"
       }
     ],
     "policies": [

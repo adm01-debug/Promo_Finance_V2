@@ -1255,3 +1255,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261220130000 | [folha_faturamento_acesso_e_arquivo](migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql) | 13 |
 | 20261221120000 | [quorum_aprovacao_por_faixa_de_valor](migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql) | 9 |
 | 20261221130000 | [alcada_regra_da_empresa_antes_da_geral](migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql) | 1 |
+| 20261222110000 | [coleta_autorizada_e_duplicidade_tipo_array](migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql) | 2 |
