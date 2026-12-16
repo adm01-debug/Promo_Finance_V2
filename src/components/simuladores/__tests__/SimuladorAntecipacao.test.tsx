@@ -6,7 +6,7 @@ import { SimuladorAntecipacao } from '../SimuladorAntecipacao';
 const exportToPDF = vi.fn();
 const toastError = vi.fn();
 
-vi.mock('@/lib/export-utils', () => ({ exportToPDF: (...a: unknown[]) => exportToPDF(...a) }));
+vi.mock('@/lib/export-utils', () => ({ exportToPDF: (...a: unknown[]) => void exportToPDF(...a) }));
 vi.mock('sonner', () => ({ toast: { error: (...a: unknown[]) => toastError(...a) } }));
 
 // Mock minimo de framer-motion: repassa onClick (os cards de instituicao usam
