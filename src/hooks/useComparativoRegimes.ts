@@ -3,6 +3,10 @@
 
 import { useState, useMemo } from 'react';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
+import {
+  reducaoEfetivaRegimesEspeciais,
+  type RegimeEspecialEmpresaParaCalculo,
+} from '@/lib/reforma-tributaria/regras';
 
 export interface ParametrosSimulacao {
   faturamentoAnual: number;
@@ -68,7 +72,12 @@ const SIMPLES_ANEXO_III = [
   { faixa: 6, ate: 4800000, aliquota: 33.0, deducao: 648000 },
 ];
 
-export function useComparativoRegimes() {
+export function useComparativoRegimes(regimesEspeciais: RegimeEspecialEmpresaParaCalculo[] = []) {
+  const reducaoRegimes = useMemo(
+    () => reducaoEfetivaRegimesEspeciais(regimesEspeciais),
+    [regimesEspeciais]
+  );
+
   const [parametros, setParametros] = useState<ParametrosSimulacao>({
     faturamentoAnual: 1200000,
     folhaPagamento: 240000,
@@ -103,9 +112,11 @@ export function useComparativoRegimes() {
     const creditosPisCofins = (params.comprasCredito + params.servicosCredito) * 0.0925;
     const pisCofinsLiquido = Math.max(0, pisAntigo + cofinsAntigo - creditosPisCofins);
 
-    // CBS/IBS (novos tributos)
-    const cbsBruto = params.faturamentoAnual * (aliquotas.cbs / 100);
-    const ibsBruto = params.faturamentoAnual * (aliquotas.ibs / 100);
+    // CBS/IBS (novos tributos) — regimes especiais da empresa reduzem a base própria
+    const fatorCBS = Math.max(0, 1 - reducaoRegimes.cbs / 100);
+    const fatorIBS = Math.max(0, 1 - reducaoRegimes.ibs / 100);
+    const cbsBruto = params.faturamentoAnual * (aliquotas.cbs / 100) * fatorCBS;
+    const ibsBruto = params.faturamentoAnual * (aliquotas.ibs / 100) * fatorIBS;
     const creditosCBS = (params.comprasCredito + params.servicosCredito) * (aliquotas.cbs / 100);
     const creditosIBS = (params.comprasCredito + params.servicosCredito) * (aliquotas.ibs / 100);
     const cbs = Math.max(0, cbsBruto - creditosCBS);
@@ -149,6 +160,11 @@ export function useComparativoRegimes() {
         'Não-cumulatividade plena de CBS/IBS',
         'Créditos integrais sobre aquisições',
         'IRPJ/CSLL sobre lucro efetivo',
+        ...(reducaoRegimes.cbs > 0 || reducaoRegimes.ibs > 0
+          ? [
+              `Regimes especiais: redução efetiva CBS ${reducaoRegimes.cbs.toFixed(2)}% • IBS ${reducaoRegimes.ibs.toFixed(2)}%`,
+            ]
+          : []),
       ],
     };
   };
@@ -180,8 +196,8 @@ export function useComparativoRegimes() {
     const cofins = params.faturamentoAnual * 0.03 * (aliquotas.cofinsResidual / 100);
 
     // CBS/IBS - SEM direito a crédito no presumido
-    const cbs = params.faturamentoAnual * (aliquotas.cbs / 100);
-    const ibs = params.faturamentoAnual * (aliquotas.ibs / 100);
+    const cbs = params.faturamentoAnual * (aliquotas.cbs / 100) * (1 - reducaoRegimes.cbs / 100);
+    const ibs = params.faturamentoAnual * (aliquotas.ibs / 100) * (1 - reducaoRegimes.ibs / 100);
 
     // ICMS/ISS
     const icms = faturamentoMercadorias * 0.18 * (aliquotas.icmsResidual / 100);
@@ -213,6 +229,11 @@ export function useComparativoRegimes() {
         'Sem direito a créditos de CBS/IBS',
         'PIS/COFINS cumulativo',
         'Base de IR presumida (pode ser vantajoso se lucro real > presumido)',
+        ...(reducaoRegimes.cbs > 0 || reducaoRegimes.ibs > 0
+          ? [
+              `Regimes especiais: redução efetiva CBS ${reducaoRegimes.cbs.toFixed(2)}% • IBS ${reducaoRegimes.ibs.toFixed(2)}%`,
+            ]
+          : []),
       ],
     };
   };
@@ -295,12 +316,13 @@ export function useComparativoRegimes() {
       melhorOpcao,
       economiaMelhorOpcao,
     };
-  }, [parametros]);
+  }, [parametros, reducaoRegimes]);
 
   return {
     parametros,
     setParametros,
     resultado,
+    reducaoRegimes,
     calcularLucroReal,
     calcularLucroPresumido,
     calcularSimplesNacional,
