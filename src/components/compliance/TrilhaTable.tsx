@@ -169,8 +169,8 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
       }
       const linhas = construirLinhas(rows);
       const nome = `${filename}${periodoSuffix}`;
-      if (formato === 'csv') exportToCSV(linhas, colunasExport, nome);
-      else exportToPDF(linhas, colunasExport, tituloPDF);
+      if (formato === 'csv') void exportToCSV(linhas, colunasExport, nome);
+      else void exportToPDF(linhas, colunasExport, tituloPDF);
       if (truncado) {
         toast.warning(
           `Exportação limitada a ${cap.toLocaleString('pt-BR')} registros. Refine o período para incluir todos.`

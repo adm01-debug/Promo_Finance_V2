@@ -159,6 +159,7 @@ export default function AuditoriaIA() {
               ]}
               filename="auditoria-ia"
               title="Auditoria IA"
+              recurso="auditoria_ia"
             />
           )}
         </div>
