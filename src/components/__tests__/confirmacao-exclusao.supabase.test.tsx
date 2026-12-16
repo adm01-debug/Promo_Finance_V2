@@ -212,7 +212,9 @@ describe('confirmação antes de excluir via Supabase (E-117)', () => {
   it('AdminTelemetria: não oferece mais apagar telemetria antiga', async () => {
     const { default: AdminTelemetriaPage } = await import('@/pages/AdminTelemetria');
     render(<AdminTelemetriaPage />, { wrapper });
-    expect(await screen.findByRole('heading', { name: 'Telemetria de Queries' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Telemetria de Queries' })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Limpar \+7d/ })).not.toBeInTheDocument();
     expect(deletes).toEqual([]);
   });
