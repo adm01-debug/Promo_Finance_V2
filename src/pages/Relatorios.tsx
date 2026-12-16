@@ -45,15 +45,11 @@ import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
 import { RelatoriosModelos, type ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
-import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { useNavigate } from 'react-router-dom';
+import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
-
-// Só os modelos cuja exportação existe de fato nesta página. Os demais dizem isso
-// na interface em vez de fingir que geraram um arquivo.
-const MODELOS_EXPORTAVEIS = ['2'];
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
 const RELATORIOS_TABS = [
@@ -68,7 +64,6 @@ const RELATORIOS_TABS = [
 
 export default function Relatorios() {
   const [tab, setTab] = useUrlTab('visao-geral', RELATORIOS_TABS);
-  const navigate = useNavigate();
   const [periodoInicio, setPeriodoInicio] = useState(() => {
     const d = new Date();
     d.setMonth(d.getMonth() - 6);
@@ -79,6 +74,19 @@ export default function Relatorios() {
   const [contaSelecionada, setContaSelecionada] = useState('all');
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
+
+  // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
+  const abrirModelo = (modelo: ModeloRelatorio) => {
+    if (!modelo.rota) {
+      toast({
+        title: 'Relatório ainda não disponível',
+        description: `${modelo.nome} não tem tela de geração neste módulo.`,
+      });
+      return;
+    }
+    navigate(modelo.rota);
+  };
 
   const { data: empresas } = useEmpresas();
   const { data: contasBancarias } = useContasBancarias();
@@ -183,24 +191,6 @@ export default function Relatorios() {
   const handleRefresh = () => {
     refetchKpis();
     toast({ title: 'Atualizando dados', description: 'Os relatórios estão sendo recarregados.' });
-  };
-
-  const handleVisualizarModelo = (modelo: ModeloRelatorio) => {
-    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota.
-    if (modelo.id === '7') {
-      setTab('comparativo');
-      return;
-    }
-    if (!modelo.rota) return;
-    const [caminho, query] = modelo.rota.split('?');
-    const aba = new URLSearchParams(query).get('tab');
-    if (aba) setTab(aba as (typeof RELATORIOS_TABS)[number]);
-    navigate(caminho);
-  };
-
-  const handleGerarModelo = (modelo: { id: string }) => {
-    if (!MODELOS_EXPORTAVEIS.includes(modelo.id)) return;
-    void handleExport('pdf');
   };
 
   const totalReceitas = kpis?.totalReceitas || 0;
@@ -382,12 +372,7 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos
-              modelos={relatoriosDisponiveis}
-              onVisualizar={handleVisualizarModelo}
-              onGerar={handleGerarModelo}
-              exportaveis={MODELOS_EXPORTAVEIS}
-            />
+            <RelatoriosModelos modelos={relatoriosDisponiveis} onVisualizar={abrirModelo} />
           </TabsContent>
 
           <TabsContent value="agendados">
