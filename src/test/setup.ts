@@ -1,10 +1,17 @@
 import '@testing-library/jest-dom';
 import { afterEach, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { act, cleanup } from '@testing-library/react';
 
-// Cleanup after each test
-afterEach(() => {
-  cleanup();
+// Cleanup after each test.
+// `act` drena os timers/microtasks que o desmonte agenda (ex.: @tanstack/react-virtual
+// reagenda a medição após o unmount). Sem isso o callback roda depois do jsdom ser
+// destruído e o vitest aborta com `ReferenceError: window is not defined`, mesmo com
+// todos os testes passando.
+afterEach(async () => {
+  await act(async () => {
+    cleanup();
+    await Promise.resolve();
+  });
 });
 
 // Mock window.matchMedia
