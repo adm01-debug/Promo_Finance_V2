@@ -188,13 +188,10 @@ Deno.serve(
           context: { cnpj },
         });
         await logger.flush();
-        return new Response(
-          JSON.stringify({ data: null, cached: false, sem_cache: true }),
-          {
-            status: 200,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return new Response(JSON.stringify({ data: null, cached: false, sem_cache: true }), {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
       }
 
       logger.info('cache_miss', { context: { cnpj } });

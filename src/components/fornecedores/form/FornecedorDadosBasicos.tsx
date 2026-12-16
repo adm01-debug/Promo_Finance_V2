@@ -46,9 +46,7 @@ function SeloCnpj({ cnpj, consulta, onResultado }: SeloCnpjProps) {
         {situacao && (
           <SituacaoCadastralBadge situacao={situacao} consultadoEm={consultadoEm} origem={origem} />
         )}
-        {consulta && (
-          <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />
-        )}
+        {consulta && <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />}
       </div>
       {estilo.grupo === 'encerrada' && (
         <p className="text-sm text-destructive">
@@ -143,7 +141,11 @@ export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
                 </div>
               </FormControl>
               <FormMessage />
-              <SeloCnpj cnpj={String(field.value ?? '')} consulta={consulta} onResultado={aplicarConsulta} />
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
             </FormItem>
           )}
         />

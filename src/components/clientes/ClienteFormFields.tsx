@@ -21,7 +21,14 @@ interface Props {
 }
 
 /** Campos do cadastro que a consulta de CNPJ pode preencher. */
-const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado', 'ramo_atividade'];
+const CAMPOS_DO_CNPJ = [
+  'razao_social',
+  'nome_fantasia',
+  'endereco',
+  'cidade',
+  'estado',
+  'ramo_atividade',
+];
 
 interface SeloCnpjProps {
   cnpj: string;
@@ -48,9 +55,7 @@ function SeloCnpj({ cnpj, consulta, onResultado }: SeloCnpjProps) {
         {situacao && (
           <SituacaoCadastralBadge situacao={situacao} consultadoEm={consultadoEm} origem={origem} />
         )}
-        {consulta && (
-          <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />
-        )}
+        {consulta && <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />}
       </div>
       {estilo.grupo === 'encerrada' && (
         <p className="text-sm text-destructive">
@@ -146,7 +151,11 @@ export function ClienteFormFields({ form }: Props) {
                 </div>
               </FormControl>
               <FormMessage />
-              <SeloCnpj cnpj={String(field.value ?? '')} consulta={consulta} onResultado={aplicarConsulta} />
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
             </FormItem>
           )}
         />
