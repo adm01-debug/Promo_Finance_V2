@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
+  "commit": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
   "branch": "main",
-  "data_commit": "2026-12-16T11:57:39Z",
+  "data_commit": "2026-12-16T12:21:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4784f6e",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): evita tempestade de runs no auto-update de branches (#1211)"
+   },
    {
     "sha": "2c4d1ec",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "f50defd",
     "data": "2026-12-15",
     "assunto": "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)"
-   },
-   {
-    "sha": "e822a36",
-    "data": "2026-12-15",
-    "assunto": "fix(ux): acoes que mostravam sucesso sem executar passam a persistir (#1093)"
    }
   ],
-  "arquivos_mudados_7d": 626,
+  "arquivos_mudados_7d": 627,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 211
+    "mudancas": 210
    },
    {
     "pasta": "src/components/contabilidade",
@@ -246,10 +246,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
     "mudancas": 8
    },
@@ -286,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 346
+    "commits": 347
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 33
+    "commits": 32
    },
    {
     "autor": "Copilot App",

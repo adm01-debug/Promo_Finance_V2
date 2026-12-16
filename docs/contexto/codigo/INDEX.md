@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752` (2026-12-16T11:57:39Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4784f6ec2d492563408d4ff6456fefe2273dfa52` (2026-12-16T12:21:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -511,9 +511,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/config.toml (8)
-- supabase/functions/_shared/contract-coverage_test.ts (8)
 - supabase/functions/asaas-webhook/index.test.ts (8)
 - supabase/functions/n8n-callback/index.ts (8)
+- .env.example (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `4784f6e` fix(ci): evita tempestade de runs no auto-update de branches (#1211)
 - 2026-12-16 `2c4d1ec` docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)
 - 2026-12-16 `d9aad10` fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)
 - 2026-12-16 `746e0b0` fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `5bd0268` fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)
 - 2026-12-16 `ed6aa78` fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)
 - 2026-12-16 `55645cb` feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)
-- 2026-12-16 `eb4d770` fix(auditoria): trilha deixa de ser exportavel (FIN-07) (#1224)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
+  "sha": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 12:19 UTC",
+  "generated_at": "2026-12-16 12:22 UTC",
   "files_total": 5239,
   "code_files": 4719,
   "code_lines": 672334
@@ -316568,10 +316568,19 @@
   }
  },
  "git": {
-  "sha": "2c4d1ec0bac9e185b49f5b52dc6c7718a5e66752",
+  "sha": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4784f6e",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): evita tempestade de runs no auto-update de branches (#1211)",
+    "files": [
+     ".github/workflows/auto-update-pr-branch.yml"
+    ]
+   },
    {
     "sha": "2c4d1ec",
     "date": "2026-12-16",
@@ -316924,17 +316933,6 @@
      ".impeccable/hook.cache.json",
      "src/lib/zappWeb.ts"
     ]
-   },
-   {
-    "sha": "0ea76b4",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)",
-    "files": [
-     "docs/ci/README.md",
-     "docs/ci/kpi.json",
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316961,6 +316959,10 @@
    [
     ".impeccable/hook.cache.json",
     2
+   ],
+   [
+    ".github/workflows/auto-update-pr-branch.yml",
+    1
    ],
    [
     "docs/FUNCIONALIDADES_SEM_UI.md",
@@ -317012,10 +317014,6 @@
    ],
    [
     "src/pages/Relatorios.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
     1
    ]
   ]
