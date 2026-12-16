@@ -1,4 +1,3 @@
-import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
@@ -9,15 +8,21 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { exigirInternaOuUsuarioComPapel } from '../_shared/auth-guard.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
 const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('relatorio-diario-anomalias');
 
+// SEG-25: `destinatarios` saiu do contrato. O corpo vinha de qualquer portador
+// do JWT anon (publico no bundle) e substituia os destinatarios do Resend, o que
+// permitia mandar o relatorio — com dados financeiros de todos os tenants — para
+// um e-mail escolhido pelo chamador. O relatorio vai sempre para os admins.
 const _RelAnomSchema = z
   .object({
-    destinatarios: z.array(z.string().email()).optional(),
     horas: z.number().positive().max(720).optional(),
   })
   .partial();
@@ -44,8 +49,13 @@ function fmt(n: number) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(n);
 }
 
-serve(
-  withEdgeObservability('relatorio-diario-anomalias', async (req) => {
+export interface DepsRelatorio extends DepsServico {
+  /** Autenticação da chamada; injetada para o teste exercitar os caminhos. */
+  autorizar: typeof exigirInternaOuUsuarioComPapel;
+}
+
+export function createHandler(deps: DepsRelatorio = depsPadrao()) {
+  return async (req: Request): Promise<Response> => {
     const _t0 = Date.now();
     try {
       const corsHeaders = corsHeadersPara(req);
@@ -54,16 +64,24 @@ serve(
       }
 
       try {
-        const url = Deno.env.get('SUPABASE_URL')!;
-        const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-        const resendKey = Deno.env.get('RESEND_API_KEY');
-        const supabase = createClient(url, key);
+        // SEG-25: a função lia tudo com service_role (ignora RLS) e não exigia
+        // prova de origem além do JWT do gateway — que a anon key pública
+        // satisfaz. Agora só automação interna (service_role/x-cron-secret) ou
+        // admin autenticado dispara.
+        const guard = await deps.autorizar(
+          req,
+          ['admin'],
+          'Apenas administradores podem disparar o relatório de anomalias.'
+        );
+        if (!guard.ok) return guard.resposta;
+
+        const resendKey = deps.env('RESEND_API_KEY');
+        const supabase = guard.dados.supabase;
 
         const _raw = await req.json().catch(() => ({}));
         const _v = await validateContract(_RelAnomSchema, _raw, req);
         if (!_v.success) return _v.response;
         const body = _v.data;
-        const destinatariosOverride: string[] | undefined = body?.destinatarios;
         const horasJanela: number = Number(body?.horas ?? 24);
 
         const desde = new Date(Date.now() - horasJanela * 3600 * 1000).toISOString();
@@ -217,8 +235,8 @@ serve(
   <p style="margin-top:24px;font-size:11px;color:#94a3b8">Relatório automático · Não responda este e-mail</p>
 </div></body></html>`;
 
-        // Resolve destinatários: override > admins
-        let destinatarios: string[] = destinatariosOverride ?? [];
+        // Resolve destinatários: admins (o corpo não escolhe mais o destino)
+        let destinatarios: string[] = [];
         if (destinatarios.length === 0) {
           const { data: admins } = await supabase
             .from('user_roles')
@@ -299,5 +317,23 @@ serve(
       log.info('request', { duration_ms: Date.now() - _t0 });
       await log.flush();
     }
-  })
-);
+  };
+}
+
+function depsPadrao(): DepsRelatorio {
+  return {
+    supabase: () =>
+      createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+      ) as unknown as SupabaseClient,
+    env: depsServicoPadrao.env,
+    autorizar: exigirInternaOuUsuarioComPapel,
+  };
+}
+
+export const handler = createHandler();
+
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability('relatorio-diario-anomalias', handler));
+}
