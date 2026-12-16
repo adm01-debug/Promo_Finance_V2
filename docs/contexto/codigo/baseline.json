@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb4d7703fe293916aaa7bb3746a13fbc1568cef1",
+  "commit": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
   "branch": "main",
-  "data_commit": "2026-12-16T03:10:15Z",
+  "data_commit": "2026-12-16T03:35:05Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "55645cb",
+    "data": "2026-12-16",
+    "assunto": "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)"
+   },
    {
     "sha": "eb4d770",
     "data": "2026-12-16",
@@ -126,30 +131,25 @@
     "sha": "8012b2a",
     "data": "2026-12-14",
     "assunto": "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)"
-   },
-   {
-    "sha": "a47bb7c",
-    "data": "2026-12-14",
-    "assunto": "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)"
    }
   ],
-  "arquivos_mudados_7d": 713,
+  "arquivos_mudados_7d": 729,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
     "mudancas": 261
    },
    {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 205
+   },
+   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 205
    },
    {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 204
-   },
-   {
     "pasta": "src/components/admin",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,23 +157,23 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 157
+    "mudancas": 156
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 141
    },
    {
     "pasta": "src/components/tributario",
     "mudancas": 140
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 140
-   },
-   {
     "pasta": "src/lib/__tests__",
-    "mudancas": 126
+    "mudancas": 127
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 122
+    "mudancas": 126
    },
    {
     "pasta": "src/components/contas-receber",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 57
+    "mudancas": 58
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 333
+    "commits": 334
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 46
+    "commits": 45
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5192,
-  "arquivos_codigo": 3363,
-  "linhas_codigo": 578059,
+  "arquivos_total": 5194,
+  "arquivos_codigo": 3365,
+  "linhas_codigo": 578448,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1249,
   "cron_jobs": 40,
-  "testes": 990,
+  "testes": 991,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1274,
-   "linhas": 207886
+   "linhas": 207908
   },
   "src/config": {
    "arquivos": 3,
@@ -735,8 +735,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 597,
-   "linhas": 83329
+   "arquivos": 599,
+   "linhas": 83691
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53851
+   "linhas": 53856
   },
   "src/routes": {
    "arquivos": 19,

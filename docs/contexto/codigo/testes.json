@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 990,
+ "total": 991,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 888
+  "unit": 889
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 676
+   "arquivos": 677
   },
   {
    "padrao": "outro",
@@ -5837,6 +5837,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+   "tipo": "unit",
+   "linhas": 159,
+   "testa": [
+    "src/lib/seguranca/exportacao-auditada.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
    "tipo": "unit",
    "linhas": 147,
@@ -9665,6 +9674,7 @@
   "src/lib/sefaz-rejection-monitor.ts": 1,
   "src/lib/sefaz-simulator.ts": 2,
   "src/lib/seguranca-dispositivos.ts": 1,
+  "src/lib/seguranca/exportacao-auditada.ts": 1,
   "src/lib/seguranca/tokens-conta.ts": 1,
   "src/lib/sharedFiltersExport.ts": 1,
   "src/lib/sped-generator.ts": 2,

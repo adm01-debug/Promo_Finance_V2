@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 355,
+ "total": 356,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 334,
+  "lib": 335,
   "python": 15
  },
  "arquivos": [
@@ -795,7 +795,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 378,
+   "usado_por": 379,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3036,7 +3036,7 @@
     "fornecedoresColumns"
    ],
    "export_default": null,
-   "linhas": 309,
+   "linhas": 336,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3619,7 +3619,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -5710,6 +5710,44 @@
    "usado_por_modulos": [
     "components/security",
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/seguranca/exportacao-auditada.ts",
+   "camada": "lib",
+   "exports": [
+    "ContextoExportacao",
+    "ExportacaoNaoAutorizada",
+    "FormatoExportacao",
+    "PAPEIS_QUE_EXPORTAM",
+    "exigirPermissaoExportacao",
+    "prepararExportacao",
+    "registrarExportacao"
+   ],
+   "export_default": null,
+   "linhas": 176,
+   "tabelas": [
+    "user_empresas",
+    "user_roles"
+   ],
+   "rpcs": [
+    "log_audit"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false

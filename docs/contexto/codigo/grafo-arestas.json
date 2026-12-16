@@ -9423,7 +9423,8 @@
   ],
   "src/lib/export-utils.ts": [
    "src/lib/formatters.ts",
-   "src/lib/open-external.ts"
+   "src/lib/open-external.ts",
+   "src/lib/seguranca/exportacao-auditada.ts"
   ],
   "src/lib/financeiro/conciliacao-extrato.ts": [
    "src/lib/transaction-matcher/similarity.ts"
@@ -9612,6 +9613,10 @@
   "src/lib/sefaz-simulator/xml.ts": [
    "src/lib/sefaz-simulator/types.ts",
    "src/lib/sefaz-simulator/utils.ts"
+  ],
+  "src/lib/seguranca/exportacao-auditada.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/lib/seguranca/tokens-conta-api.ts": [
    "src/integrations/supabase/client.ts",

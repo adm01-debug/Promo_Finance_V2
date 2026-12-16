@@ -266,12 +266,14 @@
     "ufs",
     "user_empresas",
     "user_preferences",
+    "user_roles",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
     "cancelar_nfe_estornar_xml_destacado",
+    "log_audit",
     "registrar_auditoria_config",
     "totais_contas_pagar",
     "totais_contas_receber"
@@ -294,11 +296,12 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 169
   },
   {
    "protegida": false,
@@ -514,9 +517,11 @@
     "profiles",
     "transacoes_bancarias",
     "user_active_filters",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -525,12 +530,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -788,10 +794,12 @@
     "frontend_performance_logs",
     "tax_audit_trail",
     "user_empresas",
+    "user_roles",
     "verificacoes_conformidade"
    ],
    "rpcs": [
     "get_catalogos_tributarios_health",
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -802,13 +810,14 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -1098,7 +1107,8 @@
     "saved_filters",
     "transacoes_bancarias",
     "user_anomalia_preferences",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "duplicate_saved_filter",
@@ -1120,6 +1130,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -1131,7 +1142,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -1201,7 +1212,9 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "movimentacoes",
-    "transacoes_bancarias"
+    "transacoes_bancarias",
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "log_audit"
@@ -1213,6 +1226,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -1220,7 +1234,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -1563,7 +1577,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 223
+   "arquivos_puxados": 224
   },
   {
    "protegida": true,
@@ -1838,9 +1852,13 @@
     "sso_login_attempts",
     "sso_providers",
     "sso_role_mappings",
-    "user_active_filters"
+    "user_active_filters",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "edges": [
     "sso-generate-metadata",
     "sso-test-login",
@@ -1849,11 +1867,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -1972,6 +1991,7 @@
     "transacoes_bancarias",
     "user_anomalia_preferences",
     "user_empresas",
+    "user_roles",
     "vw_auditoria_tributaria_recente",
     "vw_edge_health"
    ],
@@ -1994,6 +2014,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "group",
@@ -2005,7 +2026,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -2439,13 +2460,16 @@
     "frontend_performance_logs",
     "historico_analises_preditivas",
     "historico_cobrancas_boletos",
+    "user_empresas",
+    "user_roles",
     "vw_webhooks_recentes",
     "webhooks_log"
    ],
    "rpcs": [
     "definir_empresa_padrao",
     "export_asaas_audit_csv",
-    "get_asaas_payment_stats"
+    "get_asaas_payment_stats",
+    "log_audit"
    ],
    "edges": [
     "asaas-proxy",
@@ -2455,13 +2479,14 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -2537,7 +2562,9 @@
     "audit_logs",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "user_active_filters"
+    "user_active_filters",
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "log_audit"
@@ -2546,12 +2573,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -3548,10 +3576,12 @@
     "regras_roteamento_financeiro",
     "user_active_filters",
     "user_empresas",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -3568,7 +3598,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -5087,6 +5117,7 @@
     "user_demonstrativo_preferences",
     "user_empresas",
     "user_filter_presets",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
@@ -5108,6 +5139,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -5118,7 +5150,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 284
+   "arquivos_puxados": 285
   },
   {
    "protegida": false,
@@ -5499,6 +5531,7 @@
     "solicitacoes_aprovacao",
     "user_active_filters",
     "user_empresas",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
@@ -5517,6 +5550,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "combobox",
@@ -5524,7 +5558,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 169
   },
   {
    "protegida": true,
@@ -5805,6 +5839,7 @@
     "transacoes_bancarias",
     "user_active_filters",
     "user_empresas",
+    "user_roles",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel",
@@ -5837,7 +5872,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 209
+   "arquivos_puxados": 210
   },
   {
    "protegida": true,
@@ -6216,12 +6251,14 @@
     "ufs",
     "user_empresas",
     "user_preferences",
+    "user_roles",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
     "cancelar_nfe_estornar_xml_destacado",
+    "log_audit",
     "registrar_auditoria_config",
     "totais_contas_pagar",
     "totais_contas_receber"
@@ -6244,11 +6281,12 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 169
   },
   {
    "protegida": true,
@@ -7016,19 +7054,24 @@
     "contas_receber",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "transacoes_bancarias"
+    "transacoes_bancarias",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "edges": [
     "analise-fluxo-ia"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -7179,11 +7222,13 @@
     "regras_roteamento_financeiro",
     "user_active_filters",
     "user_empresas",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
     "cadastrar_chave_pix_fornecedor",
+    "log_audit",
     "registrar_auditoria_config",
     "validar_chave_pix_fornecedor"
    ],
@@ -7199,7 +7244,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -8327,12 +8372,14 @@
     "retencoes_fonte",
     "split_payment_transacoes",
     "ufs",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
+    "log_audit",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -8346,13 +8393,14 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "presentation",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -8489,12 +8537,14 @@
     "retencoes_fonte",
     "split_payment_transacoes",
     "ufs",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
+    "log_audit",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -8508,13 +8558,14 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "presentation",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -8631,10 +8682,12 @@
     "relatorios_agendados",
     "resumos_executivos_semanais",
     "user_empresas",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -8646,12 +8699,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "protegida": false,
@@ -8852,16 +8906,21 @@
    "tabelas": [
     "contas_receber",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -11981,20 +12040,23 @@
     "frontend_performance_logs",
     "notas_fiscais",
     "operacoes_tributaveis",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "definir_empresa_padrao",
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -12209,10 +12271,13 @@
     "protocolos_st_ufs",
     "regimes_simulados",
     "simulacoes",
-    "ufs"
+    "ufs",
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
-    "definir_empresa_padrao"
+    "definir_empresa_padrao",
+    "log_audit"
    ],
    "edges": [
     "bitrix24-sync",
@@ -12221,12 +12286,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "img",
     "status"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,

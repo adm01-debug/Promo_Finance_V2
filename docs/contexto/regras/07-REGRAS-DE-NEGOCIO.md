@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb4d7703fe` · branch `main` · 2026-12-16 03:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55645cb41d` · branch `main` · 2026-12-16 03:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1882,6 +1882,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AliquotaAntiga | ICMS \| ISS \| PIS \| COFINS | `src/lib/reforma-tributaria/types.ts` |
 | MOTIVOS_CONTINGENCIA | 'SEFAZ indisponível - manutenção programada', 'SEFAZ indisponível - problemas técnicos', 'Problemas de conectividade local', 'Timeout na comunicação com SEFAZ', 'Erro de certificado digital', 'Falha no webservice da SEFAZ', 'Contingência preventiva - evento especial', 'Outro motivo', | `src/lib/sefaz-contingency/constants.ts` |
 | ContingencyMode | normal \| SCAN \| DPEC \| FSDA \| SVCAN \| SVCRS \| offline | `src/lib/sefaz-contingency/types.ts` |
+| FormatoExportacao | csv \| pdf \| json | `src/lib/seguranca/exportacao-auditada.ts` |
+| PAPEIS_QUE_EXPORTAM | 'admin', 'financeiro' | `src/lib/seguranca/exportacao-auditada.ts` |
 | StatusToken | ativo \| expirado \| usado | `src/lib/seguranca/tokens-conta.ts` |
 | SituacaoVerificacaoEmail | verificado \| pendente \| expirado \| nao_solicitado | `src/lib/seguranca/tokens-conta.ts` |
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/lib/sso/consistency.ts` |
@@ -1968,9 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StatusBucket | all \| 2xx \| 4xx \| 5xx | `src/pages/admin/ScimAudit.types.ts` |
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/pages/admin/shared-filters-admin/types.ts` |
 | DivergenceDirection | in-sync \| remote-newer \| local-newer \| remote-only \| local-only \| none \| unknown | `src/pages/configuracoes/filtros-salvos/types.ts` |
-| UFS | 'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO', | `src/pages/tributario/consulta-rapida/ufs.ts` |
-| RISCOS | 'BAIXO', 'MEDIO', 'ALTO' | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts` |
-| … +57 linhas — lista completa em `context.json` | | |
+| … +59 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3991,6 +3991,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **gerarXMLAutorizado(dados: NFEData, chaveAcesso: string, protocolo: string)** — `src/lib/sefaz-simulator/xml.ts`
   ```
   const dataRecebimento = new Date().toISOString(); const docLen = dados.destinatario.cpfCnpj.replace(/\D/g, '').length; const tag = docLen === 11 ? 'CPF' : 'CNPJ'; return `<?xml version="1.0" encoding="UTF-8"?> <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"> <NFe xmlns="http://www.portalfiscal.inf.br/nfe"> <infNFe versao="4.00" Id="NFe${chaveAcesso}"> <ide> <cUF>${getCodigoUF(dados.emitente.uf)}</cUF> <cNF>${chaveAcesso.slice(35, 43)}</cNF> <natOp>${dados.naturezaOperacao}</nat …
+  ```
+- **podeExportar(dados: DadosSessao)** — `src/lib/seguranca/exportacao-auditada.ts`
+  ```
+  if (dados.admin) return true; return dados.papeis.some((p) => (PAPEIS_QUE_EXPORTAM as readonly string[]).includes(p));
   ```
 - **calcularExpiracao(emissao: Date, ttlMinutos: number)** — `src/lib/seguranca/tokens-conta.ts`
   ```
@@ -6104,7 +6108,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +1003 linhas — lista completa em `context.json` | |
+| … +1004 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6147,6 +6151,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `src/hooks/useBeneficiosFiscais.ts` |
 | `admin` | `src/hooks/useBloatSnapshots.ts` |
 | `granted` | `src/hooks/usePushNotifications.ts` |
+| `admin` | `src/lib/seguranca/exportacao-auditada.ts` |
 | `admin` | `src/lib/sso/consistency.ts` |
 | `false` | `src/pages/AdminEdgeHealth.tsx` |
 | `null` | `src/pages/AdminEdgeHealth.tsx` |
@@ -6187,7 +6192,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7465 testes em 769 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7472 testes em 770 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6491,7 +6496,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
-| … +469 linhas — lista completa em `context.json` | | |
+| … +470 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7115,4 +7120,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +846 linhas — lista completa em `context.json` | |
+| … +851 linhas — lista completa em `context.json` | |

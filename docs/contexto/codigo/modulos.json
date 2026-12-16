@@ -826,12 +826,15 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "historico_analises_preditivas",
+    "user_empresas",
+    "user_roles",
     "vw_webhooks_recentes",
     "webhooks_log"
    ],
    "rpcs": [
     "export_asaas_audit_csv",
-    "get_asaas_payment_stats"
+    "get_asaas_payment_stats",
+    "log_audit"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -849,6 +852,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -1967,10 +1971,13 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "tax_audit_trail",
+    "user_empresas",
+    "user_roles",
     "verificacoes_conformidade"
    ],
    "rpcs": [
-    "get_catalogos_tributarios_health"
+    "get_catalogos_tributarios_health",
+    "log_audit"
    ],
    "buckets": [
     "relatorios-tributarios"
@@ -1990,6 +1997,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "progressbar",
@@ -2491,7 +2499,7 @@
    "modulo": "components/contabilidade",
    "arquivos": 113,
    "testes": 19,
-   "linhas": 19097,
+   "linhas": 19101,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2601,6 +2609,7 @@
     "user_demonstrativo_preferences",
     "user_empresas",
     "user_filter_presets",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
@@ -2631,6 +2640,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -3513,12 +3523,14 @@
     "ufs",
     "user_empresas",
     "user_preferences",
+    "user_roles",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
     "cancelar_nfe_estornar_xml_destacado",
+    "log_audit",
     "registrar_auditoria_config",
     "totais_contas_pagar",
     "totais_contas_receber"
@@ -3547,6 +3559,7 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "button",
     "dialog",
     "progressbar"
@@ -4611,7 +4624,7 @@
    "modulo": "components/insights-ia",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 2088,
+   "linhas": 2089,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4647,7 +4660,9 @@
     "historico_conciliacao_ia",
     "movimentacoes",
     "regras_conciliacao",
-    "transacoes_bancarias"
+    "transacoes_bancarias",
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "log_audit"
@@ -4668,6 +4683,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "link",
@@ -6051,6 +6067,7 @@
     "user_onboarding_progress",
     "user_passkeys",
     "user_preferences",
+    "user_roles",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel",
@@ -6226,7 +6243,7 @@
    "modulo": "components/reforma-tributaria",
    "arquivos": 75,
    "testes": 17,
-   "linhas": 12705,
+   "linhas": 12709,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6309,12 +6326,14 @@
     "retencoes_fonte",
     "split_payment_transacoes",
     "ufs",
-    "user_empresas"
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
+    "log_audit",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -6340,6 +6359,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "presentation",
@@ -6443,10 +6463,12 @@
     "relatorios_agendados",
     "resumos_executivos_semanais",
     "user_empresas",
+    "user_roles",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "buckets": [],
@@ -6466,6 +6488,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "progressbar"
@@ -6753,9 +6776,13 @@
    "tabelas": [
     "contas_receber",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -6772,6 +6799,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "button"
    ],
    "diretos": {
@@ -7162,7 +7190,7 @@
    "modulo": "components/ui",
    "arquivos": 93,
    "testes": 13,
-   "linhas": 16614,
+   "linhas": 16627,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7199,9 +7227,13 @@
    "tabelas": [
     "frontend_error_logs",
     "frontend_performance_logs",
-    "user_active_filters"
+    "user_active_filters",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -7218,6 +7250,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -10451,7 +10484,7 @@
    "modulo": "lib",
    "arquivos": 93,
    "testes": 2,
-   "linhas": 12061,
+   "linhas": 12088,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10495,6 +10528,8 @@
     "sped_contabil_arquivos",
     "transacoes_bancarias",
     "user_action_audit",
+    "user_empresas",
+    "user_roles",
     "webhooks_log"
    ],
    "rpcs": [
@@ -10517,6 +10552,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
     "dialog",
     "progressbar"
@@ -10646,6 +10682,7 @@
     "lib/reforma-tributaria",
     "lib/sefaz-contingency",
     "lib/sefaz-simulator",
+    "lib/seguranca",
     "lib/sped-generator",
     "lib/transaction-matcher"
    ],
@@ -11541,9 +11578,9 @@
   },
   {
    "modulo": "lib/seguranca",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 280,
+   "arquivos": 3,
+   "testes": 2,
+   "linhas": 456,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11553,9 +11590,13 @@
    "edges": [],
    "tabelas": [
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -11571,22 +11612,32 @@
     "VITE_ZAPP_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
-    "rpcs": []
+    "tabelas": [
+     "user_empresas",
+     "user_roles"
+    ],
+    "rpcs": [
+     "log_audit"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/aprovacoes",
     "components/profile",
+    "lib",
     "pages"
    ],
    "depende_de_modulos": [
     "integrations/supabase",
     "lib"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "sonner"
+   ]
   },
   {
    "modulo": "lib/sped-generator",
@@ -11837,7 +11888,7 @@
    "modulo": "pages",
    "arquivos": 110,
    "testes": 1,
-   "linhas": 21263,
+   "linhas": 21267,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -12916,7 +12967,7 @@
    "modulo": "pages/admin",
    "arquivos": 25,
    "testes": 2,
-   "linhas": 4598,
+   "linhas": 4599,
    "itens_menu": [],
    "telas": [
     "/admin/api",
@@ -14362,6 +14413,7 @@
     "ufs",
     "user_digest_preferences",
     "user_empresas",
+    "user_roles",
     "v_sefaz_observability",
     "verificacoes_conformidade",
     "vw_dre_mensal",
@@ -14380,6 +14432,7 @@
     "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
+    "log_audit",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos",

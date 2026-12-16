@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb4d7703fe` · branch `main` · 2026-12-16 03:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55645cb41d` · branch `main` · 2026-12-16 03:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `vendas_recebidas` | Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber. | 7 colunas | migration |
 | `vendedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `verificacoes_conformidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| … +366 linhas — lista completa em `context.json` | | | |
+| … +368 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

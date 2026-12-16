@@ -51153,7 +51153,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "_shared",
     "api-keys-manage",
@@ -51864,7 +51864,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "_shared",
     "asaas-proxy",
@@ -54124,7 +54124,7 @@
   {
    "nome": "log_audit",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 8
   },
   {
    "nome": "log_sso_onboarding_event",

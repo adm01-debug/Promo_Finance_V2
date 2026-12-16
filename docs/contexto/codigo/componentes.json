@@ -5215,7 +5215,7 @@
     "ElisaoFiscalTab"
    ],
    "export_default": null,
-   "linhas": 429,
+   "linhas": 433,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [
@@ -8621,7 +8621,7 @@
     "AuditoriaDecisoesTab"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 122,
    "dominio": "components/insights-ia",
    "hooks_locais": [
     "useHistoricoConciliacaoIA"
@@ -9897,7 +9897,7 @@
     "ApuracaoMensal"
    ],
    "export_default": "ApuracaoMensal",
-   "linhas": 393,
+   "linhas": 397,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",
@@ -13166,7 +13166,7 @@
     "ExportMenu"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 87,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -14273,7 +14273,7 @@
     "AuditoriaIA"
    ],
    "export_default": "AuditoriaIA",
-   "linhas": 388,
+   "linhas": 389,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuditoriaIA"
@@ -15085,7 +15085,7 @@
     "Clientes"
    ],
    "export_default": "Clientes",
-   "linhas": 404,
+   "linhas": 405,
    "dominio": "pages",
    "hooks_locais": [
     "useClientes",
@@ -15608,7 +15608,7 @@
     "ContasPagar"
    ],
    "export_default": "ContasPagar",
-   "linhas": 309,
+   "linhas": 310,
    "dominio": "pages",
    "hooks_locais": [
     "useContasPagarLogic",
@@ -15655,7 +15655,7 @@
     "ContasReceber"
    ],
    "export_default": "ContasReceber",
-   "linhas": 320,
+   "linhas": 321,
    "dominio": "pages",
    "hooks_locais": [
     "useContasReceberLogic",
@@ -15957,7 +15957,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 367,
+   "linhas": 368,
    "dominio": "pages",
    "hooks_locais": [
     "useDebounce",

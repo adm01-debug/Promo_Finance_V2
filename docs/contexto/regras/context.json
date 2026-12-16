@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eb4d7703fe293916aaa7bb3746a13fbc1568cef1",
+  "sha": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 03:11 UTC",
-  "files_total": 5226,
-  "code_files": 4706,
-  "code_lines": 670138
+  "generated_at": "2026-12-16 03:38 UTC",
+  "files_total": 5228,
+  "code_files": 4708,
+  "code_lines": 670529
  },
  "version": "1.3.2",
- "facts_hash": "3006c748fb21b43a",
+ "facts_hash": "1d6e2ae6846859e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1734,
+   ".ts": 1736,
    ".tsx": 1483,
    ".sql": 1342,
    ".mjs": 84,
@@ -71255,11 +71255,15 @@
     "tables_transitive": [
      "contas_receber",
      "frontend_error_logs",
-     "frontend_performance_logs"
+     "frontend_performance_logs",
+     "user_empresas",
+     "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 26
+    "rpc_transitive": [
+     "log_audit"
+    ],
+    "deps_count": 27
    },
    {
     "path": "",
@@ -71320,6 +71324,7 @@
      "ufs",
      "user_empresas",
      "user_preferences",
+     "user_roles",
      "vendedores",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
@@ -71332,11 +71337,12 @@
      "send-push-notification"
     ],
     "rpc_transitive": [
+     "log_audit",
      "registrar_auditoria_config",
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "/admin/edge-health",
@@ -71496,6 +71502,8 @@
      "frontend_performance_logs",
      "historico_analises_preditivas",
      "historico_cobrancas_boletos",
+     "user_empresas",
+     "user_roles",
      "vw_webhooks_recentes",
      "webhooks_log"
     ],
@@ -71506,9 +71514,10 @@
     "rpc_transitive": [
      "definir_empresa_padrao",
      "export_asaas_audit_csv",
-     "get_asaas_payment_stats"
+     "get_asaas_payment_stats",
+     "log_audit"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "/audit-logs",
@@ -71518,11 +71527,15 @@
      "contas_pagar",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "user_active_filters"
+     "user_active_filters",
+     "user_empresas",
+     "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 59
+    "rpc_transitive": [
+     "log_audit"
+    ],
+    "deps_count": 60
    },
    {
     "path": "/auth",
@@ -71705,14 +71718,16 @@
      "frontend_performance_logs",
      "user_active_filters",
      "user_empresas",
+     "user_roles",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "/cobrancas",
@@ -71938,6 +71953,7 @@
      "user_demonstrativo_preferences",
      "user_empresas",
      "user_filter_presets",
+     "user_roles",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
@@ -71953,7 +71969,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 263
+    "deps_count": 264
    },
    {
     "path": "/contador/:token",
@@ -72028,6 +72044,7 @@
      "solicitacoes_aprovacao",
      "user_active_filters",
      "user_empresas",
+     "user_roles",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
@@ -72042,7 +72059,7 @@
      "registrar_auditoria_config",
      "registrar_pagamento_titulo"
     ],
-    "deps_count": 159
+    "deps_count": 160
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -72092,6 +72109,7 @@
      "transacoes_bancarias",
      "user_active_filters",
      "user_empresas",
+     "user_roles",
      "vendedores",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel",
@@ -72107,7 +72125,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 185
+    "deps_count": 186
    },
    {
     "path": "/contratos",
@@ -72303,13 +72321,17 @@
      "contas_receber",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "transacoes_bancarias"
+     "transacoes_bancarias",
+     "user_empresas",
+     "user_roles"
     ],
     "invokes_transitive": [
      "analise-fluxo-ia"
     ],
-    "rpc_transitive": [],
-    "deps_count": 52
+    "rpc_transitive": [
+     "log_audit"
+    ],
+    "deps_count": 53
    },
    {
     "path": "/fornecedores",
@@ -72332,16 +72354,18 @@
      "papeis_alcada_pagamento",
      "user_active_filters",
      "user_empresas",
+     "user_roles",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "cadastrar_chave_pix_fornecedor",
+     "log_audit",
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/integracoes",
@@ -72564,7 +72588,8 @@
      "regimes_especiais_empresa",
      "retencoes_fonte",
      "split_payment_transacoes",
-     "user_empresas"
+     "user_empresas",
+     "user_roles"
     ],
     "invokes_transitive": [
      "executar-fechamento-tributario"
@@ -72573,11 +72598,12 @@
      "definir_empresa_padrao",
      "gerar_darf_retencoes",
      "get_retencoes_pendentes_count",
+     "log_audit",
      "pagar_darf_retencoes",
      "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 164
+    "deps_count": 165
    },
    {
     "path": "/relatorios",
@@ -72598,6 +72624,7 @@
      "relatorios_agendados",
      "resumos_executivos_semanais",
      "user_empresas",
+     "user_roles",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
@@ -72607,9 +72634,10 @@
      "insights-relatorio"
     ],
     "rpc_transitive": [
+     "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "/reset-password",
@@ -81782,7 +81810,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209160,
+   "lines": 209182,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82462,8 +82490,8 @@
   },
   {
    "module": "src/lib",
-   "files": 597,
-   "lines": 83926,
+   "files": 599,
+   "lines": 84290,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82495,6 +82523,8 @@
     "transacoes_bancarias",
     "ufs",
     "user_action_audit",
+    "user_empresas",
+    "user_roles",
     "webhooks_log",
     "x"
    ],
@@ -82671,7 +82701,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54176,
+   "lines": 54181,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -86244,6 +86274,7 @@
      "src/hooks/AuthProvider.tsx",
      "src/hooks/useSavedFilters.ts",
      "src/hooks/useUserEmpresas.ts",
+     "src/lib/seguranca/exportacao-auditada.ts",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
      "supabase/functions/_shared/auth-guard.ts",
      "supabase/functions/_shared/empresa-usuario.ts",
@@ -86324,6 +86355,7 @@
     "select": [
      "src/hooks/AuthProvider.tsx",
      "src/hooks/useRegrasAlerta.ts",
+     "src/lib/seguranca/exportacao-auditada.ts",
      "src/pages/Usuarios.tsx",
      "supabase/functions/_shared/auth-guard.ts",
      "supabase/functions/asaas-proxy/index.ts",
@@ -88925,6 +88957,7 @@
     "src/hooks/useAuditLog.ts",
     "src/hooks/usePlanoContas.ts",
     "src/hooks/useSavedFilters.ts",
+    "src/lib/seguranca/exportacao-auditada.ts",
     "src/pages/AuditLogs.tsx",
     "src/pages/admin/shared-filters-admin/audit.ts",
     "supabase/functions/gerar-pacote-evidencias/index.ts"
@@ -92914,6 +92947,16 @@
     "file": "src/lib/sefaz-contingency/types.ts",
     "name": "ContingencyMode",
     "values": "normal | SCAN | DPEC | FSDA | SVCAN | SVCRS | offline"
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "name": "FormatoExportacao",
+    "values": "csv | pdf | json"
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "name": "PAPEIS_QUE_EXPORTAM",
+    "values": "'admin', 'financeiro'"
    },
    {
     "file": "src/lib/seguranca/tokens-conta.ts",
@@ -97631,6 +97674,10 @@
     "msg": "[reforma-tributaria] Sem linha de cronograma para o ano ${ano}"
    },
    {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "msg": "Não foi possível validar sua permissão de exportação."
+   },
+   {
     "file": "src/lib/tributario/simulacoes-historico.ts",
     "msg": "Parâmetros inválidos: faturamento anual não informado."
    },
@@ -99003,6 +99050,10 @@
    {
     "file": "src/hooks/usePushNotifications.ts",
     "value": "granted"
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "value": "admin"
    },
    {
     "file": "src/lib/sso/consistency.ts",
@@ -100707,6 +100758,10 @@
     "text": "passam APENAS por beforeSendSpan (beforeSendTransaction é ignorado"
    },
    {
+    "file": "src/lib/export-utils.ts",
+    "text": "byte ir para o disco. Devolve `false` quando o download não pode acontecer."
+   },
+   {
     "file": "src/lib/filterHydrationTelemetry.ts",
     "text": "* Filtra apenas eventos com status='error'. */"
    },
@@ -101261,6 +101316,22 @@
    {
     "file": "src/lib/sefaz-contingency/state.ts",
     "text": "verdade, e os testes de regra de 3 falhas continuam valendo sobre elas."
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "text": "* Papéis que autorizam download de dado de negócio."
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "text": "permissão bloqueava todo mundo que não fosse admin — inclusive o financeiro."
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "text": "Mesma regra de `papelEfetivo`: com empresa, vale o papel do vínculo; sem"
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "text": "quando não pode; resolve quando pode (inclusive sem sessão, caso em que a"
    },
    {
     "file": "src/lib/seguranca/tokens-conta.ts",
@@ -132181,6 +132252,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/seguranca/tokens-conta.ts",
     "field": "status",
     "value": "usado",
@@ -139843,6 +139920,12 @@
     "name": "gerarXMLAutorizado",
     "params": "dados: NFEData, chaveAcesso: string, protocolo: string",
     "body": "const dataRecebimento = new Date().toISOString(); const docLen = dados.destinatario.cpfCnpj.replace(/\\D/g, '').length; const tag = docLen === 11 ? 'CPF' : 'CNPJ'; return `<?xml version=\"1.0\" encoding=\"UTF-8\"?> <nfeProc xmlns=\"http://www.portalfiscal.inf.br/nfe\" versao=\"4.00\"> <NFe xmlns=\"http://www.portalfiscal.inf.br/nfe\"> <infNFe versao=\"4.00\" Id=\"NFe${chaveAcesso}\"> <ide> <cUF>${getCodigoUF(dados.emitente.uf)}</cUF> <cNF>${chaveAcesso.slice(35, 43)}</cNF> <natOp>${dados.naturezaOperacao}</nat …"
+   },
+   {
+    "file": "src/lib/seguranca/exportacao-auditada.ts",
+    "name": "podeExportar",
+    "params": "dados: DadosSessao",
+    "body": "if (dados.admin) return true; return dados.papeis.some((p) => (PAPEIS_QUE_EXPORTAM as readonly string[]).includes(p));"
    },
    {
     "file": "src/lib/seguranca/tokens-conta.ts",
@@ -163755,6 +163838,34 @@
    {
     "file": "src/lib/reforma-tributaria/__tests__/totalizar.test.ts",
     "name": "inclui o Imposto Seletivo no total geral e trata item sem tributo como zero"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "exportação auditada (FIN-06)"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "sessão sem papel de exportação não exporta e avisa o usuário"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "financeiro exporta e registra a saída por log_audit"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "admin global exporta mesmo com vínculo visualizador (E-032)"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "vínculo inativo não autoriza exportação"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "sem sessão a tela já protegida por rota segue exportando"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+    "name": "falha ao gravar a trilha não bloqueia um download já autorizado"
    },
    {
     "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
@@ -198116,6 +198227,7 @@
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
       "compara:src/components/tributario/onboarding/ConvitesContadorLista.tsx",
       "compara:src/hooks/AuthProvider.tsx",
+      "compara:src/lib/seguranca/exportacao-auditada.ts",
       "compara:src/pages/Usuarios.tsx",
       "compara:supabase/functions/asaas-proxy/index.ts",
       "compara:supabase/functions/executar-fechamento-tributario/index.ts",
@@ -236398,7 +236510,7 @@
   },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "lines": 430,
+   "lines": 434,
    "exports": [
     "function ElisaoFiscalTab"
    ],
@@ -241793,7 +241905,7 @@
   },
   "src/components/insights-ia/AuditoriaDecisoesTab.tsx": {
    "path": "src/components/insights-ia/AuditoriaDecisoesTab.tsx",
-   "lines": 122,
+   "lines": 123,
    "exports": [
     "function AuditoriaDecisoesTab"
    ]
@@ -244530,7 +244642,7 @@
   },
   "src/components/reforma-tributaria/ApuracaoMensal.tsx": {
    "path": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-   "lines": 394,
+   "lines": 398,
    "exports": [
     "function ApuracaoMensal"
    ],
@@ -248975,7 +249087,7 @@
   },
   "src/components/ui/export-menu.tsx": {
    "path": "src/components/ui/export-menu.tsx",
-   "lines": 75,
+   "lines": 88,
    "exports": [
     "function ExportMenu"
    ]
@@ -269098,7 +269210,7 @@
   },
   "src/lib/export-utils.ts": {
    "path": "src/lib/export-utils.ts",
-   "lines": 310,
+   "lines": 337,
    "exports": [
     "interface ExportColumn",
     "function escapeHtml",
@@ -269118,6 +269230,9 @@
      "name": "BOM",
      "value": "'\\uFEFF'"
     }
+   ],
+   "rule_comments": [
+    "byte ir para o disco. Devolve `false` quando o download não pode acontecer."
    ],
    "doc": "Utilitários para exportação de dados em PDF e Excel (CSV)"
   },
@@ -277172,6 +277287,82 @@
     "<vICMS>${(item.valorTotal * 0.18).toFixed(2)}</vICMS>"
    ]
   },
+  "src/lib/seguranca/exportacao-auditada.ts": {
+   "path": "src/lib/seguranca/exportacao-auditada.ts",
+   "lines": 177,
+   "exports": [
+    "const PAPEIS_QUE_EXPORTAM",
+    "type FormatoExportacao",
+    "interface ContextoExportacao",
+    "class ExportacaoNaoAutorizada",
+    "function exigirPermissaoExportacao",
+    "function registrarExportacao",
+    "function prepararExportacao"
+   ],
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "user_empresas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "user_empresas": [
+     "ativo",
+     "empresa_id",
+     "is_default",
+     "role",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "log_audit"
+   ],
+   "errors": [
+    "Não foi possível validar sua permissão de exportação."
+   ],
+   "enums": [
+    {
+     "name": "FormatoExportacao",
+     "values": "csv | pdf | json"
+    },
+    {
+     "name": "PAPEIS_QUE_EXPORTAM",
+     "values": "'admin', 'financeiro'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "* Papéis que autorizam download de dado de negócio.",
+    "permissão bloqueava todo mundo que não fosse admin — inclusive o financeiro.",
+    "Mesma regra de `papelEfetivo`: com empresa, vale o papel do vínculo; sem",
+    "quando não pode; resolve quando pode (inclusive sem sessão, caso em que a"
+   ],
+   "doc": "FIN-06 — trava única de saída de informação. Antes existia só `exportToCSV`/`exportToPDF`/`exportToJSON`: qualquer pessoa logada na empresa baixava a base inteira e não sobrava registro de quem exportou. Este módulo é a porta que as três funções passam a usar: 1. exige papel de exportação (admin glo …",
+   "calc_fns": [
+    {
+     "name": "podeExportar",
+     "params": "dados: DadosSessao",
+     "body": "if (dados.admin) return true; return dados.papeis.some((p) => (PAPEIS_QUE_EXPORTAM as readonly string[]).includes(p));"
+    }
+   ]
+  },
   "src/lib/seguranca/tokens-conta-api.ts": {
    "path": "src/lib/seguranca/tokens-conta-api.ts",
    "lines": 107,
@@ -277275,6 +277466,21 @@
      "params": "ultimaEmissao: string | null | undefined, agora: Date, cooldownSegundos = REENVIO_VERIFICACAO_COOLDOWN_S",
      "body": "if (!ultimaEmissao) return { pode: true, aguardarSegundos: 0 }; const decorrido = (agora.getTime() - new Date(ultimaEmissao).getTime()) / 1000; const falta = Math.ceil(cooldownSegundos - decorrido); return falta > 0 ? { pode: false, aguardarSegundos: falta } : { pode: true, aguardarSegundos: 0 };"
     }
+   ]
+  },
+  "src/lib/seguranca/__tests__/exportacao-auditada.test.ts": {
+   "path": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+   "lines": 160,
+   "is_test": true,
+   "doc": "FIN-06 — a saída de dados passa por papel e deixa trilha. O achado: exportToCSV/PDF/JSON baixavam a base sem checar papel e sem gravar nada. Estes testes fixam o contrato: sem papel de exportação nada é baixado; com papel, o evento vai para a trilha ANTES do download.",
+   "tests": [
+    "exportação auditada (FIN-06)",
+    "sessão sem papel de exportação não exporta e avisa o usuário",
+    "financeiro exporta e registra a saída por log_audit",
+    "admin global exporta mesmo com vínculo visualizador (E-032)",
+    "vínculo inativo não autoriza exportação",
+    "sem sessão a tela já protegida por rota segue exportando",
+    "falha ao gravar a trilha não bloqueia um download já autorizado"
    ]
   },
   "src/lib/seguranca/__tests__/tokens-conta.test.ts": {
@@ -286080,7 +286286,7 @@
   },
   "src/pages/Clientes.tsx": {
    "path": "src/pages/Clientes.tsx",
-   "lines": 405,
+   "lines": 406,
    "exports": [
     "function Clientes"
    ],
@@ -286406,7 +286612,7 @@
   },
   "src/pages/ContasPagar.tsx": {
    "path": "src/pages/ContasPagar.tsx",
-   "lines": 310,
+   "lines": 311,
    "exports": [
     "function ContasPagar"
    ],
@@ -286438,7 +286644,7 @@
   },
   "src/pages/ContasReceber.tsx": {
    "path": "src/pages/ContasReceber.tsx",
-   "lines": 321,
+   "lines": 322,
    "exports": [
     "function ContasReceber"
    ]
@@ -286801,7 +287007,7 @@
   },
   "src/pages/Fornecedores.tsx": {
    "path": "src/pages/Fornecedores.tsx",
-   "lines": 368,
+   "lines": 369,
    "exports": [
     "function Fornecedores"
    ],
@@ -288185,7 +288391,7 @@
   },
   "src/pages/admin/AuditoriaIA.tsx": {
    "path": "src/pages/admin/AuditoriaIA.tsx",
-   "lines": 389,
+   "lines": 390,
    "exports": [
     "function AuditoriaIA"
    ],
@@ -315831,10 +316037,43 @@
   }
  },
  "git": {
-  "sha": "eb4d7703fe293916aaa7bb3746a13fbc1568cef1",
+  "sha": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "55645cb",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)",
+    "files": [
+     "src/components/admin/AnomaliaHistoricoSection.tsx",
+     "src/components/asaas/tabs/FilaTab.tsx",
+     "src/components/compliance/EvidenciasTab.tsx",
+     "src/components/compliance/TrilhaTable.tsx",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+     "src/components/dashboard/dashboard-executivo-export.ts",
+     "src/components/insights-ia/AuditoriaDecisoesTab.tsx",
+     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+     "src/components/reforma-tributaria/OperacoesLista.tsx",
+     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
+     "src/components/simuladores/SimuladorAntecipacao.tsx",
+     "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+     "src/components/ui/export-menu.tsx",
+     "src/lib/__tests__/export-utils.seguranca.test.ts",
+     "src/lib/export-utils.ts",
+     "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
+     "src/lib/seguranca/exportacao-auditada.ts",
+     "src/pages/Clientes.tsx",
+     "src/pages/ContasPagar.tsx",
+     "src/pages/ContasReceber.tsx",
+     "src/pages/Fornecedores.tsx",
+     "src/pages/admin/AuditoriaIA.tsx",
+     "src/pages/admin/SSOJitEvents.tsx",
+     "src/pages/tributario/SimulacaoRegimes.tsx"
+    ]
+   },
    {
     "sha": "eb4d770",
     "date": "2026-12-16",
@@ -316261,21 +316500,16 @@
      "supabase/functions/whatsapp-ia-proativo/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index_test.ts"
     ]
-   },
-   {
-    "sha": "5a90a68",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): incorpora auditoria reconferida de 13 itens contra codigo e banco (#1035)",
-    "files": [
-     "docs/auditoria/AUDITORIA_RECONFERIDA_2026-12-13.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     4
+   ],
+   [
+    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+    3
    ],
    [
     "supabase/functions/whatsapp-ia-proativo/index.ts",
@@ -316298,15 +316532,31 @@
     3
    ],
    [
+    "src/components/compliance/EvidenciasTab.tsx",
+    2
+   ],
+   [
+    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+    2
+   ],
+   [
+    "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+    2
+   ],
+   [
+    "src/components/simuladores/SimuladorAntecipacao.tsx",
+    2
+   ],
+   [
+    "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
+    2
+   ],
+   [
     "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
     "src/pages/Cobrancas.tsx",
-    2
-   ],
-   [
-    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     2
    ],
    [
@@ -316326,31 +316576,11 @@
     2
    ],
    [
-    "src/pages/AuditLogs.tsx",
+    "src/components/admin/AnomaliaHistoricoSection.tsx",
     1
    ],
    [
-    "src/pages/AuditLogsFiltros.tsx",
-    1
-   ],
-   [
-    "supabase/functions/contabilizar-evento/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/contabilizar-evento/index.ts",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    1
-   ],
-   [
-    ".lovable/memory/architecture/retencao-de-dados.md",
+    "src/components/asaas/tabs/FilaTab.tsx",
     1
    ]
   ]
