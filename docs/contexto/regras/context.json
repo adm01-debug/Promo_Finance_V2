@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "993233a81833e999479ccea45b4c0a5a90cc7ece",
+  "sha": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 13:25 UTC",
-  "files_total": 5249,
-  "code_files": 4729,
-  "code_lines": 673062
+  "generated_at": "2026-12-16 16:37 UTC",
+  "files_total": 5250,
+  "code_files": 4730,
+  "code_lines": 673127
  },
  "version": "1.3.2",
- "facts_hash": "2f76f1b30bcf7ecd",
+ "facts_hash": "5165fe39d837adc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
   "languages": {
    ".ts": 1745,
    ".tsx": 1487,
-   ".sql": 1350,
+   ".sql": 1351,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -25133,7 +25133,8 @@
      }
     ],
     "constraints": [
-     "CONSTRAINT uq_org_membro UNIQUE (organizacao_id, usuario_id)"
+     "CONSTRAINT uq_org_membro UNIQUE (organizacao_id, usuario_id)",
+     "constraint organizacao_membros_organizacao_id_fkey FOREIGN KEY (organizacao_id) REFERENCES public.organizacoes(id) ON DELETE RESTRICT"
     ],
     "src": "supabase/migrations/20260822110000_reconciliar_organizacoes_convites.sql",
     "comment": "",
@@ -25205,7 +25206,9 @@
       "src": "supabase/migrations/20260822110000_reconciliar_organizacoes_convites.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint convites_organizacao_id_fkey FOREIGN KEY (organizacao_id) REFERENCES public.organizacoes(id) ON DELETE RESTRICT"
+    ],
     "src": "supabase/migrations/20260822110000_reconciliar_organizacoes_convites.sql",
     "comment": "",
     "origin": "migration"
@@ -37579,16 +37582,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "((usuario_id = (SELECT auth.uid())) OR is_org_membro(organizacao_id, (SELECT auth.uid())) OR is_org_responsavel(organizacao_id, (SELECT auth.uid())) OR has_role((SELECT auth.uid()), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "organizacoes_delete_responsavel",
-    "table": "organizacoes",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((responsavel_id = (SELECT auth.uid())) OR has_role((SELECT auth.uid()), 'admin'::app_role))",
     "check": "",
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
@@ -58376,6 +58369,7 @@
    "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
    "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
    "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql",
+   "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -70693,7 +70687,8 @@
    "column:boletos.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico financeiro.",
    "column:notas_fiscais.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico fiscal.",
    "column:clientes.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de relacionamento.",
-   "column:fornecedores.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de compras."
+   "column:fornecedores.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de compras.",
+   "column:organizacoes.ativo": "false = organização desativada. Apagar de fato é bloqueado (FIN-23): o vinculo com membros e convites e RESTRICT e nao ha policy de DELETE."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -80065,7 +80060,7 @@
     "file": "src/hooks/useOrganizacoes.ts"
    },
    {
-    "name": "useExcluirOrganizacao",
+    "name": "useDesativarOrganizacao",
     "file": "src/hooks/useOrganizacoes.ts"
    },
    {
@@ -82301,7 +82296,7 @@
   {
    "module": "src/hooks",
    "files": 477,
-   "lines": 69136,
+   "lines": 69147,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82898,7 +82893,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54158,
+   "lines": 54159,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -83570,8 +83565,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1253,
-   "lines": 101135,
+   "files": 1254,
+   "lines": 101188,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -85514,9 +85509,6 @@
      "src/hooks/useOrganizacoes.ts"
     ],
     "update": [
-     "src/hooks/useOrganizacoes.ts"
-    ],
-    "delete": [
      "src/hooks/useOrganizacoes.ts"
     ]
    },
@@ -115544,6 +115536,11 @@
     "rule": "CONSTRAINT uq_org_membro UNIQUE (organizacao_id, usuario_id)"
    },
    {
+    "table": "organizacao_membros",
+    "column": "(tabela)",
+    "rule": "constraint organizacao_membros_organizacao_id_fkey FOREIGN KEY (organizacao_id) REFERENCES public.organizacoes(id) ON DELETE RESTRICT"
+   },
+   {
     "table": "convites",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -115582,6 +115579,11 @@
     "table": "convites",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "convites",
+    "column": "(tabela)",
+    "rule": "constraint convites_organizacao_id_fkey FOREIGN KEY (organizacao_id) REFERENCES public.organizacoes(id) ON DELETE RESTRICT"
    },
    {
     "table": "catalogos_tributarios_health_history",
@@ -180989,16 +180991,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "organizacoes_delete_responsavel",
-    "table": "organizacoes",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((responsavel_id = (SELECT auth.uid())) OR has_role((SELECT auth.uid()), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "organizacoes_insert_proprio",
     "table": "organizacoes",
     "cmd": "INSERT",
@@ -203009,9 +203001,7 @@
     "UPDATE": [
      "authenticated: ((responsavel_id = (SELECT auth.uid())) OR has_role((SELECT auth.uid()), 'admin'::app_role))"
     ],
-    "DELETE": [
-     "authenticated: ((responsavel_id = (SELECT auth.uid())) OR has_role((SELECT auth.uid()), 'admin'::app_role))"
-    ]
+    "DELETE": []
    },
    "outbox": {
     "rls": "enabled",
@@ -260558,7 +260548,7 @@
   },
   "src/hooks/useOrganizacoes.ts": {
    "path": "src/hooks/useOrganizacoes.ts",
-   "lines": 350,
+   "lines": 361,
    "exports": [
     "interface Organizacao",
     "interface MembroOrganizacao",
@@ -260568,7 +260558,7 @@
     "function useConvitesOrganizacao",
     "function useCriarOrganizacao",
     "function useAtualizarOrganizacao",
-    "function useExcluirOrganizacao",
+    "function useDesativarOrganizacao",
     "function useCriarConvite",
     "function useRevogarConvite",
     "function useAtualizarMembro",
@@ -260606,7 +260596,7 @@
     },
     {
      "table": "organizacoes",
-     "op": "delete"
+     "op": "update"
     },
     {
      "table": "convites",
@@ -260622,6 +260612,10 @@
     }
    ],
    "table_cols": {
+    "organizacoes": [
+     "ativo",
+     "id"
+    ],
     "organizacao_membros": [
      "id",
      "organizacao_id"
@@ -260634,9 +260628,6 @@
     "convites": [
      "id",
      "organizacao_id"
-    ],
-    "organizacoes": [
-     "id"
     ]
    },
    "invokes": [
@@ -260661,7 +260652,7 @@
     "useConvitesOrganizacao",
     "useCriarOrganizacao",
     "useAtualizarOrganizacao",
-    "useExcluirOrganizacao",
+    "useDesativarOrganizacao",
     "useCriarConvite",
     "useRevogarConvite",
     "useAtualizarMembro",
@@ -290352,7 +290343,7 @@
   },
   "src/pages/organizacoes/Organizacoes.tsx": {
    "path": "src/pages/organizacoes/Organizacoes.tsx",
-   "lines": 388,
+   "lines": 389,
    "exports": [
     "function Organizacoes"
    ],
@@ -316663,6 +316654,10 @@
    "path": "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql",
    "lines": 27
   },
+  "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql": {
+   "path": "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql",
+   "lines": 53
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -316918,10 +316913,31 @@
   }
  },
  "git": {
-  "sha": "993233a81833e999479ccea45b4c0a5a90cc7ece",
+  "sha": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d036981",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(fin23): organizacao desativa em vez de apagar (#1237)",
+    "files": [
+     "src/hooks/useOrganizacoes.ts",
+     "src/lib/__tests__/queryClient.mutationCache.test.tsx",
+     "src/pages/organizacoes/Organizacoes.tsx",
+     "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql"
+    ]
+   },
+   {
+    "sha": "dbcc4bf",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "993233a",
     "date": "2026-12-16",
@@ -317270,39 +317286,13 @@
      "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.corrigir-ia.test.tsx",
      "src/pages/Cobrancas.tsx"
     ]
-   },
-   {
-    "sha": "4953867",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(nfe): importação de XML de compra deixa de abortar por chaves inexistentes (#1092)",
-    "files": [
-     "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
-     "src/hooks/__tests__/useImportacaoXMLNFe.payload.test.tsx",
-     "src/hooks/useImportacaoXMLNFe.ts"
-    ]
-   },
-   {
-    "sha": "d917968",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)",
-    "files": [
-     "src/components/analytics/InadimplenciaKpis.tsx",
-     "src/components/analytics/PredicaoTab.tsx",
-     "src/components/bi/FuturisticDashboard.tsx",
-     "src/components/contabilidade/LancamentosTab.tsx",
-     "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/contabilidade/elisao/ElisaoStatCards.tsx",
-     "src/components/contabilidade/elisao/__tests__/ElisaoStatCards.dados-reais.test.tsx",
-     "src/components/dashboard/MetasFinanceirasPanel.tsx",
-     "src/pages/ConciliacaoPendentes.tsx",
-     "src/pages/Configuracoes.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
+   ],
    [
     "supabase/functions/_shared/validation.ts",
     2
@@ -317316,16 +317306,24 @@
     2
    ],
    [
-    "src/components/dashboard/MetasFinanceirasPanel.tsx",
-    2
-   ],
-   [
     "src/components/compliance/EvidenciasTab.tsx",
     2
    ],
    [
-    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-    2
+    "src/hooks/useOrganizacoes.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/queryClient.mutationCache.test.tsx",
+    1
+   ],
+   [
+    "src/pages/organizacoes/Organizacoes.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useBulkActions.test.ts",
@@ -317369,18 +317367,6 @@
    ],
    [
     "src/components/shared/BotaoBuscarCnpj.tsx",
-    1
-   ],
-   [
-    "src/components/shared/SituacaoCadastralBadge.tsx",
-    1
-   ],
-   [
-    "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
-    1
-   ],
-   [
-    "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
     1
    ]
   ]

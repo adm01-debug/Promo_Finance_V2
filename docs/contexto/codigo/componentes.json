@@ -16255,7 +16255,7 @@
     "Organizacoes"
    ],
    "export_default": "Organizacoes",
-   "linhas": 387,
+   "linhas": 388,
    "dominio": "pages/organizacoes",
    "hooks_locais": [
     "useAtualizarMembro",
@@ -16264,7 +16264,7 @@
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
-    "useExcluirOrganizacao",
+    "useDesativarOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite"

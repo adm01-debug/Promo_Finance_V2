@@ -6248,12 +6248,12 @@
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
-    "useExcluirOrganizacao",
+    "useDesativarOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite"
    ],
-   "linhas": 349,
+   "linhas": 360,
    "dominio": "hooks",
    "tabelas": [
     "convites",

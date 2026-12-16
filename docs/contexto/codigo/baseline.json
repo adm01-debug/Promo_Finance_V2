@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "993233a81833e999479ccea45b4c0a5a90cc7ece",
+  "commit": "d0369813cc1eb35e592b4f59b0801ff3b5a63fdf",
   "branch": "main",
-  "data_commit": "2026-12-16T13:15:04Z",
+  "data_commit": "2026-12-16T16:37:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d036981",
+    "data": "2026-12-16",
+    "assunto": "feat(fin23): organizacao desativa em vez de apagar (#1237)"
+   },
+   {
+    "sha": "dbcc4bf",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)"
+   },
    {
     "sha": "993233a",
     "data": "2026-12-16",
@@ -121,19 +131,9 @@
     "sha": "c2c23a5",
     "data": "2026-12-15",
     "assunto": "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)"
-   },
-   {
-    "sha": "4700ebe",
-    "data": "2026-12-15",
-    "assunto": "fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)"
-   },
-   {
-    "sha": "ac060b0",
-    "data": "2026-12-15",
-    "assunto": "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)"
    }
   ],
-  "arquivos_mudados_7d": 646,
+  "arquivos_mudados_7d": 596,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 211
+    "mudancas": 210
    },
    {
     "pasta": "src/components/contabilidade",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "env.manifest.json",
@@ -230,11 +230,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 10
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
    },
    {
@@ -282,7 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 7
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Configuracoes.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 349
+    "commits": 351
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 30
+    "commits": 28
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5215,
+  "arquivos_total": 5216,
   "arquivos_codigo": 3378,
-  "linhas_codigo": 580110,
+  "linhas_codigo": 580122,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,7 +338,7 @@
   "hooks": 346,
   "edge_functions": 123,
   "tabelas": 342,
-  "migrations": 1253,
+  "migrations": 1254,
   "cron_jobs": 40,
   "testes": 1001,
   "workflows": 20,
@@ -724,7 +724,7 @@
   },
   "src/hooks": {
    "arquivos": 477,
-   "linhas": 68659
+   "linhas": 68670
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53833
+   "linhas": 53834
   },
   "src/routes": {
    "arquivos": 19,
