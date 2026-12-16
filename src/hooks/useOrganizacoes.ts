@@ -69,6 +69,7 @@ export function useOrganizacoes() {
       const { data, error } = await supabase
         .from('organizacoes')
         .select('*')
+        .eq('ativo', true)
         .order('created_at', { ascending: false });
       if (error) throw error;
       return (data ?? []) as Organizacao[];
@@ -199,13 +200,23 @@ export function useAtualizarOrganizacao() {
   });
 }
 
-export function useExcluirOrganizacao() {
+/**
+ * FIN-23 — não existe mais exclusão de organização.
+ *
+ * `organizacao_membros` e `convites` estão em ON DELETE RESTRICT e a policy de
+ * DELETE saiu de `organizacoes`: apagar levaria junto membros, convites e
+ * histórico sem trilha. Desativar preserva tudo e é reversível.
+ */
+export function useDesativarOrganizacao() {
   const queryClient = useQueryClient();
 
   return useMutation({
     meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (organizacaoId: string) => {
-      const { error } = await supabase.from('organizacoes').delete().eq('id', organizacaoId);
+      const { error } = await supabase
+        .from('organizacoes')
+        .update({ ativo: false })
+        .eq('id', organizacaoId);
       if (error) throw error;
     },
     onSuccess: () => {
