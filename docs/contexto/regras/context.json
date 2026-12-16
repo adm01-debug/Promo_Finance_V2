@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed6aa782e4499dd2e350b13fa674668a38413653",
+  "sha": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 05:33 UTC",
+  "generated_at": "2026-12-16 07:16 UTC",
   "files_total": 5231,
   "code_files": 4711,
-  "code_lines": 670806
+  "code_lines": 671074
  },
  "version": "1.3.2",
- "facts_hash": "3a02d12b3c8b5b17",
+ "facts_hash": "07b8b7ca77dfc194",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81507,7 +81507,7 @@
   {
    "module": "scripts",
    "files": 177,
-   "lines": 54862,
+   "lines": 55130,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -223924,7 +223924,7 @@
   },
   "scripts/ci/fila-merge.mjs": {
    "path": "scripts/ci/fila-merge.mjs",
-   "lines": 283,
+   "lines": 397,
    "exports": [
     "function checksObrigatorios",
     "function estadoDoCheck",
@@ -223949,6 +223949,10 @@
     {
      "name": "LIMITE_PRS",
      "value": "100"
+    },
+    {
+     "name": "ROLLUP_CONCORRENCIA",
+     "value": "6"
     }
    ],
    "rule_comments": [
@@ -223963,7 +223967,7 @@
   },
   "scripts/ci/fila-merge.unit.mjs": {
    "path": "scripts/ci/fila-merge.unit.mjs",
-   "lines": 457,
+   "lines": 611,
    "env": [
     "FAKE_GH_CENARIO",
     "FAKE_GH_LOG",
@@ -316188,10 +316192,20 @@
   }
  },
  "git": {
-  "sha": "ed6aa782e4499dd2e350b13fa674668a38413653",
+  "sha": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5bd0268",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)",
+    "files": [
+     "scripts/ci/fila-merge.mjs",
+     "scripts/ci/fila-merge.unit.mjs"
+    ]
+   },
    {
     "sha": "ed6aa78",
     "date": "2026-12-16",
@@ -316598,35 +316612,6 @@
      "supabase/functions/gerar-alertas-tributarios/index.ts",
      "supabase/migrations/20261219140200_elisao_tarefas_checklist.sql"
     ]
-   },
-   {
-    "sha": "75cddfa",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)",
-    "files": [
-     "docs/DEPLOYMENT.md",
-     "docs/FUNCIONALIDADES_SEM_UI.md",
-     "docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md",
-     "docs/PLANO_EXCELENCIA_10_10.md",
-     "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
-     "docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md",
-     "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-15.md",
-     "docs/auditoria/atualizacao-2026-12-14/RESUMO.md",
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/evidencia-grep-orfaos.txt",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/itens-213.csv",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/confirm.sh",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/ilhas-de-barrel.txt",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/knip-inalcancaveis-nao-teste.txt",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/knip.json",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/rotas-registradas-e-referencias.txt",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/orfaos.csv",
-     "docs/auditoria/orfaos-e-pendencias-2026-12-14/rotas-sem-menu.csv",
-     "docs/receitafederal/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -316707,7 +316692,7 @@
     2
    ],
    [
-    "src/hooks/useRealizadoMetas.ts",
+    "scripts/ci/fila-merge.mjs",
     1
    ]
   ]

@@ -276,7 +276,7 @@
   {
    "arquivo": "scripts/ci/fila-merge.mjs",
    "descricao": "Fila de atualização de branch serial para as PRs abertas contra `main`. Por que existe: com `strict=true` na branch protection (8 required status checks),",
-   "linhas": 282,
+   "linhas": 396,
    "env": [
     "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",

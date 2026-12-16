@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed6aa782e4499dd2e350b13fa674668a38413653",
+  "commit": "5bd0268d2ae3d16588be6ccd70d666a803af230c",
   "branch": "main",
-  "data_commit": "2026-12-16T05:23:29Z",
+  "data_commit": "2026-12-16T05:43:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5bd0268",
+    "data": "2026-12-16",
+    "assunto": "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)"
+   },
    {
     "sha": "ed6aa78",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "74fcd7e",
     "data": "2026-12-14",
     "assunto": "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)"
-   },
-   {
-    "sha": "695a6e6",
-    "data": "2026-12-14",
-    "assunto": "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)"
    }
   ],
-  "arquivos_mudados_7d": 714,
+  "arquivos_mudados_7d": 716,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -180,11 +180,11 @@
     "mudancas": 96
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 65
+    "pasta": "src/components/conciliacao",
+    "mudancas": 64
    },
    {
-    "pasta": "src/components/conciliacao",
+    "pasta": "src/components/layout",
     "mudancas": 64
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 335
+    "commits": 336
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 44
+    "commits": 43
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5197,
   "arquivos_codigo": 3368,
-  "linhas_codigo": 578722,
+  "linhas_codigo": 578990,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -572,7 +572,7 @@
   },
   "scripts/ci": {
    "arquivos": 30,
-   "linhas": 8306
+   "linhas": 8574
   },
   "scripts/data": {
    "arquivos": 3,
@@ -883,7 +883,7 @@
  ],
  "qualidade": {
   "any": 414,
-  "console_log": 251,
+  "console_log": 252,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

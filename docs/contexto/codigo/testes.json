@@ -391,7 +391,7 @@
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
    "tipo": "unit",
-   "linhas": 456,
+   "linhas": 610,
    "testa": [
     "scripts/ci/fila-merge.mjs"
    ],
