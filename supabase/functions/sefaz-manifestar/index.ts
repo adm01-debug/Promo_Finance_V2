@@ -234,8 +234,7 @@ export async function executeManifestacao(
   };
 }
 
-Deno.serve(
-  withEdgeObservability('sefaz-manifestar', async (req) => {
+const handleManifestar = async (req: Request) => {
     const corsHeaders = corsHeadersPara(req);
     const res = (status: number, body?: unknown) => json(status, body, corsHeaders);
 
@@ -316,5 +315,14 @@ Deno.serve(
       await manifLog.flush();
       return res(400, { error: message });
     }
-  })
-);
+};
+
+// Handler exportado para que os testes possam exercitar as guardas de tenant
+// (403 entre empresas) sem depender de certificado real nem de chamada SEFAZ.
+export const handler = withEdgeObservability('sefaz-manifestar', handleManifestar);
+
+// `import.meta.main` evita subir o servidor quando o módulo é importado por
+// testes — mesmo padrão do asaas-proxy.
+if (import.meta.main) {
+  Deno.serve(handler);
+}
