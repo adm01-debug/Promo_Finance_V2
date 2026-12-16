@@ -36,6 +36,19 @@ const STATUS_CONCLUIDO_TABELAS = {
 
 type TabelaComStatus = keyof typeof STATUS_CONCLUIDO_TABELAS;
 
+/**
+ * Tabelas de negócio: apagar de vez significa reescrever o histórico de
+ * dinheiro. Nelas a ação de massa é arquivar (soft delete), nunca `DELETE`.
+ */
+const TABELAS_DE_NEGOCIO: ReadonlySet<ValidTableName> = new Set<ValidTableName>([
+  'contas_pagar',
+  'contas_receber',
+  'boletos',
+  'notas_fiscais',
+  'clientes',
+  'fornecedores',
+]);
+
 /** `alertas` não usa `status` para conclusão: marca a coluna booleana `lido`. */
 const PATCH_CONCLUIDO_TABELAS: Partial<Record<ValidTableName, Record<string, unknown>>> = {
   ...Object.fromEntries(
@@ -266,15 +279,50 @@ export function useBulkActions<T extends { id: string }>({
     return [
       {
         id: 'delete',
-        label: 'Excluir',
+        label: TABELAS_DE_NEGOCIO.has(tableName) ? 'Arquivar' : 'Excluir',
         icon: Trash2,
         variant: 'destructive' as const,
         confirm: {
-          title: 'Confirmar exclusão',
-          description: `Deseja excluir ${selectionCount} item(s) selecionado(s)?`,
+          title: TABELAS_DE_NEGOCIO.has(tableName)
+            ? 'Confirmar arquivamento'
+            : 'Confirmar exclusão',
+          description: TABELAS_DE_NEGOCIO.has(tableName)
+            ? `Deseja arquivar ${selectionCount} item(s) selecionado(s)? Eles saem da lista, mas o histórico é preservado.`
+            : `Deseja excluir ${selectionCount} item(s) selecionado(s)? Esta ação não pode ser desfeita.`,
         },
         handler: async (selectedItems: T[]) => {
           const ids = selectedItems.map(getItemId);
+          if (TABELAS_DE_NEGOCIO.has(tableName)) {
+            // O filtro `is('deleted_at', null)` impede reagir sobre item já
+            // arquivado — sem ele o segundo clique reescreveria a data de
+            // arquivamento e a trilha perderia a data original.
+            const { error } = await supabase
+              .from(tableName)
+              .update({ deleted_at: new Date().toISOString() } as never)
+              .in('id', ids)
+              .is('deleted_at', null);
+            if (error) throw error;
+            // Arquivar some da lista: sem rastro na auditoria, o item
+            // reapareceria restaurável sem quem nem quando.
+            await Promise.all(
+              ids.map((id) =>
+                supabase
+                  .rpc('log_audit', {
+                    p_action: 'UPDATE',
+                    p_table_name: tableName,
+                    p_record_id: id,
+                    p_old_data: null,
+                    p_new_data: { deleted_at: new Date().toISOString() } as never,
+                    p_details: 'Arquivamento em massa (soft delete)',
+                  })
+                  .then(
+                    () => undefined,
+                    () => undefined
+                  )
+              )
+            );
+            return;
+          }
           const { error } = await supabase.from(tableName).delete().in('id', ids);
           if (error) throw error;
         },
