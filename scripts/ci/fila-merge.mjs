@@ -199,25 +199,35 @@ const LIMITE_PRS = 100;
 // Lê `statusCheckRollup` só das PRs que a fila realmente avalia (atrasadas). Antes o
 // campo vinha junto com a lista inteira e, com ~100 PRs abertas, o GraphQL devolvia
 // HTTP 504 — a fila parava e nenhuma branch era atualizada.
+// Concorrencia limitada: com 100 PRs atrasadas, uma chamada por vez estourava o tempo
+// do job. Cada falha vira warning e a PR fica sem rollup (reavaliada no proximo evento).
+const ROLLUP_CONCORRENCIA = 6;
+
 async function carregarRollup(repo, prs) {
   const alvos = prs.filter((pr) => pr && pr.mergeStateStatus === 'BEHIND');
-  for (const pr of alvos) {
-    try {
-      const rollup = await execComRetry(
-        'gh',
-        ['pr', 'view', String(pr.number), '--repo', repo, '--json', 'statusCheckRollup'],
-        { encoding: 'utf8' }
-      );
-      const lido = JSON.parse(rollup);
-      pr.statusCheckRollup = Array.isArray(lido?.statusCheckRollup) ? lido.statusCheckRollup : [];
-    } catch (err) {
-      // Sem rollup a PR não é bloqueada por check — a fila segue e o próximo evento reavalia.
-      console.log(
-        `::warning::Rollup da PR #${pr.number} indisponível (${err.message?.split('\n')[0]}); seguindo sem os checks.`
-      );
-      pr.statusCheckRollup = [];
+  let proximo = 0;
+  const trabalhador = async () => {
+    while (proximo < alvos.length) {
+      const pr = alvos[proximo++];
+      try {
+        const rollup = await execComRetry(
+          'gh',
+          ['pr', 'view', String(pr.number), '--repo', repo, '--json', 'statusCheckRollup'],
+          { encoding: 'utf8' }
+        );
+        const lido = JSON.parse(rollup);
+        pr.statusCheckRollup = Array.isArray(lido?.statusCheckRollup) ? lido.statusCheckRollup : [];
+      } catch (err) {
+        console.log(
+          `::warning::Rollup da PR #${pr.number} indisponivel (${String(err.message).split('\n')[0]}); seguindo sem os checks.`
+        );
+        pr.statusCheckRollup = [];
+      }
     }
-  }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(ROLLUP_CONCORRENCIA, alvos.length) }, trabalhador)
+  );
 }
 
 async function decisaoAtual(repo) {
