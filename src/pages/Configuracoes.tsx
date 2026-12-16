@@ -242,9 +242,8 @@ export default function Configuracoes() {
                 <div className="space-y-1">
                   <p className="text-sm font-bold">Quantum-Sentinel Insight</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    O motor de IA detectou uma oportunidade de economia tributária de{' '}
-                    <strong>12.4%</strong> ao centralizar compras de insumos via fornecedores em
-                    estados com regime especial de ICMS. Ative a automação para permitir que o
+                    Centralizar compras de insumos via fornecedores em estados com regime especial
+                    de ICMS pode reduzir a carga tributária. Ative a automação para permitir que o
                     sistema sugira ordens de compra otimizadas.
                   </p>
                 </div>

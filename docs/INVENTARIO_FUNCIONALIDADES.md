@@ -563,6 +563,9 @@
 | `BITRIX24_CLIENT_ID` | Client ID OAuth |
 | `BITRIX24_CLIENT_SECRET` | Client Secret |
 | `BITRIX24_REFRESH_TOKEN` | Refresh token |
+| `ZAPP_MENSAGENS_URL` | URL da porta única de mensagens do Zapp Web V2 (`/functions/v1/external-send-message`) — canal dos recados a colaborador (tributário/SPED). Opcional: sem ela o recado fica desligado e nada quebra |
+| `ZAPP_MENSAGENS_SECRET` | Segredo `x-cron-secret` da porta única do Zapp (`EXTERNAL_SEND_SECRET` do lado do Zapp) |
+| `ZAPP_MENSAGENS_TO` | Destino padrão do recado: telefone (55+DDD+número) ou JID de grupo `...@g.us` |
 | `LOVABLE_API_KEY` | Chave Lovable AI |
 
 ---
