@@ -3,13 +3,81 @@ import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
+import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
+import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
+import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
+import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
+import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf } from '@/lib/masks';
 
 interface FornecedorDadosBasicosProps {
   form: UseFormReturn<FieldValues>;
 }
 
+/** Campos do cadastro que a consulta de CNPJ pode preencher. */
+const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado'];
+
+interface SeloCnpjProps {
+  cnpj: string;
+  consulta: CnpjaLookupResult | null;
+  onResultado: (resultado: CnpjaLookupResult) => void;
+}
+
+/**
+ * Selo de situação cadastral + busca de CNPJ do cadastro.
+ * A situação aparece já na abertura do formulário (lida do cache) e passa a
+ * refletir a consulta manual assim que ela responde.
+ */
+function SeloCnpj({ cnpj, consulta, onResultado }: SeloCnpjProps) {
+  const conhecida = useSituacaoCadastral(cnpj);
+  const situacao = consulta?.data.situacaoCadastral ?? conhecida.data?.situacao ?? null;
+  const consultadoEm = consulta?.cachedAt ?? conhecida.data?.consultadoEm ?? null;
+  const origem = consulta ? (consulta.cached ? 'cache' : null) : 'cache';
+  const estilo = descreverSituacao(situacao);
+
+  return (
+    <div className="mt-2 space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} />
+        {situacao && (
+          <SituacaoCadastralBadge situacao={situacao} consultadoEm={consultadoEm} origem={origem} />
+        )}
+        {consulta && (
+          <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />
+        )}
+      </div>
+      {estilo.grupo === 'encerrada' && (
+        <p className="text-sm text-destructive">
+          Situação “{estilo.rotulo}” na Receita: não faturar nem emitir nota para este documento sem
+          confirmar antes a regularização.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
+  const [consulta, setConsulta] = useState<CnpjaLookupResult | null>(null);
+
+  const aplicarConsulta = (resultado: CnpjaLookupResult) => {
+    setConsulta(resultado);
+    const { preenchidos, mantidos } = preencherCamposVazios(
+      form,
+      mapearCnpjParaCadastro(resultado.data),
+      CAMPOS_DO_CNPJ
+    );
+    if (preenchidos.length > 0) {
+      toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`);
+    }
+    if (mantidos.length > 0) {
+      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.');
+    }
+  };
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -75,6 +143,7 @@ export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
                 </div>
               </FormControl>
               <FormMessage />
+              <SeloCnpj cnpj={String(field.value ?? '')} consulta={consulta} onResultado={aplicarConsulta} />
             </FormItem>
           )}
         />

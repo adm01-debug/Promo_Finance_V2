@@ -225,6 +225,13 @@ export const WhatsappWebhookV2Schema = WhatsappWebhookSchema.extend({
 export const CnpjaLookupSchema = z
   .object({
     cnpj: z.string().min(14),
+    /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */
+    force: z.boolean().optional(),
+    /**
+     * Só responde do cache: não chama o provedor nem consome rate limit.
+     * Usado para exibir a situação cadastral já conhecida ao abrir o cadastro.
+     */
+    somenteCache: z.boolean().optional(),
   })
   .strict();
 
