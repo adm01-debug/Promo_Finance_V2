@@ -245,7 +245,11 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     schema: async () => (await import('../../asaas-webhook/schema.ts')).RequestSchema,
     montar: async () => {
       const { createHandler } = await import('../../asaas-webhook/index.ts');
-      const banco = fakeSupabase({ rpc: rpcsWebhook() });
+      const banco = fakeSupabase({
+        // Pagamento sem título local precisa da empresa (COB-06).
+        tabelas: { empresas: [{ id: 'emp-1', ativo: true }] },
+        rpc: rpcsWebhook(),
+      });
       const env = fakeEnv({ ASAAS_WEBHOOK_TOKEN: SEGREDO });
       return {
         handler: createHandler({ supabase: () => banco.client, env: env.get }),
