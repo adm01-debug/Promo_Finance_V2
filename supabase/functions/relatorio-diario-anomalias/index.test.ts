@@ -15,13 +15,18 @@ function cenario(opts: Opts = {}) {
       profiles: [{ id: 'user-admin', email: 'admin@promo.test' }],
     },
   });
+  // So o Resend conta como envio; console-persist tambem chama fetch
+  // (edge_function_logs) de forma assincrona e nao e e-mail.
   const envios: Array<{ url: string; body: Record<string, unknown> }> = [];
   const originalFetch = globalThis.fetch;
   // `getAppBaseUrl` lê Deno.env direto, não o `env` injetado.
   const anteriorAppUrl = Deno.env.get('APP_BASE_URL');
   Deno.env.set('APP_BASE_URL', 'https://app.promo.test');
   globalThis.fetch = ((url: string, init?: RequestInit) => {
-    envios.push({ url: String(url), body: JSON.parse(String(init?.body ?? '{}')) });
+    const u = String(url);
+    if (u.includes('/emails')) {
+      envios.push({ url: u, body: JSON.parse(String(init?.body ?? '{}')) });
+    }
     return Promise.resolve(new Response(JSON.stringify({ id: 're-1' }), { status: 200 }));
   }) as typeof fetch;
 
