@@ -91,4 +91,11 @@ describe('DRETributariaPanel — sem aliquotas inventadas', () => {
     expect(screen.queryByText('(=) Lucro Líquido Tributário')).toBeNull();
     expect(screen.queryByText('(-) IRPJ')).toBeNull();
   });
+
+  it('falha na consulta de faturamento aparece como erro, não como "sem dados"', async () => {
+    mockInvoke.mockResolvedValue({ data: null, error: new Error('falha de leitura') });
+    render(<DRETributariaPanel empresaId="e1" />, { wrapper: wrapper() });
+    expect(await screen.findByText(/Não foi possível carregar a DRE tributária/i)).toBeTruthy();
+    expect(screen.queryByText('Sem dados para o período.')).toBeNull();
+  });
 });
