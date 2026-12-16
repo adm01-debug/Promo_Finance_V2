@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
+  "sha": "18341a5093150a4753f86989221e83a96b6fd4b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 00:57 UTC",
+  "generated_at": "2026-12-16 02:16 UTC",
   "files_total": 5226,
   "code_files": 4706,
   "code_lines": 670127
@@ -315871,10 +315871,19 @@
   }
  },
  "git": {
-  "sha": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
+  "sha": "18341a5093150a4753f86989221e83a96b6fd4b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "18341a5",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "529b800",
     "date": "2026-12-15",
@@ -316307,15 +316316,6 @@
      "src/lib/reforma-tributaria/calcular-tributos.ts",
      "src/lib/reforma-tributaria/types.ts"
     ]
-   },
-   {
-    "sha": "e463f58",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(test): prova de origem da eventos-inbox cobre chaves com nome (#1055)",
-    "files": [
-     "src/lib/__tests__/edge-functions.security.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316372,6 +316372,10 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
     "scripts/integrity/baseline/expected-policies.json",
     1
    ],
@@ -316393,10 +316397,6 @@
    ],
    [
     "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useHistoricoFinanceiro.ts",
     1
    ]
   ]

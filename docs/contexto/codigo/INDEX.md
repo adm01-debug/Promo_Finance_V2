@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `529b8002336f5717c7a6d4eca18a3f7f745a9f4d` (2026-12-15T20:47:49-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18341a5093150a4753f86989221e83a96b6fd4b5` (2026-12-15T23:14:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -506,7 +506,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (12)
 - package.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
-- .github/workflows/ci.yml (10)
+- .github/workflows/ci.yml (11)
 - src/integrations/supabase/types.ts (9)
 - supabase/config.toml (9)
 - supabase/functions/_shared/contract-coverage_test.ts (9)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `18341a5` fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)
 - 2026-12-15 `529b800` fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)
 - 2026-12-15 `ff95aa3` fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)
 - 2026-12-15 `c2c23a5` fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `2dc380a` chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)
 - 2026-12-15 `0ea76b4` chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)
 - 2026-12-14 `a360298` fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)
-- 2026-12-14 `98a53cb` feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

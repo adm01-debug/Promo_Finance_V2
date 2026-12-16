@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
+  "commit": "18341a5093150a4753f86989221e83a96b6fd4b5",
   "branch": "main",
-  "data_commit": "2026-12-15T20:47:49-03:00",
+  "data_commit": "2026-12-15T23:14:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "18341a5",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)"
+   },
    {
     "sha": "529b800",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "52e9f16",
     "data": "2026-12-14",
     "assunto": "fix: uma só recuperação da #990 (une #1042 e #1050, sem perder nenhum dos dois lados) (#1056)"
-   },
-   {
-    "sha": "75cddfa",
-    "data": "2026-12-14",
-    "assunto": "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)"
    }
   ],
   "arquivos_mudados_7d": 710,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/components/conciliacao",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 330
+    "commits": 331
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 49
+    "commits": 48
    },
    {
     "autor": "Copilot App",
