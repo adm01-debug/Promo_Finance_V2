@@ -112,6 +112,7 @@
     "useQuery",
     "useQueryClient",
     "useRamosAtividade",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useRef",
     "useReguaCobrancaStatus",
@@ -211,6 +212,7 @@
     "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useRamosAtividade",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useReguaCobrancaStatus",
     "useSincronizarPreferenciasRegionais",
@@ -263,6 +265,7 @@
     "regras_roteamento_financeiro",
     "regua_cobranca_status",
     "solicitacoes_aprovacao",
+    "transacoes_bancarias",
     "ufs",
     "user_empresas",
     "user_preferences",
@@ -301,7 +304,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 171
   },
   {
    "protegida": false,
@@ -6097,6 +6100,7 @@
     "useQuery",
     "useQueryClient",
     "useRamosAtividade",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useRef",
     "useReguaCobrancaStatus",
@@ -6196,6 +6200,7 @@
     "usePreferenciasSistema",
     "usePrevisoesInadimplencia",
     "useRamosAtividade",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useReguaCobrancaStatus",
     "useSincronizarPreferenciasRegionais",
@@ -6248,6 +6253,7 @@
     "regras_roteamento_financeiro",
     "regua_cobranca_status",
     "solicitacoes_aprovacao",
+    "transacoes_bancarias",
     "ufs",
     "user_empresas",
     "user_preferences",
@@ -6286,7 +6292,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,
@@ -7356,6 +7362,7 @@
     "usePreferenciasSistema",
     "useQuery",
     "useQueryClient",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useRef",
     "useSincronizarPreferenciasRegionais",
@@ -7381,6 +7388,7 @@
     "usePlanosAcao",
     "usePreferenciaAlertasFluxoCaixa",
     "usePreferenciasSistema",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useSincronizarPreferenciasRegionais",
     "useUpdateMeta",
@@ -7399,6 +7407,7 @@
     "metas_financeiras",
     "planos_acao",
     "recomendacoes_metas_ia",
+    "transacoes_bancarias",
     "user_preferences"
    ],
    "rpcs": [],
@@ -7413,7 +7422,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -7447,6 +7456,7 @@
     "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useSmartBack",
     "useSpring",
@@ -7465,6 +7475,7 @@
     "useEmpresaScope",
     "useHistoricoScoreSaude",
     "useMetasFinanceiras",
+    "useRealizadoMetas",
     "useRecomendacoesIA",
     "useSmartBack",
     "useTemVinculoAtivo",
@@ -7478,6 +7489,7 @@
     "historico_score_saude",
     "metas_financeiras",
     "recomendacoes_metas_ia",
+    "transacoes_bancarias",
     "user_empresas"
    ],
    "rpcs": [
@@ -7488,9 +7500,10 @@
    "flags": [],
    "papeis": [
     "button",
-    "dialog"
+    "dialog",
+    "progressbar"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 991,
+ "total": 992,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 889
+  "unit": 890
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 677
+   "arquivos": 678
   },
   {
    "padrao": "outro",
@@ -4945,6 +4945,15 @@
    "casos": 33
   },
   {
+   "arquivo": "src/lib/__tests__/metas-realizado.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/lib/metas-realizado.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/mfa-sessoes.test.ts",
    "tipo": "unit",
    "linhas": 28,
@@ -9632,6 +9641,7 @@
   "src/lib/magic-bytes.ts": 1,
   "src/lib/manutencao-banco.ts": 1,
   "src/lib/masks.ts": 1,
+  "src/lib/metas-realizado.ts": 1,
   "src/lib/mfa-sessoes.ts": 1,
   "src/lib/navigation-intent.ts": 1,
   "src/lib/navigation.ts": 11,
@@ -10229,6 +10239,7 @@
    "src/hooks/useProtestos.ts",
    "src/hooks/usePushNotifications.ts",
    "src/hooks/useRateLimitLogs.ts",
+   "src/hooks/useRealizadoMetas.ts",
    "src/hooks/useRealtimeAnomalias.ts",
    "src/hooks/useRealtimeAuditToasts.ts",
    "src/hooks/useRecentItems.ts",

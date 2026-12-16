@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
+  "commit": "ed6aa782e4499dd2e350b13fa674668a38413653",
   "branch": "main",
-  "data_commit": "2026-12-16T03:35:05Z",
+  "data_commit": "2026-12-16T05:23:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed6aa78",
+    "data": "2026-12-16",
+    "assunto": "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)"
+   },
    {
     "sha": "55645cb",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "695a6e6",
     "data": "2026-12-14",
     "assunto": "feat(aprovacoes): nivel do fluxo de aprovacao passa a ser editavel (#1064)"
-   },
-   {
-    "sha": "8012b2a",
-    "data": "2026-12-14",
-    "assunto": "feat(cobranca): painel de status da regua na aba Regua e Templates (#1065)"
    }
   ],
-  "arquivos_mudados_7d": 729,
+  "arquivos_mudados_7d": 714,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 127
+    "mudancas": 128
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 58
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 334
+    "commits": 335
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 45
+    "commits": 44
    },
    {
     "autor": "Copilot App",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5194,
-  "arquivos_codigo": 3365,
-  "linhas_codigo": 578448,
+  "arquivos_total": 5197,
+  "arquivos_codigo": 3368,
+  "linhas_codigo": 578722,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 142,
   "componentes": 1100,
-  "hooks": 345,
+  "hooks": 346,
   "edge_functions": 123,
   "tabelas": 342,
   "migrations": 1249,
   "cron_jobs": 40,
-  "testes": 991,
+  "testes": 992,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1274,
-   "linhas": 207908
+   "linhas": 207984
   },
   "src/config": {
    "arquivos": 3,
@@ -723,8 +723,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 476,
-   "linhas": 68503
+   "arquivos": 477,
+   "linhas": 68537
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -735,8 +735,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 599,
-   "linhas": 83691
+   "arquivos": 601,
+   "linhas": 83855
   },
   "src/main.tsx": {
    "arquivos": 1,

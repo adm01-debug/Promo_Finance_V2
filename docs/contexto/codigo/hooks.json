@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 345,
+ "total": 346,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -6950,6 +6950,26 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/security/RateLimitDashboard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRealizadoMetas.ts",
+   "hooks_exportados": [
+    "useRealizadoMetas"
+   ],
+   "linhas": 34,
+   "dominio": "hooks",
+   "tabelas": [
+    "transacoes_bancarias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/dashboard/MetasFinanceirasPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

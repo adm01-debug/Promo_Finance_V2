@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 356,
+ "total": 357,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 335,
+  "lib": 336,
   "python": 15
  },
  "arquivos": [
@@ -795,7 +795,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 379,
+   "usado_por": 380,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3761,6 +3761,35 @@
     "components/empresas",
     "components/fornecedores",
     "pages/tributario"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/metas-realizado.ts",
+   "camada": "lib",
+   "exports": [
+    "MovimentoPeriodo",
+    "ResumoMetasPeriodo",
+    "TipoMeta",
+    "calcularAtingimento",
+    "realizadoDaMeta",
+    "resumirRealizadoPorPeriodo"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

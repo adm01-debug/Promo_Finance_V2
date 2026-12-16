@@ -11,17 +11,17 @@
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (307)",
+   "src/hooks (308)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (335)",
+   "src/lib (336)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (677)",
+   "co-localizado (__tests__) (678)",
    "outro (153)",
    "co-localizado (*.test) (106)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)",
    "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)",
    "fix(auditoria): trilha deixa de ser exportavel (FIN-07) (#1224)",
    "fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia falha (CT-04) (#1230)",
-   "fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)",
-   "fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)"
+   "fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4502,7 +4502,9 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useMetasFinanceiras.ts",
+   "src/hooks/useRealizadoMetas.ts",
    "src/lib/formatters.ts",
+   "src/lib/metas-realizado.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/PlanosAcaoDialog.tsx": [
@@ -8959,6 +8961,10 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/useRealizadoMetas.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/metas-realizado.ts"
   ],
   "src/hooks/useRealtimeAlertas.ts": [
    "src/contexts/useEmpresaScope.ts",

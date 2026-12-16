@@ -7362,13 +7362,14 @@
     "MetasFinanceirasPanel"
    ],
    "export_default": null,
-   "linhas": 350,
+   "linhas": 426,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useCreateMeta",
     "useDeleteMeta",
     "useHistoricoScoreSaude",
     "useMetasFinanceiras",
+    "useRealizadoMetas",
     "useRecomendacoesIA"
    ],
    "tabelas": [],

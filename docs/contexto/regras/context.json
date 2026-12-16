@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
+  "sha": "ed6aa782e4499dd2e350b13fa674668a38413653",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 03:38 UTC",
-  "files_total": 5228,
-  "code_files": 4708,
-  "code_lines": 670529
+  "generated_at": "2026-12-16 05:33 UTC",
+  "files_total": 5231,
+  "code_files": 4711,
+  "code_lines": 670806
  },
  "version": "1.3.2",
- "facts_hash": "1d6e2ae6846859e0",
+ "facts_hash": "3a02d12b3c8b5b17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,7 +345,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1736,
+   ".ts": 1739,
    ".tsx": 1483,
    ".sql": 1342,
    ".mjs": 84,
@@ -71172,6 +71172,7 @@
      "metas_financeiras",
      "planos_acao",
      "recomendacoes_metas_ia",
+     "transacoes_bancarias",
      "user_preferences"
     ],
     "invokes_transitive": [
@@ -71180,7 +71181,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -71193,13 +71194,14 @@
      "historico_score_saude",
      "metas_financeiras",
      "recomendacoes_metas_ia",
+     "transacoes_bancarias",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -71321,6 +71323,7 @@
      "recomendacoes_metas_ia",
      "regua_cobranca_status",
      "solicitacoes_aprovacao",
+     "transacoes_bancarias",
      "ufs",
      "user_empresas",
      "user_preferences",
@@ -71342,7 +71345,7 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 133
+    "deps_count": 135
    },
    {
     "path": "/admin/edge-health",
@@ -80068,6 +80071,10 @@
     "file": "src/hooks/useRateLimitLogs.ts"
    },
    {
+    "name": "useRealizadoMetas",
+    "file": "src/hooks/useRealizadoMetas.ts"
+   },
+   {
     "name": "useRealtimeAlertas",
     "file": "src/hooks/useRealtimeAlertas.ts"
    },
@@ -81810,7 +81817,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209182,
+   "lines": 209258,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82103,8 +82110,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 476,
-   "lines": 68979,
+   "files": 477,
+   "lines": 69014,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82490,8 +82497,8 @@
   },
   {
    "module": "src/lib",
-   "files": 599,
-   "lines": 84290,
+   "files": 601,
+   "lines": 84456,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82568,7 +82575,7 @@
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
     "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
     "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask",
-    "mfa-sessoes.ts: registrarSessaoMfa"
+    "metas-realizado.ts: TipoMeta, MovimentoPeriodo, ResumoMetasPeriodo, resumirRealizadoPorPeriodo, calcularAtingimento, realizadoDaMeta"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -82658,6 +82665,7 @@
     "src/lib/magic-bytes.ts",
     "src/lib/manutencao-banco.ts",
     "src/lib/masks.ts",
+    "src/lib/metas-realizado.ts",
     "src/lib/mfa-sessoes.ts",
     "src/lib/navigation-intent.test.ts",
     "src/lib/navigation-intent.ts",
@@ -82694,8 +82702,7 @@
     "src/lib/sped-generator.ts",
     "src/lib/sped-validacoes-categorias.ts",
     "src/lib/sped-zip.ts",
-    "src/lib/sso-error-messages.ts",
-    "src/lib/sso-logout-url.ts"
+    "src/lib/sso-error-messages.ts"
    ]
   },
   {
@@ -86168,6 +86175,7 @@
      "src/hooks/useConciliacao.ts",
      "src/hooks/useConciliacaoAudit.ts",
      "src/hooks/useFluxoCaixa.ts",
+     "src/hooks/useRealizadoMetas.ts",
      "src/hooks/useSessoesConciliacao.ts",
      "src/lib/conciliacao-page-helpers.ts",
      "supabase/functions/analise-preditiva/index.ts",
@@ -92757,6 +92765,11 @@
     "file": "src/lib/manutencao-banco.ts",
     "name": "JOBS_MANUTENCAO",
     "values": "'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id',"
+   },
+   {
+    "file": "src/lib/metas-realizado.ts",
+    "name": "TipoMeta",
+    "values": "receita | despesa | lucro"
    },
    {
     "file": "src/lib/observabilidade-banco.ts",
@@ -100468,6 +100481,10 @@
    {
     "file": "src/hooks/useRateLimitLogs.ts",
     "text": "Fetch rate limit logs"
+   },
+   {
+    "file": "src/hooks/useRealizadoMetas.ts",
+    "text": "string `YYYY-MM-01` como limite inferior e o mês seguinte como exclusivo."
    },
    {
     "file": "src/hooks/useRealtimeAuditToasts.ts",
@@ -131604,6 +131621,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/metas-realizado.ts",
+    "field": "tipo",
+    "value": "receita",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/navigation.ts",
     "field": "type",
     "value": "POP",
@@ -139404,6 +139427,12 @@
     "name": "validateCnpjCpf",
     "params": "value: string",
     "body": "valid: boolean; type: 'cpf' | 'cnpj' | null; message?: string;"
+   },
+   {
+    "file": "src/lib/metas-realizado.ts",
+    "name": "calcularAtingimento",
+    "params": "realizado: number, valorMeta: number",
+    "body": "const meta = Number(valorMeta); if (!Number.isFinite(meta) || meta <= 0) return 0; const pct = (realizado / meta) * 100; if (!Number.isFinite(pct)) return 0; return Math.round(Math.max(0, pct) * 10) / 10;"
    },
    {
     "file": "src/lib/observabilidade-banco.ts",
@@ -158990,6 +159019,50 @@
    {
     "file": "src/lib/__tests__/masks.test.ts",
     "name": "vazio é válido (opcional)"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "resumirRealizadoPorPeriodo"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "soma apenas o período e normaliza entrada/receita e saida/despesa"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "período sem movimento devolve zeros (estado vazio explícito)"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "ignora valores não numéricos sem quebrar a soma"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "lucro pode ser negativo quando a despesa supera a receita"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "calcularAtingimento"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "devolve percentual com uma casa"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "meta zero ou inválida não gera divisão por zero"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "realizado negativo satura em zero"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "realizadoDaMeta"
+   },
+   {
+    "file": "src/lib/__tests__/metas-realizado.test.ts",
+    "name": "escolhe a métrica conforme o tipo da meta"
    },
    {
     "file": "src/lib/__tests__/mfa-sessoes.test.ts",
@@ -198645,6 +198718,7 @@
       "compara:src/hooks/useFluxoCaixa.ts",
       "compara:src/lib/conciliacao-page-helpers.ts",
       "compara:src/lib/contabilidade/demonstrativos-competencia.ts",
+      "compara:src/lib/metas-realizado.ts",
       "compara:supabase/functions/analise-preditiva/index.ts",
       "compara:supabase/functions/executar-analise-preditiva/index.ts",
       "compara:supabase/functions/gerar-alertas/index.ts",
@@ -239814,7 +239888,7 @@
   },
   "src/components/dashboard/MetasFinanceirasPanel.tsx": {
    "path": "src/components/dashboard/MetasFinanceirasPanel.tsx",
-   "lines": 351,
+   "lines": 427,
    "exports": [
     "function MetasFinanceirasPanel"
    ],
@@ -261077,6 +261151,33 @@
     "500"
    ]
   },
+  "src/hooks/useRealizadoMetas.ts": {
+   "path": "src/hooks/useRealizadoMetas.ts",
+   "lines": 35,
+   "exports": [
+    "function useRealizadoMetas"
+   ],
+   "tables": [
+    {
+     "table": "transacoes_bancarias",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "transacoes_bancarias": [
+     "data",
+     "deleted_at",
+     "tipo",
+     "valor"
+    ]
+   },
+   "rule_comments": [
+    "string `YYYY-MM-01` como limite inferior e o mês seguinte como exclusivo."
+   ],
+   "hooks": [
+    "useRealizadoMetas"
+   ]
+  },
   "src/hooks/useRealtimeAlertas.ts": {
    "path": "src/hooks/useRealtimeAlertas.ts",
    "lines": 65,
@@ -269712,6 +269813,38 @@
     }
    ]
   },
+  "src/lib/metas-realizado.ts": {
+   "path": "src/lib/metas-realizado.ts",
+   "lines": 85,
+   "exports": [
+    "type TipoMeta",
+    "interface MovimentoPeriodo",
+    "interface ResumoMetasPeriodo",
+    "function resumirRealizadoPorPeriodo",
+    "function calcularAtingimento",
+    "function realizadoDaMeta"
+   ],
+   "enums": [
+    {
+     "name": "TipoMeta",
+     "values": "receita | despesa | lucro"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "receita",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "calcularAtingimento",
+     "params": "realizado: number, valorMeta: number",
+     "body": "const meta = Number(valorMeta); if (!Number.isFinite(meta) || meta <= 0) return 0; const pct = (realizado / meta) * 100; if (!Number.isFinite(pct)) return 0; return Math.round(Math.max(0, pct) * 10) / 10;"
+    }
+   ]
+  },
   "src/lib/mfa-sessoes.ts": {
    "path": "src/lib/mfa-sessoes.ts",
    "lines": 26,
@@ -272445,6 +272578,24 @@
     "CPF inválido",
     "tamanho errado",
     "vazio é válido (opcional)"
+   ]
+  },
+  "src/lib/__tests__/metas-realizado.test.ts": {
+   "path": "src/lib/__tests__/metas-realizado.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "resumirRealizadoPorPeriodo",
+    "soma apenas o período e normaliza entrada/receita e saida/despesa",
+    "período sem movimento devolve zeros (estado vazio explícito)",
+    "ignora valores não numéricos sem quebrar a soma",
+    "lucro pode ser negativo quando a despesa supera a receita",
+    "calcularAtingimento",
+    "devolve percentual com uma casa",
+    "meta zero ou inválida não gera divisão por zero",
+    "realizado negativo satura em zero",
+    "realizadoDaMeta",
+    "escolhe a métrica conforme o tipo da meta"
    ]
   },
   "src/lib/__tests__/mfa-sessoes.test.ts": {
@@ -316037,10 +316188,22 @@
   }
  },
  "git": {
-  "sha": "55645cb41dd689c6072ab9b2526ff1d944ffee68",
+  "sha": "ed6aa782e4499dd2e350b13fa674668a38413653",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ed6aa78",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)",
+    "files": [
+     "src/components/dashboard/MetasFinanceirasPanel.tsx",
+     "src/hooks/useRealizadoMetas.ts",
+     "src/lib/__tests__/metas-realizado.test.ts",
+     "src/lib/metas-realizado.ts"
+    ]
+   },
    {
     "sha": "55645cb",
     "date": "2026-12-16",
@@ -316464,72 +316627,24 @@
      "docs/auditoria/orfaos-e-pendencias-2026-12-14/rotas-sem-menu.csv",
      "docs/receitafederal/README.md"
     ]
-   },
-   {
-    "sha": "9e1b6f2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)",
-    "files": [
-     ".env.example",
-     "docs/ARCHITECTURE.md",
-     "docs/RUNBOOK.md",
-     "docs/STAGING_MIGRATION.md",
-     "env.manifest.json",
-     "scripts/README.md",
-     "scripts/migrate-functions.sh",
-     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-     "supabase/functions/analise-fluxo-ia/auth_test.ts",
-     "supabase/functions/analise-fluxo-ia/index.ts",
-     "supabase/functions/analise-preditiva/index.ts",
-     "supabase/functions/analyze-document/index.ts",
-     "supabase/functions/benchmarking-setorial/index.ts",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
-     "supabase/functions/categorizar-despesa/index.ts",
-     "supabase/functions/conciliacao-ia/index.ts",
-     "supabase/functions/copilot-global/index.ts",
-     "supabase/functions/copilot-tributario/index.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/executar-analise-preditiva/index.ts",
-     "supabase/functions/expert-agent/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-     "supabase/functions/insights-relatorio/index.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/whatsapp-ai-analyzer/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "env.manifest.json",
-    4
-   ],
    [
     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     3
    ],
    [
-    "supabase/functions/whatsapp-ia-proativo/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
-    3
-   ],
-   [
-    ".env.example",
-    3
-   ],
-   [
-    "docs/RUNBOOK.md",
+    "env.manifest.json",
     3
    ],
    [
     "scripts/generate-env-manifest.mjs",
     3
+   ],
+   [
+    "src/components/dashboard/MetasFinanceirasPanel.tsx",
+    2
    ],
    [
     "src/components/compliance/EvidenciasTab.tsx",
@@ -316564,7 +316679,23 @@
     2
    ],
    [
+    "supabase/functions/whatsapp-ia-proativo/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
+    2
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
     "docs/INVENTARIO_FUNCIONALIDADES.md",
+    2
+   ],
+   [
+    "docs/RUNBOOK.md",
     2
    ],
    [
@@ -316576,11 +316707,7 @@
     2
    ],
    [
-    "src/components/admin/AnomaliaHistoricoSection.tsx",
-    1
-   ],
-   [
-    "src/components/asaas/tabs/FilaTab.tsx",
+    "src/hooks/useRealizadoMetas.ts",
     1
    ]
   ]

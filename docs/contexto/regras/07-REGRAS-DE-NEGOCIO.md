@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55645cb41d` · branch `main` · 2026-12-16 03:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed6aa782e4` · branch `main` · 2026-12-16 05:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1844,6 +1844,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | HydrationStatus | success \| error | `src/lib/filterHydrationTelemetry.ts` |
 | TipoDetectado | pdf \| png \| jpeg \| zip \| gzip \| pfx \| pem \| xml \| texto \| exe \| elf \| macho \| wasm \| classe \| script \| webp \| desconhecido | `src/lib/magic-bytes.ts` |
 | JOBS_MANUTENCAO | 'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id', | `src/lib/manutencao-banco.ts` |
+| TipoMeta | receita \| despesa \| lucro | `src/lib/metas-realizado.ts` |
 | FUNCOES_RPC_PERMITIDAS | 'monitor_table_bloat', 'snapshot_table_bloat', 'refresh_performance_alerts_weekly', 'sefaz_run_observability_checks', 'capture_slow_queries', | `src/lib/observabilidade-banco.ts` |
 | NATUREZAS | 'devedora', 'credora' | `src/lib/plano-contas-csv-importer.ts` |
 | TIPOS_CONTA | 'ativo', 'passivo', 'patrimonio_liquido', 'receita', 'despesa', 'custo', 'resultado', | `src/lib/plano-contas-csv-importer.ts` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | EventKind | jit \| profile_sync | `src/pages/admin/AuditSsoProfileSync.helpers.ts` |
 | StatusBucket | all \| 2xx \| 4xx \| 5xx | `src/pages/admin/ScimAudit.types.ts` |
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/pages/admin/shared-filters-admin/types.ts` |
-| DivergenceDirection | in-sync \| remote-newer \| local-newer \| remote-only \| local-only \| none \| unknown | `src/pages/configuracoes/filtros-salvos/types.ts` |
-| … +59 linhas — lista completa em `context.json` | | |
+| … +60 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3647,6 +3647,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **validateCnpjCpf(value: string)** — `src/lib/masks.ts`
   ```
   valid: boolean; type: 'cpf' | 'cnpj' | null; message?: string;
+  ```
+- **calcularAtingimento(realizado: number, valorMeta: number)** — `src/lib/metas-realizado.ts`
+  ```
+  const meta = Number(valorMeta); if (!Number.isFinite(meta) || meta <= 0) return 0; const pct = (realizado / meta) * 100; if (!Number.isFinite(pct)) return 0; return Math.round(Math.max(0, pct) * 10) / 10;
   ```
 - **taxaErro(total: number, falhas: number)** — `src/lib/observabilidade-banco.ts`
   ```
@@ -6192,7 +6196,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7472 testes em 770 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7483 testes em 771 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6409,6 +6413,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx` | 11 | importarNFes ? valida??o contra cat?logo (etapa 46) · consulta cclasstrib e catalogo_ncm uma vez por lote · anexa REG-011 ? nota e ainda assim a importa · catálogo vazio não gera alerta (carga da RFB ainda não rodou) … |
 | `src/hooks/financial/__tests__/useRiskRules.test.tsx` | 11 | useRiskRules · lê risk_rules filtrando pela empresa · não consulta sem empresa ativa · propaga o erro do banco em vez de devolver lista vazia … |
 | `src/lib/__tests__/correlation-id.test.ts` | 11 | correlation-id · CORRELATION_HEADER usa o nome padrão x-request-id · newCorrelationId aplica prefixo quando fornecido · newCorrelationId sem prefixo não contém dois-pontos como separador … |
+| `src/lib/__tests__/metas-realizado.test.ts` | 11 | resumirRealizadoPorPeriodo · soma apenas o período e normaliza entrada/receita e saida/despesa · período sem movimento devolve zeros (estado vazio explícito) · ignora valores não numéricos sem quebrar a soma … |
 | `src/lib/arquitetura/__tests__/drift-imports.test.ts` | 11 | analisador de imports — primitivas · extrai imports estáticos, re-exports e imports dinâmicos · marca corretamente imports somente de tipo · resolve alias @/ e caminhos relativos, ignorando pacotes externos … |
 | `src/lib/bitrix/__tests__/estagios.test.ts` | 11 | STATUS_INTERNOS_MAPEAVEIS · usa os status de contas_receber, sem as grafias antigas · rotuloStatusInterno · traduz, sinaliza valor fora do padrão e trata vazio … |
 | `src/lib/tributario/__tests__/catalogos-painel.test.ts` | 11 | painel de catálogos fiscais · reconhece o cenário 100% coerente · aplica a regra constitucional de 7% e 12% · detecta alíquota interestadual adulterada … |
@@ -6495,8 +6500,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
-| `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
-| … +470 linhas — lista completa em `context.json` | | |
+| … +471 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7120,4 +7124,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +851 linhas — lista completa em `context.json` | |
+| … +852 linhas — lista completa em `context.json` | |
