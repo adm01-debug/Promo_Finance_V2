@@ -193,15 +193,17 @@ export function LancamentosTab({ empresaId, ano }: Props) {
             <ShieldCheck className="h-20 w-20" />
           </div>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">
-            Status de Auditoria
+            Plano de Contas Ativo
           </p>
           <div className="flex items-center gap-3 mt-2">
-            <p className="text-4xl font-black tracking-tighter">100%</p>
+            <p className="text-4xl font-black tracking-tighter tabular-nums">
+              {contasAnaliticas.length}
+            </p>
             <Badge
               variant="outline"
               className="border-none bg-success/20 text-success font-black text-[10px] px-3 py-1 rounded-full"
             >
-              CONFORME
+              {lancs.length} LANÇAMENTOS
             </Badge>
           </div>
         </motion.div>

@@ -184,12 +184,12 @@ export function RelatoriosContabeisTributarios({ empresaId: initialEmpresaId }: 
     const nomeBase = `relatorio-tributario-${empresaId}-${periodoInicio}-a-${periodoFim}`;
 
     if (formato === 'excel') {
-      exportToCSV(dados, [...colunas], nomeBase);
+      void exportToCSV(dados, [...colunas], nomeBase);
       toast.success('Arquivo CSV compatível com Excel gerado.');
       return;
     }
 
-    exportToPDF(dados, [...colunas], 'Relatório Contábil Tributário', {
+    void exportToPDF(dados, [...colunas], 'Relatório Contábil Tributário', {
       empresa: {
         razao_social: empresaSelecionada?.razao_social,
         cnpj: empresaSelecionada?.cnpj || undefined,

@@ -3,6 +3,8 @@ import { formSchema } from './AcordoParcelamentoDialog.helpers';
 
 export type FormValues = z.infer<typeof formSchema>;
 
+import type { PropostaNegociacao } from './NegociacaoIA';
+
 export interface AcordoParcelamentoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -10,4 +12,6 @@ export interface AcordoParcelamentoDialogProps {
   valorTotal?: number;
   clienteNome?: string;
   empresaId: string;
+  /** Proposta aceita na Negociação IA que originou este acordo. */
+  propostaIA?: PropostaNegociacao | null;
 }
