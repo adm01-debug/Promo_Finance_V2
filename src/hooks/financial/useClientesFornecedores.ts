@@ -28,6 +28,8 @@ async function fetchClientesFromLocal(
     .from('clientes')
     .select('*')
     .eq('empresa_id', exigirEmpresa(empresaId))
+    // FIN-12: cadastro arquivado nao aparece para escolher em novo titulo.
+    .is('deleted_at', null)
     .order('razao_social', { ascending: true })
     .limit(200);
   if (error) throw error;
@@ -42,6 +44,8 @@ async function fetchFornecedoresFromLocal(
     .from('fornecedores')
     .select('*')
     .eq('empresa_id', exigirEmpresa(empresaId))
+    // FIN-12: cadastro arquivado nao aparece para escolher em novo titulo.
+    .is('deleted_at', null)
     .order('razao_social', { ascending: true })
     .limit(200);
   if (error) throw error;
