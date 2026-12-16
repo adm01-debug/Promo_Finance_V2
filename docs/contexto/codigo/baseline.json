@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ca650a637b9e99acb1729831f03a480657336cf",
+  "commit": "a15bcb10af8ba5ca5093a36b07079b5988ccac28",
   "branch": "main",
-  "data_commit": "2026-12-16T16:13:25-03:00",
+  "data_commit": "2026-12-16T20:00:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a15bcb1",
+    "data": "2026-12-16",
+    "assunto": "fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)"
+   },
    {
     "sha": "7ca650a",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "18341a5",
     "data": "2026-12-15",
     "assunto": "fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)"
-   },
-   {
-    "sha": "529b800",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)"
    }
   ],
   "arquivos_mudados_7d": 569,
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Integracoes.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 353
+    "commits": 354
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 26
+    "commits": 25
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5216,
   "arquivos_codigo": 3378,
-  "linhas_codigo": 580164,
+  "linhas_codigo": 580151,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53834
+   "linhas": 53821
   },
   "src/routes": {
    "arquivos": 19,

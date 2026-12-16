@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ca650a637b9e99acb1729831f03a480657336cf",
+  "sha": "a15bcb10af8ba5ca5093a36b07079b5988ccac28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 19:14 UTC",
+  "generated_at": "2026-12-16 20:01 UTC",
   "files_total": 5250,
   "code_files": 4730,
-  "code_lines": 673169
+  "code_lines": 673156
  },
  "version": "1.3.2",
- "facts_hash": "56b36a788ec0c23f",
+ "facts_hash": "363b44c873ed1eba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82893,7 +82893,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54159,
+   "lines": 54146,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -288174,7 +288174,7 @@
   },
   "src/pages/Relatorios.tsx": {
    "path": "src/pages/Relatorios.tsx",
-   "lines": 390,
+   "lines": 377,
    "exports": [
     "function Relatorios"
    ],
@@ -316928,10 +316928,19 @@
   }
  },
  "git": {
-  "sha": "7ca650a637b9e99acb1729831f03a480657336cf",
+  "sha": "a15bcb10af8ba5ca5093a36b07079b5988ccac28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a15bcb1",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)",
+    "files": [
+     "src/pages/Relatorios.tsx"
+    ]
+   },
    {
     "sha": "7ca650a",
     "date": "2026-12-16",
@@ -317286,23 +317295,16 @@
      "src/hooks/__tests__/useOperacoesTributaveis.fis34.test.tsx",
      "src/hooks/useOperacoesTributaveis.ts"
     ]
-   },
-   {
-    "sha": "db18303",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)",
-    "files": [
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/lib/__tests__/conciliacao-tributaria.test.ts",
-     "src/lib/conciliacao-tributaria.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
     3
+   ],
+   [
+    "src/pages/Relatorios.tsx",
+    2
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -317374,10 +317376,6 @@
    ],
    [
     "src/hooks/useNotasFiscaisLocais.ts",
-    1
-   ],
-   [
-    "src/hooks/useScoringClientes.ts",
     1
    ]
   ]
