@@ -4,7 +4,7 @@
 |---|---|
 | nome | gerar-sped-ecf |
 | status | ACTIVE |
-| versão | 168 |
+| versão | 169 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-sped-ecf/index.ts |
 | import_map |  |
