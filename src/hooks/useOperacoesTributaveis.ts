@@ -3,7 +3,15 @@ import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { toISOLocal, parseDateOnly } from '@/lib/formatters';
-import { ALIQUOTAS_TRANSICAO, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
+import {
+  REGIMES_ESPECIAIS,
+  type CategoriaIS,
+  type RegimeEspecial,
+  type TipoOperacao as TipoOperacaoRT,
+} from '@/types/reforma-tributaria';
+import type { DadosOperacao } from '@/lib/reforma-tributaria/types';
+import { calcularTributosReforma } from '@/lib/reforma-tributaria/calcular-tributos';
+import { verificarIsencao } from '@/lib/reforma-tributaria/regras';
 
 export interface OperacaoTributavel {
   id: string;
@@ -111,33 +119,15 @@ export interface CreateOperacaoInput {
   /** % do IS informada pelo usuário — a lei não fixa alíquota por categoria (LC 214/2025 arts. 393-400). */
   is_aliquota_customizada?: number;
   regime_especial?: string;
+  /**
+   * Alíquotas antigas (ICMS/ISS/PIS/COFINS) em percentual (18 = 18%).
+   * O cronograma informa só a fração ainda devida; sem a alíquota antiga o
+   * motor usa o padrão dele (18/5/1,65/7,6) e sinaliza em `aliquotasPadrao`.
+   */
+  taxas_residuais?: { icms?: number; iss?: number; pis?: number; cofins?: number };
   isento?: boolean;
   motivo_isencao?: string;
   data_operacao: string;
-}
-
-// Função para obter alíquotas do ano
-function obterAliquotasAno(ano: number) {
-  const config = ALIQUOTAS_TRANSICAO.find((a) => a.ano === ano);
-  if (!config) {
-    // Após 2033, usar alíquotas finais
-    return { cbs: 0.088, ibs: 0.172, icms: 0, iss: 0, pis: 0, cofins: 0 };
-  }
-  return {
-    cbs: config.cbs,
-    ibs: config.ibs,
-    icms: config.icmsResidual,
-    iss: config.issResidual,
-    pis: config.pisResidual,
-    cofins: config.cofinsResidual,
-  };
-}
-
-// Função para obter alíquota IS — a lei não fixa alíquota por categoria
-// (LC 214/2025 arts. 393-400); usa só o que o usuário informar.
-function obterAliquotaIS(categoria?: string, aliquotaCustomizada?: number) {
-  if (!categoria) return 0;
-  return aliquotaCustomizada ?? 0;
 }
 
 // Função para obter redução de regime especial
@@ -179,98 +169,77 @@ export function useOperacoesTributaveis(empresaId?: string) {
   // Criar operação com cálculo automático
   const criarOperacao = useMutation({
     mutationFn: async (input: CreateOperacaoInput) => {
-      const ano = parseDateOnly(input.data_operacao).getFullYear();
-      const aliquotas = obterAliquotasAno(ano);
+      // `taxas_residuais` é insumo do cálculo, não coluna da tabela.
+      const { taxas_residuais, ...registro } = input;
       const reducao = obterReducaoRegime(input.regime_especial);
-
-      // Calcular base de cálculo
+      // O cálculo é do motor único (`calcularTributosReforma`), não deste hook:
+      // aqui já se multiplicou a base pelo percentual sem dividir por 100, o que
+      // fazia a CBS sair 0,9× a base e o ICMS 100× a base (FIS-34).
       const baseCalculo = input.valor_operacao - (input.valor_desconto || 0);
+      const tipoOperacaoRT: TipoOperacaoRT =
+        input.tipo_operacao === 'devolucao_compra'
+          ? 'compra'
+          : input.tipo_operacao === 'devolucao_venda'
+            ? 'venda'
+            : input.tipo_operacao;
 
-      // Verificar isenção
-      const isento = input.isento || input.tipo_operacao === 'exportacao';
+      const dadosOperacao = {
+        valorOperacao: baseCalculo,
+        tipoOperacao: tipoOperacaoRT,
+        ufOrigem: input.uf_origem ?? '',
+        ufDestino: input.uf_destino ?? '',
+        cfop: input.cfop ?? '',
+        regimeEspecial: input.regime_especial as RegimeEspecial | undefined,
+        categoriaIS: input.is_categoria as CategoriaIS | undefined,
+        aliquotaISCustomizada: input.is_aliquota_customizada,
+        isExportacao: input.tipo_operacao === 'exportacao',
+        aliquotaICMS: taxas_residuais?.icms,
+        aliquotaISS: taxas_residuais?.iss,
+        aliquotaPIS: taxas_residuais?.pis,
+        aliquotaCOFINS: taxas_residuais?.cofins,
+      } satisfies DadosOperacao;
 
-      // Calcular tributos se não isento
-      let cbs_aliquota = 0,
-        cbs_valor = 0,
-        cbs_credito = 0;
-      let ibs_aliquota = 0,
-        ibs_valor = 0,
-        ibs_credito = 0;
-      let is_aliquota = 0,
-        is_valor = 0;
-      let icms_aliquota = 0,
-        icms_valor = 0;
-      let iss_aliquota = 0,
-        iss_valor = 0;
-      let pis_aliquota = 0,
-        pis_valor = 0;
-      let cofins_aliquota = 0,
-        cofins_valor = 0;
+      const calculo = calcularTributosReforma(
+        dadosOperacao,
+        parseDateOnly(input.data_operacao).getFullYear()
+      );
 
-      if (!isento) {
-        // CBS
-        cbs_aliquota = aliquotas.cbs * (1 - reducao.cbs);
-        cbs_valor = baseCalculo * cbs_aliquota;
+      const isento = verificarIsencao(dadosOperacao).isento;
 
-        // IBS
-        ibs_aliquota = aliquotas.ibs * (1 - reducao.ibs);
-        ibs_valor = baseCalculo * ibs_aliquota;
-
-        // IS (Imposto Seletivo) — alíquota em % (25 = 25%): /100 para fator
-        is_aliquota = obterAliquotaIS(input.is_categoria, input.is_aliquota_customizada) / 100;
-        is_valor = baseCalculo * is_aliquota;
-
-        // Tributos residuais
-        icms_aliquota = aliquotas.icms;
-        icms_valor = baseCalculo * icms_aliquota;
-        iss_aliquota = aliquotas.iss;
-        iss_valor = baseCalculo * iss_aliquota;
-        pis_aliquota = aliquotas.pis;
-        pis_valor = baseCalculo * pis_aliquota;
-        cofins_aliquota = aliquotas.cofins;
-        cofins_valor = baseCalculo * cofins_aliquota;
-
-        // Se for compra/serviço tomado, calcular créditos
-        if (['compra', 'servico_tomado'].includes(input.tipo_operacao)) {
-          cbs_credito = cbs_valor;
-          ibs_credito = ibs_valor;
-        }
-      }
-
-      // Split payment (vendas)
-      const split_payment =
-        ['venda', 'servico_prestado'].includes(input.tipo_operacao) && ano >= 2026;
-      const split_payment_valor = split_payment ? cbs_valor + ibs_valor + is_valor : 0;
+      const fatorAliquota = (valor: number) => (baseCalculo > 0 ? valor / baseCalculo : 0);
+      const gerarCredito = ['compra', 'servico_tomado'].includes(input.tipo_operacao);
 
       const competencia = input.data_operacao.slice(0, 7) + '-01';
 
       const { data, error } = await supabase
         .from('operacoes_tributaveis')
         .insert({
-          ...input,
+          ...registro,
           valor_desconto: input.valor_desconto || 0,
           valor_frete: input.valor_frete || 0,
           base_calculo: baseCalculo,
-          cbs_aliquota,
-          cbs_valor,
-          cbs_credito,
-          ibs_aliquota,
-          ibs_valor,
-          ibs_credito,
-          is_aliquota,
-          is_valor,
-          icms_aliquota,
-          icms_valor,
-          iss_aliquota,
-          iss_valor,
-          pis_aliquota,
-          pis_valor,
-          cofins_aliquota,
-          cofins_valor,
+          cbs_aliquota: calculo.aliquotaCBS / 100,
+          cbs_valor: calculo.valorCBS,
+          cbs_credito: gerarCredito ? calculo.valorCBS : 0,
+          ibs_aliquota: calculo.aliquotaIBS / 100,
+          ibs_valor: calculo.valorIBS,
+          ibs_credito: gerarCredito ? calculo.valorIBS : 0,
+          is_aliquota: calculo.aliquotaIS / 100,
+          is_valor: calculo.valorIS,
+          icms_aliquota: fatorAliquota(calculo.icmsResidual),
+          icms_valor: calculo.icmsResidual,
+          iss_aliquota: fatorAliquota(calculo.issResidual),
+          iss_valor: calculo.issResidual,
+          pis_aliquota: fatorAliquota(calculo.pisResidual),
+          pis_valor: calculo.pisResidual,
+          cofins_aliquota: fatorAliquota(calculo.cofinsResidual),
+          cofins_valor: calculo.cofinsResidual,
           reducao_aliquota: Math.max(reducao.cbs, reducao.ibs),
+          // Split payment desligado até ato conjunto CMN/BACEN (arts. 31-35
+          // LC 214/2025) — o motor já devolve zero.
+          split_payment: calculo.valorTotalSplitPayment > 0,
+          split_payment_valor: calculo.valorTotalSplitPayment,
           isento,
-          split_payment,
-          split_payment_valor,
           competencia,
           status: 'processado',
         })

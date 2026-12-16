@@ -36,7 +36,10 @@ export function gerarEFD_Contribuicoes(
         dataFim,
         empresa.razaoSocial.substring(0, 100),
         formatarCNPJ(empresa.cnpj),
-        empresa.uf || 'SP',
+        // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a
+        // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a
+        // UI bloqueia a geração antes de chegar aqui.
+        empresa.uf || '',
         empresa.codMunicipio || '',
         '',
         '1',
