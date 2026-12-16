@@ -502,6 +502,25 @@ jobs:
           fi
           echo "✅ has_any_role e has_role exigem is_active e expires_at."
 
+      - name: Guarda - quorum de aprovacao respeita a faixa de valor (pgTAP)
+        # Item 49 da auditoria de 2026-12-05: a RPC de aprovacao e o gatilho de
+        # contas_pagar liam o quorum com ORDER BY valor_minimo_aprovacao ASC,
+        # entao exigir 2 aprovadores acima de R$ 50.000 era configuracao
+        # decorativa. Teste estatico: le pg_get_functiondef e nao escreve nada.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql 2>&1 | tee quorum_faixa.tap
+          if grep -q "not ok" quorum_faixa.tap; then
+            echo "::error::Quorum de aprovacao voltou a ignorar a faixa de valor: pagamento acima do piso aprova com menos gente do que o configurado."
+            grep "not ok" quorum_faixa.tap
+            exit 1
+          fi
+          echo "OK: quorum de aprovacao usa a faixa de valor (RPC e gatilho)."
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou
