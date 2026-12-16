@@ -32,7 +32,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(11);
+SELECT plan(12);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -154,10 +154,10 @@ SELECT throws_ok(
   '42501', NULL,
   'gatilho barra o pagamento com assinaturas abaixo do quorum da faixa');
 
--- 9) Helper sem faixa cadastrada devolve 1.
+-- 9) Empresa sem faixa própria cai na global mesmo acima de todos os pisos.
 SELECT is(
-  private.quorum_aprovacao(gen_random_uuid(), 999999::numeric),
-  1, 'sem faixa cadastrada o quorum é 1');
+  private.quorum_aprovacao((SELECT empresa_sem_faixa FROM _fx), 999999::numeric),
+  5, 'acima de todos os pisos a empresa sem faixa própria usa a global');
 
 SELECT * FROM finish();
 
