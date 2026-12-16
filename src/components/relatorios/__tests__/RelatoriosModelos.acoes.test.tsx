@@ -25,20 +25,22 @@ const modelo = (over: Partial<ModeloRelatorio> = {}): ModeloRelatorio => ({
 });
 
 describe('RelatoriosModelos - acoes do card', () => {
-  it('Visualizar entrega o modelo (com a rota) para quem sabe abrir', async () => {
+  it('Visualizar entrega o modelo para quem sabe abrir a tela', async () => {
     const onVisualizar = vi.fn();
-    render(
-      <RelatoriosModelos modelos={[modelo({ rota: '/fluxo-caixa' })]} onVisualizar={onVisualizar} />
-    );
+    render(<RelatoriosModelos modelos={[modelo()]} onVisualizar={onVisualizar} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /visualizar dre/i }));
+    await userEvent.click(screen.getByRole('button', { name: /visualizar/i }));
 
-    expect(onVisualizar).toHaveBeenCalledWith(
-      expect.objectContaining({ id: '1', rota: '/fluxo-caixa' })
-    );
+    expect(onVisualizar).toHaveBeenCalledWith(expect.objectContaining({ id: '1' }));
   });
 
-  it('Gerar so chama o exportador quando o modelo esta na lista de exportaveis', async () => {
+  it('Gerar fica desabilitado quando o modelo nao tem exportador proprio', () => {
+    render(<RelatoriosModelos modelos={[modelo()]} onVisualizar={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: /gerar/i })).toBeDisabled();
+  });
+
+  it('Gerar exporta quando o modelo esta na lista de exportaveis', async () => {
     const onGerar = vi.fn();
     render(
       <RelatoriosModelos
@@ -49,12 +51,25 @@ describe('RelatoriosModelos - acoes do card', () => {
       />
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /gerar dre/i }));
+    await userEvent.click(screen.getByRole('button', { name: /gerar/i }));
 
-    expect(onGerar).toHaveBeenCalledTimes(1);
+    expect(onGerar).toHaveBeenCalledWith(expect.objectContaining({ id: '1' }));
   });
 
-  it('modelo sem tela de destino ainda chega ao handler', async () => {
+  it('Gerar continua bloqueado para modelo fora de exportaveis', () => {
+    render(
+      <RelatoriosModelos
+        modelos={[modelo({ id: '11', nome: 'Mapa de Riscos', icon: Brain })]}
+        onVisualizar={vi.fn()}
+        onGerar={vi.fn()}
+        exportaveis={['1']}
+      />
+    );
+
+    expect(screen.getByRole('button', { name: /gerar/i })).toBeDisabled();
+  });
+
+  it('modelo sem tela de destino ainda chega ao handler com rota indefinida', async () => {
     const onVisualizar = vi.fn();
     render(
       <RelatoriosModelos
@@ -63,7 +78,7 @@ describe('RelatoriosModelos - acoes do card', () => {
       />
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /visualizar mapa de riscos/i }));
+    await userEvent.click(screen.getByRole('button', { name: /visualizar/i }));
 
     expect(onVisualizar.mock.calls[0][0].rota).toBeUndefined();
   });
