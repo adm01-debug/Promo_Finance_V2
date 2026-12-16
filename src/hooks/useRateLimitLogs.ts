@@ -173,25 +173,6 @@ export function useRateLimitLogs() {
     }
   };
 
-  const clearOldLogs = async (daysOld: number = 30) => {
-    try {
-      const cutoffDate = new Date();
-      cutoffDate.setDate(cutoffDate.getDate() - daysOld);
-
-      const { error } = await supabase
-        .from('rate_limit_logs')
-        .delete()
-        .lt('created_at', cutoffDate.toISOString());
-
-      if (error) throw error;
-      await fetchLogs();
-      return true;
-    } catch (error: unknown) {
-      logger.error('Erro ao limpar logs:', error);
-      throw error;
-    }
-  };
-
   return {
     logs,
     blockedIPs,
@@ -199,7 +180,6 @@ export function useRateLimitLogs() {
     isLoading,
     blockIP,
     unblockIP,
-    clearOldLogs,
     refresh: fetchLogs,
   };
 }

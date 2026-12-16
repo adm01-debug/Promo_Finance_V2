@@ -1,7 +1,7 @@
 /**
  * Testes — useBulkActions
  * Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e
- * as ações default (delete / mark-done) com mock de supabase.
+ * as ações default (sem delete / mark-done) com mock de supabase.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
@@ -149,12 +149,21 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
+<<<<<<< HEAD
+  it('nao oferece acao de exclusao em massa nem chama delete (FIN-16)', async () => {
+=======
   it('ação default em conta a pagar arquiva (soft delete) em vez de apagar', async () => {
+>>>>>>> origin/main
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
     act(() => result.current.select('b'));
 
+<<<<<<< HEAD
+    expect(result.current.defaultActions.find((a) => a.id === 'delete')).toBeUndefined();
+    expect(result.current.defaultActions.map((a) => a.id)).not.toContain('delete');
+    expect(mockFrom).not.toHaveBeenCalled();
+=======
     const del = result.current.defaultActions.find((a) => a.id === 'delete');
     expect(del).toBeDefined();
     expect(del?.label).toBe('Arquivar');
@@ -227,6 +236,7 @@ describe('useBulkActions', () => {
     expect(chain.in).toHaveBeenCalledWith('id', ['a']);
     // exclusão de verdade não passa pela trilha de arquivamento
     expect(mockRpc).not.toHaveBeenCalled();
+>>>>>>> origin/main
   });
 
   it('ação default mark-done chama update({status:pago}).in(id, ids)', async () => {
