@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b3d6909a6b6bdfba8c0d914bb10d05e26c2a9de",
+  "commit": "1d83632a10b596519fe2aea801dca7f52b061738",
   "branch": "main",
-  "data_commit": "2026-12-16T05:22:43-03:00",
+  "data_commit": "2026-12-16T05:38:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d83632",
+    "data": "2026-12-16",
+    "assunto": "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)"
+   },
    {
     "sha": "6b3d690",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "a360298",
     "data": "2026-12-14",
     "assunto": "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)"
-   },
-   {
-    "sha": "98a53cb",
-    "data": "2026-12-14",
-    "assunto": "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)"
    }
   ],
-  "arquivos_mudados_7d": 708,
+  "arquivos_mudados_7d": 701,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 207
+    "mudancas": 216
    },
    {
     "pasta": "src/components/contabilidade",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 340
+    "commits": 341
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 39
+    "commits": 38
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5198,
   "arquivos_codigo": 3369,
-  "linhas_codigo": 579154,
+  "linhas_codigo": 579312,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 404,
-   "linhas": 76911
+   "linhas": 77069
   },
   "supabase/tests": {
    "arquivos": 2,

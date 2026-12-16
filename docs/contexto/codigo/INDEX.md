@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b3d6909a6b6bdfba8c0d914bb10d05e26c2a9de` (2026-12-16T05:22:43-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d83632a10b596519fe2aea801dca7f52b061738` (2026-12-16T05:38:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5198 |
 | arquivos_codigo | 3369 |
-| linhas_codigo | 579154 |
+| linhas_codigo | 579312 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,9 +508,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (11)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
+- supabase/functions/asaas-webhook/index.ts (10)
 - src/integrations/supabase/types.ts (9)
 - supabase/config.toml (9)
-- supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
 - .env.example (7)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
 - 2026-12-16 `6b3d690` fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)
 - 2026-12-16 `2da6a69` fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)
 - 2026-12-16 `5b47f48` fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `ff95aa3` fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)
 - 2026-12-15 `c2c23a5` fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)
 - 2026-12-15 `4700ebe` fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)
-- 2026-12-15 `ac060b0` fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

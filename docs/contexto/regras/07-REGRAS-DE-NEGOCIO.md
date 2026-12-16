@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b3d6909a6` · branch `main` · 2026-12-16 08:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d83632a10` · branch `main` · 2026-12-16 08:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2217,7 +2217,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **AsaasWebhookSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { event: z.string(), payment: z .object({ id: z.string(), status: z.string().optional(), }) .optional(), transfer: z .object({ id: z.string(), status: z.string().optional(), transactionReceiptUrl: z.string().optional(), }) .optional(), id: z.string().optional(), }
+  { event: z.string(), // COB-06: os campos abaixo são usados para registrar o pagamento órfão // (sem vínculo local) em vez de descartá-lo. Todos opcionais: o Asaas muda // o payload entre versões e campo ausente não pode derrubar o evento. payment: z .object({ id: z.string(), status: z.string().optional(), customer: z.string().optional(), billingType: z.string().optional(), value: z.number().optional(), netValue: z.number().optional(), dueDate: z.string().optional(), paymentDate: z.string().optional(), confirmedDate: z.string().optional(), clientPaymentDate: z.string().optional(), description: z.string().optional(), externalReference: z.string().optional(), invoiceUrl: z.string().optional(), invoiceNumber: z.string().optional(), bankSlipUrl: z.string().optional(), }) .optional(), transfer: …
   ```
 - **BlingWebhookSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -6112,7 +6112,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +1004 linhas — lista completa em `context.json` | |
+| … +1005 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6196,7 +6196,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7486 testes em 772 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7488 testes em 772 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6487,6 +6487,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
 | `src/test/scenarios/__tests__/invariants.spec.ts` | 9 | invariants · estado vazio passa em todos · detecta duplicidade de transacao_externa_id · detecta violação de conservação de saldo … |
 | `supabase/functions/_shared/nfe/__tests__/itens_test.ts` | 9 | extrairItens — le os campos obrigatorios de prod · extrairItens — percentual do XML vira fracao (11.30 -> 0.113) · extrairItens — valores absolutos e grupo IS do item · extrairItens — totais sao a soma dos itens, nao o IBSCBSTot … |
+| `supabase/functions/asaas-webhook/index.test.ts` | 9 | Asaas Webhook: v1 inválido retorna 422 com header de versão · Asaas Webhook: v2 JSON malformado retorna 422 · Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber · Asaas Webhook: E-169 chave extra do payload real não vira 422 … |
 | `supabase/functions/bling-proxy/index.test.ts` | 9 | 063: callback não apaga tokens de outras empresas · 063: callback grava com empresa_id via upsert por empresa_id · 063: callback valida a resposta do Bling antes de escrever · 063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens … |
 | `supabase/functions/scim-server/index.test.ts` | 9 | scim-server: discovery é público · scim-server: sem token, token inválido e token expirado são 401 · scim-server: ${nome} → 400 invalidValue · scim-server: corpo que não é JSON é 400 invalidSyntax … |
 | `supabase/functions/sefaz-manifestar/__tests__/payload_test.ts` | 9 | payload: envelope contém chave, CNPJ autor e tpEvento corretos · payload: 210240 injeta xJust e propaga justificativa ao RPC · payload: 210210 NÃO injeta xJust mesmo se fornecida · payload: ambiente produção → endpoint www1 e tpAmb=1 … |
@@ -6499,7 +6500,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
-| `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | … +472 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -7124,4 +7124,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +853 linhas — lista completa em `context.json` | |
+| … +854 linhas — lista completa em `context.json` | |

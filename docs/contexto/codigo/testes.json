@@ -8195,12 +8195,12 @@
   {
    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 206,
+   "linhas": 272,
    "testa": [
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/asaas-webhook/index.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/bitrix24-sync/index.test.ts",
