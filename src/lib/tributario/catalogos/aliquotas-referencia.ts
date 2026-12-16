@@ -9,7 +9,6 @@
 // Escala: o catálogo guarda a alíquota em fração (0,113 = 11,3%), igual ao
 // helper `pct()` das telas; `CRONOGRAMA_OFICIAL` guarda em pontos percentuais
 // (0,9 = 0,9%). A conversão fica aqui, num só lugar.
-import { supabase } from '@/integrations/supabase/client';
 
 export type TributoAliquotaReferencia = 'cbs' | 'ibs_uf' | 'ibs_mun';
 
@@ -33,26 +32,6 @@ export const ROTULO_TRIBUTO_REFERENCIA: Record<TributoAliquotaReferencia, string
 export function fracaoDePercentual(percentual: number): number {
   const n = Number(percentual);
   return Number.isFinite(n) ? n / 100 : 0;
-}
-
-export async function buscarAliquotasReferencia(ano: number): Promise<AliquotaReferencia[]> {
-  const { data, error } = await supabase
-    .from('catalogo_aliquota_referencia')
-    .select('tributo, uf, municipio_ibge, aliquota, fonte, carregado_em')
-    .eq('ano', ano);
-
-  if (error) throw error;
-
-  return (data ?? [])
-    .map((linha) => ({
-      tributo: linha.tributo as TributoAliquotaReferencia,
-      uf: linha.uf,
-      municipio_ibge: linha.municipio_ibge,
-      aliquota: Number(linha.aliquota) || 0,
-      fonte: linha.fonte ?? null,
-      carregadoEm: linha.carregado_em ?? null,
-    }))
-    .filter((linha) => linha.aliquota > 0);
 }
 
 export interface ResumoAliquotaReferencia {
