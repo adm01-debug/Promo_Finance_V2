@@ -25,10 +25,15 @@ on:
   push:
     branches: [main]
   workflow_run:  # zizmor: ignore[dangerous-triggers]
+    # Só o CI Pipeline acorda a fila: ele é o último dos três a terminar numa PR,
+    # então é o sinal certo de "a PR está pronta para o próximo passo".
+    # Os outros dois workflows desta lista disparavam um run adicional cada,
+    # e como a fila roda no mesmo pool de runners que eles, cada PR gerava 3
+    # runs concorrentes deste workflow — 92 de 100 runs em 6h terminaram
+    # cancelados sem executar nenhum passo. A cobertura de linter/deno não se
+    # perde: o cron de 11,41 continua varrendo tudo a cada 30 min.
     workflows:
       - 'CI Pipeline'
-      - 'Supabase Linter (RLS/GRANT gate)'
-      - 'Deno Edge Function Tests'
     types: [completed]
   schedule:
     - cron: '11,41 * * * *' # fora do minuto 0 (fila do GitHub) e dos outros crons do repo
@@ -46,7 +51,10 @@ jobs:
   update-behind-branches:
     # Run de CI vindo de fork não aciona a fila: o checkout abaixo é sempre da main
     # e o job só chama a API; nenhum código de PR é executado.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
+    if: >-
+      github.event_name != 'workflow_run'
+      || (github.event.workflow_run.head_repository.full_name == github.repository
+          && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:  # zizmor: ignore[excessive-permissions]
