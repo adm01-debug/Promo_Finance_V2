@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e839d3e19b` · branch `main` · 2026-12-16 21:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a043dc3c77` · branch `main` · 2026-12-16 23:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5353,7 +5353,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_INTERESTADUAL_REDUZIDA` | `0.07` | `src/lib/tributario/icms/tabelas.ts` |
 | `ALIQUOTA_INTERESTADUAL_GERAL` | `0.12` | `src/lib/tributario/icms/tabelas.ts` |
 | `ALIQUOTA_INTERESTADUAL_IMPORTADO` | `0.04` | `src/lib/tributario/icms/tabelas.ts` |
-| … +213 linhas — lista completa em `context.json` | | |
+| … +214 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

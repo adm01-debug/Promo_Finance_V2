@@ -15100,7 +15100,7 @@
     "CentroPrivacidadeLGPD"
    ],
    "export_default": "CentroPrivacidadeLGPD",
-   "linhas": 209,
+   "linhas": 214,
    "dominio": "pages",
    "hooks_locais": [
     "useSolicitacoesLGPD"

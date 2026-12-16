@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e839d3e19b72c3f41d3be6b8e8cf42eca8a99179",
+  "commit": "a043dc3c77282fd20ee1ba6471ee39b25aef59f9",
   "branch": "main",
-  "data_commit": "2026-12-16T21:08:38Z",
+  "data_commit": "2026-12-16T21:29:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a043dc3",
+    "data": "2026-12-16",
+    "assunto": "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)"
+   },
    {
     "sha": "e839d3e",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "5bd0268",
     "data": "2026-12-16",
     "assunto": "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)"
-   },
-   {
-    "sha": "ed6aa78",
-    "data": "2026-12-16",
-    "assunto": "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 541,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 358
+    "commits": 359
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 21
+    "commits": 20
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5222,
   "arquivos_codigo": 3384,
-  "linhas_codigo": 580538,
+  "linhas_codigo": 580552,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53821
+   "linhas": 53826
   },
   "src/routes": {
    "arquivos": 19,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 408,
-   "linhas": 77427
+   "linhas": 77436
   },
   "supabase/tests": {
    "arquivos": 2,

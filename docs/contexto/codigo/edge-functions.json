@@ -3759,7 +3759,7 @@
    "nome": "processar-solicitacao-lgpd",
    "entrada": "supabase/functions/processar-solicitacao-lgpd/index.ts",
    "arquivos": 2,
-   "linhas": 289,
+   "linhas": 298,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
