@@ -95,10 +95,10 @@ export function AnomaliaHistoricoSection({ anomaliaId }: Props) {
     const filename = `historico-anomalia-${anomaliaId.slice(0, 8)}`;
     const title = `Histórico da anomalia ${anomaliaId.slice(0, 8)}`;
     if (formato === 'csv') {
-      exportToCSV(entries, columns, filename);
+      void exportToCSV(entries, columns, filename);
       toast.success('CSV exportado');
     } else {
-      exportToPDF(entries, columns, title);
+      void exportToPDF(entries, columns, title);
     }
   };
 
