@@ -23,8 +23,8 @@ vi.mock('@/hooks/useHistoricoFinanceiro', () => ({
     folha: [],
     upsertFaturamento: { mutate: upsertMutate, mutateAsync: vi.fn(), isPending: false },
     upsertFolha: { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false },
-    deleteFaturamento: { mutate: vi.fn() },
-    deleteFolha: { mutate: vi.fn() },
+    arquivarFaturamento: { mutate: vi.fn() },
+    arquivarFolha: { mutate: vi.fn() },
   }),
 }));
 

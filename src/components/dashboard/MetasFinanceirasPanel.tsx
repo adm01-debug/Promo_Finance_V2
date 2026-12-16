@@ -273,15 +273,15 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                       </p>
                     </div>
                     <div className="space-y-2">
+                      {/* `metas_financeiras` não guarda valor realizado; sem essa
+                          fonte não há progresso real para exibir. */}
                       <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                        <m.div
-                          initial={{ width: 0 }}
-                          animate={{ width: '35%' }}
-                          className="h-full bg-primary rounded-full"
-                        />
+                        <div className="h-full w-0 bg-primary rounded-full" />
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-emerald-600">35% atingido</span>
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          Realizado não registrado
+                        </span>
                         <Button
                           aria-label="Excluir meta"
                           variant="ghost"
