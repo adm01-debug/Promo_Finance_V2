@@ -3456,6 +3456,7 @@
     "useCentrosCustoSelect",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -3520,6 +3521,7 @@
     "useCentrosCustoSelect",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -3589,6 +3591,7 @@
    ],
    "edges": [
     "asaas-proxy",
+    "cnpja-lookup",
     "external-data"
    ],
    "canais_realtime": [],
@@ -3601,7 +3604,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -7102,6 +7105,7 @@
     "useChavesPixFornecedor",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -7168,6 +7172,7 @@
     "useChavesPixFornecedor",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -7239,6 +7244,7 @@
     "validar_chave_pix_fornecedor"
    ],
    "edges": [
+    "cnpja-lookup",
     "external-data"
    ],
    "canais_realtime": [],
@@ -7250,7 +7256,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,

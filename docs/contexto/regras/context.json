@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
+  "sha": "8a94d28e83c7e6dd8c6388337e29687aaff1a55f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 12:22 UTC",
-  "files_total": 5239,
-  "code_files": 4719,
-  "code_lines": 672334
+  "generated_at": "2026-12-16 13:21 UTC",
+  "files_total": 5248,
+  "code_files": 4728,
+  "code_lines": 672917
  },
  "version": "1.3.2",
- "facts_hash": "8a071c061860d25d",
+ "facts_hash": "0c9e7a13d055fe23",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -345,8 +345,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1740,
-   ".tsx": 1483,
+   ".ts": 1745,
+   ".tsx": 1487,
    ".sql": 1349,
    ".mjs": 84,
    ".py": 46,
@@ -71839,12 +71839,14 @@
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "cnpja-lookup"
+    ],
     "rpc_transitive": [
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 108
+    "deps_count": 114
    },
    {
     "path": "/cobrancas",
@@ -72475,14 +72477,16 @@
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "cnpja-lookup"
+    ],
     "rpc_transitive": [
      "cadastrar_chave_pix_fornecedor",
      "log_audit",
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 103
+    "deps_count": 109
    },
    {
     "path": "/integracoes",
@@ -78216,7 +78220,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1277,
+  "components_count": 1282,
   "hooks": [
    {
     "name": "useContacts",
@@ -81936,8 +81940,8 @@
   },
   {
    "module": "src/components",
-   "files": 1274,
-   "lines": 209285,
+   "files": 1279,
+   "lines": 209639,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82231,7 +82235,7 @@
   {
    "module": "src/hooks",
    "files": 477,
-   "lines": 69014,
+   "lines": 69018,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82617,8 +82621,8 @@
   },
   {
    "module": "src/lib",
-   "files": 601,
-   "lines": 84456,
+   "files": 605,
+   "lines": 84675,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -83213,7 +83217,7 @@
   {
    "module": "supabase/functions",
    "files": 404,
-   "lines": 77587,
+   "lines": 77593,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -90438,7 +90442,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "CnpjaLookupSchema",
     "kind": "object",
-    "body": "{ cnpj: z.string().min(14), }",
+    "body": "{ cnpj: z.string().min(14), /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */ force: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -92387,6 +92391,11 @@
     "file": "src/components/shared/AdvancedSearchPopover.tsx",
     "name": "SeverityKey",
     "values": "critica | alta | media | baixa"
+   },
+   {
+    "file": "src/components/shared/situacao-cadastral.utils.ts",
+    "name": "GrupoSituacao",
+    "values": "regular | irregular | encerrada | desconhecida"
    },
    {
     "file": "src/components/theme/ThemeContext.ts",
@@ -99982,6 +99991,10 @@
     "text": "Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */}"
    },
    {
+    "file": "src/components/shared/BotaoBuscarCnpj.tsx",
+    "text": "Desabilitado enquanto o documento não tem 14 dígitos; o hook já avisa erro e rate limit."
+   },
+   {
     "file": "src/components/shared/ViewExportButton.tsx",
     "text": "* Apenas colunas visíveis (já filtradas pelo chamador) */"
    },
@@ -101152,6 +101165,10 @@
    {
     "file": "src/lib/bitrix/conexao.ts",
     "text": "`bitrix24-sync` (action `connection_status`) devolve apenas booleanos e datas."
+   },
+   {
+    "file": "src/lib/cadastro/preencher-campos.ts",
+    "text": "* Preenche apenas os campos vazios com os dados da consulta de CNPJ."
    },
    {
     "file": "src/lib/cobranca/reguaEtapas.ts",
@@ -102675,6 +102692,10 @@
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
+    "text": "* Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */"
+   },
+   {
+    "file": "supabase/functions/_shared/validation.ts",
     "text": "Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array)."
    },
    {
@@ -103160,6 +103181,10 @@
    {
     "file": "supabase/functions/cnpja-lookup/index.ts",
     "text": "Cliente admin para cache e rate limit"
+   },
+   {
+    "file": "supabase/functions/cnpja-lookup/index.ts",
+    "text": "1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo)."
    },
    {
     "file": "supabase/functions/cnpja-lookup/index.ts",
@@ -138661,6 +138686,12 @@
     "body": ""
    },
    {
+    "file": "src/components/clientes/ClienteFormFields.tsx",
+    "name": "aplicarConsulta",
+    "params": "resultado: CnpjaLookupResult",
+    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+   },
+   {
     "file": "src/components/cobranca/CustomerDeepScore.tsx",
     "name": "scoreDisponivel",
     "params": "valor: number | null | undefined",
@@ -138929,6 +138960,12 @@
     "name": "ValidarChavePixDialog",
     "params": "{ chave, onOpenChange }: ValidarChavePixDialogProps",
     "body": "const [ref, setRef] = useState(''); const validar = useValidarChavePix(); useEffect(() => { if (chave) setRef(''); }, [chave]); const refLimpa = ref.trim(); const refCurta = refLimpa.length > 0 && refLimpa.length < MIN_REF_VIDEO; const podeEnviar = refLimpa.length >= MIN_REF_VIDEO && !validar.isPending; const enviar = () => { if (!chave) return; validar.mutate( { chaveId: chave.id, fornecedorId: chave.fornecedor_id, videoValidacaoRef: refLimpa }, { onSuccess: () => onOpenChange(false) } ); }; re …"
+   },
+   {
+    "file": "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
+    "name": "aplicarConsulta",
+    "params": "resultado: CnpjaLookupResult",
+    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
    },
    {
     "file": "src/components/nfe/DANFEGenerator.tsx",
@@ -150151,6 +150188,50 @@
    {
     "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
     "name": "não-admin só lê: sem adicionar, toggle nem excluir"
+   },
+   {
+    "file": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+    "name": "BotaoBuscarCnpj"
+   },
+   {
+    "file": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+    "name": "fica desabilitado enquanto o CNPJ não tem 14 dígitos"
+   },
+   {
+    "file": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+    "name": "consulta sem máscara e devolve o resultado"
+   },
+   {
+    "file": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+    "name": "reconsulta manual manda force=true"
+   },
+   {
+    "file": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+    "name": "erro da consulta não chama onResultado (o hook já avisa)"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "SituacaoCadastralBadge"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "mostra rótulo legível para as situações da Receita"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "classifica ATIVA como regular e BAIXADA como encerrada"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "situação ausente não vira badge verde"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "renderiza o rótulo da situação"
+   },
+   {
+    "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+    "name": "com data de consulta o badge expõe o detalhe da consulta"
    },
    {
     "file": "src/components/shared/saved-filters-bar/__tests__/SavePresetDialog.test.tsx",
@@ -162039,6 +162120,50 @@
    {
     "file": "src/lib/bitrix/__tests__/estagios.test.ts",
     "name": "filtra pelo status e ordena por criação"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "mapearCnpjParaCadastro"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "traduz razão social, nome fantasia, endereço, cidade, UF e ramo"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "não devolve chave sem conteúdo (não apaga o que o usuário digitou)"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "endereço sem complemento/bairro não deixa separador solto"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "ignora UF inválida em vez de gravar lixo"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+    "name": "sem dados devolve objeto vazio"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+    "name": "preencherCamposVazios"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+    "name": "preenche só o que está vazio e preserva o digitado"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+    "name": "respeita a lista de campos permitidos do formulário"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+    "name": "ignora valor vazio vindo da consulta"
+   },
+   {
+    "file": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+    "name": "trata espaço em branco como campo vazio"
    },
    {
     "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
@@ -232478,12 +232603,19 @@
   },
   "src/components/clientes/ClienteFormFields.tsx": {
    "path": "src/components/clientes/ClienteFormFields.tsx",
-   "lines": 288,
+   "lines": 337,
    "exports": [
     "function ClienteFormFields"
    ],
    "rule_comments": [
     "Limite de Crédito */}"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarConsulta",
+     "params": "resultado: CnpjaLookupResult",
+     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+    }
    ]
   },
   "src/components/clientes/PortalClientePanel.tsx": {
@@ -242238,9 +242370,16 @@
   },
   "src/components/fornecedores/form/FornecedorDadosBasicos.tsx": {
    "path": "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-   "lines": 105,
+   "lines": 147,
    "exports": [
     "function FornecedorDadosBasicos"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarConsulta",
+     "params": "resultado: CnpjaLookupResult",
+     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+    }
    ]
   },
   "src/components/fornecedores/form/FornecedorObservacoes.tsx": {
@@ -247090,6 +247229,16 @@
     }
    ]
   },
+  "src/components/shared/BotaoBuscarCnpj.tsx": {
+   "path": "src/components/shared/BotaoBuscarCnpj.tsx",
+   "lines": 58,
+   "exports": [
+    "function BotaoBuscarCnpj"
+   ],
+   "rule_comments": [
+    "Desabilitado enquanto o documento não tem 14 dígitos; o hook já avisa erro e rate limit."
+   ]
+  },
   "src/components/shared/ColumnVisibilityMenu.tsx": {
    "path": "src/components/shared/ColumnVisibilityMenu.tsx",
    "lines": 83,
@@ -247117,6 +247266,13 @@
    "lines": 367,
    "exports": [
     "function SavedFiltersBar"
+   ]
+  },
+  "src/components/shared/SituacaoCadastralBadge.tsx": {
+   "path": "src/components/shared/SituacaoCadastralBadge.tsx",
+   "lines": 45,
+   "exports": [
+    "function SituacaoCadastralBadge"
    ]
   },
   "src/components/shared/StandardFilterSection.tsx": {
@@ -247172,6 +247328,47 @@
    ],
    "rule_comments": [
     "* Apenas colunas visíveis (já filtradas pelo chamador) */"
+   ]
+  },
+  "src/components/shared/situacao-cadastral.utils.ts": {
+   "path": "src/components/shared/situacao-cadastral.utils.ts",
+   "lines": 57,
+   "exports": [
+    "type GrupoSituacao",
+    "interface EstiloSituacao",
+    "function normalizarSituacao",
+    "function descreverSituacao"
+   ],
+   "enums": [
+    {
+     "name": "GrupoSituacao",
+     "values": "regular | irregular | encerrada | desconhecida"
+    }
+   ]
+  },
+  "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx": {
+   "path": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "BotaoBuscarCnpj",
+    "fica desabilitado enquanto o CNPJ não tem 14 dígitos",
+    "consulta sem máscara e devolve o resultado",
+    "reconsulta manual manda force=true",
+    "erro da consulta não chama onResultado (o hook já avisa)"
+   ]
+  },
+  "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx": {
+   "path": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "SituacaoCadastralBadge",
+    "mostra rótulo legível para as situações da Receita",
+    "classifica ATIVA como regular e BAIXADA como encerrada",
+    "situação ausente não vira badge verde",
+    "renderiza o rótulo da situação",
+    "com data de consulta o badge expõe o detalhe da consulta"
    ]
   },
   "src/components/shared/saved-filters-bar/PresetListItem.tsx": {
@@ -254507,12 +254704,13 @@
   },
   "src/hooks/useCnpjaLookup.ts": {
    "path": "src/hooks/useCnpjaLookup.ts",
-   "lines": 97,
+   "lines": 101,
    "exports": [
     "interface CnpjaCnae",
     "interface CnpjaEndereco",
     "interface CnpjaData",
     "interface CnpjaLookupResult",
+    "type CnpjaLookupInput",
     "function useCnpjaLookup"
    ],
    "invokes": [
@@ -274652,6 +274850,50 @@
      "params": "key: string, type?: 'cpf' | 'cnpj' | 'phone' | 'email' | 'random'",
      "body": "const cleanKey = key.trim(); if (!type) { const cleanDigits = cleanKey.replace(/\\D/g, ''); if (cleanDigits.length === 11 && validateCPF(cleanDigits)) return true; if (cleanDigits.length === 14 && validateCNPJ(cleanDigits)) return true; if ((cleanDigits.length === 10 || cleanDigits.length === 11) && validatePhone(cleanDigits)) { return true; } if (cleanKey.includes('@') && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanKey)) return true; if (/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ …"
     }
+   ]
+  },
+  "src/lib/cadastro/mapear-cnpj-cadastro.ts": {
+   "path": "src/lib/cadastro/mapear-cnpj-cadastro.ts",
+   "lines": 43,
+   "exports": [
+    "type CamposPreenchiveisPorCnpj",
+    "function mapearCnpjParaCadastro"
+   ]
+  },
+  "src/lib/cadastro/preencher-campos.ts": {
+   "path": "src/lib/cadastro/preencher-campos.ts",
+   "lines": 35,
+   "exports": [
+    "interface ResultadoPreenchimento",
+    "function preencherCamposVazios"
+   ],
+   "rule_comments": [
+    "* Preenche apenas os campos vazios com os dados da consulta de CNPJ."
+   ]
+  },
+  "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts": {
+   "path": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "mapearCnpjParaCadastro",
+    "traduz razão social, nome fantasia, endereço, cidade, UF e ramo",
+    "não devolve chave sem conteúdo (não apaga o que o usuário digitou)",
+    "endereço sem complemento/bairro não deixa separador solto",
+    "ignora UF inválida em vez de gravar lixo",
+    "sem dados devolve objeto vazio"
+   ]
+  },
+  "src/lib/cadastro/__tests__/preencher-campos.test.ts": {
+   "path": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "preencherCamposVazios",
+    "preenche só o que está vazio e preserva o digitado",
+    "respeita a lista de campos permitidos do formulário",
+    "ignora valor vazio vindo da consulta",
+    "trata espaço em branco como campo vazio"
    ]
   },
   "src/lib/cobranca/reguaEtapas.ts": {
@@ -294999,7 +295241,7 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 482,
+   "lines": 484,
    "exports": [
     "const buildCorsHeaders",
     "function validatePayload",
@@ -295098,7 +295340,7 @@
     {
      "name": "CnpjaLookupSchema",
      "kind": "object",
-     "body": "{ cnpj: z.string().min(14), }",
+     "body": "{ cnpj: z.string().min(14), /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */ force: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -295252,6 +295494,7 @@
    ],
    "rule_comments": [
     "o payload entre versões e campo ausente não pode derrubar o evento.",
+    "* Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */",
     "Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array).",
     "Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array)."
    ],
@@ -299350,7 +299593,7 @@
   },
   "supabase/functions/cnpja-lookup/index.ts": {
    "path": "supabase/functions/cnpja-lookup/index.ts",
-   "lines": 323,
+   "lines": 327,
    "tables": [
     {
      "table": "cnpja_cache",
@@ -299398,6 +299641,7 @@
    "rule_comments": [
     "P3: cache persistente em cnpja_cache + rate limit por usuário.",
     "Cliente admin para cache e rate limit",
+    "1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).",
     "2) Rate limit antes de chamada externa"
    ],
    "doc": "Edge Function: cnpja-lookup Consulta dados cadastrais e tributários de CNPJ via API CNPJá Plus. P3: cache persistente em cnpja_cache + rate limit por usuário.",
@@ -316568,10 +316812,33 @@
   }
  },
  "git": {
-  "sha": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
+  "sha": "8a94d28e83c7e6dd8c6388337e29687aaff1a55f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8a94d28",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)",
+    "files": [
+     "docs/receitafederal/PLANO_MELHORIAS_100_ETAPAS_CADASTRO_FISCAL.md",
+     "src/components/clientes/ClienteFormFields.tsx",
+     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
+     "src/components/shared/BotaoBuscarCnpj.tsx",
+     "src/components/shared/SituacaoCadastralBadge.tsx",
+     "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+     "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+     "src/components/shared/situacao-cadastral.utils.ts",
+     "src/hooks/useCnpjaLookup.ts",
+     "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+     "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+     "src/lib/cadastro/mapear-cnpj-cadastro.ts",
+     "src/lib/cadastro/preencher-campos.ts",
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/cnpja-lookup/index.ts"
+    ]
+   },
    {
     "sha": "4784f6e",
     "date": "2026-12-16",
@@ -316923,19 +317190,13 @@
      "supabase/functions/whatsapp-ia-proativo/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index_test.ts"
     ]
-   },
-   {
-    "sha": "2dc380a",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/lib/zappWeb.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/_shared/validation.ts",
+    2
+   ],
    [
     "supabase/functions/asaas-webhook/index.test.ts",
     2
@@ -316957,63 +317218,59 @@
     2
    ],
    [
-    ".impeccable/hook.cache.json",
-    2
-   ],
-   [
-    ".github/workflows/auto-update-pr-branch.yml",
+    "docs/receitafederal/PLANO_MELHORIAS_100_ETAPAS_CADASTRO_FISCAL.md",
     1
    ],
    [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
+    "src/components/clientes/ClienteFormFields.tsx",
     1
    ],
    [
-    "docs/REAUDITORIA_FINAL.md",
+    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
     1
    ],
    [
-    "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+    "src/components/shared/BotaoBuscarCnpj.tsx",
     1
    ],
    [
-    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "src/components/shared/SituacaoCadastralBadge.tsx",
     1
    ],
    [
-    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+    "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
+    "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "src/components/shared/situacao-cadastral.utils.ts",
     1
    ],
    [
-    "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
+    "src/hooks/useCnpjaLookup.ts",
     1
    ],
    [
-    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
     1
    ],
    [
-    "src/components/relatorios/RelatoriosModelos.tsx",
+    "src/lib/cadastro/__tests__/preencher-campos.test.ts",
     1
    ],
    [
-    "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "src/lib/cadastro/mapear-cnpj-cadastro.ts",
     1
    ],
    [
-    "src/pages/Relatorios.catalogo.ts",
+    "src/lib/cadastro/preencher-campos.ts",
     1
    ],
    [
-    "src/pages/Relatorios.tsx",
+    "supabase/functions/cnpja-lookup/index.ts",
     1
    ]
   ]

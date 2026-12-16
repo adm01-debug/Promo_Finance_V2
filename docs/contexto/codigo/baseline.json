@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4784f6ec2d492563408d4ff6456fefe2273dfa52",
+  "commit": "8a94d28e83c7e6dd8c6388337e29687aaff1a55f",
   "branch": "main",
-  "data_commit": "2026-12-16T12:21:28Z",
+  "data_commit": "2026-12-16T09:44:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a94d28",
+    "data": "2026-12-16",
+    "assunto": "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)"
+   },
    {
     "sha": "4784f6e",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "db18303",
     "data": "2026-12-15",
     "assunto": "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)"
-   },
-   {
-    "sha": "f50defd",
-    "data": "2026-12-15",
-    "assunto": "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)"
    }
   ],
-  "arquivos_mudados_7d": 627,
+  "arquivos_mudados_7d": 639,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 210
+    "mudancas": 211
    },
    {
     "pasta": "src/components/contabilidade",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 347
+    "commits": 348
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 32
+    "commits": 31
    },
    {
     "autor": "Copilot App",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5205,
-  "arquivos_codigo": 3369,
-  "linhas_codigo": 579418,
+  "arquivos_total": 5214,
+  "arquivos_codigo": 3378,
+  "linhas_codigo": 579992,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 142,
-  "componentes": 1100,
+  "modulos": 143,
+  "componentes": 1102,
   "hooks": 346,
   "edge_functions": 123,
   "tabelas": 342,
   "migrations": 1252,
   "cron_jobs": 40,
-  "testes": 997,
+  "testes": 1001,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -711,8 +711,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1274,
-   "linhas": 208011
+   "arquivos": 1279,
+   "linhas": 208360
   },
   "src/config": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/hooks": {
    "arquivos": 477,
-   "linhas": 68537
+   "linhas": 68541
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -735,8 +735,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 601,
-   "linhas": 83855
+   "arquivos": 605,
+   "linhas": 84070
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 404,
-   "linhas": 77183
+   "linhas": 77189
   },
   "supabase/tests": {
    "arquivos": 2,

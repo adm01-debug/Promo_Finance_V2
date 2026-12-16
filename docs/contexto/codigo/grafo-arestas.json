@@ -1970,11 +1970,16 @@
    "src/lib/utils.ts"
   ],
   "src/components/clientes/ClienteFormFields.tsx": [
+   "src/components/shared/BotaoBuscarCnpj.tsx",
+   "src/components/shared/SituacaoCadastralBadge.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useCnpjaLookup.ts",
+   "src/lib/cadastro/mapear-cnpj-cadastro.ts",
+   "src/lib/cadastro/preencher-campos.ts",
    "src/lib/masks.ts"
   ],
   "src/components/clientes/PortalClientePanel.tsx": [
@@ -5001,9 +5006,14 @@
    "src/lib/masks.ts"
   ],
   "src/components/fornecedores/form/FornecedorDadosBasicos.tsx": [
+   "src/components/shared/BotaoBuscarCnpj.tsx",
+   "src/components/shared/SituacaoCadastralBadge.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/input.tsx",
+   "src/hooks/useCnpjaLookup.ts",
+   "src/lib/cadastro/mapear-cnpj-cadastro.ts",
+   "src/lib/cadastro/preencher-campos.ts",
    "src/lib/masks.ts"
   ],
   "src/components/fornecedores/form/FornecedorObservacoes.tsx": [
@@ -6678,6 +6688,10 @@
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx"
   ],
+  "src/components/shared/BotaoBuscarCnpj.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/useCnpjaLookup.ts"
+  ],
   "src/components/shared/ColumnVisibilityMenu.tsx": [
    "src/components/shared/ColumnVisibilityMenu.utils.ts",
    "src/components/ui/button.tsx",
@@ -6699,6 +6713,11 @@
    "src/hooks/useSavedFilterSubscriptions.ts",
    "src/hooks/useSavedFilters.ts",
    "src/hooks/useWebPushSubscription.ts"
+  ],
+  "src/components/shared/SituacaoCadastralBadge.tsx": [
+   "src/components/shared/situacao-cadastral.utils.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/tooltip.tsx"
   ],
   "src/components/shared/StandardFilterSection.tsx": [
    "src/components/ui/card.tsx",
@@ -9318,6 +9337,9 @@
    "src/lib/brazilian-validators/cnpj.ts",
    "src/lib/brazilian-validators/cpf.ts",
    "src/lib/brazilian-validators/phone.ts"
+  ],
+  "src/lib/cadastro/mapear-cnpj-cadastro.ts": [
+   "src/hooks/useCnpjaLookup.ts"
   ],
   "src/lib/cfc-validator.ts": [
    "src/hooks/usePlanoContas.ts"

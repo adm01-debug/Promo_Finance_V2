@@ -1543,7 +1543,7 @@
    "modulo": "components/clientes",
    "arquivos": 7,
    "testes": 2,
-   "linhas": 1916,
+   "linhas": 1965,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1554,6 +1554,7 @@
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasPagar",
@@ -1591,6 +1592,7 @@
    "hooks_definidos": [],
    "edges": [
     "asaas-proxy",
+    "cnpja-lookup",
     "external-data"
    ],
    "tabelas": [
@@ -1655,10 +1657,12 @@
    "depende_de_modulos": [
     "components/custom-fields",
     "components/navigation",
+    "components/shared",
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/cadastro"
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
@@ -1666,6 +1670,7 @@
     "framer-motion",
     "lucide-react",
     "react-hook-form",
+    "sonner",
     "zod"
    ]
   },
@@ -4500,7 +4505,7 @@
    "modulo": "components/fornecedores",
    "arquivos": 9,
    "testes": 1,
-   "linhas": 1463,
+   "linhas": 1505,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4512,6 +4517,7 @@
     "useChavesPixFornecedor",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useConfetti",
     "useContasBancarias",
     "useContasPagar",
@@ -4544,6 +4550,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "cnpja-lookup",
     "external-data"
    ],
    "tabelas": [
@@ -4611,7 +4618,8 @@
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/cadastro"
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
@@ -4619,6 +4627,7 @@
     "framer-motion",
     "lucide-react",
     "react-hook-form",
+    "sonner",
     "zod"
    ]
   },
@@ -5716,6 +5725,7 @@
     "useClassificacaoTributaria",
     "useClientes",
     "useClientesPaginated",
+    "useCnpjaLookup",
     "useCobrancaKPIs",
     "useComentariosAprovacao",
     "useComparativoPeriodos",
@@ -5944,6 +5954,7 @@
     "bitrix24-sync",
     "bling-proxy",
     "categorizar-despesa",
+    "cnpja-lookup",
     "conciliacao-ia",
     "conciliacao-proxy",
     "enviar-sms-cobranca",
@@ -6685,21 +6696,24 @@
   },
   {
    "modulo": "components/shared",
-   "arquivos": 16,
-   "testes": 1,
-   "linhas": 2126,
+   "arquivos": 19,
+   "testes": 3,
+   "linhas": 2283,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 14,
+   "componentes": 16,
    "hooks_locais": [
     "useAuth",
+    "useCnpjaLookup",
     "useSavedFilterSubscriptions",
     "useToast",
     "useWebPushSubscription"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "cnpja-lookup"
+   ],
    "tabelas": [
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -6742,6 +6756,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/clientes",
     "components/conciliacao",
     "components/contabilidade",
     "components/contas-pagar",
@@ -7788,7 +7803,7 @@
    "modulo": "hooks",
    "arquivos": 293,
    "testes": 12,
-   "linhas": 43991,
+   "linhas": 43995,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9693,6 +9708,7 @@
     "hooks/bling",
     "hooks/saved-filter-alerts",
     "lib",
+    "lib/cadastro",
     "pages",
     "pages/ContasPagar",
     "pages/admin",
@@ -10896,6 +10912,59 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/cadastro",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 76,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useCnpjaLookup"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "cnpja-lookup"
+   ],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_BLING_CLIENT_ID",
+    "VITE_RT_REF_CBS",
+    "VITE_RT_REF_IBS",
+    "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY",
+    "VITE_ZAPP_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/clientes",
+    "components/fornecedores"
+   ],
+   "depende_de_modulos": [
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "react-hook-form"
+   ]
+  },
+  {
    "modulo": "lib/cobranca",
    "arquivos": 1,
    "testes": 1,
@@ -12080,6 +12149,7 @@
     "useClientes",
     "useClientesPaginated",
     "useCnaes",
+    "useCnpjaLookup",
     "useCobrancaKPIs",
     "useComentariosAprovacao",
     "useCompararBaseline",
@@ -12445,6 +12515,7 @@
     "bling-proxy",
     "calcular-health-score-operacional",
     "categorizar-despesa",
+    "cnpja-lookup",
     "conciliacao-ia",
     "conciliacao-proxy",
     "contabilizar-evento",

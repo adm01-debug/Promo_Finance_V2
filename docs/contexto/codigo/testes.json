@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 997,
+ "total": 1001,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 891
+  "unit": 895
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 678
+   "arquivos": 682
   },
   {
    "padrao": "outro",
@@ -2627,6 +2627,26 @@
     "src/components/security/IpWhitelistPanel.tsx"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/components/shared/BotaoBuscarCnpj.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/components/shared/SituacaoCadastralBadge.tsx",
+    "src/components/shared/situacao-cadastral.utils.ts",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/shared/saved-filters-bar/__tests__/SavePresetDialog.test.tsx",
@@ -5544,6 +5564,25 @@
     "src/lib/bitrix/estagios.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/hooks/useCnpjaLookup.ts",
+    "src/lib/cadastro/mapear-cnpj-cadastro.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/cadastro/__tests__/preencher-campos.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/lib/cadastro/preencher-campos.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
@@ -9380,10 +9419,13 @@
   "src/components/security/GeoBlocksSection.tsx": 1,
   "src/components/security/GeoRestrictionPanel.tsx": 1,
   "src/components/security/IpWhitelistPanel.tsx": 1,
+  "src/components/shared/BotaoBuscarCnpj.tsx": 1,
   "src/components/shared/RascunhoBanner.tsx": 1,
+  "src/components/shared/SituacaoCadastralBadge.tsx": 1,
   "src/components/shared/StandardFilterSection.tsx": 1,
   "src/components/shared/StandardTableCard.tsx": 1,
   "src/components/shared/saved-filters-bar/SavePresetDialog.tsx": 1,
+  "src/components/shared/situacao-cadastral.utils.ts": 1,
   "src/components/simuladores/SimuladorAntecipacao.tsx": 1,
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": 1,
   "src/components/tributario/CertificadoAusenteAlert.tsx": 1,
@@ -9425,7 +9467,7 @@
   "src/components/ui/query-boundary.tsx": 1,
   "src/components/ui/table.tsx": 1,
   "src/components/ui/tabs.tsx": 6,
-  "src/components/ui/tooltip.tsx": 18,
+  "src/components/ui/tooltip.tsx": 19,
   "src/components/usuarios/ConviteUsuarioDialog.tsx": 1,
   "src/config/env.ts": 2,
   "src/config/reforma-tributaria.ts": 7,
@@ -9490,7 +9532,7 @@
   "src/hooks/useCentrosCusto.ts": 2,
   "src/hooks/useCertificadosDigitais.ts": 2,
   "src/hooks/useChavesPixFornecedor.ts": 1,
-  "src/hooks/useCnpjaLookup.ts": 2,
+  "src/hooks/useCnpjaLookup.ts": 3,
   "src/hooks/useCobrancas.ts": 1,
   "src/hooks/useComplianceKpis.ts": 1,
   "src/hooks/useConciliacao.ts": 1,
@@ -9607,6 +9649,8 @@
   "src/lib/bitrix/estagios.ts": 1,
   "src/lib/boot-health.ts": 1,
   "src/lib/brazilian-validators.ts": 2,
+  "src/lib/cadastro/mapear-cnpj-cadastro.ts": 1,
+  "src/lib/cadastro/preencher-campos.ts": 1,
   "src/lib/cashflow-scenarios.ts": 1,
   "src/lib/cfc-validator.ts": 1,
   "src/lib/clickable.ts": 1,

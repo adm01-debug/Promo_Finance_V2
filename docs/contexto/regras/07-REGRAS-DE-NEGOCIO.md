@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4784f6ec2d` · branch `main` · 2026-12-16 12:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a94d28e83` · branch `main` · 2026-12-16 13:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1743,6 +1743,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StatusObrigacao | pendente \| em_andamento \| transmitida \| atrasada \| nao_aplicavel | `src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts` |
 | TipoRelatorio | dre-tributario \| balancete \| comparativo \| creditos \| carga-efetiva | `src/components/reforma-tributaria/RelatoriosContabeisTributarios.types.ts` |
 | SeverityKey | critica \| alta \| media \| baixa | `src/components/shared/AdvancedSearchPopover.tsx` |
+| GrupoSituacao | regular \| irregular \| encerrada \| desconhecida | `src/components/shared/situacao-cadastral.utils.ts` |
 | Theme | light \| dark \| system | `src/components/theme/ThemeContext.ts` |
 | AbaCatalogos | coerencia \| benchmarks \| beneficios | `src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx` |
 | StatusNFOCR | pendente \| processando \| processada \| erro | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | VALID_TABS | 'inicio', 'plano', 'lancamentos', 'razao', 'livro-razao', 'balancete', 'indices', 'dre', 'auto', 'elisao', 'integracoes', 'auditoria', 'ecd', 'ecf', | `src/pages/Contabilidade.helpers.ts` |
 | EventKind | jit \| profile_sync | `src/pages/admin/AuditSsoProfileSync.helpers.ts` |
 | StatusBucket | all \| 2xx \| 4xx \| 5xx | `src/pages/admin/ScimAudit.types.ts` |
-| AppRole | admin \| financeiro \| operacional \| visualizador | `src/pages/admin/shared-filters-admin/types.ts` |
-| … +60 linhas — lista completa em `context.json` | | |
+| … +61 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2245,7 +2245,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **CnpjaLookupSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { cnpj: z.string().min(14), }
+  { cnpj: z.string().min(14), /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */ force: z.boolean().optional(), }
   ```
 - **EnviarAlertaEmailSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -3032,6 +3032,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   
   ```
+- **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/clientes/ClienteFormFields.tsx`
+  ```
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
+  ```
 - **scoreDisponivel(valor: number | null | undefined)** — `src/components/cobranca/CustomerDeepScore.tsx`
   ```
   
@@ -3211,6 +3215,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **ValidarChavePixDialog({ chave, onOpenChange }: ValidarChavePixDialogProps)** — `src/components/fornecedores/ChavePixFornecedorDialogs.tsx`
   ```
   const [ref, setRef] = useState(''); const validar = useValidarChavePix(); useEffect(() => { if (chave) setRef(''); }, [chave]); const refLimpa = ref.trim(); const refCurta = refLimpa.length > 0 && refLimpa.length < MIN_REF_VIDEO; const podeEnviar = refLimpa.length >= MIN_REF_VIDEO && !validar.isPending; const enviar = () => { if (!chave) return; validar.mutate( { chaveId: chave.id, fornecedorId: chave.fornecedor_id, videoValidacaoRef: refLimpa }, { onSuccess: () => onOpenChange(false) } ); }; re …
+  ```
+- **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/fornecedores/form/FornecedorDadosBasicos.tsx`
+  ```
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
   ```
 - **generatePDF()** — `src/components/nfe/DANFEGenerator.tsx`
   ```
@@ -6197,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7492 testes em 772 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7514 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6501,7 +6509,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
-| … +472 linhas — lista completa em `context.json` | | |
+| … +476 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6978,6 +6986,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | A validação só roda na gravação: na prévia a ausência de alertas não | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx` |
 | CBS/IBS compensável não entra, então a % não pode incluir esses valores. | `src/components/reforma-tributaria/ResultadoTributos.tsx` |
 | Achado 9 do ADR-003: alíquota antiga assumida pelo motor não pode passar em silêncio */} | `src/components/reforma-tributaria/ResultadoTributos.tsx` |
+| Desabilitado enquanto o documento não tem 14 dígitos; o hook já avisa erro e rate limit. | `src/components/shared/BotaoBuscarCnpj.tsx` |
 | * Apenas colunas visíveis (já filtradas pelo chamador) */ | `src/components/shared/ViewExportButton.tsx` |
 | o nominal: a convenção líquida é a regra do projeto e este arquivo era | `src/components/tesouraria/ProjectedCashFlowChart.tsx` |
 | Preview, validação e UPSERT em lote | `src/components/tributario/CsvImportDialog.tsx` |
@@ -7124,5 +7133,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | - limit 1, mais recente | `src/hooks/useLastSsoProfileSync.ts` |
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
-| O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +854 linhas — lista completa em `context.json` | |
+| … +858 linhas — lista completa em `context.json` | |

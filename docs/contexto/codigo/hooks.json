@@ -3057,7 +3057,7 @@
    "hooks_exportados": [
     "useCnpjaLookup"
    ],
-   "linhas": 96,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3066,13 +3066,17 @@
    ],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/clientes/ClienteFormFields.tsx",
+    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
+    "src/components/shared/BotaoBuscarCnpj.tsx",
+    "src/lib/cadastro/mapear-cnpj-cadastro.ts",
     "src/pages/tributario/OnboardingTributario.helpers.ts",
     "src/pages/tributario/OnboardingTributario.parts.tsx",
     "src/pages/tributario/OnboardingTributario.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useCobrancas.ts",

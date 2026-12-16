@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1100,
+ "total": 1102,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -3446,7 +3446,7 @@
     "ClienteFormFields"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 336,
    "dominio": "components/clientes",
    "hooks_locais": [],
    "tabelas": [],
@@ -8345,7 +8345,7 @@
     "FornecedorDadosBasicos"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 146,
    "dominio": "components/fornecedores",
    "hooks_locais": [],
    "tabelas": [],
@@ -11297,6 +11297,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/shared/BotaoBuscarCnpj.tsx",
+   "exports": [
+    "BotaoBuscarCnpj"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components/shared",
+   "hooks_locais": [
+    "useCnpjaLookup"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/shared/ColumnVisibilityMenu.tsx",
    "exports": [
     "ColumnDef",
@@ -11422,6 +11438,20 @@
     "useSavedFilterSubscriptions",
     "useWebPushSubscription"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/shared/SituacaoCadastralBadge.tsx",
+   "exports": [
+    "SituacaoCadastralBadge"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "dominio": "components/shared",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -12782,7 +12812,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 514,
+   "usado_por": 515,
    "orfao": false
   },
   {
@@ -12831,7 +12861,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 612,
+   "usado_por": 613,
    "orfao": false
   },
   {
@@ -13904,7 +13934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {

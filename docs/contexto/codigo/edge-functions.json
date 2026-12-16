@@ -946,7 +946,7 @@
    "nome": "cnpja-lookup",
    "entrada": "supabase/functions/cnpja-lookup/index.ts",
    "arquivos": 1,
-   "linhas": 322,
+   "linhas": 326,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2393,
- "arestas": 10519,
+ "nos": 2398,
+ "arestas": 10535,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 614
+   "importado_por": 615
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 515
+   "importado_por": 516
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -93,12 +93,12 @@
    "importado_por": 80
   },
   {
-   "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 76
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 77
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 75
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "importado_por": 76
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -282,7 +282,7 @@
   {
    "modulo": "hooks",
    "depende_de": 32,
-   "importado_por": 75
+   "importado_por": 76
   },
   {
    "modulo": "components/ui",
@@ -355,6 +355,11 @@
    "importado_por": 4
   },
   {
+   "modulo": "components/shared",
+   "depende_de": 3,
+   "importado_por": 10
+  },
+  {
    "modulo": "config",
    "depende_de": 0,
    "importado_por": 13
@@ -368,11 +373,6 @@
    "modulo": "pages/tributario",
    "depende_de": 11,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/auth",
-   "depende_de": 9,
-   "importado_por": 3
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

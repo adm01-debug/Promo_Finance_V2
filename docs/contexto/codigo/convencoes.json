@@ -6,7 +6,7 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (871)",
+   "src/components (873)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (336)",
+   "src/lib (338)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (678)",
+   "co-localizado (__tests__) (682)",
    "outro (153)",
    "co-localizado (*.test) (107)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (51%)",
+  "servicos": "kebab-case (52%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
  "barrels_index": 43,
  "extensao_componentes": [
-  ".tsx (1100)"
+  ".tsx (1102)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)",
    "fix(ci): evita tempestade de runs no auto-update de branches (#1211)",
    "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)",
    "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)",
-   "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)",
-   "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)"
+   "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
