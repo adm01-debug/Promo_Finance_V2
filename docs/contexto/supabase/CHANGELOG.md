@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 05:26 UTC
+
+- **functions** alterado (1): `public.log_audit(p_table_name text, p_record_id uuid, p_action text, p_details text, p_old_data jsonb, p_new_data jsonb)`
+
 ## 2026-12-15 19:54 UTC
 
 - **functions** alterado (5): `public.arquivar_competencia_financeira(p_tabela text, p_id uuid)`, `public.cleanup_log_tables()`, `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.purge_old_rows(p_table regclass, p_column text, p_days integer, p_where text, p_batch integer, p_max_batches integer)`

@@ -84416,6 +84416,10 @@
               "hits": 1
             },
             {
+              "file": "src/lib/seguranca/exportacao-auditada.ts",
+              "hits": 1
+            },
+            {
               "file": "src/pages/AuditLogs.tsx",
               "hits": 1
             },
@@ -84444,7 +84448,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [],
           "triggers": [],
