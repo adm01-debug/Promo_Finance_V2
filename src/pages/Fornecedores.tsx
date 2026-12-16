@@ -205,6 +205,7 @@ export default function Fornecedores() {
               columns={fornecedoresColumns}
               filename="fornecedores"
               title="Relatório de Fornecedores"
+              recurso="fornecedores"
             />
             <Button
               size="lg"
