@@ -188,6 +188,7 @@ export default function ContasReceber() {
           columns={contasReceberColumns}
           filename="contas_receber"
           title="Relatório de Contas a Receber"
+          recurso="contas_receber"
           empresa={empresas.find((e) => e.id === empresaFilter)}
           kpis={kpis}
         />
