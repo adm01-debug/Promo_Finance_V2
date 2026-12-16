@@ -51,15 +51,7 @@ BEGIN
       );
   END IF;
 
-  SELECT COALESCE(
-    (SELECT cf.aprovadores_obrigatorios
-       FROM public.configuracoes_aprovacao cf
-      WHERE cf.ativo
-        AND (cf.empresa_id IS NULL OR cf.empresa_id = v_empresa_id)
-      ORDER BY cf.valor_minimo_aprovacao ASC NULLS LAST
-      LIMIT 1),
-    1
-  ) INTO v_quorum;
+  v_quorum := private.quorum_aprovacao(v_empresa_id, v_valor);
 
   INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
   VALUES (p_solicitacao_id, v_uid)

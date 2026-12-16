@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 11:21 UTC
+
+- **functions** adicionado (1): `private.quorum_aprovacao(p_empresa_id uuid, p_valor numeric)`
+- **functions** alterado (5): `private.alcada_limite_analista()`, `private.aprovador_na_alcada(p_user_id uuid, p_valor numeric)`, `private.contas_pagar_alcada_aprovacao()`, `private.pagamento_fornecedor_aprovado(p_conta_pagar_id uuid, p_valor numeric)`, `public.aprovar_solicitacao_pagamento(p_solicitacao_id uuid)`
+- **migrations** adicionado (2): `20261221120000_quorum_aprovacao_por_faixa_de_valor`, `20261221130000_alcada_regra_da_empresa_antes_da_geral`
+
 ## 2026-12-16 05:26 UTC
 
 - **functions** alterado (1): `public.log_audit(p_table_name text, p_record_id uuid, p_action text, p_details text, p_old_data jsonb, p_new_data jsonb)`

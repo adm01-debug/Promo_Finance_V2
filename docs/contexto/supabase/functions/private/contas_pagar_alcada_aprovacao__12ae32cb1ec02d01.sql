@@ -50,13 +50,22 @@ BEGIN
             );
   END IF;
 
+  -- Mesma faixa da RPC: a mais alta cujo piso <= valor (empresa antes da
+  -- global). O limite abaixo e o piso da faixa aplicavel: conta sem faixa
+  -- ativa nao exige solicitacao de aprovacao.
   SELECT COALESCE(cf.valor_minimo_aprovacao, 0),
-         COALESCE(cf.aprovadores_obrigatorios, 1)
+         private.quorum_aprovacao(NEW.empresa_id, GREATEST(OLD.valor, NEW.valor))
     INTO v_limite, v_quorum
   FROM public.configuracoes_aprovacao cf
   WHERE cf.ativo IS TRUE
     AND (cf.empresa_id IS NULL OR cf.empresa_id = NEW.empresa_id)
-  ORDER BY cf.valor_minimo_aprovacao ASC NULLS LAST
+  ORDER BY COALESCE(cf.empresa_id = NEW.empresa_id, false) DESC,
+           (cf.valor_minimo_aprovacao IS NULL
+            OR cf.valor_minimo_aprovacao <= GREATEST(OLD.valor, NEW.valor)) DESC,
+           CASE WHEN cf.valor_minimo_aprovacao IS NULL
+                     OR cf.valor_minimo_aprovacao <= GREATEST(OLD.valor, NEW.valor)
+                THEN cf.valor_minimo_aprovacao END DESC NULLS LAST,
+           cf.valor_minimo_aprovacao ASC NULLS LAST
   LIMIT 1;
 
   IF NOT FOUND OR GREATEST(OLD.valor, NEW.valor) < v_limite THEN

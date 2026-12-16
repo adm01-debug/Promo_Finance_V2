@@ -75220,9 +75220,13 @@
             {
               "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
@@ -75297,9 +75301,13 @@
             {
               "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.pagamento_fornecedor_aprovado",
@@ -75409,9 +75417,13 @@
             {
               "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -75424,7 +75436,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b5e87639f94667d6",
+        "definition_sha": "5443ef843c15a765",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -75887,9 +75899,13 @@
             {
               "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -76038,6 +76054,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid, p_valor numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_pagar_alcada_aprovacao",
+            "public.aprovar_solicitacao_pagamento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Quorum de aprovacao aplicavel a um valor: faixa mais alta cujo piso <= valor (empresa antes da global).",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "59d1694e17a496cc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "quorum_aprovacao",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -76374,12 +76428,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Registra assinatura de aprovação e, ao atingir o quorum da alçada, aprova de fato (libera o gatilho private.contas_pagar_alcada_aprovacao via app.aprovacao_rpc). SECURITY INVOKER: roda com RLS do chamador em solicitacoes_aprovacao/contas_pagar. Bloqueia explicitamente quem solicitou (autoaprovacao_nao_permitida, 42501) — a assinatura do próprio solicitante nunca é registrada.",
+        "comment": "Aprova solicitacao de pagamento exigindo o quorum da faixa de valor da empresa (ou da faixa global correspondente).",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "abbed007d49ddf6b",
+        "definition_sha": "926607b15eebc3fd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114291,6 +114345,18 @@
         "statements": 13,
         "statements_sha": "38e71f6b4171e923",
         "version": "20261220130000"
+      },
+      {
+        "name": "quorum_aprovacao_por_faixa_de_valor",
+        "statements": 9,
+        "statements_sha": "8b6470f923ba5e65",
+        "version": "20261221120000"
+      },
+      {
+        "name": "alcada_regra_da_empresa_antes_da_geral",
+        "statements": 1,
+        "statements_sha": "55ed908925e7435f",
+        "version": "20261221130000"
       }
     ],
     "policies": [
