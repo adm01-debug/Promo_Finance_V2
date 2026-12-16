@@ -21,7 +21,6 @@ import {
   Activity,
   Database,
   Download,
-  FileSpreadsheet,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TableShimmerSkeleton } from '@/components/ui/loading-skeleton';
@@ -68,11 +67,8 @@ interface AuditLogsFiltrosProps {
   }[];
   setDismissedAlerts: import('react').Dispatch<import('react').SetStateAction<Set<string>>>;
   filteredLogs: AuditLog[] | undefined;
-  handleExportCSV: () => void;
-  handleExportJSON: () => void;
-  handleExportJSONFull: () => Promise<void>;
-  isExportingFull: boolean;
-  handleExportPDF: () => void;
+  /** FIN-07: a trilha não é exportável — só impressão da tela filtrada. */
+  handlePrint: () => void;
   refetch: (
     options?: import('@tanstack/react-query').RefetchOptions
   ) => Promise<import('@tanstack/react-query').QueryObserverResult<AuditLog[], Error>>;
@@ -103,11 +99,7 @@ export function AuditLogsFiltros({
   securityAlerts,
   setDismissedAlerts,
   filteredLogs,
-  handleExportCSV,
-  handleExportJSON,
-  handleExportJSONFull,
-  isExportingFull,
-  handleExportPDF,
+  handlePrint,
   refetch,
   isLoading,
 }: AuditLogsFiltrosProps) {
@@ -313,26 +305,9 @@ export function AuditLogsFiltros({
         <CardHeader className="flex flex-row items-center justify-between pb-4">
           <CardTitle className="text-lg">Registros ({filteredLogs?.length || 0})</CardTitle>
           <div className="flex gap-2 flex-wrap">
-            <Button variant="outline" size="sm" onClick={handleExportCSV}>
-              <FileSpreadsheet className="h-4 w-4 mr-2" />
-              CSV
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleExportJSON}>
+            <Button variant="outline" size="sm" onClick={handlePrint}>
               <Download className="h-4 w-4 mr-2" />
-              JSON
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportJSONFull}
-              disabled={isExportingFull}
-            >
-              <Download className="h-4 w-4 mr-2" />
-              {isExportingFull ? 'Exportando…' : 'JSON completo'}
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleExportPDF}>
-              <Download className="h-4 w-4 mr-2" />
-              PDF
+              Imprimir
             </Button>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
               <RefreshCcw className="h-4 w-4 mr-2" />
