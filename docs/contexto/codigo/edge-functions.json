@@ -3862,7 +3862,7 @@
    "nome": "relatorio-diario-anomalias",
    "entrada": "supabase/functions/relatorio-diario-anomalias/index.ts",
    "arquivos": 1,
-   "linhas": 303,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3875,7 +3875,6 @@
    ],
    "rpcs": [],
    "env": [
-    "RESEND_API_KEY",
     "RESEND_FROM",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3888,10 +3887,12 @@
    ],
    "usa_shared": [
     "app-url.ts",
+    "auth-guard.ts",
     "contract-validator.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "handler-deps.ts",
     "http-errors.ts",
     "observability.ts",
     "resilience.ts"
@@ -3900,7 +3901,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "reprocessar-creditos-ibscbs",

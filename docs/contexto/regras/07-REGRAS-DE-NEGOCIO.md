@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2da6a69b8a` · branch `main` · 2026-12-16 08:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b3d6909a6` · branch `main` · 2026-12-16 08:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2631,7 +2631,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **_RelAnomSchema** (`supabase/functions/relatorio-diario-anomalias/index.ts`, z.object):
   ```ts
-  { destinatarios: z.array(z.string().email()).optional(), horas: z.number().positive().max(720).optional(), }
+  { horas: z.number().positive().max(720).optional(), }
   ```
 - **params** (`supabase/functions/reprocessar-creditos-ibscbs/index.ts`, z.object):
   ```ts
@@ -6196,7 +6196,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7484 testes em 771 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7486 testes em 772 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6500,7 +6500,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
 | `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
-| … +471 linhas — lista completa em `context.json` | | |
+| … +472 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

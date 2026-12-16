@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2da6a69b8a32ed04ba3f7ae8b7f0fcbe7437e800",
+  "commit": "6b3d6909a6b6bdfba8c0d914bb10d05e26c2a9de",
   "branch": "main",
-  "data_commit": "2026-12-16T07:56:55Z",
+  "data_commit": "2026-12-16T05:22:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b3d690",
+    "data": "2026-12-16",
+    "assunto": "fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)"
+   },
    {
     "sha": "2da6a69",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "98a53cb",
     "data": "2026-12-14",
     "assunto": "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)"
-   },
-   {
-    "sha": "3cabd93",
-    "data": "2026-12-14",
-    "assunto": "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)"
    }
   ],
-  "arquivos_mudados_7d": 706,
+  "arquivos_mudados_7d": 708,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 206
+    "mudancas": 207
    },
    {
     "pasta": "src/components/contabilidade",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 339
+    "commits": 340
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 40
+    "commits": 39
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5197,
-  "arquivos_codigo": 3368,
-  "linhas_codigo": 579024,
+  "arquivos_total": 5198,
+  "arquivos_codigo": 3369,
+  "linhas_codigo": 579154,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1249,
   "cron_jobs": 40,
-  "testes": 992,
+  "testes": 993,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256
@@ -759,8 +759,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 403,
-   "linhas": 76781
+   "arquivos": 404,
+   "linhas": 76911
   },
   "supabase/tests": {
    "arquivos": 2,
