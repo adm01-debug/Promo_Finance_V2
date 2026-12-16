@@ -5,6 +5,7 @@
 // ============================================
 import { verify as verifyJwt } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
@@ -114,7 +115,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         .is('accepted_at', null);
       if (aceiteErro) {
         log.error('aceite_nao_gravado', { context: { convite_id: convite.id } });
-        return res({ error: 'Não foi possível registrar o acesso agora' }, 503);
+        return problem(req, 'INTERNAL', 'Não foi possível registrar o acesso agora');
       }
     }
     // Cada abertura fica no log: é a trilha de quem viu o painel e quando.

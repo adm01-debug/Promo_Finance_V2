@@ -184,5 +184,5 @@ Deno.test('validar-token-contador: falha ao gravar o aceite não libera o painel
   const { handler } = await cenario(undefined, {
     erros: { 'convites_contador.update': { message: 'falha', code: '57014' } },
   });
-  assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 503);
+  assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 500);
 });
