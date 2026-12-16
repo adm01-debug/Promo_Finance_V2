@@ -7,13 +7,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useBulkActions } from '../useBulkActions';
 
-const { mockFrom, mockNotify } = vi.hoisted(() => ({
+const { mockFrom, mockRpc, mockNotify } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
+  mockRpc: vi.fn(async () => ({ data: null, error: null })),
   mockNotify: { ok: vi.fn(), err: vi.fn(), warn: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: mockFrom },
+  supabase: { from: mockFrom, rpc: mockRpc },
 }));
 
 vi.mock('@/lib/notify', () => ({ notify: mockNotify }));
@@ -30,6 +31,7 @@ function criarChain(resultado: unknown): any {
     update: vi.fn(() => chain),
     delete: vi.fn(() => chain),
     eq: vi.fn(() => chain),
+    is: vi.fn(() => chain),
     in: vi.fn(() => chain),
     order: vi.fn(() => chain),
     single: vi.fn(() => chain),
@@ -147,7 +149,7 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
-  it('ação default delete chama supabase.from(table).delete().in(id, ids)', async () => {
+  it('ação default em conta a pagar arquiva (soft delete) em vez de apagar', async () => {
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
@@ -155,7 +157,8 @@ describe('useBulkActions', () => {
 
     const del = result.current.defaultActions.find((a) => a.id === 'delete');
     expect(del).toBeDefined();
-    expect(del?.confirm?.title).toBe('Confirmar exclusão');
+    expect(del?.label).toBe('Arquivar');
+    expect(del?.confirm?.title).toBe('Confirmar arquivamento');
 
     const chain = criarChain({ error: null });
     mockFrom.mockReturnValue(chain);
@@ -165,8 +168,65 @@ describe('useBulkActions', () => {
     });
 
     expect(mockFrom).toHaveBeenCalledWith('contas_pagar');
-    expect(chain.delete).toHaveBeenCalledTimes(1);
+    expect(chain.delete).not.toHaveBeenCalled();
+    expect(chain.update).toHaveBeenCalledWith({ deleted_at: expect.any(String) });
     expect(chain.in).toHaveBeenCalledWith('id', ['a', 'b']);
+    // não reagir sobre item já arquivado
+    expect(chain.is).toHaveBeenCalledWith('deleted_at', null);
+    // arquivamento vai para a trilha de auditoria
+    expect(mockRpc).toHaveBeenCalledWith(
+      'log_audit',
+      expect.objectContaining({
+        p_action: 'UPDATE',
+        p_table_name: 'contas_pagar',
+      })
+    );
+  });
+
+  it.each(['contas_receber', 'boletos', 'notas_fiscais', 'clientes', 'fornecedores'] as const)(
+    'ação default em %s também arquiva em vez de apagar',
+    async (tabela) => {
+      const { result } = renderHook(() => useBulkActions({ ...props, tableName: tabela }));
+
+      act(() => result.current.select('a'));
+
+      const del = result.current.defaultActions.find((a) => a.id === 'delete');
+      expect(del?.label).toBe('Arquivar');
+
+      const chain = criarChain({ error: null });
+      mockFrom.mockReturnValue(chain);
+
+      await act(async () => {
+        await del!.handler([{ id: 'a' }]);
+      });
+
+      expect(chain.delete).not.toHaveBeenCalled();
+      expect(chain.update).toHaveBeenCalledWith({ deleted_at: expect.any(String) });
+      expect(chain.is).toHaveBeenCalledWith('deleted_at', null);
+    }
+  );
+
+  it('ação default em cadastro auxiliar (centros_custo) continua apagando de fato', async () => {
+    const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'centros_custo' }));
+
+    act(() => result.current.select('a'));
+
+    const del = result.current.defaultActions.find((a) => a.id === 'delete');
+    expect(del?.label).toBe('Excluir');
+    expect(del?.confirm?.title).toBe('Confirmar exclusão');
+
+    const chain = criarChain({ error: null });
+    mockFrom.mockReturnValue(chain);
+
+    await act(async () => {
+      await del!.handler([{ id: 'a' }]);
+    });
+
+    expect(chain.update).not.toHaveBeenCalled();
+    expect(chain.delete).toHaveBeenCalledTimes(1);
+    expect(chain.in).toHaveBeenCalledWith('id', ['a']);
+    // exclusão de verdade não passa pela trilha de arquivamento
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 
   it('ação default mark-done chama update({status:pago}).in(id, ids)', async () => {
