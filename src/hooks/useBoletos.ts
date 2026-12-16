@@ -42,6 +42,8 @@ export function useBoletos() {
       const { data, error } = await supabase
         .from('boletos')
         .select('*')
+        // FIN-12: arquivado sai da lista, mas o registro continua no banco.
+        .is('deleted_at', null)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
