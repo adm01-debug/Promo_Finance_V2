@@ -323,6 +323,8 @@ async function carregarNotas(empresaId: string, limite: number): Promise<NotaFis
     .from('notas_fiscais')
     .select('*')
     .eq('empresa_id', empresaId)
+    // FIN-12: nota arquivada sai da lista e da apuracao, mas nao do banco.
+    .is('deleted_at', null)
     .order('data_emissao', { ascending: false })
     .limit(limite);
   if (error) throw error;

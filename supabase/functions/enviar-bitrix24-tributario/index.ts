@@ -12,6 +12,7 @@ import { integracaoDesativada } from '../_shared/resilience.ts';
 import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
 const _BxTribSchema = z.object({
   empresaId: z.string().uuid(),
   signedUrl: z.string().url(),
@@ -120,12 +121,13 @@ Deno.serve(
       // mensagem ao time sai pelo Zapp Web V2 e o deal é só registro. Ele agora
       // decide apenas se o deal é tentado, mais abaixo.
 
-      const titulo = `Recomendação Tributária — ${body.empresaNome} — ${body.periodo}`;
+      const titulo = `Recomendação Tributária — ${semQuebraDeLinha(body.empresaNome)} — ${semQuebraDeLinha(body.periodo)}`;
       const economiaTxt =
         body.economiaAnual > 0
           ? `Economia anual estimada: R$ ${body.economiaAnual.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`
           : 'Sem economia adicional vs. regime atual';
-      const comentario = `[B]Análise Tributária — ${body.periodo}[/B]\n\nRegime recomendado: ${body.regimeRecomendado}\n${economiaTxt}\n\nPDF: ${body.signedUrl}`;
+      // FIN-18: o deal fica no CRM; a URL assinada do PDF nao vai junto.
+      const comentario = `Analise Tributaria — ${semQuebraDeLinha(body.periodo)}\n\nRegime recomendado: ${semQuebraDeLinha(body.regimeRecomendado)}\n${economiaTxt}`;
 
       let dealId = body.dealId;
       let dealUrl: string | null = null;
