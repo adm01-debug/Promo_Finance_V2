@@ -597,15 +597,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/convidar-contador/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/convidar-contador/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "convidar-contador",
         "slug": "convidar-contador",
         "status": "ACTIVE",
-        "updated_at": 1797212146975,
+        "updated_at": 1797449022698,
         "verify_jwt": true,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1789217313886,
@@ -1653,15 +1653,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/validar-token-contador/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validar-token-contador/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "validar-token-contador",
         "slug": "validar-token-contador",
         "status": "ACTIVE",
-        "updated_at": 1797212437422,
+        "updated_at": 1797449025538,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,

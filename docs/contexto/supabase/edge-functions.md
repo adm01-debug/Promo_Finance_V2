@@ -28,7 +28,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | conciliacao-proxy | conciliacao-proxy | ACTIVE | 173 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/conciliacao-proxy/index.ts |
 | consulta-tributaria | consulta-tributaria | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/consulta-tributaria/index.ts |
 | contabilizar-evento | contabilizar-evento | ACTIVE | 174 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/contabilizar-evento/index.ts |
-| convidar-contador | convidar-contador | ACTIVE | 172 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/convidar-contador/index.ts |
+| convidar-contador | convidar-contador | ACTIVE | 173 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/convidar-contador/index.ts |
 | convidar-usuario | convidar-usuario | ACTIVE | 160 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/convidar-usuario/index.ts |
 | copilot-global | copilot-global | ACTIVE | 172 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/copilot-global/index.ts |
 | copilot-tributario | copilot-tributario | ACTIVE | 172 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/copilot-tributario/index.ts |
@@ -116,7 +116,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | sync-fundamentacao-legal | sync-fundamentacao-legal | ACTIVE | 8 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-fundamentacao-legal/index.ts |
 | sync-profile-to-bitrix | sync-profile-to-bitrix | ACTIVE | 175 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sync-profile-to-bitrix/index.ts |
 | upload-anexo | upload-anexo | ACTIVE | 157 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/upload-anexo/index.ts |
-| validar-token-contador | validar-token-contador | ACTIVE | 172 | não | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/validar-token-contador/index.ts |
+| validar-token-contador | validar-token-contador | ACTIVE | 173 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validar-token-contador/index.ts |
 | validate-ip-geo | validate-ip-geo | ACTIVE | 173 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/validate-ip-geo/index.ts |
 | verificar-conformidade-fiscal | verificar-conformidade-fiscal | ACTIVE | 167 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/verificar-conformidade-fiscal/index.ts |
 | webauthn-autenticacao | webauthn-autenticacao | ACTIVE | 7 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/webauthn-autenticacao/index.ts |

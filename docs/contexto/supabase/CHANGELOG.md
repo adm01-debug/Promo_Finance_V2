@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 20:16 UTC
+
+- **edge functions** alterado (2): `convidar-contador`, `validar-token-contador`
+
 ## 2026-12-16 18:16 UTC
 
 - **config: storage_config** alterado (1): `storage_config`
