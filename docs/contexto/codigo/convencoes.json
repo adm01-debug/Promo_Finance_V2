@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)",
    "fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)",
    "fix(test): drena timers do unmount no afterEach global (#1232)",
    "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)",
-   "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)",
-   "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)"
+   "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

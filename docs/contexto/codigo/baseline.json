@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b47f4872163ae883a20f5ab7f7f96f0db483e1d",
+  "commit": "2da6a69b8a32ed04ba3f7ae8b7f0fcbe7437e800",
   "branch": "main",
-  "data_commit": "2026-12-16T07:32:17Z",
+  "data_commit": "2026-12-16T07:56:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2da6a69",
+    "data": "2026-12-16",
+    "assunto": "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)"
+   },
    {
     "sha": "5b47f48",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "3cabd93",
     "data": "2026-12-14",
     "assunto": "feat(tributario): recados a colaborador pelo Zapp Web V2 no lugar do Bitrix24 (#1084)"
-   },
-   {
-    "sha": "0bace06",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)"
    }
   ],
-  "arquivos_mudados_7d": 718,
+  "arquivos_mudados_7d": 706,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 338
+    "commits": 339
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 41
+    "commits": 40
    },
    {
     "autor": "Copilot App",

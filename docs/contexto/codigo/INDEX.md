@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b47f4872163ae883a20f5ab7f7f96f0db483e1d` (2026-12-16T07:32:17Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2da6a69b8a32ed04ba3f7ae8b7f0fcbe7437e800` (2026-12-16T07:56:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `2da6a69` fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)
 - 2026-12-16 `5b47f48` fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)
 - 2026-12-16 `6ee345c` fix(test): drena timers do unmount no afterEach global (#1232)
 - 2026-12-16 `5bd0268` fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `4700ebe` fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)
 - 2026-12-15 `ac060b0` fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)
 - 2026-12-15 `db18303` fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)
-- 2026-12-15 `f50defd` fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

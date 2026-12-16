@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5b47f4872163ae883a20f5ab7f7f96f0db483e1d",
+  "sha": "2da6a69b8a32ed04ba3f7ae8b7f0fcbe7437e800",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 07:32 UTC",
+  "generated_at": "2026-12-16 08:20 UTC",
   "files_total": 5231,
   "code_files": 4711,
   "code_lines": 671108
@@ -316202,10 +316202,19 @@
   }
  },
  "git": {
-  "sha": "5b47f4872163ae883a20f5ab7f7f96f0db483e1d",
+  "sha": "2da6a69b8a32ed04ba3f7ae8b7f0fcbe7437e800",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2da6a69",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)",
+    "files": [
+     "vercel.json"
+    ]
+   },
    {
     "sha": "5b47f48",
     "date": "2026-12-16",
@@ -316570,19 +316579,6 @@
      "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
      "src/pages/Cobrancas.tsx"
     ]
-   },
-   {
-    "sha": "a47bb7c",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)",
-    "files": [
-     "src/components/providers/DataPrefetcher.tsx",
-     "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
-     "src/hooks/usePreferenciasSistema.ts",
-     "src/lib/__tests__/formatters.preferencias.test.ts",
-     "src/lib/formatters.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316647,6 +316643,10 @@
     2
    ],
    [
+    "vercel.json",
+    1
+   ],
+   [
     "src/components/tributario/dashboard/DRETributariaPanel.tsx",
     1
    ],
@@ -316660,10 +316660,6 @@
    ],
    [
     "supabase/functions/gerar-dre-tributaria/index.ts",
-    1
-   ],
-   [
-    "src/test/setup.ts",
     1
    ]
   ]
