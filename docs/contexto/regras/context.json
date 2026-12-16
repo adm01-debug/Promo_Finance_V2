@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "746e0b0d952faf8912e565cac4c5b3890a8f1684",
+  "sha": "d9aad106f58b7428b0b6638e839ced4e97e291ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 11:03 UTC",
-  "files_total": 5236,
-  "code_files": 4716,
-  "code_lines": 672045
+  "generated_at": "2026-12-16 11:24 UTC",
+  "files_total": 5239,
+  "code_files": 4719,
+  "code_lines": 672334
  },
  "version": "1.3.2",
- "facts_hash": "fa881e6f7a82d8c3",
+ "facts_hash": "8a071c061860d25d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
   "languages": {
    ".ts": 1740,
    ".tsx": 1483,
-   ".sql": 1346,
+   ".sql": 1349,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -48604,10 +48604,10 @@
     "args": "p_tipo text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
+    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT CASE p_tipo WHEN 'triagem.aprovada' THEN 'triagem_aprovada' WHEN 'triagem.ok' THEN 'triagem_aprovada' WHEN 'recebimento.conferido' THEN 'recebimento_conferido' WHEN 'coleta.liberada' THEN 'coleta_liberada' END",
+    "body": "SELECT CASE p_tipo WHEN 'triagem.aprovada' THEN 'triagem_aprovada' WHEN 'triagem.ok' THEN 'triagem_aprovada' WHEN 'recebimento.conferido' THEN 'recebimento_conferido' WHEN 'coleta.liberada' THEN 'coleta_liberada' WHEN 'compra.coleta_autorizada' THEN 'coleta_liberada' END",
     "raises": [],
     "tables": []
    },
@@ -48854,10 +48854,10 @@
     ]
    },
    "avaliar_regras_duplicidade_pagar": {
-    "args": "p_novo public.contas_pagar",
-    "returns": "TABLE (o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
+    "args": "p_novo contas_pagar",
+    "returns": "TABLE(o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
@@ -49562,6 +49562,30 @@
     "raises": [],
     "tables": []
    },
+   "oc_com_coleta": {
+    "args": "p_oc uuid, p_numero text",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', 800, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'cnpj', '11222333000181', 'razao_social', '_t Gravadora Coleta'), 'empresa_pagadora', jsonb_build_object('cnpj', (SELECT cnpj_emp FROM _fx), 'razao_social', 'Promo'), 'banco_pagador', 'inter', 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array( jsonb_build_object('parcela', 1, 'idempotency_key', p_oc::text || ':1', 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-1', 'percentual', 100, 'valor', 800, 'gatilho', 'coleta_liberada', 'vencimento', CURRENT_DATE + 30)))",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "receber": {
+    "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
+    "raises": [],
+    "tables": []
+   },
    "existe": {
     "args": "p_nome text",
     "returns": "boolean",
@@ -49659,17 +49683,6 @@
     "security_definer": false,
     "search_path": false,
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
-    "raises": [],
-    "tables": []
-   },
-   "receber": {
-    "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
     "raises": [],
     "tables": []
    },
@@ -58301,10 +58314,13 @@
    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
    "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
+   "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
+   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
@@ -68923,6 +68939,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
    },
    {
     "kind": "grant",
@@ -83476,8 +83500,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1251,
-   "lines": 100966,
+   "files": 1252,
+   "lines": 101108,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -83597,8 +83621,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 21,
-   "lines": 5422,
+   "files": 23,
+   "lines": 5569,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -83613,7 +83637,9 @@
     "supabase/tests/test_harness.js",
     "supabase/tests/test_harness_v2.js",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
+    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
@@ -191808,10 +191834,10 @@
     "args": "p_tipo text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
+    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT CASE p_tipo WHEN 'triagem.aprovada' THEN 'triagem_aprovada' WHEN 'triagem.ok' THEN 'triagem_aprovada' WHEN 'recebimento.conferido' THEN 'recebimento_conferido' WHEN 'coleta.liberada' THEN 'coleta_liberada' END",
+    "body": "SELECT CASE p_tipo WHEN 'triagem.aprovada' THEN 'triagem_aprovada' WHEN 'triagem.ok' THEN 'triagem_aprovada' WHEN 'recebimento.conferido' THEN 'recebimento_conferido' WHEN 'coleta.liberada' THEN 'coleta_liberada' WHEN 'compra.coleta_autorizada' THEN 'coleta_liberada' END",
     "raises": [],
     "tables": []
    },
@@ -192058,10 +192084,10 @@
     ]
    },
    "avaliar_regras_duplicidade_pagar": {
-    "args": "p_novo public.contas_pagar",
-    "returns": "TABLE (o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
+    "args": "p_novo contas_pagar",
+    "returns": "TABLE(o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
@@ -192766,6 +192792,30 @@
     "raises": [],
     "tables": []
    },
+   "oc_com_coleta": {
+    "args": "p_oc uuid, p_numero text",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', 800, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'cnpj', '11222333000181', 'razao_social', '_t Gravadora Coleta'), 'empresa_pagadora', jsonb_build_object('cnpj', (SELECT cnpj_emp FROM _fx), 'razao_social', 'Promo'), 'banco_pagador', 'inter', 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array( jsonb_build_object('parcela', 1, 'idempotency_key', p_oc::text || ':1', 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-1', 'percentual', 100, 'valor', 800, 'gatilho', 'coleta_liberada', 'vencimento', CURRENT_DATE + 30)))",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "receber": {
+    "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
+    "raises": [],
+    "tables": []
+   },
    "existe": {
     "args": "p_nome text",
     "returns": "boolean",
@@ -192863,17 +192913,6 @@
     "security_definer": false,
     "search_path": false,
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
-    "raises": [],
-    "tables": []
-   },
-   "receber": {
-    "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
     "raises": [],
     "tables": []
    },
@@ -215770,6 +215809,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
    },
    {
     "kind": "grant",
@@ -316262,6 +316309,10 @@
    "path": "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
    "lines": 24
   },
+  "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql": {
+   "path": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+   "lines": 142
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -316352,6 +316403,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql": {
+   "path": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+   "lines": 47,
+   "is_test": true
+  },
   "supabase/tests/sql/catalogos_tributarios.test.sql": {
    "path": "supabase/tests/sql/catalogos_tributarios.test.sql",
    "lines": 236,
@@ -316359,6 +316415,11 @@
    "rule_comments": [
     "Rejeição efetiva de dados inválidos (INSERT deve falhar)"
    ]
+  },
+  "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql": {
+   "path": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+   "lines": 100,
+   "is_test": true
   },
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql": {
    "path": "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
@@ -316507,10 +316568,21 @@
   }
  },
  "git": {
-  "sha": "746e0b0d952faf8912e565cac4c5b3890a8f1684",
+  "sha": "d9aad106f58b7428b0b6638e839ced4e97e291ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d9aad10",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)",
+    "files": [
+     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
+    ]
+   },
    {
     "sha": "746e0b0",
     "date": "2026-12-16",
@@ -316868,27 +316940,6 @@
      "supabase/functions/_shared/zapp-notify.ts",
      "supabase/functions/_shared/zapp-notify_test.ts"
     ]
-   },
-   {
-    "sha": "98a53cb",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(cobranca): link de WhatsApp passa a abrir a conversa no Zapp Web V2 (#1085)",
-    "files": [
-     "env.manifest.json",
-     "scripts/generate-env-manifest.mjs",
-     "src/components/cobranca/WhatsAppProativoPanel.tsx",
-     "src/components/integracoes/WhatsAppConfigPanel.tsx",
-     "src/components/integracoes/__tests__/WhatsAppConfigPanel.test.tsx",
-     "supabase/functions/_shared/zapp-link.ts",
-     "supabase/functions/_shared/zapp-link_test.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/functions/executar-regua-cobranca/enviar-whatsapp.test.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts",
-     "supabase/functions/processar-fila-cobrancas/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316917,20 +316968,16 @@
     2
    ],
    [
-    "supabase/functions/whatsapp-ia-proativo/index.ts",
-    2
+    "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+    1
    ],
    [
-    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
-    2
+    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    1
    ],
    [
-    "env.manifest.json",
-    2
-   ],
-   [
-    "scripts/generate-env-manifest.mjs",
-    2
+    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+    1
    ],
    [
     "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql",
@@ -316970,6 +317017,10 @@
    ],
    [
     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
+    1
+   ],
+   [
+    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v2.json",
     1
    ]
   ]

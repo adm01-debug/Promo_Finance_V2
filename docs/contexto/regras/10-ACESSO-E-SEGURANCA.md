@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `746e0b0d95` · branch `main` · 2026-12-16 11:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d9aad106f5` · branch `main` · 2026-12-16 11:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -988,7 +988,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon | insert | `frontend_error_logs`, `frontend_error_logs` |
 | grant | anon | select | `acessos_suspeitos` |
 | grant | anon, authenticated | execute | `log_sso_onboarding_event`, `log_sso_onboarding_event`, `gerar_numero_acordo`, `resolve_sso_providers_for_domain`, `get_lockout_details`, `is_user_locked` |
-| grant | anon, authenticated | select | `_fx`, `_fx` |
+| grant | anon, authenticated | select | `_fx`, `_fx`, `_fx` |
 | grant | anon, authenticated, service_role | execute | `resolve_sso_providers_for_domain`, `resolve_sso_providers_for_domain`, `resolve_sso_providers_for_domain`, `r2top5_registra_tentativa_falha` |
 | grant | authenticated | all | `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `user_preferences`, `public`, `public`, `public`, `anomalias_detectadas`, `anomalia_toast_eventos`, `centros_custo`, `contratos`, `metas_financeiras`, `partidas_contabeis` … +42 |
 | grant | authenticated | execute | `registrar_evento_receber`, `processar_regua_cobranca`, `confirmar_envio_cobranca`, `gerar_numero_acordo`, `registrar_auditoria_config`, `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `reprocess_dlq`, `get_table_bloat`, `get_bloat_history`, `get_bloat_snapshots`, `get_performance_alerts`, `compare_pg_stat_baseline` … +47 |

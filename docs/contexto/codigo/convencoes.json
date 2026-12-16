@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)",
    "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)",
    "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)",
    "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)",
-   "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)",
-   "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)"
+   "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
