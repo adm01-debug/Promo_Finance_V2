@@ -36,7 +36,7 @@ function normalizarTipo(tipo: string): 'receita' | 'despesa' | null {
 export function resumirRealizadoPorPeriodo(
   movimentos: MovimentoPeriodo[],
   ano: number,
-  mes: number,
+  mes: number
 ): ResumoMetasPeriodo {
   let receita = 0;
   let despesa = 0;

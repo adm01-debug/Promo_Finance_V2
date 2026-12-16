@@ -34,7 +34,7 @@ describe('resumirRealizadoPorPeriodo', () => {
     const r = resumirRealizadoPorPeriodo(
       [{ data: '2026-12-05', tipo: 'receita', valor: Number.NaN }],
       2026,
-      12,
+      12
     );
     expect(r.receita).toBe(0);
     expect(r.totalMovimentos).toBe(0);
@@ -47,7 +47,7 @@ describe('resumirRealizadoPorPeriodo', () => {
         { data: '2026-12-02', tipo: 'despesa', valor: 250 },
       ],
       2026,
-      12,
+      12
     );
     expect(r.lucro).toBe(-150);
   });
