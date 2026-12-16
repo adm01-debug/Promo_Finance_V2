@@ -408,10 +408,7 @@ Deno.test({
 
 type ChamadaAsaas = { url: string; body: Record<string, unknown> | null };
 
-function montarFetchIsolamento(opcoes: {
-  empresasDoUsuario: string[];
-  pagamentoEmpresa?: string;
-}) {
+function montarFetchIsolamento(opcoes: { empresasDoUsuario: string[]; pagamentoEmpresa?: string }) {
   const chamadasAsaas: ChamadaAsaas[] = [];
 
   const fetchMock = async (url: string | URL | Request, init?: RequestInit) => {
