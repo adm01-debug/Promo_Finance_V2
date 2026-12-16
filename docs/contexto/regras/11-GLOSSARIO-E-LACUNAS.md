@@ -1,12 +1,13 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d6284f183` · branch `main` · 2026-12-16 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4343af624b` · branch `main` · 2026-12-16 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_rep` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `acessos_suspeitos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -306,8 +307,7 @@
 | `user_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `vendas_recebidas` | Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber. | 7 colunas | migration |
 | `vendedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `verificacoes_conformidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| … +369 linhas — lista completa em `context.json` | | | |
+| … +370 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -570,7 +570,7 @@
 - `fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 290/309 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 291/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

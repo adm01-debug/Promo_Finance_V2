@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)",
    "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)",
    "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)",
    "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)",
-   "fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)",
-   "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)"
+   "fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
+  "commit": "4343af624bffb75fbf9061458aea74fc4f684dc0",
   "branch": "main",
-  "data_commit": "2026-12-16T10:06:21Z",
+  "data_commit": "2026-12-16T10:25:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4343af6",
+    "data": "2026-12-16",
+    "assunto": "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)"
+   },
    {
     "sha": "4d6284f",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "700f654",
     "data": "2026-12-15",
     "assunto": "fix(zapp): telefone sem link nao grava historico de cobranca (#1090)"
-   },
-   {
-    "sha": "2dc380a",
-    "data": "2026-12-15",
-    "assunto": "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)"
    }
   ],
-  "arquivos_mudados_7d": 663,
+  "arquivos_mudados_7d": 666,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 217
+    "mudancas": 215
    },
    {
     "pasta": "src/components/contabilidade",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 343
+    "commits": 344
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 36
+    "commits": 35
    },
    {
     "autor": "Copilot App",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5198,
+  "arquivos_total": 5201,
   "arquivos_codigo": 3369,
   "linhas_codigo": 579418,
   "rotas": 134,
@@ -338,9 +338,9 @@
   "hooks": 346,
   "edge_functions": 123,
   "tabelas": 342,
-  "migrations": 1249,
+  "migrations": 1250,
   "cron_jobs": 40,
-  "testes": 993,
+  "testes": 995,
   "workflows": 20,
   "scripts": 135,
   "docs_md": 256

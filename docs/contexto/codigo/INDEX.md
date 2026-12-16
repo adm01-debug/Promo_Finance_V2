@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d6284f183360dbb7b28e70f30e0a530e71474b3` (2026-12-16T10:06:21Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4343af624bffb75fbf9061458aea74fc4f684dc0` (2026-12-16T10:25:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3224), SQL (1342), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3224), SQL (1345), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5198 |
+| arquivos_total | 5201 |
 | arquivos_codigo | 3369 |
 | linhas_codigo | 579418 |
 | rotas | 134 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 346 |
 | edge_functions | 123 |
 | tabelas | 342 |
-| migrations | 1249 |
+| migrations | 1250 |
 | cron_jobs | 40 |
-| testes | 993 |
+| testes | 995 |
 | workflows | 20 |
 | scripts | 135 |
 | docs_md | 256 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `4343af6` fix(financeiro): quorum de aprovacao por faixa de valor (#1222)
 - 2026-12-16 `4d6284f` fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)
 - 2026-12-16 `bb706fc` fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)
 - 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `30816f4` fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia falha (CT-04) (#1230)
 - 2026-12-15 `18341a5` fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)
 - 2026-12-15 `529b800` fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)
-- 2026-12-15 `ff95aa3` fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

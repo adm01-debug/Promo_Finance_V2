@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 993,
+ "total": 995,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
@@ -9108,6 +9108,7 @@
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
   "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+  "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
   "supabase/tests/sql/has_any_role_is_active.test.sql",
   "supabase/tests/sql/infra.test.sql",
   "supabase/tests/sql/integrity_cycle.test.sql",
@@ -9117,6 +9118,7 @@
   "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
   "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+  "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"

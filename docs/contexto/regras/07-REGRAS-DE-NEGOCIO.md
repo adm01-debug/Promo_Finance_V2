@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d6284f183` · branch `main` · 2026-12-16 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4343af624b` · branch `main` · 2026-12-16 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
 | `feedback_conciliacao_ia` | `created_at` | default now() |
-| … +2685 linhas — lista completa em `context.json` | | |
+| … +2686 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1139,16 +1139,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validar_chave_pix_fornecedor` | sem_papel_para_validar | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `validar_chave_pix_fornecedor` | chave_nao_pendente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `validar_chave_pix_fornecedor` | video_validacao_obrigatorio | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | alcada_insuficiente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `contas_pagar_alcada_aprovacao` | Pagamento a fornecedor exige aprovação na alçada | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `processar_pagamento_solicitado` | pagamento.solicitado sem a OC (dados.compra.id / ids.supply_pedido_compra_id) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem a lista de parcelas | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | pagamento.solicitado da OC % com % parcelas (aceito: 1 a 12) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
@@ -1229,6 +1219,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261215120000_evento_inbox_tipo_nao_tratado.sql` |
 | `registrar_comprovante_pagamento_pix` | registrar_comprovante_pagamento_pix é só do servidor | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
 | `registrar_comprovante_pagamento_pix` | Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
+| `registrar_comprovante_pagamento_pix` | Transferência % não existe | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
+| `registrar_comprovante_pagamento_pix` | Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %) | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
+| `eventos_reenviar_janela` | janela_invalida | `supabase/migrations/20261217100000_eventos_reenviar_janela.sql` |
+| `arquivar_competencia_financeira` | Somente administrador ou financeiro pode arquivar. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
+| `arquivar_competencia_financeira` | Tabela não permitida. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
+| `arquivar_competencia_financeira` | Mês não encontrado. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
+| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
+| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
 | … +10 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições

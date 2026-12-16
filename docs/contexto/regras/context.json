@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
+  "sha": "4343af624bffb75fbf9061458aea74fc4f684dc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 10:19 UTC",
-  "files_total": 5232,
-  "code_files": 4712,
-  "code_lines": 671503
+  "generated_at": "2026-12-16 10:26 UTC",
+  "files_total": 5235,
+  "code_files": 4715,
+  "code_lines": 672021
  },
  "version": "1.3.2",
- "facts_hash": "0d233a17ebbe3ff1",
+ "facts_hash": "7896a70f565b1491",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -347,7 +347,7 @@
   "languages": {
    ".ts": 1740,
    ".tsx": 1483,
-   ".sql": 1342,
+   ".sql": 1345,
    ".mjs": 84,
    ".py": 46,
    ".js": 16,
@@ -32323,6 +32323,49 @@
     "comment": "",
     "origin": "migration"
    },
+   "_contas": {
+    "columns": [
+     {
+      "name": "rotulo",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "conta",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "sol",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "empresa",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "frontend_error_logs_2026_01": {
     "columns": [
      {
@@ -47549,7 +47592,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
@@ -47565,13 +47608,11 @@
     "tables": [
      "OF",
      "aprovacao_assinaturas",
-     "configuracoes_aprovacao",
      "contas_pagar",
      "solicitacoes_aprovacao",
      "v_assinaturas",
      "v_conta_pagar_id",
-     "v_fornecedor",
-     "v_quorum"
+     "v_fornecedor"
     ]
    },
    "gerar_darf_retencoes": {
@@ -48044,7 +48085,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
@@ -49314,6 +49355,21 @@
      "v_linha"
     ]
    },
+   "quorum_aprovacao": {
+    "args": "p_empresa_id uuid, p_valor numeric",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH escopo AS ( SELECT cf.aprovadores_obrigatorios AS quorum, cf.valor_minimo_aprovacao AS piso, (cf.empresa_id = p_empresa_id) AS da_empresa, (cf.valor_minimo_aprovacao IS NULL OR cf.valor_minimo_aprovacao <= p_valor) AS cobre FROM public.configuracoes_aprovacao cf WHERE cf.ativo AND (cf.empresa_id IS NULL OR cf.empresa_id = p_empresa_id) ), usaveis AS ( SELECT * FROM escopo WHERE da_empresa OR NOT EXISTS (SELECT 1 FROM escopo WHERE da_empresa) ) SELECT COALESCE( (SELECT u.quorum FROM usaveis u ORDER BY u.cobre DESC, CASE WHEN u.cobre THEN u.piso END DESC NULLS LAST, CASE WHEN NOT u.cobre THEN u.piso END ASC NULLS LAST LIMIT 1), 1 )",
+    "raises": [],
+    "tables": [
+     "configuracoes_aprovacao",
+     "escopo",
+     "usaveis"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -49485,17 +49541,15 @@
     ]
    },
    "como_usuario": {
-    "args": "",
+    "args": "p_uid uuid",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', (SELECT u1::text FROM _fx), true), set_config('request.jwt.claims', json_build_object('sub', (SELECT u1 FROM _fx), 'role', 'authenticated')::text, true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
     "raises": [],
-    "tables": [
-     "_fx"
-    ]
+    "tables": []
    },
    "como_servico": {
     "args": "",
@@ -58245,6 +58299,7 @@
    "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql",
    "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+   "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -58252,6 +58307,7 @@
    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+   "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
    "supabase/tests/sql/has_any_role_is_active.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
@@ -58261,6 +58317,7 @@
    "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
    "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+   "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
@@ -68597,6 +68654,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.quorum_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.quorum_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -69903,56 +69992,6 @@
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento a fornecedor exige aprovação na alçada",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
     "function": "processar_pagamento_solicitado",
     "msg": "pagamento.solicitado sem a OC (dados.compra.id / ids.supply_pedido_compra_id)",
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
@@ -70381,6 +70420,56 @@
     "function": "arquivar_competencia_financeira",
     "msg": "Mês não encontrado.",
     "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -83386,8 +83475,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1249,
-   "lines": 100650,
+   "files": 1250,
+   "lines": 100942,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -83507,8 +83596,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 19,
-   "lines": 5196,
+   "files": 21,
+   "lines": 5422,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -83527,6 +83616,7 @@
     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
+    "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
     "supabase/tests/sql/has_any_role_is_active.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
@@ -83536,6 +83626,7 @@
     "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
     "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
@@ -89683,6 +89774,7 @@
    "t"
   ],
   "tables_only_in_schema": [
+   "_contas",
    "_rep",
    "acesso_usuario",
    "acessos_suspeitos",
@@ -118752,6 +118844,11 @@
     "table": "tarefa_inbox",
     "column": "recebido_em",
     "rule": "default now()"
+   },
+   {
+    "table": "_contas",
+    "column": "rotulo",
+    "rule": "PK"
    },
    {
     "table": "frontend_error_logs_2026_01",
@@ -190698,7 +190795,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
@@ -190714,13 +190811,11 @@
     "tables": [
      "OF",
      "aprovacao_assinaturas",
-     "configuracoes_aprovacao",
      "contas_pagar",
      "solicitacoes_aprovacao",
      "v_assinaturas",
      "v_conta_pagar_id",
-     "v_fornecedor",
-     "v_quorum"
+     "v_fornecedor"
     ]
    },
    "gerar_darf_retencoes": {
@@ -191193,7 +191288,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
@@ -192463,6 +192558,21 @@
      "v_linha"
     ]
    },
+   "quorum_aprovacao": {
+    "args": "p_empresa_id uuid, p_valor numeric",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH escopo AS ( SELECT cf.aprovadores_obrigatorios AS quorum, cf.valor_minimo_aprovacao AS piso, (cf.empresa_id = p_empresa_id) AS da_empresa, (cf.valor_minimo_aprovacao IS NULL OR cf.valor_minimo_aprovacao <= p_valor) AS cobre FROM public.configuracoes_aprovacao cf WHERE cf.ativo AND (cf.empresa_id IS NULL OR cf.empresa_id = p_empresa_id) ), usaveis AS ( SELECT * FROM escopo WHERE da_empresa OR NOT EXISTS (SELECT 1 FROM escopo WHERE da_empresa) ) SELECT COALESCE( (SELECT u.quorum FROM usaveis u ORDER BY u.cobre DESC, CASE WHEN u.cobre THEN u.piso END DESC NULLS LAST, CASE WHEN NOT u.cobre THEN u.piso END ASC NULLS LAST LIMIT 1), 1 )",
+    "raises": [],
+    "tables": [
+     "configuracoes_aprovacao",
+     "escopo",
+     "usaveis"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -192634,17 +192744,15 @@
     ]
    },
    "como_usuario": {
-    "args": "",
+    "args": "p_uid uuid",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', (SELECT u1::text FROM _fx), true), set_config('request.jwt.claims', json_build_object('sub', (SELECT u1 FROM _fx), 'role', 'authenticated')::text, true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
     "raises": [],
-    "tables": [
-     "_fx"
-    ]
+    "tables": []
    },
    "como_servico": {
     "args": "",
@@ -194167,56 +194275,6 @@
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento a fornecedor exige aprovação na alçada",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
-   },
-   {
     "function": "processar_pagamento_solicitado",
     "msg": "pagamento.solicitado sem a OC (dados.compra.id / ids.supply_pedido_compra_id)",
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
@@ -194645,6 +194703,56 @@
     "function": "arquivar_competencia_financeira",
     "msg": "Mês não encontrado.",
     "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -199800,6 +199908,13 @@
    "tarefas_pode_na_tarefa"
   ],
   "matrix": {
+   "_contas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "_rep": {
     "rls": "não encontrado",
     "SELECT": [],
@@ -204989,6 +205104,7 @@
    "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql",
    "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+   "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -205190,6 +205306,7 @@
    "profile_sensitive_fields_unchanged",
    "provisionar_usuario",
    "provisionar_usuario_atual",
+   "quorum_aprovacao",
    "r2top5_limpa_tentativas",
    "r2top5_registra_tentativa_falha",
    "rate_limit_check",
@@ -215384,6 +215501,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.quorum_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.quorum_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -218616,6 +218765,7 @@
     "criado_em"
    ],
    "tarefa_inbox": [],
+   "_contas": [],
    "frontend_error_logs_2026_01": [
     "created_at"
    ],
@@ -219710,6 +219860,11 @@
     "fornecedor_credito_usos",
     "valor",
     "numeric(14,2)"
+   ],
+   [
+    "_contas",
+    "valor",
+    "numeric"
    ]
   ]
  },
@@ -220813,7 +220968,7 @@
    "`fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "290/309 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "291/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -316097,6 +316252,11 @@
    "lines": 121,
    "uses_service_role": true
   },
+  "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql": {
+   "path": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+   "lines": 292,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -316210,6 +316370,14 @@
    "lines": 64,
    "is_test": true
   },
+  "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql": {
+   "path": "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
+   "lines": 55,
+   "is_test": true,
+   "rule_comments": [
+    "nenhuma das duas volta a escolher a faixa por ORDER BY ... ASC LIMIT 1"
+   ]
+  },
   "supabase/tests/sql/has_any_role_is_active.test.sql": {
    "path": "supabase/tests/sql/has_any_role_is_active.test.sql",
    "lines": 100,
@@ -316292,6 +316460,14 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql": {
+   "path": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+   "lines": 171,
+   "is_test": true,
+   "temporal": [
+    "SELECT c.sol, f.solicitante, c.conta, f.solicitante, 'pendente', now() - interval '1 hour'"
+   ]
+  },
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql": {
    "path": "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "lines": 55,
@@ -316326,10 +316502,21 @@
   }
  },
  "git": {
-  "sha": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
+  "sha": "4343af624bffb75fbf9061458aea74fc4f684dc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4343af6",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)",
+    "files": [
+     "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+     "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
+     "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+    ]
+   },
    {
     "sha": "4d6284f",
     "date": "2026-12-16",
@@ -316708,15 +316895,6 @@
      "supabase/functions/enviar-bitrix24-tributario/index.ts",
      "supabase/functions/log-sped-bitrix24/index.ts"
     ]
-   },
-   {
-    "sha": "0bace06",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): baseline de indexes acompanha o indice da FK do OCR (#1083)",
-    "files": [
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -316746,10 +316924,6 @@
    ],
    [
     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
@@ -316785,19 +316959,23 @@
     2
    ],
    [
+    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    1
+   ],
+   [
     "src/components/relatorios/RelatoriosModelos.tsx",
     1
    ],
    [
     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Relatorios.catalogo.ts",
-    1
-   ],
-   [
-    "src/pages/Relatorios.tsx",
     1
    ]
   ]
