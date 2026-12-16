@@ -68,7 +68,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'processar-nf-ocr',
   'processar-solicitacao-lgpd',
   'projecao-reforma',
-  'relatorio-diario-anomalias',
   'sefaz-dfe-dispatcher',
   'sefaz-dfe-puxar',
 

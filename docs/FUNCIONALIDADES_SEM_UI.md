@@ -52,7 +52,7 @@
 | -------------------- | ---------------------------------------------------- |
 | **Arquivo**          | `src/hooks/useBudget.ts`                             |
 | **Linhas de código** | 298                                                  |
-| **Status**           | ✅ 100% implementado · ❌ 0 componentes consumiam    |
+| **Status**           | ✅ 100% implementado · ❌ 0 componentes consumiam     |
 | **Persistência**     | `localStorage` via `useLocalStorage('budgets', ...)` |
 
 ### Capacidades já prontas no hook
@@ -83,19 +83,19 @@ Criar **`src/pages/Orcamentos.tsx`** + rota `/orcamentos`:
 
 Estes 11 painéis tributários **existem e funcionam** e, desde a reconferência de **2026-12-12**, **todos têm rota dedicada** (`ProtectedRoute` + página própria) — o gap descrito aqui deixou de existir:
 
-| Rota registrada                    | Arquivo:linha                               | Página renderizada          |
-| ---------------------------------- | ------------------------------------------- | --------------------------- |
-| `/tributario/split-payment`        | `src/routes/reformaTributariaRoutes.tsx:40` | `SplitPaymentPage`          |
-| `/tributario/cashback`             | `src/routes/reformaTributariaRoutes.tsx:56` | `CashbackSimuladorPage`     |
-| `/tributario/conciliacao`          | `src/routes/tributarioRoutes.tsx:177`       | `ConciliacaoTributariaPage` |
-| `/tributario/incentivos`           | `src/routes/tributarioRoutes.tsx:185`       | `IncentivosFiscaisPage`     |
-| `/tributario/auditoria`            | `src/routes/tributarioRoutes.tsx:193`       | `AuditoriaCompliancePage`   |
-| `/tributario/comparativo`          | `src/routes/tributarioRoutes.tsx:201`       | `ComparativoRegimesPage`    |
-| `/tributario/importacao-xml`       | `src/routes/tributarioRoutes.tsx:217`       | `ImportacaoXMLPage`         |
-| `/tributario/sped`                 | `src/routes/tributarioRoutes.tsx:225`       | `SpedExportPage`            |
-| `/tributario/relatorios-contabeis` | `src/routes/tributarioRoutes.tsx:233`       | `RelatoriosContabeisPage`   |
-| `/tributario/per-dcomp`            | `src/routes/tributarioRoutes.tsx:241`       | `PerDcompPage`              |
-| `/tributario/retencoes`            | `src/routes/tributarioRoutes.tsx:249`       | `RetencoesFontePage`        |
+| Rota registrada | Arquivo:linha | Página renderizada |
+| --- | --- | --- |
+| `/tributario/split-payment` | `src/routes/reformaTributariaRoutes.tsx:40` | `SplitPaymentPage` |
+| `/tributario/cashback` | `src/routes/reformaTributariaRoutes.tsx:56` | `CashbackSimuladorPage` |
+| `/tributario/conciliacao` | `src/routes/tributarioRoutes.tsx:177` | `ConciliacaoTributariaPage` |
+| `/tributario/incentivos` | `src/routes/tributarioRoutes.tsx:185` | `IncentivosFiscaisPage` |
+| `/tributario/auditoria` | `src/routes/tributarioRoutes.tsx:193` | `AuditoriaCompliancePage` |
+| `/tributario/comparativo` | `src/routes/tributarioRoutes.tsx:201` | `ComparativoRegimesPage` |
+| `/tributario/importacao-xml` | `src/routes/tributarioRoutes.tsx:217` | `ImportacaoXMLPage` |
+| `/tributario/sped` | `src/routes/tributarioRoutes.tsx:225` | `SpedExportPage` |
+| `/tributario/relatorios-contabeis` | `src/routes/tributarioRoutes.tsx:233` | `RelatoriosContabeisPage` |
+| `/tributario/per-dcomp` | `src/routes/tributarioRoutes.tsx:241` | `PerDcompPage` |
+| `/tributario/retencoes` | `src/routes/tributarioRoutes.tsx:249` | `RetencoesFontePage` |
 
 Consequência prática: URL compartilhável, deep-link e navegação por command palette funcionam para todos — **não há trabalho pendente de UI neste bloco**. Cada painel continua acessível também pela aba interna do `DashboardReformaTributaria`; a rota é adicional, nada foi removido.
 
@@ -246,11 +246,11 @@ GERAL               ████████████████████
 
 **Conclusão:** o sistema tem **arquitetura madura e código robusto**. Os gaps de UI são pontuais e resolvíveis com **~3 sprints de exposição** (rotas, sidebar, deep-links). Após P16, a cobertura projetada chega a **~99.5%** (apenas hooks utilitários permaneceriam intencionalmente sem UI).
 
-## ✅ Backend conferido — nenhuma UI aponta para edge ausente
+## ⚠️ Backend ausente (gap inverso: UI existe, edge function não)
 
-| Função invocada   | Onde                                            | Status                                                                                                                                                                                                                                                                                                                                       |
-| ----------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api-keys-manage` | `src/hooks/useApiKeys.ts` → página `/admin/api` | **Deployada.** `POST /functions/v1/api-keys-manage` responde **401** (autenticação), não 404 — conferido em 2026-12-15. A nota "requer deploy" de 2026-09-10 estava vencida. Na mesma data as **123 edges** do repositório foram varridas contra produção: **zero** em 404. |
+| Função invocada   | Onde                                            | Status                                                                                                                                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `api-keys-manage` | `src/hooks/useApiKeys.ts` → página `/admin/api` | **Implementada no repositório em 2026-09-10; requer deploy da Edge Function.** Cria credencial de 256 bits, persiste somente SHA-256, exige admin com vínculo ativo à empresa e devolve o segredo uma única vez. A autenticação de APIs externas continua dependente de endpoint específico por integração; não existe API pública genérica. |
 
 ## ⏸️ Placeholders conscientes — UI existe, dependência externa não
 
