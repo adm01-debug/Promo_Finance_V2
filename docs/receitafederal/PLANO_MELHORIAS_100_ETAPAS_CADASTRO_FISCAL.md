@@ -67,15 +67,15 @@
 
 | # | Etapa | Arquivos | Checklist de conclusão | Evidência |
 |---|---|---|---|---|
-| 33 | Componente `BotaoBuscarCnpj` | `src/components/shared/BotaoBuscarCnpj.tsx` | [ ] recebe `cnpj`, `onResultado(CnpjaData)` [ ] estados loading/erro/429 [ ] desabilitado se CNPJ inválido | teste de componente |
-| 34 | Mapeador `CnpjaData → campos de cliente` | `src/lib/cadastro/mapear-cnpj-cliente.ts` | [ ] razão social, nome fantasia, endereço (logradouro, número, complemento, bairro, cidade, UF, CEP), regime | teste |
-| 35 | Mapeador `CnpjaData → campos de fornecedor` | `src/lib/cadastro/mapear-cnpj-fornecedor.ts` | [ ] idem + `situacaoCadastral`, `cnaePrincipal` | teste |
-| 36 | Botão no form de cliente | `src/components/clientes/ClienteFormFields.tsx` | [ ] ao lado do campo CNPJ/CPF, só quando 14 caracteres [ ] preenche campos vazios, **não sobrescreve** preenchidos sem confirmação | E2E `clientes` |
-| 37 | Botão no form de fornecedor | `src/components/fornecedores/form/FornecedorDadosBasicos.tsx` + `FornecedorContatoEndereco.tsx` | [ ] idem [ ] endereço preenchido na aba de contato | E2E `fornecedores` |
-| 38 | Badge de situação cadastral | `src/components/shared/SituacaoCadastralBadge.tsx` | [ ] ATIVA verde; SUSPENSA/INAPTA laranja; BAIXADA/NULA vermelho [ ] tooltip com data da consulta e origem | screenshot E2E |
-| 39 | Badge na lista de fornecedores | `src/pages/fornecedores/FornecedoresTableRow.tsx` | [ ] lê de `cnpja_cache` via join ou campo denormalizado (decidir na etapa 68) | E2E |
-| 40 | Badge no detalhe do cliente | `src/components/clientes/ClienteDetailDialog.tsx` | [ ] idem | E2E |
-| 41 | Reconsulta manual (ponta a ponta) | `BotaoBuscarCnpj.tsx`, `src/hooks/useCnpjaLookup.ts`, `supabase/functions/cnpja-lookup/index.ts` | [ ] botão "Atualizar" chama o hook com `{ force: true }` [ ] hook repassa `force` no body [ ] edge: `force === true` pula a leitura de `cnpja_cache`, **mantém** o rate limit e sobrescreve o cache ao gravar | request real com `cached:false`; teste da edge: `force` → provedor chamado mesmo com cache válido |
+| 33 | Componente `BotaoBuscarCnpj` ✅ | `src/components/shared/BotaoBuscarCnpj.tsx` | [x] recebe `cnpj`, `onResultado(CnpjaLookupResult)` [x] estados loading/erro/429 [x] desabilitado se CNPJ inválido | `BotaoBuscarCnpj.test.tsx` (4 casos) |
+| 34 | Mapeador `CnpjaData → campos de cliente` ✅ | `src/lib/cadastro/mapear-cnpj-cadastro.ts` (mapeador único, cliente e fornecedor) | [x] razão social, nome fantasia, endereço (logradouro, número, complemento, bairro, CEP), cidade, UF, CNAE→ramo | `mapear-cnpj-cadastro.test.ts` (5 casos) |
+| 35 | Mapeador `CnpjaData → campos de fornecedor` ✅ | mesmo mapeador + `preencher-campos.ts` (lista de campos por formulário) | [x] idem; `situacaoCadastral` alimenta o badge e `cnaePrincipal` o ramo de atividade | `preencher-campos.test.ts` (4 casos) |
+| 36 | Botão no form de cliente ✅ | `src/components/clientes/ClienteFormFields.tsx` | [x] ao lado do campo CNPJ/CPF, só quando 14 caracteres [x] preenche campos vazios, **não sobrescreve** preenchidos; "Atualizar" faz reconsulta com `force` | testes de `clientes` verdes |
+| 37 | Botão no form de fornecedor ✅ | `src/components/fornecedores/form/FornecedorDadosBasicos.tsx` (endereço/cidade/UF da aba de contato usam o mesmo `form`) | [x] idem | testes de `fornecedores` verdes |
+| 38 | Badge de situação cadastral ✅ | `src/components/shared/SituacaoCadastralBadge.tsx` + `situacao-cadastral.utils.ts` | [x] ATIVA verde; SUSPENSA/INAPTA laranja; BAIXADA/NULA vermelho [x] tooltip com data da consulta e origem | `SituacaoCadastralBadge.test.tsx` (5 casos) |
+| 39 | Badge na lista de fornecedores | `src/pages/fornecedores/FornecedoresTableRow.tsx` | [ ] **bloqueado**: policy de `cnpja_cache` é `service_role` only (migration `20260728201554`), o front não lê o cache; exige denormalizar a situação no cadastro (DDL, regra 8) | — |
+| 40 | Badge no detalhe do cliente | `src/components/clientes/ClienteDetailDialog.tsx` | [ ] mesmo bloqueio da etapa 39 | — |
+| 41 | Reconsulta manual (ponta a ponta) ✅ | `BotaoBuscarCnpj.tsx`, `src/hooks/useCnpjaLookup.ts`, `supabase/functions/cnpja-lookup/index.ts`, `_shared/validation.ts` | [x] botão "Atualizar" chama o hook com `{ force: true }` [x] hook repassa `force` no body [x] edge: `force === true` pula a leitura de `cnpja_cache`, **mantém** o rate limit e sobrescreve o cache ao gravar | teste de componente + `force` no schema; request real pendente do deploy da edge |
 | 42 | Onboarding tributário usa o componente | `src/pages/tributario/OnboardingTributario.parts.tsx` | [ ] substitui chamada direta ao hook pelo componente; comportamento igual | E2E `onboarding` |
 
 ## Fase 4 — Resiliência das integrações (43-54) `[DeHor]`
