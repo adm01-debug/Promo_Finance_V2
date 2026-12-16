@@ -43,6 +43,9 @@ Deno.test('handler retorna 401 quando o segredo não é enviado', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
   const response = await handler(makeRequest({ sql: 'SELECT 1' }, null));
   assertEquals(response.status, 401);
@@ -52,6 +55,9 @@ Deno.test('handler retorna 401 quando o segredo é inválido', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
   const response = await handler(makeRequest({ sql: 'SELECT 1' }, 'segredo-errado'));
   assertEquals(response.status, 401);
@@ -62,6 +68,9 @@ Deno.test('handler bloqueia ataque antes de tocar no banco', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -85,6 +94,9 @@ Deno.test('handler aceita SELECT legítimo e executa em transação READ ONLY', 
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => client,
   });
 
@@ -108,6 +120,9 @@ Deno.test('handler aplica timeout também em escrita única', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => client,
   });
 
@@ -130,6 +145,9 @@ Deno.test('handler limita quantidade de statements na transação antes do banco
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -154,6 +172,9 @@ Deno.test('handler rejeita stmt transacional não-string antes do banco', async 
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -174,6 +195,9 @@ Deno.test('handler rejeita transação só com statements vazios', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => new MockSqlClient(),
   });
 
@@ -193,6 +217,9 @@ Deno.test('handler rejeita sql acima do limite de bytes antes do banco', async (
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -214,6 +241,9 @@ Deno.test('handler rejeita sql_b64 superdimensionado antes de decodificar', asyn
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -235,6 +265,9 @@ Deno.test('handler rejeita stmts_b64 superdimensionado antes de decodificar', as
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => {
       tocouNoBanco = true;
       return new MockSqlClient();
@@ -255,6 +288,9 @@ Deno.test('handler rejeita payload bruto acima de 2 MiB antes do parse', async (
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
 
   const big = `{"sql":"${'a'.repeat(2 * 1024 * 1024)}"}`;
@@ -267,6 +303,9 @@ Deno.test('handler rejeita content-length inválido antes do parse', async () =>
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
 
   const response = await handler(makeRawRequest('{"sql":"SELECT 1"}', { 'content-length': 'abc' }));
@@ -280,6 +319,9 @@ Deno.test('handler rejeita body vazio com invalid json', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
 
   const response = await handler(makeRawRequest(''));
@@ -293,6 +335,9 @@ Deno.test('handler exige exatamente um modo por request', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
   });
 
   const respostaSemModo = await handler(makeRequest({ limit: 10 }));
@@ -319,6 +364,9 @@ Deno.test('handler aplica timeout também em transação mista', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => client,
   });
 
@@ -342,6 +390,9 @@ Deno.test('handler rejeita bypass de escrita ampla com predicado não-identitár
   const handler = createHandler({
     secret: 'segredo-correto',
     dbUrl: 'postgres://mock',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     getSql: () => new MockSqlClient(),
   });
 
@@ -360,6 +411,9 @@ Deno.test(
     const handler = createHandler({
       secret: 'segredo-correto',
       serviceKey: 'srv',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
       supabaseUrl: 'https://supabase.local',
       fetchImpl: async () => new Response('{}'),
     });
@@ -390,6 +444,9 @@ Deno.test('handler limita body e resposta do proxy admin', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     serviceKey: 'srv',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async () => new Response('x'.repeat(1024 * 1024 + 1)),
   });
@@ -418,6 +475,9 @@ Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker',
   const handler = createHandler({
     secret: 'segredo-correto',
     serviceKey: 'srv',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async (input, init) => {
       chamadas.push({
@@ -465,6 +525,9 @@ Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<buck
   const handler = createHandler({
     secret: 'segredo-correto',
     serviceKey: 'srv',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async () => new Response('{}'),
   });
@@ -492,6 +555,9 @@ Deno.test('handler aborta proxy admin em timeout', async () => {
   const handler = createHandler({
     secret: 'segredo-correto',
     serviceKey: 'srv',
+    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
+    allowWrite: 'true',
+    projetoRef: 'dev-local',
     supabaseUrl: 'https://supabase.local',
     fetchImpl: (_input, init) =>
       new Promise((_resolve, reject) => {
