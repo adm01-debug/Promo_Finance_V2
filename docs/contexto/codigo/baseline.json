@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
+  "commit": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
   "branch": "main",
-  "data_commit": "2026-12-15T18:28:25Z",
+  "data_commit": "2026-12-15T20:47:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "529b800",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)"
+   },
    {
     "sha": "ff95aa3",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "75cddfa",
     "data": "2026-12-14",
     "assunto": "docs: consolida 7 PRs de reconferência de docs (#1040 #1041 #1048 #1051 #1053 #1054 #1057) (#1059)"
-   },
-   {
-    "sha": "9e1b6f2",
-    "data": "2026-12-14",
-    "assunto": "fix(ia): destrava a #1052 formatando gerar-resumo-executivo-semanal (#1058)"
    }
   ],
-  "arquivos_mudados_7d": 726,
+  "arquivos_mudados_7d": 710,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,11 +203,15 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "env.manifest.json",
     "mudancas": 15
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -215,10 +219,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 329
+    "commits": 330
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 50
+    "commits": 49
    },
    {
     "autor": "Copilot App",

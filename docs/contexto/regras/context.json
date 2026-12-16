@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
+  "sha": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-15 19:53 UTC",
+  "generated_at": "2026-12-16 00:57 UTC",
   "files_total": 5226,
   "code_files": 4706,
   "code_lines": 670127
@@ -315871,10 +315871,20 @@
   }
  },
  "git": {
-  "sha": "ff95aa3b03d57c7aa1755bb51d28e51fe18619af",
+  "sha": "529b8002336f5717c7a6d4eca18a3f7f745a9f4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "529b800",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "ff95aa3",
     "date": "2026-12-15",
@@ -316306,17 +316316,6 @@
     "files": [
      "src/lib/__tests__/edge-functions.security.test.ts"
     ]
-   },
-   {
-    "sha": "c629b27",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ui): botões de API saem do vazio e ganham destino real (#1010)",
-    "files": [
-     "src/components/api/DocumentacaoAPI.tsx",
-     "src/components/contas-receber/WebhookConfigPanel.tsx",
-     "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -316345,6 +316344,10 @@
     3
    ],
    [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
+   ],
+   [
     "src/pages/Cobrancas.tsx",
     2
    ],
@@ -316369,6 +316372,10 @@
     2
    ],
    [
+    "scripts/integrity/baseline/expected-policies.json",
+    1
+   ],
+   [
     ".lovable/memory/architecture/retencao-de-dados.md",
     1
    ],
@@ -316390,14 +316397,6 @@
    ],
    [
     "src/hooks/useHistoricoFinanceiro.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
     1
    ]
   ]

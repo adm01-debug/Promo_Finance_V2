@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)",
    "fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)",
    "fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)",
    "fix(alerta): e-mail sem provedor deixa de responder sucesso (OBS-08) (#1105)",
-   "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)",
-   "fix: conciliação tributária compara CBS/IBS de operações, não ICMS da NF (#1101)"
+   "fix(fiscal): operacao tributavel passa a usar o motor unico (FIS-34) (#1104)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
