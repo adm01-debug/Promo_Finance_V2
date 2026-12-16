@@ -50,6 +50,10 @@
       "type": "number"
     }
   },
-  "required": ["eventId", "event", "data"],
+  "required": [
+    "eventId",
+    "event",
+    "data"
+  ],
   "additionalProperties": false
 }
