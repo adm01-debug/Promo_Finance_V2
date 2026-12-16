@@ -173,7 +173,12 @@ export function CentroPrivacidadeLGPD() {
                       <Badge variant={statusVariant(s.status)}>{s.status}</Badge>
                       {s.url_dump && (
                         <Button size="sm" variant="outline" asChild>
-                          <a href={s.url_dump} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={s.url_dump}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Link válido por 10 minutos a partir da conclusão"
+                          >
                             <Download className="h-3 w-3 mr-1" /> Dump
                           </a>
                         </Button>
