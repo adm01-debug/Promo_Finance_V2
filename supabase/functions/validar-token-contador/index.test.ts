@@ -130,6 +130,18 @@ Deno.test('validar-token-contador: convite válido devolve a empresa e marca o a
   assertEquals(typeof banco.tabelas.convites_contador[0].accepted_at, 'string');
 });
 
+Deno.test(
+  'validar-token-contador: link já usado no primeiro acesso não serve de novo (FIN-21)',
+  async () => {
+    const { handler, banco } = await cenario();
+    assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 200);
+    const segundo = await invoke(handler, { body: { token: await valido() } });
+    assertEquals(segundo.status, 403, segundo.texto);
+    // o aceite não é reescrito na segunda tentativa
+    assertEquals(banco.tabelas.convites_contador[0].revoked_at, null);
+  }
+);
+
 Deno.test('validar-token-contador: convite revogado é 403', async () => {
   const { handler, banco } = await cenario();
   banco.tabelas.convites_contador[0].revoked_at = '2026-01-01T00:00:00Z';

@@ -69,7 +69,7 @@ export function StepConvidarContador({ empresaId, onConcluir, onPular }: Props) 
           </CardTitle>
           <CardDescription>
             Envie um link de acesso somente leitura para o seu contador acompanhar a empresa.
-            Validade de 30 dias.
+            Validade de 7 dias. Depois do primeiro acesso, o contador entra com a própria conta.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
