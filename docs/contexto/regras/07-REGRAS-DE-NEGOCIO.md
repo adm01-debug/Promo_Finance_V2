@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ee345c6f1` · branch `main` · 2026-12-16 07:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5b47f48721` · branch `main` · 2026-12-16 07:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6196,7 +6196,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7483 testes em 771 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7484 testes em 771 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -7124,4 +7124,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +852 linhas — lista completa em `context.json` | |
+| … +853 linhas — lista completa em `context.json` | |

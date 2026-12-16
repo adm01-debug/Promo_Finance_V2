@@ -12062,7 +12062,7 @@
     "DRETributariaPanel"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 195,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useDRETributaria"

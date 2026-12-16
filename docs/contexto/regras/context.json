@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ee345c6f1ddf0324c777d4906a0e133e9a727b0",
+  "sha": "5b47f4872163ae883a20f5ab7f7f96f0db483e1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 07:18 UTC",
+  "generated_at": "2026-12-16 07:32 UTC",
   "files_total": 5231,
   "code_files": 4711,
-  "code_lines": 671081
+  "code_lines": 671108
  },
  "version": "1.3.2",
- "facts_hash": "ca4f0da5a492d0f7",
+ "facts_hash": "fb2130c6af8fe4ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81817,7 +81817,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209258,
+   "lines": 209270,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -83093,7 +83093,7 @@
   {
    "module": "supabase/functions",
    "files": 403,
-   "lines": 77169,
+   "lines": 77184,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -103285,6 +103285,10 @@
    {
     "file": "supabase/functions/gerar-alertas-tributarios/index.ts",
     "text": "fumaca provar que a inicializacao responde, e nao apenas a funcao interna:"
+   },
+   {
+    "file": "supabase/functions/gerar-dre-tributaria/index.ts",
+    "text": "Erro na consulta não pode virar \"sem faturamento\": a tela diria que a"
    },
    {
     "file": "supabase/functions/gerar-dre-tributaria/index.ts",
@@ -150223,6 +150227,10 @@
    {
     "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
     "name": "não inventa custos, lucro nem IRPJ/CSLL: explica a ausência"
+   },
+   {
+    "file": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    "name": "falha na consulta de faturamento aparece como erro, não como "
    },
    {
     "file": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
@@ -247743,7 +247751,7 @@
   },
   "src/components/tributario/dashboard/DRETributariaPanel.tsx": {
    "path": "src/components/tributario/dashboard/DRETributariaPanel.tsx",
-   "lines": 191,
+   "lines": 196,
    "exports": [
     "function DRETributariaPanel"
    ],
@@ -247825,14 +247833,15 @@
   },
   "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx": {
    "path": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
-   "lines": 95,
+   "lines": 102,
    "is_test": true,
    "doc": "Regressao (item 18 da auditoria de docs): a DRE tributaria somava aliquotas fixas no codigo (PIS 1,65% + COFINS 7,6% + ICMS 4% + ISS 2,5% + \"CBS 12%\" + IBS 1,7% + IS 0,4%), inventava custos (55% da receita liquida), lucro, IRPJ, CSLL e um \"comparativo de regime otimo\" com economia garantida. Agora a …",
    "tests": [
     "DRETributariaPanel — sem aliquotas inventadas",
     "sem rateio por esfera, mostra o total apurado (não sete espécies)",
     "com rateio por esfera, mostra federal e municipal",
-    "não inventa custos, lucro nem IRPJ/CSLL: explica a ausência"
+    "não inventa custos, lucro nem IRPJ/CSLL: explica a ausência",
+    "falha na consulta de faturamento aparece como erro, não como "
    ]
   },
   "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx": {
@@ -302938,7 +302947,7 @@
   },
   "supabase/functions/gerar-dre-tributaria/index.ts": {
    "path": "supabase/functions/gerar-dre-tributaria/index.ts",
-   "lines": 152,
+   "lines": 167,
    "tables": [
     {
      "table": "user_empresas",
@@ -302995,6 +303004,7 @@
     }
    ],
    "rule_comments": [
+    "Erro na consulta não pode virar \"sem faturamento\": a tela diria que a",
     "aceita apenas se concordar com o faturamento do período (ver"
    ],
    "doc": "Edge: gerar-dre-tributaria — versao deterministica ancorada no faturamento real Substitui a versao com Lovable AI Gateway. Monta a DRE a partir de `faturamento_mensal` (receita + tributo apurado) e usa `vw_dre_mensal` so para o rateio federal/municipal, quando ela concorda com o faturamento do perio …",
@@ -316192,10 +316202,22 @@
   }
  },
  "git": {
-  "sha": "6ee345c6f1ddf0324c777d4906a0e133e9a727b0",
+  "sha": "5b47f4872163ae883a20f5ab7f7f96f0db483e1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5b47f48",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)",
+    "files": [
+     "src/components/tributario/dashboard/DRETributariaPanel.tsx",
+     "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+     "supabase/functions/_shared/contract-coverage_test.ts",
+     "supabase/functions/gerar-dre-tributaria/index.ts"
+    ]
+   },
    {
     "sha": "6ee345c",
     "date": "2026-12-16",
@@ -316561,17 +316583,6 @@
      "src/lib/__tests__/formatters.preferencias.test.ts",
      "src/lib/formatters.ts"
     ]
-   },
-   {
-    "sha": "d8c3b94",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)",
-    "files": [
-     "src/components/cobranca/FilaCobrancasPanel.tsx",
-     "src/components/cobranca/__tests__/FilaCobrancasPanel.execucoes-regua.test.tsx",
-     "src/hooks/useReguaCobranca.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316636,23 +316647,23 @@
     2
    ],
    [
+    "src/components/tributario/dashboard/DRETributariaPanel.tsx",
+    1
+   ],
+   [
+    "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contract-coverage_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-dre-tributaria/index.ts",
+    1
+   ],
+   [
     "src/test/setup.ts",
-    1
-   ],
-   [
-    "scripts/ci/fila-merge.mjs",
-    1
-   ],
-   [
-    "scripts/ci/fila-merge.unit.mjs",
-    1
-   ],
-   [
-    "src/hooks/useRealizadoMetas.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/metas-realizado.test.ts",
     1
    ]
   ]

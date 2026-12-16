@@ -2431,7 +2431,7 @@
    "nome": "gerar-dre-tributaria",
    "entrada": "supabase/functions/gerar-dre-tributaria/index.ts",
    "arquivos": 1,
-   "linhas": 151,
+   "linhas": 166,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

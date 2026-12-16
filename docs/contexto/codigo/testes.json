@@ -2726,11 +2726,11 @@
   {
    "arquivo": "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 101,
    "testa": [
     "src/components/tributario/dashboard/DRETributariaPanel.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
