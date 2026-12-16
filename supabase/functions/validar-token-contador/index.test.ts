@@ -30,9 +30,11 @@ async function jwt(payload: Record<string, unknown>, segredo = SEGREDO) {
 }
 
 async function cenario(
-  env: Record<string, string | undefined> = { CONTADOR_INVITE_SECRET: SEGREDO }
+  env: Record<string, string | undefined> = { CONTADOR_INVITE_SECRET: SEGREDO },
+  extra: Partial<NonNullable<Parameters<typeof fakeSupabase>[0]>> = {}
 ) {
   const banco = fakeSupabase({
+    ...extra,
     tabelas: {
       convites_contador: [
         {
@@ -158,3 +160,29 @@ Deno.test(
     assertEquals(banco.chamadas, []);
   }
 );
+
+Deno.test(
+  'validar-token-contador: o mesmo link serve de novo dentro do prazo, sem regravar o aceite (FIN-21)',
+  async () => {
+    const { handler, banco } = await cenario();
+    assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 200);
+    const primeiroAceite = banco.tabelas.convites_contador[0].accepted_at;
+    const segunda = await invoke(handler, { body: { token: await valido() } });
+    assertEquals(segunda.status, 200, segunda.texto);
+    assertEquals(banco.tabelas.convites_contador[0].accepted_at, primeiroAceite);
+  }
+);
+
+Deno.test('validar-token-contador: convite expirado é 403 mesmo já aceito', async () => {
+  const { handler, banco } = await cenario();
+  banco.tabelas.convites_contador[0].accepted_at = '2026-12-01T00:00:00Z';
+  banco.tabelas.convites_contador[0].expires_at = '2026-01-01T00:00:00Z';
+  assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 403);
+});
+
+Deno.test('validar-token-contador: falha ao gravar o aceite não libera o painel', async () => {
+  const { handler } = await cenario(undefined, {
+    erros: { 'convites_contador.update': { message: 'falha', code: '57014' } },
+  });
+  assertEquals((await invoke(handler, { body: { token: await valido() } })).status, 503);
+});

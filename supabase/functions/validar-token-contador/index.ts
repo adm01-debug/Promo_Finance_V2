@@ -102,13 +102,23 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       return res({ error: 'Convite expirado' }, 403);
     }
 
-    // Marca aceite na primeira visita
+    // Marca aceite na primeira visita. O link vale até expirar ou ser revogado
+    // (FIN-21: 7 dias): a tela do contador revalida a cada abertura, então
+    // uso único o trancaria fora no primeiro recarregamento. `is('accepted_at',
+    // null)` torna o aceite atômico: duas visitas simultâneas não o regravam.
     if (!convite.accepted_at) {
-      await admin
+      const { error: aceiteErro } = await admin
         .from('convites_contador')
         .update({ accepted_at: new Date().toISOString() })
-        .eq('id', convite.id);
+        .eq('id', convite.id)
+        .is('accepted_at', null);
+      if (aceiteErro) {
+        log.error('aceite_nao_gravado', { context: { convite_id: convite.id } });
+        return res({ error: 'Não foi possível registrar o acesso agora' }, 503);
+      }
     }
+    // Cada abertura fica no log: é a trilha de quem viu o painel e quando.
+    log.info('acesso_contador', { context: { convite_id: convite.id, empresa_id: empresaId } });
 
     // Busca dados read-only da empresa
     const { data: empresa } = await admin
