@@ -126,10 +126,26 @@ export const WebhookIdempotencySchema = z.object({
 export const AsaasWebhookSchema = z
   .object({
     event: z.string(),
+    // COB-06: os campos abaixo são usados para registrar o pagamento órfão
+    // (sem vínculo local) em vez de descartá-lo. Todos opcionais: o Asaas muda
+    // o payload entre versões e campo ausente não pode derrubar o evento.
     payment: z
       .object({
         id: z.string(),
         status: z.string().optional(),
+        customer: z.string().optional(),
+        billingType: z.string().optional(),
+        value: z.number().optional(),
+        netValue: z.number().optional(),
+        dueDate: z.string().optional(),
+        paymentDate: z.string().optional(),
+        confirmedDate: z.string().optional(),
+        clientPaymentDate: z.string().optional(),
+        description: z.string().optional(),
+        externalReference: z.string().optional(),
+        invoiceUrl: z.string().optional(),
+        invoiceNumber: z.string().optional(),
+        bankSlipUrl: z.string().optional(),
       })
       .optional(),
     transfer: z
