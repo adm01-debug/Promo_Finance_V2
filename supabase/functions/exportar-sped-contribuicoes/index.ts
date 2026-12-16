@@ -9,6 +9,9 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+
+/** FIN-11: arquivo de obrigação legal — o link serve para baixar agora, não para circular. */
+const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
 Deno.serve(
   withEdgeObservability('exportar-sped-contribuicoes', async (req) => {
     const corsHeaders = corsHeadersPara(req);
@@ -134,7 +137,7 @@ Deno.serve(
 
       const { data: signed, error: signErr } = await admin.storage
         .from('relatorios-tributarios')
-        .createSignedUrl(fileName, 60 * 60 * 24); // 24h
+        .createSignedUrl(fileName, VALIDADE_DOWNLOAD_SEGUNDOS);
       if (signErr) throw signErr;
 
       logger.info('fn_success', {
