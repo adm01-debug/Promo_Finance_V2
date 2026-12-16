@@ -2586,11 +2586,11 @@
   {
    "arquivo": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 85,
    "testa": [
     "src/components/relatorios/RelatoriosModelos.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",

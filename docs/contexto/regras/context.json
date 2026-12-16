@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
+  "sha": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 09:25 UTC",
+  "generated_at": "2026-12-16 10:19 UTC",
   "files_total": 5232,
   "code_files": 4712,
-  "code_lines": 671511
+  "code_lines": 671503
  },
  "version": "1.3.2",
- "facts_hash": "5e5c98a9162caa99",
+ "facts_hash": "0d233a17ebbe3ff1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -81823,7 +81823,7 @@
   {
    "module": "src/components",
    "files": 1274,
-   "lines": 209270,
+   "lines": 209285,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82714,7 +82714,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54181,
+   "lines": 54158,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -149886,15 +149886,23 @@
    },
    {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-    "name": "Visualizar entrega o modelo (com a rota) para quem sabe abrir"
+    "name": "Visualizar entrega o modelo para quem sabe abrir a tela"
    },
    {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-    "name": "Gerar so chama o exportador quando o modelo esta na lista de exportaveis"
+    "name": "Gerar fica desabilitado quando o modelo nao tem exportador proprio"
    },
    {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-    "name": "modelo sem tela de destino ainda chega ao handler"
+    "name": "Gerar exporta quando o modelo esta na lista de exportaveis"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "Gerar continua bloqueado para modelo fora de exportaveis"
+   },
+   {
+    "file": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+    "name": "modelo sem tela de destino ainda chega ao handler com rota indefinida"
    },
    {
     "file": "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx",
@@ -246577,13 +246585,15 @@
   },
   "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx": {
    "path": "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-   "lines": 71,
+   "lines": 86,
    "is_test": true,
    "tests": [
     "RelatoriosModelos - acoes do card",
-    "Visualizar entrega o modelo (com a rota) para quem sabe abrir",
-    "Gerar so chama o exportador quando o modelo esta na lista de exportaveis",
-    "modelo sem tela de destino ainda chega ao handler"
+    "Visualizar entrega o modelo para quem sabe abrir a tela",
+    "Gerar fica desabilitado quando o modelo nao tem exportador proprio",
+    "Gerar exporta quando o modelo esta na lista de exportaveis",
+    "Gerar continua bloqueado para modelo fora de exportaveis",
+    "modelo sem tela de destino ainda chega ao handler com rota indefinida"
    ]
   },
   "src/components/relatorios/__tests__/RelatoriosModelos.test.tsx": {
@@ -287607,14 +287617,14 @@
   },
   "src/pages/Relatorios.catalogo.ts": {
    "path": "src/pages/Relatorios.catalogo.ts",
-   "lines": 97,
+   "lines": 89,
    "exports": [
     "const relatoriosDisponiveis"
    ]
   },
   "src/pages/Relatorios.tsx": {
    "path": "src/pages/Relatorios.tsx",
-   "lines": 405,
+   "lines": 390,
    "exports": [
     "function Relatorios"
    ],
@@ -316316,10 +316326,22 @@
   }
  },
  "git": {
-  "sha": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
+  "sha": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4d6284f",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)",
+    "files": [
+     "src/components/relatorios/RelatoriosModelos.tsx",
+     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
+     "src/pages/Relatorios.catalogo.ts",
+     "src/pages/Relatorios.tsx"
+    ]
+   },
    {
     "sha": "bb706fc",
     "date": "2026-12-16",
@@ -316695,15 +316717,6 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "33be65d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): indice na FK notas_fiscais_ocr.conta_pagar_id (resgata #1002) (#1037)",
-    "files": [
-     "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -316772,19 +316785,19 @@
     2
    ],
    [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
+    "src/components/relatorios/RelatoriosModelos.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
+    "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v2.json",
+    "src/pages/Relatorios.catalogo.ts",
     1
    ],
    [
-    "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v1.json",
+    "src/pages/Relatorios.tsx",
     1
    ]
   ]

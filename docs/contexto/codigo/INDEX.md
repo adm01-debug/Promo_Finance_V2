@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bb706fcad597ac34f19098a0721ab62ae160c0c0` (2026-12-16T06:24:50-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d6284f183360dbb7b28e70f30e0a530e71474b3` (2026-12-16T10:06:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5198 |
 | arquivos_codigo | 3369 |
-| linhas_codigo | 579426 |
+| linhas_codigo | 579418 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `4d6284f` fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)
 - 2026-12-16 `bb706fc` fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)
 - 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
 - 2026-12-16 `6b3d690` fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `18341a5` fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)
 - 2026-12-15 `529b800` fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)
 - 2026-12-15 `ff95aa3` fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)
-- 2026-12-15 `c2c23a5` fix(seguranca): link do pacote de evidencias expira em 10 min e exige finalidade (FIN-08) (#1112)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

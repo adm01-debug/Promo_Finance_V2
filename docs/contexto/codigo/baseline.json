@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
+  "commit": "4d6284f183360dbb7b28e70f30e0a530e71474b3",
   "branch": "main",
-  "data_commit": "2026-12-16T06:24:50-03:00",
+  "data_commit": "2026-12-16T10:06:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d6284f",
+    "data": "2026-12-16",
+    "assunto": "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)"
+   },
    {
     "sha": "bb706fc",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "2dc380a",
     "data": "2026-12-15",
     "assunto": "chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)"
-   },
-   {
-    "sha": "0ea76b4",
-    "data": "2026-12-15",
-    "assunto": "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)"
    }
   ],
-  "arquivos_mudados_7d": 687,
+  "arquivos_mudados_7d": 663,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 342
+    "commits": 343
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 37
+    "commits": 36
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5198,
   "arquivos_codigo": 3369,
-  "linhas_codigo": 579426,
+  "linhas_codigo": 579418,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1274,
-   "linhas": 207996
+   "linhas": 208011
   },
   "src/config": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53856
+   "linhas": 53833
   },
   "src/routes": {
    "arquivos": 19,
