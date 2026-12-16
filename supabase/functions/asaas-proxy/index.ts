@@ -1297,12 +1297,13 @@ export const handler = async (req: Request) => {
 
           if (temWhatsapp) {
             // NÃO entrega a mensagem: a ação `enviar-mensagem` de
-            // whatsapp-ia-proativo apenas monta um link wa.me e o devolve
-            // (index.ts:673-679), e aqui ninguém abre esse link. Fica
-            // registrado em log para não parecer alerta entregue; integrar um
-            // provedor de envio é decisão de custo, fora desta correção.
+            // whatsapp-ia-proativo monta o link do Zapp Web V2 e o devolve
+            // (index.ts:706-710), e aqui ninguém abre esse link. Fica
+            // registrado em log para não parecer alerta entregue; integrar o
+            // envio direto pela API do Zapp é decisão de custo, fora desta
+            // correção.
             log.warn(
-              'Alerta Asaas por WhatsApp habilitado, mas o canal só gera link wa.me — nenhuma mensagem é entregue'
+              'Alerta Asaas por WhatsApp habilitado, mas o canal só gera o link do Zapp — nenhuma mensagem é entregue'
             );
             await supabase.functions.invoke('whatsapp-ia-proativo', {
               body: {

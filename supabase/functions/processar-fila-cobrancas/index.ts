@@ -90,8 +90,8 @@ export const handler = async (req: Request) => {
             if (error) {
               erroEnvio = error.message;
             } else {
-              // A action gera link wa.me e não envia: sem id do provedor não há
-              // entrega, então a linha não pode ir para 'enviado'.
+              // A action gera o link do Zapp e não envia: sem id do provedor
+              // não há entrega, então a linha não pode ir para 'enviado'.
               const confirmacao = (data ?? {}) as {
                 message_id?: unknown;
                 whatsapp_link?: unknown;
