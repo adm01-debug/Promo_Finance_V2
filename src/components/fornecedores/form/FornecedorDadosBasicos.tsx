@@ -1,5 +1,4 @@
 import { Building2, User, FileText } from 'lucide-react';
-import { useState } from 'react';
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
@@ -14,10 +13,6 @@ import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf } from '@/lib/masks';
-import { toast } from 'sonner';
-
-/** Campos do fornecedor que a consulta de CNPJ pode preencher. */
-const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado'];
 
 interface FornecedorDadosBasicosProps {
   form: UseFormReturn<FieldValues>;
