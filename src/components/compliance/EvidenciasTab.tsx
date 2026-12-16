@@ -139,8 +139,8 @@ export function EvidenciasTab() {
     }));
     const periodoSuffix = filtros.inicio && filtros.fim ? `_${filtros.inicio}_${filtros.fim}` : '';
     if (formato === 'csv')
-      exportToCSV(linhas, colunasExport, `evidencias-historico${periodoSuffix}`);
-    else exportToPDF(linhas, colunasExport, 'Histórico de Pacotes de Evidências');
+      void exportToCSV(linhas, colunasExport, `evidencias-historico${periodoSuffix}`);
+    else void exportToPDF(linhas, colunasExport, 'Histórico de Pacotes de Evidências');
     toast.success(`${linhas.length} pacote(s) exportado(s).`);
   };
 
