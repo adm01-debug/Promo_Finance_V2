@@ -178,7 +178,11 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                   size="sm"
                   className="gap-2"
                   onClick={() =>
-                    exportToPDF(auditoriaLogs, COLUNAS_LAUDO, 'Laudo de Elegibilidade de Créditos')
+                    void exportToPDF(
+                      auditoriaLogs,
+                      COLUNAS_LAUDO,
+                      'Laudo de Elegibilidade de Créditos'
+                    )
                   }
                   disabled={auditoriaLogs.length === 0}
                 >
