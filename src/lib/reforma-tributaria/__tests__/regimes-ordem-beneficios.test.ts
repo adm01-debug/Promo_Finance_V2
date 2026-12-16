@@ -1,10 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { aplicarOrdemBeneficios } from '@/types/reforma-tributaria';
-import {
-  aplicarRegimeEspecial,
-  reducaoEfetivaRegimesEspeciais,
-} from '../regras';
+import { aplicarRegimeEspecial, reducaoEfetivaRegimesEspeciais } from '../regras';
 import { useComparativoRegimes } from '@/hooks/useComparativoRegimes';
 
 describe('aplicarOrdemBeneficios (art. 7o-A da LC 214/2025)', () => {
