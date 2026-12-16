@@ -19,6 +19,36 @@ import { confirmarComprovantePix } from '../_shared/comprovante-transferencia.ts
 
 const logger = createLogger('asaas-webhook');
 
+/** Status local equivalente ao evento; `null` quando o evento não é de baixa. */
+function newStatusEfetivo(event: string, status?: string): string | null {
+  const statusMap: Record<string, string> = {
+    PAYMENT_RECEIVED: 'RECEIVED',
+    PAYMENT_CONFIRMED: 'CONFIRMED',
+    PAYMENT_OVERDUE: 'OVERDUE',
+    PAYMENT_DELETED: 'CANCELLED',
+    PAYMENT_REFUNDED: 'REFUNDED',
+    PAYMENT_CHARGEBACK_REQUESTED: 'CHARGEBACK',
+  };
+  // Só baixa interessa para o órfão: dinheiro que entrou e não tem título.
+  const mapeado = statusMap[event] ?? status ?? null;
+  return mapeado === 'RECEIVED' || mapeado === 'CONFIRMED' ? mapeado : null;
+}
+
+const TIPO_ASAAS: Record<string, string> = {
+  BOLETO: 'boleto',
+  PIX: 'pix',
+  CREDIT_CARD: 'credit_card',
+  DEBIT_CARD: 'debit_card',
+};
+
+function tipoAsaas(billingType?: string): string | null {
+  return billingType ? (TIPO_ASAAS[billingType] ?? null) : null;
+}
+
+function dataDeHoje(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   const startTime = Date.now();
@@ -157,6 +187,52 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
                 }
               }
             }
+          } else if (newStatusEfetivo(event, payment.status)) {
+            // COB-06: pagamento que existe no Asaas e não existe localmente.
+            // Antes não havia `else`: o evento era dado como processado e o
+            // dinheiro sumia. Agora vira registro local (idempotente por
+            // asaas_id) com a conta a receber já baixada, e fica visível na
+            // trilha de auditoria com a ressalva de que não havia título.
+            const statusOrfao = newStatusEfetivo(event, payment.status);
+            const { error: insErr } = await supabase.from('asaas_payments').insert({
+              asaas_id: payment.id,
+              asaas_customer_id: payment.customer ?? null,
+              descricao:
+                payment.description ??
+                `Pagamento Asaas ${payment.id} recebido sem título local (evento ${event})`,
+              tipo: tipoAsaas(payment.billingType),
+              valor: payment.value ?? 0,
+              valor_liquido: payment.netValue ?? null,
+              data_vencimento: payment.dueDate ?? dataDeHoje(),
+              data_pagamento:
+                payment.paymentDate ?? payment.confirmedDate ?? payment.clientPaymentDate ?? null,
+              status: statusOrfao,
+              link_fatura: payment.invoiceUrl ?? null,
+              link_boleto: payment.bankSlipUrl ?? null,
+              nosso_numero: payment.invoiceNumber ?? null,
+              webhook_payload: body,
+            });
+            // 23505 = corrida de dois webhooks do mesmo pagamento; o outro já inseriu.
+            if (insErr && insErr.code !== '23505') {
+              throw new RetryableError(`insert asaas_payments órfão: ${insErr.message}`);
+            }
+            await supabase.from('asaas_audit_trail').insert({
+              action: 'WEBHOOK_PAYMENT_SEM_TITULO',
+              new_status: statusOrfao,
+              details: {
+                event,
+                asaas_id: payment.id,
+                external_reference: payment.externalReference ?? null,
+                valor: payment.value ?? null,
+                alerta:
+                  'Pagamento recebido no Asaas sem conta a receber vinculada — conciliar manualmente.',
+              },
+            });
+            logger.warn('Pagamento Asaas sem título local — registrado como órfão', {
+              correlation_id,
+              asaas_id: payment.id,
+              event,
+            });
           }
         }
 
