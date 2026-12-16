@@ -133,14 +133,18 @@ Deno.serve(
 
       // Cliente admin para cache e rate limit
       const admin = createClient(supabaseUrl, serviceRoleKey);
-
-      // 1) Cache persistente
-      const { data: cached } = await admin
-        .from('cnpja_cache')
-        .select('data, fetched_at, expires_at')
-        .eq('cnpj', cnpj)
-        .gt('expires_at', new Date().toISOString())
-        .maybeSingle();
+      // 1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).
+      const forcarReconsulta = validation.data.force === true;
+      let cached: { data: unknown; fetched_at: string } | null = null;
+      if (!forcarReconsulta) {
+        const { data } = await admin
+          .from('cnpja_cache')
+          .select('data, fetched_at, expires_at')
+          .eq('cnpj', cnpj)
+          .gt('expires_at', new Date().toISOString())
+          .maybeSingle();
+        cached = data ?? null;
+      }
 
       if (cached) {
         logger.info('cache_hit', {

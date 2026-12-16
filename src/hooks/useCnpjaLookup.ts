@@ -42,16 +42,20 @@ export interface CnpjaLookupResult {
   cachedAt?: string;
 }
 
+/** Entrada da consulta: só o documento, ou com `force` para ignorar o cache. */
+export type CnpjaLookupInput = string | { cnpj: string; force?: boolean };
+
 export function useCnpjaLookup() {
-  return useMutation<CnpjaLookupResult, Error, string>({
-    mutationFn: async (cnpj: string) => {
+  return useMutation<CnpjaLookupResult, Error, CnpjaLookupInput>({
+    mutationFn: async (entrada: CnpjaLookupInput) => {
+      const cnpj = typeof entrada === 'string' ? entrada : entrada.cnpj;
+      const force = typeof entrada === 'string' ? false : !!entrada.force;
       const cleaned = (cnpj || '').replace(/\D/g, '');
       if (cleaned.length !== 14) {
         throw new Error('CNPJ deve conter 14 dígitos');
       }
-
       const { data, error } = await supabase.functions.invoke('cnpja-lookup', {
-        body: { cnpj: cleaned },
+        body: force ? { cnpj: cleaned, force: true } : { cnpj: cleaned },
       });
 
       if (error) {
