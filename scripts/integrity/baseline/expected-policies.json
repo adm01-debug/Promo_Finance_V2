@@ -1,5 +1,4 @@
 {
-  "competencias_arquivadas": 1,
   "ufs": 3,
   "ncms": 2,
   "cnaes": 2,
@@ -77,7 +76,7 @@
   "bling_sync_logs": 2,
   "bloat_snapshots": 1,
   "expert_messages": 3,
-  "folha_pagamento": 3,
+  "folha_pagamento": 1,
   "itens_lista_iss": 2,
   "parcelas_acordo": 2,
   "query_telemetry": 3,
@@ -129,7 +128,7 @@
   "estrategias_elisao": 2,
   "evidencias_pacotes": 1,
   "execucoes_cobranca": 2,
-  "faturamento_mensal": 3,
+  "faturamento_mensal": 1,
   "historico_cobranca": 1,
   "incentivos_fiscais": 4,
   "partidas_contabeis": 5,
