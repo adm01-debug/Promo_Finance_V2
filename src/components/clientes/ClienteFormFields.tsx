@@ -1,4 +1,5 @@
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
+import { useState } from 'react';
 import { User, Building2, Mail, Phone, MapPin, FileText, CreditCard } from 'lucide-react';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -15,6 +16,17 @@ import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf, maskPhone } from '@/lib/masks';
+import { toast } from 'sonner';
+
+/** Campos do cliente que a consulta de CNPJ pode preencher. */
+const CAMPOS_DO_CNPJ = [
+  'razao_social',
+  'nome_fantasia',
+  'endereco',
+  'cidade',
+  'estado',
+  'ramo_atividade',
+];
 
 interface Props {
   form: UseFormReturn<FieldValues>;
@@ -150,6 +162,23 @@ export function ClienteFormFields({ form }: Props) {
                   />
                 </div>
               </FormControl>
+              <div className="flex flex-wrap items-center gap-2">
+                <BotaoBuscarCnpj cnpj={String(field.value ?? '')} onResultado={aplicarConsulta} />
+                {consulta && (
+                  <>
+                    <SituacaoCadastralBadge
+                      situacao={consulta.data.situacaoCadastral}
+                      consultadoEm={consulta.cachedAt ?? new Date().toISOString()}
+                      origem={consulta.cached ? 'cache' : undefined}
+                    />
+                    <BotaoBuscarCnpj
+                      cnpj={String(field.value ?? '')}
+                      onResultado={aplicarConsulta}
+                      forcarReconsulta
+                    />
+                  </>
+                )}
+              </div>
               <FormMessage />
               <SeloCnpj
                 cnpj={String(field.value ?? '')}
