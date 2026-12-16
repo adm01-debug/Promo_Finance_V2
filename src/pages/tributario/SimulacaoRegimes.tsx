@@ -119,7 +119,7 @@ export default function SimulacaoRegimes() {
       toast.error('Nenhum snapshot para exportar.');
       return;
     }
-    exportToCSV(linhas, COLUNAS_AUDITORIA, 'auditoria_simulacoes_regimes');
+    void exportToCSV(linhas, COLUNAS_AUDITORIA, 'auditoria_simulacoes_regimes');
     toast.success(`Trilha exportada (${linhas.length} snapshot(s)).`);
   };
 
