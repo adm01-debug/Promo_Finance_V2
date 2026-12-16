@@ -72,7 +72,7 @@ Deno.serve(
 
         const [ano, mes] = periodo.split('-').map(Number);
 
-        const { data: fat } = await supa
+        const { data: fat, error: erroFat } = await supa
           .from('faturamento_mensal')
           // `total_tributos` não existe em faturamento_mensal (e nada aqui usava
           // o valor): pedir a coluna derrubava o select inteiro e a DRE saía
@@ -83,6 +83,21 @@ Deno.serve(
           .eq('ano', ano)
           .eq('mes', mes)
           .maybeSingle();
+
+        // Erro na consulta não pode virar "sem faturamento": a tela diria que a
+        // empresa não lançou nada quando na verdade a leitura falhou.
+        if (erroFat) {
+          console.error('gerar-dre-tributaria: falha ao ler faturamento_mensal', erroFat);
+          return jsonComCors(
+            {
+              error: 'Erro ao consultar o faturamento do período',
+              detalhe:
+                'Nao foi possivel ler o faturamento mensal desta competencia. Tente novamente; se persistir, acione o suporte.',
+            },
+            500,
+            req
+          );
+        }
 
         if (fat) {
           receitaBruta = Number(fat.receita_bruta || 0);
