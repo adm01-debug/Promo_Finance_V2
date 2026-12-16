@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "23454d2bde8060febb52a84508aa12d81c13672c",
+  "commit": "e839d3e19b72c3f41d3be6b8e8cf42eca8a99179",
   "branch": "main",
-  "data_commit": "2026-12-16T20:53:07Z",
+  "data_commit": "2026-12-16T21:08:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e839d3e",
+    "data": "2026-12-16",
+    "assunto": "fix(seguranca): downloads fiscais valem 10 minutos (#1215)"
+   },
    {
     "sha": "23454d2",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "ed6aa78",
     "data": "2026-12-16",
     "assunto": "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)"
-   },
-   {
-    "sha": "55645cb",
-    "data": "2026-12-16",
-    "assunto": "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)"
    }
   ],
-  "arquivos_mudados_7d": 572,
+  "arquivos_mudados_7d": 577,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 205
+    "mudancas": 206
    },
    {
     "pasta": "src/components/admin",
@@ -234,15 +234,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 357
+    "commits": 358
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 22
+    "commits": 21
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5222,
   "arquivos_codigo": 3384,
-  "linhas_codigo": 580520,
+  "linhas_codigo": 580538,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "src/components": {
    "arquivos": 1279,
-   "linhas": 208361
+   "linhas": 208364
   },
   "src/config": {
    "arquivos": 3,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 408,
-   "linhas": 77412
+   "linhas": 77427
   },
   "supabase/tests": {
    "arquivos": 2,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23454d2bde8060febb52a84508aa12d81c13672c",
+  "sha": "e839d3e19b72c3f41d3be6b8e8cf42eca8a99179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 20:53 UTC",
+  "generated_at": "2026-12-16 21:14 UTC",
   "files_total": 5256,
   "code_files": 4736,
-  "code_lines": 673531
+  "code_lines": 673549
  },
  "version": "1.3.2",
- "facts_hash": "ca5daeaa28f1cb2e",
+ "facts_hash": "533f6d6b64ff2f72",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82003,7 +82003,7 @@
   {
    "module": "src/components",
    "files": 1279,
-   "lines": 209640,
+   "lines": 209643,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -83279,7 +83279,7 @@
   {
    "module": "supabase/functions",
    "files": 408,
-   "lines": 77820,
+   "lines": 77835,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -119138,6 +119138,11 @@
     "value": "0.3"
    },
    {
+    "file": "src/components/contabilidade/SpedEcfHistorico.tsx",
+    "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+    "value": "10"
+   },
+   {
     "file": "src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx",
     "name": "COR_ATUAL",
     "value": "'#64748b'"
@@ -121138,6 +121143,11 @@
     "value": "15000"
    },
    {
+    "file": "supabase/functions/exportar-sped-contribuicoes/index.ts",
+    "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/gerar-alertas-tributarios/index.ts",
     "name": "SIMPLES_SUBLIMITE",
     "value": "3"
@@ -121165,6 +121175,16 @@
    {
     "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
     "name": "VALIDADE_LINK_SEGUNDOS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/gerar-sped-ecd/index.ts",
+    "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/gerar-sped-ecf/index.ts",
+    "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
     "value": "10"
    },
    {
@@ -236464,7 +236484,7 @@
   },
   "src/components/contabilidade/SpedEcfHistorico.tsx": {
    "path": "src/components/contabilidade/SpedEcfHistorico.tsx",
-   "lines": 238,
+   "lines": 241,
    "exports": [
     "function SpedEcfHistorico"
    ],
@@ -236474,6 +236494,12 @@
    "errors": [
     "Falha ao gerar link",
     "Falha: ${e instanceof Error ? e.message : "
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+     "value": "10"
+    }
    ],
    "status_values": [
     {
@@ -303041,7 +303067,7 @@
   },
   "supabase/functions/exportar-sped-contribuicoes/index.ts": {
    "path": "supabase/functions/exportar-sped-contribuicoes/index.ts",
-   "lines": 173,
+   "lines": 176,
    "tables": [
     {
      "table": "user_roles",
@@ -303095,6 +303121,12 @@
    ],
    "errors": [
     "Empresa não encontrada"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+     "value": "10"
+    }
    ],
    "doc": "Edge: exportar-sped-contribuicoes — gera TXT EFD-Contribuições preliminar",
    "uses_service_role": true
@@ -304510,7 +304542,7 @@
   },
   "supabase/functions/gerar-sped-ecd/index.ts": {
    "path": "supabase/functions/gerar-sped-ecd/index.ts",
-   "lines": 328,
+   "lines": 334,
    "tables": [
     {
      "table": "user_roles",
@@ -304580,6 +304612,12 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+     "value": "10"
+    }
    ],
    "status_values": [
     {
@@ -304737,7 +304775,7 @@
   },
   "supabase/functions/gerar-sped-ecf/index.ts": {
    "path": "supabase/functions/gerar-sped-ecf/index.ts",
-   "lines": 366,
+   "lines": 372,
    "tables": [
     {
      "table": "user_roles",
@@ -304821,6 +304859,12 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
+     "value": "10"
+    }
    ],
    "status_values": [
     {
@@ -317154,10 +317198,23 @@
   }
  },
  "git": {
-  "sha": "23454d2bde8060febb52a84508aa12d81c13672c",
+  "sha": "e839d3e19b72c3f41d3be6b8e8cf42eca8a99179",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e839d3e",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): downloads fiscais valem 10 minutos (#1215)",
+    "files": [
+     "src/components/contabilidade/SpedEcfHistorico.tsx",
+     "supabase/functions/exportar-sped-contribuicoes/index.ts",
+     "supabase/functions/gerar-pdf-tributario/index.ts",
+     "supabase/functions/gerar-sped-ecd/index.ts",
+     "supabase/functions/gerar-sped-ecf/index.ts"
+    ]
+   },
    {
     "sha": "23454d2",
     "date": "2026-12-16",
@@ -317509,22 +317566,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "ff95aa3",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): folha e faturamento por papel, e arquivar no lugar de apagar (#1122)",
-    "files": [
-     ".lovable/memory/architecture/retencao-de-dados.md",
-     "src/components/tributario/historico/FaturamentoTab.tsx",
-     "src/components/tributario/historico/FolhaTab.tsx",
-     "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
-     "src/hooks/__tests__/useHistoricoFinanceiro.arquivar.test.tsx",
-     "src/hooks/useHistoricoFinanceiro.ts",
-     "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
-     "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -317551,6 +317592,26 @@
    [
     "supabase/functions/asaas-webhook/index.ts",
     2
+   ],
+   [
+    "src/components/contabilidade/SpedEcfHistorico.tsx",
+    1
+   ],
+   [
+    "supabase/functions/exportar-sped-contribuicoes/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-pdf-tributario/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-sped-ecd/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-sped-ecf/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/destinatarios-internos.ts",
@@ -317586,26 +317647,6 @@
    ],
    [
     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/log-sped-bitrix24/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
-    1
-   ],
-   [
-    "src/components/tributario/onboarding/StepConvidarContador.tsx",
-    1
-   ],
-   [
-    "supabase/functions/convidar-contador/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/validar-token-contador/index.test.ts",
     1
    ]
   ]

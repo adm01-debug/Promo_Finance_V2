@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23454d2bde` · branch `main` · 2026-12-16 20:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e839d3e19b` · branch `main` · 2026-12-16 21:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5075,6 +5075,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `GRUPO_AVULSO` | `'Navegação'` | `src/components/command-palette/commandPaletteNavigation.ts` |
 | `POR_PAGINA` | `25` | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
 | `ALPHA` | `0.3` | `src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
+| `VALIDADE_DOWNLOAD_SEGUNDOS` | `10` | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | `COR_ATUAL` | `'#64748b'` | `src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx` |
 | `COR_SIMULADA` | `'#10b981'` | `src/components/contabilidade/elisao/ElisaoDashboardCharts.tsx` |
 | `TITULO` | `'ÍNDICES ECONÔMICO-FINANCEIROS'` | `src/components/contabilidade/indices/exporters.ts` |
@@ -5352,8 +5353,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_INTERESTADUAL_REDUZIDA` | `0.07` | `src/lib/tributario/icms/tabelas.ts` |
 | `ALIQUOTA_INTERESTADUAL_GERAL` | `0.12` | `src/lib/tributario/icms/tabelas.ts` |
 | `ALIQUOTA_INTERESTADUAL_IMPORTADO` | `0.04` | `src/lib/tributario/icms/tabelas.ts` |
-| `TOLERANCIA` | `5` | `src/lib/tributario/ipi-iss/overlay-iss.ts` |
-| … +209 linhas — lista completa em `context.json` | | |
+| … +213 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

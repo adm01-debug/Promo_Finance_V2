@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `23454d2bde8060febb52a84508aa12d81c13672c` (2026-12-16T20:53:07Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e839d3e19b72c3f41d3be6b8e8cf42eca8a99179` (2026-12-16T21:08:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5222 |
 | arquivos_codigo | 3384 |
-| linhas_codigo | 580520 |
+| linhas_codigo | 580538 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,9 +508,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (11)
 - src/integrations/supabase/types.ts (9)
-- supabase/functions/asaas-webhook/index.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/config.toml (8)
+- supabase/functions/asaas-webhook/index.ts (8)
 - .env.example (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (7)
 - docs/ci/README.md (7)
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `e839d3e` fix(seguranca): downloads fiscais valem 10 minutos (#1215)
 - 2026-12-16 `23454d2` fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)
 - 2026-12-16 `c6628f1` fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)
 - 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `2c4d1ec` docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)
 - 2026-12-16 `d9aad10` fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)
 - 2026-12-16 `746e0b0` fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)
-- 2026-12-16 `4343af6` fix(financeiro): quorum de aprovacao por faixa de valor (#1222)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

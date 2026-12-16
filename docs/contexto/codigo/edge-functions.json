@@ -2188,7 +2188,7 @@
    "nome": "exportar-sped-contribuicoes",
    "entrada": "supabase/functions/exportar-sped-contribuicoes/index.ts",
    "arquivos": 2,
-   "linhas": 337,
+   "linhas": 340,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2792,7 +2792,7 @@
    "nome": "gerar-sped-ecd",
    "entrada": "supabase/functions/gerar-sped-ecd/index.ts",
    "arquivos": 2,
-   "linhas": 600,
+   "linhas": 606,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2835,7 +2835,7 @@
    "nome": "gerar-sped-ecf",
    "entrada": "supabase/functions/gerar-sped-ecf/index.ts",
    "arquivos": 2,
-   "linhas": 593,
+   "linhas": 599,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

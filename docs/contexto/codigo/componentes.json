@@ -6041,7 +6041,7 @@
     "SpedEcfHistorico"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 240,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useSpedEcfHistorico"
