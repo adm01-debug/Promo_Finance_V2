@@ -159,12 +159,12 @@ export default function SSOJitEvents() {
 
   const handleCSV = () => {
     if (!filtered.length) return toast.error('Nenhum evento para exportar');
-    exportToCSV(filtered, columns, 'eventos_jit_sso');
+    void exportToCSV(filtered, columns, 'eventos_jit_sso');
     toast.success('Exportado para CSV');
   };
   const handlePDF = () => {
     if (!filtered.length) return toast.error('Nenhum evento para exportar');
-    exportToPDF(filtered, columns, 'Eventos JIT de Provisionamento SSO');
+    void exportToPDF(filtered, columns, 'Eventos JIT de Provisionamento SSO');
   };
 
   return (

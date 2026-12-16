@@ -109,7 +109,6 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
           description={`${totalOk} registros conformes`}
           tone={taxaOk >= 95 ? 'success' : 'warning'}
           icon={ShieldCheck}
-          trend="+2.4%"
         />
         <StatCard
           label="Exposição ao Risco"

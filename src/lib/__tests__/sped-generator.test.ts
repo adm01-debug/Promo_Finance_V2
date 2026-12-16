@@ -61,6 +61,14 @@ describe('SPED Generator', () => {
       expect(sped).toContain('|0000|');
       expect(sped).toContain('|9999|');
     });
+
+    it('não inventa UF quando a empresa não tem estado (FIS-19)', () => {
+      const sped = gerarEFD_Contribuicoes({ ...empresa, uf: '' }, '2024-01', operacoes, creditos);
+      const campos0000 = sped.split('\r\n')[0].split('|');
+      // '|0000|006|0|dataIni|dataFim|razao|cnpj|uf|...' — a UF é o índice 8
+      expect(campos0000[8]).toBe('');
+      expect(sped).not.toContain('|SP|');
+    });
   });
 
   describe('validarArquivoSPED', () => {

@@ -44,6 +44,7 @@ import { MetricasPorCanal } from '@/components/cobranca/MetricasPorCanal';
 import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSegmentada';
 import { CustomerDeepScore } from '@/components/cobranca/CustomerDeepScore';
 import { AcordoParcelamentoDialog } from '@/components/cobranca/AcordoParcelamentoDialog';
+import type { PropostaNegociacao } from '@/components/cobranca/NegociacaoIA';
 import { AcordosAtivosPanel } from '@/components/cobranca/AcordosAtivosPanel';
 import { QueryBoundary } from '@/components/ui/query-boundary';
 
@@ -118,6 +119,7 @@ export default function Cobrancas() {
 
   const [selectedDevedor, setSelectedDevedor] = useState<TopDevedor | null>(null);
   const [acordoDialogOpen, setAcordoDialogOpen] = useState(false);
+  const [propostaIA, setPropostaIA] = useState<PropostaNegociacao | null>(null);
 
   const getEtapaCount = (etapaId: string) => {
     return etapasCount?.find((e) => e.etapa === etapaId)?.count || 0;
@@ -363,6 +365,11 @@ export default function Cobrancas() {
 
             <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <NegociacaoIA
+                clienteNome={selectedDevedor?.cliente_nome}
+                onPropostaAceita={(proposta) => {
+                  setPropostaIA(proposta);
+                  setAcordoDialogOpen(true);
+                }}
                 contasVencidas={
                   topDevedores?.map((d) => ({
                     id: d.cliente_id || '',
@@ -407,10 +414,14 @@ export default function Cobrancas() {
         {currentEmpresaId && (
           <AcordoParcelamentoDialog
             open={acordoDialogOpen}
-            onOpenChange={setAcordoDialogOpen}
+            onOpenChange={(open) => {
+              setAcordoDialogOpen(open);
+              if (!open) setPropostaIA(null);
+            }}
             contasReceberId={selectedDevedor?.conta_ids}
             clienteNome={selectedDevedor?.cliente_nome}
             valorTotal={selectedDevedor?.valor_total}
+            propostaIA={propostaIA}
             empresaId={currentEmpresaId}
           />
         )}
