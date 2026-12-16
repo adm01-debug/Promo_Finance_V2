@@ -31,8 +31,8 @@ describe('exportToCSV', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  it('neutraliza fórmulas vindas de texto (CSV injection)', () => {
-    exportToCSV(
+  it('neutraliza fórmulas vindas de texto (CSV injection)', async () => {
+    await exportToCSV(
       [
         { nome: '=HYPERLINK("http://evil","clique")', obs: '+1' },
         { nome: 'Normal', obs: '-3' },
@@ -51,8 +51,8 @@ describe('exportToCSV', () => {
     expect(conteudo).not.toMatch(/(^|;)"=/m);
   });
 
-  it('mantém números negativos como número, sem apóstrofo', () => {
-    exportToCSV([{ valor: -150.5 }], [{ key: 'valor', header: 'Valor' }], 'teste');
+  it('mantém números negativos como número, sem apóstrofo', async () => {
+    await exportToCSV([{ valor: -150.5 }], [{ key: 'valor', header: 'Valor' }], 'teste');
     expect(conteudo).toContain('"-150,5"');
   });
 });
@@ -73,10 +73,10 @@ describe('exportToPDF', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  it('escapa valores e cabeçalhos injetados no HTML da janela', () => {
+  it('escapa valores e cabeçalhos injetados no HTML da janela', async () => {
     const { win, doc } = janelaFalsa();
 
-    exportToPDF(
+    await exportToPDF(
       [{ descricao: '<script>alert(1)</script>' }],
       [{ key: 'descricao', header: '<b>Desc</b>' }],
       '<img src=x onerror=alert(1)>'
@@ -92,11 +92,11 @@ describe('exportToPDF', () => {
     expect(win.opener).toBeNull();
   });
 
-  it('não usa document.write nem <script> inline; imprime sem script na janela', () => {
+  it('não usa document.write nem <script> inline; imprime sem script na janela', async () => {
     const { win, doc } = janelaFalsa();
     const write = vi.spyOn(doc, 'write');
 
-    exportToPDF(
+    await exportToPDF(
       [{ descricao: 'ok', obs: '<img src=x onerror=alert(1)>' }],
       [
         { key: 'descricao', header: 'Desc' },
@@ -113,10 +113,10 @@ describe('exportToPDF', () => {
     expect(win.print).toHaveBeenCalledTimes(1);
   });
 
-  it('com a janela ainda carregando, imprime no evento load (sem script inline)', () => {
+  it('com a janela ainda carregando, imprime no evento load (sem script inline)', async () => {
     const { win } = janelaFalsa('loading');
 
-    exportToPDF([{ a: 1 }], [{ key: 'a', header: 'A' }], 'Relatório');
+    await exportToPDF([{ a: 1 }], [{ key: 'a', header: 'A' }], 'Relatório');
 
     expect(win.print).not.toHaveBeenCalled();
     expect(win.addEventListener).toHaveBeenCalledWith('load', expect.any(Function), {
