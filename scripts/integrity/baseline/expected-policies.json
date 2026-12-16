@@ -44,7 +44,7 @@
   "ip_whitelist": 5,
   "mfa_sessions": 2,
   "negativacoes": 2,
-  "organizacoes": 4,
+  "organizacoes": 3,
   "plano_contas": 1,
   "user_devices": 5,
   "webhooks_log": 2,

@@ -11,6 +11,10 @@ import { anonimizarTitular, fecharSolicitacao } from './escrita.ts';
 import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('processar-solicitacao-lgpd');
 
+// FIN-22: o dump do titular tem o cadastro inteiro. Link de 10 minutos, na
+// mesma janela dos demais downloads sensiveis; reemissao exige nova chamada.
+const VALIDADE_DUMP_SEGUNDOS = 10 * 60;
+
 interface Payload {
   solicitacao_id: string;
 }
@@ -151,7 +155,7 @@ serve(
           if (upErr) throw upErr;
           const { data: signed } = await adminClient.storage
             .from('relatorios-tributarios')
-            .createSignedUrl(path, 60 * 60 * 24);
+            .createSignedUrl(path, VALIDADE_DUMP_SEGUNDOS);
           urlDump = signed?.signedUrl ?? null;
           payloadResposta = { formato: 'csv', path, registros: dump };
         } else if (sol.tipo === 'exclusao' || sol.tipo === 'anonimizacao') {
@@ -182,7 +186,11 @@ serve(
           entidade_id: sol.id,
           user_id: userId,
           user_email: userData.user.email,
-          payload_novo: { tipo: sol.tipo, atendida: true },
+          payload_novo: {
+            tipo: sol.tipo,
+            atendida: true,
+            validade_url_dump_segundos: urlDump ? VALIDADE_DUMP_SEGUNDOS : null,
+          },
         });
 
         return new Response(
@@ -190,6 +198,7 @@ serve(
             ok: true,
             tipo: sol.tipo,
             url_dump: urlDump,
+            validade_url_segundos: urlDump ? VALIDADE_DUMP_SEGUNDOS : null,
             payload: payloadResposta,
             duration_ms: Date.now() - startedAt,
           }),

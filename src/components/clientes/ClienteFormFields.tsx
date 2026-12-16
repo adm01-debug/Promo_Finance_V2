@@ -1,17 +1,49 @@
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
+import { useState } from 'react';
 import { User, Building2, Mail, Phone, MapPin, FileText, CreditCard } from 'lucide-react';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
+import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
+import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
+import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf, maskPhone } from '@/lib/masks';
+import { toast } from 'sonner';
+
+/** Campos do cliente que a consulta de CNPJ pode preencher. */
+const CAMPOS_DO_CNPJ = [
+  'razao_social',
+  'nome_fantasia',
+  'endereco',
+  'cidade',
+  'estado',
+  'ramo_atividade',
+];
 
 interface Props {
   form: UseFormReturn<FieldValues>;
 }
-
 export function ClienteFormFields({ form }: Props) {
+  const [consulta, setConsulta] = useState<CnpjaLookupResult | null>(null);
+
+  const aplicarConsulta = (resultado: CnpjaLookupResult) => {
+    setConsulta(resultado);
+    const { preenchidos, mantidos } = preencherCamposVazios(
+      form,
+      mapearCnpjParaCadastro(resultado.data),
+      CAMPOS_DO_CNPJ
+    );
+    if (preenchidos.length > 0) {
+      toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`);
+    }
+    if (mantidos.length > 0) {
+      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.');
+    }
+  };
   return (
     <>
       {/* Razão Social e Nome Fantasia */}
@@ -77,6 +109,23 @@ export function ClienteFormFields({ form }: Props) {
                   />
                 </div>
               </FormControl>
+              <div className="flex flex-wrap items-center gap-2">
+                <BotaoBuscarCnpj cnpj={String(field.value ?? '')} onResultado={aplicarConsulta} />
+                {consulta && (
+                  <>
+                    <SituacaoCadastralBadge
+                      situacao={consulta.data.situacaoCadastral}
+                      consultadoEm={consulta.cachedAt ?? new Date().toISOString()}
+                      origem={consulta.cached ? 'cache' : undefined}
+                    />
+                    <BotaoBuscarCnpj
+                      cnpj={String(field.value ?? '')}
+                      onResultado={aplicarConsulta}
+                      forcarReconsulta
+                    />
+                  </>
+                )}
+              </div>
               <FormMessage />
             </FormItem>
           )}
