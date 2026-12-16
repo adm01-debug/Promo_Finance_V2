@@ -100,9 +100,9 @@ export function FilaTab({
     }
     const stamp = format(new Date(), 'yyyy-MM-dd-HHmm');
     if (tipo === 'csv') {
-      exportToCSV(syncQueue, COLUNAS_FILA as ExportColumn<object>[], `fila-asaas-${stamp}`);
+      void exportToCSV(syncQueue, COLUNAS_FILA as ExportColumn<object>[], `fila-asaas-${stamp}`);
     } else {
-      exportToPDF(
+      void exportToPDF(
         syncQueue,
         COLUNAS_FILA as ExportColumn<object>[],
         `Fila de sincronização Asaas — ${stamp}`

@@ -228,7 +228,7 @@ export default function AuditLogs() {
       toast.error('Nenhum registro para exportar');
       return;
     }
-    exportToCSV(filteredLogs, auditColumns, 'logs_auditoria');
+    void exportToCSV(filteredLogs, auditColumns, 'logs_auditoria');
     void logExportAction('CSV', filteredLogs.length);
     toast.success('Exportado para CSV com sucesso!');
   };
@@ -237,7 +237,7 @@ export default function AuditLogs() {
       toast.error('Nenhum registro para exportar');
       return;
     }
-    exportToPDF(filteredLogs, auditColumns, 'Logs de Auditoria');
+    void exportToPDF(filteredLogs, auditColumns, 'Logs de Auditoria');
     void logExportAction('PDF', filteredLogs.length);
     toast.success('PDF gerado para impressão!');
   };
@@ -249,7 +249,7 @@ export default function AuditLogs() {
     const sanitized = maskIpsEnabled
       ? filteredLogs.map((l) => ({ ...l, ip_address: maskIp(l.ip_address, true) }))
       : filteredLogs;
-    exportToJSON(sanitized, 'logs_auditoria', buildExportMetadata());
+    void exportToJSON(sanitized, 'logs_auditoria', buildExportMetadata());
     void logExportAction('JSON', sanitized.length);
     toast.success('Exportado para JSON com sucesso!');
   };
@@ -286,7 +286,7 @@ export default function AuditLogs() {
       const sanitized = maskIpsEnabled
         ? collected.map((l) => ({ ...l, ip_address: maskIp(l.ip_address, true) }))
         : collected;
-      exportToJSON(sanitized, 'logs_auditoria_completo', {
+      void exportToJSON(sanitized, 'logs_auditoria_completo', {
         ...buildExportMetadata(),
         truncado: collected.length >= HARD_CAP,
         limite: HARD_CAP,
