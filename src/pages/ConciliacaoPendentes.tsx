@@ -169,17 +169,11 @@ export function ConciliacaoPendentes({
             </span>
           </div>
 
-          <div className="flex items-center gap-3 bg-accent/5 px-3 py-1.5 rounded-full border border-accent/20">
-            <div className="flex items-center gap-1.5">
-              <Brain className="h-3.5 w-3.5 text-accent" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                Confiança Alpha IA
-              </span>
-            </div>
-            <div className="h-2 w-24 bg-accent/20 rounded-full overflow-hidden">
-              <div className="h-full bg-accent animate-pulse" style={{ width: '94%' }} />
-            </div>
-            <span className="text-[10px] font-bold text-accent">94%</span>
+          <div className="flex items-center gap-2 bg-accent/5 px-3 py-1.5 rounded-full border border-accent/20">
+            <Brain className="h-3.5 w-3.5 text-accent" />
+            <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+              Alpha IA ativa
+            </span>
           </div>
         </div>
       )}

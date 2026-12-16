@@ -7,6 +7,7 @@ import {
   Save,
   Plus,
   Trash2,
+  Pencil,
   GripVertical,
   CheckCircle2,
   RefreshCw,
@@ -24,6 +25,7 @@ import {
   useFluxosNiveis,
   useCriarFluxoNivel,
   useExcluirFluxoNivel,
+  useUpdateFluxoNivel,
 } from '@/hooks/useAprovacoes';
 import { formatCurrency } from '@/lib/formatters';
 import { Separator } from '@/components/ui/separator';
@@ -41,12 +43,14 @@ export const ConfiguracaoAprovacaoCard = () => {
   const updateMutation = useUpdateConfiguracaoAprovacao();
   const criarNivelMutation = useCriarFluxoNivel(currentEmpresaId ?? undefined);
   const excluirNivelMutation = useExcluirFluxoNivel();
+  const updateNivelMutation = useUpdateFluxoNivel();
 
   const [valorMinimo, setValorMinimo] = useState('5000');
   const [aprovadores, setAprovadores] = useState('1');
   const [ativo, setAtivo] = useState(true);
   const [hasChanges, setHasChanges] = useState(false);
   const [novoNivel, setNovoNivel] = useState<{
+    id?: string;
     nome: string;
     descricao: string;
     valorMinimo: string;
@@ -268,20 +272,31 @@ export const ConfiguracaoAprovacaoCard = () => {
                   Cancelar
                 </Button>
                 <Button
-                  disabled={!novoNivel.nome.trim() || criarNivelMutation.isPending}
-                  onClick={() =>
-                    criarNivelMutation.mutate(
-                      {
-                        nome: novoNivel.nome.trim(),
-                        descricao: novoNivel.descricao.trim(),
-                        valor_minimo: parseFloat(novoNivel.valorMinimo) || 0,
-                        aprovadores_obrigatorios: parseInt(novoNivel.aprovadores) || 1,
-                      },
-                      { onSuccess: () => setNovoNivel(null) }
-                    )
+                  disabled={
+                    !novoNivel.nome.trim() ||
+                    criarNivelMutation.isPending ||
+                    updateNivelMutation.isPending
                   }
+                  onClick={() => {
+                    const valores = {
+                      nome: novoNivel.nome.trim(),
+                      descricao: novoNivel.descricao.trim(),
+                      valor_minimo: parseFloat(novoNivel.valorMinimo) || 0,
+                      aprovadores_obrigatorios: parseInt(novoNivel.aprovadores) || 1,
+                    };
+
+                    if (novoNivel.id) {
+                      updateNivelMutation.mutate(
+                        { id: novoNivel.id, ...valores },
+                        { onSuccess: () => setNovoNivel(null) }
+                      );
+                      return;
+                    }
+
+                    criarNivelMutation.mutate(valores, { onSuccess: () => setNovoNivel(null) });
+                  }}
                 >
-                  Adicionar
+                  {novoNivel.id ? 'Salvar' : 'Adicionar'}
                 </Button>
               </div>
             )}
@@ -315,6 +330,23 @@ export const ConfiguracaoAprovacaoCard = () => {
                         </p>
                         <p className="font-mono text-sm">{nivel.aprovadores_obrigatorios}</p>
                       </div>
+                      <Button
+                        aria-label="Editar nível"
+                        variant="ghost"
+                        size="icon"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+                        onClick={() =>
+                          setNovoNivel({
+                            id: nivel.id,
+                            nome: nivel.nome,
+                            descricao: nivel.descricao ?? '',
+                            valorMinimo: nivel.valor_minimo.toString(),
+                            aprovadores: nivel.aprovadores_obrigatorios.toString(),
+                          })
+                        }
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
                       <Button
                         aria-label="Excluir nível"
                         variant="ghost"
