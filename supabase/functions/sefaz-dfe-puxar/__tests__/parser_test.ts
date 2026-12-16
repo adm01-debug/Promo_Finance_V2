@@ -57,7 +57,10 @@ Deno.test('parseDoc recusa resNFe com chave de DV invalido', async () => {
   const xml = await Deno.readTextFile(
     new URL('../../_shared/sefaz/__fixtures__/resNFe-resumo.xml', import.meta.url)
   );
-  const corrompido = xml.replace('35240611222333000181550010000000021000000021', '35240611222333000181550010000000021000000024');
+  const corrompido = xml.replace(
+    '35240611222333000181550010000000021000000021',
+    '35240611222333000181550010000000021000000024'
+  );
   assertEquals(parseDoc(corrompido), null);
 });
 
