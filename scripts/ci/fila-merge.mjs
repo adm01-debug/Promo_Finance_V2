@@ -165,13 +165,36 @@ export async function resolverDesconhecidos(prs, behindBy) {
 
 const LIMITE_PRS = 100;
 
+// Lê `statusCheckRollup` só das PRs que a fila realmente avalia (atrasadas). Antes o
+// campo vinha junto com a lista inteira e, com ~100 PRs abertas, o GraphQL devolvia
+// HTTP 504 — a fila parava e nenhuma branch era atualizada.
+async function carregarRollup(repo, prs) {
+  const alvos = prs.filter((pr) => pr && pr.mergeStateStatus === 'BEHIND');
+  for (const pr of alvos) {
+    try {
+      const rollup = await execComRetry('gh', [
+        'pr', 'view', String(pr.number), '--repo', repo, '--json', 'statusCheckRollup',
+      ], { encoding: 'utf8' });
+      const lido = JSON.parse(rollup);
+      pr.statusCheckRollup = Array.isArray(lido?.statusCheckRollup) ? lido.statusCheckRollup : [];
+    } catch (err) {
+      // Sem rollup a PR não é bloqueada por check — a fila segue e o próximo evento reavalia.
+      console.log(`::warning::Rollup da PR #${pr.number} indisponível (${err.message?.split('\n')[0]}); seguindo sem os checks.`);
+      pr.statusCheckRollup = [];
+    }
+  }
+}
+
 async function decisaoAtual(repo) {
   const obrigatorios = await checksObrigatorios(repo);
   let json;
   try {
+    // `statusCheckRollup` NÃO entra aqui: com muitas PRs abertas o GraphQL estoura e
+    // devolve HTTP 504 (a fila travava em "gh pr list falhou"). O rollup só é lido
+    // depois, para as PRs realmente atrasadas (ver `carregarRollup`).
     json = await execComRetry('gh', [
       'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main', '--limit', String(LIMITE_PRS),
-      '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,mergeStateStatus,statusCheckRollup',
+      '--json', 'number,isDraft,isCrossRepository,baseRefName,headRefOid,mergeStateStatus',
     ], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
   } catch (err) {
     console.log('::warning::Não foi possível listar as PRs abertas; fila pausada nesta execução.');
@@ -190,6 +213,7 @@ async function decisaoAtual(repo) {
   // `--limit 100` corta em silêncio: PR além da centésima nunca entraria na fila.
   if (parsedPrs.length >= LIMITE_PRS) console.log(`::warning::${parsedPrs.length} PRs abertas (limite da consulta = ${LIMITE_PRS}); PRs além do limite não entram na fila.`);
   const prs = await resolverDesconhecidos(parsedPrs, behindBy);
+  await carregarRollup(repo, prs);
   return decidir(prs, obrigatorios);
 }
 
