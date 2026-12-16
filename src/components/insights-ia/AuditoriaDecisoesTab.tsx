@@ -46,6 +46,7 @@ export function AuditoriaDecisoesTab() {
               ]}
               filename="auditoria-decisoes-ia"
               title="Auditoria de Decisões IA"
+              recurso="auditoria_decisoes_ia"
             />
           )}
         </div>

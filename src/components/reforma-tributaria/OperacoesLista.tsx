@@ -72,7 +72,7 @@ export function OperacoesLista({ empresaId: empresaIdProp }: OperacoesListaProps
       toast.error('Nenhuma operação para exportar.');
       return;
     }
-    exportToCSV(
+    void exportToCSV(
       operacoesFiltradas,
       COLUNAS_EXPORT,
       `operacoes-tributaveis-${empresaId ?? 'todas'}`
