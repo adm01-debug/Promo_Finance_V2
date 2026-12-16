@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1002,
+ "total": 1003,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 896
+  "unit": 897
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 682
+   "arquivos": 683
   },
   {
    "padrao": "outro",
@@ -5856,6 +5856,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/reforma-tributaria/__tests__/conciliacao-nota.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/reforma-tributaria/conciliacao-nota.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
    "tipo": "unit",
    "linhas": 90,
@@ -9735,6 +9744,7 @@
   "src/lib/reforma-tributaria-calculator.ts": 1,
   "src/lib/reforma-tributaria/arredondamento.ts": 1,
   "src/lib/reforma-tributaria/calcular-tributos.ts": 4,
+  "src/lib/reforma-tributaria/conciliacao-nota.ts": 1,
   "src/lib/reforma-tributaria/cronograma-oficial.ts": 2,
   "src/lib/reforma-tributaria/simulador.ts": 1,
   "src/lib/reforma-tributaria/totalizar.ts": 1,

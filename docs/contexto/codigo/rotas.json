@@ -10076,7 +10076,6 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "notas_fiscais",
-    "operacoes_tributaveis",
     "user_empresas"
    ],
    "rpcs": [

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 359,
+ "total": 360,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 338,
+  "lib": 339,
   "python": 15
  },
  "arquivos": [
@@ -1981,12 +1981,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/conciliacao/importar-extrato-banco.ts",
@@ -5037,6 +5035,32 @@
     "lib"
    ],
    "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/reforma-tributaria/conciliacao-nota.ts",
+   "camada": "lib",
+   "exports": [
+    "AliquotaDoAno",
+    "DivergenciaDaNota",
+    "NotaParaConciliar",
+    "conciliarTributosDaNota"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

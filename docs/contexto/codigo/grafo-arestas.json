@@ -8378,7 +8378,7 @@
   ],
   "src/hooks/useConciliacaoTributaria.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/conciliacao-tributaria.ts",
+   "src/lib/reforma-tributaria/conciliacao-nota.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useConfetti.ts": [

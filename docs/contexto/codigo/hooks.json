@@ -3386,13 +3386,12 @@
    "hooks_exportados": [
     "useConciliacaoTributaria"
    ],
-   "linhas": 181,
+   "linhas": 250,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
     "creditos_tributarios",
-    "notas_fiscais",
-    "operacoes_tributaveis"
+    "notas_fiscais"
    ],
    "rpcs": [],
    "edges": [],
