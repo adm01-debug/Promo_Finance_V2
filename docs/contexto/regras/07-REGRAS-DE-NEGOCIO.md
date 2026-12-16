@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30816f49f6` · branch `main` · 2026-12-16 02:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb4d7703fe` · branch `main` · 2026-12-16 03:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5337,7 +5337,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_INTERESTADUAL_IMPORTADO` | `0.04` | `src/lib/tributario/icms/tabelas.ts` |
 | `TOLERANCIA` | `5` | `src/lib/tributario/ipi-iss/overlay-iss.ts` |
 | `IPI_ALIQUOTA_MAXIMA` | `3` | `src/lib/tributario/ipi-iss/overlay-ncm.ts` |
-| … +210 linhas — lista completa em `context.json` | | |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6104,7 +6104,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +1005 linhas — lista completa em `context.json` | |
+| … +1003 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7115,4 +7115,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
-| … +847 linhas — lista completa em `context.json` | |
+| … +846 linhas — lista completa em `context.json` | |

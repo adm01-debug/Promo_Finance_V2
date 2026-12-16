@@ -6423,12 +6423,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/contabilidade",
     "components/financeiro",
     "hooks",
-    "hooks/expert-actions"
+    "hooks/expert-actions",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

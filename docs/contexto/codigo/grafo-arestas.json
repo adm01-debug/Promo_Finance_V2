@@ -10387,6 +10387,7 @@
    "src/lib/export-utils.ts",
    "src/lib/formatters.ts",
    "src/lib/ip-mask.ts",
+   "src/lib/supabase-write.ts",
    "src/pages/AuditLogs.helpers.ts",
    "src/pages/AuditLogs.types.ts",
    "src/pages/AuditLogsFiltros.tsx"

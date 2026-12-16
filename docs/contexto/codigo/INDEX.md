@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30816f49f6189c2f35cd1be7df49baad62eda526` (2026-12-15T23:55:03-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb4d7703fe293916aaa7bb3746a13fbc1568cef1` (2026-12-16T03:10:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5192 |
 | arquivos_codigo | 3363 |
-| linhas_codigo | 578158 |
+| linhas_codigo | 578059 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `eb4d770` fix(auditoria): trilha deixa de ser exportavel (FIN-07) (#1224)
 - 2026-12-15 `30816f4` fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia falha (CT-04) (#1230)
 - 2026-12-15 `18341a5` fix(ci): Quality Gate volta a passar com o GHSA-rfgr-cjwv-66j6 documentado (#1194)
 - 2026-12-15 `529b800` fix(ci): baseline do Gate #26 acompanha a #1122 (#1133)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `d917968` Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com> (#1091)
 - 2026-12-15 `700f654` fix(zapp): telefone sem link nao grava historico de cobranca (#1090)
 - 2026-12-15 `2dc380a` chore(zapp): referencia o arquivo real do deep link do Zapp (#1089)
-- 2026-12-15 `0ea76b4` chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -14661,7 +14661,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 363,
+   "linhas": 289,
    "dominio": "pages",
    "hooks_locais": [
     "useIpMaskPreference",
@@ -14680,7 +14680,7 @@
     "AuditLogsFiltros"
    ],
    "export_default": null,
-   "linhas": 359,
+   "linhas": 334,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

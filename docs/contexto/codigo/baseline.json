@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30816f49f6189c2f35cd1be7df49baad62eda526",
+  "commit": "eb4d7703fe293916aaa7bb3746a13fbc1568cef1",
   "branch": "main",
-  "data_commit": "2026-12-15T23:55:03-03:00",
+  "data_commit": "2026-12-16T03:10:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb4d770",
+    "data": "2026-12-16",
+    "assunto": "fix(auditoria): trilha deixa de ser exportavel (FIN-07) (#1224)"
+   },
    {
     "sha": "30816f4",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a47bb7c",
     "data": "2026-12-14",
     "assunto": "fix(config): formato de data e fuso do Sistema passam a valer nas telas (#1061)"
-   },
-   {
-    "sha": "d8c3b94",
-    "data": "2026-12-14",
-    "assunto": "fix(cobranca): log real da régua automática + aviso de automação desligada (#1060)"
    }
   ],
-  "arquivos_mudados_7d": 711,
+  "arquivos_mudados_7d": 713,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 332
+    "commits": 333
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 47
+    "commits": 46
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5192,
   "arquivos_codigo": 3363,
-  "linhas_codigo": 578158,
+  "linhas_codigo": 578059,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53950
+   "linhas": 53851
   },
   "src/routes": {
    "arquivos": 19,
