@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,12 +46,28 @@ test('classificar separa draft, base errada, conflito, fork e em-dia', () => {
 
 test('estadoDoCheck le a entrada mais recente e falha por FAILURE/ERROR', () => {
   assert.equal(estadoDoCheck([], 'X'), 'pendente', 'sem entrada e pendente');
-  assert.equal(estadoDoCheck([{ name: 'X', status: 'COMPLETED', conclusion: 'SUCCESS' }], 'X'), 'passou');
-  assert.equal(estadoDoCheck([{ name: 'X', status: 'COMPLETED', conclusion: 'FAILURE' }], 'X'), 'falhou');
+  assert.equal(
+    estadoDoCheck([{ name: 'X', status: 'COMPLETED', conclusion: 'SUCCESS' }], 'X'),
+    'passou'
+  );
+  assert.equal(
+    estadoDoCheck([{ name: 'X', status: 'COMPLETED', conclusion: 'FAILURE' }], 'X'),
+    'falhou'
+  );
   assert.equal(estadoDoCheck([{ name: 'X', status: 'IN_PROGRESS' }], 'X'), 'pendente');
   assert.equal(estadoDoCheck([{ context: 'X', state: 'FAILURE' }], 'X'), 'falhou');
-  const antiga = { name: 'X', status: 'COMPLETED', conclusion: 'FAILURE', startedAt: '2026-01-01T00:00:00Z' };
-  const nova = { name: 'X', status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-01-02T00:00:00Z' };
+  const antiga = {
+    name: 'X',
+    status: 'COMPLETED',
+    conclusion: 'FAILURE',
+    startedAt: '2026-01-01T00:00:00Z',
+  };
+  const nova = {
+    name: 'X',
+    status: 'COMPLETED',
+    conclusion: 'SUCCESS',
+    startedAt: '2026-01-02T00:00:00Z',
+  };
   assert.equal(estadoDoCheck([antiga, nova], 'X'), 'passou', 'a entrada mais recente vence');
 });
 
@@ -51,7 +75,11 @@ test('decidir: fila FIFO pelo numero, so atualiza quem nao tem check obrigatorio
   const prs = [
     pr(20, { mergeStateStatus: 'DIRTY' }), // conflito
     pr(10), // atrasada, elegivel
-    pr(15, { statusCheckRollup: [{ name: 'Quality Gate & Tests', status: 'COMPLETED', conclusion: 'FAILURE' }] }), // bloqueada
+    pr(15, {
+      statusCheckRollup: [
+        { name: 'Quality Gate & Tests', status: 'COMPLETED', conclusion: 'FAILURE' },
+      ],
+    }), // bloqueada
     pr(30, { mergeStateStatus: 'CLEAN' }), // em dia, fora da fila
   ];
   const decisao = decidir(prs, OBRIGATORIOS);
@@ -78,7 +106,11 @@ test('confirmarCandidato: so autoriza quem e a primeira da fila recalculada, des
   const decisao = decidir([pr(10), pr(20)], OBRIGATORIOS);
   assert.equal(confirmarCandidato(decisao, 10, []), true);
   assert.equal(confirmarCandidato(decisao, 20, []), false, '20 nao e a primeira');
-  assert.equal(confirmarCandidato(decisao, 20, [10]), true, 'com 10 recusada, 20 passa a ser a primeira');
+  assert.equal(
+    confirmarCandidato(decisao, 20, [10]),
+    true,
+    'com 10 recusada, 20 passa a ser a primeira'
+  );
   assert.equal(confirmarCandidato({ acao: 'nada' }, 10, []), false, 'sem fila, nada se confirma');
 });
 
@@ -96,8 +128,13 @@ test('resolverDesconhecidos vira BEHIND so quando a comparacao real confirma atr
 });
 
 test('resolverDesconhecidos: falha na comparacao mantem UNKNOWN (conservador)', async () => {
-  const comparar = async () => { throw new Error('rede caiu'); };
-  const resolvidos = await resolverDesconhecidos([pr(1, { mergeStateStatus: 'UNKNOWN' })], comparar);
+  const comparar = async () => {
+    throw new Error('rede caiu');
+  };
+  const resolvidos = await resolverDesconhecidos(
+    [pr(1, { mergeStateStatus: 'UNKNOWN' })],
+    comparar
+  );
   assert.equal(resolvidos[0].mergeStateStatus, 'UNKNOWN');
 });
 
@@ -110,7 +147,10 @@ test('checksObrigatorios: 403 cai no fallback do baseline versionado', async () 
   const checks = await checksObrigatorios('owner/repo', { exec: mockExec });
   assert.ok(Array.isArray(checks), 'deve devolver array');
   assert.ok(checks.length > 0, 'baseline nao pode estar vazio');
-  assert.ok(checks.includes('Quality Gate & Tests'), 'deve conter Quality Gate & Tests do baseline');
+  assert.ok(
+    checks.includes('Quality Gate & Tests'),
+    'deve conter Quality Gate & Tests do baseline'
+  );
 });
 
 test('checksObrigatorios: erro nao-403 e relancado', async () => {
@@ -122,7 +162,7 @@ test('checksObrigatorios: erro nao-403 e relancado', async () => {
   await assert.rejects(
     () => checksObrigatorios('owner/repo', { exec: mockExec }),
     /HTTP 500/,
-    'erro 500 nao deveria ser absorvido',
+    'erro 500 nao deveria ser absorvido'
   );
 });
 
@@ -131,20 +171,30 @@ test('checksObrigatorios: erro nao-403 e relancado', async () => {
 // ---------------------------------------------------------------------------------------
 
 test('classificar e fail-closed: campo ausente/null nunca vira "pode atualizar"', () => {
-  const semDraft = pr(1); delete semDraft.isDraft;
+  const semDraft = pr(1);
+  delete semDraft.isDraft;
   assert.equal(classificar(semDraft), 'fora', 'isDraft ausente nao pode valer como "nao e draft"');
   assert.equal(classificar(pr(2, { isDraft: null })), 'fora');
-  const semFork = pr(3); delete semFork.isCrossRepository;
-  assert.equal(classificar(semFork), 'fora', 'isCrossRepository ausente nao pode valer como "mesmo repo"');
+  const semFork = pr(3);
+  delete semFork.isCrossRepository;
+  assert.equal(
+    classificar(semFork),
+    'fora',
+    'isCrossRepository ausente nao pode valer como "mesmo repo"'
+  );
   assert.equal(classificar(pr(4, { isCrossRepository: null })), 'fora');
-  const semBase = pr(5); delete semBase.baseRefName;
+  const semBase = pr(5);
+  delete semBase.baseRefName;
   assert.equal(classificar(semBase), 'fora', 'base ausente nao pode valer como main');
   assert.equal(classificar(pr(6, { baseRefName: 'Main' })), 'fora', 'base e case-sensitive');
   assert.equal(classificar(pr(7, { baseRefName: ' main' })), 'fora');
 });
 
 test('decidir ignora PR com numero invalido (string, 0, negativo, null) e entradas nulas', () => {
-  const decisao = decidir([pr('10'), pr(0), pr(-3), pr(null), null, undefined, pr(7)], OBRIGATORIOS);
+  const decisao = decidir(
+    [pr('10'), pr(0), pr(-3), pr(null), null, undefined, pr(7)],
+    OBRIGATORIOS
+  );
   assert.deepEqual(decisao.fila, [7]);
   assert.equal(decisao.pr, 7);
 });
@@ -159,7 +209,13 @@ test('decidir: ordem numerica (nao lexicografica) e independente da ordem de ent
 test('estadoDoCheck tolera rollup nulo, nao-lista e entradas nulas', () => {
   assert.equal(estadoDoCheck(null, 'X'), 'pendente');
   assert.equal(estadoDoCheck({ name: 'X' }, 'X'), 'pendente', 'objeto no lugar de lista');
-  assert.equal(estadoDoCheck([null, undefined, { name: 'X', status: 'COMPLETED', conclusion: 'FAILURE' }], 'X'), 'falhou');
+  assert.equal(
+    estadoDoCheck(
+      [null, undefined, { name: 'X', status: 'COMPLETED', conclusion: 'FAILURE' }],
+      'X'
+    ),
+    'falhou'
+  );
 });
 
 test('estadoDoCheck: CANCELLED/ACTION_REQUIRED/SKIPPED/StatusContext PENDING', () => {
@@ -171,7 +227,11 @@ test('estadoDoCheck: CANCELLED/ACTION_REQUIRED/SKIPPED/StatusContext PENDING', (
   assert.equal(estadoDoCheck([{ context: 'X', state: 'PENDING' }], 'X'), 'pendente');
   assert.equal(estadoDoCheck([{ context: 'X', state: 'SUCCESS' }], 'X'), 'passou');
   assert.equal(run(null), 'pendente', 'conclusion nula com COMPLETED nao e sucesso');
-  assert.equal(estadoDoCheck([{ name: 'x', status: 'COMPLETED', conclusion: 'FAILURE' }], 'X'), 'pendente', 'nome e case-sensitive');
+  assert.equal(
+    estadoDoCheck([{ name: 'x', status: 'COMPLETED', conclusion: 'FAILURE' }], 'X'),
+    'pendente',
+    'nome e case-sensitive'
+  );
 });
 
 test('checksObrigatorios: resposta 200 sem lista (null/objeto/itens nao-string) cai no baseline, nunca quebra nem vira vazio', async () => {
@@ -192,8 +252,12 @@ test('checksObrigatorios: JSON invalido e relancado (nao vira lista vazia)', asy
 
 test('resolverDesconhecidos nao consulta a API para draft, fork nem campo ausente', async () => {
   const consultadas = [];
-  const comparar = async (sha) => { consultadas.push(sha); return 5; };
-  const semFork = pr(4, { mergeStateStatus: 'UNKNOWN', headRefOid: 'sha-semfork' }); delete semFork.isCrossRepository;
+  const comparar = async (sha) => {
+    consultadas.push(sha);
+    return 5;
+  };
+  const semFork = pr(4, { mergeStateStatus: 'UNKNOWN', headRefOid: 'sha-semfork' });
+  delete semFork.isCrossRepository;
   const prs = [
     pr(1, { mergeStateStatus: 'UNKNOWN', isDraft: true, headRefOid: 'sha-draft' }),
     pr(2, { mergeStateStatus: 'UNKNOWN', isCrossRepository: true, headRefOid: 'sha-fork' }),
@@ -207,7 +271,10 @@ test('resolverDesconhecidos nao consulta a API para draft, fork nem campo ausent
 });
 
 test('resolverDesconhecidos: comparacao que devolve NaN/negativo mantem UNKNOWN', async () => {
-  const r = await resolverDesconhecidos([pr(1, { mergeStateStatus: 'UNKNOWN' }), pr(2, { mergeStateStatus: 'UNKNOWN' })], async (sha) => (sha === 'sha-1' ? NaN : -1));
+  const r = await resolverDesconhecidos(
+    [pr(1, { mergeStateStatus: 'UNKNOWN' }), pr(2, { mergeStateStatus: 'UNKNOWN' })],
+    async (sha) => (sha === 'sha-1' ? NaN : -1)
+  );
   assert.equal(r[0].mergeStateStatus, 'UNKNOWN');
   assert.equal(r[1].mergeStateStatus, 'UNKNOWN');
 });
@@ -229,6 +296,15 @@ fs.appendFileSync(process.env.FAKE_GH_LOG, JSON.stringify(args) + '\n');
 let rota = 'desconhecida';
 if (args[0] === 'api' && /required_status_checks$/.test(args[1])) rota = 'protection';
 else if (args[0] === 'pr' && args[1] === 'list') rota = 'prlist';
+else if (args[0] === 'pr' && args[1] === 'view') rota = 'prview:' + args[2];
+// 'pr view' responde o rollup que veio na propria lista (mesmo dado, consultado sob demanda).
+if (rota.startsWith('prview:')) {
+  const n = Number(rota.slice(7));
+  const pr = (JSON.parse(cen.prlist?.stdout ?? '[]') || []).find((p) => p.number === n);
+  if (cen[rota]) { const r = cen[rota]; if (r.stdout) process.stdout.write(r.stdout); if (r.stderr) process.stderr.write(r.stderr); process.exit(r.code ?? 0); }
+  process.stdout.write(JSON.stringify({ statusCheckRollup: pr?.statusCheckRollup ?? [] }));
+  process.exit(0);
+}
 else if (args[0] === 'api' && /\/compare\/main\.\.\./.test(args[1])) rota = 'compare:' + args[1].split('...')[1];
 const r = cen[rota] ?? { stdout: '', stderr: 'HTTP 404 rota sem cenario: ' + rota, code: 1 };
 if (r.stdout) process.stdout.write(r.stdout);
@@ -242,17 +318,34 @@ function montarSandbox() {
   mkdirSync(bin);
   writeFileSync(join(bin, 'gh'), GH_FALSO);
   chmodSync(join(bin, 'gh'), 0o755);
-  return { dir, bin, cenario: join(dir, 'cenario.json'), log: join(dir, 'gh.log'), output: join(dir, 'output.txt'), summary: join(dir, 'summary.md') };
+  return {
+    dir,
+    bin,
+    cenario: join(dir, 'cenario.json'),
+    log: join(dir, 'gh.log'),
+    output: join(dir, 'output.txt'),
+    summary: join(dir, 'summary.md'),
+  };
 }
 
 const prJson = (n, over = {}) => ({
-  number: n, isDraft: false, isCrossRepository: false, baseRefName: 'main', headRefOid: `sha-${n}`, mergeStateStatus: 'BEHIND', statusCheckRollup: [], ...over,
+  number: n,
+  isDraft: false,
+  isCrossRepository: false,
+  baseRefName: 'main',
+  headRefOid: `sha-${n}`,
+  mergeStateStatus: 'BEHIND',
+  statusCheckRollup: [],
+  ...over,
 });
 
 function rodarCli(cenario, { args = [], env = {}, script = SCRIPT } = {}) {
   const sb = montarSandbox();
   try {
-    writeFileSync(sb.cenario, JSON.stringify({ protection: { stdout: JSON.stringify(OBRIGATORIOS) }, ...cenario }));
+    writeFileSync(
+      sb.cenario,
+      JSON.stringify({ protection: { stdout: JSON.stringify(OBRIGATORIOS) }, ...cenario })
+    );
     writeFileSync(sb.log, '');
     writeFileSync(sb.output, '');
     const res = spawnSync(process.execPath, [script, ...args], {
@@ -268,8 +361,17 @@ function rodarCli(cenario, { args = [], env = {}, script = SCRIPT } = {}) {
         ...env,
       },
     });
-    const chamadas = readFileSync(sb.log, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
-    return { code: res.status, out: `${res.stdout}${res.stderr}`, output: readFileSync(sb.output, 'utf8'), chamadas, sb };
+    const chamadas = readFileSync(sb.log, 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => JSON.parse(l));
+    return {
+      code: res.status,
+      out: `${res.stdout}${res.stderr}`,
+      output: readFileSync(sb.output, 'utf8'),
+      chamadas,
+      sb,
+    };
   } finally {
     rmSync(sb.dir, { recursive: true, force: true });
   }
@@ -278,10 +380,18 @@ function rodarCli(cenario, { args = [], env = {}, script = SCRIPT } = {}) {
 const lista = (...prs) => ({ prlist: { stdout: JSON.stringify(prs) } });
 
 test('CLI: duas atrasadas + conflito + bloqueada: escolhe so a menor e grava pr=/fila= no output', () => {
-  const r = rodarCli(lista(
-    prJson(20), prJson(10), prJson(30, { mergeStateStatus: 'DIRTY' }),
-    prJson(15, { statusCheckRollup: [{ name: 'Quality Gate & Tests', status: 'COMPLETED', conclusion: 'FAILURE' }] }),
-  ));
+  const r = rodarCli(
+    lista(
+      prJson(20),
+      prJson(10),
+      prJson(30, { mergeStateStatus: 'DIRTY' }),
+      prJson(15, {
+        statusCheckRollup: [
+          { name: 'Quality Gate & Tests', status: 'COMPLETED', conclusion: 'FAILURE' },
+        ],
+      })
+    )
+  );
   assert.equal(r.code, 0, r.out);
   assert.equal(r.output, 'pr=10\nfila=10 20\n');
   assert.match(r.out, /Próxima da fila: #10/);
@@ -290,9 +400,20 @@ test('CLI: duas atrasadas + conflito + bloqueada: escolhe so a menor e grava pr=
 });
 
 test('CLI: draft, fork, base errada e campos ausentes nunca entram na fila', () => {
-  const semDraft = prJson(5); delete semDraft.isDraft;
-  const semFork = prJson(6); delete semFork.isCrossRepository;
-  const r = rodarCli(lista(prJson(1, { isDraft: true }), prJson(2, { isCrossRepository: true }), prJson(3, { baseRefName: 'dev' }), semDraft, semFork, prJson(4)));
+  const semDraft = prJson(5);
+  delete semDraft.isDraft;
+  const semFork = prJson(6);
+  delete semFork.isCrossRepository;
+  const r = rodarCli(
+    lista(
+      prJson(1, { isDraft: true }),
+      prJson(2, { isCrossRepository: true }),
+      prJson(3, { baseRefName: 'dev' }),
+      semDraft,
+      semFork,
+      prJson(4)
+    )
+  );
   assert.equal(r.code, 0, r.out);
   assert.equal(r.output, 'pr=4\nfila=4\n', 'so a #4 e legitima');
 });
@@ -317,7 +438,11 @@ test('CLI: gh pr list falhando nao atualiza ninguem, avisa e sai 0 (sem dizer qu
   assert.equal(r.code, 0, r.out);
   assert.equal(r.output, '');
   assert.match(r.out, /::warning::Não foi possível listar/);
-  assert.doesNotMatch(r.out, /Nenhuma PR atrasada/, 'falha de leitura nao pode parecer "fila vazia"');
+  assert.doesNotMatch(
+    r.out,
+    /Nenhuma PR atrasada/,
+    'falha de leitura nao pode parecer "fila vazia"'
+  );
 });
 
 test('CLI: gh pr list com JSON invalido ou nao-lista (objeto, null, string) nao derruba nem age', () => {
@@ -340,17 +465,30 @@ test('CLI: exatamente 100 PRs (limite da consulta) avisa que pode haver corte', 
 test('CLI: protection devolvendo "null" usa o baseline (PR com check do baseline falhando fica bloqueada)', () => {
   const r = rodarCli({
     protection: { stdout: 'null' },
-    ...lista(prJson(1, { statusCheckRollup: [{ name: 'E2E Critical Gate', status: 'COMPLETED', conclusion: 'FAILURE' }] }), prJson(2)),
+    ...lista(
+      prJson(1, {
+        statusCheckRollup: [
+          { name: 'E2E Critical Gate', status: 'COMPLETED', conclusion: 'FAILURE' },
+        ],
+      }),
+      prJson(2)
+    ),
   });
   assert.equal(r.code, 0, r.out);
   assert.equal(r.output, 'pr=2\nfila=2\n');
 });
 
 test('CLI: 403 na protection cai no baseline; erro definitivo (404) falha alto com exit 1', () => {
-  const ok = rodarCli({ protection: { stderr: 'gh: Resource not accessible by integration (HTTP 403)', code: 1 }, ...lista(prJson(2)) });
+  const ok = rodarCli({
+    protection: { stderr: 'gh: Resource not accessible by integration (HTTP 403)', code: 1 },
+    ...lista(prJson(2)),
+  });
   assert.equal(ok.code, 0, ok.out);
   assert.match(ok.out, /usando baseline versionado/);
-  const ruim = rodarCli({ protection: { stderr: 'gh: Not Found (HTTP 404)', code: 1 }, ...lista(prJson(2)) });
+  const ruim = rodarCli({
+    protection: { stderr: 'gh: Not Found (HTTP 404)', code: 1 },
+    ...lista(prJson(2)),
+  });
   assert.equal(ruim.code, 1, ruim.out);
   assert.equal(ruim.output, '', 'sem leitura confiavel dos checks nao se escolhe PR');
 });
@@ -361,7 +499,7 @@ test('CLI: UNKNOWN so entra se a comparacao real confirmar atraso; fork/draft UN
       prJson(1, { mergeStateStatus: 'UNKNOWN' }),
       prJson(2, { mergeStateStatus: 'UNKNOWN' }),
       prJson(3, { mergeStateStatus: 'UNKNOWN', isCrossRepository: true }),
-      prJson(4, { mergeStateStatus: 'UNKNOWN', isDraft: true }),
+      prJson(4, { mergeStateStatus: 'UNKNOWN', isDraft: true })
     ),
     'compare:sha-1': { stdout: '2\n' },
     'compare:sha-2': { stderr: 'HTTP 404', code: 1 },
@@ -369,7 +507,10 @@ test('CLI: UNKNOWN so entra se a comparacao real confirmar atraso; fork/draft UN
   assert.equal(r.code, 0, r.out);
   assert.equal(r.output, 'pr=1\nfila=1\n');
   const comparadas = r.chamadas.filter((c) => /compare/.test(c[1] ?? '')).map((c) => c[1]);
-  assert.deepEqual(comparadas.sort(), ['repos/o/r/compare/main...sha-1', 'repos/o/r/compare/main...sha-2']);
+  assert.deepEqual(comparadas.sort(), [
+    'repos/o/r/compare/main...sha-1',
+    'repos/o/r/compare/main...sha-2',
+  ]);
 });
 
 test('CLI --confirmar: 0 se e a proxima, 3 se nao, descontando --recusadas; nunca escreve output', () => {
@@ -378,7 +519,11 @@ test('CLI --confirmar: 0 se e a proxima, 3 se nao, descontando --recusadas; nunc
   const nao = rodarCli(cen, { args: ['--confirmar', '20'] });
   assert.equal(nao.code, 3, nao.out);
   assert.equal(nao.output, '');
-  assert.equal(rodarCli(cen, { args: ['--confirmar', '20', '--recusadas', ' 10'] }).code, 0, 'recusadas com espaco inicial, como o workflow envia');
+  assert.equal(
+    rodarCli(cen, { args: ['--confirmar', '20', '--recusadas', ' 10'] }).code,
+    0,
+    'recusadas com espaco inicial, como o workflow envia'
+  );
   assert.equal(rodarCli(cen, { args: ['--confirmar', '30'] }).code, 3, 'PR fora da fila');
 });
 
@@ -419,10 +564,16 @@ test('CLI --help: imprime o uso e sai 0 sem chamar o gh', () => {
 
 test('CLI: GITHUB_REPOSITORY ausente, vazio ou malformado e exit 2', () => {
   for (const valor of [undefined, '', 'semBarra', 'a b/c', 'o/r/extra', '../x/y z']) {
-    const env = valor === undefined ? { GITHUB_REPOSITORY: undefined } : { GITHUB_REPOSITORY: valor };
+    const env =
+      valor === undefined ? { GITHUB_REPOSITORY: undefined } : { GITHUB_REPOSITORY: valor };
     const sb = montarSandbox();
     try {
-      const e = { PATH: `${sb.bin}:${process.env.PATH}`, FAKE_GH_CENARIO: sb.cenario, FAKE_GH_LOG: sb.log, ...env };
+      const e = {
+        PATH: `${sb.bin}:${process.env.PATH}`,
+        FAKE_GH_CENARIO: sb.cenario,
+        FAKE_GH_LOG: sb.log,
+        ...env,
+      };
       if (valor === undefined) delete e.GITHUB_REPOSITORY;
       writeFileSync(sb.cenario, '{}');
       writeFileSync(sb.log, '');
@@ -452,5 +603,8 @@ test('CLI: invocado por symlink (e por caminho com espaco) executa de verdade �
 
 test('baseline versionado tem a lista de required_status_checks que o fallback usa', () => {
   const bl = JSON.parse(readFileSync(BASELINE, 'utf8'));
-  assert.ok(Array.isArray(bl.branch_protection_main.required_status_checks) && bl.branch_protection_main.required_status_checks.length > 0);
+  assert.ok(
+    Array.isArray(bl.branch_protection_main.required_status_checks) &&
+      bl.branch_protection_main.required_status_checks.length > 0
+  );
 });
