@@ -64,6 +64,10 @@ function mockSupabase(layout: {
   regras?: Array<Record<string, unknown>> | null;
   lancamentoId?: string;
   falharPartidas?: boolean;
+  /** Falha REST ao ler a marca de idempotência (log de sucesso). */
+  falharIdempotencia?: boolean;
+  /** Falha REST ao gravar a marca de idempotência (log de sucesso). */
+  falharLogSucesso?: boolean;
 }) {
   // deno-lint-ignore require-await -- async obrigatório: supabase-js espera thenable
   globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -83,7 +87,9 @@ function mockSupabase(layout: {
 
     // RPC has_role (POST /rest/v1/rpc/has_role)
     if (method === 'POST' && urlStr.includes('/rest/v1/rpc/has_role')) {
-      return new Response(JSON.stringify(layout.isAdmin ?? true), { status: 200 });
+      return new Response(JSON.stringify(layout.isAdmin ?? true), {
+        status: 200,
+      });
     }
 
     // GET user_roles (select via GET /rest/v1/user_roles)
@@ -98,6 +104,15 @@ function mockSupabase(layout: {
 
     // GET eventos_contabilizacao_log (maybeSingle / select id, lancamento_id)
     if (method === 'GET' && urlStr.includes('/rest/v1/eventos_contabilizacao_log')) {
+      if (layout.falharIdempotencia) {
+        return new Response(
+          JSON.stringify({
+            code: 'PGRST301',
+            message: 'connection reset by peer',
+          }),
+          { status: 500, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
       return new Response(JSON.stringify(layout.logExistente ? [layout.logExistente] : []), {
         status: 200,
       });
@@ -110,8 +125,21 @@ function mockSupabase(layout: {
 
     // POST log sem regra / erro / sucesso
     if (method === 'POST' && urlStr.includes('/rest/v1/eventos_contabilizacao_log')) {
-      calls.push({ tipo: 'log', body: JSON.parse(String(init?.body ?? '{}')) });
-      return new Response('[]', { status: 201, headers: { 'Content-Type': 'application/json' } });
+      const logBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+      calls.push({ tipo: 'log', body: logBody });
+      if (layout.falharLogSucesso && logBody.status === 'sucesso') {
+        return new Response(
+          JSON.stringify({
+            code: '23503',
+            message: 'insert or update violates fk constraint',
+          }),
+          { status: 409, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response('[]', {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
 
     // INSERT lancamento (single select id)
@@ -151,7 +179,9 @@ function mockSupabase(layout: {
       return new Response('[]', { status: 201 });
     }
 
-    return new Response(JSON.stringify({ error: 'not mocked' }), { status: 404 });
+    return new Response(JSON.stringify({ error: 'not mocked' }), {
+      status: 404,
+    });
   };
 }
 
@@ -272,13 +302,18 @@ Deno.test({
   sanitizeOps: false,
   sanitizeResources: false,
   async fn() {
-    await runWithLayout({ logExistente: { id: 'log-1', lancamento_id: UUID_D } }, async () => {
-      const res = await handler(post(payloadBase()));
-      assertEquals(res.status, 200);
-      const body = await res.json();
-      assertEquals(body.status, 'duplicado');
-      assertEquals(body.lancamento_id, UUID_D);
-    })();
+    await runWithLayout(
+      {
+        logExistente: { id: 'log-1', lancamento_id: UUID_D },
+      },
+      async () => {
+        const res = await handler(post(payloadBase()));
+        assertEquals(res.status, 200);
+        const body = await res.json();
+        assertEquals(body.status, 'duplicado');
+        assertEquals(body.lancamento_id, UUID_D);
+      }
+    )();
   },
 });
 
@@ -474,6 +509,58 @@ Deno.test({
         assertEquals(logErro.length, 1);
         assertEquals((logErro[0] as Record<string, unknown>).status, 'erro');
         assertEquals((logErro[0] as Record<string, unknown>).regra_id, 'regra-1');
+      }
+    )();
+  },
+});
+Deno.test({
+  name: 'contabilizar-evento: 500 e nenhum lançamento quando a checagem de idempotência falha',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    await runWithLayout({ falharIdempotencia: true }, async () => {
+      const res = await handler(post(payloadBase()));
+      assertEquals(res.status, 500);
+      assertStringIncludes(await res.text(), 'idempot');
+      const criouLancamento = callsRegistradas().some((c) => c.tipo === 'lancamento');
+      assertEquals(criouLancamento, false, 'não pode contabilizar sem saber se já existe');
+    })();
+  },
+});
+
+Deno.test({
+  name: 'contabilizar-evento: 500 quando a marca de idempotência não é gravada',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    await runWithLayout(
+      {
+        logExistente: null,
+        falharLogSucesso: true,
+        regras: [
+          {
+            id: 'regra-1',
+            empresa_id: UUID_A,
+            tipo_evento: 'conta_pagar',
+            categoria_id: null,
+            conta_debito_id: 'cc-debito',
+            conta_credito_id: 'cc-credito',
+            historico_template: '{descricao}',
+            prioridade: 10,
+            ativo: true,
+          },
+        ],
+        lancamentoId: UUID_C,
+      },
+      async () => {
+        const res = await handler(post(payloadBase()));
+        assertEquals(res.status, 500);
+        const texto = await res.text();
+        assertStringIncludes(texto, UUID_C);
+        assertStringIncludes(texto, 'idempot');
+        // O lançamento é preservado; não pode ser apagado por falha de log.
+        const hasDelete = callsRegistradas().some((c) => c.tipo === 'delete-lancamento');
+        assertEquals(hasDelete, false);
       }
     )();
   },
