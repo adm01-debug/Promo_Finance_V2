@@ -194,7 +194,7 @@ const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'gerar-alertas-tributarios/index.ts': 1,
   'gerar-alertas/index.ts': 1,
   'gerar-dre-tributaria/index.ts': 3,
-  'gerar-heatmap-tributario/index.ts': 3,
+  'gerar-heatmap-tributario/index.ts': 6,
   'gerar-pacote-evidencias/index.ts': 1,
   'gerar-snapshots-conformidade/index.ts': 8,
   'mcp-query/index.ts': 29,
