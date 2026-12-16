@@ -2530,6 +2530,22 @@
         "manual"
       ],
       "reason": "O ci.yml e o workflow que executa os gates; nao tem runner interno do automation.mjs. Verificado no Actions."
+    },
+    {
+      "id": "gate-branch-podaveis",
+      "kind": "helper",
+      "files": ["scripts/ci/branch-podaveis.mjs", "scripts/ci/branch-podaveis.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
+      "triggers": ["manual", "nightly"],
+      "callers": [".github/workflows/branch-hygiene-audit.yml"]
+    },
+    {
+      "id": "workflow-branch-hygiene",
+      "kind": "legacy",
+      "files": [".github/workflows/branch-hygiene-audit.yml"],
+      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "Auditoria semanal de branches: so workflow_dispatch/schedule, sem runner interno do automation.mjs."
     }
   ],
   "ci": [
