@@ -126,7 +126,7 @@ export function SimuladorAntecipacao() {
       toast.error('Selecione ao menos um recebível para simular');
       return;
     }
-    exportToPDF(
+    void exportToPDF(
       simulacoesInstituicoes,
       COLUNAS_SIMULACAO,
       `Simulação de Antecipação - ${format(parseDateOnly(dataAntecipacao), 'dd/MM/yyyy')}`
@@ -141,7 +141,7 @@ export function SimuladorAntecipacao() {
       toast.error('Escolha uma instituição para gerar a proposta');
       return;
     }
-    exportToPDF(
+    void exportToPDF(
       [escolhida],
       COLUNAS_SIMULACAO,
       `Proposta de Antecipação - ${escolhida.instituicao.nome}`
