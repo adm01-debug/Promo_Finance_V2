@@ -317,7 +317,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212074729,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -329,7 +329,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212080544,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -341,7 +341,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212086420,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -353,7 +353,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212092365,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1789232363492,
@@ -365,7 +365,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105347774,
         "verify_jwt": false,
-        "version": 158
+        "version": 159
       },
       {
         "created_at": 1785325583131,
@@ -377,7 +377,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212098031,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -389,7 +389,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212104198,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -401,7 +401,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212110164,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -413,7 +413,7 @@
         "status": "ACTIVE",
         "updated_at": 1796823991968,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -425,7 +425,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105360668,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -437,7 +437,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212116012,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -449,7 +449,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212121818,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -461,7 +461,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212127633,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -473,7 +473,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212130796,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -485,7 +485,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105374052,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -497,7 +497,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212136735,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -509,7 +509,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105379570,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -521,7 +521,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105381960,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1785349017739,
@@ -533,7 +533,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105384598,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -545,7 +545,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105387786,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -557,7 +557,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212141971,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -569,7 +569,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105392576,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -581,7 +581,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105395558,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -593,7 +593,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105397956,
         "verify_jwt": true,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -605,7 +605,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212146975,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1789217313886,
@@ -617,7 +617,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105402734,
         "verify_jwt": false,
-        "version": 159
+        "version": 160
       },
       {
         "created_at": 1787655368587,
@@ -629,7 +629,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212152721,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -641,7 +641,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212158496,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1796096211970,
@@ -653,7 +653,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105410629,
         "verify_jwt": false,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1796096210067,
@@ -665,7 +665,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105414041,
         "verify_jwt": false,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1787416826942,
@@ -677,7 +677,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212164940,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -689,7 +689,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105418944,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -701,7 +701,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212170781,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -713,7 +713,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212176757,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -725,7 +725,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212182443,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -737,7 +737,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212188300,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -749,7 +749,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212195930,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -761,7 +761,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212200263,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1797027259162,
@@ -773,7 +773,7 @@
         "status": "ACTIVE",
         "updated_at": 1797027259162,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1796950145796,
@@ -785,7 +785,7 @@
         "status": "ACTIVE",
         "updated_at": 1797128649122,
         "verify_jwt": false,
-        "version": 5
+        "version": 6
       },
       {
         "created_at": 1796953250576,
@@ -797,7 +797,7 @@
         "status": "ACTIVE",
         "updated_at": 1796953250576,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1787655368587,
@@ -809,7 +809,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212204991,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -821,7 +821,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212210615,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787410714411,
@@ -833,7 +833,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815527149,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -845,7 +845,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212216332,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -857,7 +857,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212222348,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655421259,
@@ -869,7 +869,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212228801,
         "verify_jwt": true,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1785267975129,
@@ -881,7 +881,7 @@
         "status": "ACTIVE",
         "updated_at": 1797211831075,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -893,7 +893,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212234116,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -905,7 +905,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212239778,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -917,7 +917,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212246109,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -929,7 +929,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105459990,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1785349068086,
@@ -941,7 +941,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212253827,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1785349108621,
@@ -953,7 +953,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105467620,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -965,7 +965,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105470154,
         "verify_jwt": true,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -977,7 +977,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212262730,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -989,7 +989,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212270407,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1001,7 +1001,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212276196,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -1013,7 +1013,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105481051,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1025,7 +1025,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212281909,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1037,7 +1037,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105486234,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1049,7 +1049,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105488822,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1061,7 +1061,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105490601,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1787655368587,
@@ -1073,7 +1073,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105492873,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1795611057744,
@@ -1085,7 +1085,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105495192,
         "verify_jwt": false,
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1787655368587,
@@ -1097,7 +1097,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212285229,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1109,7 +1109,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212291356,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1121,7 +1121,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212297206,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -1133,7 +1133,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105504744,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1796815515081,
@@ -1145,7 +1145,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815515081,
         "verify_jwt": true,
-        "version": 5
+        "version": 6
       },
       {
         "created_at": 1794586833536,
@@ -1157,7 +1157,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105507141,
         "verify_jwt": false,
-        "version": 152
+        "version": 153
       },
       {
         "created_at": 1787655368587,
@@ -1169,7 +1169,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212303359,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1181,7 +1181,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212309663,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1193,7 +1193,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105515755,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1205,7 +1205,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105518353,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -1217,7 +1217,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105520789,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1229,7 +1229,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212316202,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -1241,7 +1241,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212322451,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1796813552857,
@@ -1253,7 +1253,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815524233,
         "verify_jwt": true,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1785410693262,
@@ -1265,7 +1265,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105529088,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1277,7 +1277,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105531592,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1785348804189,
@@ -1289,7 +1289,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212328337,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -1301,7 +1301,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212331552,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1313,7 +1313,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212336832,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655426108,
@@ -1325,7 +1325,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105540420,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -1337,7 +1337,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105543219,
         "verify_jwt": true,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1796993754275,
@@ -1349,7 +1349,7 @@
         "status": "ACTIVE",
         "updated_at": 1796993754275,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1787655368587,
@@ -1361,7 +1361,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212342291,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1795611059706,
@@ -1373,7 +1373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105548017,
         "verify_jwt": false,
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1787655368587,
@@ -1385,7 +1385,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212348024,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1397,7 +1397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212351251,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -1409,7 +1409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212356905,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1421,7 +1421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105556834,
         "verify_jwt": true,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1433,7 +1433,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212362873,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1445,7 +1445,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212369251,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1457,7 +1457,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212375869,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -1469,7 +1469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212381462,
         "verify_jwt": true,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1787655368587,
@@ -1481,7 +1481,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212387655,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1493,7 +1493,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212393541,
         "verify_jwt": true,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1797027257665,
@@ -1505,7 +1505,7 @@
         "status": "ACTIVE",
         "updated_at": 1797027257665,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1787655368587,
@@ -1517,7 +1517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212399644,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -1529,7 +1529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105576138,
         "verify_jwt": true,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -1541,7 +1541,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212405150,
         "verify_jwt": false,
-        "version": 170
+        "version": 171
       },
       {
         "created_at": 1787655368587,
@@ -1553,7 +1553,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212411214,
         "verify_jwt": false,
-        "version": 165
+        "version": 166
       },
       {
         "created_at": 1787418259817,
@@ -1565,7 +1565,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212417728,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -1577,7 +1577,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105585808,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1796095446834,
@@ -1589,7 +1589,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105588318,
         "verify_jwt": false,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1795611011397,
@@ -1601,7 +1601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105590929,
         "verify_jwt": false,
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1796095452029,
@@ -1613,7 +1613,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105593791,
         "verify_jwt": false,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1796095454795,
@@ -1625,7 +1625,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105596531,
         "verify_jwt": false,
-        "version": 6
+        "version": 7
       },
       {
         "created_at": 1787655368587,
@@ -1637,7 +1637,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212424398,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1791907976432,
@@ -1649,7 +1649,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212430547,
         "verify_jwt": true,
-        "version": 156
+        "version": 157
       },
       {
         "created_at": 1787655368587,
@@ -1661,7 +1661,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212437422,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1787655368587,
@@ -1673,7 +1673,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815529448,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -1685,7 +1685,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105609180,
         "verify_jwt": true,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1796815519089,
@@ -1697,7 +1697,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815519089,
         "verify_jwt": true,
-        "version": 5
+        "version": 6
       },
       {
         "created_at": 1796815521734,
@@ -1709,7 +1709,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815521734,
         "verify_jwt": true,
-        "version": 5
+        "version": 6
       },
       {
         "created_at": 1787655368587,
@@ -1721,7 +1721,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212443292,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1733,7 +1733,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212450253,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1745,7 +1745,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105618136,
         "verify_jwt": true,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1787655368587,
@@ -1757,7 +1757,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212455692,
         "verify_jwt": true,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1787655368587,
@@ -1769,7 +1769,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212462630,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1781,7 +1781,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212469237,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       }
     ],
     "enabled": true,
@@ -1870,7 +1870,8 @@
       "SUPABASE_SERVICE_ROLE_KEY",
       "SUPABASE_URL",
       "VAPID_PRIVATE_KEY",
-      "VAPID_PUBLIC_KEY"
+      "VAPID_PUBLIC_KEY",
+      "ZAPP_MENSAGENS_SECRET"
     ],
     "ssl_enforcement": {
       "appliedSuccessfully": true,
@@ -12383,6 +12384,19 @@
         "type": "text"
       },
       {
+        "comment": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico financeiro.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "boletos",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.budgets. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -14240,6 +14254,19 @@
         "schema": "public",
         "table": "clientes",
         "type": "text"
+      },
+      {
+        "comment": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de relacionamento.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "clientes",
+        "type": "timestamp with time zone"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.cnaes. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -26007,6 +26034,19 @@
         "type": "uuid"
       },
       {
+        "comment": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de compras.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.frontend_error_alert_state. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -33571,6 +33611,19 @@
         "schema": "public",
         "table": "notas_fiscais",
         "type": "numeric(15,2)"
+      },
+      {
+        "comment": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico fiscal.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "notas_fiscais",
+        "type": "timestamp with time zone"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.notas_fiscais_itens. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -84462,6 +84515,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useBulkActions.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/usePlanoContas.ts",
               "hits": 1
             },
@@ -84502,7 +84559,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -95823,6 +95880,20 @@
       },
       {
         "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE INDEX idx_boletos_ativos ON public.boletos USING btree (empresa_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_boletos_ativos",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "boletos"
+      },
+      {
+        "columns": [
           "conta_bancaria_id"
         ],
         "definition": "CREATE INDEX idx_boletos_conta_bancaria_id ON public.boletos USING btree (conta_bancaria_id)",
@@ -96347,6 +96418,20 @@
         "method": "btree",
         "name": "idx_clientes_ativo",
         "predicate": null,
+        "schema": "public",
+        "table": "clientes"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE INDEX idx_clientes_ativos ON public.clientes USING btree (empresa_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_clientes_ativos",
+        "predicate": "(deleted_at IS NULL)",
         "schema": "public",
         "table": "clientes"
       },
@@ -99734,6 +99819,20 @@
         "columns": [
           "empresa_id"
         ],
+        "definition": "CREATE INDEX idx_fornecedores_ativos ON public.fornecedores USING btree (empresa_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_fornecedores_ativos",
+        "predicate": "(deleted_at IS NULL)",
+        "schema": "public",
+        "table": "fornecedores"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
         "definition": "CREATE INDEX idx_fornecedores_empresa_id ON public.fornecedores USING btree (empresa_id)",
         "is_primary": false,
         "is_unique": false,
@@ -101635,6 +101734,20 @@
         "method": "btree",
         "name": "idx_nfe_numero",
         "predicate": null,
+        "schema": "public",
+        "table": "notas_fiscais"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE INDEX idx_notas_fiscais_ativos ON public.notas_fiscais USING btree (empresa_id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_notas_fiscais_ativos",
+        "predicate": "(deleted_at IS NULL)",
         "schema": "public",
         "table": "notas_fiscais"
       },
@@ -114363,6 +114476,12 @@
         "statements": 2,
         "statements_sha": "2f1f74c59cb8c390",
         "version": "20261222110000"
+      },
+      {
+        "name": "fin12_soft_delete_tabelas_de_negocio",
+        "statements": 12,
+        "statements_sha": "776347ecf1652a17",
+        "version": "20261224000100"
       }
     ],
     "policies": [

@@ -4,7 +4,7 @@
 |---|---|
 | nome | reprocessar-creditos-ibscbs |
 | status | ACTIVE |
-| versão | 11 |
+| versão | 12 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/reprocessar-creditos-ibscbs/index.ts |
 | import_map |  |

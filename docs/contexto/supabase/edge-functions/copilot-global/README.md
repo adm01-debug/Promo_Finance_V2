@@ -4,7 +4,7 @@
 |---|---|
 | nome | copilot-global |
 | status | ACTIVE |
-| versão | 170 |
+| versão | 171 |
 | verify_jwt | sim |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/copilot-global/index.ts |
 | import_map |  |

@@ -40,6 +40,7 @@
 | 20 | `v_ibs_mun` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_ibs_mun em public.notas_fiscais. Papel funcional indicado pelo identificador: v_ibs_mun; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 21 | `v_cbs` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_cbs em public.notas_fiscais. Papel funcional indicado pelo identificador: v_cbs; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 22 | `v_is` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_is em public.notas_fiscais. Papel funcional indicado pelo identificador: v_is; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 23 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico fiscal. |
 
 
 ## Constraints
@@ -65,6 +66,7 @@
 |---|---|---|---|---|---|---|
 | idx_nfe_data_emissao | btree | data_emissao | não | sim |  | `CREATE INDEX idx_nfe_data_emissao ON public.notas_fiscais USING btree (data_emissao)` |
 | idx_nfe_numero | btree | numero | não | sim |  | `CREATE INDEX idx_nfe_numero ON public.notas_fiscais USING btree (numero)` |
+| idx_notas_fiscais_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_notas_fiscais_ativos ON public.notas_fiscais USING btree (empresa_id) WHERE (deleted_at IS NULL)` |
 | idx_notas_fiscais_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_notas_fiscais_empresa_id ON public.notas_fiscais USING btree (empresa_id)` |
 | idx_notas_fiscais_status | btree | status | não | sim |  | `CREATE INDEX idx_notas_fiscais_status ON public.notas_fiscais USING btree (status)` |
 | notas_fiscais_chave_acesso_key | btree | chave_acesso | sim | sim |  | `CREATE UNIQUE INDEX notas_fiscais_chave_acesso_key ON public.notas_fiscais USING btree (chave_acesso)` |

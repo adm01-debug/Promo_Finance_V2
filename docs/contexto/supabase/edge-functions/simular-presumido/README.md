@@ -4,7 +4,7 @@
 |---|---|
 | nome | simular-presumido |
 | status | ACTIVE |
-| versão | 171 |
+| versão | 172 |
 | verify_jwt | sim |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/simular-presumido/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | digest-silenciamentos-erro |
 | status | ACTIVE |
-| versão | 171 |
+| versão | 172 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/digest-silenciamentos-erro/index.ts |
 | import_map |  |

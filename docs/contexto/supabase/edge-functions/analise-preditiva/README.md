@@ -4,7 +4,7 @@
 |---|---|
 | nome | analise-preditiva |
 | status | ACTIVE |
-| versão | 169 |
+| versão | 170 |
 | verify_jwt | sim |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/analise-preditiva/index.ts |
 | import_map |  |

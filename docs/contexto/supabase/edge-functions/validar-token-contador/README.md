@@ -4,7 +4,7 @@
 |---|---|
 | nome | validar-token-contador |
 | status | ACTIVE |
-| versão | 171 |
+| versão | 172 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/validar-token-contador/index.ts |
 | import_map |  |

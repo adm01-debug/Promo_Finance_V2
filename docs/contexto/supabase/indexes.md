@@ -149,6 +149,7 @@ Uso e tamanho em `stats.md`.
 | public.bloqueios_duplicidade | idx_bloqueios_duplicidade_transacao_id_fk | btree | transacao_id | não | sim |  |
 | public.bloqueios_duplicidade | idx_bloqueios_duplicidade_usuario_id_fk | btree | usuario_id | não | sim |  |
 | public.boletos | boletos_pkey | btree | id | sim | sim |  |
+| public.boletos | idx_boletos_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |
 | public.boletos | idx_boletos_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  |
 | public.boletos | idx_boletos_conta_pagar_id | btree | conta_pagar_id | não | sim |  |
 | public.boletos | idx_boletos_conta_receber | btree | conta_receber_id | não | sim | `(conta_receber_id IS NOT NULL)` |
@@ -186,6 +187,7 @@ Uso e tamanho em `stats.md`.
 | public.clientes | clientes_cpf_cnpj_key | btree | cpf_cnpj | sim | sim |  |
 | public.clientes | clientes_pkey | btree | id | sim | sim |  |
 | public.clientes | idx_clientes_ativo | btree | ativo | não | sim |  |
+| public.clientes | idx_clientes_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |
 | public.clientes | idx_clientes_bitrix_company_id | btree | bitrix_company_id | não | sim | `(bitrix_company_id IS NOT NULL)` |
 | public.clientes | idx_clientes_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `(bitrix_contact_id IS NOT NULL)` |
 | public.clientes | idx_clientes_empresa_id_fk | btree | empresa_id | não | sim |  |
@@ -423,6 +425,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedores | fornecedores_cnpj_key | btree | cnpj | sim | sim |  |
 | public.fornecedores | fornecedores_pkey | btree | id | sim | sim |  |
 | public.fornecedores | idx_fornecedores_ativo | btree | ativo | não | sim |  |
+| public.fornecedores | idx_fornecedores_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |
 | public.fornecedores | idx_fornecedores_empresa_id | btree | empresa_id | não | sim |  |
 | public.fornecedores | idx_fornecedores_razao_social | btree | razao_social | não | sim |  |
 | public.fornecedores | idx_fornecedores_user_id | btree | user_id | não | sim |  |
@@ -557,6 +560,7 @@ Uso e tamanho em `stats.md`.
 | public.nfe_recebidas | uq_nfe_rec_conta_pagar | btree | conta_pagar_id | sim | sim | `(conta_pagar_id IS NOT NULL)` |
 | public.notas_fiscais | idx_nfe_data_emissao | btree | data_emissao | não | sim |  |
 | public.notas_fiscais | idx_nfe_numero | btree | numero | não | sim |  |
+| public.notas_fiscais | idx_notas_fiscais_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |
 | public.notas_fiscais | idx_notas_fiscais_empresa_id | btree | empresa_id | não | sim |  |
 | public.notas_fiscais | idx_notas_fiscais_status | btree | status | não | sim |  |
 | public.notas_fiscais | notas_fiscais_chave_acesso_key | btree | chave_acesso | sim | sim |  |

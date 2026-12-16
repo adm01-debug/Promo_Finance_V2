@@ -4,7 +4,7 @@
 |---|---|
 | nome | mfa-sessoes |
 | status | ACTIVE |
-| versão | 5 |
+| versão | 6 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/mfa-sessoes/index.ts |
 | import_map |  |

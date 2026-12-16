@@ -56,6 +56,7 @@
 | 36 | `updated_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna updated_at em public.boletos. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 37 | `asaas_id` | `text` | sim | `''::text` |  | Dicionário estrutural da coluna asaas_id em public.boletos. Papel funcional indicado pelo identificador: asaas_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: ''::text. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 38 | `external_provider` | `text` | sim | `'none'::text` |  | Dicionário estrutural da coluna external_provider em public.boletos. Papel funcional indicado pelo identificador: external_provider; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: 'none'::text. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 39 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico financeiro. |
 
 
 ## Constraints
@@ -76,6 +77,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | boletos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boletos_pkey ON public.boletos USING btree (id)` |
+| idx_boletos_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_boletos_ativos ON public.boletos USING btree (empresa_id) WHERE (deleted_at IS NULL)` |
 | idx_boletos_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_boletos_conta_bancaria_id ON public.boletos USING btree (conta_bancaria_id)` |
 | idx_boletos_conta_pagar_id | btree | conta_pagar_id | não | sim |  | `CREATE INDEX idx_boletos_conta_pagar_id ON public.boletos USING btree (conta_pagar_id)` |
 | idx_boletos_conta_receber | btree | conta_receber_id | não | sim | `(conta_receber_id IS NOT NULL)` | `CREATE INDEX idx_boletos_conta_receber ON public.boletos USING btree (conta_receber_id) WHERE (conta_receber_id IS NOT NULL)` |

@@ -43,6 +43,7 @@
 | 22 | `empresa_id` | `uuid` | não |  |  | Dicionário estrutural da coluna empresa_id em public.clientes. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 23 | `bitrix_contact_id` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_contact_id em public.clientes. Papel funcional indicado pelo identificador: bitrix_contact_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 24 | `bitrix_company_id` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_company_id em public.clientes. Papel funcional indicado pelo identificador: bitrix_company_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 25 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de relacionamento. |
 
 
 ## Constraints
@@ -82,6 +83,7 @@
 | clientes_cpf_cnpj_key | btree | cpf_cnpj | sim | sim |  | `CREATE UNIQUE INDEX clientes_cpf_cnpj_key ON public.clientes USING btree (cpf_cnpj)` |
 | clientes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX clientes_pkey ON public.clientes USING btree (id)` |
 | idx_clientes_ativo | btree | ativo | não | sim |  | `CREATE INDEX idx_clientes_ativo ON public.clientes USING btree (ativo)` |
+| idx_clientes_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_clientes_ativos ON public.clientes USING btree (empresa_id) WHERE (deleted_at IS NULL)` |
 | idx_clientes_bitrix_company_id | btree | bitrix_company_id | não | sim | `(bitrix_company_id IS NOT NULL)` | `CREATE INDEX idx_clientes_bitrix_company_id ON public.clientes USING btree (bitrix_company_id) WHERE (bitrix_company_id IS NOT NULL)` |
 | idx_clientes_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `(bitrix_contact_id IS NOT NULL)` | `CREATE INDEX idx_clientes_bitrix_contact_id ON public.clientes USING btree (bitrix_contact_id) WHERE (bitrix_contact_id IS NOT NULL)` |
 | idx_clientes_empresa_id_fk | btree | empresa_id | não | sim |  | `CREATE INDEX idx_clientes_empresa_id_fk ON public.clientes USING btree (empresa_id)` |
