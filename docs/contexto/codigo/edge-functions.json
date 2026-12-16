@@ -1227,7 +1227,7 @@
    "nome": "convidar-contador",
    "entrada": "supabase/functions/convidar-contador/index.ts",
    "arquivos": 1,
-   "linhas": 273,
+   "linhas": 275,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4832,7 +4832,7 @@
    "nome": "validar-token-contador",
    "entrada": "supabase/functions/validar-token-contador/index.ts",
    "arquivos": 2,
-   "linhas": 172,
+   "linhas": 183,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4853,6 +4853,7 @@
     "cors.ts",
     "edge-observability.ts",
     "handler-deps.ts",
+    "http-errors.ts",
     "observability.ts",
     "rate-limit-auth.ts",
     "zod.ts"

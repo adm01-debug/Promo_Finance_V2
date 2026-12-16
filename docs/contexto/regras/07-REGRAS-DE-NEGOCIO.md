@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94ecd9881c` · branch `main` · 2026-12-16 17:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ca650a637` · branch `main` · 2026-12-16 19:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5550,7 +5550,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | `const expiresAt = new Date(fetchedAt.getTime() + CACHE_TTL_DAYS * 24 * 60 * 60 * 1000);` | `supabase/functions/cnpja-lookup/index.ts` |
-| `const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);` | `supabase/functions/convidar-contador/index.ts` |
+| `const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);` | `supabase/functions/convidar-contador/index.ts` |
 | `expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),` | `supabase/functions/decidir-regime/index.ts` |
 | `.gte('started_at', new Date(Date.now() - 10 * 60 * 1000).toISOString())` | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `.lt('created_at', new Date(Date.now() - 5 * 60 * 1000).toISOString());` | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
@@ -6205,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7516 testes em 776 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7519 testes em 776 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6408,6 +6408,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `supabase/functions/observabilidade-banco/index.test.ts` | 12 | sem papel admin: 403 e nenhum acesso ao repositório · GET é recusado com 405 · capturar_baseline devolve linhas capturadas · executar_rpc fora da lista permitida: 422 sem executar … |
 | `supabase/functions/upload-anexo/index.test.ts` | 12 | upload-anexo: 405 fora de POST · upload-anexo: anônimo não chega ao Zod nem ao banco · upload-anexo: corpo que não é multipart vira 422 (antes 500) · upload-anexo: ${nome} → ${status} ${codigo} … |
+| `supabase/functions/validar-token-contador/index.test.ts` | 12 | validar-token-contador: token ausente ou curto é 422 de contrato · validar-token-contador: assinatura com outra chave é 401 (E-166) · validar-token-contador: sem nenhuma chave configurada falha fechado (401) · validar-token-contador: com a chave dedicada, a service role não valida … |
 | `src/components/__tests__/GeoBlocksSection.test.tsx` | 11 | GeoBlocksSection · nomePais resolve código ISO e rejeita inválido · lista bloqueios com tipo, motivo e expiração · estado vazio … |
 | `src/components/cobranca/__tests__/ParcelasAcordoDialog.test.tsx` | 11 | etapa 149 — parcelas do acordo visíveis · lista as parcelas com cabeçalho e valor formatado · avisa quando o acordo não tem parcelas em vez de quebrar · etapa 150 — registrar pagamento da parcela … |
 | `src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx` | 11 | RegrasBloqueioDuplicidadePanel · mostra as regras gravadas com campos, tempo e situação · marca regra repetida (as 4 linhas de produção são 2 regras duplicadas) · sem regra ativa avisa que vale a configuração antiga … |
@@ -6500,7 +6501,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/bling-proxy/index.test.ts` | 9 | 063: callback não apaga tokens de outras empresas · 063: callback grava com empresa_id via upsert por empresa_id · 063: callback valida a resposta do Bling antes de escrever · 063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens … |
 | `supabase/functions/scim-server/index.test.ts` | 9 | scim-server: discovery é público · scim-server: sem token, token inválido e token expirado são 401 · scim-server: ${nome} → 400 invalidValue · scim-server: corpo que não é JSON é 400 invalidSyntax … |
 | `supabase/functions/sefaz-manifestar/__tests__/payload_test.ts` | 9 | payload: envelope contém chave, CNPJ autor e tpEvento corretos · payload: 210240 injeta xJust e propaga justificativa ao RPC · payload: 210210 NÃO injeta xJust mesmo se fornecida · payload: ambiente produção → endpoint www1 e tpAmb=1 … |
-| `supabase/functions/validar-token-contador/index.test.ts` | 9 | validar-token-contador: token ausente ou curto é 422 de contrato · validar-token-contador: assinatura com outra chave é 401 (E-166) · validar-token-contador: sem nenhuma chave configurada falha fechado (401) · validar-token-contador: com a chave dedicada, a service role não valida … |
 | `scripts/security/test-rpc-runtime.evaluate.test.ts` | 8 | evaluate · aceita 404/PGRST202 para anon e authenticated · aceita 401 apenas para anon · aceita 403 apenas quando for ACL da função alvo … |
 | `src/components/admin/anomalias-review-queue/__tests__/useReviewQueue.idempotency.test.tsx` | 8 | useReviewQueue — idempotência e concorrência · #1 [idempotência] dois handleAcao paralelos para o mesmo id disparam a mutation UMA vez · #2 [retry] erro transitório  · #3 [retry esgotado] 3 falhas transitórias → toast.error + fila e stats intactos … |
 | `src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx` | 8 | agruparPorFingerprint · soma ocorrências, mantém a maior severidade e o último registro · usa nome + mensagem quando não há fingerprint · RuntimeErrorsPanel … |

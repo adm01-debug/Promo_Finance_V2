@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "94ecd9881cff240392732644e90c82c8958e574d",
+  "sha": "7ca650a637b9e99acb1729831f03a480657336cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 17:12 UTC",
+  "generated_at": "2026-12-16 19:14 UTC",
   "files_total": 5250,
   "code_files": 4730,
-  "code_lines": 673127
+  "code_lines": 673169
  },
  "version": "1.3.2",
- "facts_hash": "5165fe39d837adc7",
+ "facts_hash": "56b36a788ec0c23f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82002,7 +82002,7 @@
   {
    "module": "src/components",
    "files": 1279,
-   "lines": 209639,
+   "lines": 209640,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -83278,7 +83278,7 @@
   {
    "module": "supabase/functions",
    "files": 404,
-   "lines": 77593,
+   "lines": 77634,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -142088,7 +142088,7 @@
    },
    {
     "file": "supabase/functions/convidar-contador/index.ts",
-    "line": "const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);"
+    "line": "const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);"
    },
    {
     "file": "supabase/functions/decidir-regime/index.ts",
@@ -174481,6 +174481,18 @@
    {
     "file": "supabase/functions/validar-token-contador/index.test.ts",
     "name": "validar-token-contador: SERVICE_ROLE_KEY sozinha não valida convite (etapa 175)"
+   },
+   {
+    "file": "supabase/functions/validar-token-contador/index.test.ts",
+    "name": "validar-token-contador: o mesmo link serve de novo dentro do prazo, sem regravar o aceite (FIN-21)"
+   },
+   {
+    "file": "supabase/functions/validar-token-contador/index.test.ts",
+    "name": "validar-token-contador: convite expirado é 403 mesmo já aceito"
+   },
+   {
+    "file": "supabase/functions/validar-token-contador/index.test.ts",
+    "name": "validar-token-contador: falha ao gravar o aceite não libera o painel"
    },
    {
     "file": "supabase/functions/webauthn-autenticacao/index.test.ts",
@@ -248842,7 +248854,7 @@
   },
   "src/components/tributario/onboarding/StepConvidarContador.tsx": {
    "path": "src/components/tributario/onboarding/StepConvidarContador.tsx",
-   "lines": 140,
+   "lines": 141,
    "exports": [
     "function StepConvidarContador"
    ],
@@ -300298,7 +300310,7 @@
   },
   "supabase/functions/convidar-contador/index.ts": {
    "path": "supabase/functions/convidar-contador/index.ts",
-   "lines": 274,
+   "lines": 276,
    "exports": [
     "function createHandler",
     "const handler"
@@ -300349,7 +300361,7 @@
    ],
    "doc": "============================================ Edge Function: convidar-contador Gera token assinado para acesso read-only e envia e-mail via Resend ============================================",
    "temporal": [
-    "const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);"
+    "const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);"
    ],
    "uses_service_role": true
   },
@@ -309505,7 +309517,7 @@
   },
   "supabase/functions/validar-token-contador/index.test.ts": {
    "path": "supabase/functions/validar-token-contador/index.test.ts",
-   "lines": 161,
+   "lines": 189,
    "is_test": true,
    "params": [
     {
@@ -309533,7 +309545,10 @@
     "validar-token-contador: convite válido devolve a empresa e marca o aceite",
     "validar-token-contador: convite revogado é 403",
     "validar-token-contador: sem a chave dedicada só resta SUPABASE_JWT_SECRET (etapa 175)",
-    "validar-token-contador: SERVICE_ROLE_KEY sozinha não valida convite (etapa 175)"
+    "validar-token-contador: SERVICE_ROLE_KEY sozinha não valida convite (etapa 175)",
+    "validar-token-contador: o mesmo link serve de novo dentro do prazo, sem regravar o aceite (FIN-21)",
+    "validar-token-contador: convite expirado é 403 mesmo já aceito",
+    "validar-token-contador: falha ao gravar o aceite não libera o painel"
    ],
    "side_effects": [
     "invoke("
@@ -309542,7 +309557,7 @@
   },
   "supabase/functions/validar-token-contador/index.ts": {
    "path": "supabase/functions/validar-token-contador/index.ts",
-   "lines": 164,
+   "lines": 175,
    "exports": [
     "function createHandler",
     "const handler"
@@ -316913,10 +316928,22 @@
   }
  },
  "git": {
-  "sha": "94ecd9881cff240392732644e90c82c8958e574d",
+  "sha": "7ca650a637b9e99acb1729831f03a480657336cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7ca650a",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)",
+    "files": [
+     "src/components/tributario/onboarding/StepConvidarContador.tsx",
+     "supabase/functions/convidar-contador/index.ts",
+     "supabase/functions/validar-token-contador/index.test.ts",
+     "supabase/functions/validar-token-contador/index.ts"
+    ]
+   },
    {
     "sha": "94ecd98",
     "date": "2026-12-16",
@@ -317270,17 +317297,6 @@
      "src/lib/__tests__/conciliacao-tributaria.test.ts",
      "src/lib/conciliacao-tributaria.ts"
     ]
-   },
-   {
-    "sha": "f50defd",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): SPED EFD-Contribuicoes nao inventa UF quando a empresa nao tem estado (#1100)",
-    "files": [
-     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-     "src/lib/__tests__/sped-generator.test.ts",
-     "src/lib/sped-generator/efd-contribuicoes.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317307,6 +317323,22 @@
    [
     "src/components/compliance/EvidenciasTab.tsx",
     2
+   ],
+   [
+    "src/components/tributario/onboarding/StepConvidarContador.tsx",
+    1
+   ],
+   [
+    "supabase/functions/convidar-contador/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/validar-token-contador/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/validar-token-contador/index.ts",
+    1
    ],
    [
     "src/hooks/useOrganizacoes.ts",
@@ -317346,22 +317378,6 @@
    ],
    [
     "src/hooks/useScoringClientes.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql",
-    1
-   ],
-   [
-    "docs/receitafederal/PLANO_MELHORIAS_100_ETAPAS_CADASTRO_FISCAL.md",
-    1
-   ],
-   [
-    "src/components/clientes/ClienteFormFields.tsx",
-    1
-   ],
-   [
-    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
     1
    ]
   ]

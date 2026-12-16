@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2398,
- "arestas": 10535,
+ "arestas": 10536,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -81,12 +81,12 @@
    "importado_por": 90
   },
   {
-   "arquivo": "supabase/functions/_shared/observability.ts",
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
    "importado_por": 90
   },
   {
-   "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 89
+   "arquivo": "supabase/functions/_shared/observability.ts",
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/progress.tsx",

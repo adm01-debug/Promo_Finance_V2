@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94ecd9881cff240392732644e90c82c8958e574d` (2026-12-16T16:50:49Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ca650a637b9e99acb1729831f03a480657336cf` (2026-12-16T16:13:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5216 |
 | arquivos_codigo | 3378 |
-| linhas_codigo | 580122 |
+| linhas_codigo | 580164 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -682,6 +682,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `7ca650a` fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)
 - 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
 - 2026-12-16 `d036981` feat(fin23): organizacao desativa em vez de apagar (#1237)
 - 2026-12-16 `dbcc4bf` fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)
@@ -696,7 +697,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `bb706fc` fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)
 - 2026-12-16 `1d83632` fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)
 - 2026-12-16 `6b3d690` fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)
-- 2026-12-16 `2da6a69` fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

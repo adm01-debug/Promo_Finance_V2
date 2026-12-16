@@ -9021,12 +9021,12 @@
   {
    "arquivo": "supabase/functions/validar-token-contador/index.test.ts",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 188,
    "testa": [
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/validar-token-contador/index.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/webauthn-autenticacao/index.test.ts",
