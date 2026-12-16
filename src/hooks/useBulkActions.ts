@@ -6,7 +6,7 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { notify } from '@/lib/notify';
-import { Trash2, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 // Valid table names that can be used with Supabase
@@ -263,22 +263,12 @@ export function useBulkActions<T extends { id: string }>({
   const defaultActions: BulkAction<T>[] = useMemo(() => {
     if (!tableName) return [];
 
+    // FIN-16 (auditoria de saida de informacao): sem acao de exclusao em massa.
+    // O handler antigo fazia delete().in('id', ids) real — bastava uma tela
+    // passar `tableName` para ligar apagamento em lote de dado de negocio.
+    // Acoes em massa existentes (pagar/receber/cancelar/conciliar/marcar como
+    // concluido) sao mudanca de status e continuam.
     return [
-      {
-        id: 'delete',
-        label: 'Excluir',
-        icon: Trash2,
-        variant: 'destructive' as const,
-        confirm: {
-          title: 'Confirmar exclusão',
-          description: `Deseja excluir ${selectionCount} item(s) selecionado(s)?`,
-        },
-        handler: async (selectedItems: T[]) => {
-          const ids = selectedItems.map(getItemId);
-          const { error } = await supabase.from(tableName).delete().in('id', ids);
-          if (error) throw error;
-        },
-      },
       {
         id: 'mark-done',
         label: tableName === 'alertas' ? 'Marcar como Lido' : 'Marcar como Concluído',
@@ -296,7 +286,7 @@ export function useBulkActions<T extends { id: string }>({
         },
       },
     ];
-  }, [tableName, selectionCount, getItemId]);
+  }, [tableName, getItemId]);
 
   return {
     // Selection state

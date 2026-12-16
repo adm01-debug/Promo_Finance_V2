@@ -1,7 +1,7 @@
 /**
  * Testes — useBulkActions
  * Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e
- * as ações default (delete / mark-done) com mock de supabase.
+ * as ações default (sem delete / mark-done) com mock de supabase.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
@@ -147,26 +147,15 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
-  it('ação default delete chama supabase.from(table).delete().in(id, ids)', async () => {
+  it('nao oferece acao de exclusao em massa nem chama delete (FIN-16)', async () => {
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
     act(() => result.current.select('b'));
 
-    const del = result.current.defaultActions.find((a) => a.id === 'delete');
-    expect(del).toBeDefined();
-    expect(del?.confirm?.title).toBe('Confirmar exclusão');
-
-    const chain = criarChain({ error: null });
-    mockFrom.mockReturnValue(chain);
-
-    await act(async () => {
-      await del!.handler([{ id: 'a' }, { id: 'b' }]);
-    });
-
-    expect(mockFrom).toHaveBeenCalledWith('contas_pagar');
-    expect(chain.delete).toHaveBeenCalledTimes(1);
-    expect(chain.in).toHaveBeenCalledWith('id', ['a', 'b']);
+    expect(result.current.defaultActions.find((a) => a.id === 'delete')).toBeUndefined();
+    expect(result.current.defaultActions.map((a) => a.id)).not.toContain('delete');
+    expect(mockFrom).not.toHaveBeenCalled();
   });
 
   it('ação default mark-done chama update({status:pago}).in(id, ids)', async () => {
