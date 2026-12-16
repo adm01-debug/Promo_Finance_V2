@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d83632a10` · branch `main` · 2026-12-16 08:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb706fcad5` · branch `main` · 2026-12-16 09:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5761,6 +5761,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `supabase/functions/asaas-proxy/index.ts` |
 | 10 | `supabase/functions/asaas-proxy/index.ts` |
 | 20 | `supabase/functions/asaas-proxy/index.ts` |
+| 2 | `supabase/functions/asaas-webhook/index.ts` |
 | 1 | `supabase/functions/bling-proxy/index.ts` |
 | 1 | `supabase/functions/calcular-health-score-operacional/index.ts` |
 | 12 | `supabase/functions/comparar-benchmark-setorial/index.ts` |
@@ -6112,7 +6113,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +1005 linhas — lista completa em `context.json` | |
+| … +1008 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6196,7 +6197,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7488 testes em 772 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7490 testes em 772 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6425,6 +6426,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx` | 11 | ProjecaoReforma — projeções salvas · mostra estado vazio e consulta só a empresa ativa · mostra erro de carregamento · sem empresa não consulta e pede seleção … |
 | `supabase/functions/_shared/carga-tributaria.test.ts` | 11 | carga: soma receita e tributo e devolve o percentual com uma decimal · carga: tributo zero com receita positiva devolve null, nao 0% · carga: receita zero devolve null em vez de dividir por zero · carga: lista vazia devolve null … |
 | `supabase/functions/_shared/nfe/__tests__/ibscbs_test.ts` | 11 | procNFe completo extrai item com CST, cClassTrib e CBS destacada · procNFe completo extrai o grupo IS do item · procNFe completo extrai os totais do grupo · resNFe (resumo) nao produz grupo IBS/CBS nem credito … |
+| `supabase/functions/asaas-webhook/index.test.ts` | 11 | Asaas Webhook: v1 inválido retorna 422 com header de versão · Asaas Webhook: v2 JSON malformado retorna 422 · Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber · Asaas Webhook: E-169 chave extra do payload real não vira 422 … |
 | `src/__tests__/validators.test.ts` | 10 | Validators · validateCPF · should return true for valid CPF · should return false for invalid CPF … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.dados.test.tsx` | 10 | PrevisaoInadimplencia — escala do score e atraso no historico · score 250 (escala 0-1000) pontua risco, e nao passa por cliente bom · score nulo e exibido como nao calculado, sem inventar 100 · titulo sem cadastro de cliente NAO derruba a previsao dos demais … |
 | `src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx` | 10 | ReguaEtapasEditor · lista as etapas com deslocamento, template e canal · mostra a linha do tempo e o histórico · ativa/desativa a etapa pelo switch … |
@@ -6487,7 +6489,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
 | `src/test/scenarios/__tests__/invariants.spec.ts` | 9 | invariants · estado vazio passa em todos · detecta duplicidade de transacao_externa_id · detecta violação de conservação de saldo … |
 | `supabase/functions/_shared/nfe/__tests__/itens_test.ts` | 9 | extrairItens — le os campos obrigatorios de prod · extrairItens — percentual do XML vira fracao (11.30 -> 0.113) · extrairItens — valores absolutos e grupo IS do item · extrairItens — totais sao a soma dos itens, nao o IBSCBSTot … |
-| `supabase/functions/asaas-webhook/index.test.ts` | 9 | Asaas Webhook: v1 inválido retorna 422 com header de versão · Asaas Webhook: v2 JSON malformado retorna 422 · Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber · Asaas Webhook: E-169 chave extra do payload real não vira 422 … |
 | `supabase/functions/bling-proxy/index.test.ts` | 9 | 063: callback não apaga tokens de outras empresas · 063: callback grava com empresa_id via upsert por empresa_id · 063: callback valida a resposta do Bling antes de escrever · 063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens … |
 | `supabase/functions/scim-server/index.test.ts` | 9 | scim-server: discovery é público · scim-server: sem token, token inválido e token expirado são 401 · scim-server: ${nome} → 400 invalidValue · scim-server: corpo que não é JSON é 400 invalidSyntax … |
 | `supabase/functions/sefaz-manifestar/__tests__/payload_test.ts` | 9 | payload: envelope contém chave, CNPJ autor e tpEvento corretos · payload: 210240 injeta xJust e propaga justificativa ao RPC · payload: 210210 NÃO injeta xJust mesmo se fornecida · payload: ambiente produção → endpoint www1 e tpAmb=1 … |

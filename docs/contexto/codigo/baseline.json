@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d83632a10b596519fe2aea801dca7f52b061738",
+  "commit": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
   "branch": "main",
-  "data_commit": "2026-12-16T05:38:11-03:00",
+  "data_commit": "2026-12-16T06:24:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb706fc",
+    "data": "2026-12-16",
+    "assunto": "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)"
+   },
    {
     "sha": "1d83632",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "0ea76b4",
     "data": "2026-12-15",
     "assunto": "chore: resgata tipos do banco e docs/ci gerados em 15/12 que ficaram orfaos (#1088)"
-   },
-   {
-    "sha": "a360298",
-    "data": "2026-12-14",
-    "assunto": "fix(zapp): recado a colaborador fala o contrato da porta unica do Zapp (#1087)"
    }
   ],
-  "arquivos_mudados_7d": 701,
+  "arquivos_mudados_7d": 687,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 216
+    "mudancas": 217
    },
    {
     "pasta": "src/components/contabilidade",
@@ -214,6 +214,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 12
    },
@@ -222,19 +226,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 10
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
    },
    {
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
     "mudancas": 8
    },
    {
@@ -282,10 +286,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 341
+    "commits": 342
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 38
+    "commits": 37
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5198,
   "arquivos_codigo": 3369,
-  "linhas_codigo": 579312,
+  "linhas_codigo": 579426,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 404,
-   "linhas": 77069
+   "linhas": 77183
   },
   "supabase/tests": {
    "arquivos": 2,

@@ -9095,7 +9095,8 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
-    "asaas-proxy"
+    "asaas-proxy",
+    "asaas-webhook"
    ],
    "triggers": [
     "set_updated_at_9d8cee55d8b7c2070327",
@@ -21580,6 +21581,7 @@
    },
    "usada_no_front": 15,
    "usada_em_edges": [
+    "asaas-webhook",
     "calcular-health-score-operacional",
     "comparar-benchmark-setorial",
     "copilot-tributario",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1d83632a10b596519fe2aea801dca7f52b061738",
+  "sha": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-16 08:38 UTC",
+  "generated_at": "2026-12-16 09:25 UTC",
   "files_total": 5232,
   "code_files": 4712,
-  "code_lines": 671397
+  "code_lines": 671511
  },
  "version": "1.3.2",
- "facts_hash": "74f69ba37327a936",
+ "facts_hash": "5e5c98a9162caa99",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72990,10 +72990,12 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "asaas_audit_trail",
+     "asaas_customers",
      "asaas_payments",
      "asaas_transfers",
      "contas_receber",
      "edge_function_logs",
+     "empresas",
      "integration_secrets",
      "pagamento_solicitado_parcelas",
      "user_empresas",
@@ -73006,10 +73008,12 @@
     "errors": [
      "baixa contas_receber: ${baixaErr.message}",
      "insert asaas_payments órfão: ${insErr.message}",
+     "pagamento ${payment.id} sem título: cliente ${payment.customer ?? ",
+     "select asaas_customers: ${error.message}",
      "select asaas_payments: ${selErr.message}",
      "select asaas_transfers: ${selErr.message}",
-     "update asaas_payments: ${updErr.message}",
-     "update asaas_transfers: ${updErr.message}"
+     "select empresas: ${error.message}",
+     "update asaas_payments: ${updErr.message}"
     ],
     "side_effects": [
      "asaas"
@@ -83095,7 +83099,7 @@
   {
    "module": "supabase/functions",
    "files": 404,
-   "lines": 77473,
+   "lines": 77587,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83842,7 +83846,8 @@
     "select": [
      "src/hooks/useAsaas.ts",
      "src/hooks/useBoletos.ts",
-     "supabase/functions/asaas-proxy/index.ts"
+     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/asaas-webhook/index.ts"
     ],
     "insert": [
      "supabase/functions/asaas-proxy/index.ts"
@@ -84618,6 +84623,7 @@
      "src/pages/admin/ScimAudit.tsx",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
      "src/pages/bloqueios-duplicidade/useBloqueiosData.ts",
+     "supabase/functions/asaas-webhook/index.ts",
      "supabase/functions/calcular-health-score-operacional/index.ts",
      "supabase/functions/comparar-benchmark-setorial/index.ts",
      "supabase/functions/copilot-tributario/index.ts",
@@ -98386,11 +98392,23 @@
    },
    {
     "file": "supabase/functions/asaas-webhook/index.ts",
+    "msg": "pagamento ${payment.id} sem título: cliente ${payment.customer ?? "
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "msg": "select asaas_customers: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
     "msg": "select asaas_payments: ${selErr.message}"
    },
    {
     "file": "supabase/functions/asaas-webhook/index.ts",
     "msg": "select asaas_transfers: ${selErr.message}"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "msg": "select empresas: ${error.message}"
    },
    {
     "file": "supabase/functions/asaas-webhook/index.ts",
@@ -172559,6 +172577,14 @@
     "name": "Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão"
    },
    {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: COB-06 cliente desconhecido usa a única empresa ativa"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: COB-06 sem empresa identificável não grava nem dá sucesso"
+   },
+   {
     "file": "supabase/functions/bitrix24-sync/index.test.ts",
     "name": "066: não lê mais BITRIX24_ACCESS_TOKEN do env"
    },
@@ -195162,6 +195188,10 @@
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
     "limit": "20"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "limit": "2"
    },
    {
     "file": "supabase/functions/bling-proxy/index.ts",
@@ -296891,7 +296921,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 487,
+   "lines": 491,
    "exports": [
     "type Kind",
     "type Auth",
@@ -297999,7 +298029,7 @@
   },
   "supabase/functions/asaas-webhook/index.test.ts": {
    "path": "supabase/functions/asaas-webhook/index.test.ts",
-   "lines": 273,
+   "lines": 328,
    "is_test": true,
    "rule_comments": [
     "E-171: rate limit roda antes do parse; nada além dele toca o banco."
@@ -298013,7 +298043,9 @@
     "Asaas Webhook: comprovante indisponível reagenda o webhook e o reenvio conclui",
     "Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento",
     "Asaas Webhook: COB-06 pagamento sem título local é registrado como órfão, não descartado",
-    "Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão"
+    "Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão",
+    "Asaas Webhook: COB-06 cliente desconhecido usa a única empresa ativa",
+    "Asaas Webhook: COB-06 sem empresa identificável não grava nem dá sucesso"
    ],
    "side_effects": [
     "asaas",
@@ -298022,12 +298054,20 @@
   },
   "supabase/functions/asaas-webhook/index.ts": {
    "path": "supabase/functions/asaas-webhook/index.ts",
-   "lines": 364,
+   "lines": 419,
    "exports": [
     "function createHandler",
     "const handler"
    ],
    "tables": [
+    {
+     "table": "asaas_customers",
+     "op": "select"
+    },
+    {
+     "table": "empresas",
+     "op": "select"
+    },
     {
      "table": "asaas_payments",
      "op": "select"
@@ -298046,7 +298086,7 @@
     },
     {
      "table": "asaas_payments",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "asaas_audit_trail",
@@ -298066,6 +298106,15 @@
     }
    ],
    "table_cols": {
+    "asaas_customers": [
+     "asaas_id",
+     "empresa_id",
+     "id"
+    ],
+    "empresas": [
+     "ativo",
+     "id"
+    ],
     "asaas_payments": [
      "asaas_id",
      "conta_receber_id",
@@ -298086,8 +298135,11 @@
    "errors": [
     "baixa contas_receber: ${baixaErr.message}",
     "insert asaas_payments órfão: ${insErr.message}",
+    "pagamento ${payment.id} sem título: cliente ${payment.customer ?? ",
+    "select asaas_customers: ${error.message}",
     "select asaas_payments: ${selErr.message}",
     "select asaas_transfers: ${selErr.message}",
+    "select empresas: ${error.message}",
     "update asaas_payments: ${updErr.message}",
     "update asaas_transfers: ${updErr.message}"
    ],
@@ -298113,6 +298165,9 @@
    ],
    "side_effects": [
     "asaas"
+   ],
+   "pagination": [
+    "2"
    ]
   },
   "supabase/functions/asaas-webhook/schema.ts": {
@@ -316261,10 +316316,21 @@
   }
  },
  "git": {
-  "sha": "1d83632a10b596519fe2aea801dca7f52b061738",
+  "sha": "bb706fcad597ac34f19098a0721ab62ae160c0c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bb706fc",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)",
+    "files": [
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/asaas-webhook/index.test.ts",
+     "supabase/functions/asaas-webhook/index.ts"
+    ]
+   },
    {
     "sha": "1d83632",
     "date": "2026-12-16",
@@ -316638,15 +316704,6 @@
     "files": [
      "supabase/migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql"
     ]
-   },
-   {
-    "sha": "74fcd7e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(rls): fecha os 3 gaps do gate #25 que a main ainda reprova (resgata #1019) (#1036)",
-    "files": [
-     "supabase/migrations/20261219140000_gate25_fecha_3_gaps_producao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -316657,6 +316714,14 @@
    [
     "scripts/generate-env-manifest.mjs",
     3
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.ts",
+    2
    ],
    [
     "src/components/dashboard/MetasFinanceirasPanel.tsx",
@@ -316707,6 +316772,10 @@
     2
    ],
    [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
     1
    ],
@@ -316716,18 +316785,6 @@
    ],
    [
     "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v1.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v2.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v1.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v2.json",
     1
    ]
   ]
