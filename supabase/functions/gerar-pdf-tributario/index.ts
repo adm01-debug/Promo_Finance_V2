@@ -392,10 +392,10 @@ Deno.serve(
         throw new Error(`Upload falhou: ${uploadError.message}`);
       }
 
-      // Signed URL (1 hora)
+      // Signed URL (10 min — FIN-11)
       const { data: signed } = await supabaseAdmin.storage
         .from('relatorios-tributarios')
-        .createSignedUrl(path, 3600);
+        .createSignedUrl(path, 10 * 60);
 
       // Base64 também (para download direto)
       const base64 = btoa(String.fromCharCode(...pdfBytes));

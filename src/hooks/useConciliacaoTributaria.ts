@@ -5,6 +5,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
+import { conciliarTributosDaNota } from '@/lib/reforma-tributaria/conciliacao-nota';
 
 export interface DiferencaConciliacao {
   id: string;
@@ -120,29 +121,27 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       nfsDoPerido.forEach((nf) => {
         const baseCalculo = nf.valor_total || 0;
         const cbsCalculado = baseCalculo * (aliquotas.cbs / 100);
-        const ibsCalculado = baseCalculo * (aliquotas.ibs / 100);
 
         totalCBSEsperado += cbsCalculado;
 
-        // Verificar se valores da NF batem com cálculo esperado
-        const valorICMS = nf.valor_icms || 0;
-        if (Math.abs(valorICMS - (cbsCalculado + ibsCalculado)) > 1) {
+        // Compara o IBS/CBS que a nota destacou (v_cbs + v_ibs) com o esperado
+        // para o ano — comparar valor_icms com CBS+IBS acusava divergencia em
+        // toda nota e escondia os erros reais.
+        const divergencia = conciliarTributosDaNota(nf, aliquotas);
+        if (divergencia) {
           novasDivergencias.push({
             id: `nfe-tributos-${nf.id}`,
             tipo: 'nfe',
             documento: nf.numero ?? '',
             competencia: competenciaStr,
             descricao: `Tributos divergentes na NF-e ${nf.numero}`,
-            valorEsperado: cbsCalculado + ibsCalculado,
-            valorEncontrado: valorICMS,
-            diferenca: valorICMS - (cbsCalculado + ibsCalculado),
+            valorEsperado: divergencia.esperado,
+            valorEncontrado: divergencia.encontrado,
+            diferenca: divergencia.diferenca,
             percentualDiferenca:
-              cbsCalculado + ibsCalculado > 0
-                ? ((valorICMS - (cbsCalculado + ibsCalculado)) / (cbsCalculado + ibsCalculado)) *
-                  100
-                : 0,
+              divergencia.esperado > 0 ? (divergencia.diferenca / divergencia.esperado) * 100 : 0,
             status: 'divergente',
-            gravidade: Math.abs(valorICMS - (cbsCalculado + ibsCalculado)) > 100 ? 'alta' : 'media',
+            gravidade: divergencia.gravidade,
             dataIdentificacao: new Date(),
           });
         }

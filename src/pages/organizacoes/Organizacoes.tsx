@@ -39,7 +39,7 @@ import {
   useConvitesOrganizacao,
   useCriarConvite,
   useCriarOrganizacao,
-  useExcluirOrganizacao,
+  useDesativarOrganizacao,
   useMembrosOrganizacao,
   useOrganizacoes,
   useRevogarConvite,
@@ -70,7 +70,7 @@ export default function Organizacoes() {
   const revogarConvite = useRevogarConvite(orgSelecionada);
   const atualizarMembro = useAtualizarMembro(orgSelecionada);
   const atualizarOrganizacao = useAtualizarOrganizacao();
-  const excluirOrganizacao = useExcluirOrganizacao();
+  const desativarOrganizacao = useDesativarOrganizacao();
 
   const [editando, setEditando] = useState(false);
   const [edicaoOrg, setEdicaoOrg] = useState({ nome: '', cnpj: '' });
@@ -238,31 +238,32 @@ export default function Organizacoes() {
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
                         <Button type="button" variant="destructive" size="sm">
-                          <Trash2 className="h-3.5 w-3.5 mr-1" /> Excluir
+                          <Trash2 className="h-3.5 w-3.5 mr-1" /> Desativar
                         </Button>
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Excluir "{organizacaoAtual.nome}"?</AlertDialogTitle>
+                          <AlertDialogTitle>Desativar "{organizacaoAtual.nome}"?</AlertDialogTitle>
                           <AlertDialogDescription>
-                            Remove a organização, seus membros e convites pendentes. Essa ação não
-                            pode ser desfeita.
+                            A organização deixa de aparecer para os membros, mas nada é apagado:
+                            membros, convites e histórico continuam guardados e a desativação pode
+                            ser revertida.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancelar</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() =>
-                              excluirOrganizacao.mutate(organizacaoAtual.id, {
+                              desativarOrganizacao.mutate(organizacaoAtual.id, {
                                 onSuccess: () => {
-                                  toast.success('Organização excluída.');
+                                  toast.success('Organização desativada.');
                                   setOrgSelecionada(null);
                                 },
                                 onError: (erro) => toast.error(mensagemErro(erro)),
                               })
                             }
                           >
-                            Excluir
+                            Desativar
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

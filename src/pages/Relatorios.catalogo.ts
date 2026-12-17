@@ -13,12 +13,10 @@ import {
 } from 'lucide-react';
 import type { ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
 
-// Catalogo dos modelos oferecidos na aba "Modelos". A rota de cada um e a tela
-// que realmente produz o relatorio; sem rota, o card avisa em vez de prometer.
 export const relatoriosDisponiveis: ModeloRelatorio[] = [
   {
     id: '1',
-    rota: '/demonstrativos',
+    rota: '/contabilidade',
     nome: 'DRE - Demonstrativo de Resultados',
     categoria: 'Contábil',
     icon: FileText,
@@ -81,16 +79,10 @@ export const relatoriosDisponiveis: ModeloRelatorio[] = [
   },
   {
     id: '10',
-    rota: '/tributario/auditoria',
+    rota: '/admin/auditoria-ia',
     nome: 'Auditoria de Compliance IA',
     categoria: 'Fiscal',
     icon: ShieldCheck,
   },
-  {
-    id: '11',
-    rota: '/inteligencia',
-    nome: 'Mapa de Riscos Quantum-Sentinel',
-    categoria: 'Inteligência',
-    icon: Brain,
-  },
+  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
 ];
