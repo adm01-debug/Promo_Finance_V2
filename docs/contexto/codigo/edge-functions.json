@@ -2481,13 +2481,15 @@
    "nome": "gerar-heatmap-tributario",
    "entrada": "supabase/functions/gerar-heatmap-tributario/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 311,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
+    "apuracoes_irpj_csll",
+    "apuracoes_tributarias",
     "faturamento_mensal",
     "user_empresas"
    ],

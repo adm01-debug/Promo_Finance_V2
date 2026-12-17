@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fis09): heatmap tributario anual com dado real (#1195)",
    "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)",
    "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)",
    "fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)",
-   "test(seg25): isola o mock de fetch do teste de anomalias (#1244)",
-   "infra(ci): auditoria semanal de branches sem apagar nada (#1217)"
+   "test(seg25): isola o mock de fetch do teste de anomalias (#1244)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
+  "commit": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
   "branch": "main",
-  "data_commit": "2026-12-17T05:26:03Z",
+  "data_commit": "2026-12-17T07:05:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a4d0cc",
+    "data": "2026-12-17",
+    "assunto": "fix(fis09): heatmap tributario anual com dado real (#1195)"
+   },
    {
     "sha": "892a669",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "bb706fc",
     "data": "2026-12-16",
     "assunto": "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)"
-   },
-   {
-    "sha": "1d83632",
-    "data": "2026-12-16",
-    "assunto": "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)"
    }
   ],
-  "arquivos_mudados_7d": 551,
+  "arquivos_mudados_7d": 557,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 143
+    "mudancas": 145
    },
    {
     "pasta": "src/components/ui",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 364
+    "commits": 365
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 15
+    "commits": 14
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5231,
   "arquivos_codigo": 3390,
-  "linhas_codigo": 581184,
+  "linhas_codigo": 581305,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1279,
-   "linhas": 208364
+   "linhas": 208374
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 478,
-   "linhas": 68805
+   "linhas": 68806
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 408,
-   "linhas": 77445
+   "linhas": 77555
   },
   "supabase/tests": {
    "arquivos": 2,

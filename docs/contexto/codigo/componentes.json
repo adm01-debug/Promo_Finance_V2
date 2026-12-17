@@ -12122,7 +12122,7 @@
     "HeatmapTributarioAnual"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 191,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useHeatmapTributario"

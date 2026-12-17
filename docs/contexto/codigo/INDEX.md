@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `892a669ab8f4be63d4db6b4e07badebc8db35ce6` (2026-12-17T05:26:03Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a4d0ccdd277270beb8609a14925d436e0514e7a` (2026-12-17T07:05:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5231 |
 | arquivos_codigo | 3390 |
-| linhas_codigo | 581184 |
+| linhas_codigo | 581305 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -353,7 +353,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `gerar-alertas-dispatcher` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `gerar-alertas-tributarios` (verify_jwt=false) — tabelas: alertas_tributarios, apuracoes_tributarias, benchmarks_setoriais, edge_function_logs, empresas, faturamento_mensal, folha_pagamento, movimentacoes, notas_fiscais; chamada por 0 arquivo(s) do front, por SQL/cron
 - `gerar-dre-tributaria` (verify_jwt=false) — tabelas: empresas, faturamento_mensal, user_empresas, vw_dre_mensal; chamada por 1 arquivo(s) do front
-- `gerar-heatmap-tributario` (verify_jwt=false) — tabelas: faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
+- `gerar-heatmap-tributario` (verify_jwt=false) — tabelas: apuracoes_irpj_csll, apuracoes_tributarias, faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
 - `gerar-pacote-evidencias` — tabelas: evidencias_pacotes, user_empresas, user_roles; chamada por 2 arquivo(s) do front
 - `gerar-pdf-tributario` (verify_jwt=false) — tabelas: apuracoes_tributarias, empresas, user_empresas; chamada por 1 arquivo(s) do front
 - `gerar-relatorio-anual` (verify_jwt=false) — tabelas: alertas_tributarios, empresas, user_empresas, vw_tributario_dashboard; chamada por 1 arquivo(s) do front
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `4a4d0cc` fix(fis09): heatmap tributario anual com dado real (#1195)
 - 2026-12-17 `892a669` infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)
 - 2026-12-17 `a65c205` chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)
 - 2026-12-17 `89c64c4` fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `7ca650a` fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)
 - 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
 - 2026-12-16 `d036981` feat(fin23): organizacao desativa em vez de apagar (#1237)
-- 2026-12-16 `dbcc4bf` fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2764,7 +2764,7 @@
   {
    "arquivo": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
    "tipo": "unit",
-   "linhas": 226,
+   "linhas": 228,
    "testa": [
     "src/components/tributario/dashboard/BenchmarkSetorialCard.tsx",
     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx"
@@ -8613,11 +8613,11 @@
   {
    "arquivo": "supabase/functions/gerar-heatmap-tributario/index.test.ts",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 60,
    "testa": [
     "supabase/functions/gerar-heatmap-tributario/index.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/gerar-pdf-tributario/index_test.ts",

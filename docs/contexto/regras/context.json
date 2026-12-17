@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
+  "sha": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-17 05:58 UTC",
+  "generated_at": "2026-12-17 07:34 UTC",
   "files_total": 5265,
   "code_files": 4742,
-  "code_lines": 674201
+  "code_lines": 674322
  },
  "version": "1.3.2",
- "facts_hash": "252fecb366532a6e",
+ "facts_hash": "8eaf4865e896e882",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74586,6 +74586,8 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "apuracoes_irpj_csll",
+     "apuracoes_tributarias",
      "edge_function_logs",
      "faturamento_mensal",
      "integration_secrets",
@@ -74598,7 +74600,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge: gerar-heatmap-tributario — versão determinística (stub) Substitui a versão com Lovable AI Gateway. Gera heatmap 12m × 8 tributos com intensidade normalizada e variação MoM.",
+    "doc": "Edge: gerar-heatmap-tributario — mapa de calor da carga tributária real. Fonte: `apuracoes_tributarias` (tributo gerado por competência). Nenhuma alíquota é aplicada aqui: os valores vêm do que foi apurado, mês a mês.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -82017,7 +82019,7 @@
   {
    "module": "src/components",
    "files": 1279,
-   "lines": 209643,
+   "lines": 209653,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82311,7 +82313,7 @@
   {
    "module": "src/hooks",
    "files": 478,
-   "lines": 69283,
+   "lines": 69284,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -83293,7 +83295,7 @@
   {
    "module": "supabase/functions",
    "files": 408,
-   "lines": 77853,
+   "lines": 77963,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -83307,6 +83309,7 @@
     "anomalia_detection_runs",
     "anomalias_detectadas",
     "api_keys",
+    "apuracoes_irpj_csll",
     "apuracoes_tributarias",
     "asaas_audit_trail",
     "asaas_config",
@@ -83980,7 +83983,8 @@
    },
    "apuracoes_irpj_csll": {
     "select": [
-     "src/hooks/useIRPJCSLL.ts"
+     "src/hooks/useIRPJCSLL.ts",
+     "supabase/functions/gerar-heatmap-tributario/index.ts"
     ],
     "insert": [
      "src/hooks/useIRPJCSLL.ts"
@@ -84000,6 +84004,7 @@
      "supabase/functions/exportar-sped-contribuicoes/index.ts",
      "supabase/functions/gerar-acoes-recomendadas/index.ts",
      "supabase/functions/gerar-alertas-tributarios/index.ts",
+     "supabase/functions/gerar-heatmap-tributario/index.ts",
      "supabase/functions/gerar-pdf-tributario/index.ts",
      "supabase/functions/verificar-conformidade-fiscal/index.ts"
     ],
@@ -86915,7 +86920,12 @@
     "solicitacao_id"
    ],
    "apuracoes_irpj_csll": [
-    "id"
+    "ano",
+    "empresa_id",
+    "id",
+    "mes",
+    "periodo_fim",
+    "total_tributos"
    ],
    "apuracoes_tributarias": [
     "ano",
@@ -143297,7 +143307,7 @@
    },
    {
     "file": "src/hooks/useHeatmapTributario.ts",
-    "line": "* do ano e variacao de -100% no mes seguinte."
+    "line": "* zero fazia a ausencia virar vale do ano e variacao de -100% no mes seguinte."
    },
    {
     "file": "src/hooks/useIRPJCSLL.ts",
@@ -144581,7 +144591,7 @@
    },
    {
     "file": "supabase/functions/gerar-heatmap-tributario/index.ts",
-    "line": "// zero fazia a ausencia virar vale do ano e variacao de -100% em relacao ao"
+    "line": "// zero fazia a ausência virar vale do ano e variação de -100% no mês"
    },
    {
     "file": "supabase/functions/gerar-relatorio-anual/index.ts",
@@ -173588,6 +173598,10 @@
    {
     "file": "supabase/functions/gerar-heatmap-tributario/index.test.ts",
     "name": "total_por_mes tem 12 posicoes zeradas"
+   },
+   {
+    "file": "supabase/functions/gerar-heatmap-tributario/index.test.ts",
+    "name": "ano com faturamento e sem apuracao: motivo proprio, mesmo contrato"
    },
    {
     "file": "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
@@ -248536,7 +248550,7 @@
   },
   "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx": {
    "path": "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
-   "lines": 184,
+   "lines": 192,
    "exports": [
     "function HeatmapTributarioAnual"
    ],
@@ -248616,11 +248630,12 @@
   },
   "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx": {
    "path": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
-   "lines": 227,
+   "lines": 229,
    "is_test": true,
    "rule_comments": [
     "o badge de pico nao pode aparecer sem mes de pico",
     "`insights`, nao pode mais quebrar o cabecalho.",
+    "`apuracoes_tributarias` (item FIS-09); a regra continua a mesma.",
     "fevereiro nao foi lancado: nao pode receber valor monetario nenhum"
    ],
    "doc": "Regressao: as 3 funcoes fiscais inventavam numero quando faltava faturamento, e tirar a invencao sem acertar o contrato trocava a mentira por tela quebrada. Revisao da PR #403 (Devin e Codex): a primeira versao devolvia `{ celulas: [], motivo }` no heatmap, e o cabecalho do painel le `data.insights. …",
@@ -258396,7 +258411,7 @@
   },
   "src/hooks/useHeatmapTributario.ts": {
    "path": "src/hooks/useHeatmapTributario.ts",
-   "lines": 47,
+   "lines": 48,
    "exports": [
     "interface CelulaHeatmap",
     "interface HeatmapResponse",
@@ -258412,7 +258427,7 @@
     "staleTime: 10 * 60 * 1000,"
    ],
    "percents": [
-    "* do ano e variacao de -100% no mes seguinte."
+    "* zero fazia a ausencia virar vale do ano e variacao de -100% no mes seguinte."
    ],
    "side_effects": [
     "invoke("
@@ -304011,19 +304026,21 @@
   },
   "supabase/functions/gerar-heatmap-tributario/index.test.ts": {
    "path": "supabase/functions/gerar-heatmap-tributario/index.test.ts",
-   "lines": 45,
+   "lines": 61,
    "is_test": true,
    "doc": "Contrato da resposta de ano sem faturamento. Revisao da PR #403 (Devin): o teste anterior vivia no vitest e assertava uma CONSTANTE LOCAL copiada da funcao -- passaria mesmo se a resposta real voltasse a omitir `insights`. Aqui a assercao roda sobre a funcao da propria Edge Function, descoberta pelo …",
    "tests": [
     "ano sem lancamento: contrato completo, sem numero inventado",
-    "total_por_mes tem 12 posicoes zeradas"
+    "total_por_mes tem 12 posicoes zeradas",
+    "ano com faturamento e sem apuracao: motivo proprio, mesmo contrato"
    ]
   },
   "supabase/functions/gerar-heatmap-tributario/index.ts": {
    "path": "supabase/functions/gerar-heatmap-tributario/index.ts",
-   "lines": 218,
+   "lines": 312,
    "exports": [
-    "function respostaSemFaturamento"
+    "function respostaSemFaturamento",
+    "function respostaSemApuracao"
    ],
    "tables": [
     {
@@ -304032,6 +304049,14 @@
     },
     {
      "table": "faturamento_mensal",
+     "op": "select"
+    },
+    {
+     "table": "apuracoes_tributarias",
+     "op": "select"
+    },
+    {
+     "table": "apuracoes_irpj_csll",
      "op": "select"
     }
    ],
@@ -304045,8 +304070,18 @@
     "faturamento_mensal": [
      "ano",
      "empresa_id",
+     "mes"
+    ],
+    "apuracoes_tributarias": [
+     "ano",
+     "empresa_id"
+    ],
+    "apuracoes_irpj_csll": [
+     "ano",
+     "empresa_id",
      "mes",
-     "receita_bruta"
+     "periodo_fim",
+     "total_tributos"
     ]
    },
    "rpc": [
@@ -304068,9 +304103,9 @@
    "rule_comments": [
     "Calcula intensidade (0-1 normalizado pelo máximo do mês+tributo) e variação MoM"
    ],
-   "doc": "Edge: gerar-heatmap-tributario — versão determinística (stub) Substitui a versão com Lovable AI Gateway. Gera heatmap 12m × 8 tributos com intensidade normalizada e variação MoM.",
+   "doc": "Edge: gerar-heatmap-tributario — mapa de calor da carga tributária real. Fonte: `apuracoes_tributarias` (tributo gerado por competência). Nenhuma alíquota é aplicada aqui: os valores vêm do que foi apurado, mês a mês.",
    "percents": [
-    "// zero fazia a ausencia virar vale do ano e variacao de -100% em relacao ao"
+    "// zero fazia a ausência virar vale do ano e variação de -100% no mês"
    ],
    "uses_service_role": true
   },
@@ -317285,10 +317320,25 @@
   }
  },
  "git": {
-  "sha": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
+  "sha": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4a4d0cc",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(fis09): heatmap tributario anual com dado real (#1195)",
+    "files": [
+     "docs/api/ERROS.md",
+     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
+     "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
+     "src/hooks/useHeatmapTributario.ts",
+     "supabase/functions/_shared/contract-coverage_test.ts",
+     "supabase/functions/gerar-heatmap-tributario/index.test.ts",
+     "supabase/functions/gerar-heatmap-tributario/index.ts"
+    ]
+   },
    {
     "sha": "892a669",
     "date": "2026-12-17",
@@ -317624,19 +317674,13 @@
     "files": [
      "src/test/setup.ts"
     ]
-   },
-   {
-    "sha": "5bd0268",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)",
-    "files": [
-     "scripts/ci/fila-merge.mjs",
-     "scripts/ci/fila-merge.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/_shared/contract-coverage_test.ts",
+    2
+   ],
    [
     "scripts/automation.config.json",
     2
@@ -317670,6 +317714,30 @@
     2
    ],
    [
+    "docs/api/ERROS.md",
+    1
+   ],
+   [
+    "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
+    1
+   ],
+   [
+    "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useHeatmapTributario.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-heatmap-tributario/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-heatmap-tributario/index.ts",
+    1
+   ],
+   [
     "docs/AUTOMACAO_LOCAL.md",
     1
    ],
@@ -317687,34 +317755,6 @@
    ],
    [
     "src/lib/arquitetura/orfaos-src.ts",
-    1
-   ],
-   [
-    "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useConciliacaoTributaria.operacoes.test.tsx",
-    1
-   ],
-   [
-    ".github/workflows/branch-hygiene-audit.yml",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "scripts/ci/branch-podaveis.mjs",
-    1
-   ],
-   [
-    "scripts/ci/branch-podaveis.unit.mjs",
-    1
-   ],
-   [
-    "src/pages/CentroPrivacidadeLGPD.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `892a669ab8` · branch `main` · 2026-12-17 05:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a4d0ccdd2` · branch `main` · 2026-12-17 07:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4914,7 +4914,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irCs = lucroAntesIR > 0 ? lucroAntesIR * 0.15 : 0;` | `src/hooks/useDemonstrativosContabeis.ts` |
 | `const obrTrib = cpPend * 0.1;` | `src/hooks/useDemonstrativosContabeis.ts` |
 | `// Sem isto, uma carteira 100% vencida reportava inadimplencia 0% e` | `src/hooks/useExpertContext.ts` |
-| `* do ano e variacao de -100% no mes seguinte.` | `src/hooks/useHeatmapTributario.ts` |
+| `* zero fazia a ausencia virar vale do ano e variacao de -100% no mes seguinte.` | `src/hooks/useHeatmapTributario.ts` |
 | `// IRPJ Adicional (10% sobre excedente)` | `src/hooks/useIRPJCSLL.ts` |
 | `const limiteCompensacao = Math.max(0, lucroRealAntesComp * 0.3);` | `src/hooks/useIRPJCSLL.ts` |
 | `// Aproximação da SELIC mensal (0.9% ao mês)` | `src/hooks/usePerDcomp.ts` |
@@ -6205,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7529 testes em 778 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7530 testes em 778 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

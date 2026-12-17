@@ -4923,7 +4923,7 @@
    "hooks_exportados": [
     "useHeatmapTributario"
    ],
-   "linhas": 46,
+   "linhas": 47,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

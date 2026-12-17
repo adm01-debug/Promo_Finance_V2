@@ -8078,7 +8078,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "gerar-heatmap-tributario"
+   ],
    "triggers": [
     "update_apuracoes_irpj_updated_at"
    ],
@@ -8463,6 +8465,7 @@
     "exportar-sped-contribuicoes",
     "gerar-acoes-recomendadas",
     "gerar-alertas-tributarios",
+    "gerar-heatmap-tributario",
     "gerar-pdf-tributario",
     "verificar-conformidade-fiscal"
    ],
