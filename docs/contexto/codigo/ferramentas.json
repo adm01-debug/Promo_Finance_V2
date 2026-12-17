@@ -6,11 +6,11 @@
    "TypeScript (3239)",
    "SQL (1351)",
    "Markdown (256)",
+   "JavaScript (104)",
    "JSON (103)",
-   "JavaScript (102)",
    "Python (46)",
    "Shell (30)",
-   "YAML (26)"
+   "YAML (27)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -58,6 +58,7 @@
    "build-storybook": "storybook build",
    "build:dev": "vite build --mode development",
    "build:types": "tsc && vite build",
+   "check:branch-podaveis": "node --test scripts/ci/branch-podaveis.unit.mjs",
    "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
@@ -239,6 +240,35 @@
    ],
    "scripts_usados": [
     "scripts/automation.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/branch-hygiene-audit.yml",
+   "nome": "Branch Hygiene Audit",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "56 7 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "audit"
+   ],
+   "permissoes": [
+    "contents: read",
+    "pull-requests: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/branch-podaveis.mjs",
+    "scripts/ci/branch-podaveis.unit.mjs"
    ],
    "npm_scripts": [],
    "secrets": [],

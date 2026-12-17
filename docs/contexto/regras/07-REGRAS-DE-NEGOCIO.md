@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a043dc3c77` · branch `main` · 2026-12-16 23:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43a76cb803` · branch `main` · 2026-12-17 00:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5839,6 +5839,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ${metodo} ${caminho} -> falha de rede (${erro.name}: ${erro.message}) | `scripts/ci/actions-kpi.mjs` |
 | fetch failed | `scripts/ci/actions-kpi.unit.mjs` |
 | rede não pode ser tocada | `scripts/ci/audit-env.unit.mjs` |
+| PR sem headRefName | `scripts/ci/branch-podaveis.mjs` |
+| a lista de PRs abertas não é um array | `scripts/ci/branch-podaveis.mjs` |
+| a lista de PRs abertas veio cheia (${dados.length} >= limite ${limite}); pode haver PR que não veio | `scripts/ci/branch-podaveis.mjs` |
+| argumento inválido: ${chave} | `scripts/ci/branch-podaveis.mjs` |
+| falta --${obrigatorio} | `scripts/ci/branch-podaveis.mjs` |
 | fonte ausente: ${p} | `scripts/ci/check-chave-invalidada.unit.mjs` |
 | github-settings-baseline.json sem branch_protection_main.required_status_checks (lista de nomes) | `scripts/ci/fila-merge.mjs` |
 | rede caiu | `scripts/ci/fila-merge.unit.mjs` |
@@ -6116,12 +6121,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-|  className= | `src/components/configuracoes/RegraDuplicidadeDialog.tsx` |
-|  className= | `src/components/configuracoes/RegraRiscoDialog.tsx` |
-| ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
-| Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
-| Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +1010 linhas — lista completa em `context.json` | |
+| … +1015 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

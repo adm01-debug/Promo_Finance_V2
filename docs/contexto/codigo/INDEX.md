@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a043dc3c77282fd20ee1ba6471ee39b25aef59f9` (2026-12-16T21:29:09Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43a76cb803b7c20903d9867bf869b573a961e93b` (2026-12-16T23:44:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3239), SQL (1351), Markdown (256), JSON (103), JavaScript (102), Python (46), Shell (30), YAML (26)
+- linguagens: TypeScript (3239), SQL (1351), Markdown (256), JavaScript (104), JSON (103), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5222 |
-| arquivos_codigo | 3384 |
-| linhas_codigo | 580552 |
+| arquivos_total | 5225 |
+| arquivos_codigo | 3386 |
+| linhas_codigo | 580855 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1004 |
-| workflows | 20 |
-| scripts | 135 |
+| testes | 1005 |
+| workflows | 21 |
+| scripts | 136 |
 | docs_md | 256 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (873), src/pages (222), src/hooks (3)
 - hooks: src/hooks (308), src/components (28), src/pages (6)
 - servicos_logica: src/lib (339), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (683), outro (155), co-localizado (*.test) (107)
+- testes: co-localizado (__tests__) (683), outro (156), co-localizado (*.test) (107)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/integrity (23), scripts/security (21), scripts/ci (19)
+- scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
 - docs: docs (61), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (80%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
@@ -503,8 +503,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (14)
+- package.json (13)
 - bun.lock (12)
-- package.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (11)
 - src/integrations/supabase/types.ts (9)
@@ -519,6 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
 - `auto-update-pr-branch.yml` — Auto Update PR Branches (push, schedule, workflow_dispatch, workflow_run; cron 11,41 * * * *)
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
+- `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
 - `ci.yml` — CI Pipeline (pull_request, push, workflow_dispatch)
 - `codeql.yml` — CodeQL Analysis (pull_request, push, schedule; cron 17 3 * * 1)
 - `contexto.yml` — Contexto para agentes de IA (10 min) (pull_request, push, schedule, workflow_dispatch; cron 7 * * * *)
@@ -590,6 +591,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:status`: `node scripts/automation.mjs graph status`
 - `automation:install-hooks`: `node scripts/automation.mjs install-hooks`
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
+- `check:branch-podaveis`: `node --test scripts/ci/branch-podaveis.unit.mjs`
 - `typecheck`: `tsc --noEmit`
 - `check:promo-tarefas`: `node scripts/check-promo-tarefas.mjs`
 - `contexto:ia`: `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
@@ -682,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
 - 2026-12-16 `a043dc3` fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)
 - 2026-12-16 `e839d3e` fix(seguranca): downloads fiscais valem 10 minutos (#1215)
 - 2026-12-16 `23454d2` fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)
@@ -696,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `8a94d28` feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)
 - 2026-12-16 `4784f6e` fix(ci): evita tempestade de runs no auto-update de branches (#1211)
 - 2026-12-16 `2c4d1ec` docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)
-- 2026-12-16 `d9aad10` fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

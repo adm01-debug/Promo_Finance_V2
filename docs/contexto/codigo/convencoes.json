@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (683)",
-   "outro (155)",
+   "outro (156)",
    "co-localizado (*.test) (107)"
   ],
   "edge_functions": "supabase/functions",
@@ -30,7 +30,7 @@
   "scripts": [
    "scripts/integrity (23)",
    "scripts/security (21)",
-   "scripts/ci (19)"
+   "scripts/ci (20)"
   ],
   "docs": [
    "docs (61)",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): auditoria semanal de branches sem apagar nada (#1217)",
    "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)",
    "fix(seguranca): downloads fiscais valem 10 minutos (#1215)",
    "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)",
-   "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)",
-   "fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)"
+   "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a043dc3c77282fd20ee1ba6471ee39b25aef59f9",
+  "commit": "43a76cb803b7c20903d9867bf869b573a961e93b",
   "branch": "main",
-  "data_commit": "2026-12-16T21:29:09Z",
+  "data_commit": "2026-12-16T23:44:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "43a76cb",
+    "data": "2026-12-16",
+    "assunto": "infra(ci): auditoria semanal de branches sem apagar nada (#1217)"
+   },
    {
     "sha": "a043dc3",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "6ee345c",
     "data": "2026-12-16",
     "assunto": "fix(test): drena timers do unmount no afterEach global (#1232)"
-   },
-   {
-    "sha": "5bd0268",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): fila le rollup so das PRs atrasadas (HTTP 504 com 100+ PRs) (#1231)"
    }
   ],
-  "arquivos_mudados_7d": 541,
+  "arquivos_mudados_7d": 544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 211
+    "mudancas": 210
    },
    {
     "pasta": "src/components/contabilidade",
@@ -214,11 +214,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "bun.lock",
     "mudancas": 12
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Integracoes.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 359
+    "commits": 360
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 20
+    "commits": 19
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5222,
-  "arquivos_codigo": 3384,
-  "linhas_codigo": 580552,
+  "arquivos_total": 5225,
+  "arquivos_codigo": 3386,
+  "linhas_codigo": 580855,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,9 +340,9 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1004,
-  "workflows": 20,
-  "scripts": 135,
+  "testes": 1005,
+  "workflows": 21,
+  "scripts": 136,
   "docs_md": 256
  },
  "por_pasta": {
@@ -571,8 +571,8 @@
    "linhas": 88
   },
   "scripts/ci": {
-   "arquivos": 30,
-   "linhas": 8574
+   "arquivos": 32,
+   "linhas": 8877
   },
   "scripts/data": {
    "arquivos": 3,
