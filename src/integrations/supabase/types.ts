@@ -6506,10 +6506,10 @@ export type Database = {
           ativo: boolean
           bairro: string | null
           cep: string | null
-          credito_icms: number | null
           cidade: string | null
           cnae_principal: string | null
           cnpj: string | null
+          credito_icms: number | null
           codigo_fpas: string | null
           cor_hex: string | null
           created_at: string
@@ -6538,6 +6538,7 @@ export type Database = {
           cidade?: string | null
           cnae_principal?: string | null
           cnpj?: string | null
+          credito_icms?: number | null
           codigo_fpas?: string | null
           cor_hex?: string | null
           created_at?: string
@@ -6565,6 +6566,7 @@ export type Database = {
           cidade?: string | null
           cnae_principal?: string | null
           cnpj?: string | null
+          credito_icms?: number | null
           codigo_fpas?: string | null
           cor_hex?: string | null
           created_at?: string
