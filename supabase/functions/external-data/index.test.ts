@@ -14,9 +14,10 @@ function cenario(
   const externos: string[] = [];
   const local = fakeSupabase({
     tabelas: {
-      user_empresas: opts.empresaAtiva === false ? [] : (opts.vinculos ?? [
-        { empresa_id: 'empresa-1', ativo: true },
-      ]),
+      user_empresas:
+        opts.empresaAtiva === false
+          ? []
+          : (opts.vinculos ?? [{ empresa_id: 'empresa-1', ativo: true }]),
       // Padrão dos testes: usuário admin (o cenário de papel negado é explícito).
       ...(opts.vinculos === undefined ? { user_roles: [{ role: 'admin' }] } : {}),
     },
@@ -59,22 +60,28 @@ Deno.test('external-data: usuário sem empresa ativa é 403', async () => {
   assertEquals(externos, []);
 });
 
-Deno.test('external-data: usuário sem papel de cadastro é 403 e não abre o banco externo (FIN-01)', async () => {
-  const { handler, externos } = cenario({
-    vinculos: [{ empresa_id: 'empresa-1', ativo: true }],
-  });
-  const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
-  assertEquals(r.status, 403);
-  assertEquals(externos, []);
-});
+Deno.test(
+  'external-data: usuário sem papel de cadastro é 403 e não abre o banco externo (FIN-01)',
+  async () => {
+    const { handler, externos } = cenario({
+      vinculos: [{ empresa_id: 'empresa-1', ativo: true }],
+    });
+    const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
+    assertEquals(r.status, 403);
+    assertEquals(externos, []);
+  }
+);
 
-Deno.test('external-data: papel do vínculo é suficiente mesmo sem user_roles (FIN-01)', async () => {
-  const { handler } = cenario({
-    vinculos: [{ empresa_id: 'empresa-1', ativo: true, role: 'financeiro' }],
-  });
-  const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
-  assertEquals(r.status, 200);
-});
+Deno.test(
+  'external-data: papel do vínculo é suficiente mesmo sem user_roles (FIN-01)',
+  async () => {
+    const { handler } = cenario({
+      vinculos: [{ empresa_id: 'empresa-1', ativo: true, role: 'financeiro' }],
+    });
+    const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
+    assertEquals(r.status, 200);
+  }
+);
 
 Deno.test('external-data: tabela fora da lista é 422', async () => {
   const { handler } = cenario();

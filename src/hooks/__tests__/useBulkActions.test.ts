@@ -174,10 +174,13 @@ describe('useBulkActions', () => {
     // não reagir sobre item já arquivado
     expect(chain.is).toHaveBeenCalledWith('deleted_at', null);
     // arquivamento vai para a trilha de auditoria
-    expect(mockRpc).toHaveBeenCalledWith('log_audit', expect.objectContaining({
-      p_action: 'UPDATE',
-      p_table_name: 'contas_pagar',
-    }));
+    expect(mockRpc).toHaveBeenCalledWith(
+      'log_audit',
+      expect.objectContaining({
+        p_action: 'UPDATE',
+        p_table_name: 'contas_pagar',
+      })
+    );
   });
 
   it.each(['contas_receber', 'boletos', 'notas_fiscais', 'clientes', 'fornecedores'] as const)(

@@ -13,6 +13,7 @@ import { integracaoDesativada } from '../_shared/resilience.ts';
 import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { mascararCnpj, semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
 interface ReqBody {
   empresaId: string;
   empresaNome: string;
@@ -129,9 +130,11 @@ Deno.serve(
 
       const titulo = `SPED ${body.tipo} ${body.anoCalendario} — ${body.empresaNome} — ${statusLabel}`;
 
+      // FIN-18: o comentario vai para o CRM, fora do controle do sistema.
+      // CNPJ mascarado e sem URL assinada de arquivo.
       const linhasComentario: string[] = [
-        `[B]Geração SPED ${body.tipo} ${body.anoCalendario}[/B]`,
-        `Empresa: ${body.empresaNome} (CNPJ ${body.cnpj})`,
+        `Geracao SPED ${semQuebraDeLinha(body.tipo)} ${body.anoCalendario}`,
+        `Empresa: ${semQuebraDeLinha(body.empresaNome)} (${mascararCnpj(body.cnpj)})`,
         `Status: ${statusLabel}`,
         `Erros: ${body.totalErros} · Avisos: ${body.totalAvisos}`,
       ];
@@ -140,7 +143,6 @@ Deno.serve(
       if (typeof body.totalLancamentos === 'number')
         linhasComentario.push(`Lançamentos: ${body.totalLancamentos}`);
       if (body.hashSha256) linhasComentario.push(`Hash SHA-256: ${body.hashSha256.slice(0, 16)}…`);
-      if (body.signedUrl) linhasComentario.push(`Arquivo: ${body.signedUrl}`);
 
       const comentario = linhasComentario.join('\n');
 

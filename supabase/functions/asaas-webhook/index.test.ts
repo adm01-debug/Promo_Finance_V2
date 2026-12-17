@@ -31,6 +31,11 @@ function cenarioAsaas(
       ],
       asaas_transfers: [{ id: 'local-t1', asaas_id: 'tra_1', status: 'PENDING' }],
       contas_receber: [{ id: 'cr-1', status: 'pendente' }],
+      asaas_customers: [{ id: 'cli-9', asaas_id: 'cus_9', empresa_id: 'emp-2' }],
+      empresas: [
+        { id: 'emp-1', ativo: true },
+        { id: 'emp-2', ativo: true },
+      ],
     },
     rpc: rpcsWebhook({ rateLimitPermitido: opts.rateLimitPermitido }),
     ...opts.banco,
@@ -203,4 +208,120 @@ Deno.test('Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica eve
   assertEquals(r.corpo, { success: true });
   assertEquals(banco.tabelas.asaas_transfers[0].status, 'FAILED');
   assertEquals(banco.de('registrar_comprovante_pagamento_pix', 'rpc').length, 0);
+});
+
+Deno.test(
+  'Asaas Webhook: COB-06 pagamento sem título local é registrado como órfão, não descartado',
+  async () => {
+    const { handler, banco } = cenarioAsaas();
+    const r = await invoke(handler, {
+      body: {
+        id: 'evt_orfao',
+        event: 'PAYMENT_RECEIVED',
+        payment: {
+          id: 'pay_sem_titulo',
+          status: 'RECEIVED',
+          customer: 'cus_9',
+          billingType: 'PIX',
+          value: 320.5,
+          netValue: 315.2,
+          dueDate: '2026-12-10',
+          paymentDate: '2026-12-09',
+          externalReference: 'pedido-9981',
+        },
+      },
+      headers: headersAsaas(),
+    });
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo, { success: true });
+
+    const orfao = banco.tabelas.asaas_payments.find((p) => p.asaas_id === 'pay_sem_titulo');
+    assertEquals(!!orfao, true);
+    assertEquals(orfao?.status, 'RECEIVED');
+    assertEquals(orfao?.tipo, 'pix');
+    assertEquals(orfao?.valor, 320.5);
+    assertEquals(orfao?.data_pagamento, '2026-12-09');
+    // Empresa é obrigatória no banco e o cliente é o id local, não o `cus_…`.
+    assertEquals(orfao?.empresa_id, 'emp-2');
+    assertEquals(orfao?.asaas_customer_id, 'cli-9');
+
+    // O banco simulado aceita qualquer coluna; o de verdade recusa a inexistente.
+    const tipos = await Deno.readTextFile(
+      new URL('../../../src/integrations/supabase/types.ts', import.meta.url)
+    );
+    const bloco = tipos.match(/\n {6}asaas_payments: \{\s*Row: \{([\s\S]*?)\n {8}\}/)?.[1] ?? '';
+    const colunas = new Set([...bloco.matchAll(/^\s*(\w+)\??:/gm)].map((m) => m[1]));
+    assertEquals(colunas.has('empresa_id'), true);
+    const enviado = banco.de('asaas_payments', 'insert')[0].args as Record<string, unknown>;
+    assertEquals(
+      Object.keys(enviado).filter((c) => !colunas.has(c)),
+      []
+    );
+
+    assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
+    // Ordem completa prova que o órfão é registrado e o evento NÃO é descartado
+    // (antes não havia nenhum insert de asaas_payments nem de auditoria).
+    assertEquals(
+      banco.chamadas.map((c) => c.alvo + ':' + c.operacao),
+      [
+        'rate_limit_check:rpc',
+        'webhook_claim:rpc',
+        'asaas_payments:select',
+        'asaas_customers:select',
+        'asaas_payments:insert',
+        'asaas_audit_trail:insert',
+        'webhook_mark_success:rpc',
+      ]
+    );
+  }
+);
+
+Deno.test('Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão', async () => {
+  const { handler, banco } = cenarioAsaas();
+  const r = await invoke(handler, {
+    body: {
+      id: 'evt_venc',
+      event: 'PAYMENT_OVERDUE',
+      payment: { id: 'pay_desconhecido', status: 'OVERDUE' },
+    },
+    headers: headersAsaas(),
+  });
+  assertEquals(r.corpo, { success: true });
+  assertEquals(
+    banco.tabelas.asaas_payments.some((p) => p.asaas_id === 'pay_desconhecido'),
+    false
+  );
+});
+
+const eventoOrfao = (customer?: string) => ({
+  id: 'evt_orfao_2',
+  event: 'PAYMENT_RECEIVED',
+  payment: { id: 'pay_novo', status: 'RECEIVED', customer, value: 10 },
+});
+
+Deno.test('Asaas Webhook: COB-06 cliente desconhecido usa a única empresa ativa', async () => {
+  const { handler, banco } = cenarioAsaas({
+    banco: {
+      tabelas: {
+        asaas_payments: [],
+        asaas_customers: [],
+        empresas: [
+          { id: 'emp-1', ativo: true },
+          { id: 'emp-velha', ativo: false },
+        ],
+      },
+    },
+  });
+  const r = await invoke(handler, { body: eventoOrfao('cus_x'), headers: headersAsaas() });
+  assertEquals(r.corpo, { success: true });
+  assertEquals(banco.tabelas.asaas_payments[0].empresa_id, 'emp-1');
+  assertEquals(banco.tabelas.asaas_payments[0].asaas_customer_id, null);
+});
+
+Deno.test('Asaas Webhook: COB-06 sem empresa identificável não grava nem dá sucesso', async () => {
+  const { handler, banco } = cenarioAsaas();
+  const r = await invoke(handler, { body: eventoOrfao('cus_x'), headers: headersAsaas() });
+  assertEquals((r.corpo as { success: boolean }).success, false);
+  assertEquals(banco.de('asaas_payments', 'insert').length, 0);
+  assertEquals(banco.de('webhook_mark_success', 'rpc').length, 0);
 });
