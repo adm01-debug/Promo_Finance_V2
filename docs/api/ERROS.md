@@ -96,7 +96,7 @@ atualizada. Quem consome essas funções deve ler `message ?? error`.
   consulta-tributaria 12, convidar-contador 5, convidar-usuario 1 (405 responde
   `{ error: codigo, message }`), enviar-convite-organizacao 9,
   enviar-digest-conformidade 12, executar-regua-cobranca 4,
-  gerar-dre-tributaria 3, gerar-heatmap-tributario 3,
+  gerar-dre-tributaria 3, gerar-heatmap-tributario 6,
   gerar-snapshots-conformidade 8, mcp-query 29, n8n-callback 7,
   notify-performance-alert 2, overlay-rejeicoes-auditoria 7,
   prever-carga-tributaria 3, sso-callback 6, sso-generate-metadata 2,
