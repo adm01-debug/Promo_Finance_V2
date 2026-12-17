@@ -6506,6 +6506,7 @@ export type Database = {
           ativo: boolean
           bairro: string | null
           cep: string | null
+          credito_icms: number | null
           cidade: string | null
           cnae_principal: string | null
           cnpj: string | null
