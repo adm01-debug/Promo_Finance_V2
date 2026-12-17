@@ -6,47 +6,47 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 717.9 MB |
-| schema public | 358.2 MB |
+| tamanho | 718.6 MB |
+| schema public | 358.3 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.edge_function_logs | ~372.4k | 150.9 MB | 78.3 MB | 72.6 MB | ~53.6k | ~90 | ~1.2k | 2026-12-15 |
+| public.edge_function_logs | ~372.4k | 151.0 MB | 78.3 MB | 72.6 MB | ~53.6k | ~90 | ~1.2k | 2026-12-15 |
 | public.frontend_error_logs | ~29.5k | 51.9 MB | 50.4 MB | 1.4 MB | 7 | ~1k | ~680 | 2026-12-16 |
 | public.frontend_performance_logs | ~134.4k | 43.0 MB | 33.7 MB | 9.2 MB | ~2.1k | ~20 | ~280 | 2026-12-16 |
 | public.index_usage_snapshots | ~73k | 21.7 MB | 12.2 MB | 9.5 MB | 0 | ~60 | ~24.8k | 2026-12-05 |
 | public.rate_limit_logs | ~46.8k | 18.0 MB | 13.9 MB | 4.0 MB | ~700 | ~40 | ~99k | 2026-12-16 |
 | public.query_telemetry | ~10.1k | 12.6 MB | 8.9 MB | 3.7 MB | ~70 | ~10 | ~14.6k | 2026-12-17 |
-| public.slow_query_alerts | ~9.1k | 9.8 MB | 6.8 MB | 3.0 MB | ~720 | ~40 | ~12.3k | 2026-12-15 |
+| public.slow_query_alerts | ~9.1k | 9.8 MB | 6.8 MB | 3.0 MB | ~730 | ~40 | ~12.3k | 2026-12-15 |
 | public.auth_logs | ~43.2k | 9.6 MB | 7.7 MB | 1.9 MB | 0 | ~80 | ~100 | 2026-12-16 |
 | public.bloat_snapshots | ~17.6k | 6.9 MB | 3.9 MB | 3.0 MB | ~1.2k | ~30 | ~730.9k | 2026-12-17 |
-| public.performance_alerts | ~7.5k | 6.7 MB | 4.8 MB | 1.9 MB | ~260 | ~2.6k | ~98.3k | 2026-12-17 |
+| public.performance_alerts | ~7.5k | 6.7 MB | 4.8 MB | 1.9 MB | ~300 | ~2.6k | ~98.6k | 2026-12-17 |
 | public.integrity_alerts | ~2.9k | 2.8 MB | 2.0 MB | 824.0 KB | ~330 | ~11.4k | ~25.6k | 2026-12-08 |
 | public.catalogo_ncm | ~10.5k | 2.6 MB | 1.9 MB | 664.0 KB | 0 | ~60 | ~179.2k | 2026-12-17 |
 | public.cron_job_logs | ~3k | 1.8 MB | 960.0 KB | 816.0 KB | ~20 | ~2.6k | ~2.9k | 2026-12-17 |
 | public.login_attempts | 0 | 1.7 MB | 0 B | 1.7 MB | 0 | ~138.8k | ~37.5k | 2026-12-08 |
 | public.alertas | ~2.2k | 1.2 MB | 912.0 KB | 248.0 KB | 1 | ~1.8M | ~490.5k | 2026-12-09 |
-| public.audit_logs | ~430 | 704.0 KB | 448.0 KB | 136.0 KB | ~60 | ~110 | ~13.1k | 2026-12-07 |
-| public.contas_pagar | ~20 | 496.0 KB | 24.0 KB | 432.0 KB | ~30 | ~335k | ~327.2k | 2026-12-08 |
+| public.audit_logs | ~430 | 704.0 KB | 448.0 KB | 136.0 KB | ~60 | ~110 | ~13.2k | 2026-12-07 |
+| public.contas_pagar | ~20 | 496.0 KB | 24.0 KB | 432.0 KB | ~30 | ~335.1k | ~327.2k | 2026-12-08 |
 | public.contas_receber | ~20 | 488.0 KB | 16.0 KB | 432.0 KB | 4 | ~2.2M | ~1.1M | 2026-12-07 |
 | public.catalogo_fundamentacao | ~170 | 408.0 KB | 312.0 KB | 56.0 KB | 0 | ~60 | ~3k | 2026-12-17 |
 | public.pg_stat_statements_baseline | 0 | 408.0 KB | 0 B | 384.0 KB | 0 | ~160 | 0 |  |
 | public.catalogo_nbs | ~920 | 352.0 KB | 240.0 KB | 72.0 KB | 0 | ~60 | ~15.7k | 2026-12-17 |
 | public.analises_credito | ~240 | 296.0 KB | 120.0 KB | 144.0 KB | 0 | ~200 | ~20 |  |
-| public.movimentacoes | ~40 | 256.0 KB | 8.0 KB | 208.0 KB | ~10 | ~1k | ~20 |  |
-| public.transacoes_bancarias | ~20 | 224.0 KB | 8.0 KB | 208.0 KB | ~50 | ~8.8k | ~790 |  |
+| public.movimentacoes | ~40 | 256.0 KB | 8.0 KB | 208.0 KB | ~10 | ~1.1k | ~20 |  |
+| public.transacoes_bancarias | ~20 | 224.0 KB | 8.0 KB | 208.0 KB | ~50 | ~8.9k | ~790 |  |
 | public.boletos | 6 | 192.0 KB | 8.0 KB | 176.0 KB | 0 | ~25.6k | ~520 |  |
 | public.clientes | ~10 | 192.0 KB | 16.0 KB | 144.0 KB | ~30 | ~29.2k | ~191.3k |  |
 | public.aliquotas_interestaduais | ~700 | 184.0 KB | 72.0 KB | 80.0 KB | 2 | ~23.2k | 0 |  |
 | public.partidas_contabeis | ~100 | 176.0 KB | 40.0 KB | 96.0 KB | ~20 | ~40 | ~320 | 2026-11-16 |
-| public.anomalia_detection_runs | ~610 | 168.0 KB | 80.0 KB | 56.0 KB | ~30 | ~1.7k | ~2.7k |  |
+| public.anomalia_detection_runs | ~610 | 168.0 KB | 80.0 KB | 56.0 KB | ~10 | ~1.7k | ~2.7k |  |
 | public.fornecedores | 5 | 168.0 KB | 16.0 KB | 112.0 KB | ~30 | ~114k | ~51.7k | 2026-12-17 |
 | public.lancamentos_contabeis | ~50 | 152.0 KB | 16.0 KB | 96.0 KB | 9 | ~260 | ~150 |  |
-| public.nfe_recebidas | ~30 | 144.0 KB | 16.0 KB | 96.0 KB | 6 | ~5.2k | ~12.6k |  |
-| public.aliquotas_iss_municipal | ~30 | 128.0 KB | 8.0 KB | 80.0 KB | 0 | ~43.7k | ~20 |  |
+| public.nfe_recebidas | ~30 | 144.0 KB | 16.0 KB | 96.0 KB | 6 | ~5.3k | ~12.6k |  |
+| public.aliquotas_iss_municipal | ~30 | 128.0 KB | 8.0 KB | 80.0 KB | 0 | ~43.8k | ~20 |  |
 | public.notas_fiscais | 5 | 128.0 KB | 8.0 KB | 112.0 KB | 5 | ~200 | 0 |  |
 | public.protocolos_st_ncms | ~10 | 128.0 KB | 16.0 KB | 80.0 KB | ~10 | ~23.2k | ~20 |  |
 | public.asaas_transfers | 0 | 120.0 KB | 8.0 KB | 104.0 KB | ~10 | ~200 | 0 |  |
@@ -93,8 +93,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.aprovacao_assinaturas | 0 | 72.0 KB | 8.0 KB | 64.0 KB | ~30 | ~120 | ~120 |  |
 | public.asaas_payments | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 7 | ~200 | 0 |  |
 | public.execucoes_cobranca | ~10 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | ~170 | 1 |  |
-| public.pagamento_solicitado_parcelas | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~60 | ~322.7k |  |
-| public.webhooks_log | 0 | 72.0 KB | 8.0 KB | 56.0 KB | ~20 | ~46.7k | 0 |  |
+| public.pagamento_solicitado_parcelas | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~60 | ~322.8k |  |
+| public.webhooks_log | 0 | 72.0 KB | 8.0 KB | 56.0 KB | ~20 | ~46.8k | 0 |  |
 | public.alert_configurations | 3 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~160 | 0 |  |
 | public.apuracoes_irpj_csll | 2 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~140 | 0 |  |
 | public.apuracoes_tributarias | 3 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~1.8k | ~560 |  |
@@ -106,7 +106,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.formas_pagamento | ~10 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~130 | 0 |  |
 | public.frontend_error_alert_state | 1 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~370 | ~250 |  |
 | public.geo_blocks | 2 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~29.3k | 0 |  |
-| public.integration_secrets | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~103.6k | ~10 |  |
+| public.integration_secrets | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~104k | ~10 |  |
 | public.metas_financeiras | 6 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~2.4k | 0 |  |
 | public.oportunidades_elisao | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~260 | ~340 |  |
 | public.pagamentos_recorrentes | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~170 | ~20 |  |
@@ -141,7 +141,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.expert_messages | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~140 | 1 |  |
 | public.fila_cobrancas | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~190 | 0 |  |
 | public.glossario_tributario | ~30 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~130 | 0 |  |
-| public.health_scores_operacionais | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~390 | 0 |  |
+| public.health_scores_operacionais | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~400 | 0 |  |
 | public.historico_analises_preditivas | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~220 | 0 |  |
 | public.historico_score_saude | 6 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~2.4k | 0 |  |
 | public.incentivos_fiscais | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~140 | 0 |  |
@@ -158,7 +158,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.regimes_tributarios | 8 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~140 | 0 |  |
 | public.regras_duplicidade | 4 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~180 | 0 |  |
 | public.regua_cobranca | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~220 | 0 |  |
-| public.relatorios_tributarios_agendados | 3 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~4.1k | 0 |  |
+| public.relatorios_tributarios_agendados | 3 | 48.0 KB | 8.0 KB | 32.0 KB | ~30 | ~4.1k | 0 |  |
 | public.retencoes_fonte | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~150 | 0 |  |
 | public.saved_filters | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~140 | ~10.1k |  |
 | public.scim_tokens | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~170 | 0 |  |
@@ -215,16 +215,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.logs_conciliacao_retroativa | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~160 | 0 |  |
 | public.n8n_dispatch_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~170 | 0 |  |
 | public.outbox | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~100 | 1 |  |
-| public.outbox_entregas | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~80 | ~6.8k |  |
+| public.outbox_entregas | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~80 | ~6.9k |  |
 | public.per_dcomp | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~140 | 1 |  |
 | public.prejuizos_fiscais | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~140 | 0 |  |
 | public.produto_cclasstrib_padrao | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~100 | 0 |  |
-| public.regime_decision_cache | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~760 | ~1.4k |  |
+| public.regime_decision_cache | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~770 | ~1.4k |  |
 | public.resumos_executivos_semanais | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~140 | 0 |  |
 | public.scim_setup_checklist | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~130 | 0 |  |
 | public.simulacoes | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~140 | 0 |  |
 | public.sso_role_mappings | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~130 | 0 |  |
-| public.sync_fontes | 5 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~170 | ~60 |  |
+| public.sync_fontes | 5 | 32.0 KB | 8.0 KB | 16.0 KB | ~30 | ~180 | ~60 |  |
 | public.user_active_filters | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~130 | ~120 |  |
 | public.user_passkeys | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~140 | 0 |  |
 | public.webhook_dlq | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 9 | ~170 | 0 |  |
@@ -321,7 +321,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | bucket | objetos (~) | tamanho |
 |---|---|---|
-| relatorios-tributarios | ~800 | 974.3 KB |
+| relatorios-tributarios | ~800 | 979.1 KB |
 
 
 ## Auth (agregados)
@@ -342,16 +342,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 |---|---|---|---|---|
 | authenticated | ~287.2k | ~15.5M | 53.97 | `WITH pgrst_source AS ( SELECT "public"."alertas"."id" FROM "public"."alertas" WHERE "public"."alertas"."lido" = $1 AND "public"."alertas"."empresa_id" = $2 LIMIT $3 OFFSET $4 ) , pgrst_source_count AS (SELECT $7 FROM "pu` |
 | authenticated | ~571.9k | ~13.9M | 24.28 | `WITH pgrst_source AS ( SELECT "public"."solicitacoes_aprovacao".* FROM "public"."solicitacoes_aprovacao" WHERE "public"."solicitacoes_aprovacao"."status" = $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count AS (SELECT $5 FROM ` |
-| postgres | ~58.1k | ~9.9M | 170.06 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $2 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| postgres | ~58.3k | ~9.9M | 170.05 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $2 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
 | authenticated | ~99.7k | ~7.5M | 74.90 | `WITH pgrst_source AS ( SELECT "public"."alertas".* FROM "public"."alertas" WHERE "public"."alertas"."lido" = $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count AS (SELECT $5 FROM "public"."alertas" WHERE "public"."alertas"."li` |
-| service_role | ~8k | ~5.6M | 699.86 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "sql" FROM json_to_record(pgrst_payload.json_data) AS _("sql" text) LIMIT $4) pgrst_body , LATERAL (SELECT` |
+| service_role | ~8k | ~5.6M | 700.01 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "sql" FROM json_to_record(pgrst_payload.json_data) AS _("sql" text) LIMIT $4) pgrst_body , LATERAL (SELECT` |
 | authenticated | ~96.5k | ~3.9M | 40.93 | `WITH pgrst_source AS ( SELECT "public"."alertas".* FROM "public"."alertas" ORDER BY "public"."alertas"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_` |
-| postgres | ~750 | ~2.5M | 3342.44 | `SELECT public.watch_cron_failures($1,$2)` |
-| authenticated | ~555.4k | ~1.7M | 3.13 | `WITH pgrst_source AS ( SELECT "public"."alertas".* FROM "public"."alertas" WHERE "public"."alertas"."tipo" = ANY ($1) AND "public"."alertas"."lido" = $2 LIMIT $3 OFFSET $4 ) , pgrst_source_count AS (SELECT $7 FROM "publi` |
+| postgres | ~750 | ~2.5M | 3341.15 | `SELECT public.watch_cron_failures($1,$2)` |
+| authenticated | ~555.5k | ~1.7M | 3.13 | `WITH pgrst_source AS ( SELECT "public"."alertas".* FROM "public"."alertas" WHERE "public"."alertas"."tipo" = ANY ($1) AND "public"."alertas"."lido" = $2 LIMIT $3 OFFSET $4 ) , pgrst_source_count AS (SELECT $7 FROM "publi` |
 | authenticator | ~1.9k | ~1.4M | 735.56 | `SELECT name FROM pg_timezone_names` |
 | authenticated | ~293.1k | ~1.3M | 4.45 | `WITH pgrst_source AS ( SELECT "public"."alertas".* FROM "public"."alertas" WHERE "public"."alertas"."empresa_id" = $1 ORDER BY "public"."alertas"."created_at" DESC LIMIT $2 OFFSET $3 ) SELECT $4::bigint AS total_result_s` |
-| postgres | ~480 | ~1.1M | 2351.84 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~1.5k | ~1.1M | 707.44 | `SELECT public.detect_query_regressions()` |
+| postgres | ~480 | ~1.1M | 2348.82 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~1.5k | ~1.1M | 707.45 | `SELECT public.detect_query_regressions()` |
 | authenticated | ~6.3k | ~987.9k | 156.55 | `WITH pgrst_source AS ( SELECT "public"."v_sefaz_observability".* FROM "public"."v_sefaz_observability" ORDER BY "public"."v_sefaz_observability"."seconds_since_last" DESC NULLS FIRST LIMIT $1 OFFSET $2 ) SELECT $3::bigin` |
 | postgres | ~6.4k | ~675.2k | 105.34 | `select $1 from pg_catalog.pg_available_extensions where name = $2` |
 | authenticator | ~1.9k | ~589.4k | 308.24 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
