@@ -2,14 +2,23 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
-import { rbt12PorEmpresa } from '@/lib/tributario/rbt12-por-empresa';
+import {
+  mesclarRbt12,
+  rbt12PorEmpresa,
+  rbt12PorRecebimentos,
+} from '@/lib/tributario/rbt12-por-empresa';
 
 /**
  * RBT12 mais recente de cada empresa, lido de `regimes_simulados`.
  *
- * `public.empresas` não guarda receita bruta; quem grava o RBT12 é a simulação
- * de regime tributário. Sem esse dado a sugestão de CNPJ ignora o sublimite do
- * Simples (`recomendar-empresa.ts`), que é o critério que mais muda a resposta.
+ * `public.empresas` não guarda receita bruta. Duas fontes, nesta prioridade:
+ *
+ * 1. `regimes_simulados.rbt12` — declaração explícita do usuário;
+ * 2. `contas_receber` — soma do caixa efetivamente recebido nos últimos 12
+ *    meses, para a empresa que nunca simulou regime.
+ *
+ * Sem esse dado a sugestão de CNPJ ignora o sublimite do Simples
+ * (`recomendar-empresa.ts`), que é o critério que mais muda a resposta.
  */
 export function useRbt12PorEmpresa() {
   return useQuery({
@@ -20,7 +29,20 @@ export function useRbt12PorEmpresa() {
         .select('empresa_id, rbt12, data_simulacao')
         .order('data_simulacao', { ascending: false });
       if (error) throw error;
-      return rbt12PorEmpresa(data ?? []);
+      const porSimulacao = rbt12PorEmpresa(data ?? []);
+
+      const inicio = new Date();
+      inicio.setUTCFullYear(inicio.getUTCFullYear() - 1);
+      const { data: contas, error: erroContas } = await supabase
+        .from('contas_receber')
+        .select('empresa_id, valor, valor_recebido, valor_final, data_emissao, data_vencimento, data_recebimento, status')
+        .is('deleted_at', null)
+        .gte('data_vencimento', inicio.toISOString().slice(0, 10));
+      // Caixa real é complemento: falhar aqui não pode derrubar a sugestão que
+      // já funciona com as simulações.
+      if (erroContas) return porSimulacao;
+
+      return mesclarRbt12(porSimulacao, rbt12PorRecebimentos(contas ?? []));
     },
     staleTime: STALE_TIMES.static,
   });
