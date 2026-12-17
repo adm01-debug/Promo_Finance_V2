@@ -57,6 +57,7 @@
     "automation:status": "node scripts/automation.mjs graph status",
     "automation:install-hooks": "node scripts/automation.mjs install-hooks",
     "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+    "check:branch-podaveis": "node --test scripts/ci/branch-podaveis.unit.mjs",
     "typecheck": "tsc --noEmit",
     "check:promo-tarefas": "node scripts/check-promo-tarefas.mjs",
     "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
