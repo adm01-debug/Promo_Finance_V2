@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89c64c41843618afad3ca9248160e06a5eb59704` (2026-12-17T03:33:25Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `892a669ab8f4be63d4db6b4e07badebc8db35ce6` (2026-12-17T05:26:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3240), SQL (1351), Markdown (256), JavaScript (104), JSON (103), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3243), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5226 |
-| arquivos_codigo | 3387 |
-| linhas_codigo | 580930 |
+| arquivos_total | 5231 |
+| arquivos_codigo | 3390 |
+| linhas_codigo | 581184 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1006 |
+| testes | 1007 |
 | workflows | 21 |
-| scripts | 136 |
-| docs_md | 256 |
+| scripts | 137 |
+| docs_md | 257 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
 - componentes: src/components (873), src/pages (222), src/hooks (3)
 - hooks: src/hooks (308), src/components (28), src/pages (6)
-- servicos_logica: src/lib (339), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (684), outro (156), co-localizado (*.test) (107)
+- servicos_logica: src/lib (340), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (685), outro (156), co-localizado (*.test) (107)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -630,7 +630,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_SINCRONIA_2026-09-17.md` — Auditoria de Sincronia — Local ↔ GitHub ↔ Banco (2026-09-17) (79 linhas)
 - `docs/AUDITORIA_TECNICA_EXAUSTIVA_2026-09-02_R2_LIVE.md` — Auditoria Técnica Exaustiva R2 (validação live) — Promo Finance V2 (323 linhas)
 - `docs/AUDITORIA_UX_NAVEGACAO.md` — Auditoria de UX e Navegabilidade — Promo_Finance_V2 (794 linhas)
-- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Finance_V2 (177 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Finance_V2 (178 linhas)
 - `docs/COMPONENTS.md` — Documentação dos Componentes UI Aprimorados (499 linhas)
 - `docs/CSP_REVISAO.md` — Revisão CSP — Content Security Policy (86 linhas)
 - `docs/DATA_MIGRATION.md` — Runbook — Migração de Dados PROD → STAGING (170 linhas)
@@ -680,10 +680,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (14), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (15), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `892a669` infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)
+- 2026-12-17 `a65c205` chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)
 - 2026-12-17 `89c64c4` fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)
 - 2026-12-16 `85a2679` test(seg25): isola o mock de fetch do teste de anomalias (#1244)
 - 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
@@ -697,8 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
 - 2026-12-16 `d036981` feat(fin23): organizacao desativa em vez de apagar (#1237)
 - 2026-12-16 `dbcc4bf` fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)
-- 2026-12-16 `993233a` fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)
-- 2026-12-16 `8a94d28` feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

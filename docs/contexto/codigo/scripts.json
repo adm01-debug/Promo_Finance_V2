@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 136,
+ "total": 137,
  "scripts": [
   {
    "arquivo": "scripts/a11y/contrast.mjs",
@@ -610,6 +610,15 @@
    "arquivo": "scripts/gerar-grafo-arquitetura.ts",
    "descricao": "Gera src/lib/arquitetura/grafo-observado.json a partir dos imports reais.   bun run scripts/gerar-grafo-arquitetura.ts           regenera o snapshot",
    "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/gerar-orfaos-conhecidos.ts",
+   "descricao": "Gera src/lib/arquitetura/orfaos-conhecidos.json a partir do grafo real de imports.   bun run scripts/gerar-orfaos-conhecidos.ts           regenera a allowlist",
+   "linhas": 55,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

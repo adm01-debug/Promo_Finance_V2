@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (339)",
+   "src/lib (340)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (684)",
+   "co-localizado (__tests__) (685)",
    "outro (156)",
    "co-localizado (*.test) (107)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)",
+   "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)",
    "fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)",
    "test(seg25): isola o mock de fetch do teste de anomalias (#1244)",
-   "infra(ci): auditoria semanal de branches sem apagar nada (#1217)",
-   "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)",
-   "fix(seguranca): downloads fiscais valem 10 minutos (#1215)"
+   "infra(ci): auditoria semanal de branches sem apagar nada (#1217)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

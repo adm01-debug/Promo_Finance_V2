@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1006,
+ "total": 1007,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 900
+  "unit": 901
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 684
+   "arquivos": 685
   },
   {
    "padrao": "outro",
@@ -5520,6 +5520,16 @@
    "casos": 12
   },
   {
+   "arquivo": "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/lib/arquitetura/orfaos-conhecidos.json",
+    "src/lib/arquitetura/orfaos-src.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/arquitetura/__tests__/snapshot-grafo.test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -9686,6 +9696,8 @@
   "src/lib/arquitetura/escopo-empresa.ts": 1,
   "src/lib/arquitetura/grafo-observado.json": 1,
   "src/lib/arquitetura/modulos.ts": 2,
+  "src/lib/arquitetura/orfaos-conhecidos.json": 1,
+  "src/lib/arquitetura/orfaos-src.ts": 1,
   "src/lib/asaas/estatisticas.ts": 2,
   "src/lib/asaas/webhooks.ts": 1,
   "src/lib/audit-diff.ts": 1,

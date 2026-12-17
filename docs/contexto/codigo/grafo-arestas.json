@@ -37,6 +37,9 @@
   "scripts/gerar-grafo-arquitetura.ts": [
    "src/lib/arquitetura/analisador-imports.ts"
   ],
+  "scripts/gerar-orfaos-conhecidos.ts": [
+   "src/lib/arquitetura/orfaos-src.ts"
+  ],
   "scripts/inventario/gerar-banco.mjs": [
    "scripts/inventario/gerar-rotas.mjs"
   ],

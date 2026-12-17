@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "89c64c41843618afad3ca9248160e06a5eb59704",
+  "sha": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-17 05:32 UTC",
-  "files_total": 5260,
-  "code_files": 4739,
-  "code_lines": 673944
+  "generated_at": "2026-12-17 05:58 UTC",
+  "files_total": 5265,
+  "code_files": 4742,
+  "code_lines": 674201
  },
  "version": "1.3.2",
- "facts_hash": "1be480b992c72f01",
+ "facts_hash": "252fecb366532a6e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1751,
+   ".ts": 1754,
    ".tsx": 1488,
    ".sql": 1351,
    ".mjs": 86,
@@ -81706,8 +81706,8 @@
   },
   {
    "module": "scripts",
-   "files": 179,
-   "lines": 55435,
+   "files": 180,
+   "lines": 55491,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -81874,6 +81874,7 @@
     "scripts/generate-env-manifest.unit.mjs",
     "scripts/generate-simulation-report.ts",
     "scripts/gerar-grafo-arquitetura.ts",
+    "scripts/gerar-orfaos-conhecidos.ts",
     "scripts/graphify-local.mjs",
     "scripts/graphify-local.unit.mjs",
     "scripts/mcp-phd-suite.mjs",
@@ -81943,8 +81944,7 @@
     "scripts/edge-deploy/deployment-record.mjs",
     "scripts/edge-deploy/deployment-record.unit.mjs",
     "scripts/edge-deploy/health-check.mjs",
-    "scripts/edge-deploy/health-check.unit.mjs",
-    "scripts/edge-deploy/redigir-log.mjs"
+    "scripts/edge-deploy/health-check.unit.mjs"
    ]
   },
   {
@@ -82697,8 +82697,8 @@
   },
   {
    "module": "src/lib",
-   "files": 607,
-   "lines": 84795,
+   "files": 609,
+   "lines": 84996,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -162066,6 +162066,18 @@
     "name": "a allowlist não contém entradas obsoletas"
    },
    {
+    "file": "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+    "name": "gate de órfãos de src/"
+   },
+   {
+    "file": "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+    "name": "não deixa nenhum arquivo novo ficar sem consumidor"
+   },
+   {
+    "file": "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+    "name": "enxerga as entradas reais da aplicação"
+   },
+   {
     "file": "src/lib/arquitetura/__tests__/snapshot-grafo.test.ts",
     "name": "snapshot do grafo de arquitetura"
    },
@@ -223172,6 +223184,11 @@
    ],
    "doc": "Gera src/lib/arquitetura/grafo-observado.json a partir dos imports reais. bun run scripts/gerar-grafo-arquitetura.ts regenera o snapshot bun run scripts/gerar-grafo-arquitetura.ts --check só compara (exit 1 se desatualizado) Executar da raiz do repositório."
   },
+  "scripts/gerar-orfaos-conhecidos.ts": {
+   "path": "scripts/gerar-orfaos-conhecidos.ts",
+   "lines": 56,
+   "doc": "Gera src/lib/arquitetura/orfaos-conhecidos.json a partir do grafo real de imports. bun run scripts/gerar-orfaos-conhecidos.ts regenera a allowlist bun run scripts/gerar-orfaos-conhecidos.ts --check só compara (exit 1 se desatualizada) Executar da raiz do repositório."
+  },
   "scripts/graphify-local.mjs": {
    "path": "scripts/graphify-local.mjs",
    "lines": 1245,
@@ -274573,6 +274590,15 @@
    ],
    "doc": "Manifesto de Arquitetura Modular — Motor Tributário SaaS. Fonte única de verdade para os 12 módulos em 4 camadas (DDD + Hexagonal). Este arquivo é dado puro: sem React, sem Supabase, sem I/O. Ele é consumido por testes de conformidade arquitetural e por telas de documentação viva. Regras estruturais …"
   },
+  "src/lib/arquitetura/orfaos-src.ts": {
+   "path": "src/lib/arquitetura/orfaos-src.ts",
+   "lines": 155,
+   "exports": [
+    "function pontosDeEntrada",
+    "interface ResultadoOrfaos",
+    "function listarOrfaos"
+   ]
+  },
   "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts": {
    "path": "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts",
    "lines": 139,
@@ -274704,6 +274730,16 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/lib/arquitetura/__tests__/orfaos-src.test.ts": {
+   "path": "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "gate de órfãos de src/",
+    "não deixa nenhum arquivo novo ficar sem consumidor",
+    "enxerga as entradas reais da aplicação"
    ]
   },
   "src/lib/arquitetura/__tests__/snapshot-grafo.test.ts": {
@@ -317249,10 +317285,33 @@
   }
  },
  "git": {
-  "sha": "89c64c41843618afad3ca9248160e06a5eb59704",
+  "sha": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "892a669",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "scripts/automation.config.json",
+     "scripts/gerar-orfaos-conhecidos.ts",
+     "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+     "src/lib/arquitetura/orfaos-conhecidos.json",
+     "src/lib/arquitetura/orfaos-src.ts"
+    ]
+   },
+   {
+    "sha": "a65c205",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)",
+    "files": [
+     "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md"
+    ]
+   },
    {
     "sha": "89c64c4",
     "date": "2026-12-17",
@@ -317575,54 +317634,13 @@
      "scripts/ci/fila-merge.mjs",
      "scripts/ci/fila-merge.unit.mjs"
     ]
-   },
-   {
-    "sha": "ed6aa78",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(metas): painel mostra o realizado real do mes (REL-02) (#1227)",
-    "files": [
-     "src/components/dashboard/MetasFinanceirasPanel.tsx",
-     "src/hooks/useRealizadoMetas.ts",
-     "src/lib/__tests__/metas-realizado.test.ts",
-     "src/lib/metas-realizado.ts"
-    ]
-   },
-   {
-    "sha": "55645cb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(fin06): porta unica de exportacao com papel e trilha de auditoria (#1223)",
-    "files": [
-     "src/components/admin/AnomaliaHistoricoSection.tsx",
-     "src/components/asaas/tabs/FilaTab.tsx",
-     "src/components/compliance/EvidenciasTab.tsx",
-     "src/components/compliance/TrilhaTable.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/dashboard/dashboard-executivo-export.ts",
-     "src/components/insights-ia/AuditoriaDecisoesTab.tsx",
-     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-     "src/components/reforma-tributaria/OperacoesLista.tsx",
-     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
-     "src/components/simuladores/SimuladorAntecipacao.tsx",
-     "src/components/simuladores/__tests__/SimuladorAntecipacao.test.tsx",
-     "src/components/ui/export-menu.tsx",
-     "src/lib/__tests__/export-utils.seguranca.test.ts",
-     "src/lib/export-utils.ts",
-     "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
-     "src/lib/seguranca/exportacao-auditada.ts",
-     "src/pages/Clientes.tsx",
-     "src/pages/ContasPagar.tsx",
-     "src/pages/ContasReceber.tsx",
-     "src/pages/Fornecedores.tsx",
-     "src/pages/admin/AuditoriaIA.tsx",
-     "src/pages/admin/SSOJitEvents.tsx",
-     "src/pages/tributario/SimulacaoRegimes.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/automation.config.json",
+    2
+   ],
    [
     "src/hooks/useConciliacaoTributaria.ts",
     2
@@ -317652,6 +317670,30 @@
     2
    ],
    [
+    "docs/AUTOMACAO_LOCAL.md",
+    1
+   ],
+   [
+    "scripts/gerar-orfaos-conhecidos.ts",
+    1
+   ],
+   [
+    "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
+    1
+   ],
+   [
+    "src/lib/arquitetura/orfaos-conhecidos.json",
+    1
+   ],
+   [
+    "src/lib/arquitetura/orfaos-src.ts",
+    1
+   ],
+   [
+    "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md",
+    1
+   ],
+   [
     "src/hooks/__tests__/useConciliacaoTributaria.operacoes.test.tsx",
     1
    ],
@@ -317664,10 +317706,6 @@
     1
    ],
    [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
     "scripts/ci/branch-podaveis.mjs",
     1
    ],
@@ -317677,30 +317715,6 @@
    ],
    [
     "src/pages/CentroPrivacidadeLGPD.tsx",
-    1
-   ],
-   [
-    "supabase/functions/processar-solicitacao-lgpd/index.ts",
-    1
-   ],
-   [
-    "src/components/contabilidade/SpedEcfHistorico.tsx",
-    1
-   ],
-   [
-    "supabase/functions/exportar-sped-contribuicoes/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-pdf-tributario/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-sped-ecd/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-sped-ecf/index.ts",
     1
    ]
   ]

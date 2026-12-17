@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89c64c41843618afad3ca9248160e06a5eb59704",
+  "commit": "892a669ab8f4be63d4db6b4e07badebc8db35ce6",
   "branch": "main",
-  "data_commit": "2026-12-17T03:33:25Z",
+  "data_commit": "2026-12-17T05:26:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "892a669",
+    "data": "2026-12-17",
+    "assunto": "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)"
+   },
+   {
+    "sha": "a65c205",
+    "data": "2026-12-17",
+    "assunto": "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)"
+   },
    {
     "sha": "89c64c4",
     "data": "2026-12-17",
@@ -121,31 +131,21 @@
     "sha": "1d83632",
     "data": "2026-12-16",
     "assunto": "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)"
-   },
-   {
-    "sha": "6b3d690",
-    "data": "2026-12-16",
-    "assunto": "fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)"
-   },
-   {
-    "sha": "2da6a69",
-    "data": "2026-12-16",
-    "assunto": "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)"
    }
   ],
-  "arquivos_mudados_7d": 545,
+  "arquivos_mudados_7d": 551,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
     "mudancas": 261
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 207
-   },
-   {
     "pasta": "src/components/contabilidade",
     "mudancas": 206
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 202
    },
    {
     "pasta": "src/components/admin",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 7
    },
@@ -268,18 +272,6 @@
    {
     "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 6
    },
    {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Integracoes.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Relatorios.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 362
+    "commits": 364
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 17
+    "commits": 15
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5226,
-  "arquivos_codigo": 3387,
-  "linhas_codigo": 580930,
+  "arquivos_total": 5231,
+  "arquivos_codigo": 3390,
+  "linhas_codigo": 581184,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,10 +340,10 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1006,
+  "testes": 1007,
   "workflows": 21,
-  "scripts": 136,
-  "docs_md": 256
+  "scripts": 137,
+  "docs_md": 257
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -606,6 +606,10 @@
    "arquivos": 1,
    "linhas": 54
   },
+  "scripts/gerar-orfaos-conhecidos.ts": {
+   "arquivos": 1,
+   "linhas": 55
+  },
   "scripts/graphify": {
    "arquivos": 17,
    "linhas": 3557
@@ -735,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 607,
-   "linhas": 84188
+   "arquivos": 609,
+   "linhas": 84387
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -883,7 +887,7 @@
  ],
  "qualidade": {
   "any": 416,
-  "console_log": 252,
+  "console_log": 254,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

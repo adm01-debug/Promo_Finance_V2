@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3240)",
+   "TypeScript (3243)",
    "SQL (1351)",
-   "Markdown (256)",
+   "Markdown (257)",
+   "JSON (104)",
    "JavaScript (104)",
-   "JSON (103)",
    "Python (46)",
    "Shell (30)",
    "YAML (27)"
@@ -1072,7 +1072,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Finance_V2",
-   "linhas": 177
+   "linhas": 178
   },
   {
    "arquivo": "docs/COMPONENTS.md",
@@ -1327,7 +1327,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 14
+   "arquivos_md": 15
   },
   {
    "pasta": "docs/agentes",
