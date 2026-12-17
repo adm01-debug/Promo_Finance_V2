@@ -879,6 +879,23 @@
       "reason": "Legado sem chamador literal no inventÃ¡rio; execuÃ§Ã£o manual controlada apÃ³s revisar parÃ¢metros e ambiente. O dispatcher nÃ£o executa esta operaÃ§Ã£o. Arquivo TypeScript de apoio: a invocaÃ§Ã£o manual verifica somente o inventÃ¡rio; execuÃ§Ã£o operacional usa o chamador original e seu runtime."
     },
     {
+      "id": "legacy-gerar-orfaos-conhecidos",
+      "kind": "legacy",
+      "files": [
+        "scripts/gerar-orfaos-conhecidos.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Regenerador manual de src/lib/arquitetura/orfaos-conhecidos.json, no mesmo molde de scripts/gerar-grafo-arquitetura.ts: sem chamador literal no inventario, execucao manual controlada (bun run scripts/gerar-orfaos-conhecidos.ts; --check so compara). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-180e130008dacbfc",
       "kind": "legacy",
       "files": [
