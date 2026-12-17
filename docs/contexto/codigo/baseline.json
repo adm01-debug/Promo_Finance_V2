@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85a267983b6668dd7990cdab1507eac2dbbb23ca",
+  "commit": "89c64c41843618afad3ca9248160e06a5eb59704",
   "branch": "main",
-  "data_commit": "2026-12-16T22:09:04-03:00",
+  "data_commit": "2026-12-17T03:33:25Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "89c64c4",
+    "data": "2026-12-17",
+    "assunto": "fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)"
+   },
    {
     "sha": "85a2679",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "2da6a69",
     "data": "2026-12-16",
     "assunto": "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)"
-   },
-   {
-    "sha": "5b47f48",
-    "data": "2026-12-16",
-    "assunto": "fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 208
+    "mudancas": 207
    },
    {
     "pasta": "src/components/contabilidade",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "pasta": "src/pages/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 129
+    "mudancas": 128
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 361
+    "commits": 362
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 18
+    "commits": 17
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5225,
-  "arquivos_codigo": 3386,
-  "linhas_codigo": 580864,
+  "arquivos_total": 5226,
+  "arquivos_codigo": 3387,
+  "linhas_codigo": 580930,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1005,
+  "testes": 1006,
   "workflows": 21,
   "scripts": 136,
   "docs_md": 256
@@ -723,8 +723,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 477,
-   "linhas": 68739
+   "arquivos": 478,
+   "linhas": 68805
   },
   "src/i18n.ts": {
    "arquivos": 1,

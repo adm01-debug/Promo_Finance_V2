@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (683)",
+   "co-localizado (__tests__) (684)",
    "outro (156)",
    "co-localizado (*.test) (107)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)",
    "test(seg25): isola o mock de fetch do teste de anomalias (#1244)",
    "infra(ci): auditoria semanal de branches sem apagar nada (#1217)",
    "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)",
-   "fix(seguranca): downloads fiscais valem 10 minutos (#1215)",
-   "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)"
+   "fix(seguranca): downloads fiscais valem 10 minutos (#1215)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

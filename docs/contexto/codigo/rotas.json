@@ -8420,7 +8420,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 201
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -8585,7 +8585,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 201
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -10076,6 +10076,7 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "notas_fiscais",
+    "operacoes_tributaveis",
     "user_empresas"
    ],
    "rpcs": [
@@ -10090,7 +10091,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 67
   },
   {
    "protegida": true,

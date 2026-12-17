@@ -3386,12 +3386,13 @@
    "hooks_exportados": [
     "useConciliacaoTributaria"
    ],
-   "linhas": 250,
+   "linhas": 235,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
     "creditos_tributarios",
-    "notas_fiscais"
+    "notas_fiscais",
+    "operacoes_tributaveis"
    ],
    "rpcs": [],
    "edges": [],
@@ -3406,7 +3407,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useConfetti.ts",
