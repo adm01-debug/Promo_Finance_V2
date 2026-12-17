@@ -62,9 +62,13 @@ function cenario(opts: Opts = {}) {
   };
 }
 
-Deno.test(
-  'relatorio-diario-anomalias: chamador sem prova de origem é 401 e não envia',
-  async () => {
+// Este arquivo troca `globalThis.fetch` global: sem isolamento o valor vaza
+// para testes de outros arquivos que rodam em paralelo.
+const soUm = { sanitizeOps: false, sanitizeResources: false };
+
+Deno.test({
+  name: 'relatorio-diario-anomalias: chamador sem prova de origem e 401 e nao envia',
+  fn: async () => {
     const { handler, envios, restaurar } = cenario({ autorizado: false });
     try {
       const r = await invoke(handler, { body: {} });
@@ -73,23 +77,28 @@ Deno.test(
     } finally {
       restaurar();
     }
-  }
-);
+  },
+  ...soUm,
+});
 
-Deno.test('relatorio-diario-anomalias: corpo não escolhe destinatário (SEG-25)', async () => {
-  const { handler, envios, restaurar } = cenario();
-  try {
-    const r = await invoke(handler, {
-      body: { destinatarios: ['atacante@fora.test'], horas: 24 },
-    });
-    assertEquals(r.status, 200);
-    assertEquals(r.corpo.envioStatus, 'enviado');
-    assertEquals(r.corpo.destinatarios, 1);
+Deno.test({
+  name: 'relatorio-diario-anomalias: corpo nao escolhe destinatario (SEG-25)',
+  fn: async () => {
+    const { handler, envios, restaurar } = cenario();
+    try {
+      const r = await invoke(handler, {
+        body: { destinatarios: ['atacante@fora.test'], horas: 24 },
+      });
+      assertEquals(r.status, 200);
+      assertEquals(r.corpo.envioStatus, 'enviado');
+      assertEquals(r.corpo.destinatarios, 1);
 
-    assertEquals(envios.length, 1);
-    assertEquals(envios[0].url, 'https://api.resend.com/emails');
-    assertEquals(envios[0].body.to, ['admin@promo.test']);
-  } finally {
-    restaurar();
-  }
+      assertEquals(envios.length, 1);
+      assertEquals(envios[0].url, 'https://api.resend.com/emails');
+      assertEquals(envios[0].body.to, ['admin@promo.test']);
+    } finally {
+      restaurar();
+    }
+  },
+  ...soUm,
 });
