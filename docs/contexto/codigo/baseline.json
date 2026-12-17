@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43a76cb803b7c20903d9867bf869b573a961e93b",
+  "commit": "85a267983b6668dd7990cdab1507eac2dbbb23ca",
   "branch": "main",
-  "data_commit": "2026-12-16T23:44:56Z",
+  "data_commit": "2026-12-16T22:09:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "85a2679",
+    "data": "2026-12-16",
+    "assunto": "test(seg25): isola o mock de fetch do teste de anomalias (#1244)"
+   },
    {
     "sha": "43a76cb",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "5b47f48",
     "data": "2026-12-16",
     "assunto": "fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)"
-   },
-   {
-    "sha": "6ee345c",
-    "data": "2026-12-16",
-    "assunto": "fix(test): drena timers do unmount no afterEach global (#1232)"
    }
   ],
   "arquivos_mudados_7d": 544,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 210
+    "mudancas": 208
    },
    {
     "pasta": "src/components/contabilidade",
@@ -222,11 +222,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 12
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 11
    },
    {
@@ -239,10 +239,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 8
    },
    {
@@ -278,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 360
+    "commits": 361
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 19
+    "commits": 18
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5225,
   "arquivos_codigo": 3386,
-  "linhas_codigo": 580855,
+  "linhas_codigo": 580864,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -760,7 +760,7 @@
   },
   "supabase/functions": {
    "arquivos": 408,
-   "linhas": 77436
+   "linhas": 77445
   },
   "supabase/tests": {
    "arquivos": 2,

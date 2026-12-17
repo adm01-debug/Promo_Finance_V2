@@ -8788,7 +8788,7 @@
   {
    "arquivo": "supabase/functions/relatorio-diario-anomalias/index.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 104,
    "testa": [
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/relatorio-diario-anomalias/index.ts"

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43a76cb803b7c20903d9867bf869b573a961e93b` (2026-12-16T23:44:56Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85a267983b6668dd7990cdab1507eac2dbbb23ca` (2026-12-16T22:09:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5225 |
 | arquivos_codigo | 3386 |
-| linhas_codigo | 580855 |
+| linhas_codigo | 580864 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -505,15 +505,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (14)
 - package.json (13)
 - bun.lock (12)
-- supabase/functions/_shared/testing/contracts.registry.ts (12)
 - .github/workflows/ci.yml (11)
+- supabase/functions/_shared/testing/contracts.registry.ts (11)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/config.toml (8)
-- supabase/functions/asaas-webhook/index.ts (8)
 - .env.example (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (7)
 - docs/ci/README.md (7)
+- docs/ci/kpi.json (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `85a2679` test(seg25): isola o mock de fetch do teste de anomalias (#1244)
 - 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
 - 2026-12-16 `a043dc3` fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)
 - 2026-12-16 `e839d3e` fix(seguranca): downloads fiscais valem 10 minutos (#1215)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `993233a` fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)
 - 2026-12-16 `8a94d28` feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)
 - 2026-12-16 `4784f6e` fix(ci): evita tempestade de runs no auto-update de branches (#1211)
-- 2026-12-16 `2c4d1ec` docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

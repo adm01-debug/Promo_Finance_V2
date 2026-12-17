@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(seg25): isola o mock de fetch do teste de anomalias (#1244)",
    "infra(ci): auditoria semanal de branches sem apagar nada (#1217)",
    "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)",
    "fix(seguranca): downloads fiscais valem 10 minutos (#1215)",
-   "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)",
-   "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)"
+   "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

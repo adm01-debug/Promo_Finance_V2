@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43a76cb803b7c20903d9867bf869b573a961e93b",
+  "sha": "85a267983b6668dd7990cdab1507eac2dbbb23ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-17 00:18 UTC",
+  "generated_at": "2026-12-17 04:15 UTC",
   "files_total": 5259,
   "code_files": 4738,
-  "code_lines": 673868
+  "code_lines": 673877
  },
  "version": "1.3.2",
- "facts_hash": "107e7632fa997b3b",
+ "facts_hash": "131561129035f25c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83293,7 +83293,7 @@
   {
    "module": "supabase/functions",
    "files": 408,
-   "lines": 77844,
+   "lines": 77853,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -173815,14 +173815,6 @@
    {
     "file": "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts",
     "name": "erro no fechamento propaga em vez de responder sucesso"
-   },
-   {
-    "file": "supabase/functions/relatorio-diario-anomalias/index.test.ts",
-    "name": "relatorio-diario-anomalias: chamador sem prova de origem é 401 e não envia"
-   },
-   {
-    "file": "supabase/functions/relatorio-diario-anomalias/index.test.ts",
-    "name": "relatorio-diario-anomalias: corpo não escolhe destinatário (SEG-25)"
    },
    {
     "file": "supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts",
@@ -307128,14 +307120,10 @@
   },
   "supabase/functions/relatorio-diario-anomalias/index.test.ts": {
    "path": "supabase/functions/relatorio-diario-anomalias/index.test.ts",
-   "lines": 96,
+   "lines": 105,
    "is_test": true,
    "env": [
     "APP_BASE_URL"
-   ],
-   "tests": [
-    "relatorio-diario-anomalias: chamador sem prova de origem é 401 e não envia",
-    "relatorio-diario-anomalias: corpo não escolhe destinatário (SEG-25)"
    ],
    "side_effects": [
     "invoke("
@@ -317297,10 +317285,19 @@
   }
  },
  "git": {
-  "sha": "43a76cb803b7c20903d9867bf869b573a961e93b",
+  "sha": "85a267983b6668dd7990cdab1507eac2dbbb23ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "85a2679",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "test(seg25): isola o mock de fetch do teste de anomalias (#1244)",
+    "files": [
+     "supabase/functions/relatorio-diario-anomalias/index.test.ts"
+    ]
+   },
    {
     "sha": "43a76cb",
     "date": "2026-12-16",
@@ -317659,19 +317656,13 @@
      "src/pages/AuditLogs.tsx",
      "src/pages/AuditLogsFiltros.tsx"
     ]
-   },
-   {
-    "sha": "30816f4",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia falha (CT-04) (#1230)",
-    "files": [
-     "supabase/functions/contabilizar-evento/index.test.ts",
-     "supabase/functions/contabilizar-evento/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/relatorio-diario-anomalias/index.test.ts",
+    2
+   ],
    [
     "src/pages/Relatorios.tsx",
     2
@@ -317746,10 +317737,6 @@
    ],
    [
     "supabase/functions/_shared/destinatarios-internos_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
     1
    ]
   ]
