@@ -25,7 +25,7 @@ Deno.test('zapp-link: conversa leva o destino, a origem e o texto', () => {
   const url = buildZappConversaUrl('11999999999', { texto: 'Ola, tudo bem?', ref: 'conta-123' });
   assertEquals(
     url,
-    'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999999999&origem=finance&ref=conta-123&texto=Ola%2C+tudo+bem%3F'
+    'https://app.zappweb.app.br/?view=inbox&telefone=5511999999999&origem=finance&ref=conta-123&texto=Ola%2C+tudo+bem%3F'
   );
 });
 
