@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
+  "commit": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
   "branch": "main",
-  "data_commit": "2026-12-17T07:05:18Z",
+  "data_commit": "2026-12-17T21:40:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7550f9f",
+    "data": "2026-12-17",
+    "assunto": "fix(test): elimina timer pendente do virtualizer no unmount (#1247)"
+   },
    {
     "sha": "4a4d0cc",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "4d6284f",
     "data": "2026-12-16",
     "assunto": "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)"
-   },
-   {
-    "sha": "bb706fc",
-    "data": "2026-12-16",
-    "assunto": "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)"
    }
   ],
-  "arquivos_mudados_7d": 557,
+  "arquivos_mudados_7d": 515,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "pasta": "src/components/admin",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 365
+    "commits": 366
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 14
+    "commits": 13
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5231,
   "arquivos_codigo": 3390,
-  "linhas_codigo": 581305,
+  "linhas_codigo": 581311,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 478,
-   "linhas": 68806
+   "linhas": 68812
   },
   "src/i18n.ts": {
    "arquivos": 1,

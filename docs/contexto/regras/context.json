@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
+  "sha": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-17 07:34 UTC",
+  "generated_at": "2026-12-18 01:01 UTC",
   "files_total": 5265,
   "code_files": 4742,
-  "code_lines": 674322
+  "code_lines": 674328
  },
  "version": "1.3.2",
- "facts_hash": "8eaf4865e896e882",
+ "facts_hash": "58a49b0bf7531024",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82313,7 +82313,7 @@
   {
    "module": "src/hooks",
    "files": 478,
-   "lines": 69284,
+   "lines": 69290,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -265297,7 +265297,7 @@
   },
   "src/hooks/useVirtualRows.ts": {
    "path": "src/hooks/useVirtualRows.ts",
-   "lines": 35,
+   "lines": 41,
    "exports": [
     "function useVirtualRows"
    ],
@@ -317320,10 +317320,19 @@
   }
  },
  "git": {
-  "sha": "4a4d0ccdd277270beb8609a14925d436e0514e7a",
+  "sha": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7550f9f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(test): elimina timer pendente do virtualizer no unmount (#1247)",
+    "files": [
+     "src/hooks/useVirtualRows.ts"
+    ]
+   },
    {
     "sha": "4a4d0cc",
     "date": "2026-12-17",
@@ -317665,15 +317674,6 @@
      "supabase/functions/_shared/contract-coverage_test.ts",
      "supabase/functions/gerar-dre-tributaria/index.ts"
     ]
-   },
-   {
-    "sha": "6ee345c",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(test): drena timers do unmount no afterEach global (#1232)",
-    "files": [
-     "src/test/setup.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317714,6 +317714,10 @@
     2
    ],
    [
+    "src/hooks/useVirtualRows.ts",
+    1
+   ],
+   [
     "docs/api/ERROS.md",
     1
    ],
@@ -317751,10 +317755,6 @@
    ],
    [
     "src/lib/arquitetura/orfaos-conhecidos.json",
-    1
-   ],
-   [
-    "src/lib/arquitetura/orfaos-src.ts",
     1
    ]
   ]

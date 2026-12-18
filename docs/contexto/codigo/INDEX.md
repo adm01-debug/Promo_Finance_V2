@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a4d0ccdd277270beb8609a14925d436e0514e7a` (2026-12-17T07:05:18Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7550f9fb74bd212d76afa06926ab852e76e0dd92` (2026-12-17T21:40:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5231 |
 | arquivos_codigo | 3390 |
-| linhas_codigo | 581305 |
+| linhas_codigo | 581311 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `7550f9f` fix(test): elimina timer pendente do virtualizer no unmount (#1247)
 - 2026-12-17 `4a4d0cc` fix(fis09): heatmap tributario anual com dado real (#1195)
 - 2026-12-17 `892a669` infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)
 - 2026-12-17 `a65c205` chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `a15bcb1` fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)
 - 2026-12-16 `7ca650a` fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)
 - 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
-- 2026-12-16 `d036981` feat(fin23): organizacao desativa em vez de apagar (#1237)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

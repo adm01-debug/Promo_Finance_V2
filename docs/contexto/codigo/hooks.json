@@ -8835,7 +8835,7 @@
    "hooks_exportados": [
     "useVirtualRows"
    ],
-   "linhas": 34,
+   "linhas": 40,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
