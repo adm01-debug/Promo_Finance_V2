@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (342)",
+   "src/lib (343)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (689)",
+   "co-localizado (__tests__) (690)",
    "outro (156)",
    "co-localizado (*.test) (108)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)",
    "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)",
    "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)",
    "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
-   "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)",
-   "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)"
+   "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

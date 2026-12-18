@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9037334ba3136abb158e847e9bdddf3327cdb93",
+  "commit": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
   "branch": "main",
-  "data_commit": "2026-12-18T08:21:25-03:00",
+  "data_commit": "2026-12-18T14:59:39Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "cb7712a",
+    "data": "2026-12-18",
+    "assunto": "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)"
+   },
    {
     "sha": "e903733",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "993233a",
     "data": "2026-12-16",
     "assunto": "fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)"
-   },
-   {
-    "sha": "8a94d28",
-    "data": "2026-12-16",
-    "assunto": "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 519,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "pasta": "src/lib/__tests__",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 372
+    "commits": 373
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5240,
-  "arquivos_codigo": 3399,
-  "linhas_codigo": 582361,
+  "arquivos_total": 5242,
+  "arquivos_codigo": 3401,
+  "linhas_codigo": 582522,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1012,
+  "testes": 1013,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 257
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1281,
-   "linhas": 208763
+   "linhas": 208788
   },
   "src/config": {
    "arquivos": 3,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 614,
-   "linhas": 84767
+   "arquivos": 616,
+   "linhas": 84903
   },
   "src/main.tsx": {
    "arquivos": 1,

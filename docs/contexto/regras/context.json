@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e9037334ba3136abb158e847e9bdddf3327cdb93",
+  "sha": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 11:24 UTC",
-  "files_total": 5274,
-  "code_files": 4751,
-  "code_lines": 675387
+  "generated_at": "2026-12-18 15:00 UTC",
+  "files_total": 5276,
+  "code_files": 4753,
+  "code_lines": 675550
  },
  "version": "1.3.2",
- "facts_hash": "131ea607cc7ce35e",
+ "facts_hash": "abeb4c4e21c2fc45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1761,
+   ".ts": 1763,
    ".tsx": 1490,
    ".sql": 1351,
    ".mjs": 86,
@@ -71916,7 +71916,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "/cobrancas",
@@ -72248,7 +72248,7 @@
      "registrar_auditoria_config",
      "registrar_pagamento_titulo"
     ],
-    "deps_count": 160
+    "deps_count": 161
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -72314,7 +72314,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "/contratos",
@@ -72556,7 +72556,7 @@
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "/integracoes",
@@ -82026,7 +82026,7 @@
   {
    "module": "src/components",
    "files": 1281,
-   "lines": 210044,
+   "lines": 210069,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82707,8 +82707,8 @@
   },
   {
    "module": "src/lib",
-   "files": 614,
-   "lines": 85381,
+   "files": 616,
+   "lines": 85519,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -89195,6 +89195,7 @@
     "src/hooks/usePlanoContas.ts",
     "src/hooks/useSavedFilters.ts",
     "src/lib/seguranca/exportacao-auditada.ts",
+    "src/lib/seguranca/registrar-evento-exportacao.ts",
     "src/pages/AuditLogs.tsx",
     "src/pages/admin/shared-filters-admin/audit.ts",
     "supabase/functions/gerar-pacote-evidencias/index.ts"
@@ -164628,6 +164629,26 @@
    {
     "file": "src/lib/seguranca/__tests__/exportacao-auditada.test.ts",
     "name": "falha ao gravar a trilha não bloqueia um download já autorizado"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    "name": "registrarEventoExportacao"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    "name": "grava a exportação pela RPC log_audit, com formato e quantidade"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    "name": "não usa INSERT direto em audit_logs (RLS de escrita fechada)"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    "name": "não lança quando a trilha recusa a escrita"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    "name": "não lança quando o cliente Supabase explode"
    },
    {
     "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
@@ -250193,7 +250214,7 @@
   },
   "src/components/ui/export-menu.tsx": {
    "path": "src/components/ui/export-menu.tsx",
-   "lines": 88,
+   "lines": 113,
    "exports": [
     "function ExportMenu"
    ]
@@ -278761,6 +278782,18 @@
     }
    ]
   },
+  "src/lib/seguranca/registrar-evento-exportacao.ts": {
+   "path": "src/lib/seguranca/registrar-evento-exportacao.ts",
+   "lines": 56,
+   "exports": [
+    "interface EventoExportacao",
+    "function registrarEventoExportacao"
+   ],
+   "rpc": [
+    "log_audit"
+   ],
+   "doc": "FIN-03/FIN-04/FIN-06 (auditoria de saída de informação): toda exportação de dado de cadastro precisa deixar rastro — quem exportou, o que e quantas linhas. A escrita vai na trilha oficial (`audit_logs`, action `EXPORT`) pela RPC `log_audit` (SECURITY DEFINER): desde `20261201153000_fechar_insert_aud …"
+  },
   "src/lib/seguranca/tokens-conta-api.ts": {
    "path": "src/lib/seguranca/tokens-conta-api.ts",
    "lines": 107,
@@ -278879,6 +278912,18 @@
     "vínculo inativo não autoriza exportação",
     "sem sessão a tela já protegida por rota segue exportando",
     "falha ao gravar a trilha não bloqueia um download já autorizado"
+   ]
+  },
+  "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts": {
+   "path": "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "registrarEventoExportacao",
+    "grava a exportação pela RPC log_audit, com formato e quantidade",
+    "não usa INSERT direto em audit_logs (RLS de escrita fechada)",
+    "não lança quando a trilha recusa a escrita",
+    "não lança quando o cliente Supabase explode"
    ]
   },
   "src/lib/seguranca/__tests__/tokens-conta.test.ts": {
@@ -317697,10 +317742,21 @@
   }
  },
  "git": {
-  "sha": "e9037334ba3136abb158e847e9bdddf3327cdb93",
+  "sha": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "cb7712a",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)",
+    "files": [
+     "src/components/ui/export-menu.tsx",
+     "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+     "src/lib/seguranca/registrar-evento-exportacao.ts"
+    ]
+   },
    {
     "sha": "e903733",
     "date": "2026-12-18",
@@ -318041,17 +318097,6 @@
     "files": [
      "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql"
     ]
-   },
-   {
-    "sha": "4343af6",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)",
-    "files": [
-     "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
-     "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
-     "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -318066,6 +318111,18 @@
    [
     "scripts/integrity/baseline/schema-counts.json",
     2
+   ],
+   [
+    "src/components/ui/export-menu.tsx",
+    1
+   ],
+   [
+    "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
+    1
+   ],
+   [
+    "src/lib/seguranca/registrar-evento-exportacao.ts",
+    1
    ],
    [
     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
@@ -318121,18 +318178,6 @@
    ],
    [
     "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
-    1
-   ],
-   [
-    "src/lib/tributario/catalogos/aliquotas-referencia.ts",
-    1
-   ],
-   [
-    "src/pages/tributario/CatalogosFiscais.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
     1
    ]
   ]

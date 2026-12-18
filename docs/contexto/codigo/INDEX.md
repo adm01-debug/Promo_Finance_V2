@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9037334ba3136abb158e847e9bdddf3327cdb93` (2026-12-18T08:21:25-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb7712ab4342d0561c6b523f63c0db2d9c7f986f` (2026-12-18T14:59:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3252), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3254), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5240 |
-| arquivos_codigo | 3399 |
-| linhas_codigo | 582361 |
+| arquivos_total | 5242 |
+| arquivos_codigo | 3401 |
+| linhas_codigo | 582522 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1012 |
+| testes | 1013 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 257 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (131)
 - componentes: src/components (874), src/pages (222), src/hooks (3)
 - hooks: src/hooks (309), src/components (28), src/pages (6)
-- servicos_logica: src/lib (342), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (689), outro (156), co-localizado (*.test) (108)
+- servicos_logica: src/lib (343), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (690), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
 - 2026-12-18 `e903733` feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)
 - 2026-12-18 `14bf7c8` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)
 - 2026-12-18 `39cd91f` feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `85a2679` test(seg25): isola o mock de fetch do teste de anomalias (#1244)
 - 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
 - 2026-12-16 `a043dc3` fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)
-- 2026-12-16 `e839d3e` fix(seguranca): downloads fiscais valem 10 minutos (#1215)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

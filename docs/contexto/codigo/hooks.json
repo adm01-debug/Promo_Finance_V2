@@ -2257,7 +2257,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
