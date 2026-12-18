@@ -1104,7 +1104,15 @@ jobs:
       # aborta nomeando o que falta em vez de reportar falha enganosa.
       - name: Instalar Postgres 16 e as extensões do replay
         run: |
-          sudo apt-get update -qq
+          # So as fontes do Ubuntu: o runner traz repos de terceiros (ex.:
+          # packages.microsoft.com) que respondem 403 e abortam o update,
+          # derrubando o job por motivos alheios ao repositorio.
+          sudo apt-get update -qq \
+            -o Dir::Etc::sourceparts=/dev/null \
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources \
+          || sudo apt-get update -qq \
+            -o Dir::Etc::sourceparts=/dev/null \
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             postgresql-16 postgresql-16-cron postgresql-contrib
           # pg_net nao tem pacote em Debian/Ubuntu; o script instala o stub
