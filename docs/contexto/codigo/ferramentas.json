@@ -1682,10 +1682,6 @@
     "arquivos": 7
    },
    {
-    "host": "zapp-web-v2.vercel.app",
-    "arquivos": 7
-   },
-   {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
     "arquivos": 6
    },
@@ -1695,6 +1691,10 @@
    },
    {
     "host": "app.test",
+    "arquivos": 5
+   },
+   {
+    "host": "app.zappweb.app.br",
     "arquivos": 5
    },
    {
@@ -1819,6 +1819,10 @@
    },
    {
     "host": "x.com",
+    "arquivos": 2
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
     "arquivos": 2
    },
    {

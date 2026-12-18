@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)",
    "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
    "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)",
    "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)",
-   "fix(financeiro): quorum de aprovação por faixa de valor (#1179)",
-   "fix(test): elimina timer pendente do virtualizer no unmount (#1247)"
+   "fix(financeiro): quorum de aprovação por faixa de valor (#1179)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

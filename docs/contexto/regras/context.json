@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
+  "sha": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 05:39 UTC",
+  "generated_at": "2026-12-18 09:01 UTC",
   "files_total": 5272,
   "code_files": 4749,
-  "code_lines": 675203
+  "code_lines": 675209
  },
  "version": "1.3.2",
- "facts_hash": "91a33c85c3058d21",
+ "facts_hash": "1da915c0900b7012",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82708,7 +82708,7 @@
   {
    "module": "src/lib",
    "files": 612,
-   "lines": 85286,
+   "lines": 85288,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -83303,7 +83303,7 @@
   {
    "module": "supabase/functions",
    "files": 409,
-   "lines": 78165,
+   "lines": 78169,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -272031,7 +272031,7 @@
   },
   "src/lib/zappWeb.ts": {
    "path": "src/lib/zappWeb.ts",
-   "lines": 60,
+   "lines": 62,
    "exports": [
     "const zappBaseUrl",
     "const normalizarTelefoneZapp",
@@ -296616,7 +296616,7 @@
   },
   "supabase/functions/_shared/zapp-link.ts": {
    "path": "supabase/functions/_shared/zapp-link.ts",
-   "lines": 64,
+   "lines": 68,
    "exports": [
     "function zappBaseUrl",
     "function normalizarTelefoneZapp",
@@ -317606,10 +317606,23 @@
   }
  },
  "git": {
-  "sha": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
+  "sha": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "14bf7c8",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)",
+    "files": [
+     "src/lib/__tests__/zappWeb.test.ts",
+     "src/lib/zappWeb.ts",
+     "supabase/functions/_shared/zapp-link.ts",
+     "supabase/functions/_shared/zapp-link_test.ts",
+     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
+    ]
+   },
    {
     "sha": "39cd91f",
     "date": "2026-12-18",
@@ -317948,17 +317961,6 @@
      "src/pages/Relatorios.catalogo.ts",
      "src/pages/Relatorios.tsx"
     ]
-   },
-   {
-    "sha": "bb706fc",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(cobranca): pagamento Asaas sem título grava com empresa e cliente corretos (#1233)",
-    "files": [
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317977,6 +317979,26 @@
    [
     "scripts/integrity/baseline/schema-counts.json",
     2
+   ],
+   [
+    "src/lib/__tests__/zappWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/zappWeb.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/zapp-link.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/zapp-link_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
+    1
    ],
    [
     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
@@ -318020,26 +318042,6 @@
    ],
    [
     "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
-    1
-   ],
-   [
-    "src/lib/reforma-tributaria/calcular-tributos.ts",
-    1
-   ],
-   [
-    "src/lib/reforma-tributaria/regras.ts",
-    1
-   ],
-   [
-    "src/pages/tributario/ComparativoRegimes.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/create-handler-gate_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
     1
    ]
   ]

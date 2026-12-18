@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
+  "commit": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
   "branch": "main",
-  "data_commit": "2026-12-18T05:22:31Z",
+  "data_commit": "2026-12-18T05:48:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "14bf7c8",
+    "data": "2026-12-18",
+    "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)"
+   },
    {
     "sha": "39cd91f",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "4784f6e",
     "data": "2026-12-16",
     "assunto": "fix(ci): evita tempestade de runs no auto-update de branches (#1211)"
-   },
-   {
-    "sha": "2c4d1ec",
-    "data": "2026-12-16",
-    "assunto": "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 199
+    "mudancas": 198
    },
    {
     "pasta": "src/components/admin",
@@ -168,11 +168,11 @@
     "mudancas": 141
    },
    {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 128
+    "pasta": "src/lib/__tests__",
+    "mudancas": 129
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "src/components/reforma-tributaria",
     "mudancas": 128
    },
    {
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 370
+    "commits": 371
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5238,
   "arquivos_codigo": 3397,
-  "linhas_codigo": 582179,
+  "linhas_codigo": 582185,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -740,7 +740,7 @@
   },
   "src/lib": {
    "arquivos": 612,
-   "linhas": 84674
+   "linhas": 84676
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 409,
-   "linhas": 77756
+   "linhas": 77760
   },
   "supabase/tests": {
    "arquivos": 2,
