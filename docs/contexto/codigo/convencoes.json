@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)",
    "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)",
    "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)",
    "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)",
-   "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
-   "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)"
+   "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

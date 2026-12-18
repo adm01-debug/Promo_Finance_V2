@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb7712ab4342d0561c6b523f63c0db2d9c7f986f` (2026-12-18T14:59:39Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce` (2026-12-18T18:01:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3254), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3254), SQL (1351), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5242 |
+| arquivos_total | 5245 |
 | arquivos_codigo | 3401 |
 | linhas_codigo | 582522 |
 | rotas | 134 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1013 |
 | workflows | 21 |
 | scripts | 137 |
-| docs_md | 257 |
+| docs_md | 260 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
@@ -503,9 +503,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (14)
-- package.json (13)
 - .github/workflows/ci.yml (12)
-- bun.lock (12)
+- package.json (12)
+- bun.lock (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
@@ -680,10 +680,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (15), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/migracao (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `4bbb795` docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)
 - 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
 - 2026-12-18 `e903733` feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)
 - 2026-12-18 `14bf7c8` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `89c64c4` fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)
 - 2026-12-16 `85a2679` test(seg25): isola o mock de fetch do teste de anomalias (#1244)
 - 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
-- 2026-12-16 `a043dc3` fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

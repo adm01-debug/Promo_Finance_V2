@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
+  "commit": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
   "branch": "main",
-  "data_commit": "2026-12-18T14:59:39Z",
+  "data_commit": "2026-12-18T18:01:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4bbb795",
+    "data": "2026-12-18",
+    "assunto": "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)"
+   },
    {
     "sha": "cb7712a",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "dbcc4bf",
     "data": "2026-12-16",
     "assunto": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)"
-   },
-   {
-    "sha": "993233a",
-    "data": "2026-12-16",
-    "assunto": "fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)"
    }
   ],
-  "arquivos_mudados_7d": 519,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -214,16 +214,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "package.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -301,19 +301,19 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 373
+    "commits": 374
    },
    {
     "autor": "Copilot",
     "commits": 65
    },
    {
-    "autor": "Claude",
+    "autor": "Copilot App",
     "commits": 6
    },
    {
-    "autor": "Copilot App",
-    "commits": 6
+    "autor": "Claude",
+    "commits": 5
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5242,
+  "arquivos_total": 5245,
   "arquivos_codigo": 3401,
   "linhas_codigo": 582522,
   "rotas": 134,
@@ -343,7 +343,7 @@
   "testes": 1013,
   "workflows": 21,
   "scripts": 137,
-  "docs_md": 257
+  "docs_md": 260
  },
  "por_pasta": {
   "docs/auditoria": {

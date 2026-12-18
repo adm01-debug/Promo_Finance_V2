@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
+  "sha": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 15:00 UTC",
-  "files_total": 5276,
+  "generated_at": "2026-12-18 18:17 UTC",
+  "files_total": 5279,
   "code_files": 4753,
   "code_lines": 675550
  },
@@ -317742,10 +317742,22 @@
   }
  },
  "git": {
-  "sha": "cb7712ab4342d0561c6b523f63c0db2d9c7f986f",
+  "sha": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4bbb795",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)",
+    "files": [
+     "docs/MIGRATION_CHECKLIST.md",
+     "docs/auditoria/BALANCO_AGENTES_2026-12-17.md",
+     "docs/migracao/ESTADO-CUTOVER.md",
+     "docs/ops/edge-functions-matrix.md"
+    ]
+   },
    {
     "sha": "cb7712a",
     "date": "2026-12-18",
@@ -318088,15 +318100,6 @@
      "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
      "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
     ]
-   },
-   {
-    "sha": "746e0b0",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)",
-    "files": [
-     "supabase/migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -318111,6 +318114,22 @@
    [
     "scripts/integrity/baseline/schema-counts.json",
     2
+   ],
+   [
+    "docs/MIGRATION_CHECKLIST.md",
+    1
+   ],
+   [
+    "docs/auditoria/BALANCO_AGENTES_2026-12-17.md",
+    1
+   ],
+   [
+    "docs/migracao/ESTADO-CUTOVER.md",
+    1
+   ],
+   [
+    "docs/ops/edge-functions-matrix.md",
+    1
    ],
    [
     "src/components/ui/export-menu.tsx",
@@ -318162,22 +318181,6 @@
    ],
    [
     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAliquotasReferencia.ts",
-    1
-   ],
-   [
-    "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
     1
    ]
   ]
