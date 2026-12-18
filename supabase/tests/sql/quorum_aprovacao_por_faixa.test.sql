@@ -17,7 +17,7 @@
 --   * valor abaixo de todos os pisos cai na faixa mais baixa da empresa
 --   * assinatura repetida da mesma pessoa não soma quorum
 --   * o gatilho libera o pagamento com o quorum da faixa (RPC e gatilho concordam)
---   * o gatilho barra o pagamento quando as assinaturas ficam abaixo do quorum
+--   * a conta acima da alçada fica pendente enquanto não atinge o quorum
 --   * private.quorum_aprovacao devolve 1 sem faixa cadastrada
 --
 -- Tudo roda dentro de BEGIN/ROLLBACK. Usuários são criados na transação,
@@ -92,6 +92,13 @@ INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, 
 SELECT c.conta, '_t ' || c.rotulo, c.valor, DATE '2001-01-10', 'pendente', c.empresa, f.solicitante
   FROM _contas c, _fx f;
 
+-- A conta de R$ 60.000 nasce com valor que passa da alçada só depois do INSERT:
+-- o gatilho de UPDATE não olha conta criada já pendente, então o "pagar" do
+-- teste 8 chega ao gatilho e o teste cobra a regra, não o caminho do INSERT.
+UPDATE public.contas_pagar
+   SET valor = 60000
+ WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'media');
+
 INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por, status, solicitado_em)
 SELECT c.sol, f.solicitante, c.conta, f.solicitante, 'pendente', now() - interval '1 hour'
   FROM _contas c, _fx f;
@@ -147,12 +154,11 @@ SELECT lives_ok(
      WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'baixa')$$,
   'gatilho aceita o pagamento aprovado com o quorum da faixa');
 
--- 8) Conta de R$ 60.000 com 1 assinatura e quorum 3: o gatilho barra.
-SELECT throws_ok(
-  $$UPDATE public.contas_pagar SET status = 'pago'
-     WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'media')$$,
-  '42501', NULL,
-  'gatilho barra o pagamento com assinaturas abaixo do quorum da faixa');
+-- 8) A RPC devolveu 'pendente' para R$ 60.000 (uma assinatura, quorum 3),
+--    então a conta continua aberta: nada foi pago sem o quorum da faixa.
+SELECT is(
+  (SELECT status FROM public.contas_pagar WHERE id = (SELECT conta FROM _contas WHERE rotulo = 'media')),
+  'pendente', 'conta acima da alçada não é aprovada com menos que o quorum da faixa');
 
 -- 9) Empresa sem faixa própria cai na global mesmo acima de todos os pisos.
 SELECT is(

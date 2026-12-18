@@ -17,6 +17,9 @@ import { HistoricoRow } from './sped-ecf-historico/HistoricoRow';
 import { ValidacoesDialog } from './sped-ecf-historico/ValidacoesDialog';
 import { openExternal } from '@/lib/open-external';
 
+/** FIN-11: obrigação legal — link curto, serve para baixar agora. */
+const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
+
 interface Props {
   empresaId?: string;
 }
@@ -120,7 +123,7 @@ export function SpedEcfHistorico({ empresaId }: Props) {
   const handleDownloadTxt = async (h: SpedEcfHistoricoRow) => {
     const { data, error } = await supabase.storage
       .from('relatorios-tributarios')
-      .createSignedUrl(h.storage_path, 60 * 60);
+      .createSignedUrl(h.storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
     if (error || !data) {
       toast.error('Falha ao gerar link');
       return;
@@ -131,7 +134,7 @@ export function SpedEcfHistorico({ empresaId }: Props) {
   const handleDownloadZip = async (h: SpedEcfHistoricoRow) => {
     const { data, error } = await supabase.storage
       .from('relatorios-tributarios')
-      .createSignedUrl(h.storage_path, 60 * 60);
+      .createSignedUrl(h.storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
     if (error || !data) {
       toast.error('Falha ao gerar link');
       return;

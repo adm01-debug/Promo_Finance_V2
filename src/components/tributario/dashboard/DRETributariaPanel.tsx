@@ -19,7 +19,7 @@ export function DRETributariaPanel({ empresaId }: Props) {
   const [periodo, setPeriodo] = useState(
     `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
   );
-  const { data: dre, isLoading } = useDRETributaria(empresaId, periodo);
+  const { data: dre, isLoading, isError } = useDRETributaria(empresaId, periodo);
 
   const exportCSV = () => {
     if (!dre) return;
@@ -74,7 +74,12 @@ export function DRETributariaPanel({ empresaId }: Props) {
       </CardHeader>
       <CardContent>
         {isLoading && <Skeleton className="h-64 w-full" />}
-        {!isLoading && !dre && (
+        {!isLoading && isError && (
+          <p className="text-sm text-destructive">
+            Não foi possível carregar a DRE tributária do período. Tente novamente.
+          </p>
+        )}
+        {!isLoading && !isError && !dre && (
           <p className="text-sm text-muted-foreground">Sem dados para o período.</p>
         )}
         {dre && (
