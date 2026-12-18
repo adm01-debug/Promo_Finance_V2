@@ -214,6 +214,22 @@ const opcionais = new Set([
   'ZAPP_MENSAGENS_TO',
   // _shared/zapp-link cai no endereco de producao do Zapp quando ausente
   'ZAPP_URL',
+  // Barramento de eventos (kit promo-tarefas): os três modos têm padrão no
+  // código -- `off` (contrato), `v1` (envelope) e `estrito` (assinatura) -- e o
+  // comportamento antigo é exatamente o padrão, então ausente não é defeito.
+  'PROMO_EVENTOS_ASSINATURA',
+  'PROMO_EVENTOS_CONTRATO',
+  'PROMO_EVENTOS_ENVELOPE',
+  // eventos-despachante cai no `integration_secrets.promo_eventos_cron` quando
+  // a var de Edge não existe (é o segredo que o pg_cron já usa).
+  'PROMO_EVENTOS_CRON_SECRET',
+  // Sem destinos em `evento_destinos` o despachante não tem a quem entregar;
+  // a var só é necessária quando alguém assina o barramento.
+  'PROMO_EVENTOS_WEBHOOK_SECRETS',
+  // tarefas-api/tarefas-inbox: `lerSegredos` de segredo vazio resolve para uma
+  // lista vazia e o handler responde 401 `segredo_ausente` em vez de quebrar --
+  // o módulo nunca esteve exposto e continua inerte até alguém provisionar.
+  'PROMO_TAREFAS_WEBHOOK_SECRETS',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,
@@ -268,22 +284,18 @@ const SECRETS_CI_OPT_IN = new Set([
   // emite as duas assercoes como `unverified` quando ausente (linhas 83 e 91).
   'TEST_ADMIN_JWT',
 ]);
-const ci = [...ciSet]
-  .sort(porNome)
-  .map((name) => ({
-    name,
-    scope: 'ci',
-    required: !SECRETS_CI_OPT_IN.has(name),
-    dest: 'github_actions',
-  }));
-const ciVars = [...ciVarSet]
-  .sort(porNome)
-  .map((name) => ({
-    name,
-    scope: 'ci',
-    required: !VARS_OPT_IN.has(name),
-    dest: 'github_actions_vars',
-  }));
+const ci = [...ciSet].sort(porNome).map((name) => ({
+  name,
+  scope: 'ci',
+  required: !SECRETS_CI_OPT_IN.has(name),
+  dest: 'github_actions',
+}));
+const ciVars = [...ciVarSet].sort(porNome).map((name) => ({
+  name,
+  scope: 'ci',
+  required: !VARS_OPT_IN.has(name),
+  dest: 'github_actions_vars',
+}));
 
 const freshVars = [...frontend, ...edge, ...ci, ...ciVars];
 
