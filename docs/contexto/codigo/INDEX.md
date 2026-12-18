@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75fd4bdafee535e628106c5632e0c2b8cb4c78c2` (2026-12-18T03:41:00Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `39cd91f49e5163f89cccd16875e9e8dd4a91f84a` (2026-12-18T05:22:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3245), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3250), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5233 |
-| arquivos_codigo | 3392 |
-| linhas_codigo | 581692 |
+| arquivos_total | 5238 |
+| arquivos_codigo | 3397 |
+| linhas_codigo | 582179 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 143 |
-| componentes | 1102 |
-| hooks | 346 |
+| componentes | 1103 |
+| hooks | 347 |
 | edge_functions | 123 |
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1009 |
+| testes | 1011 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 257 |
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (873), src/pages (222), src/hooks (3)
-- hooks: src/hooks (308), src/components (28), src/pages (6)
-- servicos_logica: src/lib (340), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (686), outro (156), co-localizado (*.test) (108)
+- componentes: src/components (874), src/pages (222), src/hooks (3)
+- hooks: src/hooks (309), src/components (28), src/pages (6)
+- servicos_logica: src/lib (341), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (688), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -104,9 +104,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/security | 0 | 0 | 11 | 17 | 2 | 13 |
 | components/shared | 0 | 0 | 19 | 5 | 1 | 6 |
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
-| components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
+| components/tributario | 0 | 0 | 79 | 67 | 13 | 50 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 5 |
-| hooks | 0 | 0 | 293 | 581 | 65 | 230 |
+| hooks | 0 | 0 | 294 | 583 | 65 | 231 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 94 | 15 | 4 | 13 |
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-contingency | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
-| lib/tributario | 0 | 0 | 136 | 0 | 0 | 14 |
+| lib/tributario | 0 | 0 | 137 | 0 | 0 | 14 |
 | pages | 11 | 64 | 110 | 455 | 54 | 210 |
 | pages/admin | 0 | 16 | 25 | 157 | 18 | 83 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
@@ -129,8 +129,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/configuracoes | 0 | 4 | 14 | 6 | 0 | 7 |
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
-| pages/tributario | 0 | 43 | 99 | 118 | 21 | 71 |
-| routes | 0 | 0 | 17 | 609 | 77 | 253 |
+| pages/tributario | 0 | 43 | 99 | 120 | 21 | 72 |
+| routes | 0 | 0 | 17 | 611 | 77 | 253 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `39cd91f` feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)
 - 2026-12-18 `75fd4bd` feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)
 - 2026-12-18 `5f921a6` fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)
 - 2026-12-18 `1ddbea0` fix(financeiro): quorum de aprovação por faixa de valor (#1179)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `e839d3e` fix(seguranca): downloads fiscais valem 10 minutos (#1215)
 - 2026-12-16 `23454d2` fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)
 - 2026-12-16 `c6628f1` fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)
-- 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 361,
+ "total": 362,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 340,
+  "lib": 341,
   "python": 15
  },
  "arquivos": [
@@ -795,7 +795,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 380,
+   "usado_por": 381,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -5133,10 +5133,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/contabilidade",
     "components/reforma-tributaria",
+    "components/tributario",
     "lib/contabilidade",
     "lib/reforma-tributaria",
     "lib/tributario",
@@ -7266,6 +7267,36 @@
     "lib/tributario"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+   "camada": "lib",
+   "exports": [
+    "AliquotaReferencia",
+    "ROTULO_TRIBUTO_REFERENCIA",
+    "ResumoAliquotaReferencia",
+    "TributoAliquotaReferencia",
+    "divergenciaEmPontosPercentuais",
+    "fracaoDePercentual",
+    "resumirAliquotasReferencia"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

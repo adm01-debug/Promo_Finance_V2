@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1102,
+ "total": 1103,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -11657,7 +11657,7 @@
     "AbasCatalogosFiscais"
    ],
    "export_default": null,
-   "linhas": 21,
+   "linhas": 22,
    "dominio": "components/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -11802,6 +11802,22 @@
    "linhas": 102,
    "dominio": "components/tributario",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
+   "exports": [
+    "AliquotasReferenciaTab"
+   ],
+   "export_default": null,
+   "linhas": 186,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useResumoAliquotaReferencia"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12774,7 +12790,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -12812,7 +12828,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 515,
+   "usado_por": 516,
    "orfao": false
   },
   {
@@ -12902,7 +12918,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 542,
+   "usado_por": 543,
    "orfao": false
   },
   {
@@ -13641,7 +13657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 209,
+   "usado_por": 210,
    "orfao": false
   },
   {
@@ -13740,7 +13756,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -13833,7 +13849,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 159,
    "orfao": false
   },
   {
@@ -16593,7 +16609,7 @@
     "CatalogosFiscais"
    ],
    "export_default": "CatalogosFiscais",
-   "linhas": 440,
+   "linhas": 443,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useCatalogosFiscais"

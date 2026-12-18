@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 346,
+ "total": 347,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1535,6 +1535,29 @@
     "src/components/layout/sidebar/SidebarNavGroups.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAliquotasReferencia.ts",
+   "hooks_exportados": [
+    "useAliquotasReferencia",
+    "useResumoAliquotaReferencia"
+   ],
+   "linhas": 49,
+   "dominio": "hooks",
+   "tabelas": [
+    "catalogo_aliquota_referencia"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useAnalisesCredito.ts",

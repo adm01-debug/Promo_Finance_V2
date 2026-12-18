@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75fd4bdafe` · branch `main` · 2026-12-18 03:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39cd91f49e` · branch `main` · 2026-12-18 05:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1745,7 +1745,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SeverityKey | critica \| alta \| media \| baixa | `src/components/shared/AdvancedSearchPopover.tsx` |
 | GrupoSituacao | regular \| irregular \| encerrada \| desconhecida | `src/components/shared/situacao-cadastral.utils.ts` |
 | Theme | light \| dark \| system | `src/components/theme/ThemeContext.ts` |
-| AbaCatalogos | coerencia \| benchmarks \| beneficios | `src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx` |
+| AbaCatalogos | coerencia \| benchmarks \| beneficios \| aliquotas | `src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx` |
 | StatusNFOCR | pendente \| processando \| processada \| erro | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts` |
 | IMPOSTOS_PRINCIPAIS | 'ICMS', 'PIS', 'COFINS', 'IPI' | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts` |
 | CAMPOS_TEXTO | 'numero', 'serie', 'chave_acesso', 'nome_emitente', 'cnpj_emitente', 'nome_destinatario', 'cnpj_destinatario', 'data_emissao', | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts` |
@@ -1909,6 +1909,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AtividadePresumido | comercio \| industria \| servicos_geral \| servicos_profissionais \| transporte_cargas \| transporte_passageiros \| servicos_hospitalares | `src/lib/tributario/calculadora/types.ts` |
 | CatalogoId | ufs \| interestaduais \| faixas_simples \| itens_iss \| ncms \| protocolos_st | `src/lib/tributario/catalogos/alertas.ts` |
 | SeveridadeAlerta | critico \| atencao | `src/lib/tributario/catalogos/alertas.ts` |
+| TributoAliquotaReferencia | cbs \| ibs_uf \| ibs_mun | `src/lib/tributario/catalogos/aliquotas-referencia.ts` |
 | CampoDivergenteIss | ausente \| excedente \| duplicado \| retencao \| aliquota_minima \| aliquota_maxima | `src/lib/tributario/catalogos/coerencia-iss.ts` |
 | CampoDivergenteMva | sem_protocolo \| ncm_desconhecido \| mva_divergente \| mva_invalida \| vinculo_duplicado \| vigencia_invalida \| protocolo_sem_ufs \| uf_invalida \| cobertura_parcial | `src/lib/tributario/catalogos/coerencia-mva.ts` |
 | CampoDivergenteNcm | ausente \| duplicado \| codigo_invalido \| aliquota_ipi \| monofasico \| mva_padrao | `src/lib/tributario/catalogos/coerencia-ncm.ts` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AcaoProcessamento | processar \| reabrir | `src/lib/webhooks/eventos.ts` |
 | VALID_TABS | 'inicio', 'plano', 'lancamentos', 'razao', 'livro-razao', 'balancete', 'indices', 'dre', 'auto', 'elisao', 'integracoes', 'auditoria', 'ecd', 'ecf', | `src/pages/Contabilidade.helpers.ts` |
 | EventKind | jit \| profile_sync | `src/pages/admin/AuditSsoProfileSync.helpers.ts` |
-| StatusBucket | all \| 2xx \| 4xx \| 5xx | `src/pages/admin/ScimAudit.types.ts` |
-| … +61 linhas — lista completa em `context.json` | | |
+| … +62 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6121,7 +6121,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1015 linhas — lista completa em `context.json` | |
+| … +1016 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6205,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7549 testes em 780 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7558 testes em 782 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6509,7 +6509,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
-| … +480 linhas — lista completa em `context.json` | | |
+| … +482 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7133,4 +7133,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `limiter.limit()` deles executam simultaneamente. Cada lançamento | `src/hooks/useLancamentosContabeis.ts` |
 | - limit 1, mais recente | `src/hooks/useLastSsoProfileSync.ts` |
 | * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
-| … +859 linhas — lista completa em `context.json` | |
+| … +860 linhas — lista completa em `context.json` | |

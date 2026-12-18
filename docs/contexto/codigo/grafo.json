@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2404,
- "arestas": 10544,
+ "nos": 2407,
+ "arestas": 10557,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 543
+   "importado_por": 544
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 516
+   "importado_por": 517
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 383
+   "importado_por": 384
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -34,19 +34,19 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 209
+   "importado_por": 210
   },
   {
    "arquivo": "src/components/ui/label.tsx",
    "importado_por": 205
   },
   {
-   "arquivo": "src/hooks/useAuth.tsx",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 176
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 175
+   "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 176
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 159
+   "importado_por": 160
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 100
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -345,9 +345,19 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/tributario",
+   "depende_de": 11,
+   "importado_por": 3
+  },
+  {
    "modulo": "contexts",
    "depende_de": 2,
    "importado_por": 12
+  },
+  {
+   "modulo": "pages/tributario",
+   "depende_de": 11,
+   "importado_por": 3
   },
   {
    "modulo": "components/conciliacao",
@@ -363,16 +373,6 @@
    "modulo": "config",
    "depende_de": 0,
    "importado_por": 13
-  },
-  {
-   "modulo": "hooks/financial",
-   "depende_de": 6,
-   "importado_por": 7
-  },
-  {
-   "modulo": "pages/tributario",
-   "depende_de": 11,
-   "importado_por": 2
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

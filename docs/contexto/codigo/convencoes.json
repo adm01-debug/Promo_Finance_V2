@@ -6,22 +6,22 @@
    "src/pages (131)"
   ],
   "componentes": [
-   "src/components (873)",
+   "src/components (874)",
    "src/pages (222)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (308)",
+   "src/hooks (309)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (340)",
+   "src/lib (341)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (686)",
+   "co-localizado (__tests__) (688)",
    "outro (156)",
    "co-localizado (*.test) (108)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 44,
  "extensao_componentes": [
-  ".tsx (1102)"
+  ".tsx (1103)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
    "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)",
    "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)",
    "fix(financeiro): quorum de aprovação por faixa de valor (#1179)",
-   "fix(test): elimina timer pendente do virtualizer no unmount (#1247)",
-   "fix(fis09): heatmap tributario anual com dado real (#1195)"
+   "fix(test): elimina timer pendente do virtualizer no unmount (#1247)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

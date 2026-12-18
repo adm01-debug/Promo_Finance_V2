@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
+  "sha": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 03:42 UTC",
-  "files_total": 5267,
-  "code_files": 4744,
-  "code_lines": 674711
+  "generated_at": "2026-12-18 05:39 UTC",
+  "files_total": 5272,
+  "code_files": 4749,
+  "code_lines": 675203
  },
  "version": "1.3.2",
- "facts_hash": "3446d3e3d25c5e23",
+ "facts_hash": "91a33c85c3058d21",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,8 +354,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1756,
-   ".tsx": 1488,
+   ".ts": 1759,
+   ".tsx": 1490,
    ".sql": 1351,
    ".mjs": 86,
    ".py": 46,
@@ -78297,7 +78297,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1282,
+  "components_count": 1284,
   "hooks": [
    {
     "name": "useContacts",
@@ -78782,6 +78782,14 @@
    {
     "name": "useAlertasTributariosCount",
     "file": "src/hooks/useAlertasTributariosCount.ts"
+   },
+   {
+    "name": "useAliquotasReferencia",
+    "file": "src/hooks/useAliquotasReferencia.ts"
+   },
+   {
+    "name": "useResumoAliquotaReferencia",
+    "file": "src/hooks/useAliquotasReferencia.ts"
    },
    {
     "name": "useAnalisesCredito",
@@ -82017,8 +82025,8 @@
   },
   {
    "module": "src/components",
-   "files": 1279,
-   "lines": 209675,
+   "files": 1281,
+   "lines": 209959,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82311,8 +82319,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 478,
-   "lines": 69312,
+   "files": 479,
+   "lines": 69362,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82349,6 +82357,7 @@
     "blocked_ips",
     "boletos",
     "budgets",
+    "catalogo_aliquota_referencia",
     "categorias",
     "centros_custo",
     "ci_security_gate_events",
@@ -82530,6 +82539,7 @@
     "useAlertasPreditivos.ts: AlertaPreditivo, useAlertasPreditivos",
     "useAlertasTributarios.ts: TipoAlerta, PrioridadeAlerta, AlertaTributario, ALERTA_CONFIG, useAlertasTributarios",
     "useAlertasTributariosCount.ts: useAlertasTributariosCount",
+    "useAliquotasReferencia.ts: useAliquotasReferencia, useResumoAliquotaReferencia",
     "useAnalisesCredito.ts: StatusAnaliseCredito, FiltroAnaliseCredito, AlertaCredito, DadosCnpjaAnalise, AnaliseCredito, DecisaoCreditoInput",
     "useAnomaliaAuditHistory.ts: AnomaliaAuditEntry, useAnomaliaAuditHistory",
     "useAnomaliaDetalhe.ts: EntidadeRelacionada, PontoHistorico, useAnomaliaDetalhe",
@@ -82552,8 +82562,7 @@
     "useAuditoriaCFC.ts: PrefixoIncorreto, AuditoriaCFCResult, useAuditoriaCFC",
     "useAuditoriaCompliance.ts: AchamentoAuditoria, ResumoAuditoria, useAuditoriaCompliance",
     "useAuditoriaIA.ts: AuditoriaIARow, useAuditoriaIA",
-    "useAuditoriaLancamentos.ts: AuditoriaLancamentoRow, UseAuditoriaLancamentosParams, useAuditoriaLancamentos",
-    "useAuth.tsx: AppRole, RawAppRole, Profile, AuthContextType, AuthContext, useAuth"
+    "useAuditoriaLancamentos.ts: AuditoriaLancamentoRow, UseAuditoriaLancamentosParams, useAuditoriaLancamentos"
    ],
    "docs": [
     "anomaliaPreferencesValidation.ts: Validações puras para preferências de alerta de anomalias. Espelha as restrições do trigger Postgres `validate_user_anomalia_preferences` e adiciona regras de UX que evitam \"configurações zumbi\" (ex.: ativar toasts sem nenhuma severidade ou sem nenhuma ação clicável). Mantido sem dependência de Reac …",
@@ -82607,6 +82616,7 @@
     "src/hooks/useAlertasPreditivos.ts",
     "src/hooks/useAlertasTributarios.ts",
     "src/hooks/useAlertasTributariosCount.ts",
+    "src/hooks/useAliquotasReferencia.ts",
     "src/hooks/useAnalisesCredito.ts",
     "src/hooks/useAnomaliaAuditHistory.ts",
     "src/hooks/useAnomaliaDetalhe.ts",
@@ -82667,8 +82677,7 @@
     "src/hooks/useCnaes.ts",
     "src/hooks/useCnpjaLookup.ts",
     "src/hooks/useCobrancas.ts",
-    "src/hooks/useComparativoConformidade.ts",
-    "src/hooks/useComparativoRegimes.ts"
+    "src/hooks/useComparativoConformidade.ts"
    ]
   },
   {
@@ -82698,8 +82707,8 @@
   },
   {
    "module": "src/lib",
-   "files": 610,
-   "lines": 85131,
+   "files": 612,
+   "lines": 85286,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82909,7 +82918,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54153,
+   "lines": 54156,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -84319,7 +84328,8 @@
    },
    "catalogo_aliquota_referencia": {
     "select": [
-     "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx"
+     "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
+     "src/hooks/useAliquotasReferencia.ts"
     ]
    },
    "catalogo_cclasstrib": {
@@ -87130,8 +87140,13 @@
     "period"
    ],
    "catalogo_aliquota_referencia": [
+    "aliquota",
+    "ano",
     "carregado_em",
-    "tributo"
+    "fonte",
+    "municipio_ibge",
+    "tributo",
+    "uf"
    ],
    "catalogo_cclasstrib": [
     "cclasstrib",
@@ -92489,7 +92504,7 @@
    {
     "file": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
     "name": "AbaCatalogos",
-    "values": "coerencia | benchmarks | beneficios"
+    "values": "coerencia | benchmarks | beneficios | aliquotas"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
@@ -93305,6 +93320,11 @@
     "file": "src/lib/tributario/catalogos/alertas.ts",
     "name": "SeveridadeAlerta",
     "values": "critico | atencao"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+    "name": "TributoAliquotaReferencia",
+    "values": "cbs | ibs_uf | ibs_mun"
    },
    {
     "file": "src/lib/tributario/catalogos/coerencia-iss.ts",
@@ -96057,6 +96077,10 @@
    {
     "file": "src/components/tributario/CsvImportDialog.tsx",
     "msg": "Nenhuma linha válida encontrada."
+   },
+   {
+    "file": "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
+    "msg": ";\nimport { Skeleton } from "
    },
    {
     "file": "src/components/tributario/dashboard/AssistenteFechamentoMensal.tsx",
@@ -101837,6 +101861,10 @@
    {
     "file": "src/lib/tributario/catalogos/alertas.ts",
     "text": "* Valor conhecido pelo motor/pela regra legal (null quando inaplicável). */"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+    "text": "telemetria administrativa; as calculadoras usavam apenas"
    },
    {
     "file": "src/lib/tributario/catalogos/cclasstrib-reducao.ts",
@@ -150546,6 +150574,22 @@
     "name": "admin exclui só após confirmar"
    },
    {
+    "file": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+    "name": "AliquotasReferenciaTab"
+   },
+   {
+    "file": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+    "name": "compara referência e motor linha a linha"
+   },
+   {
+    "file": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+    "name": "avisa quando o catálogo não devolveu nenhuma alíquota do ano"
+   },
+   {
+    "file": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+    "name": "mostra erro de leitura sem esconder o cronograma do motor"
+   },
+   {
     "file": "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
     "name": "BeneficiosUFLista"
    },
@@ -169444,6 +169488,26 @@
    {
     "file": "src/lib/tributario/calculadora/__tests__/regimes.test.ts",
     "name": "categorias novas da LC 214/2025 aplicam alíquota na base de bens"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    "name": "catalogo de alíquotas de referência"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    "name": "converte pontos percentuais do cronograma para fração"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    "name": "resume CBS, IBS estadual e a média municipal do ano"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    "name": "sem parcela municipal não inventa total"
+   },
+   {
+    "file": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    "name": "mede a divergência entre motor (p.p.) e referência (fração)"
    },
    {
     "file": "src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts",
@@ -248152,7 +248216,7 @@
   },
   "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx": {
    "path": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-   "lines": 22,
+   "lines": 23,
    "exports": [
     "type AbaCatalogos",
     "function AbasCatalogosFiscais"
@@ -248160,7 +248224,7 @@
    "enums": [
     {
      "name": "AbaCatalogos",
-     "values": "coerencia | benchmarks | beneficios"
+     "values": "coerencia | benchmarks | beneficios | aliquotas"
     }
    ]
   },
@@ -248358,6 +248422,29 @@
      "refines": [],
      "chain": []
     }
+   ]
+  },
+  "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx": {
+   "path": "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
+   "lines": 187,
+   "exports": [
+    "function AliquotasReferenciaTab"
+   ],
+   "errors": [
+    ";\nimport { Skeleton } from "
+   ],
+   "doc": "Alíquotas de referência do IBS/CBS publicadas pela RFB, ano a ano. Existe porque a calculadora usava só `CRONOGRAMA_OFICIAL` (valores do cronograma de transição) enquanto o catálogo oficial — alimentado pela edge `sync-aliquota-referencia` — não era lido em lugar nenhum fora do painel de telemetria …"
+  },
+  "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx": {
+   "path": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "doc": "A aba mostra a alíquota oficial da RFB ao lado do valor que o motor aplica, porque até aqui o catálogo alimentado pela edge não era lido por nenhuma calculadora.",
+   "tests": [
+    "AliquotasReferenciaTab",
+    "compara referência e motor linha a linha",
+    "avisa quando o catálogo não devolveu nenhuma alíquota do ano",
+    "mostra erro de leitura sem esconder o cronograma do motor"
    ]
   },
   "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx": {
@@ -252323,6 +252410,35 @@
    "doc": "HOOK: contagem de alertas tributários não lidos",
    "hooks": [
     "useAlertasTributariosCount"
+   ]
+  },
+  "src/hooks/useAliquotasReferencia.ts": {
+   "path": "src/hooks/useAliquotasReferencia.ts",
+   "lines": 50,
+   "exports": [
+    "function useAliquotasReferencia",
+    "function useResumoAliquotaReferencia"
+   ],
+   "tables": [
+    {
+     "table": "catalogo_aliquota_referencia",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "catalogo_aliquota_referencia": [
+     "aliquota",
+     "ano",
+     "carregado_em",
+     "fonte",
+     "municipio_ibge",
+     "tributo",
+     "uf"
+    ]
+   },
+   "hooks": [
+    "useAliquotasReferencia",
+    "useResumoAliquotaReferencia"
    ]
   },
   "src/hooks/useAnalisesCredito.ts": {
@@ -282497,6 +282613,29 @@
     }
    ]
   },
+  "src/lib/tributario/catalogos/aliquotas-referencia.ts": {
+   "path": "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+   "lines": 93,
+   "exports": [
+    "type TributoAliquotaReferencia",
+    "interface AliquotaReferencia",
+    "const ROTULO_TRIBUTO_REFERENCIA",
+    "function fracaoDePercentual",
+    "interface ResumoAliquotaReferencia",
+    "function resumirAliquotasReferencia",
+    "function divergenciaEmPontosPercentuais"
+   ],
+   "enums": [
+    {
+     "name": "TributoAliquotaReferencia",
+     "values": "cbs | ibs_uf | ibs_mun"
+    }
+   ],
+   "rule_comments": [
+    "telemetria administrativa; as calculadoras usavam apenas"
+   ],
+   "doc": "Catálogo oficial de alíquotas de referência do IBS/CBS (RFB, dados abertos). A tabela `catalogo_aliquota_referencia` é alimentada pela edge `sync-aliquota-referencia` e é a série que diz quanto é a alíquota de referência em cada ano e ente. Até aqui ela só era lida no painel de telemetria administra …"
+  },
   "src/lib/tributario/catalogos/cclasstrib-reducao.ts": {
    "path": "src/lib/tributario/catalogos/cclasstrib-reducao.ts",
    "lines": 83,
@@ -283189,6 +283328,18 @@
     "* Fim de vigência; `null` = vigente por prazo indeterminado. */"
    ],
    "doc": "CATÁLOGOS FISCAIS — Tipos da camada de acesso ao banco Fonte de verdade versionada: tabelas públicas de catálogo."
+  },
+  "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts": {
+   "path": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "catalogo de alíquotas de referência",
+    "converte pontos percentuais do cronograma para fração",
+    "resume CBS, IBS estadual e a média municipal do ano",
+    "sem parcela municipal não inventa total",
+    "mede a divergência entre motor (p.p.) e referência (fração)"
+   ]
   },
   "src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts": {
    "path": "src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts",
@@ -290896,7 +291047,7 @@
   },
   "src/pages/tributario/CatalogosFiscais.tsx": {
    "path": "src/pages/tributario/CatalogosFiscais.tsx",
-   "lines": 441,
+   "lines": 444,
    "exports": [
     "function CatalogosFiscais"
    ],
@@ -317455,10 +317606,25 @@
   }
  },
  "git": {
-  "sha": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
+  "sha": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "39cd91f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
+    "files": [
+     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+     "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
+     "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+     "src/hooks/useAliquotasReferencia.ts",
+     "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+     "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+     "src/pages/tributario/CatalogosFiscais.tsx"
+    ]
+   },
    {
     "sha": "75fd4bd",
     "date": "2026-12-18",
@@ -317793,25 +317959,6 @@
      "supabase/functions/asaas-webhook/index.test.ts",
      "supabase/functions/asaas-webhook/index.ts"
     ]
-   },
-   {
-    "sha": "1d83632",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) (#1229)",
-    "files": [
-     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v2.json",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317832,16 +317979,32 @@
     2
    ],
    [
-    "supabase/functions/_shared/validation.ts",
-    2
+    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+    1
    ],
    [
-    "supabase/functions/asaas-webhook/index.test.ts",
-    2
+    "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
+    1
    ],
    [
-    "supabase/functions/asaas-webhook/index.ts",
-    2
+    "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAliquotasReferencia.ts",
+    1
+   ],
+   [
+    "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
+    1
+   ],
+   [
+    "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+    1
+   ],
+   [
+    "src/pages/tributario/CatalogosFiscais.tsx",
+    1
    ],
    [
     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
@@ -317877,22 +318040,6 @@
    ],
    [
     "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-ai-analyzer/index.ts",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "src/hooks/useVirtualRows.ts",
-    1
-   ],
-   [
-    "docs/api/ERROS.md",
     1
    ]
   ]

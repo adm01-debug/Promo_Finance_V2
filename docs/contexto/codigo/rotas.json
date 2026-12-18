@@ -9737,6 +9737,7 @@
    "definida_em": "src/routes/tributarioRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAliquotasReferencia",
     "useAtualizarBenchmarkSetorial",
     "useAtualizarBeneficioFiscal",
     "useAuth",
@@ -9762,6 +9763,7 @@
     "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useResumoAliquotaReferencia",
     "useSmartBack",
     "useSpring",
     "useState",
@@ -9771,6 +9773,7 @@
     "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAliquotasReferencia",
     "useAtualizarBenchmarkSetorial",
     "useAtualizarBeneficioFiscal",
     "useAuth",
@@ -9784,6 +9787,7 @@
     "useEmpresaScope",
     "useExcluirBenchmarkSetorial",
     "useExcluirBeneficioFiscal",
+    "useResumoAliquotaReferencia",
     "useSmartBack",
     "useTemVinculoAtivo",
     "useUserEmpresas"
@@ -9793,6 +9797,7 @@
     "aliquotas_iss_municipal",
     "benchmarks_setoriais",
     "beneficios_fiscais",
+    "catalogo_aliquota_referencia",
     "cnaes",
     "empresas",
     "faixas_simples_nacional",
@@ -9819,7 +9824,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,

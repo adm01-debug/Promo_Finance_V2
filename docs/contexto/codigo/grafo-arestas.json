@@ -7012,6 +7012,18 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/tributario/calculadora/index.ts"
   ],
+  "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAliquotasReferencia.ts",
+   "src/lib/reforma-tributaria/cronograma-oficial.ts",
+   "src/lib/tributario/catalogos/aliquotas-referencia.ts",
+   "src/pages/tributario/IpiIss.helpers.ts"
+  ],
   "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx": [
    "src/components/ui/badge.tsx",
    "src/lib/formatters.ts",
@@ -8041,6 +8053,10 @@
   ],
   "src/hooks/useAlertasTributariosCount.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useAliquotasReferencia.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/tributario/catalogos/aliquotas-referencia.ts"
   ],
   "src/hooks/useAnalisesCredito.ts": [
    "src/hooks/useAuth.tsx",
@@ -12074,6 +12090,7 @@
    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
    "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+   "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

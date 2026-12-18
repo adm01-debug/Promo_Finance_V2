@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
+  "commit": "39cd91f49e5163f89cccd16875e9e8dd4a91f84a",
   "branch": "main",
-  "data_commit": "2026-12-18T03:41:00Z",
+  "data_commit": "2026-12-18T05:22:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "39cd91f",
+    "data": "2026-12-18",
+    "assunto": "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)"
+   },
    {
     "sha": "75fd4bd",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "2c4d1ec",
     "data": "2026-12-16",
     "assunto": "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)"
-   },
-   {
-    "sha": "d9aad10",
-    "data": "2026-12-16",
-    "assunto": "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)"
    }
   ],
-  "arquivos_mudados_7d": 515,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 261
+    "mudancas": 263
    },
    {
     "pasta": "src/components/contabilidade",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 201
+    "mudancas": 199
    },
    {
     "pasta": "src/components/admin",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 145
+    "mudancas": 148
    },
    {
     "pasta": "src/components/ui",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 369
+    "commits": 370
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 10
+    "commits": 9
    },
    {
     "autor": "Copilot App",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5233,
-  "arquivos_codigo": 3392,
-  "linhas_codigo": 581692,
+  "arquivos_total": 5238,
+  "arquivos_codigo": 3397,
+  "linhas_codigo": 582179,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 143,
-  "componentes": 1102,
-  "hooks": 346,
+  "componentes": 1103,
+  "hooks": 347,
   "edge_functions": 123,
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1009,
+  "testes": 1011,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 257
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1279,
-   "linhas": 208396
+   "arquivos": 1281,
+   "linhas": 208678
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 478,
-   "linhas": 68834
+   "arquivos": 479,
+   "linhas": 68883
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 610,
-   "linhas": 84521
+   "arquivos": 612,
+   "linhas": 84674
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53828
+   "linhas": 53831
   },
   "src/routes": {
    "arquivos": 19,
