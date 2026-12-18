@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
+  "commit": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
   "branch": "main",
-  "data_commit": "2026-12-17T21:40:56-03:00",
+  "data_commit": "2026-12-18T01:04:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ddbea0",
+    "data": "2026-12-18",
+    "assunto": "fix(financeiro): quorum de aprovação por faixa de valor (#1179)"
+   },
    {
     "sha": "7550f9f",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "4343af6",
     "data": "2026-12-16",
     "assunto": "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)"
-   },
-   {
-    "sha": "4d6284f",
-    "data": "2026-12-16",
-    "assunto": "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)"
    }
   ],
-  "arquivos_mudados_7d": 515,
+  "arquivos_mudados_7d": 513,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -218,12 +218,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "arquivo": "bun.lock",
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 366
+    "commits": 367
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 13
+    "commits": 12
    },
    {
     "autor": "Copilot App",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
+  "sha": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 01:01 UTC",
+  "generated_at": "2026-12-18 01:12 UTC",
   "files_total": 5265,
   "code_files": 4742,
   "code_lines": 674328
@@ -317320,10 +317320,19 @@
   }
  },
  "git": {
-  "sha": "7550f9fb74bd212d76afa06926ab852e76e0dd92",
+  "sha": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1ddbea0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): quorum de aprovação por faixa de valor (#1179)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "7550f9f",
     "date": "2026-12-17",
@@ -317662,25 +317671,9 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "5b47f48",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) (#1226)",
-    "files": [
-     "src/components/tributario/dashboard/DRETributariaPanel.tsx",
-     "src/components/tributario/dashboard/__tests__/dre-tributaria-honesta.test.tsx",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/gerar-dre-tributaria/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/functions/_shared/contract-coverage_test.ts",
-    2
-   ],
    [
     "scripts/automation.config.json",
     2
@@ -317714,6 +317707,10 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
     "src/hooks/useVirtualRows.ts",
     1
    ],
@@ -317734,6 +317731,10 @@
     1
    ],
    [
+    "supabase/functions/_shared/contract-coverage_test.ts",
+    1
+   ],
+   [
     "supabase/functions/gerar-heatmap-tributario/index.test.ts",
     1
    ],
@@ -317751,10 +317752,6 @@
    ],
    [
     "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
-    1
-   ],
-   [
-    "src/lib/arquitetura/orfaos-conhecidos.json",
     1
    ]
   ]

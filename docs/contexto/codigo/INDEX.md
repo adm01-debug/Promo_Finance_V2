@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7550f9fb74bd212d76afa06926ab852e76e0dd92` (2026-12-17T21:40:56-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ddbea0e30861b72ee31469c87ac523c9a81bdc4` (2026-12-18T01:04:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -504,8 +504,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (14)
 - package.json (13)
+- .github/workflows/ci.yml (12)
 - bun.lock (12)
-- .github/workflows/ci.yml (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (11)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (8)
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `1ddbea0` fix(financeiro): quorum de aprovação por faixa de valor (#1179)
 - 2026-12-17 `7550f9f` fix(test): elimina timer pendente do virtualizer no unmount (#1247)
 - 2026-12-17 `4a4d0cc` fix(fis09): heatmap tributario anual com dado real (#1195)
 - 2026-12-17 `892a669` infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
 - 2026-12-16 `a15bcb1` fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)
 - 2026-12-16 `7ca650a` fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)
-- 2026-12-16 `94ecd98` fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
