@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f921a66e57bc6e283d94aa57f7829cbea807ce0` (2026-12-18T02:09:34Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75fd4bdafee535e628106c5632e0c2b8cb4c78c2` (2026-12-18T03:41:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3244), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3245), SQL (1351), Markdown (257), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5232 |
-| arquivos_codigo | 3391 |
-| linhas_codigo | 581512 |
+| arquivos_total | 5233 |
+| arquivos_codigo | 3392 |
+| linhas_codigo | 581692 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 342 |
 | migrations | 1254 |
 | cron_jobs | 40 |
-| testes | 1008 |
+| testes | 1009 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 257 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (873), src/pages (222), src/hooks (3)
 - hooks: src/hooks (308), src/components (28), src/pages (6)
 - servicos_logica: src/lib (340), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (685), outro (156), co-localizado (*.test) (108)
+- testes: co-localizado (__tests__) (686), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `75fd4bd` feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)
 - 2026-12-18 `5f921a6` fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)
 - 2026-12-18 `1ddbea0` fix(financeiro): quorum de aprovação por faixa de valor (#1179)
 - 2026-12-17 `7550f9f` fix(test): elimina timer pendente do virtualizer no unmount (#1247)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `23454d2` fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)
 - 2026-12-16 `c6628f1` fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)
 - 2026-12-16 `8ee4676` fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)
-- 2026-12-16 `a15bcb1` fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

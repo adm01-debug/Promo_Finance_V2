@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1008,
+ "total": 1009,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 902
+  "unit": 903
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 685
+   "arquivos": 686
   },
   {
    "padrao": "outro",
@@ -5903,6 +5903,17 @@
    "casos": 11
   },
   {
+   "arquivo": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/hooks/useComparativoRegimes.ts",
+    "src/lib/reforma-tributaria/regras.ts",
+    "src/types/reforma-tributaria.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/reforma-tributaria/__tests__/regras-tipos.test.ts",
    "tipo": "unit",
    "linhas": 141,
@@ -9600,6 +9611,7 @@
   "src/hooks/useChavesPixFornecedor.ts": 1,
   "src/hooks/useCnpjaLookup.ts": 3,
   "src/hooks/useCobrancas.ts": 1,
+  "src/hooks/useComparativoRegimes.ts": 1,
   "src/hooks/useComplianceKpis.ts": 1,
   "src/hooks/useConciliacao.ts": 1,
   "src/hooks/useConciliacaoIA.ts": 1,
@@ -9797,6 +9809,7 @@
   "src/lib/reforma-tributaria/calcular-tributos.ts": 4,
   "src/lib/reforma-tributaria/conciliacao-nota.ts": 1,
   "src/lib/reforma-tributaria/cronograma-oficial.ts": 2,
+  "src/lib/reforma-tributaria/regras.ts": 1,
   "src/lib/reforma-tributaria/simulador.ts": 1,
   "src/lib/reforma-tributaria/totalizar.ts": 1,
   "src/lib/reforma-tributaria/types.ts": 3,
@@ -9987,7 +10000,7 @@
   "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx": 1,
   "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx": 1,
   "src/routes/layoutRoutes.tsx": 1,
-  "src/types/reforma-tributaria.ts": 1,
+  "src/types/reforma-tributaria.ts": 2,
   "src/types/tipo-cobranca-rotulo.ts": 1,
   "supabase/functions/_shared/asaas-config.ts": 1,
   "supabase/functions/_shared/auth-guard.ts": 2,
@@ -10298,7 +10311,6 @@
    "src/hooks/useCertificadoAtivo.ts",
    "src/hooks/useCnaes.ts",
    "src/hooks/useComparativoConformidade.ts",
-   "src/hooks/useComparativoRegimes.ts",
    "src/hooks/useConciliacaoAudit.ts",
    "src/hooks/useConciliacaoIgnorarActions.ts",
    "src/hooks/useConciliacaoRetroativa.ts",

@@ -8322,6 +8322,7 @@
    "src/lib/tributario/obrigacoes/index.ts"
   ],
   "src/hooks/useComparativoRegimes.ts": [
+   "src/lib/reforma-tributaria/regras.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useComplianceKpis.ts": [
@@ -12105,7 +12106,8 @@
   ],
   "src/pages/tributario/ComparativoRegimes.tsx": [
    "src/components/layout/PageHeader.tsx",
-   "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx"
+   "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
+   "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/ConciliacaoTributaria.tsx": [
    "src/components/layout/PageHeader.tsx",

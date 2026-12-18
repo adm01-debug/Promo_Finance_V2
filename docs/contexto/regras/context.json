@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
+  "sha": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 02:41 UTC",
-  "files_total": 5266,
-  "code_files": 4743,
-  "code_lines": 674530
+  "generated_at": "2026-12-18 03:42 UTC",
+  "files_total": 5267,
+  "code_files": 4744,
+  "code_lines": 674711
  },
  "version": "1.3.2",
- "facts_hash": "a5562ea9ec9c3b7f",
+ "facts_hash": "3446d3e3d25c5e23",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1755,
+   ".ts": 1756,
    ".tsx": 1488,
    ".sql": 1351,
    ".mjs": 86,
@@ -82018,7 +82018,7 @@
   {
    "module": "src/components",
    "files": 1279,
-   "lines": 209653,
+   "lines": 209675,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82312,7 +82312,7 @@
   {
    "module": "src/hooks",
    "files": 478,
-   "lines": 69290,
+   "lines": 69312,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82698,8 +82698,8 @@
   },
   {
    "module": "src/lib",
-   "files": 609,
-   "lines": 84996,
+   "files": 610,
+   "lines": 85131,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82909,7 +82909,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54151,
+   "lines": 54153,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -140260,8 +140260,8 @@
    {
     "file": "src/lib/reforma-tributaria/regras.ts",
     "name": "aplicarRegimeEspecial",
-    "params": "aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial",
-    "body": "cbs: number; ibs: number"
+    "params": "aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial, adicionais?: { reducaoCBS?: number; reducaoIBS?: numb",
+    "body": "cbs: number; ibs: number; reducaoEfetivaCBS: number; reducaoEfetivaIBS: number"
    },
    {
     "file": "src/lib/reforma-tributaria/totalizar.ts",
@@ -143558,6 +143558,14 @@
    {
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
     "line": "ibsUf: (REF_IBS * 0.4) / 2,"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/regras.ts",
+    "line": "* não em 90%. Somar os percentuais é o erro que esta função existe para evitar."
+   },
+   {
+    "file": "src/lib/reforma-tributaria/regras.ts",
+    "line": "* sobre a base remanescente depois do anterior — 60% + 30% resulta em 72%,"
    },
    {
     "file": "src/lib/reforma-tributaria/simulador.ts",
@@ -164356,6 +164364,58 @@
    {
     "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
     "name": "2026 e 2029+: origem e origemIbs coincidem (ambos lei em 2026, ambos simulado de 2029+)"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "aplicarOrdemBeneficios (art. 7o-A da LC 214/2025)"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "compõe reduções em cascata em vez de somar percentuais"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "devolve a redução isolada quando há um único benefício"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "não reduz nada sem benefício e satura em 100%"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "aplicarRegimeEspecial compõe o regime da operação com benefícios adicionais"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "mantém o resultado anterior quando só há o regime da operação"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "aplica o adicional sobre a base remanescente, não sobre a original"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "devolve alíquotas intactas quando não há regime nem adicional"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "reducaoEfetivaRegimesEspeciais"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "ignora regimes inativos e reduções ausentes"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "combina dois regimes ativos pela ordem de benefícios"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "useComparativoRegimes aplica os regimes especiais da empresa"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    "name": "reduz CBS/IBS do comparativo quando há regime ativo"
    },
    {
     "file": "src/lib/reforma-tributaria/__tests__/regras-tipos.test.ts",
@@ -245607,7 +245667,7 @@
   },
   "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx": {
    "path": "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
-   "lines": 223,
+   "lines": 245,
    "exports": [
     "function ComparativoRegimesPanel"
    ],
@@ -255205,7 +255265,7 @@
   },
   "src/hooks/useComparativoRegimes.ts": {
    "path": "src/hooks/useComparativoRegimes.ts",
-   "lines": 311,
+   "lines": 333,
    "exports": [
     "interface ParametrosSimulacao",
     "interface ResultadoRegime",
@@ -277787,7 +277847,7 @@
   },
   "src/lib/reforma-tributaria/calcular-tributos.ts": {
    "path": "src/lib/reforma-tributaria/calcular-tributos.ts",
-   "lines": 179,
+   "lines": 182,
    "exports": [
     "function calcularTributosReforma"
    ],
@@ -277868,10 +277928,12 @@
   },
   "src/lib/reforma-tributaria/regras.ts": {
    "path": "src/lib/reforma-tributaria/regras.ts",
-   "lines": 129,
+   "lines": 168,
    "exports": [
     "function determinarFaseTransicao",
     "function obterAliquotasTransicao",
+    "interface RegimeEspecialEmpresaParaCalculo",
+    "function reducaoEfetivaRegimesEspeciais",
     "function aplicarRegimeEspecial",
     "function obterAliquotaIS",
     "function verificarIsencao"
@@ -277879,9 +277941,13 @@
    "calc_fns": [
     {
      "name": "aplicarRegimeEspecial",
-     "params": "aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial",
-     "body": "cbs: number; ibs: number"
+     "params": "aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial, adicionais?: { reducaoCBS?: number; reducaoIBS?: numb",
+     "body": "cbs: number; ibs: number; reducaoEfetivaCBS: number; reducaoEfetivaIBS: number"
     }
+   ],
+   "percents": [
+    "* não em 90%. Somar os percentuais é o erro que esta função existe para evitar.",
+    "* sobre a base remanescente depois do anterior — 60% + 30% resulta em 72%,"
    ]
   },
   "src/lib/reforma-tributaria/simulador.ts": {
@@ -277999,6 +278065,26 @@
     "todas as linhas declaram origem e fundamento (CBS e IBS)",
     "2027/2028: IBS é ",
     "2026 e 2029+: origem e origemIbs coincidem (ambos lei em 2026, ambos simulado de 2029+)"
+   ]
+  },
+  "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts": {
+   "path": "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "aplicarOrdemBeneficios (art. 7o-A da LC 214/2025)",
+    "compõe reduções em cascata em vez de somar percentuais",
+    "devolve a redução isolada quando há um único benefício",
+    "não reduz nada sem benefício e satura em 100%",
+    "aplicarRegimeEspecial compõe o regime da operação com benefícios adicionais",
+    "mantém o resultado anterior quando só há o regime da operação",
+    "aplica o adicional sobre a base remanescente, não sobre a original",
+    "devolve alíquotas intactas quando não há regime nem adicional",
+    "reducaoEfetivaRegimesEspeciais",
+    "ignora regimes inativos e reduções ausentes",
+    "combina dois regimes ativos pela ordem de benefícios",
+    "useComparativoRegimes aplica os regimes especiais da empresa",
+    "reduz CBS/IBS do comparativo quando há regime ativo"
    ]
   },
   "src/lib/reforma-tributaria/__tests__/regras-tipos.test.ts": {
@@ -290846,7 +290932,7 @@
   },
   "src/pages/tributario/ComparativoRegimes.tsx": {
    "path": "src/pages/tributario/ComparativoRegimes.tsx",
-   "lines": 26,
+   "lines": 28,
    "exports": [
     "function ComparativoRegimesPage"
    ]
@@ -317369,10 +317455,25 @@
   }
  },
  "git": {
-  "sha": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
+  "sha": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "75fd4bd",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)",
+    "files": [
+     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
+     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+     "src/hooks/useComparativoRegimes.ts",
+     "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+     "src/lib/reforma-tributaria/calcular-tributos.ts",
+     "src/lib/reforma-tributaria/regras.ts",
+     "src/pages/tributario/ComparativoRegimes.tsx"
+    ]
+   },
    {
     "sha": "5f921a6",
     "date": "2026-12-17",
@@ -317711,34 +317812,15 @@
      "supabase/functions/asaas-webhook/index.test.ts",
      "supabase/functions/asaas-webhook/index.ts"
     ]
-   },
-   {
-    "sha": "6b3d690",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) (#1228)",
-    "files": [
-     "supabase/functions/_shared/create-handler-gate_test.ts",
-     "supabase/functions/relatorio-diario-anomalias/index.test.ts",
-     "supabase/functions/relatorio-diario-anomalias/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/functions/_shared/create-handler-gate_test.ts",
-    2
-   ],
    [
     "scripts/automation.config.json",
     2
    ],
    [
     "src/hooks/useConciliacaoTributaria.ts",
-    2
-   ],
-   [
-    "supabase/functions/relatorio-diario-anomalias/index.test.ts",
     2
    ],
    [
@@ -317762,6 +317844,38 @@
     2
    ],
    [
+    "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
+    1
+   ],
+   [
+    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+    1
+   ],
+   [
+    "src/hooks/useComparativoRegimes.ts",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/calcular-tributos.ts",
+    1
+   ],
+   [
+    "src/lib/reforma-tributaria/regras.ts",
+    1
+   ],
+   [
+    "src/pages/tributario/ComparativoRegimes.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/create-handler-gate_test.ts",
+    1
+   ],
+   [
     "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
     1
    ],
@@ -317779,30 +317893,6 @@
    ],
    [
     "docs/api/ERROS.md",
-    1
-   ],
-   [
-    "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useHeatmapTributario.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/contract-coverage_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-heatmap-tributario/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-heatmap-tributario/index.ts",
     1
    ]
   ]

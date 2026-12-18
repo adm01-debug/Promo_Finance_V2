@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
+  "commit": "75fd4bdafee535e628106c5632e0c2b8cb4c78c2",
   "branch": "main",
-  "data_commit": "2026-12-18T02:09:34Z",
+  "data_commit": "2026-12-18T03:41:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "75fd4bd",
+    "data": "2026-12-18",
+    "assunto": "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)"
+   },
    {
     "sha": "5f921a6",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "d9aad10",
     "data": "2026-12-16",
     "assunto": "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)"
-   },
-   {
-    "sha": "746e0b0",
-    "data": "2026-12-16",
-    "assunto": "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)"
    }
   ],
-  "arquivos_mudados_7d": 514,
+  "arquivos_mudados_7d": 515,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 156
+    "mudancas": 157
    },
    {
     "pasta": "src/components/tributario",
@@ -168,12 +168,12 @@
     "mudancas": 141
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "src/components/reforma-tributaria",
     "mudancas": 128
    },
    {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 126
+    "pasta": "src/lib/__tests__",
+    "mudancas": 128
    },
    {
     "pasta": "src/components/contas-receber",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 368
+    "commits": 369
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5232,
-  "arquivos_codigo": 3391,
-  "linhas_codigo": 581512,
+  "arquivos_total": 5233,
+  "arquivos_codigo": 3392,
+  "linhas_codigo": 581692,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1008,
+  "testes": 1009,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 257
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1279,
-   "linhas": 208374
+   "linhas": 208396
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 478,
-   "linhas": 68812
+   "linhas": 68834
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 609,
-   "linhas": 84387
+   "arquivos": 610,
+   "linhas": 84521
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53826
+   "linhas": 53828
   },
   "src/routes": {
    "arquivos": 19,

@@ -5048,7 +5048,7 @@
     "calcularTributosReforma"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 181,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5149,14 +5149,16 @@
    "arquivo": "src/lib/reforma-tributaria/regras.ts",
    "camada": "lib",
    "exports": [
+    "RegimeEspecialEmpresaParaCalculo",
     "aplicarRegimeEspecial",
     "determinarFaseTransicao",
     "obterAliquotaIS",
     "obterAliquotasTransicao",
+    "reducaoEfetivaRegimesEspeciais",
     "verificarIsencao"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 167,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5165,14 +5167,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "hooks",
     "lib",
     "lib/nfe",
     "lib/reforma-tributaria"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

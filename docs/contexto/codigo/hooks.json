@@ -2234,7 +2234,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -3142,7 +3142,7 @@
    "hooks_exportados": [
     "useComparativoRegimes"
    ],
-   "linhas": 310,
+   "linhas": 332,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3155,7 +3155,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useComplianceKpis.ts",

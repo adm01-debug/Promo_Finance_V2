@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f921a66e5` · branch `main` · 2026-12-18 02:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75fd4bdafe` · branch `main` · 2026-12-18 03:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3960,9 +3960,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const anoReferencia = dados.anoReferencia ?? new Date().getFullYear(); const aliquotas = obterAliquotasTransicao(anoReferencia); const restricoes: string[] = []; // Alíquotas do ano da aquisição — base do crédito (art. 28 LC 214/2025) const aliquotaCBSCredito = aliquotas.cbs; const aliquotaIBSCredito = aliquotas.ibs; const creditoCBS = dados.valorAquisicao * (aliquotaCBSCredito / 100); const creditoIBS = dados.valorAquisicao * (aliquotaIBSCredito / 100); return { creditoCBS, creditoIBS, creditoT …
   ```
-- **aplicarRegimeEspecial(aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial)** — `src/lib/reforma-tributaria/regras.ts`
+- **aplicarRegimeEspecial(aliquotaCBS: number, aliquotaIBS: number, regime?: RegimeEspecial, adicionais?: { reducaoCBS?: number; reducaoIBS?: numb)** — `src/lib/reforma-tributaria/regras.ts`
   ```
-  cbs: number; ibs: number
+  cbs: number; ibs: number; reducaoEfetivaCBS: number; reducaoEfetivaIBS: number
   ```
 - **totalizarTributos(itens: ItemTributavel[])** — `src/lib/reforma-tributaria/totalizar.ts`
   ```
@@ -4978,6 +4978,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ibsUf: (REF_IBS * 0.2) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
 | `ibsUf: (REF_IBS * 0.3) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
 | `ibsUf: (REF_IBS * 0.4) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
+| `* não em 90%. Somar os percentuais é o erro que esta função existe para evitar.` | `src/lib/reforma-tributaria/regras.ts` |
+| `* sobre a base remanescente depois do anterior — 60% + 30% resulta em 72%,` | `src/lib/reforma-tributaria/regras.ts` |
 | `const cofinsAntigoDebito = dados.faturamentoAnual * 0.076;` | `src/lib/reforma-tributaria/simulador.ts` |
 | `const cofinsCreditoAntigo = baseCreditos * 0.076;` | `src/lib/reforma-tributaria/simulador.ts` |
 | `const icmsAntigo = faturamentoVendas * 0.18;` | `src/lib/reforma-tributaria/simulador.ts` |
@@ -5043,9 +5045,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irpjBase = lucroReal * 0.15;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisCredito = baseCreditos * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisDebito = baseNormalPisCofins * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| `if (baseCreditos < receitaLiquida * 0.3)` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
-| … +199 linhas — lista completa em `context.json` | |
+| … +201 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6205,7 +6205,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7536 testes em 779 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7549 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6374,6 +6374,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/audit-diff.test.ts` | 13 | audit-diff · computeDiff · objetos vazios ou nulos → diff vazio · classifica added/removed/changed/unchanged … |
 | `src/lib/__tests__/magic-bytes.test.ts` | 13 | detectarTipo · identifica PDF, PNG e ZIP/XLSX pelas assinaturas · identifica executáveis: PE, ELF e shebang · identifica texto UTF-8 e XML … |
 | `src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts` | 13 | manifesto de arquitetura · declara exatamente 12 módulos e 4 camadas · não possui ids duplicados · distribui os módulos entre todas as camadas … |
+| `src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts` | 13 | aplicarOrdemBeneficios (art. 7o-A da LC 214/2025) · compõe reduções em cascata em vez de somar percentuais · devolve a redução isolada quando há um único benefício · não reduz nada sem benefício e satura em 100% … |
 | `src/lib/tributario/__tests__/catalogos-coerencia-mva.test.ts` | 13 | coerência do catálogo de MVA/ST · não acusa divergência quando o catálogo está íntegro · acusa NCM sujeito à ST sem protocolo vigente · acusa MVA fora dos limites defensivos … |
 | `src/lib/tributario/__tests__/conciliacao-extrato.test.ts` | 13 | conciliacao-extrato (etapa 89) · parseCsv · parseia CSV com virgula · parseia CSV com ponto-e-virgula … |
 | `src/lib/tributario/__tests__/digest-conformidade.test.ts` | 13 | digest de conformidade — utilitários · escapa os cinco caracteres perigosos · normaliza severidades desconhecidas para baixa · formata competência e tolera formatos inesperados … |
@@ -6508,8 +6509,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
 | `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
-| `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
-| … +479 linhas — lista completa em `context.json` | | |
+| … +480 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
