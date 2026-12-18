@@ -13,8 +13,12 @@
  * abre a conversa certa e deixa o texto pronto para revisão e envio.
  */
 
-/** Endereço do Zapp em produção. `ZAPP_URL` sobrepõe. */
-const ZAPP_URL_PADRAO = 'https://zapp-web-v2.vercel.app';
+/**
+ * Endereço do Zapp em produção. `zapp-web-v2.vercel.app` responde 503
+ * `DEPLOYMENT_PAUSED`: o domínio vivo é `app.zappweb.app.br`. `ZAPP_URL`
+ * sobrepõe.
+ */
+const ZAPP_URL_PADRAO = 'https://app.zappweb.app.br';
 
 /** Teto do texto na URL; o Zapp também corta em 2000. */
 const TEXTO_MAX = 2000;
