@@ -241,7 +241,7 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
       case 'auditoria':
         return <AuditoriaCompliancePanel empresaId={escopoEmpresas} />;
       case 'comparativo':
-        return <ComparativoRegimesPanel />;
+        return <ComparativoRegimesPanel empresaId={empresaIdFiltro || undefined} />;
       case 'cashback':
         return <CashbackSimuladorPanel />;
       case 'importacao-xml':
