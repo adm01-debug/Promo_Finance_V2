@@ -12,16 +12,14 @@
  * espera o clique em Ligar — nunca disca sozinho.
  */
 
-import { env } from '@/config/env';
 import { normalizarTelefoneZapp } from '@/lib/zappWeb';
 
 /**
  * Endereço do Hello em produção (`https://hello-v3.vercel.app` responde 200).
- * `VITE_HELLO_URL` sobrepõe (homologação ou domínio próprio).
  */
-const HELLO_URL_PADRAO = 'https://hello-v3.vercel.app';
+const HELLO_URL = 'https://hello-v3.vercel.app';
 
-export const helloBaseUrl = (): string => (env.HELLO_URL ?? HELLO_URL_PADRAO).replace(/\/+$/, '');
+export const helloBaseUrl = (): string => HELLO_URL.replace(/\/+$/, '');
 
 /**
  * URL que abre no Hello a central com o telefone preenchido, ou `null` quando o
