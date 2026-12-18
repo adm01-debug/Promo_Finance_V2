@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle, Send, Mail, Phone } from 'lucide-react';
+import { MessageCircle, Send, Mail, Phone, PhoneCall } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
 import { buildZappConversaUrl } from '@/lib/zappWeb';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { supabase } from '@/integrations/supabase/client';
 
 interface ContaReceber {
@@ -61,6 +62,12 @@ const canais = [
     label: 'SMS',
     icon: Phone,
     color: 'bg-warning/10 text-warning hover:bg-warning/20',
+  },
+  {
+    id: 'ligacao',
+    label: 'Telefone',
+    icon: PhoneCall,
+    color: 'bg-primary/10 text-primary hover:bg-primary/20',
   },
 ];
 
@@ -149,6 +156,38 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
       } finally {
         setEnviando(false);
       }
+    } else if (canal === 'ligacao') {
+      // O cobrador copiava o telefone e discava do proprio celular: sem gravacao,
+      // sem fila e sem nada registrado no titulo. Agora a chamada sai pela central
+      // (Hello V3), que preenche o softphone e espera o clique em Ligar.
+      if (!conta.cliente_id) {
+        toast.error('Título sem cliente vinculado — não é possível ligar para o cliente.');
+        return;
+      }
+      setEnviando(true);
+      try {
+        const { data: cliente, error } = await supabase
+          .from('clientes')
+          .select('telefone')
+          .eq('id', conta.cliente_id)
+          .maybeSingle();
+        if (error) {
+          toast.error('Não foi possível ler o telefone do cliente.');
+          return;
+        }
+        const url = buildHelloChamadaUrl(cliente?.telefone, {
+          ref: conta.id,
+          nome: conta.cliente_nome,
+        });
+        if (!url) {
+          toast.error('Cliente sem telefone válido cadastrado — nada foi aberto.');
+          return;
+        }
+        openExternal(url);
+        toast.success('Abrindo a chamada no Hello...');
+      } finally {
+        setEnviando(false);
+      }
     }
 
     onOpenChange(false);
@@ -199,16 +238,18 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
         </div>
 
         {/* Message */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">Mensagem</label>
-          <Textarea
-            value={mensagem}
-            onChange={(e) => setMensagem(e.target.value)}
-            placeholder={mensagemPadrao}
-            className="min-h-[120px]"
-          />
-          <p className="text-xs text-muted-foreground">Deixe vazio para usar a mensagem padrão</p>
-        </div>
+        {canal !== 'ligacao' && (
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Mensagem</label>
+            <Textarea
+              value={mensagem}
+              onChange={(e) => setMensagem(e.target.value)}
+              placeholder={mensagemPadrao}
+              className="min-h-[120px]"
+            />
+            <p className="text-xs text-muted-foreground">Deixe vazio para usar a mensagem padrão</p>
+          </div>
+        )}
 
         {/* Actions */}
         <div className="flex justify-end gap-3 pt-2">
@@ -218,8 +259,12 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
           <Button className="gap-2" onClick={handleEnviar} disabled={enviando}>
             <Send className="h-4 w-4" />
             {enviando
-              ? 'Enviando SMS...'
-              : `Enviar via ${canais.find((c) => c.id === canal)?.label}`}
+              ? canal === 'sms'
+                ? 'Enviando SMS...'
+                : 'Abrindo...'
+              : canal === 'ligacao'
+                ? 'Abrir no Hello'
+                : `Enviar via ${canais.find((c) => c.id === canal)?.label}`}
           </Button>
         </div>
       </DialogContent>
