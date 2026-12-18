@@ -67,6 +67,9 @@ export function calcularTributosReforma(
     aliquotaIBS = reducoes.ibs;
     const regimeConfig = REGIMES_ESPECIAIS.find((r) => r.regime === dados.regimeEspecial);
     detalhamento.push(`Regime especial aplicado: ${regimeConfig?.descricao}`);
+    detalhamento.push(
+      `Redução efetiva acumulada (art. 7º-A): CBS ${reducoes.reducaoEfetivaCBS.toFixed(2)}% • IBS ${reducoes.reducaoEfetivaIBS.toFixed(2)}%`
+    );
     detalhamento.push(`Alíquota CBS após redução: ${aliquotaCBS.toFixed(2)}%`);
     detalhamento.push(`Alíquota IBS após redução: ${aliquotaIBS.toFixed(2)}%`);
   }

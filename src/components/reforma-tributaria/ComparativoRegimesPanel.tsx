@@ -1,5 +1,6 @@
 // COMPONENTE: COMPARATIVO DE REGIMES TRIBUTÁRIOS
 
+import { useMemo } from 'react';
 import { Calculator, Award, Shield } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,9 +19,19 @@ interface Props {
 }
 
 export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
-  const { parametros, setParametros, resultado } = useComparativoRegimes();
   const { data: regimesEspeciais, isLoading: loadingRegimes } =
     useRegimesEspeciaisEmpresa(empresaId);
+  const regimesParaCalculo = useMemo(
+    () =>
+      (regimesEspeciais ?? []).map((r) => ({
+        reducao_cbs: r.reducao_cbs ?? null,
+        reducao_ibs: r.reducao_ibs ?? null,
+        ativo: r.ativo ?? null,
+      })),
+    [regimesEspeciais]
+  );
+  const { parametros, setParametros, resultado, reducaoRegimes } =
+    useComparativoRegimes(regimesParaCalculo);
   const updateRegime = useUpdateRegimeEspecial();
 
   const chartData = resultado.resultados.map((r) => ({
@@ -179,33 +190,44 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
                   ))}
                 </div>
               ) : regimesEspeciais && regimesEspeciais.length > 0 ? (
-                <div className="space-y-3">
-                  {regimesEspeciais.map((regime) => (
-                    <div
-                      key={regime.id}
-                      className="flex items-center justify-between p-3 rounded-lg border"
-                    >
-                      <div>
-                        <p className="font-medium text-sm">{regime.regime_nome}</p>
-                        <p className="text-xs text-muted-foreground">
-                          CBS: -{regime.reducao_cbs}% • IBS: -{regime.reducao_ibs}%
-                          {regime.data_inicio && ` • Desde ${regime.data_inicio}`}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant={regime.ativo ? 'default' : 'secondary'}>
-                          {regime.ativo ? 'Ativo' : 'Inativo'}
-                        </Badge>
-                        <Switch
-                          checked={regime.ativo ?? false}
-                          onCheckedChange={(checked) =>
-                            updateRegime.mutate({ id: regime.id, ativo: checked })
-                          }
-                        />
-                      </div>
+                <>
+                  {(reducaoRegimes.cbs > 0 || reducaoRegimes.ibs > 0) && (
+                    <div className="mb-3 rounded-lg border border-primary/30 bg-primary/5 p-3">
+                      <p className="text-sm font-medium">Redução efetiva combinada (art. 7º-A)</p>
+                      <p className="text-xs text-muted-foreground">
+                        CBS: -{reducaoRegimes.cbs.toFixed(2)}% • IBS: -
+                        {reducaoRegimes.ibs.toFixed(2)}% — já aplicada neste comparativo
+                      </p>
                     </div>
-                  ))}
-                </div>
+                  )}
+                  <div className="space-y-3">
+                    {regimesEspeciais.map((regime) => (
+                      <div
+                        key={regime.id}
+                        className="flex items-center justify-between p-3 rounded-lg border"
+                      >
+                        <div>
+                          <p className="font-medium text-sm">{regime.regime_nome}</p>
+                          <p className="text-xs text-muted-foreground">
+                            CBS: -{regime.reducao_cbs}% • IBS: -{regime.reducao_ibs}%
+                            {regime.data_inicio && ` • Desde ${regime.data_inicio}`}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge variant={regime.ativo ? 'default' : 'secondary'}>
+                            {regime.ativo ? 'Ativo' : 'Inativo'}
+                          </Badge>
+                          <Switch
+                            checked={regime.ativo ?? false}
+                            onCheckedChange={(checked) =>
+                              updateRegime.mutate({ id: regime.id, ativo: checked })
+                            }
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
               ) : (
                 <p className="text-center text-muted-foreground py-6">
                   Nenhum regime especial cadastrado para esta empresa
