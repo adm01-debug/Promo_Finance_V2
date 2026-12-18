@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
+  "commit": "e9037334ba3136abb158e847e9bdddf3327cdb93",
   "branch": "main",
-  "data_commit": "2026-12-18T05:48:22-03:00",
+  "data_commit": "2026-12-18T08:21:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e903733",
+    "data": "2026-12-18",
+    "assunto": "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)"
+   },
    {
     "sha": "14bf7c8",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "8a94d28",
     "data": "2026-12-16",
     "assunto": "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)"
-   },
-   {
-    "sha": "4784f6e",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): evita tempestade de runs no auto-update de branches (#1211)"
    }
   ],
-  "arquivos_mudados_7d": 521,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "src/components/conciliacao",
@@ -286,22 +286,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Relatorios.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 371
+    "commits": 372
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5238,
-  "arquivos_codigo": 3397,
-  "linhas_codigo": 582185,
+  "arquivos_total": 5240,
+  "arquivos_codigo": 3399,
+  "linhas_codigo": 582361,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1011,
+  "testes": 1012,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 257
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1281,
-   "linhas": 208678
+   "linhas": 208763
   },
   "src/config": {
    "arquivos": 3,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 612,
-   "linhas": 84676
+   "arquivos": 614,
+   "linhas": 84767
   },
   "src/main.tsx": {
    "arquivos": 1,

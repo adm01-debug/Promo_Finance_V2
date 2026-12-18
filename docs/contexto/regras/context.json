@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
+  "sha": "e9037334ba3136abb158e847e9bdddf3327cdb93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 09:01 UTC",
-  "files_total": 5272,
-  "code_files": 4749,
-  "code_lines": 675209
+  "generated_at": "2026-12-18 11:24 UTC",
+  "files_total": 5274,
+  "code_files": 4751,
+  "code_lines": 675387
  },
  "version": "1.3.2",
- "facts_hash": "1da915c0900b7012",
+ "facts_hash": "131ea607cc7ce35e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1759,
+   ".ts": 1761,
    ".tsx": 1490,
    ".sql": 1351,
    ".mjs": 86,
@@ -71259,7 +71259,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -72314,7 +72314,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "/contratos",
@@ -82026,7 +82026,7 @@
   {
    "module": "src/components",
    "files": 1281,
-   "lines": 209959,
+   "lines": 210044,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82707,8 +82707,8 @@
   },
   {
    "module": "src/lib",
-   "files": 612,
-   "lines": 85288,
+   "files": 614,
+   "lines": 85381,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82776,6 +82776,7 @@
     "format-filter-value.ts: formatFilterValue",
     "formatters.ts: toLocalDate, parseDateOnly, formatCurrency, formatCurrencyCompact, formatDate, formatDateShort",
     "haptic-feedback.ts: haptic, stopHaptic, isHapticAvailable, withHaptic, useHaptic",
+    "helloWeb.ts: helloBaseUrl, buildHelloChamadaUrl",
     "import-checkpoint.ts: DEFAULT_TTL_MS, ImportCheckpoint, createImportCheckpoint, peekImportCheckpoint, clearImportCheckpoint, quickHash",
     "ip-mask.ts: maskIp, matchesIpFilter",
     "ip-whitelist-schema.ts: ipWhitelistFormSchema, IpWhitelistFormInput, IpWhitelistFormData",
@@ -82784,8 +82785,7 @@
     "logger.ts: logger",
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
     "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
-    "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask",
-    "metas-realizado.ts: TipoMeta, MovimentoPeriodo, ResumoMetasPeriodo, resumirRealizadoPorPeriodo, calcularAtingimento, realizadoDaMeta"
+    "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -82866,6 +82866,7 @@
     "src/lib/format-filter-value.ts",
     "src/lib/formatters.ts",
     "src/lib/haptic-feedback.ts",
+    "src/lib/helloWeb.ts",
     "src/lib/import-checkpoint.ts",
     "src/lib/ip-mask.ts",
     "src/lib/ip-whitelist-schema.ts",
@@ -82911,8 +82912,7 @@
     "src/lib/sped-ecf-checklist-pdf.ts",
     "src/lib/sped-generator.ts",
     "src/lib/sped-validacoes-categorias.ts",
-    "src/lib/sped-zip.ts",
-    "src/lib/sso-error-messages.ts"
+    "src/lib/sped-zip.ts"
    ]
   },
   {
@@ -95588,6 +95588,10 @@
    },
    {
     "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+    "msg": "Título sem cliente vinculado — não é possível ligar para o cliente."
+   },
+   {
+    "file": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
     "msg": "Título sem empresa vinculada — não é possível enviar SMS."
    },
    {
@@ -101081,6 +101085,10 @@
    {
     "file": "src/lib/formatters.ts",
     "text": "Imposto pela regra `local/no-date-only-constructor`."
+   },
+   {
+    "file": "src/lib/helloWeb.ts",
+    "text": "isso reaproveita `normalizarTelefoneZapp` em vez de duplicar a regra."
    },
    {
     "file": "src/lib/import-checkpoint.ts",
@@ -147923,7 +147931,7 @@
    },
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-    "name": "exibe 3 canais: WhatsApp, E-mail, SMS"
+    "name": "exibe 4 canais: WhatsApp, E-mail, SMS, Telefone"
    },
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
@@ -147972,6 +147980,18 @@
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
     "name": "SMS sem celular válido avisa e mantém o diálogo aberto"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    "name": "canal Telefone abre a chamada no Hello com o telefone do cliente"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    "name": "canal Telefone nao pede mensagem"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    "name": "canal Telefone nao abre nada sem telefone valido"
    },
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
@@ -158916,6 +158936,42 @@
    {
     "file": "src/lib/__tests__/formatters.test.ts",
     "name": "formata MB"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "helloBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "cai no endereço de produção sem VITE_HELLO_URL"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "buildHelloChamadaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "monta a rota de chamada com telefone e origem"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "inclui o id do título em ref e o nome do cliente"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita telefone fixo"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "não duplica o 55 de quem já vem com o país"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "omite ref e nome quando não vêm"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "null quando o telefone não serve"
    },
    {
     "file": "src/lib/__tests__/hojeFusoLocal.test.ts",
@@ -239713,11 +239769,15 @@
   },
   "src/components/contas-receber/EnviarCobrancaDialog.tsx": {
    "path": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-   "lines": 229,
+   "lines": 274,
    "exports": [
     "function EnviarCobrancaDialog"
    ],
    "tables": [
+    {
+     "table": "clientes",
+     "op": "select"
+    },
     {
      "table": "clientes",
      "op": "select"
@@ -239739,6 +239799,7 @@
     "Não foi possível enviar o SMS: ${resultado?.erro ?? ",
     "Não foi possível ler o telefone do cliente.",
     "Título sem cliente vinculado — não é possível cobrar por WhatsApp.",
+    "Título sem cliente vinculado — não é possível ligar para o cliente.",
     "Título sem empresa vinculada — não é possível enviar SMS."
    ],
    "status_values": [
@@ -240189,7 +240250,7 @@
   },
   "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx": {
    "path": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-   "lines": 220,
+   "lines": 260,
    "is_test": true,
    "tests": [
     "EnviarCobrancaDialog",
@@ -240197,7 +240258,7 @@
     "renderiza dialog quando open=true",
     "não renderiza quando conta é null",
     "exibe informações da conta no dialog",
-    "exibe 3 canais: WhatsApp, E-mail, SMS",
+    "exibe 4 canais: WhatsApp, E-mail, SMS, Telefone",
     "WhatsApp é selecionado por padrão",
     "abre a conversa do cliente no Zapp ao enviar",
     "nao abre nada quando o cliente nao tem telefone valido",
@@ -240210,6 +240271,9 @@
     "alterna canal ao clicar",
     "canal SMS fica habilitado e chama a edge de envio",
     "SMS sem celular válido avisa e mantém o diálogo aberto",
+    "canal Telefone abre a chamada no Hello com o telefone do cliente",
+    "canal Telefone nao pede mensagem",
+    "canal Telefone nao abre nada sem telefone valido",
     "SMS não é enviado quando o título não tem empresa"
    ]
   },
@@ -270519,6 +270583,17 @@
     "useHaptic"
    ]
   },
+  "src/lib/helloWeb.ts": {
+   "path": "src/lib/helloWeb.ts",
+   "lines": 46,
+   "exports": [
+    "const helloBaseUrl",
+    "const buildHelloChamadaUrl"
+   ],
+   "rule_comments": [
+    "isso reaproveita `normalizarTelefoneZapp` em vez de duplicar a regra."
+   ]
+  },
   "src/lib/import-checkpoint.ts": {
    "path": "src/lib/import-checkpoint.ts",
    "lines": 161,
@@ -273375,6 +273450,22 @@
     "formata 0 bytes",
     "formata KB",
     "formata MB"
+   ]
+  },
+  "src/lib/__tests__/helloWeb.test.ts": {
+   "path": "src/lib/__tests__/helloWeb.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "helloBaseUrl",
+    "cai no endereço de produção sem VITE_HELLO_URL",
+    "buildHelloChamadaUrl",
+    "monta a rota de chamada com telefone e origem",
+    "inclui o id do título em ref e o nome do cliente",
+    "aceita telefone fixo",
+    "não duplica o 55 de quem já vem com o país",
+    "omite ref e nome quando não vêm",
+    "null quando o telefone não serve"
    ]
   },
   "src/lib/__tests__/hojeFusoLocal.test.ts": {
@@ -317606,10 +317697,22 @@
   }
  },
  "git": {
-  "sha": "14bf7c8d175e9d5b642c315204ad8a9418e40ae0",
+  "sha": "e9037334ba3136abb158e847e9bdddf3327cdb93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e903733",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)",
+    "files": [
+     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+     "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+     "src/lib/__tests__/helloWeb.test.ts",
+     "src/lib/helloWeb.ts"
+    ]
+   },
    {
     "sha": "14bf7c8",
     "date": "2026-12-18",
@@ -317949,18 +318052,6 @@
      "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
      "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
     ]
-   },
-   {
-    "sha": "4d6284f",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): botao do modelo abre a tela que gera o relatorio (#1221)",
-    "files": [
-     "src/components/relatorios/RelatoriosModelos.tsx",
-     "src/components/relatorios/__tests__/RelatoriosModelos.acoes.test.tsx",
-     "src/pages/Relatorios.catalogo.ts",
-     "src/pages/Relatorios.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -317973,12 +318064,24 @@
     2
    ],
    [
-    "src/pages/Relatorios.tsx",
+    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
-    2
+    "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+    1
+   ],
+   [
+    "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/helloWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/helloWeb.ts",
+    1
    ],
    [
     "src/lib/__tests__/zappWeb.test.ts",
@@ -318030,18 +318133,6 @@
    ],
    [
     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-    1
-   ],
-   [
-    "src/hooks/useComparativoRegimes.ts",
-    1
-   ],
-   [
-    "src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts",
     1
    ]
   ]

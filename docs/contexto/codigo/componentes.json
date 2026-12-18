@@ -6820,7 +6820,7 @@
     "EnviarCobrancaDialog"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 273,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3250)",
+   "TypeScript (3252)",
    "SQL (1351)",
    "Markdown (257)",
    "JSON (104)",
@@ -1708,6 +1708,10 @@
    {
     "host": "idp.acme",
     "arquivos": 4
+   },
+   {
+    "host": "hello-v3.vercel.app",
+    "arquivos": 3
    },
    {
     "host": "www1.nfe.fazenda.gov.br",

@@ -4198,6 +4198,7 @@
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
+   "src/lib/helloWeb.ts",
    "src/lib/open-external.ts",
    "src/lib/utils.ts",
    "src/lib/zappWeb.ts"
@@ -9486,6 +9487,9 @@
   "src/lib/financeiro/registrarEvento.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/lib/helloWeb.ts": [
+   "src/lib/zappWeb.ts"
   ],
   "src/lib/lancamentos-csv-importer.ts": [
    "src/hooks/usePlanoContas.ts",

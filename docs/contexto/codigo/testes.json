@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1011,
+ "total": 1012,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 905
+  "unit": 906
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 688
+   "arquivos": 689
   },
   {
    "padrao": "outro",
@@ -1867,11 +1867,11 @@
   {
    "arquivo": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 259,
    "testa": [
     "src/components/contas-receber/EnviarCobrancaDialog.tsx"
    ],
-   "casos": 17
+   "casos": 20
   },
   {
    "arquivo": "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",
@@ -4893,6 +4893,15 @@
     "src/lib/formatters.ts"
    ],
    "casos": 91
+  },
+  {
+   "arquivo": "src/lib/__tests__/helloWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/lib/helloWeb.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/hojeFusoLocal.test.ts",
@@ -9791,6 +9800,7 @@
   "src/lib/financeiro/status-titulo.ts": 1,
   "src/lib/format-filter-value.ts": 1,
   "src/lib/formatters.ts": 9,
+  "src/lib/helloWeb.ts": 1,
   "src/lib/import-checkpoint.ts": 3,
   "src/lib/ip-mask.ts": 1,
   "src/lib/ip-whitelist-schema.ts": 1,
