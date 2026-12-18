@@ -63,11 +63,12 @@ describe('EnviarCobrancaDialog', () => {
       expect(screen.getByText(/Serviço mensal/)).toBeInTheDocument();
     });
 
-    it('exibe 3 canais: WhatsApp, E-mail, SMS', () => {
+    it('exibe 4 canais: WhatsApp, E-mail, SMS, Telefone', () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       expect(screen.getByText('WhatsApp')).toBeInTheDocument();
       expect(screen.getByText('E-mail')).toBeInTheDocument();
       expect(screen.getByText(/SMS/)).toBeInTheDocument();
+      expect(screen.getByText('Telefone')).toBeInTheDocument();
     });
 
     it('WhatsApp é selecionado por padrão', () => {
@@ -195,6 +196,45 @@ describe('EnviarCobrancaDialog', () => {
 
       const { toast } = await import('sonner');
       await vi.waitFor(() => expect(toast.error).toHaveBeenCalled());
+      expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    });
+
+    // Canal Telefone: a ligacao sai pela central (Hello V3), nao do celular do
+    // cobrador. A rota do Hello preenche o softphone e espera o clique em Ligar.
+    it('canal Telefone abre a chamada no Hello com o telefone do cliente', async () => {
+      const onOpenChange = vi.fn();
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
+
+      fireEvent.click(screen.getByText('Telefone'));
+      fireEvent.click(screen.getByText('Abrir no Hello'));
+
+      await waitFor(() => expect(mockOpen).toHaveBeenCalled());
+      expect(mockOpen).toHaveBeenCalledWith(
+        'https://hello-v3.vercel.app/calls?tel=5511999998888&origem=finance&ref=test-1&nome=Cliente+Teste',
+        '_blank',
+        'noopener,noreferrer'
+      );
+      expect(mockInvoke).not.toHaveBeenCalled();
+      await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+    });
+
+    it('canal Telefone nao pede mensagem', () => {
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
+      expect(screen.getByRole('textbox')).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Telefone'));
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    });
+
+    it('canal Telefone nao abre nada sem telefone valido', async () => {
+      mockMaybeSingle.mockResolvedValue({ data: { telefone: '' }, error: null });
+      const onOpenChange = vi.fn();
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
+
+      fireEvent.click(screen.getByText('Telefone'));
+      fireEvent.click(screen.getByText('Abrir no Hello'));
+
+      await waitFor(() => expect(mockMaybeSingle).toHaveBeenCalled());
+      expect(mockOpen).not.toHaveBeenCalled();
       expect(onOpenChange).not.toHaveBeenCalledWith(false);
     });
 
