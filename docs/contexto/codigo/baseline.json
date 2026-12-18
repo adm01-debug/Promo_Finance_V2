@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
+  "commit": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
   "branch": "main",
-  "data_commit": "2026-12-18T01:04:14Z",
+  "data_commit": "2026-12-18T02:09:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f921a6",
+    "data": "2026-12-18",
+    "assunto": "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)"
+   },
    {
     "sha": "1ddbea0",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "746e0b0",
     "data": "2026-12-16",
     "assunto": "fix(financeiro): regra de aprovação da empresa vale antes da geral (#1234)"
-   },
-   {
-    "sha": "4343af6",
-    "data": "2026-12-16",
-    "assunto": "fix(financeiro): quorum de aprovacao por faixa de valor (#1222)"
    }
   ],
-  "arquivos_mudados_7d": 513,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 200
+    "mudancas": 201
    },
    {
     "pasta": "src/components/admin",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 367
+    "commits": 368
    },
    {
     "autor": "Copilot",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 12
+    "commits": 11
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5231,
-  "arquivos_codigo": 3390,
-  "linhas_codigo": 581311,
+  "arquivos_total": 5232,
+  "arquivos_codigo": 3391,
+  "linhas_codigo": 581512,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 342,
   "migrations": 1254,
   "cron_jobs": 40,
-  "testes": 1007,
+  "testes": 1008,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 257
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 408,
-   "linhas": 77555
+   "arquivos": 409,
+   "linhas": 77756
   },
   "supabase/tests": {
    "arquivos": 2,

@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (685)",
    "outro (156)",
-   "co-localizado (*.test) (107)"
+   "co-localizado (*.test) (108)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -45,7 +45,7 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
- "barrels_index": 43,
+ "barrels_index": 44,
  "extensao_componentes": [
   ".tsx (1102)"
  ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)",
    "fix(financeiro): quorum de aprovação por faixa de valor (#1179)",
    "fix(test): elimina timer pendente do virtualizer no unmount (#1247)",
    "fix(fis09): heatmap tributario anual com dado real (#1195)",
-   "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)",
-   "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)"
+   "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

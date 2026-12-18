@@ -5166,7 +5166,7 @@
    "nome": "whatsapp-ai-analyzer",
    "entrada": "supabase/functions/whatsapp-ai-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 113,
+   "linhas": 182,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5176,7 +5176,6 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENAI_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -5190,6 +5189,7 @@
     "contract-validator.ts",
     "cors.ts",
     "edge-observability.ts",
+    "handler-deps.ts",
     "http-errors.ts",
     "rate-limit.ts"
    ],
@@ -5197,7 +5197,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "whatsapp-ia-proativo",

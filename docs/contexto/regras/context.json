@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
+  "sha": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-18 01:12 UTC",
-  "files_total": 5265,
-  "code_files": 4742,
-  "code_lines": 674328
+  "generated_at": "2026-12-18 02:41 UTC",
+  "files_total": 5266,
+  "code_files": 4743,
+  "code_lines": 674530
  },
  "version": "1.3.2",
- "facts_hash": "58a49b0bf7531024",
+ "facts_hash": "a5562ea9ec9c3b7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1754,
+   ".ts": 1755,
    ".tsx": 1488,
    ".sql": 1351,
    ".mjs": 86,
@@ -76460,7 +76460,6 @@
      "user_roles"
     ],
     "env": [
-     "OPENAI_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -83294,8 +83293,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 408,
-   "lines": 77963,
+   "files": 409,
+   "lines": 78165,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -85169,7 +85168,8 @@
    "historico_cobranca_whatsapp": {
     "select": [
      "src/hooks/useWhatsAppCobrancaHistory.ts",
-     "src/hooks/useWhatsAppUnreadCount.ts"
+     "src/hooks/useWhatsAppUnreadCount.ts",
+     "supabase/functions/whatsapp-ai-analyzer/index.ts"
     ],
     "ref": [
      "src/hooks/useWhatsAppCobrancaHistory.ts"
@@ -87589,6 +87589,7 @@
     "provider_message_id"
    ],
    "historico_cobranca_whatsapp": [
+    "empresa_id",
     "id",
     "lido_em",
     "status"
@@ -88557,9 +88558,6 @@
    ],
    "NODE_ENV": [
     "src/components/error/ErrorBoundary.tsx"
-   ],
-   "OPENAI_API_KEY": [
-    "supabase/functions/whatsapp-ai-analyzer/index.ts"
    ],
    "OPENROUTER_API_KEY": [
     "supabase/functions/analise-fluxo-ia/index.ts",
@@ -174716,6 +174714,30 @@
     "name": "070: replay com HTTP de erro marca falha retentável em vez de sucesso"
    },
    {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: usuário de outra empresa recebe 403 e não gasta IA"
+   },
+   {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: usuário vinculado atualiza com filtro de empresa"
+   },
+   {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: registro inexistente é 404"
+   },
+   {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: registro sem empresa_id é 403"
+   },
+   {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: chamada interna não consulta vínculo"
+   },
+   {
+    "file": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    "name": "whatsapp-ai-analyzer: empresa trocada entre SELECT e UPDATE vira 409"
+   },
+   {
     "file": "supabase/functions/whatsapp-webhook/atribuicao-empresa.test.ts",
     "name": "elo por provider_message_id define a empresa do insert"
    },
@@ -205227,6 +205249,7 @@
    "supabase/functions/webhook-replay/index.ts",
    "supabase/functions/webhook-retry-worker/index.test.ts",
    "supabase/functions/webhook-simulator/index.ts",
+   "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
    "supabase/functions/whatsapp-ai-analyzer/index.ts",
    "supabase/functions/whatsapp-ia-proativo/index.ts",
    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
@@ -294865,7 +294888,7 @@
   },
   "supabase/functions/_shared/create-handler-gate_test.ts": {
    "path": "supabase/functions/_shared/create-handler-gate_test.ts",
-   "lines": 143,
+   "lines": 142,
    "doc": "E-160: gate do padrão `createHandler(deps)` + `Deno.serve` protegido. Toda função precisa (a) exportar `createHandler` ou `handler`, para o teste exercitar o handler real em memória, e (b) só chamar `Deno.serve` dentro de `if (import.meta.main)`, para que importar o módulo num teste não suba um serv …",
    "side_effects": [
     "notify"
@@ -310672,10 +310695,36 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/whatsapp-ai-analyzer/index.test.ts": {
+   "path": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+   "lines": 134,
+   "is_test": true,
+   "tests": [
+    "whatsapp-ai-analyzer: usuário de outra empresa recebe 403 e não gasta IA",
+    "whatsapp-ai-analyzer: usuário vinculado atualiza com filtro de empresa",
+    "whatsapp-ai-analyzer: registro inexistente é 404",
+    "whatsapp-ai-analyzer: registro sem empresa_id é 403",
+    "whatsapp-ai-analyzer: chamada interna não consulta vínculo",
+    "whatsapp-ai-analyzer: empresa trocada entre SELECT e UPDATE vira 409"
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/whatsapp-ai-analyzer/index.ts": {
    "path": "supabase/functions/whatsapp-ai-analyzer/index.ts",
-   "lines": 114,
+   "lines": 183,
+   "exports": [
+    "interface DepsAnalise",
+    "function createHandler",
+    "const handler"
+   ],
    "tables": [
+    {
+     "table": "historico_cobranca_whatsapp",
+     "op": "select"
+    },
     {
      "table": "historico_cobranca_whatsapp",
      "op": "update"
@@ -310683,6 +310732,7 @@
    ],
    "table_cols": {
     "historico_cobranca_whatsapp": [
+     "empresa_id",
      "id"
     ]
    },
@@ -310690,7 +310740,6 @@
     "https://api.openai.com/v1/chat/…"
    ],
    "env": [
-    "OPENAI_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -317320,10 +317369,21 @@
   }
  },
  "git": {
-  "sha": "1ddbea0e30861b72ee31469c87ac523c9a81bdc4",
+  "sha": "5f921a66e57bc6e283d94aa57f7829cbea807ce0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5f921a6",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)",
+    "files": [
+     "supabase/functions/_shared/create-handler-gate_test.ts",
+     "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+     "supabase/functions/whatsapp-ai-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "1ddbea0",
     "date": "2026-12-17",
@@ -317662,18 +317722,13 @@
      "supabase/functions/relatorio-diario-anomalias/index.test.ts",
      "supabase/functions/relatorio-diario-anomalias/index.ts"
     ]
-   },
-   {
-    "sha": "2da6a69",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): remove 'unsafe-eval' da CSP (E-005) (#1225)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/_shared/create-handler-gate_test.ts",
+    2
+   ],
    [
     "scripts/automation.config.json",
     2
@@ -317705,6 +317760,14 @@
    [
     "supabase/functions/asaas-webhook/index.ts",
     2
+   ],
+   [
+    "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-ai-analyzer/index.ts",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -317740,18 +317803,6 @@
    ],
    [
     "supabase/functions/gerar-heatmap-tributario/index.ts",
-    1
-   ],
-   [
-    "docs/AUTOMACAO_LOCAL.md",
-    1
-   ],
-   [
-    "scripts/gerar-orfaos-conhecidos.ts",
-    1
-   ],
-   [
-    "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
     1
    ]
   ]

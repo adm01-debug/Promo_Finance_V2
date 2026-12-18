@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1007,
+ "total": 1008,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 901
+  "unit": 902
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 107
+   "arquivos": 108
   },
   {
    "padrao": "e2e/",
@@ -7906,7 +7906,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 141,
    "testa": [],
    "casos": 2
   },
@@ -9126,6 +9126,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/whatsapp-ai-analyzer/index.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index_test.ts",
    "tipo": "unit",
    "linhas": 878,
@@ -10023,7 +10033,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 22,
+  "supabase/functions/_shared/testing/contract-harness.ts": 23,
   "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
   "supabase/functions/_shared/validation.ts": 8,
@@ -10116,6 +10126,7 @@
   "supabase/functions/webauthn-registro/index.ts": 1,
   "supabase/functions/webauthn-registro/schema.ts": 1,
   "supabase/functions/webhook-retry-worker/index.ts": 1,
+  "supabase/functions/whatsapp-ai-analyzer/index.ts": 1,
   "supabase/functions/whatsapp-ia-proativo/index.ts": 1,
   "supabase/functions/whatsapp-webhook/index.ts": 5,
   "tailwind.config.ts": 1
@@ -10470,8 +10481,7 @@
    "sync-profile-to-bitrix",
    "validate-ip-geo",
    "verificar-conformidade-fiscal",
-   "webhook-replay",
-   "whatsapp-ai-analyzer"
+   "webhook-replay"
   ],
   "servicos": []
  }

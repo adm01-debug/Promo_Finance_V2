@@ -14450,6 +14450,7 @@
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/handler-deps.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
