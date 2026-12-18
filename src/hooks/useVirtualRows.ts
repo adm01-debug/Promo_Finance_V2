@@ -28,6 +28,12 @@ export function useVirtualRows({
     getScrollElement: () => parentRef.current,
     estimateSize: () => estimateSize,
     overscan,
+    // O debounce interno do @tanstack/virtual-core agenda um timer no
+    // `targetWindow` que o cleanup() do unmount nao cancela
+    // (virtual-core/dist/esm/index.js observeOffset). Com o padrao de 100ms o
+    // callback cai depois do jsdom ser destruido e o vitest aborta com
+    // `ReferenceError: window is not defined`. 0 elimina a janela do timer.
+    isScrollingResetDelay: 0,
   });
 
   return { parentRef, virtualizer, enabled };
