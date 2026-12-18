@@ -86,7 +86,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'verificar-conformidade-fiscal',
   'webhook-replay',
   'webhook-simulator',
-  'whatsapp-ai-analyzer',
 ];
 
 const RAIZ = new URL('../', import.meta.url);
