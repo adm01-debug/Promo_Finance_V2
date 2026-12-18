@@ -84532,6 +84532,10 @@
               "hits": 1
             },
             {
+              "file": "src/lib/seguranca/registrar-evento-exportacao.ts",
+              "hits": 1
+            },
+            {
               "file": "src/pages/AuditLogs.tsx",
               "hits": 1
             },
@@ -84560,7 +84564,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [],
           "triggers": [],
