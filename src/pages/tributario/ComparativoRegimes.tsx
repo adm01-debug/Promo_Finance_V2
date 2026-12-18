@@ -1,8 +1,10 @@
 import { ComparativoRegimesPanel } from '@/components/reforma-tributaria/ComparativoRegimesPanel';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
+import { useAuth } from '@/hooks/useAuth';
 import { Scale } from 'lucide-react';
 
 export default function ComparativoRegimesPage() {
+  const { currentEmpresaId } = useAuth();
   return (
     <div className="relative min-h-screen">
       <PageBackground />
@@ -18,7 +20,7 @@ export default function ComparativoRegimesPage() {
           gradientTo="to-blue-600"
         />
 
-        <ComparativoRegimesPanel />
+        <ComparativoRegimesPanel empresaId={currentEmpresaId || undefined} />
       </div>
     </div>
   );

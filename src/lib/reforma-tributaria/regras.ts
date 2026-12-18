@@ -4,6 +4,7 @@ import {
   FaseTransicao,
   REGIMES_ESPECIAIS,
   RegimeEspecial,
+  aplicarOrdemBeneficios,
 } from '@/types/reforma-tributaria';
 import { obterLinhaCronograma } from './cronograma-oficial';
 import type { DadosOperacao, ResultadoIsencao } from './types';
@@ -37,27 +38,65 @@ export function obterAliquotasTransicao(ano: number): AliquotasTransicao {
   };
 }
 
-/** Aplica reduções de regime especial */
+/** Linha de `regimes_especiais_empresa` — só o que entra no cálculo. */
+export interface RegimeEspecialEmpresaParaCalculo {
+  reducao_cbs: number | null;
+  reducao_ibs: number | null;
+  ativo: boolean | null;
+}
+
+/**
+ * Redução efetiva combinada dos regimes especiais ativos da empresa.
+ *
+ * Art. 7º-A da LC 214/2025 (redação da LC 227/2026): cada benefício incide
+ * sobre a base remanescente depois do anterior — 60% + 30% resulta em 72%,
+ * não em 90%. Somar os percentuais é o erro que esta função existe para evitar.
+ */
+export function reducaoEfetivaRegimesEspeciais(regimes: RegimeEspecialEmpresaParaCalculo[]): {
+  cbs: number;
+  ibs: number;
+} {
+  const ativos = regimes.filter((r) => r.ativo !== false);
+  const positivas = (valores: (number | null)[]) =>
+    valores.filter((v): v is number => typeof v === 'number' && v > 0);
+
+  return {
+    cbs: aplicarOrdemBeneficios(positivas(ativos.map((r) => r.reducao_cbs))),
+    ibs: aplicarOrdemBeneficios(positivas(ativos.map((r) => r.reducao_ibs))),
+  };
+}
+
+/**
+ * Aplica reduções de regime especial.
+ *
+ * `adicionais` são as reduções de outros benefícios que incidem sobre a base
+ * remanescente (ex.: regimes da empresa já combinados por
+ * `reducaoEfetivaRegimesEspeciais`). A ordem é sempre regime da operação →
+ * benefícios adicionais, com composição multiplicativa.
+ */
 export function aplicarRegimeEspecial(
   aliquotaCBS: number,
   aliquotaIBS: number,
-  regime?: RegimeEspecial
-): { cbs: number; ibs: number } {
-  if (!regime || regime === 'nenhum') {
-    return { cbs: aliquotaCBS, ibs: aliquotaIBS };
-  }
+  regime?: RegimeEspecial,
+  adicionais?: { reducaoCBS?: number; reducaoIBS?: number }
+): { cbs: number; ibs: number; reducaoEfetivaCBS: number; reducaoEfetivaIBS: number } {
+  const config =
+    regime && regime !== 'nenhum' ? REGIMES_ESPECIAIS.find((r) => r.regime === regime) : undefined;
 
-  const config = REGIMES_ESPECIAIS.find((r) => r.regime === regime);
-  if (!config) {
-    return { cbs: aliquotaCBS, ibs: aliquotaIBS };
-  }
-
-  const reducaoCBS = (100 - config.reducaoAliquotaCBS) / 100;
-  const reducaoIBS = (100 - config.reducaoAliquotaIBS) / 100;
+  const reducaoEfetivaCBS = aplicarOrdemBeneficios([
+    config?.reducaoAliquotaCBS ?? 0,
+    adicionais?.reducaoCBS ?? 0,
+  ]);
+  const reducaoEfetivaIBS = aplicarOrdemBeneficios([
+    config?.reducaoAliquotaIBS ?? 0,
+    adicionais?.reducaoIBS ?? 0,
+  ]);
 
   return {
-    cbs: aliquotaCBS * reducaoCBS,
-    ibs: aliquotaIBS * reducaoIBS,
+    cbs: aliquotaCBS * (1 - reducaoEfetivaCBS / 100),
+    ibs: aliquotaIBS * (1 - reducaoEfetivaIBS / 100),
+    reducaoEfetivaCBS,
+    reducaoEfetivaIBS,
   };
 }
 
