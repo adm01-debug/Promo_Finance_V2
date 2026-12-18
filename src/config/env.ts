@@ -18,6 +18,7 @@
  *  - VITE_VAPID_PUBLIC_KEY        → par VAPID gerado em 2026-09-05
  *  - VITE_SENTRY_DSN              → observabilidade de erro do frontend (opcional)
  *  - VITE_ZAPP_URL                → Zapp Web V2, destino dos links de WhatsApp (opcional)
+ *  - VITE_HELLO_URL               → Hello V3, destino dos links de ligação (opcional)
  */
 
 import { z } from 'zod';
@@ -72,6 +73,10 @@ const envSchema = z.object({
   /** Endereço do Zapp Web V2, destino dos links de WhatsApp (src/lib/zappWeb.ts).
    * Opcional — ausente, vale o de produção definido lá. */
   ZAPP_URL: z.string().url('VITE_ZAPP_URL deve ser uma URL válida').optional(),
+
+  /** Endereço do Hello V3, destino dos links de ligação (src/lib/helloWeb.ts).
+   * Opcional — ausente, vale o de produção definido lá. */
+  HELLO_URL: z.string().url('VITE_HELLO_URL deve ser uma URL válida').optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -91,6 +96,7 @@ function loadEnv(): Env {
     RT_REF_CBS: import.meta.env.VITE_RT_REF_CBS || undefined,
     RT_REF_IBS: import.meta.env.VITE_RT_REF_IBS || undefined,
     ZAPP_URL: import.meta.env.VITE_ZAPP_URL || undefined,
+    HELLO_URL: import.meta.env.VITE_HELLO_URL || undefined,
   };
 
   const result = envSchema.safeParse(raw);
