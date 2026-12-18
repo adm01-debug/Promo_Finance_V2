@@ -14,7 +14,10 @@ describe('buildHelloChamadaUrl', () => {
   });
 
   it('inclui o id do título em ref e o nome do cliente', () => {
-    const url = buildHelloChamadaUrl('(11) 98765-4321', { ref: 'cr-7', nome: 'Ana Souza' }) as string;
+    const url = buildHelloChamadaUrl('(11) 98765-4321', {
+      ref: 'cr-7',
+      nome: 'Ana Souza',
+    }) as string;
     const params = new URL(url).searchParams;
     expect(params.get('tel')).toBe('5511987654321');
     expect(params.get('ref')).toBe('cr-7');

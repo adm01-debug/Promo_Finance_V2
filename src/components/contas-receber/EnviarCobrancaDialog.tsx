@@ -239,16 +239,16 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
 
         {/* Message */}
         {canal !== 'ligacao' && (
-        <div className="space-y-2">
-          <label className="text-sm font-medium">Mensagem</label>
-          <Textarea
-            value={mensagem}
-            onChange={(e) => setMensagem(e.target.value)}
-            placeholder={mensagemPadrao}
-            className="min-h-[120px]"
-          />
-          <p className="text-xs text-muted-foreground">Deixe vazio para usar a mensagem padrão</p>
-        </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Mensagem</label>
+            <Textarea
+              value={mensagem}
+              onChange={(e) => setMensagem(e.target.value)}
+              placeholder={mensagemPadrao}
+              className="min-h-[120px]"
+            />
+            <p className="text-xs text-muted-foreground">Deixe vazio para usar a mensagem padrão</p>
+          </div>
         )}
 
         {/* Actions */}
