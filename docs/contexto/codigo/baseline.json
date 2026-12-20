@@ -133,7 +133,7 @@
     "assunto": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 367,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",

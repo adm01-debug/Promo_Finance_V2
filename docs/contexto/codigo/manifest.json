@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "gerado_em": "2026-12-19T18:14:43.347Z",
+ "gerado_em": "2026-12-20T17:17:16.231Z",
  "commit": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
  "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
@@ -9,7 +9,7 @@
  "arquivos": {
   "INDEX.md": "4257eced900a9b59",
   "banco.json": "6f1290d136563f2b",
-  "baseline.json": "095743b5c1c25d3d",
+  "baseline.json": "c54c2a513dc78cb2",
   "componentes.json": "749768918798850a",
   "convencoes.json": "1f2a895aa6b62289",
   "edge-functions.json": "4bde0bf2b87ea8e1",
