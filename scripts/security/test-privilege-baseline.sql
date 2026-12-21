@@ -177,12 +177,10 @@ BEGIN
   -- (b) somente service_role
   INSERT INTO _cofres VALUES
     ('bling_tokens',         'authenticated', ARRAY[]::text[]),
-    ('bitrix_oauth_tokens',  'authenticated', ARRAY[]::text[]),
     ('integration_secrets',  'authenticated', ARRAY[]::text[]);
 
   -- (c) administrados pela UI (RLS exige papel admin / empresa acessível)
   INSERT INTO _cofres VALUES
-    ('bitrix24_tokens',        'authenticated', ARRAY['SELECT','INSERT','UPDATE','DELETE']),
     ('api_keys',               'authenticated', ARRAY['SELECT','DELETE']),
     ('empresas_certificados',  'authenticated', ARRAY['SELECT','INSERT','UPDATE','DELETE']),
     ('password_reset_tokens',  'authenticated', ARRAY['SELECT','INSERT','DELETE']),
