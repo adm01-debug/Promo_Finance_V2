@@ -75,3 +75,11 @@ rm -f node_modules/xlsx
 mkdir -p node_modules/xlsx
 tar -xzf vendor/xlsx-0.20.3.tgz -C node_modules/xlsx --strip-components=1
 ```
+
+## 2026-12-21 — Substituto nativo do Bitrix24 (registro operacional)
+
+* **Medido em produção:** 0 linhas em `bitrix%*`, 0 colunas de negócio `bitrix_*`, `notify_bitrix24_task = false`, 0 `bitrix24_user_ids`.
+* **Entregue:** migration `20261221120000_bitrix24_substituicao_nativa.sql` (`registro_operacional`, `registro_operacional_eventos`, `registro_operacional_publicar`, backfill da elisão), edge `registro-operacional`, tela `/registro-operacional` e os 5 consumidores trocados (tributário, SPED, anomalia, boleto, elisão).
+* **Validado:** migration aplicada 2x em Postgres descartável (backfill, idempotência, índice único por tenant, trigger, RLS, privilégios, degradação sem barramento); `deno test registro-operacional/` 15/15; suíte Deno 1059 ok e 4 falhas ambientais no JIT de SSO (exigem rede); `tsc --noEmit` 0 erros; `eslint` 0 erros; `vitest` 2773 + 60 verdes.
+* **Não verificado:** migration não aplicada em produção (regra 8); deploy Vercel bloqueado por rate limit; envio real ao Zapp não disparado.
+* **Detalhes:** `docs/migracao/BITRIX24-SUBSTITUICAO.md`.
