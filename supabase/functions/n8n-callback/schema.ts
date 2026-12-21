@@ -13,17 +13,11 @@ export const schema = z
     event_id: z.string().min(1).max(200).optional(),
   })
   .passthrough()
-  // Etapas 210 e 211: o contrato por ação passa a exigir o campo que o INSERT
-  // não pode dispensar. Sem isso o n8n recebia 500 (deal_id NOT NULL) ou o
-  // alerta caía na empresa mais antiga do sistema (trigger com auth.uid() nulo).
+  // Etapa 211: o contrato por acao passa a exigir o campo que o INSERT nao pode
+  // dispensar. Sem isso o alerta cai na empresa mais antiga do sistema (trigger
+  // com auth.uid() nulo). O create_task deixou de exigir deal_id: a tarefa nasce
+  // no modulo proprio (public.tarefas), sem vinculo com o Bitrix24.
   .superRefine((valor, ctx) => {
-    if (valor.action === 'create_task' && !Number.isInteger(valor.payload.deal_id)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['payload', 'deal_id'],
-        message: 'Obrigatório em create_task e deve ser um inteiro.',
-      });
-    }
     if (
       valor.action === 'create_alert' &&
       !ESQUEMA_EMPRESA_ID.safeParse(valor.payload.empresa_id).success
