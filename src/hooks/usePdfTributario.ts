@@ -3,6 +3,13 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
 
+/**
+ * Navegação para uma rota interna do próprio app (ex.: `/registro-operacional`).
+ * `openExternal` já é a única porta de `window.open` e aceita a própria origem,
+ * então a tela abre em aba nova com `noopener`.
+ */
+const navigateInterno = (rota: string) => openExternal(rota);
+
 interface GerarPdfParams {
   empresaId: string;
   anoReferencia: number;
@@ -58,33 +65,69 @@ interface BitrixResponse {
   success: boolean;
   dealId: string | null;
   dealUrl: string | null;
-  /** `zapp` = recado entregue ao time; `bitrix24` = só o registro no CRM saiu. */
-  canal: 'zapp' | 'bitrix24';
+  /**
+   * `zapp` = recado entregue ao time; `registro_interno` = fato registrado no
+   * próprio Finance (substituto nativo do Bitrix24).
+   */
+  canal: 'zapp' | 'registro_interno';
+  registroId?: string;
+  /** Resultado do recado no Zapp: entregue, desligado (sem canal) ou erro. */
+  recado?: 'enviado' | 'desligado' | 'erro' | null;
 }
 
 export function useEnviarBitrix24Tributario() {
   return useMutation<BitrixResponse, Error, EnviarBitrixParams>({
     mutationFn: async (params) => {
-      const { data, error } = await supabase.functions.invoke('enviar-bitrix24-tributario', {
-        body: params,
+      const { signedUrl, ...resto } = params;
+      const { data, error } = await supabase.functions.invoke('registro-operacional', {
+        body: {
+          tipo: 'tributario.analise',
+          titulo: `Recomendação Tributária — ${params.empresaNome} — ${params.periodo}`,
+          resumo: `Regime recomendado: ${params.regimeRecomendado}`,
+          empresaId: params.empresaId,
+          origemTabela: 'empresas',
+          origemId: params.empresaId,
+          valor: params.economiaAnual,
+          dados: {
+            periodo: params.periodo,
+            regimeRecomendado: params.regimeRecomendado,
+            empresaNome: params.empresaNome,
+            economiaAnual: params.economiaAnual,
+            signedUrl,
+          },
+          ...resto,
+        },
       });
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
-        throw new Error('Falha ao enviar a análise');
+        throw new Error('Falha ao registrar a análise');
       return data as BitrixResponse;
     },
     onSuccess: (data) => {
-      if (data.canal === 'zapp') {
-        toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)');
+      if (data.recado === 'enviado') {
+        toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)', {
+          description: 'Registrada no Registro Operacional',
+          action: data.registroUrl
+            ? {
+                label: 'Ver registro',
+                onClick: () => navigateInterno(data.registroUrl!),
+              }
+            : undefined,
+        });
         return;
       }
-      toast.success('Análise registrada no CRM', {
-        description: data.dealId ? `Deal #${data.dealId}` : undefined,
-        action: data.dealUrl
-          ? { label: 'Abrir no CRM', onClick: () => openExternal(data.dealUrl!) }
+      toast.success('Análise registrada no Registro Operacional', {
+        description:
+          data.recado === 'desligado'
+            ? 'Zapp Web V2 sem canal configurado: o time não recebeu o aviso.'
+            : data.recado === 'erro'
+              ? 'Falha ao avisar o time pelo Zapp Web V2.'
+              : undefined,
+        action: data.registroUrl
+          ? { label: 'Ver registro', onClick: () => navigateInterno(data.registroUrl!) }
           : undefined,
       });
     },
-    onError: (e) => toast.error(`Erro ao enviar a análise: ${e.message}`),
+    onError: (e) => toast.error(`Erro ao registrar a análise: ${e.message}`),
   });
 }

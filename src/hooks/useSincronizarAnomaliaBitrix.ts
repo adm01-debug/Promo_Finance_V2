@@ -10,56 +10,157 @@ interface SyncResponse {
   success?: boolean;
   skipped?: boolean;
   reason?: string;
+  // Compatibilidade: o contrato antigo expunha taskId/taskUrl/action.
   taskId?: string;
   taskUrl?: string;
   action?: 'created' | 'updated';
+  registroId?: string;
+  registroUrl?: string;
+  criado?: boolean;
 }
 
 const SKIPPED_FLAG = 'bitrix24-anomalia-skipped-warned';
 
+const TIPO_LABEL: Record<string, string> = {
+  movimentacao_outlier: 'Movimentação atípica',
+  pagamento_duplicado: 'Pagamento duplicado',
+  conta_pagar_alta: 'Conta a pagar alta',
+  conciliacao_atrasada: 'Conciliação atrasada',
+  mudanca_regime_brusca: 'Variação brusca de regime',
+};
+
+const STATUS_POR_EVENTO: Record<
+  EventoBitrix,
+  'aberto' | 'em_andamento' | 'concluido' | 'cancelado'
+> = {
+  confirmada: 'em_andamento',
+  parecer: 'em_andamento',
+  reaberta: 'aberto',
+  falso_positivo: 'cancelado',
+};
+
+const PRIORIDADE_POR_SEVERIDADE: Record<string, 'baixa' | 'media' | 'alta' | 'urgente'> = {
+  critica: 'urgente',
+  alta: 'alta',
+  media: 'media',
+  baixa: 'baixa',
+};
+
+function eventoLabel(e: EventoBitrix): string {
+  switch (e) {
+    case 'confirmada':
+      return 'Confirmada como problema real';
+    case 'falso_positivo':
+      return 'Marcada como falso positivo';
+    case 'parecer':
+      return 'Parecer atualizado';
+    case 'reaberta':
+      return 'Reaberta para investigação';
+  }
+}
+
+/**
+ * Registra a revisão da anomalia no Registro Operacional nativo (substitui a
+ * antiga tarefa no Bitrix24). Um registro por anomalia: eventos seguintes
+ * atualizam o mesmo fato e acrescentam a linha na timeline.
+ */
 export function useSincronizarAnomaliaBitrix() {
   const audit = useLogAudit();
 
   return useMutation<SyncResponse, Error, { anomaliaId: string; evento: EventoBitrix }>({
     mutationFn: async ({ anomaliaId, evento }) => {
-      const { data, error } = await supabase.functions.invoke<SyncResponse>(
-        'sincronizar-anomalia-bitrix24',
-        { body: { anomaliaId, evento } }
-      );
-      if (error) throw error;
-      const result: SyncResponse = data ?? {};
+      const { data: anomalia, error: anomErr } = await supabase
+        .from('anomalias_detectadas')
+        .select(
+          'id, empresa_id, tipo_anomalia, titulo, severidade, status, valor_envolvido, detectada_em'
+        )
+        .eq('id', anomaliaId)
+        .maybeSingle();
+      if (anomErr) throw anomErr;
+      if (!anomalia) throw new Error('Anomalia não encontrada');
 
-      if (result.skipped) {
+      const empresaId = (anomalia as { empresa_id?: string | null }).empresa_id;
+      if (!empresaId) {
+        const pulado: SyncResponse = {
+          success: false,
+          skipped: true,
+          reason: 'Anomalia sem empresa vinculada',
+        };
         if (typeof sessionStorage !== 'undefined' && !sessionStorage.getItem(SKIPPED_FLAG)) {
-          toast.info('Bitrix24 não configurado — sincronização pulada');
+          toast.info(
+            'Anomalia sem empresa vinculada — revisão não entrou no Registro Operacional'
+          );
           sessionStorage.setItem(SKIPPED_FLAG, '1');
         }
-        return result;
+        return pulado;
       }
 
-      if (result.success && result.taskId) {
-        toast.success(
-          result.action === 'created'
-            ? `Tarefa criada no Bitrix24 (#${result.taskId})`
-            : `Tarefa atualizada no Bitrix24 (#${result.taskId})`
+      const tipoAnomalia = (anomalia.tipo_anomalia as string | null) ?? 'anomalia';
+      const tipoLabel = TIPO_LABEL[tipoAnomalia] ?? tipoAnomalia;
+      const severidade = (anomalia.severidade as string | null) ?? 'media';
+      const titulo = `[Anomalia] ${tipoLabel} — ${severidade}`;
+      const resumo = `Evento: ${eventoLabel(evento)}`;
+
+      const { data, error } = await supabase.functions.invoke<SyncResponse>(
+        'registro-operacional',
+        {
+          body: {
+            tipo: 'anomalia.revisada',
+            empresaId,
+            titulo,
+            resumo,
+            status: STATUS_POR_EVENTO[evento],
+            prioridade: PRIORIDADE_POR_SEVERIDADE[severidade] ?? 'media',
+            origemTabela: 'anomalias_detectadas',
+            origemId: anomaliaId,
+            valor:
+              typeof anomalia.valor_envolvido === 'number' ? anomalia.valor_envolvido : null,
+            chaveUnica: `anomalia.revisada:${anomaliaId}`,
+            dados: {
+              anomaliaId,
+              evento,
+              tipoAnomalia,
+              severidade,
+              statusAnomalia: anomalia.status ?? null,
+              detectadaEm: anomalia.detectada_em ?? null,
+              drillUrl: `/admin/insights-ia/anomalia/${anomaliaId}`,
+            },
+          },
+        }
+      );
+      if (error) throw error;
+      if (!(data as { success?: boolean } | null)?.success)
+        throw new Error('Falha ao registrar a revisão da anomalia');
+
+      const result: SyncResponse = data ?? {};
+      const registroId = result.registroId ?? result.taskId;
+      const criado = result.criado === true || result.action === 'created';
+
+      toast.success(
+        criado
+          ? `Revisão registrada no Registro Operacional (#${String(registroId).slice(0, 8)})`
+          : `Revisão atualizada no Registro Operacional (#${String(registroId).slice(0, 8)})`
+      );
+      audit
+        .mutateAsync({
+          action: 'UPDATE',
+          tableName: 'anomalias_detectadas',
+          recordId: anomaliaId,
+          details: `REGISTRO_OPERACIONAL: evento=${evento} registro=${registroId} action=${criado ? 'created' : 'updated'}`,
+        })
+        .catch((e) =>
+          logger.error(
+            '[auditoria] falha ao registrar revisão no Registro Operacional',
+            anomaliaId,
+            e
+          )
         );
-        audit
-          .mutateAsync({
-            action: 'UPDATE',
-            tableName: 'anomalias_detectadas',
-            recordId: anomaliaId,
-            details: `BITRIX24_SYNC: evento=${evento} task=${result.taskId} action=${result.action}`,
-          })
-          .catch((e) =>
-            logger.error('[auditoria] falha ao registrar sincronização Bitrix24', anomaliaId, e)
-          );
-      }
 
-      return result;
+      return { ...result, taskId: registroId, taskUrl: result.registroUrl, action: criado ? 'created' : 'updated' };
     },
     onError: (e) => {
       // Não bloqueia a UX — apenas avisa
-      toast.error(`Falha ao sincronizar com Bitrix24: ${e.message}`);
+      toast.error(`Falha ao registrar a revisão da anomalia: ${e.message}`);
     },
   });
 }
