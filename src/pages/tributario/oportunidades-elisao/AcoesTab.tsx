@@ -24,14 +24,7 @@ export function AcoesTab({ tarefasAcionaveis, registrarTarefa }: AcoesTabProps) 
             <CardHeader className="pb-2">
               <div className="flex justify-between items-start">
                 <CardTitle className="text-base">{t.titulo}</CardTitle>
-                <div className="flex flex-wrap items-center gap-2">
-                  {chaves.has(`elisao.tarefa:${t.empresa_id}:${t.id}`) ? (
-                    <Badge variant="success" className="gap-1">
-                      <ClipboardCheck className="h-3 w-3" />
-                      No registro operacional
-                    </Badge>
-                  ) : null}
-                  <Badge variant={t.sincronizado_em ? 'success' : 'outline'} className="gap-1">
+                <Badge variant={t.sincronizado_em ? 'success' : 'outline'} className="gap-1">
                   {t.sincronizado_em && <CheckCircle2 className="h-3 w-3" />}
                   {t.sincronizado_em ? 'Tarefa registrada' : 'Sem tarefa'}
                 </Badge>
@@ -46,19 +39,16 @@ export function AcoesTab({ tarefasAcionaveis, registrarTarefa }: AcoesTabProps) 
                     {formatCurrency(t.valor_envolvido)}
                   </span>
                 </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="gap-2"
-                    onClick={() => registrarTarefa.mutate(t.id)}
-                    disabled={registrarTarefa.isPending}
-                  >
-                    <RefreshCw
-                      className={`h-4 w-4 ${registrarTarefa.isPending && 'animate-spin'}`}
-                    />
-                    {t.sincronizado_em ? 'Atualizar tarefa' : 'Criar tarefa'}
-                  </Button>
-                </div>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-2"
+                  onClick={() => registrarTarefa.mutate(t.id)}
+                  disabled={registrarTarefa.isPending}
+                >
+                  <RefreshCw className={`h-4 w-4 ${registrarTarefa.isPending && 'animate-spin'}`} />
+                  {t.sincronizado_em ? 'Atualizar tarefa' : 'Criar tarefa'}
+                </Button>
               </div>
             </CardContent>
           </Card>
