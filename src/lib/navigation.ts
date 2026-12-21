@@ -125,6 +125,11 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/tributario/simulacao-regimes': { label: 'Simulação de Regimes', parent: '/tributario' },
   '/tributario/sped': { label: 'Exportação SPED', parent: '/tributario' },
   '/tributario/split-payment': { label: 'Split Payment', parent: '/tributario' },
+  '/admin/alcada-pagamento': {
+    label: 'Alçada de Pagamento',
+    parent: '/configuracoes',
+    requiredRoles: ['admin'],
+  },
   '/admin/api': { label: 'API & Integrações', parent: '/configuracoes', requiredRoles: ['admin'] },
   '/admin/auditoria-ia': {
     label: 'Auditoria de IA',
@@ -341,7 +346,7 @@ export interface NavEntry {
 
 const navStack: NavEntry[] = [];
 // Entradas truncadas por um POP para trás, na ordem em que o Avançar
-// nativo as revisitária (topo = próxima). Um POP cuja key é o topo daqui
+// nativo as revisitaria (topo = próxima). Um POP cuja key é o topo daqui
 // é um avanço: a entrada é restaurada em vez de reiniciar a pilha.
 const forwardStack: NavEntry[] = [];
 let navStackVersion = 0;
