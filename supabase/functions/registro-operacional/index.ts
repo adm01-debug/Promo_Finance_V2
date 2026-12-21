@@ -128,8 +128,8 @@ async function registrar(
 
   if (existente?.id) {
     registroId = existente.id as string;
-    // S? sobrescreve o que veio no payload: reenvio parcial n?o apaga o que j?
-    // estava registrado (o chamador antigo manda s? o status e o texto).
+    // Só sobrescreve o que veio no payload: reenvio parcial não apaga o que já
+    // estava registrado (o chamador antigo manda só o status e o texto).
     const patch: Record<string, unknown> = {};
     if (c.titulo !== undefined) patch.titulo = c.titulo;
     if (c.resumo !== undefined) patch.resumo = c.resumo;
@@ -256,7 +256,7 @@ async function consultar(
     .select('*')
     .eq('id', registroId)
     // Filtra pela empresa autorizada: sem isso um membro da empresa A leria
-    // registro da empresa B s? trocando o registroId (cliente ? service_role).
+    // registro da empresa B só trocando o registroId (cliente é service_role).
     .eq('empresa_id', empresaId)
     .maybeSingle();
   if (error) throw error;
@@ -302,7 +302,7 @@ Deno.serve(
       }
 
       if (!corpo.tipo || !corpo.titulo) {
-        return problem(req, 'VALIDATION_ERROR', 'tipo e titulo s?o obrigat?rios para registrar');
+        return problem(req, 'VALIDATION_ERROR', 'tipo e titulo são obrigatórios para registrar');
       }
 
       return await registrar(req, admin, logger, corpo as CorpoRegistro, autz.userId);
