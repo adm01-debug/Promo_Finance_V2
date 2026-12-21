@@ -37,6 +37,7 @@
     "npm:@radix-ui/react-tooltip@^1.4.1": "1.4.1_@types+react@19.3.0_@types+react-dom@19.3.0__@types+react@19.3.0_react@19.3.1_react-dom@19.3.1__react@19.3.1",
     "npm:@sentry/react@^11.9.0": "11.16.0_react@19.3.1",
     "npm:@sentry/vite-plugin@11.12": "11.12.0",
+    "npm:@supabase/supabase-js@2": "2.49.4",
     "npm:@supabase/supabase-js@2.49.4": "2.49.4",
     "npm:@supabase/supabase-js@^2.38.4": "2.49.4",
     "npm:@tanstack/react-query@^5.14.2": "5.108.4_@types+react@19.3.0_react@19.3.1",
