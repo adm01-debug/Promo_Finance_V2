@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce` (2026-12-18T18:01:21Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce1e1d624b132d9ba9b041f168e8e55fcb9459fc` (2026-12-20T21:30:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3254), SQL (1351), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3255), SQL (1351), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5245 |
-| arquivos_codigo | 3401 |
-| linhas_codigo | 582522 |
+| arquivos_total | 5246 |
+| arquivos_codigo | 3402 |
+| linhas_codigo | 582729 |
 | rotas | 134 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 143 |
-| componentes | 1103 |
+| componentes | 1104 |
 | hooks | 347 |
 | edge_functions | 123 |
 | tabelas | 342 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (131)
-- componentes: src/components (874), src/pages (222), src/hooks (3)
+- componentes: src/components (875), src/pages (222), src/hooks (3)
 - hooks: src/hooks (309), src/components (28), src/pages (6)
 - servicos_logica: src/lib (343), scripts/graphify (7), src/integrations (3)
 - testes: co-localizado (__tests__) (690), outro (156), co-localizado (*.test) (108)
@@ -86,7 +86,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/configuracoes | 0 | 0 | 15 | 36 | 3 | 14 |
 | components/contabilidade | 0 | 0 | 113 | 55 | 5 | 35 |
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
-| components/contas-pagar | 0 | 0 | 19 | 48 | 4 | 26 |
+| components/contas-pagar | 0 | 0 | 20 | 51 | 5 | 33 |
 | components/contas-receber | 0 | 0 | 40 | 47 | 4 | 31 |
 | components/dashboard | 0 | 0 | 28 | 100 | 9 | 47 |
 | components/demonstrativos | 0 | 0 | 9 | 27 | 1 | 17 |
@@ -684,6 +684,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-20 `ce1e1d6` feat: ação "Pagar via PIX" em Contas a Pagar (RB-228 parte 1) (#1256)
 - 2026-12-18 `4bbb795` docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)
 - 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
 - 2026-12-18 `e903733` feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)
@@ -698,7 +699,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `a65c205` chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)
 - 2026-12-17 `89c64c4` fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)
 - 2026-12-16 `85a2679` test(seg25): isola o mock de fetch do teste de anomalias (#1244)
-- 2026-12-16 `43a76cb` infra(ci): auditoria semanal de branches sem apagar nada (#1217)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

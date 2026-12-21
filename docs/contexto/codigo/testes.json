@@ -7438,7 +7438,7 @@
   {
    "arquivo": "src/pages/ContasPagar/components/List.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 182,
    "testa": [
     "src/hooks/useVirtualRows.ts",
     "src/pages/ContasPagar/components/List.tsx"

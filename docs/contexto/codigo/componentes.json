@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1103,
+ "total": 1104,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -6397,7 +6397,7 @@
     "ContasPagarTableRow"
    ],
    "export_default": null,
-   "linhas": 359,
+   "linhas": 373,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [
@@ -6416,6 +6416,22 @@
    "linhas": 345,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+   "exports": [
+    "PagarViaPixDialog"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "dominio": "components/contas-pagar",
+   "hooks_locais": [
+    "useAsaas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12877,7 +12893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 613,
+   "usado_por": 614,
    "orfao": false
   },
   {
@@ -13029,7 +13045,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -13114,7 +13130,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -13313,7 +13329,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -13327,7 +13343,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 204,
+   "usado_por": 205,
    "orfao": false
   },
   {
@@ -13886,7 +13902,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -15657,7 +15673,7 @@
     "ContasPagar"
    ],
    "export_default": "ContasPagar",
-   "linhas": 310,
+   "linhas": 321,
    "dominio": "pages",
    "hooks_locais": [
     "useContasPagarLogic",
@@ -15688,7 +15704,7 @@
     "ContasPagarList"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 295,
    "dominio": "pages/ContasPagar",
    "hooks_locais": [
     "useVirtualRows"

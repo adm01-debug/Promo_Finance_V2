@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
+  "commit": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
   "branch": "main",
-  "data_commit": "2026-12-18T18:01:21Z",
+  "data_commit": "2026-12-20T21:30:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce1e1d6",
+    "data": "2026-12-20",
+    "assunto": "feat: ação \"Pagar via PIX\" em Contas a Pagar (RB-228 parte 1) (#1256)"
+   },
    {
     "sha": "4bbb795",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "d036981",
     "data": "2026-12-16",
     "assunto": "feat(fin23): organizacao desativa em vez de apagar (#1237)"
-   },
-   {
-    "sha": "dbcc4bf",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)"
    }
   ],
-  "arquivos_mudados_7d": 367,
+  "arquivos_mudados_7d": 353,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "pasta": "src/components/admin",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 374
+    "commits": 375
    },
    {
     "autor": "Copilot",
@@ -313,7 +313,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 5
+    "commits": 4
    },
    {
     "autor": "dependabot[bot]",
@@ -326,15 +326,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5245,
-  "arquivos_codigo": 3401,
-  "linhas_codigo": 582522,
+  "arquivos_total": 5246,
+  "arquivos_codigo": 3402,
+  "linhas_codigo": 582729,
   "rotas": 134,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 143,
-  "componentes": 1103,
+  "componentes": 1104,
   "hooks": 347,
   "edge_functions": 123,
   "tabelas": 342,
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1281,
-   "linhas": 208788
+   "arquivos": 1282,
+   "linhas": 208969
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 479,
-   "linhas": 68883
+   "linhas": 68886
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 325,
-   "linhas": 53831
+   "linhas": 53854
   },
   "src/routes": {
    "arquivos": 19,

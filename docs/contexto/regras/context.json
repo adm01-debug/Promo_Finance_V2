@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
+  "sha": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-20 17:17 UTC",
-  "files_total": 5279,
-  "code_files": 4753,
-  "code_lines": 675550
+  "generated_at": "2026-12-21 00:31 UTC",
+  "files_total": 5280,
+  "code_files": 4754,
+  "code_lines": 675758
  },
  "version": "1.3.2",
- "facts_hash": "abeb4c4e21c2fc45",
+ "facts_hash": "a81aa287c49a7abe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1763,
-   ".tsx": 1490,
+   ".tsx": 1491,
    ".sql": 1351,
    ".mjs": 86,
    ".py": 46,
@@ -72210,6 +72210,13 @@
     "tables_transitive": [
      "anexos_financeiros",
      "aprovacao_comentarios",
+     "asaas_audit_trail",
+     "asaas_config",
+     "asaas_customers",
+     "asaas_payments",
+     "asaas_reconciliation_suggestions",
+     "asaas_sync_queue",
+     "asaas_transfers",
      "audit_logs",
      "boletos",
      "categorias",
@@ -72248,7 +72255,7 @@
      "registrar_auditoria_config",
      "registrar_pagamento_titulo"
     ],
-    "deps_count": 161
+    "deps_count": 171
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -78297,7 +78304,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1284,
+  "components_count": 1285,
   "hooks": [
    {
     "name": "useContacts",
@@ -82025,8 +82032,8 @@
   },
   {
    "module": "src/components",
-   "files": 1281,
-   "lines": 210069,
+   "files": 1282,
+   "lines": 210251,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82320,7 +82327,7 @@
   {
    "module": "src/hooks",
    "files": 479,
-   "lines": 69362,
+   "lines": 69365,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82918,7 +82925,7 @@
   {
    "module": "src/pages",
    "files": 325,
-   "lines": 54156,
+   "lines": 54179,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -95438,6 +95445,18 @@
    {
     "file": "src/components/contas-pagar/LeitorCodigoBarras.tsx",
     "msg": "Não foi possível processar o código de barras"
+   },
+   {
+    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+    "msg": "Empresa não identificada"
+   },
+   {
+    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+    "msg": "Informe um valor válido"
+   },
+   {
+    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+    "msg": "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -125536,6 +125555,24 @@
     "file": "src/components/contas-pagar/ContasPagarTableRow.tsx",
     "field": "status",
     "value": "pago",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contas-pagar/ContasPagarTableRow.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contas-pagar/ContasPagarTableRow.tsx",
+    "field": "status",
+    "value": "vencido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contas-pagar/ContasPagarTableRow.tsx",
+    "field": "status",
+    "value": "parcial",
     "kind": "compara"
    },
    {
@@ -175213,6 +175250,10 @@
    {
     "file": "src/components/contabilidade/sped-ecf-wizard/crosscheck.ts",
     "call": ".add('row-highlight-flash'"
+   },
+   {
+    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+    "call": "asaas"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -238846,7 +238887,7 @@
   },
   "src/components/contas-pagar/ContasPagarTableRow.tsx": {
    "path": "src/components/contas-pagar/ContasPagarTableRow.tsx",
-   "lines": 360,
+   "lines": 374,
    "exports": [
     "const ContasPagarTableRow"
    ],
@@ -238894,12 +238935,27 @@
      "field": "status",
      "value": "parcial",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "vencido",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "parcial",
+     "kind": "compara"
     }
    ]
   },
   "src/components/contas-pagar/ContasPagarTableRow.types.ts": {
    "path": "src/components/contas-pagar/ContasPagarTableRow.types.ts",
-   "lines": 51,
+   "lines": 55,
    "exports": [
     "interface ContaPagarView",
     "interface SolicitacaoAprovacaoHistorico",
@@ -238926,6 +238982,22 @@
      "value": "bancario",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/contas-pagar/PagarViaPixDialog.tsx": {
+   "path": "src/components/contas-pagar/PagarViaPixDialog.tsx",
+   "lines": 164,
+   "exports": [
+    "function PagarViaPixDialog"
+   ],
+   "errors": [
+    "Empresa não identificada",
+    "Informe um valor válido",
+    "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
+   ],
+   "doc": "DIALOG: Pagar via PIX (RB-228) — transfere para a chave PIX ja cadastrada e validada do fornecedor, via reservar_pix_fornecedor (trava/alcada) + asaas-proxy (acao transferir_pix).",
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": {
@@ -256236,7 +256308,7 @@
   },
   "src/hooks/useContasPagarLogic.ts": {
    "path": "src/hooks/useContasPagarLogic.ts",
-   "lines": 555,
+   "lines": 558,
    "exports": [
     "function useContasPagarLogic"
    ],
@@ -288090,7 +288162,7 @@
   },
   "src/pages/ContasPagar.tsx": {
    "path": "src/pages/ContasPagar.tsx",
-   "lines": 311,
+   "lines": 322,
    "exports": [
     "function ContasPagar"
    ],
@@ -289192,7 +289264,7 @@
   },
   "src/pages/ContasPagar/components/List.test.tsx": {
    "path": "src/pages/ContasPagar/components/List.test.tsx",
-   "lines": 182,
+   "lines": 183,
    "is_test": true,
    "doc": "E-069 - lista de Contas a Pagar: uma única <table> com <tbody> virtualizado, linha em escopo de módulo e callbacks estáveis por id. Re-render da página com callbacks novos não re-renderiza nem remonta as linhas memoizadas.",
    "tests": [
@@ -289205,7 +289277,7 @@
   },
   "src/pages/ContasPagar/components/List.tsx": {
    "path": "src/pages/ContasPagar/components/List.tsx",
-   "lines": 285,
+   "lines": 296,
    "exports": [
     "const ContasPagarList"
    ],
@@ -317742,10 +317814,25 @@
   }
  },
  "git": {
-  "sha": "4bbb7954ac0d55a18ce5ab4d8302276f6c3508ce",
+  "sha": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ce1e1d6",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat: ação \"Pagar via PIX\" em Contas a Pagar (RB-228 parte 1) (#1256)",
+    "files": [
+     "src/components/contas-pagar/ContasPagarTableRow.tsx",
+     "src/components/contas-pagar/ContasPagarTableRow.types.ts",
+     "src/components/contas-pagar/PagarViaPixDialog.tsx",
+     "src/hooks/useContasPagarLogic.ts",
+     "src/pages/ContasPagar.tsx",
+     "src/pages/ContasPagar/components/List.test.tsx",
+     "src/pages/ContasPagar/components/List.tsx"
+    ]
+   },
    {
     "sha": "4bbb795",
     "date": "2026-12-18",
@@ -318089,17 +318176,6 @@
      "docs/FUNCIONALIDADES_SEM_UI.md",
      "docs/REAUDITORIA_FINAL.md"
     ]
-   },
-   {
-    "sha": "d9aad10",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(fin12): coleta autorizada libera parcela e duplicidade aceita os dois tipos (#1210)",
-    "files": [
-     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
-     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
-     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -318114,6 +318190,34 @@
    [
     "scripts/integrity/baseline/schema-counts.json",
     2
+   ],
+   [
+    "src/components/contas-pagar/ContasPagarTableRow.tsx",
+    1
+   ],
+   [
+    "src/components/contas-pagar/ContasPagarTableRow.types.ts",
+    1
+   ],
+   [
+    "src/components/contas-pagar/PagarViaPixDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useContasPagarLogic.ts",
+    1
+   ],
+   [
+    "src/pages/ContasPagar.tsx",
+    1
+   ],
+   [
+    "src/pages/ContasPagar/components/List.test.tsx",
+    1
+   ],
+   [
+    "src/pages/ContasPagar/components/List.tsx",
+    1
    ],
    [
     "docs/MIGRATION_CHECKLIST.md",
@@ -318153,34 +318257,6 @@
    ],
    [
     "src/lib/__tests__/helloWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/helloWeb.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/zappWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/zappWeb.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/zapp-link.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/zapp-link_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
-    1
-   ],
-   [
-    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
     1
    ]
   ]

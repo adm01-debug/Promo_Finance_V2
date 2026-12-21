@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bbb7954ac` · branch `main` · 2026-12-20 17:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce1e1d624b` · branch `main` · 2026-12-21 00:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6121,7 +6121,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1017 linhas — lista completa em `context.json` | |
+| … +1020 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6580,6 +6580,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `invoke(` | `src/components/cobranca/WhatsAppProativoPanel.tsx` |
 | `invoke(` | `src/components/comprovantes/ComprovanteOCR.tsx` |
 | `.add('row-highlight-flash'` | `src/components/contabilidade/sped-ecf-wizard/crosscheck.ts` |
+| `asaas` | `src/components/contas-pagar/PagarViaPixDialog.tsx` |
 | `invoke(` | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
 | `invoke(` | `src/components/contas-receber/EnviarCobrancaDialog.tsx` |
 | `invoke(` | `src/components/dashboard/PrevisaoIA.tsx` |
@@ -6826,8 +6827,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
 | `asaas` | `supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql` |
 | `asaas` | `supabase/migrations/20260728130820_c525ef8a-673f-4f31-a5cb-b2f7eea6fa35.sql` |
-| `asaas` | `supabase/migrations/20260728154640_2b62d1ef-e8c2-4812-a8bd-7bf2e02354cf.sql` |
-| … +61 linhas — lista completa em `context.json` | |
+| … +62 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2409,
- "arestas": 10563,
+ "nos": 2410,
+ "arestas": 10574,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 615
+   "importado_por": 616
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 409
+   "importado_por": 410
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 267
+   "importado_por": 268
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 205
+   "importado_por": 206
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 174
+   "importado_por": 175
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",

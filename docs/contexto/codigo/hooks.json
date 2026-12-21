@@ -1986,7 +1986,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/asaas/AntecipacaoDialog.tsx",
     "src/components/asaas/AssinaturaDialog.tsx",
@@ -2004,6 +2004,7 @@
     "src/components/asaas/tabs/CobrancasTab.types.ts",
     "src/components/asaas/tabs/ConfigTab.tsx",
     "src/components/asaas/tabs/FilaTab.tsx",
+    "src/components/contas-pagar/PagarViaPixDialog.tsx",
     "src/components/pix-hub/PixRecebimento.tsx",
     "src/pages/Asaas.tsx"
    ],
@@ -3596,7 +3597,7 @@
    "hooks_exportados": [
     "useContasPagarLogic"
    ],
-   "linhas": 554,
+   "linhas": 557,
    "dominio": "hooks",
    "tabelas": [
     "contas_pagar",
@@ -3649,8 +3650,9 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/contas-pagar/PagarViaPixDialog.tsx",
     "src/hooks/useContasPagarLogic.calculos.ts",
     "src/hooks/useContasPagarLogic.ts"
    ],

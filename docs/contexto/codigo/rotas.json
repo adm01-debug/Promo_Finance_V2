@@ -5340,6 +5340,9 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -5438,6 +5441,9 @@
     "useWindowSize"
    ],
    "hooks_locais": [
+    "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -5514,6 +5520,13 @@
    "tabelas": [
     "anexos_financeiros",
     "aprovacao_comentarios",
+    "asaas_audit_trail",
+    "asaas_config",
+    "asaas_customers",
+    "asaas_payments",
+    "asaas_reconciliation_suggestions",
+    "asaas_sync_queue",
+    "asaas_transfers",
     "audit_logs",
     "boletos",
     "categorias",
@@ -5549,6 +5562,7 @@
     "registrar_pagamento_titulo"
    ],
    "edges": [
+    "asaas-proxy",
     "categorizar-despesa",
     "external-data",
     "processar-nf-ocr",
@@ -5565,7 +5579,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
