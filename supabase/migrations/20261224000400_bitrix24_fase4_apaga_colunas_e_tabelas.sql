@@ -1,0 +1,107 @@
+-- Fase 4 do Bitrix24 — apaga as colunas e as tabelas `bitrix_*` que ficaram
+-- inertes depois da substituicao nativa (registro_operacional + modulo de
+-- tarefas, PR #1268).
+--
+-- Medido em producao (projeto bwwbeyolnnzppeuhgkcd, REST com service_role) em
+-- 2026-12-21, antes desta migration:
+--   * 7 tabelas de integracao com 0 linhas: bitrix24_activities,
+--     bitrix24_stage_mappings, bitrix24_tokens, bitrix_oauth_tokens,
+--     bitrix_field_mappings, bitrix_sync_logs, bitrix_webhook_events;
+--   * todas as colunas de negocio com 0 valores preenchidos;
+--   * as colunas notificacoes do Bitrix em alert_configurations
+--     (notify_bitrix24_task = false em 100% das linhas, bitrix24_user_ids NULL).
+-- As colunas de business que nunca existiram em producao (contas_pagar,
+-- notas_fiscais, movimentacoes, transferencias, centros_custo, fornecedores,
+-- contatos_financeiros, asaas_config, boletos.bitrix_sync_*) usam IF EXISTS:
+-- elas so nascem no replay das migrations do zero.
+--
+-- Antes do DROP, cada tabela e cada coluna e conferida com um DO block que
+-- aborta a migration (raise exception) se houver qualquer linha/valor
+-- preenchido — nada e apagado sem a medicao bater com zero.
+--
+-- Ordem: colunas de negocio -> tabelas de integracao -> funcoes de gatilho.
+
+-- 1. Colunas de negocio ------------------------------------------------------
+DO $$
+DECLARE
+  alvo record;
+  n bigint;
+BEGIN
+  FOR alvo IN
+    SELECT * FROM (VALUES
+      ('clientes',                 'bitrix_contact_id'),
+      ('clientes',                 'bitrix_company_id'),
+      ('contas_receber',           'bitrix_deal_id'),
+      ('contas_receber',           'bitrix_activity_id'),
+      ('contas_receber',           'bitrix_exportado_em'),
+      ('contas_pagar',             'bitrix_activity_id'),
+      ('boletos',                  'bitrix_id'),
+      ('boletos',                  'bitrix_status'),
+      ('boletos',                  'bitrix_task_id'),
+      ('boletos',                  'bitrix_sync_status'),
+      ('boletos',                  'bitrix_error_message'),
+      ('anomalias_detectadas',     'bitrix_task_id'),
+      ('elisao_tarefas_acionaveis','bitrix_task_id'),
+      ('elisao_tarefas_acionaveis','bitrix_sync_status'),
+      ('elisao_tarefas_acionaveis','bitrix_sync_erro'),
+      ('sped_contabil_arquivos',   'bitrix_deal_id'),
+      ('notas_fiscais',            'bitrix_deal_id'),
+      ('movimentacoes',            'bitrix_deal_id'),
+      ('transferencias',           'bitrix_deal_id'),
+      ('centros_custo',            'bitrix_deal_id'),
+      ('fornecedores',             'bitrix_company_id'),
+      ('contatos_financeiros',     'bitrix_contact_id'),
+      ('contatos_financeiros',     'bitrix_company_id'),
+      ('alert_configurations',     'notify_bitrix24_task'),
+      ('alert_configurations',     'bitrix24_user_ids'),
+      ('asaas_config',             'bitrix_trigger_stage')
+    ) AS t(tabela, coluna)
+  LOOP
+    CONTINUE WHEN to_regclass(format('public.%I', alvo.tabela)) IS NULL;
+    CONTINUE WHEN NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = alvo.tabela
+         AND column_name = alvo.coluna
+    );
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS NOT NULL', alvo.tabela, alvo.coluna)
+      INTO n;
+    IF n > 0 THEN
+      RAISE EXCEPTION 'bitrix24 fase 4: %.% tem % linha(s) preenchida(s); nao apagar sem backfill',
+        alvo.tabela, alvo.coluna, n;
+    END IF;
+    EXECUTE format('ALTER TABLE public.%I DROP COLUMN IF EXISTS %I', alvo.tabela, alvo.coluna);
+  END LOOP;
+END
+$$;
+
+-- 2. Tabelas de integracao ---------------------------------------------------
+DO $$
+DECLARE
+  alvo text;
+  n bigint;
+BEGIN
+  FOREACH alvo IN ARRAY ARRAY[
+    'bitrix24_activities',
+    'bitrix24_stage_mappings',
+    'bitrix24_tokens',
+    'bitrix_oauth_tokens',
+    'bitrix_field_mappings',
+    'bitrix_sync_logs',
+    'bitrix_webhook_events'
+  ]
+  LOOP
+    CONTINUE WHEN to_regclass(format('public.%I', alvo)) IS NULL;
+    EXECUTE format('SELECT count(*) FROM public.%I', alvo) INTO n;
+    IF n > 0 THEN
+      RAISE EXCEPTION 'bitrix24 fase 4: tabela % tem % linha(s); nao apagar sem backfill', alvo, n;
+    END IF;
+    EXECUTE format('DROP TABLE IF EXISTS public.%I CASCADE', alvo);
+  END LOOP;
+END
+$$;
+
+-- A tabela legada bitrix24_tokens e o gatilho de sincronizacao de status das
+-- stage mappings vao junto; o que sobrar de funcao dedicada some aqui.
+DROP FUNCTION IF EXISTS public.fn_bitrix_stage_mappings_sync_status() CASCADE;
+DROP FUNCTION IF EXISTS public.trigger_bitrix24_sync() CASCADE;
