@@ -19,13 +19,13 @@
 //   registrar  — cria (ou reaproveita, por chave única) o fato
 //   consultar  — devolve o fato e sua timeline
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema, type Corpo, type CorpoRegistro } from './schema.ts';
 
 const URL_SB = Deno.env.get('SUPABASE_URL')!;
 const ANON = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -35,42 +35,15 @@ const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 // colapsa o generico e recusa o cliente real do Deno.
 type Supa = SupabaseClient<any, any, any>;
 
-const TIPOS = [
-  'tributario.analise',
-  'sped.gerado',
-  'anomalia.revisada',
-  'boleto.enviado',
-  'elisao.tarefa',
-] as const;
-
-const CorpoSchema = z.object({
-  action: z.enum(['registrar', 'consultar']).optional(),
-  tipo: z.enum(TIPOS).optional(),
-  empresaId: z.string().uuid(),
-  titulo: z.string().min(1).max(300).optional(),
-  resumo: z.string().max(4000).nullable().optional(),
-  status: z.enum(['aberto', 'em_andamento', 'concluido', 'cancelado']).optional(),
-  prioridade: z.enum(['baixa', 'media', 'alta', 'urgente']).optional(),
-  origemTabela: z.string().max(80).nullable().optional(),
-  origemId: z.string().uuid().nullable().optional(),
-  valor: z.number().finite().nullable().optional(),
-  dados: z.record(z.unknown()).optional(),
-  responsavelId: z.string().uuid().nullable().optional(),
-  // Mesma chave + mesmo fato = mesmo registro (reprocessar não duplica).
-  chaveUnica: z.string().max(200).optional(),
-  // Publica no barramento (default true). Alguns fatos são só registro local.
-  publicar: z.boolean().optional(),
-  registroId: z.string().uuid().optional(),
-});
-
-type Corpo = z.infer<typeof CorpoSchema>;
-type CorpoRegistro = Corpo & { tipo: NonNullable<Corpo['tipo']>; titulo: string };
 
 /** Prefixo estável por tipo: sem ele, uma correção de título duplicaria o fato. */
 function chavePadrao(c: Corpo): string {
-  if (c.chaveUnica) return c.chaveUnica;
-  const alvo = c.origemId ?? 'sem-origem';
-  return `${c.tipo}:${c.empresaId}:${alvo}`;
+  const prefixo = `${c.tipo}:${c.empresaId}:`;
+  // chave_unica e UNIQUE global: chave enviada por um tenant so pode valer
+  // dentro do proprio tenant, senao colidiria com a de outro.
+  if (c.chaveUnica?.startsWith(prefixo)) return c.chaveUnica;
+  if (c.chaveUnica) return `${prefixo}${c.chaveUnica}`;
+  return `${prefixo}${c.origemId ?? 'sem-origem'}`;
 }
 
 async function autorizar(
@@ -286,7 +259,7 @@ export const handler = withEdgeObservability('registro-operacional', async (req)
       return problem(req, 'METHOD_NOT_ALLOWED', 'Método não permitido');
     }
     const bruto = await req.json().catch(() => null);
-    const parsed = CorpoSchema.safeParse(bruto);
+    const parsed = RequestSchema.safeParse(bruto);
     if (!parsed.success) {
       return problem(req, 'VALIDATION_ERROR', 'Payload inválido');
     }
