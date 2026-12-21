@@ -115,7 +115,6 @@ export function useSincronizarAnomaliaBitrix() {
             origemId: anomaliaId,
             valor:
               typeof anomalia.valor_envolvido === 'number' ? anomalia.valor_envolvido : null,
-            chaveUnica: `anomalia.revisada:${anomaliaId}`,
             dados: {
               anomaliaId,
               evento,

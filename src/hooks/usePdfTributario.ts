@@ -87,6 +87,8 @@ export function useEnviarBitrix24Tributario() {
           empresaId: params.empresaId,
           origemTabela: 'empresas',
           origemId: params.empresaId,
+          // Um fato por empresa+período: reenviar a mesma análise atualiza o registro.
+          chaveUnica: `periodo:${params.periodo}`,
           valor: params.economiaAnual,
           dados: {
             periodo: params.periodo,

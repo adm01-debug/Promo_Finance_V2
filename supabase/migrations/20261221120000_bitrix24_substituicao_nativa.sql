@@ -189,7 +189,9 @@ SELECT
     'migrado_do_bitrix_task_id', t.bitrix_task_id),
   t.responsavel_id,
   CASE WHEN t.status = 'concluida' THEN t.updated_at ELSE NULL END,
-  'elisao.tarefa:' || t.id::text
+  -- Mesma chave que a edge `registro-operacional` gera por padrão
+  -- (`tipo:empresaId:origemId`) para o upsert da tela continuar no mesmo fato.
+  'elisao.tarefa:' || t.empresa_id::text || ':' || t.id::text
 FROM public.elisao_tarefas_acionaveis t
 WHERE t.empresa_id IS NOT NULL
   AND NOT EXISTS (
