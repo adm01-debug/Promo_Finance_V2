@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
-import { z } from 'npm:zod@3.23.8';
+import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
@@ -39,7 +39,7 @@ function jsonResp(data: unknown, status = 200, headers: Record<string, string> =
   });
 }
 
-/** Limpa telefone removendo espa?os e separadores comuns, preservando + inicial. */
+/** Limpa telefone removendo espacos e separadores comuns, preservando + inicial. */
 function normalizePhone(v: unknown): string | null {
   if (v === null || v === undefined) return null;
   const raw = String(v).trim();
@@ -60,7 +60,7 @@ Deno.serve(
       if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
       if (req.method !== 'POST') return res({ error: 'method_not_allowed' }, 405);
 
-      // Autentica??o: precisamos do user logado
+      // Autenticacao: precisamos do user logado
       const authHeader = req.headers.get('Authorization') ?? '';
       if (!authHeader.startsWith('Bearer ')) return res({ error: 'unauthorized' }, 401);
 
@@ -75,8 +75,7 @@ Deno.serve(
       let body: SyncBody;
       try {
         const _raw = await req.json();
-        const _v = await validateContract<SyncBody>
-          (_SyncProfileSchema as unknown as z.ZodSchema<SyncBody>, _raw, req);
+        const _v = await validateContract(_SyncProfileSchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as SyncBody;
       } catch {
@@ -92,7 +91,7 @@ Deno.serve(
 
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
-      // Carrega valores atuais do profile como fallback (caso o cliente envie s? um dos campos)
+      // Carrega valores atuais do profile como fallback (caso o cliente envie so um dos campos)
       const { data: profile, error: profileErr } = await admin
         .from('profiles')
         .select('email, avatar_url, telefone, full_name')
@@ -137,7 +136,7 @@ Deno.serve(
             avatar_url: avatarUrl ?? null,
             telefone: telefoneNorm ?? null,
           },
-          details: 'Sincroniza??o nativa do perfil (telefone/avatar)',
+          details: 'Sincronizacao nativa do perfil (telefone/avatar)',
         });
         if (auditError) {
           log.error('[sync-profile-to-bitrix] audit insert falhou:', {
@@ -160,8 +159,8 @@ Deno.serve(
           error_message: mensagemErro(msg),
           context: contextoErro(msg),
         });
-        // Best-effort: estamos no catch ? se o Supabase tamb?m falhar aqui,
-        // o insert n?o pode derrubar a resposta de erro ao cliente.
+        // Best-effort: estamos no catch - se o Supabase tambem falhar aqui,
+        // o insert nao pode derrubar a resposta de erro ao cliente.
         try {
           const { error: auditError } = await admin.from('audit_logs').insert({
             user_id: user.id,
@@ -182,10 +181,7 @@ Deno.serve(
             error_message: mensagemErro(auditErr),
           });
         }
-        return res(
-          { ok: false, error: 'sync_failed', details: 'Falha ao salvar o perfil' },
-          500
-        );
+        return res({ ok: false, error: 'sync_failed', details: 'Falha ao salvar o perfil' }, 500);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

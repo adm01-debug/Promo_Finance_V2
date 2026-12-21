@@ -3,7 +3,7 @@
  * O telefone e o avatar ja sao salvos em `profiles` pela tela; esta funcao
  * normaliza o telefone, persiste o patch e registra auditoria em `audit_logs`.
  */
-import { assert, assertEquals, assertFalse } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assert, assertFalse, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 
 const FONTE = await Deno.readTextFile(
   new URL('./index.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
@@ -28,7 +28,11 @@ Deno.test('sync-profile: nao depende mais do Bitrix24', () => {
 
 Deno.test('sync-profile: persiste telefone e avatar em profiles', () => {
   assert(FONTE.includes("admin.from('profiles').update(patch).eq('id', user.id)"));
-  assert(FONTE.includes('const patch: Record<string, unknown> = { telefone: telefoneNorm, avatar_url: avatarUrl };'));
+  assert(
+    FONTE.includes(
+      'const patch: Record<string, unknown> = { telefone: telefoneNorm, avatar_url: avatarUrl };'
+    )
+  );
   assert(FONTE.includes('function normalizePhone'));
 });
 
@@ -40,7 +44,9 @@ Deno.test('sync-profile: registra a alteracao em audit_logs com o proprio usuari
 });
 
 Deno.test('sync-profile: mantem o contrato de nada a sincronizar', () => {
-  assert(FONTE.includes("return res({ ok: true, skipped: true, reason: 'nothing_to_sync' });"));
+  assert(
+    FONTE.includes("return res({ ok: true, skipped: true, reason: 'nothing_to_sync' });")
+  );
   assert(FONTE.includes('saved_fields: savedFields,'));
 });
 

@@ -4,10 +4,7 @@ import {
   corsHeaders,
   createErrorResponse,
 } from '../_shared/validation.ts';
-import {
-  contractVersionHeaders,
-  validateVersionedContract,
-} from '../_shared/versioned-contract.ts';
+import { contractVersionHeaders } from '../_shared/versioned-contract.ts';
 import {
   rateLimitPorIp,
   respostaJsonMalformado,
@@ -21,6 +18,17 @@ import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+
+/**
+ * Bitrix24 aposentado (2026-12-21) — ver `docs/migracao/BITRIX24-SUBSTITUICAO.md`.
+ *
+ * O hub nunca esteve conectado a nada de negócio: nenhum consumidor lia os
+ * eventos daqui (só `webhooks_log`/retry, que é auditoria). O endpoint não é
+ * removido porque o caminho ainda é publicado e um `event_handler` esquecido do
+ * lado do Bitrix passaria a receber 404 — este corte mantém a prova de origem,
+ * o rate limit e o registro do evento em `webhooks_log`, mas não processa nem
+ * reprocessa nada e avisa o remetente com `aposentado: true`.
+ */
 const log = createLogger('bitrix24-webhook');
 
 /** Comparação de segredos em tempo constante-ish (mesmo estilo do auth-guard). */
@@ -77,11 +85,11 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   try {
     const supabase = deps.supabase();
 
-    // E-171: auth → rate limit → parse → validate (idempotência logo abaixo).
+    // E-171: auth → rate limit → parse → validate, na ordem.
     // Prova de origem antes de qualquer escrita: HMAC (x-bitrix-signature) ou
     // x-webhook-token via helper; fallback para o application_token nativo que o
-    // Bitrix24 envia no corpo quando o webhook de saida e criado com secret key.
-    // Fail-closed: sem segredo configurado -> 503, sem credencial valida -> 401.
+    // Bitrix24 envia no corpo quando o webhook de saída é criado com secret key.
+    // Fail-closed: sem segredo configurado -> 503, sem credencial válida -> 401.
     const entrada = await webhookPipeline({
       req,
       corsHeaders,
@@ -115,30 +123,39 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         }
         return null;
       },
-      // 120 req/min por IP (defesa em profundidade apos autenticacao).
+      // 120 req/min por IP (defesa em profundidade após autenticação).
       rateLimit: rateLimitPorIp(supabase, { req, endpoint: 'bitrix24-webhook', corsHeaders }),
       parse: parseCorpoBitrix,
       validate: (payload) => {
         const bruto = payload as Record<string, unknown> | null;
-        log.info('[bitrix24-webhook] Event received:', {
+        log.info('[bitrix24-webhook] Event received (aposentado):', {
           context: { args: [{ evento: bruto?.event, ts: bruto?.ts }] },
         });
-        const v = validateVersionedContract(req, payload, {
-          v1: Bitrix24WebhookSchema,
-          v2: Bitrix24WebhookV2Schema,
-          functionName: 'bitrix24-webhook',
-        });
-        return v.success ? { success: true, value: v } : v;
+        // Sem `event_id` não há envelope v2 a validar: o corpo vem no formato
+        // nativo do Bitrix (form-urlencoded) e é reconhecido pela v1.
+        const v2 =
+          bruto && typeof bruto === 'object' && typeof bruto.event_id === 'string'
+            ? Bitrix24WebhookV2Schema.safeParse(bruto)
+            : null;
+        const parsed = v2 && v2.success ? v2 : Bitrix24WebhookSchema.safeParse(bruto);
+        if (!parsed.success) {
+          return createErrorResponse(
+            'Payload invalido',
+            422,
+            { code: 'VALIDATION_ERROR', issues: parsed.error.issues.length },
+            req
+          );
+        }
+        return {
+          success: true as const,
+          value: { data: parsed.data, version: v2?.success ? 'v2' : 'v1', unknownKeys: [] },
+        };
       },
     });
     if (!entrada.ok) return entrada.response;
     const rawBody = entrada.rawBody;
     const rawPayload = entrada.payload as Record<string, unknown>;
     const validation = entrada.validated;
-    // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
-    if (validation.unknownKeys.length > 0) {
-      log.warn('payload_unknown_keys', { context: { unknown_keys: validation.unknownKeys } });
-    }
 
     const payload = validation.data;
 
@@ -157,29 +174,34 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       'event_id' in payload && typeof payload.event_id === 'string'
         ? payload.event_id
         : `${payload.event}:${payload.ts ?? (await sha256(rawBody))}`;
+    // Fecha o registro sem processar: o evento entra em `webhooks_log` uma única
+    // vez (idempotente) e já sai como processado, então o worker de retry não
+    // tenta replays contra um endpoint aposentado.
     const { claim, failure } = await processWithIdempotency(
       supabase,
       { source: 'bitrix24', externalId, eventType: payload.event, payload: payloadSeguro },
       async () => undefined
     );
-    if (claim.alreadyProcessed) {
-      return new Response(JSON.stringify({ success: true, duplicated: true }), {
-        headers: {
-          ...corsHeaders,
-          ...contractVersionHeaders(validation.version),
-          'Content-Type': 'application/json',
-        },
-      });
-    }
     if (failure) throw new Error(`Falha ao registrar webhook Bitrix24: ${failure.status}`);
 
-    return new Response(JSON.stringify({ success: true }), {
-      headers: {
-        ...corsHeaders,
-        ...contractVersionHeaders(validation.version),
-        'Content-Type': 'application/json',
-      },
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        duplicated: claim.alreadyProcessed,
+        aposentado: true,
+        message:
+          'Integracao Bitrix24 aposentada: evento registrado em webhooks_log e nao processado. ' +
+          'Os fluxos nativos estao em /registro-operacional.',
+      }),
+      {
+        status: 200,
+        headers: {
+          ...corsHeaders,
+          ...contractVersionHeaders(validation.version as 'v1' | 'v2'),
+          'Content-Type': 'application/json',
+        },
+      }
+    );
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     log.error('Erro bitrix24 webhook:', { error_message: mensagemErro(errMsg.slice(0, 100)) });
