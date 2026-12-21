@@ -6,9 +6,12 @@ import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada, withTimeout } from '../_shared/resilience.ts';
-// Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
-const OAUTH_TOKEN_TIMEOUT_MS = 10000;
+
+/**
+ * Substituto nativo do espelho de perfil no Bitrix24 (mantem a URL legada
+ * para nao quebrar o app publicado). Persiste telefone normalizado, avatar e
+ * nome em `public.profiles` e registra a alteracao em `audit_logs`.
+ */
 const log = createLogger('sync-profile-to-bitrix');
 
 const _SyncProfileSchema = z
@@ -22,11 +25,9 @@ const _SyncProfileSchema = z
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
-const BITRIX_DOMAIN = Deno.env.get('BITRIX24_DOMAIN');
-const BITRIX_CLIENT_ID = Deno.env.get('BITRIX24_CLIENT_ID');
-const BITRIX_CLIENT_SECRET = Deno.env.get('BITRIX24_CLIENT_SECRET');
 
 interface SyncBody {
+  full_name?: string;
   avatar_url?: string | null;
   telefone?: string | null;
 }
@@ -38,7 +39,7 @@ function jsonResp(data: unknown, status = 200, headers: Record<string, string> =
   });
 }
 
-/** Limpa telefone removendo espaços e separadores comuns, preservando + inicial. */
+/** Limpa telefone removendo espa?os e separadores comuns, preservando + inicial. */
 function normalizePhone(v: unknown): string | null {
   if (v === null || v === undefined) return null;
   const raw = String(v).trim();
@@ -49,95 +50,17 @@ function normalizePhone(v: unknown): string | null {
   return (hasPlus ? '+' : '') + digits;
 }
 
-/** Obtém token Bitrix válido: tenta tabela `bitrix_oauth_tokens`, faz refresh se preciso, cai em env. */
-async function getBitrixToken(admin: ReturnType<typeof createClient>): Promise<string | null> {
-  const { data: tokenRow } = await admin
-    .from('bitrix_oauth_tokens')
-    .select('access_token, refresh_token, expires_at')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (tokenRow?.access_token) {
-    const expiresAt = tokenRow.expires_at ? new Date(tokenRow.expires_at).getTime() : 0;
-    if (expiresAt - Date.now() > 5 * 60 * 1000) return tokenRow.access_token;
-
-    if (tokenRow.refresh_token && BITRIX_DOMAIN && BITRIX_CLIENT_ID && BITRIX_CLIENT_SECRET) {
-      try {
-        const r = await withTimeout(
-          (signal) =>
-            fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: new URLSearchParams({
-                grant_type: 'refresh_token',
-                client_id: BITRIX_CLIENT_ID,
-                client_secret: BITRIX_CLIENT_SECRET,
-                refresh_token: tokenRow.refresh_token,
-              }),
-              signal,
-            }),
-          OAUTH_TOKEN_TIMEOUT_MS
-        );
-        if (r.ok) {
-          const d = await r.json();
-          const newExp = new Date(Date.now() + (d.expires_in || 3600) * 1000).toISOString();
-          await admin.from('bitrix_oauth_tokens').insert({
-            access_token: d.access_token,
-            refresh_token: d.refresh_token,
-            expires_at: newExp,
-          });
-          return d.access_token as string;
-        }
-      } catch (_) {
-        /* ignore, fallback abaixo */
-      }
-    }
-  }
-
-  return Deno.env.get('BITRIX24_ACCESS_TOKEN') ?? null;
-}
-
-async function bitrixCall(method: string, payload: Record<string, unknown>) {
-  const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  const token = await getBitrixToken(admin);
-  if (!token) throw new Error('bitrix_token_missing');
-  if (!BITRIX_DOMAIN) throw new Error('bitrix_domain_missing');
-
-  const url = `https://${BITRIX_DOMAIN}/rest/${method}.json`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...payload, auth: token }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.error) {
-    throw new Error(`bitrix_api_error:${data.error || res.status}:${data.error_description || ''}`);
-  }
-  return data.result;
-}
-
-/** Procura o primeiro contato Bitrix por email. Retorna ID ou null. */
-async function findBitrixContactByEmail(email: string): Promise<string | null> {
-  const result = await bitrixCall('crm.contact.list', {
-    filter: { EMAIL: email },
-    select: ['ID', 'EMAIL', 'PHONE'],
-  });
-  if (Array.isArray(result) && result.length > 0) return String(result[0].ID);
-  return null;
-}
-
 Deno.serve(
   withEdgeObservability('sync-profile-to-bitrix', async (req) => {
     const _t0 = Date.now();
     try {
-      const corsHeaders = corsHeadersPara(req);
-      const res = (a: unknown, b = 200) => jsonResp(a, b, corsHeaders);
+      const cors = corsHeadersPara(req);
+      const res = (a: unknown, b = 200) => jsonResp(a, b, cors);
 
-      if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+      if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
       if (req.method !== 'POST') return res({ error: 'method_not_allowed' }, 405);
 
-      // Autenticação: precisamos do user logado
+      // Autentica??o: precisamos do user logado
       const authHeader = req.headers.get('Authorization') ?? '';
       if (!authHeader.startsWith('Bearer ')) return res({ error: 'unauthorized' }, 401);
 
@@ -147,10 +70,6 @@ Deno.serve(
       const { data: userData, error: userErr } = await userClient.auth.getUser();
       if (userErr || !userData?.user) return res({ error: 'unauthorized' }, 401);
       const user = userData.user;
-
-      // Depois da autenticação — request não autenticada recebe 401 e não o 503 que vazaria a config do kill-switch.
-      const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
-      if (inativa) return inativa;
 
       // Body
       let body: SyncBody;
@@ -172,98 +91,52 @@ Deno.serve(
 
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
-      // Carrega valores atuais do profile como fallback (caso o cliente envie só um dos campos)
-      const { data: profile } = await admin
+      // Carrega valores atuais do profile como fallback (caso o cliente envie s? um dos campos)
+      const { data: profile, error: profileErr } = await admin
         .from('profiles')
         .select('email, avatar_url, telefone, full_name')
         .eq('id', user.id)
         .maybeSingle();
+      if (profileErr) {
+        log.error('[sync-profile-to-bitrix] leitura do perfil falhou:', {
+          error_message: mensagemErro(profileErr),
+        });
+        return res({ ok: false, error: 'profile_read_failed' }, 500);
+      }
 
-      if (!profile?.email) return res({ error: 'profile_email_missing' }, 404);
+      const email = String(profile?.email || user.email || '').toLowerCase();
+      if (!email) return res({ error: 'profile_email_missing' }, 404);
 
-      const emailLower = String(profile.email).toLowerCase();
       const avatarUrl =
-        body.avatar_url !== undefined ? body.avatar_url : (profile.avatar_url ?? null);
+        body.avatar_url !== undefined ? body.avatar_url : (profile?.avatar_url ?? null);
       const telefoneNorm = normalizePhone(
-        body.telefone !== undefined ? body.telefone : profile.telefone
+        body.telefone !== undefined ? body.telefone : profile?.telefone
       );
 
       if (!avatarUrl && !telefoneNorm) {
         return res({ ok: true, skipped: true, reason: 'nothing_to_sync' });
       }
 
-      if (!BITRIX_DOMAIN) {
-        return res({ error: 'bitrix_not_configured' }, 503);
-      }
+      const patch: Record<string, unknown> = { telefone: telefoneNorm, avatar_url: avatarUrl };
+      if (body.full_name !== undefined) patch.full_name = body.full_name.trim() || null;
+      const savedFields = Object.keys(patch);
 
       try {
-        const contactId = await findBitrixContactByEmail(emailLower);
-        if (!contactId) {
-          // Log e retorno graceful — não criamos contato automaticamente.
-          const { error: auditError } = await admin.from('audit_logs').insert({
-            user_id: user.id,
-            user_email: emailLower,
-            action: 'UPDATE',
-            table_name: 'bitrix_profile_sync',
-            record_id: null,
-            new_data: {
-              status: 'contact_not_found',
-              email: emailLower,
-            },
-            details: 'Bitrix24: contato não encontrado por email',
-          });
-          if (auditError) {
-            log.error('[sync-profile-to-bitrix] audit insert falhou:', {
-              error_message: mensagemErro(auditError),
-            });
-          }
-          return res({ ok: false, error: 'bitrix_contact_not_found' }, 404);
-        }
-
-        const fields: Record<string, unknown> = {};
-        if (telefoneNorm) {
-          fields.PHONE = [{ VALUE: telefoneNorm, VALUE_TYPE: 'WORK' }];
-        }
-        if (avatarUrl) {
-          // Bitrix aceita PHOTO como objeto { fileData: [name, base64] } ou URL via UF.
-          // Quando é URL pública, gravamos em campo customizado UF_CRM_AVATAR_URL (se existir)
-          // e também tentamos PHOTO via fetch + base64.
-          fields.UF_CRM_AVATAR_URL = avatarUrl;
-          try {
-            const imgRes = await fetch(avatarUrl);
-            if (imgRes.ok) {
-              const buf = new Uint8Array(await imgRes.arrayBuffer());
-              // base64 encode
-              let bin = '';
-              for (let i = 0; i < buf.byteLength; i++) bin += String.fromCharCode(buf[i]);
-              const b64 = btoa(bin);
-              const ext = (avatarUrl.split('.').pop() || 'jpg').split('?')[0].toLowerCase();
-              const safeExt = ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext) ? ext : 'jpg';
-              fields.PHOTO = { fileData: [`avatar.${safeExt}`, b64] };
-            }
-          } catch (_) {
-            /* avatar opcional, segue sem PHOTO */
-          }
-        }
-
-        await bitrixCall('crm.contact.update', {
-          id: contactId,
-          fields,
-        });
+        const { error: updateErr } = await admin.from('profiles').update(patch).eq('id', user.id);
+        if (updateErr) throw updateErr;
 
         const { error: auditError } = await admin.from('audit_logs').insert({
           user_id: user.id,
-          user_email: emailLower,
+          user_email: email,
           action: 'UPDATE',
-          table_name: 'bitrix_profile_sync',
-          record_id: contactId,
+          table_name: 'profiles',
+          record_id: user.id,
           new_data: {
-            bitrix_contact_id: contactId,
-            synced_fields: Object.keys(fields),
+            saved_fields: savedFields,
             avatar_url: avatarUrl ?? null,
             telefone: telefoneNorm ?? null,
           },
-          details: 'Sincronização avatar/telefone do perfil para Bitrix24',
+          details: 'Sincroniza??o nativa do perfil (telefone/avatar)',
         });
         if (auditError) {
           log.error('[sync-profile-to-bitrix] audit insert falhou:', {
@@ -273,8 +146,12 @@ Deno.serve(
 
         return res({
           ok: true,
-          bitrix_contact_id: contactId,
-          synced_fields: Object.keys(fields),
+          saved_fields: savedFields,
+          profile: {
+            avatar_url: avatarUrl ?? null,
+            telefone: telefoneNorm ?? null,
+            full_name: body.full_name !== undefined ? patch.full_name : (profile?.full_name ?? null),
+          },
         });
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
@@ -282,19 +159,17 @@ Deno.serve(
           error_message: mensagemErro(msg),
           context: contextoErro(msg),
         });
-        // Best-effort: estamos no catch — se o Supabase também falhar aqui,
-        // o insert não pode derrubar a resposta de erro ao cliente.
+        // Best-effort: estamos no catch ? se o Supabase tamb?m falhar aqui,
+        // o insert n?o pode derrubar a resposta de erro ao cliente.
         try {
-          // PostgREST devolve { error } sem lançar — checar o retorno,
-          // não só o catch (senão falha de auditoria passa muda).
           const { error: auditError } = await admin.from('audit_logs').insert({
             user_id: user.id,
-            user_email: emailLower,
+            user_email: email,
             action: 'UPDATE',
-            table_name: 'bitrix_profile_sync',
-            record_id: null,
+            table_name: 'profiles',
+            record_id: user.id,
             new_data: { error: msg },
-            details: 'Falha ao sincronizar perfil para Bitrix24',
+            details: 'Falha ao salvar o perfil',
           });
           if (auditError) {
             log.error('[sync-profile-to-bitrix] audit insert falhou:', {
@@ -306,10 +181,8 @@ Deno.serve(
             error_message: mensagemErro(auditErr),
           });
         }
-        // Detalhe do erro fica no log/audit — ao cliente vai mensagem
-        // genérica, sem internals do Bitrix24 (error_description etc.).
         return res(
-          { ok: false, error: 'sync_failed', details: 'Falha ao sincronizar com o Bitrix24' },
+          { ok: false, error: 'sync_failed', details: 'Falha ao salvar o perfil' },
           500
         );
       }
