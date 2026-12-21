@@ -273,24 +273,6 @@ export const BenchmarkingSetorialSchema = z
   })
   .strict();
 
-export const Bitrix24SyncSchema = z
-  .object({
-    action: z.enum([
-      'sync_deals',
-      'sync_deals_all',
-      'sync_contacts',
-      'sync_companies',
-      'export_payment_status',
-      'test_connection',
-      'connection_status',
-      'refresh_token',
-      'sync_elisao_task',
-      'sync_boleto',
-    ]),
-    params: z.record(z.any()).optional(),
-  })
-  .strict();
-
 export const ContabilizarEventoSchema = z
   .object({
     empresa_id: z.string().uuid(),
