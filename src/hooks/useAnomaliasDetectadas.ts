@@ -32,6 +32,7 @@ export interface Anomalia {
   resolvida_por: string | null;
   observacoes: string | null;
   bitrix_task_id: string | null;
+  tarefa_id: string | null;
 }
 
 export function useAnomaliasDetectadas(filtroStatus?: Anomalia['status']) {
