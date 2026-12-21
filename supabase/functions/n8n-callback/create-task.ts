@@ -4,11 +4,10 @@
 // proprio (`public.tarefas`, promoTarefas/20261221115000). O nome da acao fica
 // igual para o n8n nao mudar junto.
 //
-// `deal_id` continua aceito e, quando inteiro, vira a referencia do negocio no
-// Bitrix (`ref_tipo/ref_id`); a tarefa nasce mesmo sem ele - o fato de negocio
-// nao pode se perder por causa de um identificador legado.
+// `deal_id`/`order_id` continuam aceitos como identidade legada do negocio,
+// mas nao sao mais obrigatorios: a tarefa nasce no modulo proprio mesmo sem
+// eles e o vinculo do Bitrix fica rastreavel na descricao.
 export const TIME_ID = 'finance';
-export const REF_TIPO = 'n8n_callback';
 
 const PRIORIDADES = new Set(['low', 'medium', 'high', 'urgent']);
 
@@ -31,7 +30,7 @@ export function chaveIdempotencia(externalId: string): string {
   return `n8n-callback:${externalId}`;
 }
 
-export interface TaskRow {
+export type TaskRow = {
   sistema: 'finance';
   tipo: 'n8n_task';
   titulo: string;
@@ -41,8 +40,6 @@ export interface TaskRow {
   prioridade: 'low' | 'medium' | 'high' | 'urgent';
   etiquetas: string[];
   origem_evento: string;
-  ref_tipo: string | null;
-  ref_id: string | null;
   conclusao: 'manual';
   chave_idempotencia: string;
 }
@@ -77,8 +74,6 @@ export function montarTaskRow(payload: Record<string, unknown>, externalId: stri
       : 'medium',
     etiquetas: ['n8n'],
     origem_evento: 'n8n.callback',
-    ref_tipo: REF_TIPO,
-    ref_id: null,
     conclusao: 'manual',
     chave_idempotencia: chaveIdempotencia(externalId),
   };
