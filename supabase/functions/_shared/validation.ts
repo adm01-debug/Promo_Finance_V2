@@ -243,6 +243,11 @@ export const CnpjaLookupSchema = z
     cnpj: z.string().min(14),
     /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */
     force: z.boolean().optional(),
+    /**
+     * FIS-35 — só responde do cache: não chama o provedor nem consome rate limit.
+     * Usado para exibir a situação cadastral já conhecida ao abrir o cadastro.
+     */
+    somenteCache: z.boolean().optional(),
   })
   .strict();
 
