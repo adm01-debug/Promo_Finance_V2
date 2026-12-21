@@ -123,26 +123,23 @@ Dados da semana ${semanaInicio} a ${semanaFim}:
 
 Tom: executivo, direto, em português brasileiro. Máximo 600 palavras.`;
 
-  const { response: aiResp, text: aiText } = await fetchComTimeout(
-    IA_CHAT_URL,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...IA_PADRAO,
-        messages: [
-          {
-            role: 'system',
-            content: 'Você gera resumos executivos semanais em markdown para gestores.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    }
-  );
+  const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      ...IA_PADRAO,
+      messages: [
+        {
+          role: 'system',
+          content: 'Você gera resumos executivos semanais em markdown para gestores.',
+        },
+        { role: 'user', content: prompt },
+      ],
+    }),
+  });
 
   if (!aiResp.ok) {
     if (aiResp.status === 429) throw new Error('Rate limit excedido');

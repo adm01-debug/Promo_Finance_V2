@@ -190,26 +190,23 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
 
   log.info('[executar-analise-preditiva] Chamando IA...');
 
-  const { response: aiResp, text: aiText } = await fetchComTimeout(
-    IA_CHAT_URL,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...IA_PADRAO,
-        messages: [
-          {
-            role: 'system',
-            content: 'Você é um analista financeiro expert. Responda em JSON válido.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    }
-  );
+  const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      ...IA_PADRAO,
+      messages: [
+        {
+          role: 'system',
+          content: 'Você é um analista financeiro expert. Responda em JSON válido.',
+        },
+        { role: 'user', content: prompt },
+      ],
+    }),
+  });
 
   if (!aiResp.ok) {
     const errorText = aiText;

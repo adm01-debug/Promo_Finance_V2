@@ -106,27 +106,24 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
 - Taxa de recorrência de clientes
 - Ticket médio por evento`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      IA_CHAT_URL,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...IA_PADRAO,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
-            },
-            { role: 'user', content: prompt },
-          ],
-        }),
-      }
-    );
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
+          },
+          { role: 'user', content: prompt },
+        ],
+      }),
+    });
 
     if (!aiResp.ok) {
       if (aiResp.status === 429) {

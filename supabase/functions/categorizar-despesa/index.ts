@@ -120,24 +120,21 @@ ${despesasTexto}
 
 Responda APENAS com o array JSON, sem texto adicional.`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      IA_CHAT_URL,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...IA_PADRAO,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt },
-          ],
-          temperature: 0.3,
-        }),
-      }
-    );
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        temperature: 0.3,
+      }),
+    });
 
     if (!aiResp.ok) {
       const errorText = aiText;

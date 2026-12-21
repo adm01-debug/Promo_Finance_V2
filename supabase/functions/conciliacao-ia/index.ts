@@ -184,24 +184,21 @@ ${JSON.stringify(historicoFeedback, null, 2)}`
 
 Encontre os melhores matches e retorne o JSON conforme especificado.`;
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout(
-          IA_CHAT_URL,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ...IA_PADRAO,
-              messages: [
-                { role: 'system', content: SYSTEM_PROMPT },
-                { role: 'user', content: userPrompt },
-              ],
-              temperature: 0.2,
-            }),
-          }
-        );
+        const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              { role: 'system', content: SYSTEM_PROMPT },
+              { role: 'user', content: userPrompt },
+            ],
+            temperature: 0.2,
+          }),
+        });
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

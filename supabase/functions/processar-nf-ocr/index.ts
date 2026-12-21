@@ -128,35 +128,32 @@ serve(
 
         // O timeout evita que um upstream travado segure o worker da edge até
         // o limite da plataforma — o registro fica preso em 'processando'.
-        const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-          IA_CHAT_URL,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ...IA_PADRAO,
-              messages: [
-                {
-                  role: 'system',
-                  content:
-                    'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
-                },
-                {
-                  role: 'user',
-                  content: [
-                    { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                    conteudoNota,
-                  ],
-                },
-              ],
-              tools: [TOOL_DEF],
-              tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
-            }),
-          }
-        );
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
+              },
+              {
+                role: 'user',
+                content: [
+                  { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
+                  conteudoNota,
+                ],
+              },
+            ],
+            tools: [TOOL_DEF],
+            tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
+          }),
+        });
 
         if (!aiResp.ok) {
           const errTxt = aiRespText;

@@ -266,27 +266,24 @@ IMPORTANTE:
 
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout(
-          IA_CHAT_URL,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ...IA_PADRAO,
-              messages: [
-                {
-                  role: 'system',
-                  content:
-                    'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
-                },
-                { role: 'user', content: prompt },
-              ],
-            }),
-          }
-        );
+        const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
+              },
+              { role: 'user', content: prompt },
+            ],
+          }),
+        });
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

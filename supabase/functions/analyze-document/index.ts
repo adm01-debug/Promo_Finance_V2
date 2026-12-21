@@ -155,20 +155,17 @@ ${textContent}
       ];
     }
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      IA_CHAT_URL,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...IA_PADRAO,
-          messages,
-        }),
-      }
-    );
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages,
+      }),
+    });
 
     if (!aiResp.ok) {
       const errorText = aiText;

@@ -165,27 +165,24 @@ Retorne JSON puro (sem markdown):
 
 Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne array vazio.`;
 
-            const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-              IA_CHAT_URL,
-              {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  ...IA_PADRAO,
-                  messages: [
-                    {
-                      role: 'system',
-                      content: 'Você gera planos de ação executivos em JSON puro.',
-                    },
-                    { role: 'user', content: prompt },
-                  ],
-                  response_format: { type: 'json_object' },
-                }),
-              }
-            );
+            const { response: aiResp, text: aiRespText } = await fetchComTimeout(IA_CHAT_URL, {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                ...IA_PADRAO,
+                messages: [
+                  {
+                    role: 'system',
+                    content: 'Você gera planos de ação executivos em JSON puro.',
+                  },
+                  { role: 'user', content: prompt },
+                ],
+                response_format: { type: 'json_object' },
+              }),
+            });
 
             if (!aiResp.ok) {
               if (aiResp.status === 429) throw new Error('Rate limit');

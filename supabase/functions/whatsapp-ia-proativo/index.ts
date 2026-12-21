@@ -771,20 +771,18 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
         }
 
-        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-          IA_CHAT_URL,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${deepseekApiKey}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              ...IA_PADRAO,
-              messages: [
-                {
-                  role: 'system',
-                  content: `Você é um assistente de cobrança profissional e empático.
+        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${deepseekApiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              {
+                role: 'system',
+                content: `Você é um assistente de cobrança profissional e empático.
 
               Contexto do cliente:
               ${JSON.stringify(contexto, null, 2)}
@@ -795,13 +793,12 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
               - Nunca seja agressivo ou ameaçador
               - Mantenha mensagens curtas (máximo 300 caracteres)
               - Sempre ofereça opções ao cliente`,
-                },
-                { role: 'user', content: pergunta_cliente },
-              ],
-              max_tokens: 200,
-            }),
-          }
-        );
+              },
+              { role: 'user', content: pergunta_cliente },
+            ],
+            max_tokens: 200,
+          }),
+        });
 
         if (!aiResponse.ok) {
           const errorText = await aiResponse.text();

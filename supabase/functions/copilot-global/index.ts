@@ -246,22 +246,19 @@ Deno.serve(
         // Loop tool calls (até 3 iterações)
         let workingMessages = fullMessages;
         for (let iter = 0; iter < 3; iter++) {
-          const { response: resp, text: respText } = await fetchComTimeout(
-            IA_CHAT_URL,
-            {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                ...IA_PADRAO,
-                messages: workingMessages,
-                tools: TOOLS,
-                stream: false,
-              }),
-            }
-          );
+          const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              ...IA_PADRAO,
+              messages: workingMessages,
+              tools: TOOLS,
+              stream: false,
+            }),
+          });
 
           if (resp.status === 429)
             return problem(
