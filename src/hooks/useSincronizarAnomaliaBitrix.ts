@@ -71,9 +71,7 @@ export function useSincronizarAnomaliaBitrix() {
     mutationFn: async ({ anomaliaId, evento }) => {
       const { data: anomalia, error: anomErr } = await supabase
         .from('anomalias_detectadas')
-        .select(
-          'id, empresa_id, tipo_anomalia, severidade, status, valor_envolvido, detectada_em'
-        )
+        .select('id, empresa_id, tipo_anomalia, severidade, status, valor_envolvido, detectada_em')
         .eq('id', anomaliaId)
         .maybeSingle();
       if (anomErr) throw anomErr;
@@ -87,9 +85,7 @@ export function useSincronizarAnomaliaBitrix() {
           reason: 'Anomalia sem empresa vinculada',
         };
         if (typeof sessionStorage !== 'undefined' && !sessionStorage.getItem(SKIPPED_FLAG)) {
-          toast.info(
-            'Anomalia sem empresa vinculada — revisão não entrou no Registro Operacional'
-          );
+          toast.info('Anomalia sem empresa vinculada — revisão não entrou no Registro Operacional');
           sessionStorage.setItem(SKIPPED_FLAG, '1');
         }
         return pulado;
@@ -113,8 +109,7 @@ export function useSincronizarAnomaliaBitrix() {
             prioridade: PRIORIDADE_POR_SEVERIDADE[severidade] ?? 'media',
             origemTabela: 'anomalias_detectadas',
             origemId: anomaliaId,
-            valor:
-              typeof anomalia.valor_envolvido === 'number' ? anomalia.valor_envolvido : null,
+            valor: typeof anomalia.valor_envolvido === 'number' ? anomalia.valor_envolvido : null,
             dados: {
               anomaliaId,
               evento,
@@ -155,7 +150,12 @@ export function useSincronizarAnomaliaBitrix() {
           )
         );
 
-      return { ...result, taskId: registroId, taskUrl: result.registroUrl, action: criado ? 'created' : 'updated' };
+      return {
+        ...result,
+        taskId: registroId,
+        taskUrl: result.registroUrl,
+        action: criado ? 'created' : 'updated',
+      };
     },
     onError: (e) => {
       // Não bloqueia a UX — apenas avisa

@@ -40,7 +40,6 @@ type Supa = SupabaseClient<any, any, any>;
 /** Três partes separadas por ponto: a anon key do projeto também passa, por isso a checagem acima. */
 const JWT_VALIDO = /^[^.\s]+\.[^.\s]+\.[^.\s]+$/;
 
-
 /** Prefixo estável por tipo: sem ele, uma correção de título duplicaria o fato. */
 function chavePadrao(c: Corpo): string {
   const prefixo = `${c.tipo}:${c.empresaId}:`;
@@ -84,7 +83,11 @@ export function textoDoFato(c: CorpoRegistro): string | null {
   if (c.tipo === 'sped.gerado') {
     const status = String(d.status ?? '');
     const statusLabel =
-      status === 'bloqueado' ? '🔴 BLOQUEADO' : status === 'transmitido' ? '✅ TRANSMITIDO' : '🟢 GERADO';
+      status === 'bloqueado'
+        ? '🔴 BLOQUEADO'
+        : status === 'transmitido'
+          ? '✅ TRANSMITIDO'
+          : '🟢 GERADO';
     const linhas = [
       `Geracao SPED ${semQuebraDeLinha(String(d.tipo ?? ''))} ${d.anoCalendario ?? ''}`,
       `Empresa: ${semQuebraDeLinha(String(d.empresaNome ?? ''))} (${mascararCnpj(String(d.cnpj ?? ''))})`,

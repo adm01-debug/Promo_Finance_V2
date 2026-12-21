@@ -75,6 +75,11 @@ CREATE INDEX IF NOT EXISTS registro_operacional_tipo_idx
   ON public.registro_operacional (tipo, status, criado_em DESC);
 CREATE INDEX IF NOT EXISTS registro_operacional_origem_idx
   ON public.registro_operacional (origem_tabela, origem_id);
+-- FKs para auth.users nascem com indice (gate rls.fk_sem_indice).
+CREATE INDEX IF NOT EXISTS registro_operacional_responsavel_idx
+  ON public.registro_operacional (responsavel_id);
+CREATE INDEX IF NOT EXISTS registro_operacional_criado_por_idx
+  ON public.registro_operacional (criado_por);
 
 CREATE OR REPLACE FUNCTION public.registro_operacional_touch()
 RETURNS trigger
@@ -110,6 +115,8 @@ COMMENT ON TABLE public.registro_operacional_eventos IS
 
 CREATE INDEX IF NOT EXISTS registro_operacional_eventos_registro_idx
   ON public.registro_operacional_eventos (registro_id, criado_em);
+CREATE INDEX IF NOT EXISTS registro_operacional_eventos_autor_idx
+  ON public.registro_operacional_eventos (autor_id);
 
 -- 2. Publicação do fato no barramento ---------------------------------------
 CREATE OR REPLACE FUNCTION public.registro_operacional_publicar(
@@ -178,14 +185,14 @@ SELECT
   'media',
   'elisao_tarefas_acionaveis',
   t.id,
-  coalesce(nullif(t.economia_associada, 0), t.valor_envolvido),
+  coalesce(nullif((to_jsonb(t)->>'economia_associada')::numeric, 0), t.valor_envolvido),
   jsonb_build_object(
     'tipo_oportunidade', t.tipo_oportunidade,
     'checklist', coalesce(t.checklist, '[]'::jsonb),
-    'prazo', t.prazo,
-    'data_vencimento', t.data_vencimento,
+    'prazo', to_jsonb(t)->'prazo',
+    'data_vencimento', to_jsonb(t)->'data_vencimento',
     'status_origem', t.status,
-    'tipo_origem', t.tipo,
+    'tipo_origem', to_jsonb(t)->'tipo',
     'migrado_do_bitrix_task_id', t.bitrix_task_id),
   t.responsavel_id,
   CASE WHEN t.status = 'concluida' THEN t.updated_at ELSE NULL END,

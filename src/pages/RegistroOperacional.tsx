@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import {
-  ClipboardList,
-  ExternalLink,
-  History,
-  RefreshCw,
-  X,
-} from 'lucide-react';
+import { ClipboardList, ExternalLink, History, RefreshCw, X } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -145,8 +139,7 @@ export default function RegistroOperacional() {
       if (statusFiltro !== 'todos' && r.status !== statusFiltro) return false;
       if (!termo) return true;
       return (
-        r.titulo.toLowerCase().includes(termo) ||
-        (r.resumo ?? '').toLowerCase().includes(termo)
+        r.titulo.toLowerCase().includes(termo) || (r.resumo ?? '').toLowerCase().includes(termo)
       );
     });
   }, [registrosQuery.data, busca, tipoFiltro, statusFiltro]);
@@ -219,7 +212,10 @@ export default function RegistroOperacional() {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-1.5">
-                <label htmlFor="registro-empresa" className="text-xs font-medium text-muted-foreground">
+                <label
+                  htmlFor="registro-empresa"
+                  className="text-xs font-medium text-muted-foreground"
+                >
                   Empresa
                 </label>
                 <Select value={empresaId || undefined} onValueChange={setEmpresaId}>
@@ -236,7 +232,10 @@ export default function RegistroOperacional() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="registro-tipo" className="text-xs font-medium text-muted-foreground">
+                <label
+                  htmlFor="registro-tipo"
+                  className="text-xs font-medium text-muted-foreground"
+                >
                   Tipo de fato
                 </label>
                 <Select value={tipoFiltro} onValueChange={setTipoFiltro}>
@@ -254,7 +253,10 @@ export default function RegistroOperacional() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="registro-status" className="text-xs font-medium text-muted-foreground">
+                <label
+                  htmlFor="registro-status"
+                  className="text-xs font-medium text-muted-foreground"
+                >
                   Status
                 </label>
                 <Select value={statusFiltro} onValueChange={setStatusFiltro}>
@@ -272,7 +274,10 @@ export default function RegistroOperacional() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="registro-busca" className="text-xs font-medium text-muted-foreground">
+                <label
+                  htmlFor="registro-busca"
+                  className="text-xs font-medium text-muted-foreground"
+                >
                   Buscar
                 </label>
                 <Input
@@ -310,7 +315,9 @@ export default function RegistroOperacional() {
           ) : registros.length === 0 ? (
             <EmptyState
               icon={ClipboardList}
-              title={filtrosAtivos ? 'Nenhum fato encontrado com os filtros' : 'Nenhum fato registrado'}
+              title={
+                filtrosAtivos ? 'Nenhum fato encontrado com os filtros' : 'Nenhum fato registrado'
+              }
               description={
                 filtrosAtivos
                   ? 'Ajuste os filtros para ver outros fatos desta empresa.'
@@ -338,9 +345,7 @@ export default function RegistroOperacional() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="outline">{TIPO_LABEL[r.tipo] ?? r.tipo}</Badge>
                         <Badge variant={s.variant}>{s.label}</Badge>
-                        {r.prioridade !== 'media' && (
-                          <Badge variant={p.variant}>{p.label}</Badge>
-                        )}
+                        {r.prioridade !== 'media' && <Badge variant={p.variant}>{p.label}</Badge>}
                       </div>
                       <p className="font-medium leading-snug">{r.titulo}</p>
                     </div>
@@ -369,7 +374,12 @@ export default function RegistroOperacional() {
             <Card className="lg:sticky lg:top-4">
               <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
                 <CardTitle className="text-lg">Detalhe do fato</CardTitle>
-                <Button variant="ghost" size="icon" onClick={fecharRegistro} aria-label="Fechar detalhe">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={fecharRegistro}
+                  aria-label="Fechar detalhe"
+                >
                   <X className="h-4 w-4" />
                 </Button>
               </CardHeader>

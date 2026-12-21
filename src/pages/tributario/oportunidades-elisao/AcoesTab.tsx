@@ -12,7 +12,11 @@ interface AcoesTabProps {
   registrosElisao?: { origem_id: string | null }[];
 }
 
-export function AcoesTab({ tarefasAcionaveis, sincronizarBitrix, registrosElisao = [] }: AcoesTabProps) {
+export function AcoesTab({
+  tarefasAcionaveis,
+  sincronizarBitrix,
+  registrosElisao = [],
+}: AcoesTabProps) {
   const registradas = new Set(
     registrosElisao.map((r) => r.origem_id).filter((id): id is string => !!id)
   );

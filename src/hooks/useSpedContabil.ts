@@ -112,12 +112,14 @@ export function useSpedEcfValidacao() {
 }
 
 /** Status do histórico SPED -> status do fato no Registro Operacional. */
-const STATUS_REGISTRO: Record<'gerado' | 'bloqueado' | 'transmitido', 'aberto' | 'em_andamento' | 'concluido'> =
-  {
-    bloqueado: 'aberto',
-    gerado: 'em_andamento',
-    transmitido: 'concluido',
-  };
+const STATUS_REGISTRO: Record<
+  'gerado' | 'bloqueado' | 'transmitido',
+  'aberto' | 'em_andamento' | 'concluido'
+> = {
+  bloqueado: 'aberto',
+  gerado: 'em_andamento',
+  transmitido: 'concluido',
+};
 
 /**
  * Registra a geração/transmissão do SPED no Registro Operacional nativo

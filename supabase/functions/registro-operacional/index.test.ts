@@ -1,4 +1,8 @@
-import { assertEquals, assertExists, assertStringIncludes } from 'https://deno.land/std@0.208.0/assert/mod.ts';
+import {
+  assertEquals,
+  assertExists,
+  assertStringIncludes,
+} from 'https://deno.land/std@0.208.0/assert/mod.ts';
 
 const EMPRESA = '11111111-1111-1111-1111-111111111111';
 const OUTRA_EMPRESA = '99999999-9999-9999-9999-999999999999';
@@ -31,7 +35,6 @@ const jwtTeste = [
   ).replace(/=+$/, ''),
   'assinatura',
 ].join('.');
-
 
 type Linha = Record<string, unknown>;
 type Chamada = { metodo: string; url: URL; corpo: unknown };
@@ -71,7 +74,8 @@ function cenario(layout: Layout = {}) {
     // `.single()` negocia um objeto unico via Accept; `.select()` espera array.
     const aceitaObjetoUnico = () =>
       new Headers(init?.headers as HeadersInit | undefined)
-        .get('accept')?.includes('vnd.pgrst.object+json') ?? false;
+        .get('accept')
+        ?.includes('vnd.pgrst.object+json') ?? false;
 
     // GoTrue: `getClaims` cai aqui quando o JWT nao tem assinatura verificavel.
     if (url.pathname.startsWith('/auth/v1/')) {
@@ -131,9 +135,7 @@ function cenario(layout: Layout = {}) {
           c.url.pathname === `/rest/v1/${tabela}` && (metodo === undefined || c.metodo === metodo)
       ),
     rpc: (nome: string) =>
-      chamadas.filter(
-        (c) => c.url.pathname === `/rest/v1/rpc/${nome}` && c.metodo === 'POST'
-      ),
+      chamadas.filter((c) => c.url.pathname === `/rest/v1/rpc/${nome}` && c.metodo === 'POST'),
     /** Recados enviados ao Zapp (o `fetch` dublado os captura como POST externo). */
     zapp: () => chamadas.filter((c) => c.url.hostname === 'zapp.test'),
   };
@@ -194,56 +196,59 @@ Deno.test('registro-operacional: usuario sem vinculo ativo na empresa recebe 403
   }
 });
 
-Deno.test('registro-operacional: registrar cria o fato, a timeline e publica no barramento', async () => {
-  const c = cenario();
-  try {
-    const r = await chamar({
-      empresaId: EMPRESA,
-      tipo: 'tributario.analise',
-      titulo: 'Analise tributaria 2026-11',
-      resumo: 'PDF enviado ao time',
-      origemTabela: 'anomalias_detectadas',
-      origemId: ANOMALIA,
-      valor: 1200.5,
-    });
-    assertEquals(r.status, 200, r.texto);
-    assertEquals(r.corpo.success, true);
-    // Contrato antigo preservado: os hooks antigos liam dealId/dealUrl/canal.
-    assertEquals(r.corpo.dealId, REGISTRO);
-    assertEquals(r.corpo.canal, 'registro_interno');
-    assertStringIncludes(String(r.corpo.dealUrl), `/registro-operacional?registro=${REGISTRO}`);
-    assertEquals(r.corpo.criado, true);
-    assertEquals(r.corpo.eventoId, 'evento-1');
-    assertEquals(r.corpo.registroId, REGISTRO);
+Deno.test(
+  'registro-operacional: registrar cria o fato, a timeline e publica no barramento',
+  async () => {
+    const c = cenario();
+    try {
+      const r = await chamar({
+        empresaId: EMPRESA,
+        tipo: 'tributario.analise',
+        titulo: 'Analise tributaria 2026-11',
+        resumo: 'PDF enviado ao time',
+        origemTabela: 'anomalias_detectadas',
+        origemId: ANOMALIA,
+        valor: 1200.5,
+      });
+      assertEquals(r.status, 200, r.texto);
+      assertEquals(r.corpo.success, true);
+      // Contrato antigo preservado: os hooks antigos liam dealId/dealUrl/canal.
+      assertEquals(r.corpo.dealId, REGISTRO);
+      assertEquals(r.corpo.canal, 'registro_interno');
+      assertStringIncludes(String(r.corpo.dealUrl), `/registro-operacional?registro=${REGISTRO}`);
+      assertEquals(r.corpo.criado, true);
+      assertEquals(r.corpo.eventoId, 'evento-1');
+      assertEquals(r.corpo.registroId, REGISTRO);
 
-    const [insercao] = c.de('registro_operacional', 'POST');
-    assertExists(insercao);
-    const linha = insercao.corpo as Linha;
-    assertEquals(linha.empresa_id, EMPRESA);
-    assertEquals(linha.tipo, 'tributario.analise');
-    assertEquals(linha.status, 'aberto');
-    assertEquals(linha.prioridade, 'media');
-    assertEquals(linha.criado_por, 'usuario-1');
-    // Chave prefixada por tipo + empresa: dois tenants nunca colidem.
-    assertEquals(linha.chave_unica, `tributario.analise:${EMPRESA}:${ANOMALIA}`);
+      const [insercao] = c.de('registro_operacional', 'POST');
+      assertExists(insercao);
+      const linha = insercao.corpo as Linha;
+      assertEquals(linha.empresa_id, EMPRESA);
+      assertEquals(linha.tipo, 'tributario.analise');
+      assertEquals(linha.status, 'aberto');
+      assertEquals(linha.prioridade, 'media');
+      assertEquals(linha.criado_por, 'usuario-1');
+      // Chave prefixada por tipo + empresa: dois tenants nunca colidem.
+      assertEquals(linha.chave_unica, `tributario.analise:${EMPRESA}:${ANOMALIA}`);
 
-    const [timeline] = c.de('registro_operacional_eventos', 'POST');
-    assertExists(timeline);
-    assertEquals((timeline.corpo as Linha).tipo, 'criado');
-    assertEquals((timeline.corpo as Linha).autor_id, 'usuario-1');
+      const [timeline] = c.de('registro_operacional_eventos', 'POST');
+      assertExists(timeline);
+      assertEquals((timeline.corpo as Linha).tipo, 'criado');
+      assertEquals((timeline.corpo as Linha).autor_id, 'usuario-1');
 
-    const [publicacao] = c.rpc('registro_operacional_publicar');
-    assertExists(publicacao);
-    const args = publicacao.corpo as Linha;
-    assertEquals(args.p_tipo, 'tributario.analise');
-    assertEquals(args.p_origem, 'finance');
-    assertEquals((args.p_ids as Linha).registro_id, REGISTRO);
-    assertEquals((args.p_ids as Linha).anomalias_detectadas_id, ANOMALIA);
-    assertEquals(args.p_chave_unica, `tributario.analise:${EMPRESA}:${ANOMALIA}`);
-  } finally {
-    c.restaurar();
+      const [publicacao] = c.rpc('registro_operacional_publicar');
+      assertExists(publicacao);
+      const args = publicacao.corpo as Linha;
+      assertEquals(args.p_tipo, 'tributario.analise');
+      assertEquals(args.p_origem, 'finance');
+      assertEquals((args.p_ids as Linha).registro_id, REGISTRO);
+      assertEquals((args.p_ids as Linha).anomalias_detectadas_id, ANOMALIA);
+      assertEquals(args.p_chave_unica, `tributario.analise:${EMPRESA}:${ANOMALIA}`);
+    } finally {
+      c.restaurar();
+    }
   }
-});
+);
 
 Deno.test('registro-operacional: mesma chave reenviada reaproveita o registro', async () => {
   const c = cenario({ registroExistente: { id: REGISTRO, status: 'aberto' } });
@@ -277,22 +282,25 @@ Deno.test('registro-operacional: mesma chave reenviada reaproveita o registro', 
   }
 });
 
-Deno.test('registro-operacional: chaveUnica de outro tenant recebe o prefixo do proprio tenant', async () => {
-  const c = cenario();
-  try {
-    const r = await chamar({
-      empresaId: OUTRA_EMPRESA,
-      tipo: 'elisao.tarefa',
-      titulo: 'Tarefa',
-      chaveUnica: 'chave-solta',
-    });
-    assertEquals(r.status, 200, r.texto);
-    const linha = c.de('registro_operacional', 'POST')[0].corpo as Linha;
-    assertStringIncludes(String(linha.chave_unica), OUTRA_EMPRESA);
-  } finally {
-    c.restaurar();
+Deno.test(
+  'registro-operacional: chaveUnica de outro tenant recebe o prefixo do proprio tenant',
+  async () => {
+    const c = cenario();
+    try {
+      const r = await chamar({
+        empresaId: OUTRA_EMPRESA,
+        tipo: 'elisao.tarefa',
+        titulo: 'Tarefa',
+        chaveUnica: 'chave-solta',
+      });
+      assertEquals(r.status, 200, r.texto);
+      const linha = c.de('registro_operacional', 'POST')[0].corpo as Linha;
+      assertStringIncludes(String(linha.chave_unica), OUTRA_EMPRESA);
+    } finally {
+      c.restaurar();
+    }
   }
-});
+);
 
 Deno.test('registro-operacional: falha no barramento nao derruba o registro', async () => {
   const c = cenario({ rpcPublicar: { message: 'barramento fora', code: 'XX000' } });
@@ -373,40 +381,43 @@ function semZapp() {
   Deno.env.delete('ZAPP_MENSAGENS_TO');
 }
 
-Deno.test('registro-operacional: analise tributaria avisa o time pelo Zapp com o texto antigo', async () => {
-  comZapp();
-  const c = cenario();
-  try {
-    const r = await chamar({
-      empresaId: EMPRESA,
-      tipo: 'tributario.analise',
-      titulo: 'Recomendacao Tributaria — Acme — 2026-11',
-      valor: 120000,
-      dados: {
-        periodo: '2026-11',
-        regimeRecomendado: 'Lucro Presumido',
-        empresaNome: 'Acme Ltda',
-        economiaAnual: 120000,
-        signedUrl: 'https://storage.test/pdf.pdf',
-      },
-    });
-    assertEquals(r.status, 200, r.texto);
-    assertEquals(r.corpo.recado, 'enviado');
+Deno.test(
+  'registro-operacional: analise tributaria avisa o time pelo Zapp com o texto antigo',
+  async () => {
+    comZapp();
+    const c = cenario();
+    try {
+      const r = await chamar({
+        empresaId: EMPRESA,
+        tipo: 'tributario.analise',
+        titulo: 'Recomendacao Tributaria — Acme — 2026-11',
+        valor: 120000,
+        dados: {
+          periodo: '2026-11',
+          regimeRecomendado: 'Lucro Presumido',
+          empresaNome: 'Acme Ltda',
+          economiaAnual: 120000,
+          signedUrl: 'https://storage.test/pdf.pdf',
+        },
+      });
+      assertEquals(r.status, 200, r.texto);
+      assertEquals(r.corpo.recado, 'enviado');
 
-    const [envio] = c.zapp();
-    assertExists(envio, 'nenhum recado enviado ao Zapp');
-    const corpo = envio.corpo as { text: string; project: string; recipients: unknown };
-    assertEquals(corpo.project, 'promo_finance');
-    assertStringIncludes(corpo.text, '*Análise Tributária — 2026-11*');
-    assertStringIncludes(corpo.text, 'Empresa: Acme Ltda');
-    assertStringIncludes(corpo.text, 'Regime recomendado: Lucro Presumido');
-    assertStringIncludes(corpo.text, 'Economia anual estimada: R$ 120.000');
-    assertStringIncludes(corpo.text, 'PDF: https://storage.test/pdf.pdf');
-  } finally {
-    c.restaurar();
-    semZapp();
+      const [envio] = c.zapp();
+      assertExists(envio, 'nenhum recado enviado ao Zapp');
+      const corpo = envio.corpo as { text: string; project: string; recipients: unknown };
+      assertEquals(corpo.project, 'promo_finance');
+      assertStringIncludes(corpo.text, '*Análise Tributária — 2026-11*');
+      assertStringIncludes(corpo.text, 'Empresa: Acme Ltda');
+      assertStringIncludes(corpo.text, 'Regime recomendado: Lucro Presumido');
+      assertStringIncludes(corpo.text, 'Economia anual estimada: R$ 120.000');
+      assertStringIncludes(corpo.text, 'PDF: https://storage.test/pdf.pdf');
+    } finally {
+      c.restaurar();
+      semZapp();
+    }
   }
-});
+);
 
 Deno.test('registro-operacional: reenvio do mesmo fato nao repete o recado ao time', async () => {
   comZapp();
@@ -416,7 +427,13 @@ Deno.test('registro-operacional: reenvio do mesmo fato nao repete o recado ao ti
       empresaId: EMPRESA,
       tipo: 'sped.gerado',
       titulo: 'SPED ECF 2025',
-      dados: { tipo: 'ECF', anoCalendario: 2025, status: 'transmitido', totalErros: 0, totalAvisos: 2 },
+      dados: {
+        tipo: 'ECF',
+        anoCalendario: 2025,
+        status: 'transmitido',
+        totalErros: 0,
+        totalAvisos: 2,
+      },
     });
     assertEquals(r.status, 200, r.texto);
     assertEquals(r.corpo.criado, false);
@@ -468,35 +485,38 @@ Deno.test('registro-operacional: Zapp desligado nao derruba o registro do SPED',
   }
 });
 
-Deno.test('registro-operacional: boleto sai do Bitrix para o aviso do Zapp com o mesmo texto', async () => {
-  comZapp();
-  const c = cenario();
-  try {
-    const r = await chamar({
-      empresaId: EMPRESA,
-      tipo: 'boleto.enviado',
-      titulo: 'Boleto 000123',
-      valor: 1500.5,
-      dados: {
-        numero: '000123',
-        vencimento: '2026-12-31',
-        linha_digitavel: '34191.79001 01043.510047',
-        link: 'https://boleto.test/123.pdf',
-      },
-    });
-    assertEquals(r.status, 200, r.texto);
-    const [envio] = c.zapp();
-    assertExists(envio);
-    const texto = (envio.corpo as { text: string }).text;
-    assertStringIncludes(texto, '*BOLETO GERADO*');
-    assertStringIncludes(texto, 'Número: 000123');
-    assertStringIncludes(texto, 'Valor: R$ 1.500,50');
-    assertStringIncludes(texto, 'Boleto: https://boleto.test/123.pdf');
-  } finally {
-    c.restaurar();
-    semZapp();
+Deno.test(
+  'registro-operacional: boleto sai do Bitrix para o aviso do Zapp com o mesmo texto',
+  async () => {
+    comZapp();
+    const c = cenario();
+    try {
+      const r = await chamar({
+        empresaId: EMPRESA,
+        tipo: 'boleto.enviado',
+        titulo: 'Boleto 000123',
+        valor: 1500.5,
+        dados: {
+          numero: '000123',
+          vencimento: '2026-12-31',
+          linha_digitavel: '34191.79001 01043.510047',
+          link: 'https://boleto.test/123.pdf',
+        },
+      });
+      assertEquals(r.status, 200, r.texto);
+      const [envio] = c.zapp();
+      assertExists(envio);
+      const texto = (envio.corpo as { text: string }).text;
+      assertStringIncludes(texto, '*BOLETO GERADO*');
+      assertStringIncludes(texto, 'Número: 000123');
+      assertStringIncludes(texto, 'Valor: R$ 1.500,50');
+      assertStringIncludes(texto, 'Boleto: https://boleto.test/123.pdf');
+    } finally {
+      c.restaurar();
+      semZapp();
+    }
   }
-});
+);
 
 Deno.test('registro-operacional: publicar=false grava sem barramento e sem recado', async () => {
   comZapp();
