@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import type { EntidadeRelacionada } from '@/hooks/useAnomaliaDetalhe';
 import { EntidadeDetalheDrawer } from './EntidadeDetalheDrawer';
 
-const MONO_KEYS = new Set(['id', 'uuid', 'external_id', 'bitrix_id']);
+const MONO_KEYS = new Set(['id', 'uuid', 'external_id']);
 
 export function EntidadeRelacionadaCard({ entidade }: { entidade: EntidadeRelacionada }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
