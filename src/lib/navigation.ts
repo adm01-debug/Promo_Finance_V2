@@ -38,6 +38,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/conciliacao': { label: 'Conciliação' },
   '/cobrancas': { label: 'Cobranças' },
   '/boletos': { label: 'Boletos' },
+  '/registro-operacional': { label: 'Registro Operacional' },
   '/financeiro': { label: 'Visão Geral Financeira' },
   '/clientes': { label: 'Gestão de Clientes' },
   '/clientes/portal-tokens': { label: 'Tokens do Portal', parent: '/clientes' },

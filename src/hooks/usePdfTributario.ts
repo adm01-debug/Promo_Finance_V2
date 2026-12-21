@@ -52,12 +52,12 @@ export function useGerarPdfTributario() {
 }
 
 interface EnviarBitrixParams {
-  empresaId: string;
   signedUrl: string;
   empresaNome: string;
   periodo: string;
   regimeRecomendado: string;
   economiaAnual: number;
+  empresaId: string;
   dealId?: string;
 }
 
@@ -71,6 +71,8 @@ interface BitrixResponse {
    */
   canal: 'zapp' | 'registro_interno';
   registroId?: string;
+  /** Rota interna do próprio Finance que abre o fato registrado. */
+  registroUrl?: string;
   /** Resultado do recado no Zapp: entregue, desligado (sem canal) ou erro. */
   recado?: 'enviado' | 'desligado' | 'erro' | null;
 }
@@ -84,7 +86,6 @@ export function useEnviarBitrix24Tributario() {
           tipo: 'tributario.analise',
           titulo: `Recomendação Tributária — ${params.empresaNome} — ${params.periodo}`,
           resumo: `Regime recomendado: ${params.regimeRecomendado}`,
-          empresaId: params.empresaId,
           origemTabela: 'empresas',
           origemId: params.empresaId,
           // Um fato por empresa+período: reenviar a mesma análise atualiza o registro.

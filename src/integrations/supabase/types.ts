@@ -15324,7 +15324,7 @@ export type Database = {
           criado_em: string
           criado_por: string | null
           dados: Json
-          empresa_id: string | null
+          empresa_id: string
           id: string
           origem_id: string | null
           origem_tabela: string | null
@@ -15344,7 +15344,7 @@ export type Database = {
           criado_em?: string
           criado_por?: string | null
           dados?: Json
-          empresa_id?: string | null
+          empresa_id: string
           id?: string
           origem_id?: string | null
           origem_tabela?: string | null
@@ -15363,7 +15363,7 @@ export type Database = {
           criado_em?: string
           criado_por?: string | null
           dados?: Json
-          empresa_id?: string | null
+          empresa_id?: string
           id?: string
           origem_id?: string | null
           origem_tabela?: string | null
