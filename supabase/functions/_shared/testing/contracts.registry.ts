@@ -68,7 +68,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['asaas-proxy', 'json', 'jwt', false],
   ['asaas-webhook', 'text', 'secret', false],
   ['benchmarking-setorial', 'json', 'jwt', false],
-  ['bitrix24-sync', 'json', 'jwt', true],
   ['bitrix24-webhook', 'form', 'hmac', false], // E-170: JSON ou form-urlencoded
   ['bling-proxy', 'json', 'jwt', false],
   ['bling-webhook', 'text', 'hmac', false],

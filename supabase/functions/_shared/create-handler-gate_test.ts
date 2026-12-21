@@ -15,7 +15,6 @@ import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.t
 const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'aceitar-convite',
   'analise-preditiva',
-  'bitrix24-sync',
   'bling-proxy',
   'calcular-health-score-operacional',
   'calculo-iva',
