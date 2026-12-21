@@ -6,8 +6,7 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/comp
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
-import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { SeloCnpj } from '@/components/shared/SeloCnpj';
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
@@ -109,24 +108,12 @@ export function ClienteFormFields({ form }: Props) {
                   />
                 </div>
               </FormControl>
-              <div className="flex flex-wrap items-center gap-2">
-                <BotaoBuscarCnpj cnpj={String(field.value ?? '')} onResultado={aplicarConsulta} />
-                {consulta && (
-                  <>
-                    <SituacaoCadastralBadge
-                      situacao={consulta.data.situacaoCadastral}
-                      consultadoEm={consulta.cachedAt ?? new Date().toISOString()}
-                      origem={consulta.cached ? 'cache' : undefined}
-                    />
-                    <BotaoBuscarCnpj
-                      cnpj={String(field.value ?? '')}
-                      onResultado={aplicarConsulta}
-                      forcarReconsulta
-                    />
-                  </>
-                )}
-              </div>
               <FormMessage />
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
             </FormItem>
           )}
         />
