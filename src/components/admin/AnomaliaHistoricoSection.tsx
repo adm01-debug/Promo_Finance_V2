@@ -51,6 +51,7 @@ function actionLabel(entry: AnomaliaAuditEntry): string {
   if (entry.details?.startsWith('TAREFA_REVISAO:')) return 'Tarefa da revisão';
   // Legado: auditoria gravada antes do RB-022 (tarefa vivia no Bitrix24).
   if (entry.details?.startsWith('BITRIX24_SYNC:')) return 'Sincronização legada (Bitrix24)';
+  if (entry.details?.startsWith('REGISTRO_OPERACIONAL:')) return 'Registro Operacional';
   return ACTION_LABEL[entry.action] ?? entry.action;
 }
 
