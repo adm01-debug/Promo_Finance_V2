@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1104,
+ "total": 1105,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -8947,7 +8947,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -12844,7 +12844,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 516,
+   "usado_por": 517,
    "orfao": false
   },
   {
@@ -12893,7 +12893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 614,
+   "usado_por": 615,
    "orfao": false
   },
   {
@@ -12934,7 +12934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 543,
+   "usado_por": 544,
    "orfao": false
   },
   {
@@ -13130,7 +13130,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -13343,7 +13343,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 205,
+   "usado_por": 206,
    "orfao": false
   },
   {
@@ -13675,7 +13675,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 210,
+   "usado_por": 211,
    "orfao": false
   },
   {
@@ -13867,7 +13867,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -14289,6 +14289,25 @@
    "hooks_locais": [
     "useFrontendErrorGroups",
     "useFrontendErrorOccurrences"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+   "exports": [
+    "AlcadaPagamentoAdmin"
+   ],
+   "export_default": "AlcadaPagamentoAdmin",
+   "linhas": 223,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useAtribuirPapelAlcada",
+    "usePapeisAlcadaPagamento",
+    "useRevogarPapelAlcada",
+    "useUsuariosParaAlcada"
    ],
    "tabelas": [],
    "edges": [],

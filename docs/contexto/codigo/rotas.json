@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 134,
+  "urls": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 133
+  "lazy": 134
  },
  "urls": [
   {
@@ -385,6 +385,79 @@
     "dialog"
    ],
    "arquivos_puxados": 17
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/alcada-pagamento",
+   "componente": "AlcadaPagamentoAdmin",
+   "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+   "definida_em": "src/routes/adminRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtribuirPapelAlcada",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useDefinirEmpresaPadrao",
+    "useEffect",
+    "useEmpresaScope",
+    "useLocation",
+    "useMemo",
+    "useMotionValue",
+    "useMutation",
+    "useNavigate",
+    "usePapeisAlcadaPagamento",
+    "useQuery",
+    "useQueryClient",
+    "useRevogarPapelAlcada",
+    "useSmartBack",
+    "useSpring",
+    "useState",
+    "useSyncExternalStore",
+    "useTemVinculoAtivo",
+    "useTransform",
+    "useUserEmpresas",
+    "useUsuariosParaAlcada"
+   ],
+   "hooks_locais": [
+    "useAtribuirPapelAlcada",
+    "useAuth",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "usePapeisAlcadaPagamento",
+    "useRevogarPapelAlcada",
+    "useSmartBack",
+    "useTemVinculoAtivo",
+    "useUserEmpresas",
+    "useUsuariosParaAlcada"
+   ],
+   "tabelas": [
+    "empresas",
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "papeis_alcada_pagamento",
+    "profiles",
+    "user_empresas"
+   ],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "button",
+    "coordenador_financeiro",
+    "dialog"
+   ],
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -13420,6 +13493,7 @@
   "AdminErrosFrontend": "src/pages/admin/AdminErrosFrontend.tsx",
   "AdminSystemHealth": "src/pages/AdminSystemHealth.tsx",
   "AdminTelemetria": "src/pages/AdminTelemetria.tsx",
+  "AlcadaPagamentoAdmin": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
   "Alertas": "src/pages/Alertas.tsx",
   "AnaliseCreditoPage": "src/pages/clientes/AnaliseCredito.tsx",
   "AnomaliaDetalhe": "src/pages/admin/AnomaliaDetalhe.tsx",

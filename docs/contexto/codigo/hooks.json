@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 347,
+ "total": 348,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -6359,6 +6359,34 @@
     "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx",
     "src/components/pagamentos-recorrentes/PagamentosRecorrentesList.tsx",
     "src/components/pagamentos-recorrentes/pagamento-recorrente-model.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePapeisAlcadaPagamento.ts",
+   "hooks_exportados": [
+    "useAtribuirPapelAlcada",
+    "usePapeisAlcadaPagamento",
+    "useRevogarPapelAlcada",
+    "useUsuariosParaAlcada"
+   ],
+   "linhas": 120,
+   "dominio": "hooks",
+   "tabelas": [
+    "papeis_alcada_pagamento",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx"
    ],
    "coberto_por_testes": 0
   },

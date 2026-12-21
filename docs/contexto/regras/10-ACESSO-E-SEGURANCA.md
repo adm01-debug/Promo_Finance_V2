@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce1e1d624b` · branch `main` · 2026-12-21 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3ff976a36` · branch `main` · 2026-12-21 10:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -843,6 +843,7 @@
 | * | ProtectedRoute |  | `src/components/auth/__tests__/ProtectedRoute.redirect.test.tsx` |
 | / | ProtectedRoute |  | `scripts/inventario/inventario.unit.mjs` |
 | / | ProtectedRoute |  | `src/routes/analiseRoutes.tsx` |
+| /admin/alcada-pagamento | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /admin/api | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /admin/auditoria-ia | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /admin/barramento | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |

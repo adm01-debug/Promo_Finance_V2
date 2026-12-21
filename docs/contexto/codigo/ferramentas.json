@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3255)",
+   "TypeScript (3257)",
    "SQL (1351)",
    "Markdown (260)",
    "JSON (104)",
@@ -1162,7 +1162,7 @@
   {
    "arquivo": "docs/MATRIZ_PAPEIS.md",
    "titulo": "Matriz papel × rota × acesso a dados",
-   "linhas": 104
+   "linhas": 105
   },
   {
    "arquivo": "docs/MIGRATIONS_ADR.md",
@@ -2493,6 +2493,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "coordenador_financeiro",
+    "ocorrencias": 1
+   },
+   {
     "papel": "editor",
     "ocorrencias": 1
    },
@@ -2588,7 +2592,7 @@
    "src/components/navigation/UnsavedGuardProvider.tsx",
    "src/routes/layoutRoutes.tsx"
   ],
-  "rotas_protegidas": 124,
+  "rotas_protegidas": 125,
   "rotas_publicas": [
    "/__especimes",
    "/*",

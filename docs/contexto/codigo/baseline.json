@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
+  "commit": "c3ff976a364cd752f54b1649472da286b5f54985",
   "branch": "main",
-  "data_commit": "2026-12-20T21:30:56-03:00",
+  "data_commit": "2026-12-21T07:52:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c3ff976",
+    "data": "2026-12-21",
+    "assunto": "feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)"
+   },
    {
     "sha": "ce1e1d6",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "94ecd98",
     "data": "2026-12-16",
     "assunto": "fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)"
-   },
-   {
-    "sha": "d036981",
-    "data": "2026-12-16",
-    "assunto": "feat(fin23): organizacao desativa em vez de apagar (#1237)"
    }
   ],
-  "arquivos_mudados_7d": 353,
+  "arquivos_mudados_7d": 257,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -180,11 +180,11 @@
     "mudancas": 98
    },
    {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 64
+    "pasta": "src/components/layout",
+    "mudancas": 65
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "src/components/conciliacao",
     "mudancas": 64
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -262,10 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/query-keys.ts",
     "mudancas": 7
    },
@@ -278,11 +274,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/generate-env-manifest.mjs",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 375
+    "commits": 376
    },
    {
     "autor": "Copilot",
@@ -312,12 +312,12 @@
     "commits": 6
    },
    {
-    "autor": "Claude",
+    "autor": "dependabot[bot]",
     "commits": 4
    },
    {
-    "autor": "dependabot[bot]",
-    "commits": 4
+    "autor": "Claude",
+    "commits": 3
    },
    {
     "autor": "validacao",
@@ -326,16 +326,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5246,
-  "arquivos_codigo": 3402,
-  "linhas_codigo": 582729,
-  "rotas": 134,
+  "arquivos_total": 5248,
+  "arquivos_codigo": 3404,
+  "linhas_codigo": 583092,
+  "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 143,
-  "componentes": 1104,
-  "hooks": 347,
+  "componentes": 1105,
+  "hooks": 348,
   "edge_functions": 123,
   "tabelas": 342,
   "migrations": 1254,
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1282,
-   "linhas": 208969
+   "linhas": 208974
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 479,
-   "linhas": 68886
+   "arquivos": 480,
+   "linhas": 69006
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -740,19 +740,19 @@
   },
   "src/lib": {
    "arquivos": 616,
-   "linhas": 84903
+   "linhas": 84908
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 325,
-   "linhas": 53854
+   "arquivos": 326,
+   "linhas": 54077
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1697
+   "linhas": 1707
   },
   "src/test": {
    "arquivos": 28,

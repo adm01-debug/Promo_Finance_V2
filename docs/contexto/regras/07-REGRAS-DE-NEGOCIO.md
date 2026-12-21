@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce1e1d624b` · branch `main` · 2026-12-21 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3ff976a36` · branch `main` · 2026-12-21 10:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1799,6 +1799,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CHAVE_QUERY_NOTAS | 'notas-fiscais-locais' | `src/hooks/useNotasFiscaisLocais.ts` |
 | OBS_BANCO_KEY | 'obs-banco' | `src/hooks/useObservabilidadeBanco.ts` |
 | FrequenciaPagamento | semanal \| quinzenal \| mensal \| bimestral \| trimestral \| semestral \| anual | `src/hooks/usePagamentosRecorrentes.ts` |
+| PapelAlcada | analista_financeiro \| coordenador_financeiro | `src/hooks/usePapeisAlcadaPagamento.ts` |
 | TipoPedido | per \| dcomp | `src/hooks/usePerDcomp.ts` |
 | StatusPedido | rascunho \| aguardando_transmissao \| transmitido \| em_analise \| deferido \| indeferido \| cancelado | `src/hooks/usePerDcomp.ts` |
 | TipoCreditoOrigem | saldo_negativo \| pagamento_indevido \| retencao \| ressarcimento \| exportacao | `src/hooks/usePerDcomp.ts` |
@@ -1969,8 +1970,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SituacaoEvento | pendente \| processado \| com_erro | `src/lib/webhooks/eventos.ts` |
 | AcaoProcessamento | processar \| reabrir | `src/lib/webhooks/eventos.ts` |
 | VALID_TABS | 'inicio', 'plano', 'lancamentos', 'razao', 'livro-razao', 'balancete', 'indices', 'dre', 'auto', 'elisao', 'integracoes', 'auditoria', 'ecd', 'ecf', | `src/pages/Contabilidade.helpers.ts` |
-| EventKind | jit \| profile_sync | `src/pages/admin/AuditSsoProfileSync.helpers.ts` |
-| … +62 linhas — lista completa em `context.json` | | |
+| … +63 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6121,7 +6121,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1020 linhas — lista completa em `context.json` | |
+| … +1022 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

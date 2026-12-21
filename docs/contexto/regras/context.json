@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
+  "sha": "c3ff976a364cd752f54b1649472da286b5f54985",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-21 00:31 UTC",
-  "files_total": 5280,
-  "code_files": 4754,
-  "code_lines": 675758
+  "generated_at": "2026-12-21 10:53 UTC",
+  "files_total": 5282,
+  "code_files": 4756,
+  "code_lines": 676123
  },
  "version": "1.3.2",
- "facts_hash": "a81aa287c49a7abe",
+ "facts_hash": "2c36628dd5aa0339",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,8 +354,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1763,
-   ".tsx": 1491,
+   ".ts": 1764,
+   ".tsx": 1492,
    ".sql": 1351,
    ".mjs": 86,
    ".py": 46,
@@ -76804,6 +76804,13 @@
     "file": "scripts/ai-context/gerar.unit.mjs"
    },
    {
+    "path": "/admin/alcada-pagamento",
+    "component": "AlcadaPagamentoAdmin",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/adminRoutes.tsx"
+   },
+   {
     "path": "/admin/api",
     "component": "ApiManagement",
     "guard": "ProtectedRoute",
@@ -80127,6 +80134,22 @@
     "file": "src/hooks/usePagamentosRecorrentes.ts"
    },
    {
+    "name": "usePapeisAlcadaPagamento",
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts"
+   },
+   {
+    "name": "useUsuariosParaAlcada",
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts"
+   },
+   {
+    "name": "useAtribuirPapelAlcada",
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts"
+   },
+   {
+    "name": "useRevogarPapelAlcada",
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts"
+   },
+   {
     "name": "usePasskeys",
     "file": "src/hooks/usePasskeys.ts"
    },
@@ -80980,6 +81003,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/pages/admin/AuditoriaIA.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/adminRoutes.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -82033,7 +82060,7 @@
   {
    "module": "src/components",
    "files": 1282,
-   "lines": 210251,
+   "lines": 210256,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -82326,8 +82353,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 479,
-   "lines": 69365,
+   "files": 480,
+   "lines": 69486,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -82715,7 +82742,7 @@
   {
    "module": "src/lib",
    "files": 616,
-   "lines": 85519,
+   "lines": 85524,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -82924,8 +82951,8 @@
   },
   {
    "module": "src/pages",
-   "files": 325,
-   "lines": 54179,
+   "files": 326,
+   "lines": 54403,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -83113,7 +83140,7 @@
   {
    "module": "src/routes",
    "files": 19,
-   "lines": 1716,
+   "lines": 1726,
    "tables": [],
    "exports": [
     "adminPages.ts: Configuracoes, Usuarios, AuditLogs, Seguranca, Integracoes, AdminTelemetria",
@@ -85582,7 +85609,14 @@
    },
    "papeis_alcada_pagamento": {
     "select": [
-     "src/hooks/useChavesPixFornecedor.ts"
+     "src/hooks/useChavesPixFornecedor.ts",
+     "src/hooks/usePapeisAlcadaPagamento.ts"
+    ],
+    "update": [
+     "src/hooks/usePapeisAlcadaPagamento.ts"
+    ],
+    "insert": [
+     "src/hooks/usePapeisAlcadaPagamento.ts"
     ]
    },
    "parcelas_acordo": {
@@ -85744,6 +85778,7 @@
      "src/hooks/useContasPagarLogic.ts",
      "src/hooks/useDeviceDetection.ts",
      "src/hooks/useOrganizacoes.ts",
+     "src/hooks/usePapeisAlcadaPagamento.ts",
      "src/hooks/useProfilesByIds.ts",
      "src/hooks/useSessoesConciliacao.ts",
      "src/hooks/useSsoUserGroups.ts",
@@ -87868,7 +87903,9 @@
    ],
    "papeis_alcada_pagamento": [
     "ativo",
+    "created_at",
     "id",
+    "papel",
     "user_id"
    ],
    "parcelas_acordo": [
@@ -92780,6 +92817,11 @@
     "values": "semanal | quinzenal | mensal | bimestral | trimestral | semestral | anual"
    },
    {
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts",
+    "name": "PapelAlcada",
+    "values": "analista_financeiro | coordenador_financeiro"
+   },
+   {
     "file": "src/hooks/usePerDcomp.ts",
     "name": "TipoPedido",
     "values": "per | dcomp"
@@ -97217,6 +97259,14 @@
    {
     "file": "src/hooks/usePagamentosRecorrentes.ts",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts",
+    "msg": "Não foi possível atribuir o papel de alçada"
+   },
+   {
+    "file": "src/hooks/usePapeisAlcadaPagamento.ts",
+    "msg": "Não foi possível revogar o papel de alçada"
    },
    {
     "file": "src/hooks/usePasskeys.ts",
@@ -216648,6 +216698,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/routes/adminRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/routes/analiseRoutes.tsx"
    },
    {
@@ -217056,6 +217110,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/analiseRoutes.tsx"
+   },
+   {
+    "path": "/admin/alcada-pagamento",
+    "component": "AlcadaPagamentoAdmin",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/adminRoutes.tsx"
    },
    {
     "path": "/admin/api",
@@ -243972,7 +244033,7 @@
   },
   "src/components/layout/sidebar/sidebarNavGroupsData.ts": {
    "path": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-   "lines": 200,
+   "lines": 205,
    "exports": [
     "const navGroups"
    ],
@@ -261394,6 +261455,78 @@
     "usePagamentosRecorrentes"
    ]
   },
+  "src/hooks/usePapeisAlcadaPagamento.ts": {
+   "path": "src/hooks/usePapeisAlcadaPagamento.ts",
+   "lines": 121,
+   "exports": [
+    "type PapelAlcada",
+    "interface PapelAlcadaPagamento",
+    "function usePapeisAlcadaPagamento",
+    "function useUsuariosParaAlcada",
+    "function useAtribuirPapelAlcada",
+    "function useRevogarPapelAlcada"
+   ],
+   "tables": [
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "select"
+    },
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "update"
+    },
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "insert"
+    },
+    {
+     "table": "papeis_alcada_pagamento",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "papeis_alcada_pagamento": [
+     "ativo",
+     "created_at",
+     "id",
+     "papel",
+     "user_id"
+    ],
+    "profiles": [
+     "email",
+     "full_name",
+     "id"
+    ]
+   },
+   "errors": [
+    "Não foi possível atribuir o papel de alçada",
+    "Não foi possível revogar o papel de alçada"
+   ],
+   "enums": [
+    {
+     "name": "PapelAlcada",
+     "values": "analista_financeiro | coordenador_financeiro"
+    }
+   ],
+   "hooks": [
+    "usePapeisAlcadaPagamento",
+    "useUsuariosParaAlcada",
+    "useAtribuirPapelAlcada",
+    "useRevogarPapelAlcada"
+   ]
+  },
   "src/hooks/usePasskeys.ts": {
    "path": "src/hooks/usePasskeys.ts",
    "lines": 134,
@@ -271076,7 +271209,7 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 464,
+   "lines": 469,
    "exports": [
     "interface RouteMeta",
     "const ROUTE_META",
@@ -289861,6 +289994,13 @@
     "function AdminErrosFrontend"
    ]
   },
+  "src/pages/admin/AlcadaPagamentoAdmin.tsx": {
+   "path": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+   "lines": 224,
+   "exports": [
+    "function AlcadaPagamentoAdmin"
+   ]
+  },
   "src/pages/admin/AnomaliaDetalhe.tsx": {
    "path": "src/pages/admin/AnomaliaDetalhe.tsx",
    "lines": 156,
@@ -292618,7 +292758,7 @@
   },
   "src/routes/adminPages.ts": {
    "path": "src/routes/adminPages.ts",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "const Configuracoes",
     "const Usuarios",
@@ -292647,13 +292787,14 @@
     "const ApiManagement",
     "const CustomFieldsAdmin",
     "const AdminErrosFrontend",
-    "const AdminBarramento"
+    "const AdminBarramento",
+    "const AlcadaPagamentoAdmin"
    ],
    "doc": "Páginas (lazy chunks) do domínio \"admin\" — módulo só de componentes (Fast Refresh)."
   },
   "src/routes/adminRoutes.tsx": {
    "path": "src/routes/adminRoutes.tsx",
-   "lines": 265,
+   "lines": 274,
    "exports": [
     "function adminRoutes"
    ],
@@ -292825,9 +292966,16 @@
      "component": "CustomFieldsAdmin",
      "guard": "ProtectedRoute",
      "roles": []
+    },
+    {
+     "path": "/admin/alcada-pagamento",
+     "component": "AlcadaPagamentoAdmin",
+     "guard": "ProtectedRoute",
+     "roles": []
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -317814,10 +317962,25 @@
   }
  },
  "git": {
-  "sha": "ce1e1d624b132d9ba9b041f168e8e55fcb9459fc",
+  "sha": "c3ff976a364cd752f54b1649472da286b5f54985",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c3ff976",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)",
+    "files": [
+     "docs/MATRIZ_PAPEIS.md",
+     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+     "src/hooks/usePapeisAlcadaPagamento.ts",
+     "src/lib/navigation.ts",
+     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+     "src/routes/adminPages.ts",
+     "src/routes/adminRoutes.tsx"
+    ]
+   },
    {
     "sha": "ce1e1d6",
     "date": "2026-12-20",
@@ -318166,16 +318329,6 @@
     "files": [
      ".github/workflows/auto-update-pr-branch.yml"
     ]
-   },
-   {
-    "sha": "2c4d1ec",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): reconferencia final e tabela de rotas tributarias (#1172)",
-    "files": [
-     "docs/FUNCIONALIDADES_SEM_UI.md",
-     "docs/REAUDITORIA_FINAL.md"
-    ]
    }
   ],
   "hot_files": [
@@ -318190,6 +318343,34 @@
    [
     "scripts/integrity/baseline/schema-counts.json",
     2
+   ],
+   [
+    "docs/MATRIZ_PAPEIS.md",
+    1
+   ],
+   [
+    "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+    1
+   ],
+   [
+    "src/hooks/usePapeisAlcadaPagamento.ts",
+    1
+   ],
+   [
+    "src/lib/navigation.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    1
+   ],
+   [
+    "src/routes/adminPages.ts",
+    1
+   ],
+   [
+    "src/routes/adminRoutes.tsx",
+    1
    ],
    [
     "src/components/contas-pagar/ContasPagarTableRow.tsx",
@@ -318229,34 +318410,6 @@
    ],
    [
     "docs/migracao/ESTADO-CUTOVER.md",
-    1
-   ],
-   [
-    "docs/ops/edge-functions-matrix.md",
-    1
-   ],
-   [
-    "src/components/ui/export-menu.tsx",
-    1
-   ],
-   [
-    "src/lib/seguranca/__tests__/registrar-evento-exportacao.test.ts",
-    1
-   ],
-   [
-    "src/lib/seguranca/registrar-evento-exportacao.ts",
-    1
-   ],
-   [
-    "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-    1
-   ],
-   [
-    "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/helloWeb.test.ts",
     1
    ]
   ]
