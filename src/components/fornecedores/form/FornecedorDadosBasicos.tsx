@@ -4,8 +4,7 @@ import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
-import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { SeloCnpj } from '@/components/shared/SeloCnpj';
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
@@ -99,24 +98,12 @@ export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
                   />
                 </div>
               </FormControl>
-              <div className="flex flex-wrap items-center gap-2">
-                <BotaoBuscarCnpj cnpj={String(field.value ?? '')} onResultado={aplicarConsulta} />
-                {consulta && (
-                  <>
-                    <SituacaoCadastralBadge
-                      situacao={consulta.data.situacaoCadastral}
-                      consultadoEm={consulta.cachedAt ?? new Date().toISOString()}
-                      origem={consulta.cached ? 'cache' : undefined}
-                    />
-                    <BotaoBuscarCnpj
-                      cnpj={String(field.value ?? '')}
-                      onResultado={aplicarConsulta}
-                      forcarReconsulta
-                    />
-                  </>
-                )}
-              </div>
               <FormMessage />
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
             </FormItem>
           )}
         />
