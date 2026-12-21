@@ -49,7 +49,6 @@ function dataDeHoje(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-
 /**
  * Empresa (obrigat?ria em `asaas_payments`) e cliente local do pagamento ?rf?o.
  * O Asaas manda o c?digo dele (`cus_?`); a coluna guarda o id de `asaas_customers`.
