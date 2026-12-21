@@ -33,6 +33,8 @@
   { "jobname": "p13-resumo-executivo-semanal", "schedule": "0 18 * * 0" },
   { "jobname": "pgss-baseline-cleanup", "schedule": "0 23 * * 0" },
   { "jobname": "pgss-weekly-baseline", "schedule": "0 4 * * 0" },
+  { "jobname": "promo-tarefas-robos", "schedule": "* * * * *" },
+  { "jobname": "promo-tarefas-varrer-atrasos", "schedule": "15 11 * * 1-5" },
   { "jobname": "recarregar-seeds-fiscais-diario", "schedule": "0 0 * * *" },
   { "jobname": "refresh-performance-alerts-weekly", "schedule": "0 1 * * 0" },
   { "jobname": "reprocessar-creditos-ibscbs", "schedule": "20 * * * *" },
