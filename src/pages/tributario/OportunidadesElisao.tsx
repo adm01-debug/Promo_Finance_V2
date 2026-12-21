@@ -45,7 +45,12 @@ export default function OportunidadesElisao() {
     creditosAuditoria,
     tarefasAcionaveis,
     decidirCredito,
+<<<<<<< HEAD
     registrarTarefa,
+=======
+    sincronizarBitrix,
+    registrosElisao,
+>>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
   } = useOportunidadesElisao({
     empresaId,
     contexto: {
@@ -137,7 +142,11 @@ export default function OportunidadesElisao() {
           <TabsTrigger value="historico">Estratégias ({oportunidadesSalvas.length})</TabsTrigger>
           <TabsTrigger value="auditoria">Auditoria ({creditosAuditoria.length})</TabsTrigger>
           <TabsTrigger value="alertas">Alertas ({alertas.length})</TabsTrigger>
+<<<<<<< HEAD
           <TabsTrigger value="acoes">Tarefas ({tarefasAcionaveis.length})</TabsTrigger>
+=======
+          <TabsTrigger value="acoes">Ações ({tarefasAcionaveis.length})</TabsTrigger>
+>>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
           <TabsTrigger value="catalogo">Catálogo de estratégias</TabsTrigger>
           <TabsTrigger value="regras-credito">Regras de crédito</TabsTrigger>
         </TabsList>
@@ -150,7 +159,15 @@ export default function OportunidadesElisao() {
           decidirCredito={decidirCredito}
         />
         <AlertasTab alertas={alertas} />
+<<<<<<< HEAD
         <AcoesTab tarefasAcionaveis={tarefasAcionaveis} registrarTarefa={registrarTarefa} />
+=======
+        <AcoesTab
+          tarefasAcionaveis={tarefasAcionaveis}
+          sincronizarBitrix={sincronizarBitrix}
+          registrosElisao={registrosElisao}
+        />
+>>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
         <CatalogoEstrategiasTab />
         <RegrasCreditosTab />
       </Tabs>
