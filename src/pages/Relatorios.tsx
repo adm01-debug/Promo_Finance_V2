@@ -81,6 +81,12 @@ export default function Relatorios() {
 
   // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
   const abrirModelo = (modelo: ModeloRelatorio) => {
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota:
+    // mandar para a mesma URL sem trocar `?tab=` deixaria o botão sem efeito.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
     if (!modelo.rota) {
       toast({
         title: 'Relatório ainda não disponível',
