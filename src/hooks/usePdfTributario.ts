@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { openExternal } from '@/lib/open-external';
 
 interface GerarPdfParams {
   empresaId: string;
@@ -44,47 +43,72 @@ export function useGerarPdfTributario() {
   });
 }
 
-interface EnviarBitrixParams {
+interface EnviarAnaliseParams {
   empresaId: string;
   signedUrl: string;
   empresaNome: string;
   periodo: string;
   regimeRecomendado: string;
   economiaAnual: number;
-  dealId?: string;
 }
 
-interface BitrixResponse {
+interface EnvioAnaliseResponse {
   success: boolean;
-  dealId: string | null;
-  dealUrl: string | null;
-  /** `zapp` = recado entregue ao time; `bitrix24` = só o registro no CRM saiu. */
-  canal: 'zapp' | 'bitrix24';
+  /**
+   * `zapp` = recado entregue ao time; `registro_interno` = fato registrado no
+   * proprio Finance (substituto nativo do Bitrix24).
+   */
+  canal: 'zapp' | 'registro_interno';
+  registroId?: string;
+  /** Rota interna do proprio Finance que abre o fato registrado. */
+  registroUrl?: string;
+  /** Resultado do recado no Zapp: entregue, desligado (sem canal) ou erro. */
+  recado?: 'enviado' | 'desligado' | 'erro' | null;
 }
 
+/**
+ * RB-023: a analise tributaria vira fato no Registro Operacional (substituto
+ * nativo do Bitrix24). O recado ao time segue pelo Zapp Web V2 dentro da edge.
+ */
 export function useEnviarBitrix24Tributario() {
-  return useMutation<BitrixResponse, Error, EnviarBitrixParams>({
+  return useMutation<EnvioAnaliseResponse, Error, EnviarAnaliseParams>({
     mutationFn: async (params) => {
-      const { data, error } = await supabase.functions.invoke('enviar-bitrix24-tributario', {
-        body: params,
+      const { signedUrl } = params;
+      const { data, error } = await supabase.functions.invoke('registro-operacional', {
+        body: {
+          tipo: 'tributario.analise',
+          titulo: `Recomendacao Tributaria - ${params.empresaNome} - ${params.periodo}`,
+          resumo: `Regime recomendado: ${params.regimeRecomendado}`,
+          origemTabela: 'empresas',
+          origemId: params.empresaId,
+          empresaId: params.empresaId,
+          // Um fato por empresa+periodo: reenviar a mesma analise atualiza o registro.
+          chaveUnica: `periodo:${params.periodo}`,
+          valor: params.economiaAnual,
+          dados: {
+            periodo: params.periodo,
+            regimeRecomendado: params.regimeRecomendado,
+            empresaNome: params.empresaNome,
+            economiaAnual: params.economiaAnual,
+            signedUrl,
+          },
+        },
       });
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
-        throw new Error('Falha ao enviar a análise');
-      return data as BitrixResponse;
+        throw new Error('Falha ao registrar a analise');
+      return data as EnvioAnaliseResponse;
     },
     onSuccess: (data) => {
       if (data.canal === 'zapp') {
-        toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)');
+        toast.success('Analise registrada e enviada ao time pelo WhatsApp (Zapp Web V2)');
         return;
       }
-      toast.success('Análise registrada no CRM', {
-        description: data.dealId ? `Deal #${data.dealId}` : undefined,
-        action: data.dealUrl
-          ? { label: 'Abrir no CRM', onClick: () => openExternal(data.dealUrl!) }
-          : undefined,
+      toast.success('Analise registrada no Registro Operacional', {
+        description:
+          'O WhatsApp do time nao esta configurado; o fato ficou salvo e abre em /registro-operacional.',
       });
     },
-    onError: (e) => toast.error(`Erro ao enviar a análise: ${e.message}`),
+    onError: (e) => toast.error(`Erro ao registrar a analise: ${e.message}`),
   });
 }
