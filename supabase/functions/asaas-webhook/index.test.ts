@@ -229,6 +229,7 @@ Deno.test(
           dueDate: '2026-12-10',
           paymentDate: '2026-12-09',
           externalReference: 'pedido-9981',
+          invoiceNumber: 'inv_123',
         },
       },
       headers: headersAsaas(),
@@ -242,6 +243,9 @@ Deno.test(
     assertEquals(orfao?.tipo, 'pix');
     assertEquals(orfao?.valor, 320.5);
     assertEquals(orfao?.data_pagamento, '2026-12-09');
+
+    // O n?mero do t?tulo vai para a coluna que a tela l? (`nosso_numero`).
+    assertEquals((orfao as Record<string, unknown> | undefined)?.nosso_numero, 'inv_123');
 
     assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
     // Ordem completa prova que o órfão é registrado e o evento NÃO é descartado
