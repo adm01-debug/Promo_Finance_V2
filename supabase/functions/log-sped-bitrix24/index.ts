@@ -105,7 +105,8 @@ Deno.serve(
         linhasComentario.push(`Linhas: ${body.totalLinhas}`);
       if (typeof body.totalLancamentos === 'number')
         linhasComentario.push(`Lancamentos: ${body.totalLancamentos}`);
-      if (body.hashSha256) linhasComentario.push(`Hash SHA-256: ${body.hashSha256.slice(0, 16)}...`);
+      if (body.hashSha256)
+        linhasComentario.push(`Hash SHA-256: ${body.hashSha256.slice(0, 16)}...`);
 
       // 1. Resumo ao time pelo Zapp Web V2 (unica porta de mensagens).
       const textoZapp = linhasComentario.join('\n');
@@ -151,17 +152,20 @@ Deno.serve(
       logger.info('fn_success', {
         duration_ms: Date.now() - t0,
         status_code: 200,
-        context: { registroId, empresaId: body.empresaId, tipo: body.tipo, status: body.status, canal },
+        context: {
+          registroId,
+          empresaId: body.empresaId,
+          tipo: body.tipo,
+          status: body.status,
+          canal,
+        },
       });
       await segundoPlano(logger.flush());
 
-      return new Response(
-        JSON.stringify({ success: true, registroId, canal }),
-        {
-          status: 200,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
-      );
+      return new Response(JSON.stringify({ success: true, registroId, canal }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('fn_failure', {
