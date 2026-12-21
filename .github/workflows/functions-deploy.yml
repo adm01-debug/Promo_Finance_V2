@@ -109,6 +109,7 @@ on:
           - simular-real
           - simular-simples
           - sincronizar-anomalia-bitrix24
+          - sincronizar-elisao-tarefa
           - sincronizar-espelho-fontes
           - sso-callback
           - sso-generate-metadata
