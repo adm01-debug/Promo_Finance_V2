@@ -5,7 +5,9 @@
 --   * as 6 colunas de negócio (`clientes.bitrix_contact_id`,
 --     `contas_receber.bitrix_deal_id`, `boletos.bitrix_id`,
 --     `anomalias_detectadas.bitrix_task_id`, ...) têm 0 valores preenchidos;
---   * `alert_configurations.notify_bitrix24_task` = false nas 3 linhas.
+--   * `alert_configurations.notify_bitrix24_task` = false nas 3 linhas;
+--   * `elisao_tarefas_acionaveis` tem 5 linhas (2 pendentes, 2 em andamento,
+--     1 concluida) e nenhuma delas tem `bitrix_task_id` preenchido.
 --   Ou seja: o hub nunca foi conectado neste sistema. Nada de negócio mora lá,
 --   mas três funções do produto ainda prometiam registrar algo no Bitrix:
 --     - PDF tributário  -> Deal + comentário (e a UI oferecia "Abrir no CRM");
@@ -23,8 +25,6 @@
 --      que outros sistemas da malha recebam sem acoplamento direto.
 --   3. Migra o que existir de `elisao_tarefas_acionaveis` (hoje 0 linhas) para
 --      não perder registro histórico caso tenham sido criados.
---   4. Registra o destino `finance` no barramento, para os fatos que nascem
---      aqui poderem ser reentregues/reprocessados pelo painel do barramento.
 --
 -- NÃO FAZ (de propósito): não remove as colunas `bitrix_*` nem apaga as tabelas
 -- `bitrix%*`. Elas ficam vazias e inertes até o cutover das telas (PR seguinte);
@@ -70,6 +70,21 @@ CREATE INDEX IF NOT EXISTS registro_operacional_tipo_idx
 CREATE INDEX IF NOT EXISTS registro_operacional_origem_idx
   ON public.registro_operacional (origem_tabela, origem_id);
 
+CREATE OR REPLACE FUNCTION public.registro_operacional_touch()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  NEW.atualizado_em := now();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
+CREATE TRIGGER registro_operacional_touch
+  BEFORE UPDATE ON public.registro_operacional
+  FOR EACH ROW EXECUTE FUNCTION public.registro_operacional_touch();
+
 -- Trilha do registro (substitui o comentário de timeline do Deal).
 CREATE TABLE IF NOT EXISTS public.registro_operacional_eventos (
   id            bigserial PRIMARY KEY,
@@ -89,15 +104,13 @@ CREATE INDEX IF NOT EXISTS registro_operacional_eventos_registro_idx
 
 -- 2. Publicação do fato no barramento ---------------------------------------
 CREATE OR REPLACE FUNCTION public.registro_operacional_publicar(
-  p_evento_id      uuid,
   p_tipo           text,
   p_origem         text,
   p_ids            jsonb,
   p_dados          jsonb,
-  p_ocorrido_em    timestamptz,
   p_chave_unica    text
 )
-RETURNS void
+RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
@@ -105,7 +118,7 @@ AS $$
 BEGIN
   -- Os ids universais (Parte 2.5) entram em `dados` para as regras dos
   -- recebedores os enxergarem como campos, como no envelope do kit de eventos.
-  PERFORM public.eventos_publicar(
+  RETURN public.eventos_publicar(
     p_tipo,
     p_origem,
     coalesce(p_dados, '{}'::jsonb) || coalesce(p_ids, '{}'::jsonb),
@@ -113,18 +126,22 @@ BEGIN
     p_chave_unica
   );
 EXCEPTION WHEN undefined_function THEN
-  -- Barramento ainda não existir neste ambiente (ex.: banco de teste sem a
-  -- migration de eventos): o registro local continua valendo, só não é
-  -- propagado. Não é erro de negócio.
-  NULL;
+  -- Barramento ainda nao existir neste ambiente (ex.: banco de teste sem a
+  -- migration de eventos): o registro local continua valendo, so nao e
+  -- propagado. Nao e erro de negocio.
+  RETURN NULL;
 END;
 $$;
 
 REVOKE ALL ON FUNCTION public.registro_operacional_publicar(
-  uuid, text, text, jsonb, jsonb, timestamptz, text) FROM PUBLIC;
+  text, text, jsonb, jsonb, text) FROM PUBLIC;
+-- Quem chama e a edge com service_role. `authenticated` NAO recebe EXECUTE:
+-- a funcao publica em nome do sistema e nao filtra empresa.
+GRANT EXECUTE ON FUNCTION public.registro_operacional_publicar(
+  text, text, jsonb, jsonb, text) TO service_role;
 
 COMMENT ON FUNCTION public.registro_operacional_publicar(
-  uuid, text, text, jsonb, jsonb, timestamptz, text) IS
+  text, text, jsonb, jsonb, text) IS
   'Publica o fato do registro_operacional no barramento (eventos_publicar) sem quebrar quando o barramento não existe no ambiente.';
 
 -- 3. Histórico da elisão: o que existir vira registro -----------------------
@@ -137,49 +154,31 @@ SELECT
   t.titulo,
   t.descricao,
   CASE t.status
-    WHEN 'concluido'  THEN 'concluido'
-    WHEN 'cancelado'  THEN 'cancelado'
+    WHEN 'concluida'    THEN 'concluido'
+    WHEN 'cancelada'    THEN 'cancelado'
     WHEN 'em_andamento' THEN 'em_andamento'
     ELSE 'aberto'
   END,
   'media',
   'elisao_tarefas_acionaveis',
   t.id,
-  coalesce(t.economia_associada, t.valor_envolvido),
+  coalesce(nullif(t.economia_associada, 0), t.valor_envolvido),
   jsonb_build_object(
     'tipo_oportunidade', t.tipo_oportunidade,
     'checklist', coalesce(t.checklist, '[]'::jsonb),
     'prazo', t.prazo,
+    'data_vencimento', t.data_vencimento,
+    'status_origem', t.status,
+    'tipo_origem', t.tipo,
     'migrado_do_bitrix_task_id', t.bitrix_task_id),
   t.responsavel_id,
-  CASE WHEN t.status = 'concluido' THEN t.updated_at ELSE NULL END,
+  CASE WHEN t.status = 'concluida' THEN t.updated_at ELSE NULL END,
   'elisao.tarefa:' || t.id::text
 FROM public.elisao_tarefas_acionaveis t
 WHERE NOT EXISTS (
   SELECT 1 FROM public.registro_operacional r
   WHERE r.origem_tabela = 'elisao_tarefas_acionaveis' AND r.origem_id = t.id
 );
-
--- 4. Destino do próprio Finance no barramento ------------------------------
--- `evento_destinos` já existe em produção; o destino do Finance permite
--- reprocessar/reenviar os fatos pelo painel do barramento como qualquer outro
--- sistema da malha (não é obrigatório estar ativo para publicar).
-DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM information_schema.tables
-             WHERE table_schema = 'public' AND table_name = 'evento_destinos') THEN
-    INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env, ativo)
-    VALUES (
-      'finance',
-      '',
-      ARRAY['tributario.analise', 'sped.gerado', 'anomalia.revisada',
-            'boleto.enviado', 'elisao.tarefa'],
-      'PROMO_EVENTOS_FINANCE',
-      false)
-    ON CONFLICT (nome) DO NOTHING;
-  END IF;
-END
-$$;
 
 -- 5. GRANT + RLS + policy na mesma migration --------------------------------
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.registro_operacional TO authenticated;
@@ -199,8 +198,8 @@ CREATE POLICY registro_operacional_membro
   ON public.registro_operacional
   FOR ALL
   TO authenticated
-  USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
-  WITH CHECK (empresa_id IS NULL OR public.empresa_acessivel(empresa_id));
+  USING (public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.empresa_acessivel(empresa_id));
 
 DROP POLICY IF EXISTS registro_operacional_eventos_membro ON public.registro_operacional_eventos;
 CREATE POLICY registro_operacional_eventos_membro
@@ -211,13 +210,13 @@ CREATE POLICY registro_operacional_eventos_membro
     EXISTS (
       SELECT 1 FROM public.registro_operacional r
       WHERE r.id = registro_operacional_eventos.registro_id
-        AND (r.empresa_id IS NULL OR public.empresa_acessivel(r.empresa_id))
+        AND public.empresa_acessivel(r.empresa_id)
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.registro_operacional r
       WHERE r.id = registro_operacional_eventos.registro_id
-        AND (r.empresa_id IS NULL OR public.empresa_acessivel(r.empresa_id))
+        AND public.empresa_acessivel(r.empresa_id)
     )
   );

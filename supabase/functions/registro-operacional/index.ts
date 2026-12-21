@@ -45,9 +45,9 @@ const TIPOS = [
 
 const CorpoSchema = z.object({
   action: z.enum(['registrar', 'consultar']).optional(),
-  tipo: z.enum(TIPOS),
+  tipo: z.enum(TIPOS).optional(),
   empresaId: z.string().uuid(),
-  titulo: z.string().min(1).max(300),
+  titulo: z.string().min(1).max(300).optional(),
   resumo: z.string().max(4000).nullable().optional(),
   status: z.enum(['aberto', 'em_andamento', 'concluido', 'cancelado']).optional(),
   prioridade: z.enum(['baixa', 'media', 'alta', 'urgente']).optional(),
@@ -64,6 +64,7 @@ const CorpoSchema = z.object({
 });
 
 type Corpo = z.infer<typeof CorpoSchema>;
+type CorpoRegistro = Corpo & { tipo: NonNullable<Corpo['tipo']>; titulo: string };
 
 /** Prefixo estável por tipo: sem ele, uma correção de título duplicaria o fato. */
 function chavePadrao(c: Corpo): string {
@@ -108,7 +109,7 @@ async function registrar(
   req: Request,
   admin: Supa,
   logger: ReturnType<typeof createLogger>,
-  c: Corpo,
+  c: CorpoRegistro,
   userId: string
 ): Promise<Response> {
   const chave = chavePadrao(c);
@@ -119,6 +120,7 @@ async function registrar(
     .from('registro_operacional')
     .select('id, status')
     .eq('chave_unica', chave)
+    .eq('empresa_id', c.empresaId)
     .maybeSingle();
 
   let registroId: string;
@@ -126,16 +128,22 @@ async function registrar(
 
   if (existente?.id) {
     registroId = existente.id as string;
-    await admin
-      .from('registro_operacional')
-      .update({
-        titulo: c.titulo,
-        resumo: c.resumo ?? null,
-        status: c.status ?? (existente.status as string),
-        dados: c.dados ?? {},
-        atualizado_em: new Date().toISOString(),
-      })
-      .eq('id', registroId);
+    // S? sobrescreve o que veio no payload: reenvio parcial n?o apaga o que j?
+    // estava registrado (o chamador antigo manda s? o status e o texto).
+    const patch: Record<string, unknown> = {};
+    if (c.titulo !== undefined) patch.titulo = c.titulo;
+    if (c.resumo !== undefined) patch.resumo = c.resumo;
+    if (c.status !== undefined) {
+      patch.status = c.status;
+      patch.concluido_em = c.status === 'concluido' ? new Date().toISOString() : null;
+    }
+    if (c.prioridade !== undefined) patch.prioridade = c.prioridade;
+    if (c.dados !== undefined) patch.dados = c.dados;
+    if (c.valor !== undefined) patch.valor = c.valor;
+    if (c.responsavelId !== undefined) patch.responsavel_id = c.responsavelId;
+    if (Object.keys(patch).length > 0) {
+      await admin.from('registro_operacional').update(patch).eq('id', registroId);
+    }
     await admin.from('registro_operacional_eventos').insert({
       registro_id: registroId,
       tipo: 'atualizado',
@@ -160,6 +168,7 @@ async function registrar(
         responsavel_id: c.responsavelId ?? null,
         criado_por: userId,
         chave_unica: chave,
+        concluido_em: c.status === 'concluido' ? new Date().toISOString() : null,
       })
       .select('id')
       .single();
@@ -181,7 +190,6 @@ async function registrar(
   let eventoId: string | null = null;
   if (c.publicar !== false) {
     const { data: ev, error: evErr } = await admin.rpc('registro_operacional_publicar', {
-      p_evento_id: registroId,
       p_tipo: c.tipo,
       p_origem: 'finance',
       p_ids: {
@@ -197,7 +205,6 @@ async function registrar(
         valor: c.valor ?? null,
         ...(c.dados ?? {}),
       },
-      p_ocorrido_em: new Date().toISOString(),
       p_chave_unica: chave,
     });
     if (evErr) {
@@ -238,11 +245,19 @@ async function registrar(
   );
 }
 
-async function consultar(req: Request, admin: Supa, registroId: string): Promise<Response> {
+async function consultar(
+  req: Request,
+  admin: Supa,
+  registroId: string,
+  empresaId: string
+): Promise<Response> {
   const { data: registro, error } = await admin
     .from('registro_operacional')
     .select('*')
     .eq('id', registroId)
+    // Filtra pela empresa autorizada: sem isso um membro da empresa A leria
+    // registro da empresa B s? trocando o registroId (cliente ? service_role).
+    .eq('empresa_id', empresaId)
     .maybeSingle();
   if (error) throw error;
   if (!registro) return problem(req, 'NOT_FOUND', 'Registro não encontrado');
@@ -283,10 +298,14 @@ Deno.serve(
         if (!corpo.registroId) {
           return problem(req, 'VALIDATION_ERROR', 'registroId obrigatório para consultar');
         }
-        return await consultar(req, admin, corpo.registroId);
+        return await consultar(req, admin, corpo.registroId, corpo.empresaId);
       }
 
-      return await registrar(req, admin, logger, corpo, autz.userId);
+      if (!corpo.tipo || !corpo.titulo) {
+        return problem(req, 'VALIDATION_ERROR', 'tipo e titulo s?o obrigat?rios para registrar');
+      }
+
+      return await registrar(req, admin, logger, corpo as CorpoRegistro, autz.userId);
     } catch (err) {
       const msg = mensagemErro(err);
       logger.error('fn_failure', { error_message: msg, status_code: 500 });
