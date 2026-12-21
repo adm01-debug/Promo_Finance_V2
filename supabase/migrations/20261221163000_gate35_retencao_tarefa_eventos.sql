@@ -21,14 +21,13 @@
 -- Idempotente: ON CONFLICT (tabela) DO UPDATE, sem DDL de tabela/coluna/índice
 -- -- não altera as contagens do Gate #26.
 -- ============================================================================
-
 INSERT INTO public.retencao_politicas (tabela, coluna, dias, filtro, motivo)
 VALUES (
   'public.tarefa_eventos',
   'criado_em',
   730,
   NULL,
-  'Hist?rico append-only de altera??es de tarefa (promo-tarefas). 730d mant?m a trilha auditável e o comparativo ano a ano; o estado atual da tarefa vive em public.tarefas e n?o expira.'
+  'Histórico append-only de alterações de tarefa (promo-tarefas). 730d mantém a trilha auditável e o comparativo ano a ano; o estado atual da tarefa vive em public.tarefas e não expira.'
 )
 ON CONFLICT (tabela) DO UPDATE
    SET coluna     = EXCLUDED.coluna,
