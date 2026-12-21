@@ -46,6 +46,7 @@ export default function OportunidadesElisao() {
     tarefasAcionaveis,
     decidirCredito,
     sincronizarBitrix,
+    registrosElisao,
   } = useOportunidadesElisao({
     empresaId,
     contexto: {
@@ -137,7 +138,7 @@ export default function OportunidadesElisao() {
           <TabsTrigger value="historico">Estratégias ({oportunidadesSalvas.length})</TabsTrigger>
           <TabsTrigger value="auditoria">Auditoria ({creditosAuditoria.length})</TabsTrigger>
           <TabsTrigger value="alertas">Alertas ({alertas.length})</TabsTrigger>
-          <TabsTrigger value="acoes">Ações Bitrix ({tarefasAcionaveis.length})</TabsTrigger>
+          <TabsTrigger value="acoes">Ações ({tarefasAcionaveis.length})</TabsTrigger>
           <TabsTrigger value="catalogo">Catálogo de estratégias</TabsTrigger>
           <TabsTrigger value="regras-credito">Regras de crédito</TabsTrigger>
         </TabsList>
@@ -150,7 +151,11 @@ export default function OportunidadesElisao() {
           decidirCredito={decidirCredito}
         />
         <AlertasTab alertas={alertas} />
-        <AcoesTab tarefasAcionaveis={tarefasAcionaveis} sincronizarBitrix={sincronizarBitrix} />
+        <AcoesTab
+          tarefasAcionaveis={tarefasAcionaveis}
+          sincronizarBitrix={sincronizarBitrix}
+          registrosElisao={registrosElisao}
+        />
         <CatalogoEstrategiasTab />
         <RegrasCreditosTab />
       </Tabs>

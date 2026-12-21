@@ -96,6 +96,7 @@ on:
           - processar-solicitacao-lgpd
           - projecao-reforma
           - receber-venda-aprovada
+          - registro-operacional
           - relatorio-diario-anomalias
           - reprocessar-creditos-ibscbs
           - scim-server
