@@ -15316,6 +15316,114 @@ export type Database = {
           },
         ]
       }
+      registro_operacional: {
+        Row: {
+          atualizado_em: string
+          chave_unica: string | null
+          concluido_em: string | null
+          criado_em: string
+          criado_por: string | null
+          dados: Json
+          empresa_id: string
+          id: string
+          origem_id: string | null
+          origem_tabela: string | null
+          prioridade: string
+          responsavel_id: string | null
+          resumo: string | null
+          status: string
+          tipo: string
+          titulo: string
+          valor: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          chave_unica?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          dados?: Json
+          empresa_id: string
+          id?: string
+          origem_id?: string | null
+          origem_tabela?: string | null
+          prioridade?: string
+          responsavel_id?: string | null
+          resumo?: string | null
+          status?: string
+          tipo: string
+          titulo: string
+          valor?: number | null
+        }
+        Update: {
+          atualizado_em?: string
+          chave_unica?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          dados?: Json
+          empresa_id?: string
+          id?: string
+          origem_id?: string | null
+          origem_tabela?: string | null
+          prioridade?: string
+          responsavel_id?: string | null
+          resumo?: string | null
+          status?: string
+          tipo?: string
+          titulo?: string
+          valor?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registro_operacional_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      registro_operacional_eventos: {
+        Row: {
+          autor_id: string | null
+          criado_em: string
+          dados: Json
+          id: number
+          mensagem: string | null
+          registro_id: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          id?: number
+          mensagem?: string | null
+          registro_id: string
+          tipo: string
+        }
+        Update: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          id?: number
+          mensagem?: string | null
+          registro_id?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registro_operacional_eventos_registro_id_fkey"
+            columns: ["registro_id"]
+            isOneToOne: false
+            referencedRelation: "registro_operacional"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       relatorios_agendados: {
         Row: {
           ativo: boolean
@@ -21464,6 +21572,20 @@ export type Database = {
             }
             Returns: boolean
           }
+      registro_operacional_publicar: {
+        Args: {
+          p_chave_unica: string
+          p_dados: Json
+          p_ids: Json
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: string
+      }
+      registro_operacional_touch: {
+        Args: Record<PropertyKey, never>
+        Returns: unknown
+      }
       reprocess_dlq: {
         Args: { p_dlq_id: string; p_notes?: string }
         Returns: string
