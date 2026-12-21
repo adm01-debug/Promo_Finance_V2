@@ -1,10 +1,12 @@
 import {
   Bitrix24WebhookSchema,
   Bitrix24WebhookV2Schema,
-  corsHeaders,
   createErrorResponse,
 } from '../_shared/validation.ts';
-import { contractVersionHeaders } from '../_shared/versioned-contract.ts';
+import {
+  contractVersionHeaders,
+  validateVersionedContract,
+} from '../_shared/versioned-contract.ts';
 import {
   rateLimitPorIp,
   respostaJsonMalformado,
@@ -131,25 +133,12 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         log.info('[bitrix24-webhook] Event received (aposentado):', {
           context: { args: [{ evento: bruto?.event, ts: bruto?.ts }] },
         });
-        // Sem `event_id` não há envelope v2 a validar: o corpo vem no formato
-        // nativo do Bitrix (form-urlencoded) e é reconhecido pela v1.
-        const v2 =
-          bruto && typeof bruto === 'object' && typeof bruto.event_id === 'string'
-            ? Bitrix24WebhookV2Schema.safeParse(bruto)
-            : null;
-        const parsed = v2 && v2.success ? v2 : Bitrix24WebhookSchema.safeParse(bruto);
-        if (!parsed.success) {
-          return createErrorResponse(
-            'Payload invalido',
-            422,
-            { code: 'VALIDATION_ERROR', issues: parsed.error.issues.length },
-            req
-          );
-        }
-        return {
-          success: true as const,
-          value: { data: parsed.data, version: v2?.success ? 'v2' : 'v1', unknownKeys: [] },
-        };
+        const v = validateVersionedContract(req, payload, {
+          v1: Bitrix24WebhookSchema,
+          v2: Bitrix24WebhookV2Schema,
+          functionName: 'bitrix24-webhook',
+        });
+        return v.success ? { success: true, value: v } : v;
       },
     });
     if (!entrada.ok) return entrada.response;
@@ -160,6 +149,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const payload = validation.data;
 
     const payloadSeguro = structuredClone(rawPayload);
+    // Envelope v2: o id explícito do evento é metadado do transporte, não do
+    // evento — persistir só ele faria v1 e v2 gerarem efeitos diferentes.
+    if (rawPayload && typeof rawPayload === 'object') delete rawPayload.event_id;
     const authPayload = payloadSeguro.auth;
     if (authPayload && typeof authPayload === 'object') {
       delete (authPayload as Record<string, unknown>).application_token;
@@ -180,7 +172,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const { claim, failure } = await processWithIdempotency(
       supabase,
       { source: 'bitrix24', externalId, eventType: payload.event, payload: payloadSeguro },
-      async () => undefined
+      () => Promise.resolve()
     );
     if (failure) throw new Error(`Falha ao registrar webhook Bitrix24: ${failure.status}`);
 
@@ -197,7 +189,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         status: 200,
         headers: {
           ...corsHeaders,
-          ...contractVersionHeaders(validation.version as 'v1' | 'v2'),
+          ...contractVersionHeaders(validation.version),
           'Content-Type': 'application/json',
         },
       }
