@@ -1,7 +1,7 @@
 /**
  * Testes — useBulkActions
  * Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e
- * as ações default (delete / mark-done) com mock de supabase.
+ * as ações default (sem delete / mark-done) com mock de supabase.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
@@ -149,7 +149,7 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
-  it('ação default em conta a pagar arquiva (soft delete) em vez de apagar', async () => {
+  it('acao default em conta a pagar arquiva (soft delete) em vez de apagar (FIN-16)', async () => {
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
@@ -206,27 +206,15 @@ describe('useBulkActions', () => {
     }
   );
 
-  it('ação default em cadastro auxiliar (centros_custo) continua apagando de fato', async () => {
+  it('em tabela fora da lista de negocio nao oferece exclusao em massa (FIN-16)', async () => {
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'centros_custo' }));
 
     act(() => result.current.select('a'));
 
-    const del = result.current.defaultActions.find((a) => a.id === 'delete');
-    expect(del?.label).toBe('Excluir');
-    expect(del?.confirm?.title).toBe('Confirmar exclusão');
-
-    const chain = criarChain({ error: null });
-    mockFrom.mockReturnValue(chain);
-
-    await act(async () => {
-      await del!.handler([{ id: 'a' }]);
-    });
-
-    expect(chain.update).not.toHaveBeenCalled();
-    expect(chain.delete).toHaveBeenCalledTimes(1);
-    expect(chain.in).toHaveBeenCalledWith('id', ['a']);
-    // exclusão de verdade não passa pela trilha de arquivamento
-    expect(mockRpc).not.toHaveBeenCalled();
+    // Sem `deleted_at` para arquivar e sem delete em massa: a tabela nao ganha
+    // acao destrutiva, em vez de apagar dado de verdade.
+    expect(result.current.defaultActions.find((a) => a.id === 'delete')).toBeUndefined();
+    expect(mockFrom).not.toHaveBeenCalled();
   });
 
   it('ação default mark-done chama update({status:pago}).in(id, ids)', async () => {

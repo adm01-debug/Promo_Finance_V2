@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -22,7 +21,7 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { Activity, Ban, Bell, Globe, Loader2, Search, Trash2 } from 'lucide-react';
+import { Activity, Ban, Bell, Globe, Loader2, Search } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -48,8 +47,7 @@ const SEVERITY_COLORS: Record<string, string> = {
 
 export function RateLimitDashboard() {
   const { enabled: maskIpsEnabled } = useIpMaskPreference();
-  const { logs, blockedIPs, stats, isLoading, blockIP, unblockIP, clearOldLogs } =
-    useRateLimitLogs();
+  const { logs, blockedIPs, stats, isLoading, blockIP, unblockIP } = useRateLimitLogs();
   const { alerts, unresolvedCount, resolveAlert } = useSecurityAlerts();
   const [searchTerm, setSearchTerm] = useState('');
   const [showBlockDialog, setShowBlockDialog] = useState(false);
@@ -88,16 +86,6 @@ export function RateLimitDashboard() {
       toast.error('Erro ao desbloquear IP');
     }
   };
-  const handleClearOldLogs = async () => {
-    try {
-      await clearOldLogs(30);
-      toast.success('Logs antigos removidos');
-    } catch (error: unknown) {
-      logger.error('Erro ao limpar logs:', error);
-      toast.error('Erro ao limpar logs');
-    }
-  };
-
   const filteredLogs = logs.filter(
     (log) =>
       matchesIpFilter(log.ip_address, searchTerm) ||
@@ -271,10 +259,6 @@ export function RateLimitDashboard() {
                 </div>
                 <div className="flex items-center gap-3">
                   <IpMaskToggle />
-                  <Button variant="outline" onClick={handleClearOldLogs}>
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Limpar Antigos
-                  </Button>
                 </div>
               </div>
             </CardHeader>
