@@ -33,3 +33,4 @@ export const ApiManagement = lazy(() => import('../pages/admin/ApiManagement'));
 export const CustomFieldsAdmin = lazy(() => import('../pages/admin/CustomFieldsAdmin'));
 export const AdminErrosFrontend = lazy(() => import('../pages/admin/AdminErrosFrontend'));
 export const AdminBarramento = lazy(() => import('../pages/admin/AdminBarramento'));
+export const AlcadaPagamentoAdmin = lazy(() => import('../pages/admin/AlcadaPagamentoAdmin'));
