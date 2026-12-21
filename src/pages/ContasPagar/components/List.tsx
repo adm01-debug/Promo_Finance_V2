@@ -43,26 +43,33 @@ interface ContasPagarListProps {
   onDelete: (conta: ContaPagar) => void;
   onRegistrarPagamento: (conta: ContaPagar) => void;
   onSolicitarAprovacao: (conta: ContaPagar) => void;
+  onPagarViaPix: (conta: ContaPagar) => void;
   getApprovalStatus: (conta: ContaPagar) => ApprovalStatus;
   historicoAprovacaoPorConta: Map<string, SolicitacaoAprovacao[]>;
   profilesMap: Map<string, Profile>;
   valorMinimoAprovacao: number;
 }
 
-// E-069: callbacks estáveis por id. A linha memoizada (ContasPagarTableRow)
-// recebe sempre os mesmos handlers para a mesma conta, mesmo que a página
-// recrie os callbacks a cada render; eles leem a versão mais recente via ref.
+// E-069: callbacks estaveis por id. A linha memoizada (ContasPagarTableRow)
+// recebe sempre os mesmos handlers para a mesma conta, mesmo que a pagina
+// recrie os callbacks a cada render; eles leem a versao mais recente via ref.
 interface HandlersLinha {
   onToggleSelect: () => void;
   onEdit: () => void;
   onDelete: () => void;
   onRegistrarPagamento: () => void;
   onSolicitarAprovacao: () => void;
+  onPagarViaPix: () => void;
 }
 
 type CallbacksLinha = Pick<
   ContasPagarListProps,
-  'toggleSelect' | 'onEdit' | 'onDelete' | 'onRegistrarPagamento' | 'onSolicitarAprovacao'
+  | 'toggleSelect'
+  | 'onEdit'
+  | 'onDelete'
+  | 'onRegistrarPagamento'
+  | 'onSolicitarAprovacao'
+  | 'onPagarViaPix'
 >;
 
 const SEM_HISTORICO: SolicitacaoAprovacao[] = [];
@@ -88,6 +95,7 @@ function useHandlersPorId(contas: ContaPagar[], callbacks: CallbacksLinha) {
         onDelete: () => comConta(atual.current.onDelete),
         onRegistrarPagamento: () => comConta(atual.current.onRegistrarPagamento),
         onSolicitarAprovacao: () => comConta(atual.current.onSolicitarAprovacao),
+        onPagarViaPix: () => comConta(atual.current.onPagarViaPix),
       };
       cache.set(id, handlers);
     }
@@ -105,8 +113,8 @@ interface LinhaProps {
   valorMinimoAprovacao: number;
 }
 
-// Linha em escopo de módulo: o tipo do componente não muda a cada render, então
-// o React não remonta as linhas visíveis.
+// Linha em escopo de modulo: o tipo do componente nao muda a cada render, entao
+// o React nao remonta as linhas visiveis.
 function LinhaContaPagar({
   conta,
   handlers,
@@ -125,6 +133,7 @@ function LinhaContaPagar({
       onDelete={handlers.onDelete}
       onRegistrarPagamento={handlers.onRegistrarPagamento}
       onSolicitarAprovacao={handlers.onSolicitarAprovacao}
+      onPagarViaPix={handlers.onPagarViaPix}
       estaAprovado={approvalStatus.estaAprovado}
       temSolicitacaoPendente={approvalStatus.temSolicitacaoPendente}
       foiRejeitado={approvalStatus.foiRejeitado}
@@ -150,6 +159,7 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
   onDelete,
   onRegistrarPagamento,
   onSolicitarAprovacao,
+  onPagarViaPix,
   getApprovalStatus,
   historicoAprovacaoPorConta,
   profilesMap,
@@ -161,6 +171,7 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
     onDelete,
     onRegistrarPagamento,
     onSolicitarAprovacao,
+    onPagarViaPix,
   });
   const { parentRef, virtualizer, enabled } = useVirtualRows({
     count: contas.length,
@@ -218,8 +229,8 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
   const paddingBottom =
     itens.length > 0 ? virtualizer.getTotalSize() - itens[itens.length - 1].end : 0;
 
-  // Uma única <table>: cabeçalho fixo (sticky) e <tbody> virtualizado com
-  // linhas de espaçamento, no lugar de uma <Table> por linha.
+  // Uma unica <table>: cabecalho fixo (sticky) e <tbody> virtualizado com
+  // linhas de espacamento, no lugar de uma <Table> por linha.
   return (
     <div
       ref={parentRef}
