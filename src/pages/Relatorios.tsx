@@ -84,6 +84,11 @@ export default function Relatorios() {
       });
       return;
     }
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
     navigate(modelo.rota);
   };
 
