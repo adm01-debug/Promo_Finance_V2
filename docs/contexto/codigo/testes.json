@@ -876,7 +876,7 @@
   {
    "arquivo": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 221,
    "testa": [
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/auth/WebAuthnManager.tsx",
@@ -3473,7 +3473,7 @@
   {
    "arquivo": "src/hooks/__tests__/useBulkActions.test.ts",
    "tipo": "unit",
-   "linhas": 333,
+   "linhas": 321,
    "testa": [
     "src/hooks/useBulkActions.ts"
    ],

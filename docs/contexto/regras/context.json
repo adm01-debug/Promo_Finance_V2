@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0aa35b539a303533e2469a0e54491fbb1b93aebc",
+  "sha": "f29e9e4d31537165a492a526554a287ce4198c9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-21 19:37 UTC",
+  "generated_at": "2026-12-21 21:10 UTC",
   "files_total": 5283,
   "code_files": 4757,
-  "code_lines": 680335
+  "code_lines": 680268
  },
  "version": "1.3.2",
- "facts_hash": "251f1c8dd3fe6902",
+ "facts_hash": "be5412964a3bba8e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -85306,7 +85306,7 @@
   {
    "module": "src/components",
    "files": 1282,
-   "lines": 210256,
+   "lines": 210242,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -85600,7 +85600,7 @@
   {
    "module": "src/hooks",
    "files": 480,
-   "lines": 69486,
+   "lines": 69462,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -86198,7 +86198,7 @@
   {
    "module": "src/pages",
    "files": 326,
-   "lines": 54403,
+   "lines": 54374,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -89113,9 +89113,6 @@
     "select": [
      "src/pages/AdminTelemetria.tsx"
     ],
-    "delete": [
-     "src/pages/AdminTelemetria.tsx"
-    ],
     "insert": [
      "supabase/functions/external-data/index.ts",
      "supabase/functions/sefaz-dfe-puxar/index.ts"
@@ -89123,9 +89120,6 @@
    },
    "rate_limit_logs": {
     "select": [
-     "src/hooks/useRateLimitLogs.ts"
-    ],
-    "delete": [
      "src/hooks/useRateLimitLogs.ts"
     ]
    },
@@ -91259,9 +91253,6 @@
    "query_telemetry": [
     "created_at"
    ],
-   "rate_limit_logs": [
-    "created_at"
-   ],
    "recomendacoes_metas_ia": [
     "aplicada"
    ],
@@ -92961,7 +92952,7 @@
    },
    {
     "file": "src/hooks/useBulkActions.ts",
-    "count": 2
+    "count": 1
    },
    {
     "file": "src/hooks/useN8nWorkflowConfigs.ts",
@@ -99349,10 +99340,6 @@
    },
    {
     "file": "src/components/security/RateLimitDashboard.tsx",
-    "msg": "Erro ao limpar logs"
-   },
-   {
-    "file": "src/components/security/RateLimitDashboard.tsx",
     "msg": "Informe o endereço IP"
    },
    {
@@ -101322,10 +101309,6 @@
    {
     "file": "src/pages/AdminTelemetria.tsx",
     "msg": "Erro ao gerar PDF"
-   },
-   {
-    "file": "src/pages/AdminTelemetria.tsx",
-    "msg": "Erro ao limpar dados antigos"
    },
    {
     "file": "src/pages/AdminTelemetria.tsx",
@@ -103734,6 +103717,22 @@
    {
     "file": "src/hooks/useBulkActions.ts",
     "text": "* Tabelas de negócio: apagar de vez significa reescrever o histórico de"
+   },
+   {
+    "file": "src/hooks/useBulkActions.ts",
+    "text": "passar `tableName` para ligar apagamento em lote de dado de negocio."
+   },
+   {
+    "file": "src/hooks/useBulkActions.ts",
+    "text": "nao pode apagar em massa (FIN-16): fica sem acao destrutiva, mas mantem"
+   },
+   {
+    "file": "src/hooks/useBulkActions.ts",
+    "text": "FIN-16: so tabela de negocio chega aqui, e apenas arquivando."
+   },
+   {
+    "file": "src/hooks/useBulkActions.ts",
+    "text": "para apagar dado de negocio sem volta."
    },
    {
     "file": "src/hooks/useCancelamentoNFe.ts",
@@ -145843,10 +145842,6 @@
    },
    {
     "file": "src/pages/AdminTelemetria.tsx",
-    "line": "const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "src/pages/AdminTelemetria.tsx",
     "line": "return { from: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), to };"
    },
    {
@@ -148875,7 +148870,7 @@
    },
    {
     "file": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-    "name": "AdminTelemetria: limpar telemetria antiga pede confirmação"
+    "name": "AdminTelemetria: não oferece mais apagar telemetria antiga"
    },
    {
     "file": "src/components/__tests__/confirmacao-exclusao.test.tsx",
@@ -157043,7 +157038,7 @@
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
-    "name": "ação default em conta a pagar arquiva (soft delete) em vez de apagar"
+    "name": "acao default em conta a pagar arquiva (soft delete) em vez de apagar (FIN-16)"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
@@ -157051,7 +157046,7 @@
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
-    "name": "ação default em cadastro auxiliar (centros_custo) continua apagando de fato"
+    "name": "em tabela fora da lista de negocio nao oferece exclusao em massa (FIN-16)"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
@@ -227492,7 +227487,7 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/useBulkActions.ts"
     ]
@@ -234253,7 +234248,7 @@
   },
   "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx": {
    "path": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-   "lines": 220,
+   "lines": 222,
    "is_test": true,
    "doc": "E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
    "tests": [
@@ -234263,7 +234258,7 @@
     "GeoRestrictionPanel: remover país da whitelist",
     "SecuritySettings: remover IP permitido",
     "GerenciadorPermissoes: salvar com permissão revogada pede confirmação",
-    "AdminTelemetria: limpar telemetria antiga pede confirmação"
+    "AdminTelemetria: não oferece mais apagar telemetria antiga"
    ]
   },
   "src/components/__tests__/confirmacao-exclusao.test.tsx": {
@@ -253881,14 +253876,13 @@
   },
   "src/components/security/RateLimitDashboard.tsx": {
    "path": "src/components/security/RateLimitDashboard.tsx",
-   "lines": 364,
+   "lines": 348,
    "exports": [
     "function RateLimitDashboard"
    ],
    "errors": [
     "Erro ao bloquear IP",
     "Erro ao desbloquear IP",
-    "Erro ao limpar logs",
     "Informe o endereço IP"
    ]
   },
@@ -260889,14 +260883,14 @@
   },
   "src/hooks/useBulkActions.ts": {
    "path": "src/hooks/useBulkActions.ts",
-   "lines": 382,
+   "lines": 390,
    "exports": [
     "interface BulkAction",
     "interface ExecuteBulkActionOptions",
     "interface UseBulkActionsResult",
     "function useBulkActions"
    ],
-   "dyn_from": 2,
+   "dyn_from": 1,
    "rpc": [
     "log_audit"
    ],
@@ -260911,7 +260905,11 @@
     }
    ],
    "rule_comments": [
-    "* Tabelas de negócio: apagar de vez significa reescrever o histórico de"
+    "* Tabelas de negócio: apagar de vez significa reescrever o histórico de",
+    "passar `tableName` para ligar apagamento em lote de dado de negocio.",
+    "nao pode apagar em massa (FIN-16): fica sem acao destrutiva, mas mantem",
+    "FIN-16: so tabela de negocio chega aqui, e apenas arquivando.",
+    "para apagar dado de negocio sem volta."
    ],
    "doc": "Hook para Ações em Massa @module hooks/useBulkActions",
    "hooks": [
@@ -268489,7 +268487,7 @@
   },
   "src/hooks/useRateLimitLogs.ts": {
    "path": "src/hooks/useRateLimitLogs.ts",
-   "lines": 206,
+   "lines": 186,
    "exports": [
     "function useRateLimitLogs"
    ],
@@ -268509,18 +268507,11 @@
     {
      "table": "blocked_ips",
      "op": "update"
-    },
-    {
-     "table": "rate_limit_logs",
-     "op": "delete"
     }
    ],
    "table_cols": {
     "blocked_ips": [
      "id"
-    ],
-    "rate_limit_logs": [
-     "created_at"
     ]
    },
    "rule_comments": [
@@ -272807,9 +272798,9 @@
   },
   "src/hooks/__tests__/useBulkActions.test.ts": {
    "path": "src/hooks/__tests__/useBulkActions.test.ts",
-   "lines": 334,
+   "lines": 322,
    "is_test": true,
-   "doc": "Testes — useBulkActions Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e as ações default (delete / mark-done) com mock de supabase.",
+   "doc": "Testes — useBulkActions Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e as ações default (sem delete / mark-done) com mock de supabase.",
    "tests": [
     "useBulkActions",
     "toggle adiciona e remove id da seleção",
@@ -272818,9 +272809,9 @@
     "execute chama handler com os itens selecionados, limpa seleção, toast e onSuccess",
     "execute sem seleção não chama handler",
     "execute propaga erro para onError e toast destructive",
-    "ação default em conta a pagar arquiva (soft delete) em vez de apagar",
+    "acao default em conta a pagar arquiva (soft delete) em vez de apagar (FIN-16)",
     "ação default em %s também arquiva em vez de apagar",
-    "ação default em cadastro auxiliar (centros_custo) continua apagando de fato",
+    "em tabela fora da lista de negocio nao oferece exclusao em massa (FIN-16)",
     "ação default mark-done chama update({status:pago}).in(id, ids)",
     "mark-done em %s grava o vocabulário da própria tabela",
     "sem tableName, defaultActions fica vazio",
@@ -293304,7 +293295,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 424,
+   "lines": 395,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -293312,10 +293303,6 @@
     {
      "table": "query_telemetry",
      "op": "select"
-    },
-    {
-     "table": "query_telemetry",
-     "op": "delete"
     }
    ],
    "table_cols": {
@@ -293325,11 +293312,9 @@
    },
    "errors": [
     "Erro ao gerar PDF",
-    "Erro ao limpar dados antigos",
     "Nenhum dado para exportar"
    ],
    "temporal": [
-    "const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
     "return { from: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), to };",
     "return { from: new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString(), to };",
     "return { from: new Date(now.getTime() - 60 * 60 * 1000).toISOString(), to };",
@@ -324044,10 +324029,24 @@
   }
  },
  "git": {
-  "sha": "0aa35b539a303533e2469a0e54491fbb1b93aebc",
+  "sha": "f29e9e4d31537165a492a526554a287ce4198c9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f29e9e4",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)",
+    "files": [
+     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
+     "src/components/security/RateLimitDashboard.tsx",
+     "src/hooks/__tests__/useBulkActions.test.ts",
+     "src/hooks/useBulkActions.ts",
+     "src/hooks/useRateLimitLogs.ts",
+     "src/pages/AdminTelemetria.tsx"
+    ]
+   },
    {
     "sha": "0aa35b5",
     "date": "2026-12-21",
@@ -324391,35 +324390,20 @@
      "src/hooks/useScoringClientes.ts",
      "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql"
     ]
-   },
-   {
-    "sha": "8a94d28",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral (#1163)",
-    "files": [
-     "docs/receitafederal/PLANO_MELHORIAS_100_ETAPAS_CADASTRO_FISCAL.md",
-     "src/components/clientes/ClienteFormFields.tsx",
-     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-     "src/components/shared/BotaoBuscarCnpj.tsx",
-     "src/components/shared/SituacaoCadastralBadge.tsx",
-     "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
-     "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
-     "src/components/shared/situacao-cadastral.utils.ts",
-     "src/hooks/useCnpjaLookup.ts",
-     "src/lib/cadastro/__tests__/mapear-cnpj-cadastro.test.ts",
-     "src/lib/cadastro/__tests__/preencher-campos.test.ts",
-     "src/lib/cadastro/mapear-cnpj-cadastro.ts",
-     "src/lib/cadastro/preencher-campos.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/cnpja-lookup/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
     3
+   ],
+   [
+    "src/hooks/__tests__/useBulkActions.test.ts",
+    2
+   ],
+   [
+    "src/hooks/useBulkActions.ts",
+    2
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -324432,6 +324416,22 @@
    [
     "src/hooks/useConciliacaoTributaria.ts",
     2
+   ],
+   [
+    "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
+    1
+   ],
+   [
+    "src/components/security/RateLimitDashboard.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRateLimitLogs.ts",
+    1
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    1
    ],
    [
     "scripts/integrity/baseline/expected-crons.json",
@@ -324471,30 +324471,6 @@
    ],
    [
     "src/components/contas-pagar/ContasPagarTableRow.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContasPagarTableRow.types.ts",
-    1
-   ],
-   [
-    "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    1
-   ],
-   [
-    "src/hooks/useContasPagarLogic.ts",
-    1
-   ],
-   [
-    "src/pages/ContasPagar.tsx",
-    1
-   ],
-   [
-    "src/pages/ContasPagar/components/List.test.tsx",
-    1
-   ],
-   [
-    "src/pages/ContasPagar/components/List.tsx",
     1
    ]
   ]

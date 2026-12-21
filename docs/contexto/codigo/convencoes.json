@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)",
    "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)",
    "feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)",
    "feat: ação \"Pagar via PIX\" em Contas a Pagar (RB-228 parte 1) (#1256)",
-   "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)",
-   "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)"
+   "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

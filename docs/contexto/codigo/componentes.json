@@ -11267,7 +11267,7 @@
     "RateLimitDashboard"
    ],
    "export_default": null,
-   "linhas": 363,
+   "linhas": 347,
    "dominio": "components/security",
    "hooks_locais": [
     "useIpMaskPreference",
@@ -12893,7 +12893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 615,
+   "usado_por": 614,
    "orfao": false
   },
   {
@@ -14623,7 +14623,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 423,
+   "linhas": 394,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"

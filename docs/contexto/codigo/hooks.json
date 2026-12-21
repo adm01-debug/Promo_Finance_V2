@@ -2687,7 +2687,7 @@
    "hooks_exportados": [
     "useBulkActions"
    ],
-   "linhas": 381,
+   "linhas": 389,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -6991,7 +6991,7 @@
    "hooks_exportados": [
     "useRateLimitLogs"
    ],
-   "linhas": 205,
+   "linhas": 185,
    "dominio": "hooks",
    "tabelas": [
     "blocked_ips",

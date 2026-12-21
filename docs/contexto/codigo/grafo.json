@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2412,
- "arestas": 10585,
+ "arestas": 10584,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 617
+   "importado_por": 616
   },
   {
    "arquivo": "src/components/ui/card.tsx",

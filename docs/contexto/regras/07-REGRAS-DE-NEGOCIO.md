@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0aa35b539a` · branch `main` · 2026-12-21 19:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f29e9e4d31` · branch `main` · 2026-12-21 21:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5517,7 +5517,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `descricao: `Data próxima ao vencimento (${Math.floor(Math.abs(transacao.data.getTime() - lancamento.dataVencimento.getTime()) / (1000 * 60 * 60 * 24))} dias)`,` | `src/lib/transaction-matcher/matcher.ts` |
 | `const diffDias = diffMs / (1000 * 60 * 60 * 24);` | `src/lib/transaction-matcher/similarity.ts` |
 | `const MS_POR_DIA = 24 * 60 * 60 * 1000;` | `src/lib/tributario/catalogos/classificacao-offline.ts` |
-| `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `return { from: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetria.tsx` |
 | `return { from: new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetria.tsx` |
 | `return { from: new Date(now.getTime() - 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetria.tsx` |
@@ -5661,7 +5660,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +8 linhas — lista completa em `context.json` | |
+| `from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +7 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6125,7 +6125,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1022 linhas — lista completa em `context.json` | |
+| … +1020 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7059,6 +7059,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | VAL-GAP-04: proxy não lança em 400/422 (negócio ASAAS) — sem esta | `src/hooks/useBoletos.ts` |
 | validação o boleto nasceria sem vínculo ASAAS silenciosamente. | `src/hooks/useBoletos.ts` |
 | * Tabelas de negócio: apagar de vez significa reescrever o histórico de | `src/hooks/useBulkActions.ts` |
+| passar `tableName` para ligar apagamento em lote de dado de negocio. | `src/hooks/useBulkActions.ts` |
+| nao pode apagar em massa (FIN-16): fica sem acao destrutiva, mas mantem | `src/hooks/useBulkActions.ts` |
+| FIN-16: so tabela de negocio chega aqui, e apenas arquivando. | `src/hooks/useBulkActions.ts` |
+| para apagar dado de negocio sem volta. | `src/hooks/useBulkActions.ts` |
 | * @default false — deve ser true apenas com resposta SEFAZ homologada real */ | `src/hooks/useCancelamentoNFe.ts` |
 | Leitura vazia significa "nao consegui carregar" e nao pode apagar um | `src/hooks/useCatalogoCclasstrib.ts` |
 | catalogo ou da norma). Quando o vencimento chega com a aba aberta, a consulta | `src/hooks/useCatalogoCclasstrib.ts` |
@@ -7133,8 +7137,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
 | Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
-| * Limite padrão de conexões simultâneas contra o backend. */ | `src/hooks/useLancamentosContabeis.ts` |
-| `limiter.limit()` deles executam simultaneamente. Cada lançamento | `src/hooks/useLancamentosContabeis.ts` |
-| - limit 1, mais recente | `src/hooks/useLastSsoProfileSync.ts` |
-| * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
-| … +861 linhas — lista completa em `context.json` | |
+| … +865 linhas — lista completa em `context.json` | |

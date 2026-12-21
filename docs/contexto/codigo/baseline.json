@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0aa35b539a303533e2469a0e54491fbb1b93aebc",
+  "commit": "f29e9e4d31537165a492a526554a287ce4198c9b",
   "branch": "main",
-  "data_commit": "2026-12-21T15:20:25-03:00",
+  "data_commit": "2026-12-21T17:01:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f29e9e4",
+    "data": "2026-12-21",
+    "assunto": "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)"
+   },
    {
     "sha": "0aa35b5",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "a15bcb1",
     "data": "2026-12-16",
     "assunto": "fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)"
-   },
-   {
-    "sha": "7ca650a",
-    "data": "2026-12-16",
-    "assunto": "fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)"
    }
   ],
-  "arquivos_mudados_7d": 246,
+  "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 160
+    "mudancas": 161
    },
    {
     "pasta": "src/pages/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5249,
   "arquivos_codigo": 3404,
-  "linhas_codigo": 583092,
+  "linhas_codigo": 583025,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1282,
-   "linhas": 208974
+   "linhas": 208960
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 480,
-   "linhas": 69006
+   "linhas": 68982
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 326,
-   "linhas": 54077
+   "linhas": 54048
   },
   "src/routes": {
    "arquivos": 19,
