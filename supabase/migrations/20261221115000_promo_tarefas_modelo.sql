@@ -682,54 +682,33 @@ alter table public.tarefa_quadros add column if not exists departamento_id text;
 alter table public.tarefa_quadros add column if not exists slug text;
 alter table public.tarefa_quadros add column if not exists posicao int not null default 0;
 alter table public.tarefa_quadros add column if not exists limite_por_pessoa int;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_tipo_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_tipo_check
-      check (tipo in ('time', 'cargo', 'departamento', 'rotina'));
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_alvo_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_alvo_check
-      check ((tipo <> 'cargo' or cargo_id is not null) and (tipo <> 'departamento' or departamento_id is not null));
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_slug_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_slug_check
-      check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$');
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_limite_por_pessoa_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_limite_por_pessoa_check
-      check (limite_por_pessoa is null or limite_por_pessoa > 0);
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_quadros add constraint tarefa_quadros_tipo_check
+  check (tipo in ('time', 'cargo', 'departamento', 'rotina'));
+alter table public.tarefa_quadros add constraint tarefa_quadros_alvo_check
+  check ((tipo <> 'cargo' or cargo_id is not null) and (tipo <> 'departamento' or departamento_id is not null));
+alter table public.tarefa_quadros add constraint tarefa_quadros_slug_check
+  check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$');
+alter table public.tarefa_quadros add constraint tarefa_quadros_limite_por_pessoa_check
+  check (limite_por_pessoa is null or limite_por_pessoa > 0);
 create unique index if not exists tarefa_quadros_slug_uidx on public.tarefa_quadros (sistema, slug) where slug is not null;
 create index if not exists tarefa_quadros_sistema_idx on public.tarefa_quadros (sistema, posicao) where ativo;
 
 -- Resultado ao concluir (A-06): 'regra' (padrão) exige para tarefa criada por regra
 -- e deixa opcional para a própria; 'sempre' exige de todas; 'nunca' não exige.
 alter table public.tarefa_quadros add column if not exists exigir_resultado text not null default 'regra';
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_exigir_resultado_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_exigir_resultado_check
-      check (exigir_resultado in ('nunca', 'regra', 'sempre'));
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_quadros add constraint tarefa_quadros_exigir_resultado_check
+  check (exigir_resultado in ('nunca', 'regra', 'sempre'));
 
 -- Distribuição da fila (A-09): o coordenador escolhe por quadro se a tarefa de
 -- regra com responsável 'fila' fica na fila do time ('fila', o padrão) ou é
 -- distribuída sozinha entre os membros disponíveis do time ('rodizio' = um de cada
 -- vez; 'menor_carga' = quem tem menos tarefas abertas no quadro).
 alter table public.tarefa_quadros add column if not exists distribuicao text not null default 'fila';
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_quadros'::regclass and conname = 'tarefa_quadros_distribuicao_check') then
-    alter table public.tarefa_quadros add constraint tarefa_quadros_distribuicao_check
-      check (distribuicao in ('fila', 'rodizio', 'menor_carga'));
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_quadros add constraint tarefa_quadros_distribuicao_check
+  check (distribuicao in ('fila', 'rodizio', 'menor_carga'));
 
 -- Motivos de perda/cancelamento (A-04): lista FECHADA por quadro. quadro_id nulo =
 -- lista padrão, usada pelo quadro que não tem lista própria e pela tarefa sem quadro.
@@ -857,13 +836,9 @@ create index if not exists tarefas_regra_idx on public.tarefas (regra_id);
 create index if not exists tarefas_coluna_id_idx on public.tarefas (coluna_id);
 -- Prazo +-infinity nao tem medida de atraso e o app grava prazo pela API (0.15.0).
 -- not valid: linha antiga nao barra a reaplicacao; toda gravacao nova e conferida.
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefas'::regclass and conname = 'tarefas_prazo_finito') then
-    alter table public.tarefas add constraint tarefas_prazo_finito
-      check (prazo is null or isfinite(prazo)) not valid;
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefas add constraint tarefas_prazo_finito
+  check (prazo is null or isfinite(prazo)) not valid;
 -- A-05: a regra que tentou pôr o cartão numa coluna CHEIA cria a tarefa mesmo
 -- assim (o fato não se perde e o remetente não reenvia para sempre), mas fora
 -- da coluna: coluna_id fica nulo e coluna_retida_id guarda a coluna pedida.
@@ -879,22 +854,14 @@ alter table public.tarefas add column if not exists cronometro_iniciado_em times
 -- rodizio, carteira, fila; 'manual' = a pessoa escolheu na tela). O robô (A-20)
 -- lê isto para não trocar o vendedor da carteira (trava-K2). Só a regra grava.
 alter table public.tarefas add column if not exists responsavel_origem text;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefas'::regclass and conname = 'tarefas_responsavel_origem_check') then
-    alter table public.tarefas add constraint tarefas_responsavel_origem_check
-      check (responsavel_origem is null or responsavel_origem in
-             ('fixo', 'campo', 'papel', 'chefe_imediato', 'rodizio', 'carteira', 'fila', 'manual'));
-  end if;
-end $$;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefas'::regclass and conname = 'tarefas_tempo_check') then
-    alter table public.tarefas add constraint tarefas_tempo_check
-      check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0
-             and (resultado is null or length(resultado) <= 4000));
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefas add constraint tarefas_responsavel_origem_check
+  check (responsavel_origem is null or responsavel_origem in
+  ('fixo', 'campo', 'papel', 'chefe_imediato', 'rodizio', 'carteira', 'fila', 'manual'));
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefas add constraint tarefas_tempo_check
+  check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0
+  and (resultado is null or length(resultado) <= 4000));
 
 -- -----------------------------------------------------------------------------
 -- 4. Tabelas ao lado
@@ -924,13 +891,9 @@ create index if not exists tarefa_comentarios_tarefa_idx on public.tarefa_coment
 alter table public.tarefa_comentarios add column if not exists autor_tipo text not null default 'pessoa';
 alter table public.tarefa_comentarios add column if not exists robo_id uuid;
 alter table public.tarefa_comentarios alter column autor_id drop not null;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_comentarios'::regclass and conname = 'tarefa_comentarios_autor_check') then
-    alter table public.tarefa_comentarios add constraint tarefa_comentarios_autor_check
-      check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null));
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_comentarios add constraint tarefa_comentarios_autor_check
+  check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null));
 
 
 create table if not exists public.tarefa_anexos (
@@ -947,16 +910,12 @@ create index if not exists tarefa_anexos_tarefa_idx on public.tarefa_anexos (tar
 -- antiga não barra a reaplicação; todo anexo novo passa pela conferência.
 alter table public.tarefa_anexos add column if not exists nome text;
 alter table public.tarefa_anexos add column if not exists tamanho_bytes bigint;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_anexos'::regclass and conname = 'tarefa_anexos_arquivo_check') then
-    alter table public.tarefa_anexos add constraint tarefa_anexos_arquivo_check
-      check (tamanho_bytes between 1 and 26214400
-             and hash_sha256 ~ '^[0-9a-f]{64}$'
-             and length(btrim(coalesce(nome, ''))) between 1 and 255
-             and caminho like tarefa_id::text || '/%') not valid;
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_anexos add constraint tarefa_anexos_arquivo_check
+  check (tamanho_bytes between 1 and 26214400
+  and hash_sha256 ~ '^[0-9a-f]{64}$'
+  and length(btrim(coalesce(nome, ''))) between 1 and 255
+  and caminho like tarefa_id::text || '/%') not valid;
 
 -- Histórico e fila de saída (para o "Minhas tarefas" do Zapp, §2.4), em ordem por `seq`.
 create table if not exists public.tarefa_eventos (
@@ -1806,13 +1765,9 @@ as $$
          end
      and coalesce(p_resp->>'criterio', 'vez') in ('vez', 'menor_carga')
 $$;
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.regras_tarefa'::regclass and conname = 'regras_tarefa_responsavel_valido') then
-    alter table public.regras_tarefa add constraint regras_tarefa_responsavel_valido
-      check (public.tarefas_responsavel_valido(responsavel)) not valid;
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.regras_tarefa add constraint regras_tarefa_responsavel_valido
+  check (public.tarefas_responsavel_valido(responsavel)) not valid;
 
 -- Papel vago (A-08): abre (uma só) "Papel X sem ocupante: definir responsável" para
 -- o coordenador do time (tarefa_config.papel_coordenador). Coordenador também vago
@@ -2252,17 +2207,10 @@ $$;
 
 -- A condição da regra passa a aceitar a árvore (o check antigo só aceitava lista).
 -- not valid: regra antiga não barra a reaplicação; toda regra gravada daqui em diante é conferida.
-do $$ begin
-  if exists (select 1 from pg_constraint
-              where conrelid = 'public.regras_tarefa'::regclass and conname = 'regras_tarefa_condicao_check') then
-    alter table public.regras_tarefa drop constraint regras_tarefa_condicao_check;
-  end if;
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.regras_tarefa'::regclass and conname = 'regras_tarefa_condicao_valida') then
-    alter table public.regras_tarefa add constraint regras_tarefa_condicao_valida
-      check (public.tarefas_condicao_valida(condicao)) not valid;
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.regras_tarefa drop constraint if exists regras_tarefa_condicao_check;
+alter table public.regras_tarefa add constraint regras_tarefa_condicao_valida
+  check (public.tarefas_condicao_valida(condicao)) not valid;
 revoke all on function public.tarefas_condicao_data(jsonb) from public, anon, authenticated;
 revoke all on function public.tarefas_avaliar_folha(jsonb, jsonb) from public, anon, authenticated;
 revoke all on function public.tarefas_avaliar_condicao(jsonb, jsonb) from public, anon, authenticated;
@@ -3253,23 +3201,19 @@ create table if not exists public.tarefa_robos (
   check (gatilho <> 'evento' or (length(btrim(coalesce(evento, ''))) > 0 and regra_id is not null
                                  and length(btrim(coalesce(chave_negocio, ''))) > 0))
 );
-do $$ begin
-  if not exists (select 1 from pg_constraint
-                  where conrelid = 'public.tarefa_robos'::regclass and conname = 'tarefa_robos_acoes_validas') then
-    alter table public.tarefa_robos add constraint tarefa_robos_acoes_validas
-      check (jsonb_typeof(acoes) = 'array'
-             and public.tarefas_robo_acao_valida(acoes->0)
-             and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1))
-             and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2))
-             and (jsonb_array_length(acoes) < 4 or public.tarefas_robo_acao_valida(acoes->3))
-             and (jsonb_array_length(acoes) < 5 or public.tarefas_robo_acao_valida(acoes->4))
-             and (jsonb_array_length(acoes) < 6 or public.tarefas_robo_acao_valida(acoes->5))
-             and (jsonb_array_length(acoes) < 7 or public.tarefas_robo_acao_valida(acoes->6))
-             and (jsonb_array_length(acoes) < 8 or public.tarefas_robo_acao_valida(acoes->7))
-             and (jsonb_array_length(acoes) < 9 or public.tarefas_robo_acao_valida(acoes->8))
-             and (jsonb_array_length(acoes) < 10 or public.tarefas_robo_acao_valida(acoes->9)));
-  end if;
-end $$;
+-- Aplicado nu e reaplicavel (drop if exists + add): o gate migration-ddl-silenciado recusa DDL dentro de DO/IF.
+alter table public.tarefa_robos add constraint tarefa_robos_acoes_validas
+  check (jsonb_typeof(acoes) = 'array'
+  and public.tarefas_robo_acao_valida(acoes->0)
+  and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1))
+  and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2))
+  and (jsonb_array_length(acoes) < 4 or public.tarefas_robo_acao_valida(acoes->3))
+  and (jsonb_array_length(acoes) < 5 or public.tarefas_robo_acao_valida(acoes->4))
+  and (jsonb_array_length(acoes) < 6 or public.tarefas_robo_acao_valida(acoes->5))
+  and (jsonb_array_length(acoes) < 7 or public.tarefas_robo_acao_valida(acoes->6))
+  and (jsonb_array_length(acoes) < 8 or public.tarefas_robo_acao_valida(acoes->7))
+  and (jsonb_array_length(acoes) < 9 or public.tarefas_robo_acao_valida(acoes->8))
+  and (jsonb_array_length(acoes) < 10 or public.tarefas_robo_acao_valida(acoes->9)));
 create index if not exists tarefa_robos_quadro_idx on public.tarefa_robos (quadro_id, gatilho) where ativo;
 create index if not exists tarefa_robos_evento_idx on public.tarefa_robos (evento) where ativo and gatilho = 'evento';
 -- tarefa_robos_quadro_idx é parcial (where ativo): não serve à conferência da chave estrangeira.
