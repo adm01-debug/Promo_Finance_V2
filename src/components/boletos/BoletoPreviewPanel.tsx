@@ -8,7 +8,6 @@ import {
   Check,
   History,
   Clock,
-  Share2,
   RefreshCw,
   Barcode,
   TrendingUp,
@@ -47,8 +46,6 @@ interface Boleto {
   status: string;
   asaas_id?: string | null;
   external_provider?: string | null;
-  bitrix_id?: string | null;
-  bitrix_status?: string | null;
   eventos_pagamento?: EventoPagamento[] | null;
   rastreio_status?: Array<{ status: string; data: string; detalhe: string }>;
 }
@@ -273,13 +270,6 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           >
             <Barcode className="h-3 w-3" />
             ASAAS: {boleto.asaas_id}
-          </Badge>
-        )}
-
-        {boleto.bitrix_id && (
-          <Badge variant="secondary" className="gap-1 flex items-center px-3">
-            <Share2 className="h-3 w-3" />
-            Bitrix24 (legado): {boleto.bitrix_status || 'Sincronizado'}
           </Badge>
         )}
 
