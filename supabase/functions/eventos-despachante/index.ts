@@ -7,16 +7,12 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
 import { CHAVE_SEGREDO_CRON, resolverSegredoCron } from './segredo-cron.ts';
 
-const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
-  auth: { persistSession: false },
-});
-
 // Só variáveis com o prefixo do kit podem ser lidas como segredo de destino.
 const segredoDe = (nome: string) => (nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined);
 
 // O cron 68 envia `integration_secrets.promo_eventos_cron` — o banco é a fonte
 // que ele já usa; a env, quando setada, tem precedência.
-const lerSegredoDoBanco = async () => {
+const lerSegredoDoBanco = async (supabase: ReturnType<typeof createClient>) => {
   const { data, error } = await supabase
     .from('integration_secrets')
     .select('valor')
@@ -26,8 +22,20 @@ const lerSegredoDoBanco = async () => {
   return data?.[0] ?? null;
 };
 
-Deno.serve(criarHandlerDespachante({
-  segredoCron: await resolverSegredoCron(Deno.env.get('PROMO_EVENTOS_CRON_SECRET'), lerSegredoDoBanco),
-  fila: criarFilaSupabase(supabase),
-  segredoDe,
-}));
+/** Handler exportado para teste (E-160); a rota de verdade é `servir()`. */
+export const createHandler = async (supabase: ReturnType<typeof createClient>) =>
+  criarHandlerDespachante({
+    segredoCron: await resolverSegredoCron(Deno.env.get('PROMO_EVENTOS_CRON_SECRET'), () =>
+      lerSegredoDoBanco(supabase)
+    ),
+    fila: criarFilaSupabase(supabase),
+    segredoDe,
+  });
+
+if (import.meta.main) {
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+    auth: { persistSession: false },
+  });
+
+  Deno.serve(await createHandler(supabase));
+}

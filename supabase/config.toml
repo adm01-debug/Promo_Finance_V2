@@ -360,6 +360,16 @@ verify_jwt = true
 [functions.sync-profile-to-bitrix]
 verify_jwt = true
 
+# verify_jwt=false: chamada maquina-a-maquina do promo-tarefas (RB-024); a guarda
+# e a assinatura HMAC (PROMO_TAREFAS_WEBHOOK_SECRETS), verificada no handler.
+[functions.tarefas-api]
+verify_jwt = false
+
+# verify_jwt=false: recebedor de eventos que abre/conclui tarefas (RB-024);
+# mesma guarda HMAC do tarefas-api.
+[functions.tarefas-inbox]
+verify_jwt = false
+
 [functions.upload-anexo]
 verify_jwt = true
 

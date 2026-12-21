@@ -5,6 +5,13 @@ import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
 import { criarBancoSupabase } from '../_shared/promo-tarefas/bancoSupabase.ts';
 import { criarHandlerApi } from '../_shared/promo-tarefas/api.ts';
 
+/** Handler exportado para teste (E-160); a rota de verdade é `servir()`. */
+export const createHandler = (supabase: ReturnType<typeof createClient>) =>
+  criarHandlerApi({
+    segredos: lerSegredos(Deno.env.get('PROMO_TAREFAS_WEBHOOK_SECRETS')),
+    banco: criarBancoSupabase(supabase),
+  });
+
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
 // nem exigir SUPABASE_URL (EX-03).
 if (import.meta.main) {
@@ -12,8 +19,5 @@ if (import.meta.main) {
     auth: { persistSession: false },
   });
 
-  Deno.serve(criarHandlerApi({
-    segredos: lerSegredos(Deno.env.get('PROMO_TAREFAS_WEBHOOK_SECRETS')),
-    banco: criarBancoSupabase(supabase),
-  }));
+  Deno.serve(createHandler(supabase));
 }
