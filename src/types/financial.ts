@@ -72,7 +72,6 @@ export interface ContaPagar {
   observacoes?: string;
   anexos?: string[];
   recorrente: boolean;
-  bitrixDealId?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -98,7 +97,6 @@ export interface ContaReceber {
   linkBoleto?: string;
   observacoes?: string;
   anexos?: string[];
-  bitrixDealId?: string;
   scoreCliente?: number;
   etapaCobranca?: EtapaReguaCobranca;
   createdAt: Date;
@@ -209,25 +207,6 @@ export interface DistribuicaoCentroCusto {
   valor: number;
   percentual: number;
   orcado: number;
-}
-
-export interface Bitrix24Deal {
-  id: string;
-  title: string;
-  opportunity: number;
-  stageId: string;
-  contactId?: string;
-  companyId?: string;
-  assignedById: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-export interface Bitrix24SyncStatus {
-  ultimaSync: Date;
-  totalSincronizados: number;
-  erros: number;
-  status: 'idle' | 'syncing' | 'error' | 'success';
 }
 
 export interface FiltrosFinanceiros {

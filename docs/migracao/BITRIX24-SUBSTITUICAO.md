@@ -143,17 +143,25 @@ Por que o endpoint **não** foi removido do deploy: o caminho ainda é publicado
 esquecido do lado do Bitrix passaria a receber 404 (o retry do lado deles). Respondendo 200 com o
 registro em `webhooks_log`, o evento fica auditado e o remetente para de insistir.
 
-O que **ainda** fala com o Bitrix e depende das PRs abertas (não pode ser desligado por esta fase):
+Estado em 2026-12-21 (PR #1268): a Fase 4 de código foi executada.
 
-- `bitrix24-sync` (ações `connection_status`, `test_connection`, `sync_deals`, `sync_contacts`,
-  `sync_companies`, `export_payment_status`, `sync_elisao_task`, `sync_boleto`) e seus consumidores
-  `useBoletos`, `useOportunidadesElisao`, `usePdfTributario`, `useSpedContabil`, `useSincronizarAnomaliaBitrix`
-  — trocados nas PRs #1264/#1268/#1260/#1261/#1263/#1265.
-- Telas dormentes: `/bitrix24` (`pages/Bitrix24.tsx`, `useBitrix24`, `components/bitrix/*`),
-  `BitrixConexaoStatus`, `BitrixEstagiosPanel`, `BitrixWebhookPanel`, `SistemaTab`, `regraAlertaModel`,
-  `lib/bitrix/*` — só saem depois que as edges acima apontarem para `registro-operacional` (Fase 4).
-- `_shared/validation.ts` (schemas `Bitrix24Webhook*`/`Bitrix24Sync*`), `_shared/webhook-auth.ts`,
-  `env.manifest.json` (`BITRIX24_*`) — continuam necessários enquanto as duas peças acima existirem.
+- `supabase/functions/bitrix24-sync/` (1164 linhas) e `_shared/bitrix-estagios.ts` foram removidos —
+  nenhum consumidor no front chamava a edge (as 8 ações já tinham equivalente em `registro-operacional`).
+  Saíram também de `supabase/config.toml`, `contracts.registry.ts`, `functions-deploy.yml` e do
+  `create-handler-gate_test.ts`.
+- Telas e utilitários dormentes removidos: `/bitrix24` (`pages/Bitrix24.tsx`, `useBitrix24`,
+  `components/bitrix/*`, `lib/bitrix/*`), `BitrixConexaoStatus`, `BitrixEstagiosPanel`,
+  `BitrixWebhookPanel`, `useBitrixConexao`, chip/card do Bitrix em `Integracoes.tsx` e `SistemaTab`,
+  `bitrix_trigger_stage` e o canal/flag `bitrix24` das regras de alerta.
+- Colunas `bitrix_*` lidas pela UI de boletos deixaram de ser exibidas/gravadas (`BoletoPreviewPanel`,
+  `useBoletos`, tipos de boletos e `financial.ts`), e `Bitrix24Deal`/`Bitrix24SyncStatus` saíram.
+- `_shared/validation.ts`: `Bitrix24SyncSchema` removido (os schemas do webhook ficam, ele segue publicado).
+- `env.manifest.json` e `.env.example`: `BITRIX24_CLIENT_ID`, `BITRIX24_CLIENT_SECRET` e `BITRIX24_DOMAIN`
+  removidas (só a `bitrix24-sync` as consumia). `BITRIX24_WEBHOOK_SECRET` fica, pelo webhook aposentado.
+- `bitrix24-webhook` continua publicado e dormente de propósito (seção 7 acima).
+
+Fica para a Fase 4 de banco (regra 8 — migration em PR própria, depois do deploy): apagar as colunas
+`bitrix_*` e as tabelas `bitrix%*`.
 
 ## 8. Fase 4 — aposentar (quando e como)
 
