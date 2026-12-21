@@ -14,15 +14,7 @@ import { toast } from 'sonner';
 export type AuditPriority = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
 export type AuditActionLike =
-  | 'INSERT'
-  | 'UPDATE'
-  | 'DELETE'
-  | 'LOGIN'
-  | 'LOGOUT'
-  | 'EXPORT'
-  | 'APPROVE'
-  | 'REJECT'
-  | string;
+  'INSERT' | 'UPDATE' | 'DELETE' | 'LOGIN' | 'LOGOUT' | 'EXPORT' | 'APPROVE' | 'REJECT' | string;
 
 export interface AuditPriorityInput {
   action: AuditActionLike;
