@@ -6,7 +6,6 @@ import { useLogAudit } from './useAuditLog';
 
 export type EventoAnomalia = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
 
-
 interface SyncResponse {
   success?: boolean;
   skipped?: boolean;
@@ -35,9 +34,7 @@ export function useSincronizarAnomaliaBitrix() {
 
       if (result.success && result.taskId) {
         toast.success(
-          result.action === 'created'
-            ? 'Tarefa da revisão criada'
-            : 'Tarefa da revisão atualizada'
+          result.action === 'created' ? 'Tarefa da revisão criada' : 'Tarefa da revisão atualizada'
         );
         audit
           .mutateAsync({
