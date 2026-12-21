@@ -120,6 +120,8 @@ on:
           - sync-catalogo-ncm-nbs
           - sync-fundamentacao-legal
           - sync-profile-to-bitrix
+          - tarefas-api
+          - tarefas-inbox
           - upload-anexo
           - validar-token-contador
           - validate-ip-geo

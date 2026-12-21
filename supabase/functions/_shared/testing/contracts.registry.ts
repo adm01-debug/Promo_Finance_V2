@@ -171,6 +171,8 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
   ['sync-fundamentacao-legal', 'none', 'secret', false],
   ['sync-profile-to-bitrix', 'text', 'jwt', true],
+  ['tarefas-api', 'text', 'hmac', false], // RB-024: leitura/mudança de tarefas por outro sistema (kit promo-tarefas); HMAC sobre x-timestamp + corpo, igual eventos-inbox
+  ['tarefas-inbox', 'text', 'hmac', false], // RB-024: recebedor de eventos da malha que criam/concluem tarefas (kit promo-tarefas); mesma HMAC de tarefas-api
   ['upload-anexo', 'form', 'jwt', true],
   ['validar-token-contador', 'json', 'jwt', false],
   ['validate-ip-geo', 'json', 'public', false],

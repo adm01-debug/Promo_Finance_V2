@@ -468,6 +468,14 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# verify_jwt=false: leitura/mudança de tarefas por outro sistema (kit promo-tarefas, RB-024); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_TAREFAS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
+[functions.tarefas-api]
+verify_jwt = false
+
+# verify_jwt=false: recebedor de eventos da malha que criam/concluem tarefas (kit promo-tarefas, RB-024); mesma autenticação HMAC de tarefas-api (segredo PROMO_TAREFAS_WEBHOOK_SECRETS).
+[functions.tarefas-inbox]
+verify_jwt = false
+
 [functions.webauthn-registro]
 verify_jwt = true
 
