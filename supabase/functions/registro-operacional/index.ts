@@ -18,7 +18,7 @@
 // Ações aceitas em `action` (default `registrar`):
 //   registrar  — cria (ou reaproveita, por chave única) o fato
 //   consultar  — devolve o fato e sua timeline
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -31,7 +31,9 @@ const URL_SB = Deno.env.get('SUPABASE_URL')!;
 const ANON = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
-type Supa = ReturnType<typeof createClient>;
+// Mesmo alias de sync-aliquota-referencia: `ReturnType<typeof createClient>`
+// colapsa o generico e recusa o cliente real do Deno.
+type Supa = SupabaseClient<any, any, any>;
 
 const TIPOS = [
   'tributario.analise',
