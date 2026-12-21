@@ -1,101 +1,126 @@
 // Edge Function: sincronizar-elisao-tarefa
 // RB-023: a tarefa de recuperacao fiscal (oportunidade de elisao) vira Tarefa no
-// modulo de tarefas do proprio sistema. O Bitrix24 nao participa mais deste fluxo.
+// modulo de tarefas do proprio sistema. O Bitrix24 nao participa mais deste fluxo
+// (acao `sync_elisao_task` do `bitrix24-sync` fica legada e sem consumidor).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
-import { createLogger } from '../_shared/observability.ts';
+import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
-import { getRequestId } from '../_shared/correlation.ts';
-import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
+import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 
-interface ReqBody {
-  tarefaId?: string;
-}
+const log = createLogger('sincronizar-elisao-tarefa');
 
 const TIME_ID = 'finance';
 const REF_TIPO = 'elisao_tarefa_acionavel';
+const NAO_ENCONTRADA = 'Tarefa de elisao nao encontrada';
 
-Deno.serve(
-  withEdgeObservability('sincronizar-elisao-tarefa', async (req) => {
+export interface HandlerDeps {
+  verifyJwt: (token: string) => Promise<{ userId: string | null }>;
+  admin: SupabaseLike;
+  agora: () => Date;
+}
+
+/** Superficie do client usada aqui (o fake do harness tambem satisfaz). */
+export interface SupabaseLike {
+  // deno-lint-ignore no-explicit-any
+  from: (tabela: string) => any;
+}
+
+interface LinhaElisao {
+  id: string;
+  titulo: string;
+  descricao: string | null;
+  valor_envolvido: number | null;
+  prazo: string | null;
+  tipo: string | null;
+  tipo_oportunidade: string | null;
+  tarefa_id?: string | null;
+}
+
+const moedaBr = (valor: number) =>
+  valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function montarCamposTarefa(tarefa: LinhaElisao) {
+  const valor = Number(tarefa.valor_envolvido ?? 0);
+  const descricao =
+    `${tarefa.descricao ?? tarefa.titulo}\n\n` +
+    `Valor estimado: R$ ${moedaBr(valor)}\n` +
+    `Prazo: ${tarefa.prazo ?? 'N/D'}\n` +
+    `Tipo: ${tipoOportunidade(tarefa)}`;
+  return {
+    titulo: `[RECUPERACAO FISCAL] ${tarefa.titulo}`,
+    descricao,
+    prioridade: valor >= 50_000 ? 'high' : 'medium',
+    etiquetas: ['elisao', 'recuperacao-fiscal'],
+  };
+}
+
+function tipoOportunidade(tarefa: LinhaElisao): string {
+  return tarefa.tipo_oportunidade ?? tarefa.tipo ?? 'N/D';
+}
+
+export function createHandler(deps: HandlerDeps) {
+  return async (req: Request): Promise<Response> => {
     const corsHeaders = corsHeadersPara(req);
+    const json = (body: unknown, status = 200) =>
+      new Response(JSON.stringify(body), {
+        status,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
 
     if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+    if (req.method !== 'POST') {
+      return problem(req, 'METHOD_NOT_ALLOWED', 'Metodo nao permitido', undefined, undefined, 405);
+    }
 
-    const logger = createLogger('sincronizar-elisao-tarefa', getRequestId(req));
-    logger.info('fn_start');
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return problem(req, 'UNAUTHORIZED', 'Unauthorized');
+    }
+    const { userId } = await deps.verifyJwt(authHeader.replace('Bearer ', ''));
+    if (!userId) return problem(req, 'UNAUTHORIZED', 'Unauthorized');
+
+    let raw: unknown;
+    try {
+      raw = await req.json();
+    } catch {
+      return problem(req, 'INVALID_JSON', 'JSON malformado');
+    }
+    const validacao = await validateContract(RequestSchema, raw, req);
+    if (!validacao.success) return validacao.response;
+    const { tarefaId } = validacao.data;
 
     try {
-      const authHeader = req.headers.get('Authorization');
-      if (!authHeader?.startsWith('Bearer ')) {
-        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
-      }
-
-      const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-      const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-      const supabaseAuth = createClient(supabaseUrl, anonKey, {
-        global: { headers: { Authorization: authHeader } },
-      });
-      const token = authHeader.replace('Bearer ', '');
-      const { data: claimsData, error: claimsErr } = await supabaseAuth.auth.getClaims(token);
-      if (claimsErr || !claimsData?.claims) {
-        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
-      }
-      const atorId = String(claimsData.claims.sub ?? '') || null;
-
-      const __json = await parseJsonBody(req, 'sincronizar-elisao-tarefa');
-      if (!__json.success) return __json.response;
-      const body = __json.data as ReqBody;
-      const __contract = validatePayload(
-        z.object({ tarefaId: z.string().uuid() }).passthrough(),
-        (typeof body === 'object' ? body : {}) as unknown,
-        'sincronizar-elisao-tarefa',
-        req
-      );
-      if (!__contract.success) return __contract.response;
-      const tarefaId = String(body.tarefaId);
-
-      const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-      const supabaseAdmin = createClient(supabaseUrl, serviceKey);
-      const { data: tarefa, error: tarefaErr } = await supabaseAdmin
+      const { data: tarefa, error: erroBusca } = await deps.admin
         .from('elisao_tarefas_acionaveis')
-        .select('*, tarefa_id')
+        .select('*')
         .eq('id', tarefaId)
         .maybeSingle();
-      if (tarefaErr) throw new Error(`elisao_tarefas_acionaveis: ${tarefaErr.message}`);
-      if (!tarefa) return problem(req, 'NOT_FOUND', 'Tarefa de elisao nao encontrada');
+      if (erroBusca) throw new Error(`elisao_tarefas_acionaveis: ${erroBusca.message}`);
+      if (!tarefa) return problem(req, 'NOT_FOUND', NAO_ENCONTRADA);
 
-      const valor = Number((tarefa as { valor_envolvido?: number | null }).valor_envolvido ?? 0);
-      const valorFmt = valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
-      const descricao =
-        `${(tarefa as { descricao?: string | null }).descricao ?? (tarefa as { titulo: string }).titulo}\n\n` +
-        `Valor estimado: R$ ${valorFmt}\n` +
-        `Prazo: ${(tarefa as { prazo?: string | null }).prazo ?? 'N/D'}\n` +
-        `Tipo: ${(tarefa as { tipo_oportunidade?: string | null }).tipo_oportunidade ?? (tarefa as { tipo?: string | null }).tipo ?? 'N/D'}`;
-
-      const campos = {
-        titulo: `[RECUPERACAO FISCAL] ${(tarefa as { titulo: string }).titulo}`,
-        descricao,
-        prioridade: valor >= 50_000 ? 'high' : 'medium',
-        etiquetas: ['elisao', 'recuperacao-fiscal'],
-      };
-
-      let taskId = ((tarefa as { tarefa_id?: string | null }).tarefa_id ?? null) as string | null;
+      const linha = tarefa as LinhaElisao;
+      const campos = montarCamposTarefa(linha);
+      let taskId = linha.tarefa_id ?? null;
       let action: 'created' | 'updated' = 'updated';
 
       if (taskId) {
-        const { error: errUpd } = await supabaseAdmin.from('tarefas').update(campos).eq('id', taskId);
-        if (errUpd) throw new Error(`tarefas(update): ${errUpd.message}`);
+        const { error: erroUpdate } = await deps.admin
+          .from('tarefas')
+          .update(campos)
+          .eq('id', taskId);
+        if (erroUpdate) throw new Error(`tarefas(update): ${erroUpdate.message}`);
       } else {
-        const { data: nova, error: errIns } = await supabaseAdmin
+        const { data: nova, error: erroInsert } = await deps.admin
           .from('tarefas')
           .insert({
             sistema: 'finance',
             tipo: 'recuperacao_fiscal',
             ...campos,
-            criado_por_id: atorId,
+            criado_por_id: userId,
             time_id: TIME_ID,
             status: 'todo',
             origem_evento: 'elisao.tarefa_criada',
@@ -106,26 +131,43 @@ Deno.serve(
           })
           .select('id')
           .single();
-        if (errIns || !nova) throw new Error(`tarefas(insert): ${errIns?.message ?? 'sem id'}`);
+        if (erroInsert || !nova) {
+          throw new Error(`tarefas(insert): ${erroInsert?.message ?? 'sem id'}`);
+        }
         taskId = (nova as { id: string }).id;
-        action = 'created';
 
-        const { error: errVinc } = await supabaseAdmin
+        const { error: erroVinculo } = await deps.admin
           .from('elisao_tarefas_acionaveis')
-          .update({ tarefa_id: taskId, sincronizado_em: new Date().toISOString() })
+          .update({ sincronizado_em: deps.agora().toISOString(), tarefa_id: taskId })
           .eq('id', tarefaId);
-        if (errVinc) throw new Error(`vinculo: ${errVinc.message}`);
+        if (erroVinculo) throw new Error(`vinculo: ${erroVinculo.message}`);
+        action = 'created';
       }
 
-      logger.info('ok', { action, task_id: taskId });
-      return new Response(JSON.stringify({ success: true, taskId, action }), {
-        status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    } catch (err) {
-      logger.error('falha', { error_message: mensagemErro(err) });
-      await segundoPlano(logger.flush());
+      log.info('ok', { context: { action, task_id: taskId } });
+      return json({ success: true, taskId, action, sistema: 'finance' });
+    } catch (erro) {
+      log.error('falha', { error_message: mensagemErro(erro) });
       return problem(req, 'INTERNAL', 'Erro ao registrar a tarefa de elisao');
     }
-  })
-);
+  };
+}
+
+function defaultDeps(): HandlerDeps {
+  const url = Deno.env.get('SUPABASE_URL')!;
+  const anon = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!);
+  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  return {
+    verifyJwt: async (token) => {
+      const { data, error } = await anon.auth.getClaims(token);
+      if (error || !data?.claims?.sub) return { userId: null };
+      return { userId: String(data.claims.sub) };
+    },
+    admin: admin as unknown as SupabaseLike,
+    agora: () => new Date(),
+  };
+}
+
+if (import.meta.main && !Deno.env.get('DENO_TESTING')) {
+  Deno.serve(withEdgeObservability('sincronizar-elisao-tarefa', createHandler(defaultDeps())));
+}
