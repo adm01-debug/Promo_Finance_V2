@@ -4,9 +4,12 @@
 --
 -- Medido em producao (projeto bwwbeyolnnzppeuhgkcd, REST com service_role) em
 -- 2026-12-21, antes desta migration:
---   * 6 tabelas de integracao com 0 linhas: bitrix24_activities,
---     bitrix24_tokens, bitrix_oauth_tokens, bitrix_field_mappings,
---     bitrix_sync_logs, bitrix_webhook_events;
+--   * 6 tabelas de integracao: bitrix24_activities, bitrix24_tokens,
+--     bitrix_oauth_tokens, bitrix_field_mappings, bitrix_sync_logs,
+--     bitrix_webhook_events — todas com 0 linhas em producao. Unica excecao:
+--     bitrix_field_mappings nasce no replay com o seed de 13 linhas da migration
+--     20251214201733; so apaga se TODAS forem exatamente essas 13 (conferido
+--     linha a linha contra o seed, qualquer diferenca aborta);
 --   * bitrix24_stage_mappings NAO e apagada: desde 20261214100600 ela guarda o
 --     status interno do titulo (status_interno <-> lalamove_status) e tem
 --     gatilho proprio (fn_bitrix_stage_mappings_sync_status);
@@ -72,12 +75,13 @@ BEGIN
          AND table_name = alvo.tabela
          AND column_name = alvo.coluna
     );
-    EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS NOT NULL', alvo.tabela, alvo.coluna)
-      INTO n;
     -- boolean com DEFAULT false carrega valor em toda linha; o que nao pode
     -- existir e configuracao que ainda aponte o aviso para o Bitrix24.
     IF alvo.coluna = 'notify_bitrix24_task' THEN
       EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS TRUE', alvo.tabela, alvo.coluna)
+        INTO n;
+    ELSE
+      EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS NOT NULL', alvo.tabela, alvo.coluna)
         INTO n;
     END IF;
     IF n > 0 THEN
@@ -94,6 +98,7 @@ DO $$
 DECLARE
   alvo text;
   n bigint;
+  n_seed bigint;
 BEGIN
   FOREACH alvo IN ARRAY ARRAY[
     'bitrix24_activities',
@@ -106,7 +111,40 @@ BEGIN
   LOOP
     CONTINUE WHEN to_regclass(format('public.%I', alvo)) IS NULL;
     EXECUTE format('SELECT count(*) FROM public.%I', alvo) INTO n;
-    IF n > 0 THEN
+    -- Unica excecao: bitrix_field_mappings nasce no replay com as 13 linhas do
+    -- seed da migration 20251214201733 (mapeamento de campos do CRM legado).
+    -- Em producao a tabela mediu 0 linhas. Se TODAS as linhas forem exatamente
+    -- esse seed, elas somem junto com a tabela; qualquer linha diferente aborta.
+    IF alvo = 'bitrix_field_mappings' AND n > 0 THEN
+      IF n = 13 THEN
+        SELECT count(*) INTO n_seed FROM (
+          SELECT entidade::text, campo_bitrix::text, campo_sistema::text, ativo, obrigatorio
+            FROM public.bitrix_field_mappings
+          EXCEPT
+          SELECT * FROM (VALUES
+            ('deal', 'ID', 'bitrix_deal_id', true, true),
+            ('deal', 'TITLE', 'descricao', true, true),
+            ('deal', 'OPPORTUNITY', 'valor', true, true),
+            ('deal', 'CLOSEDATE', 'data_vencimento', true, false),
+            ('deal', 'COMPANY_ID', 'cliente_id', true, false),
+            ('contact', 'ID', 'bitrix_id', true, true),
+            ('contact', 'NAME', 'razao_social', true, true),
+            ('contact', 'EMAIL', 'email', true, false),
+            ('contact', 'PHONE', 'telefone', true, false),
+            ('company', 'ID', 'bitrix_id', true, true),
+            ('company', 'TITLE', 'razao_social', true, true),
+            ('company', 'EMAIL', 'email', true, false),
+            ('company', 'PHONE', 'telefone', true, false)
+          ) AS seed(entidade, campo_bitrix, campo_sistema, ativo, obrigatorio)
+        ) AS fora_do_seed;
+      ELSE
+        n_seed := 1;
+      END IF;
+      IF n_seed > 0 THEN
+        RAISE EXCEPTION 'bitrix24 fase 4: bitrix_field_mappings tem % linha(s) alem do seed de 20251214201733; nao apagar sem backfill', n;
+      END IF;
+      DELETE FROM public.bitrix_field_mappings;
+    ELSIF n > 0 THEN
       RAISE EXCEPTION 'bitrix24 fase 4: tabela % tem % linha(s); nao apagar sem backfill', alvo, n;
     END IF;
     EXECUTE format('DROP TABLE IF EXISTS public.%I CASCADE', alvo);
