@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f29e9e4d31537165a492a526554a287ce4198c9b",
+  "commit": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
   "branch": "main",
-  "data_commit": "2026-12-21T17:01:32-03:00",
+  "data_commit": "2026-12-21T18:00:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "be90455",
+    "data": "2026-12-21",
+    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)"
+   },
    {
     "sha": "f29e9e4",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "8ee4676",
     "data": "2026-12-16",
     "assunto": "fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)"
-   },
-   {
-    "sha": "a15bcb1",
-    "data": "2026-12-16",
-    "assunto": "fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)"
    }
   ],
-  "arquivos_mudados_7d": 249,
+  "arquivos_mudados_7d": 251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 15
+    "mudancas": 23
    },
    {
     "arquivo": "env.manifest.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 14
    },
    {

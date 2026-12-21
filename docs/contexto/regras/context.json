@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f29e9e4d31537165a492a526554a287ce4198c9b",
+  "sha": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-21 21:10 UTC",
+  "generated_at": "2026-12-21 22:24 UTC",
   "files_total": 5283,
   "code_files": 4757,
   "code_lines": 680268
@@ -324029,10 +324029,20 @@
   }
  },
  "git": {
-  "sha": "f29e9e4d31537165a492a526554a287ce4198c9b",
+  "sha": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "be90455",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "f29e9e4",
     "date": "2026-12-21",
@@ -324375,35 +324385,12 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "993233a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(dados): acao em massa arquiva historico financeiro em vez de apagar (#1185)",
-    "files": [
-     "src/hooks/__tests__/useBulkActions.test.ts",
-     "src/hooks/financial/useClientesFornecedores.ts",
-     "src/hooks/useBoletos.ts",
-     "src/hooks/useBulkActions.ts",
-     "src/hooks/useNotasFiscaisLocais.ts",
-     "src/hooks/useScoringClientes.ts",
-     "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
     3
-   ],
-   [
-    "src/hooks/__tests__/useBulkActions.test.ts",
-    2
-   ],
-   [
-    "src/hooks/useBulkActions.ts",
-    2
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -324418,11 +324405,27 @@
     2
    ],
    [
+    "graphify-out/GRAPH_REPORT.md",
+    1
+   ],
+   [
+    "graphify-out/manifest.json",
+    1
+   ],
+   [
     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
     1
    ],
    [
     "src/components/security/RateLimitDashboard.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useBulkActions.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useBulkActions.ts",
     1
    ],
    [
@@ -324463,14 +324466,6 @@
    ],
    [
     "src/routes/adminPages.ts",
-    1
-   ],
-   [
-    "src/routes/adminRoutes.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContasPagarTableRow.tsx",
     1
    ]
   ]
