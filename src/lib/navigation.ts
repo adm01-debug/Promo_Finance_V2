@@ -216,7 +216,6 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/seguranca': { label: 'Segurança', parent: '/configuracoes', requiredRoles: ['admin'] },
   '/demonstrativos': { label: 'Demonstrativos' },
   '/contabilidade': { label: 'Contabilidade & SPED', requiredRoles: ['admin', 'financeiro'] },
-  '/bitrix24': { label: 'Bitrix24', parent: '/integracoes' },
   '/asaas': {
     label: 'Asaas Pagamentos',
     parent: '/integracoes',
