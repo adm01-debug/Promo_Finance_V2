@@ -73,7 +73,6 @@ Deno.serve(
           { name: 'Pedido Alterado', type: 'pedido.alterado' },
           { name: 'Estoque Alterado', type: 'estoque.alterado' },
         ],
-
       };
 
       const fuzzingScenarios = [
