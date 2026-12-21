@@ -62,10 +62,11 @@ verify_jwt = false
 verify_jwt = false
 
 # verify_jwt=false: chamado pelo job de CI - guard authorizeSharedSecret compara x-ci-gate-secret com CI_GATE_LOG_SECRET (comparacao em tempo constante)
-[functions.sincronizar-elisao-tarefa]
+[functions.ci-security-gate-log]
 verify_jwt = false
 
-[functions.ci-security-gate-log]
+# verify_jwt=false: app autenticado - guard verifyJwt exige Authorization Bearer valido com userId antes de acionar a tarefa de elisao
+[functions.sincronizar-elisao-tarefa]
 verify_jwt = false
 
 # verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser e exige que userId/e-mail do corpo coincidam com o token
