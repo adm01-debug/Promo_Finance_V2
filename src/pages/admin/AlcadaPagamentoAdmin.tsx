@@ -113,8 +113,8 @@ export default function AlcadaPagamentoAdmin() {
                     ) : ativos.length === 0 ? (
                       <TableRow>
                         <TableCell colSpan={3} className="text-center py-12 text-foreground/20">
-                          Nenhum papel de alçada atribuído. Sem isso, nenhum pagamento a
-                          fornecedor pode ser aprovado.
+                          Nenhum papel de alçada atribuído. Sem isso, nenhum pagamento a fornecedor
+                          pode ser aprovado.
                         </TableCell>
                       </TableRow>
                     ) : (
