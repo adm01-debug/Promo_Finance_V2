@@ -135,7 +135,11 @@ Deno.test({
         })
       );
       assertEquals(response.status, 200);
-      assertEquals(await response.json(), { success: true });
+      const corpo = await response.json();
+      // Aposentado: registra em webhooks_log, não processa e avisa o remetente.
+      assertEquals(corpo.success, true);
+      assertEquals(corpo.aposentado, true);
+      assertEquals(corpo.duplicated, false);
       assertEquals(claims.length, 1);
       assertEquals(claims[0].p_source, 'bitrix24');
       assertEquals(claims[0].p_external_id, 'ONCRMDEALADD:1764500000');
