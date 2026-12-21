@@ -22,6 +22,7 @@ import {
   ScoringClientesPage,
   AnaliseCreditoPage,
   Compras,
+  RegistroOperacional,
 } from './financeiroPages';
 
 export function financeiroRoutes() {
@@ -72,6 +73,14 @@ export function financeiroRoutes() {
         element={
           <ProtectedRoute>
             <Boletos />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/registro-operacional"
+        element={
+          <ProtectedRoute>
+            <RegistroOperacional />
           </ProtectedRoute>
         }
       />

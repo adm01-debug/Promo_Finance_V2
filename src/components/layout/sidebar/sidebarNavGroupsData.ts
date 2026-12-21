@@ -138,6 +138,7 @@ export const navGroups: NavGroup[] = [
       { icon: Tag, href: '/categorias' },
       { icon: Scale, href: '/orcamento-evento', highlight: true },
       { icon: FileText, href: '/boletos', highlight: true },
+      { icon: ClipboardCheck, href: '/registro-operacional', highlight: true },
     ],
   },
   {
@@ -167,6 +168,11 @@ export const navGroups: NavGroup[] = [
       {
         icon: Settings2,
         href: '/admin/campos-customizados',
+        highlight: true,
+      },
+      {
+        icon: ShieldCheck,
+        href: '/admin/alcada-pagamento',
         highlight: true,
       },
       { icon: Code2, href: '/tributario/arquitetura' },

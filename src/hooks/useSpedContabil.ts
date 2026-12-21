@@ -111,6 +111,18 @@ export function useSpedEcfValidacao() {
   });
 }
 
+/** Status do histórico SPED -> status do fato no Registro Operacional. */
+const STATUS_REGISTRO: Record<'gerado' | 'bloqueado' | 'transmitido', 'aberto' | 'em_andamento' | 'concluido'> =
+  {
+    bloqueado: 'aberto',
+    gerado: 'em_andamento',
+    transmitido: 'concluido',
+  };
+
+/**
+ * Registra a geração/transmissão do SPED no Registro Operacional nativo
+ * (substitui o antigo log no Bitrix24). Um fato por arquivo: reenvio atualiza.
+ */
 async function postBitrixLog(payload: {
   empresaId: string;
   tipo: 'ECD' | 'ECF';
@@ -131,11 +143,24 @@ async function postBitrixLog(payload: {
       .eq('id', payload.empresaId)
       .maybeSingle();
     if (erroEmp) throw erroEmp;
-    await supabase.functions.invoke('log-sped-bitrix24', {
+    const empresaNome = emp?.razao_social ?? '—';
+    await supabase.functions.invoke('registro-operacional', {
       body: {
-        ...payload,
-        empresaNome: emp?.razao_social ?? '—',
-        cnpj: emp?.cnpj ?? '—',
+        tipo: 'sped.gerado',
+        empresaId: payload.empresaId,
+        titulo: `SPED ${payload.tipo} ${payload.anoCalendario} — ${empresaNome}`,
+        resumo: `Status: ${payload.status} · Erros: ${payload.totalErros} · Avisos: ${payload.totalAvisos}`,
+        status: STATUS_REGISTRO[payload.status],
+        prioridade: payload.status === 'bloqueado' ? 'alta' : 'media',
+        origemTabela: 'sped_contabil_arquivos',
+        origemId: payload.arquivoId ?? null,
+        // Um fato por tipo+ano: bloqueado -> gerado -> transmitido atualizam o mesmo registro.
+        chaveUnica: `sped:${payload.tipo}:${payload.anoCalendario}`,
+        dados: {
+          ...payload,
+          empresaNome,
+          cnpj: emp?.cnpj ?? '—',
+        },
       },
     });
   } catch {
@@ -163,7 +188,7 @@ export function useGerarSpedContabil() {
       });
       if (error) throw error;
       if (data?.error) {
-        // Geração bloqueada por validações — registra log no Bitrix24 antes de propagar erro
+        // Geração bloqueada por validações — registra o fato no Registro Operacional antes de propagar erro
         const erros: string[] = data?.validacoes?.erros ?? [];
         const avisos: string[] = data?.validacoes?.avisos ?? [];
         void postBitrixLog({
@@ -195,7 +220,7 @@ export function useGerarSpedContabil() {
           `SPED ${vars.tipo} gerado com sucesso (${data.total_lancamentos} lançamentos)`
         );
       }
-      // Log Bitrix24 — geração concluída (mesmo com erros não-bloqueantes registrados pelo backend)
+      // Registro Operacional — geração concluída (mesmo com erros não-bloqueantes)
       void postBitrixLog({
         empresaId: vars.empresaId,
         tipo: vars.tipo,
@@ -256,7 +281,7 @@ export function useRegistrarTransmissaoSped() {
         description: `Nº ${recibo}`,
         duration: 6000,
       });
-      // Log Bitrix24 — transmissão registrada
+      // Registro Operacional — transmissão registrada
       if (arquivo?.empresa_id && arquivo?.ano_calendario) {
         const v = (arquivo.validacoes ?? {}) as { erros?: string[]; avisos?: string[] };
         void postBitrixLog({
