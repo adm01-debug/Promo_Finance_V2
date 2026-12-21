@@ -6,4 +6,3 @@ export const DashboardEmpresa = lazy(() => import('../pages/DashboardEmpresa'));
 export const BI = lazy(() => import('../pages/BI'));
 export const Relatorios = lazy(() => import('../pages/Relatorios'));
 export const Expert = lazy(() => import('../pages/Expert'));
-export const Bitrix24 = lazy(() => import('../pages/Bitrix24'));
