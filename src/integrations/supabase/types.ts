@@ -6583,6 +6583,7 @@ export type Database = {
           cnpj: string | null
           codigo_fpas: string | null
           cor_hex: string | null
+          credito_icms: number | null
           created_at: string
           email: string | null
           endereco: string | null

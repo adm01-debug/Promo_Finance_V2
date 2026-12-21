@@ -141,6 +141,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['observabilidade-banco', 'json', 'jwt', true],
   ['open-finance', 'json', 'jwt', true],
   ['overlay-rejeicoes-auditoria', 'json', 'jwt', true],
+  ['portal-cliente', 'json', 'public', false],
   ['prever-carga-tributaria', 'json', 'jwt', false],
   ['processar-fila-cobrancas', 'none', 'jwt', true],
   ['processar-nf-ocr', 'json', 'jwt', true],
