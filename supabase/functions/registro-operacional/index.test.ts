@@ -81,6 +81,11 @@ function cenario(layout: Layout = {}) {
       return json({ sub: 'usuario-1', aud: 'authenticated', role: 'authenticated' });
     }
 
+    // Porta de mensagens do Zapp Web V2.
+    if (url.hostname === 'zapp.test') {
+      return json({ ok: true, delivered: 1, duplicate: 0 });
+    }
+
     const tabela = url.pathname.replace('/rest/v1/', '');
     const operacao = metodo === 'POST' ? 'insert' : metodo === 'PATCH' ? 'update' : 'select';
     const forcado = layout.erros?.[`${tabela}.${operacao}`];
@@ -129,6 +134,8 @@ function cenario(layout: Layout = {}) {
       chamadas.filter(
         (c) => c.url.pathname === `/rest/v1/rpc/${nome}` && c.metodo === 'POST'
       ),
+    /** Recados enviados ao Zapp (o `fetch` dublado os captura como POST externo). */
+    zapp: () => chamadas.filter((c) => c.url.hostname === 'zapp.test'),
   };
 }
 
@@ -204,7 +211,7 @@ Deno.test('registro-operacional: registrar cria o fato, a timeline e publica no 
     // Contrato antigo preservado: os hooks antigos liam dealId/dealUrl/canal.
     assertEquals(r.corpo.dealId, REGISTRO);
     assertEquals(r.corpo.canal, 'registro_interno');
-    assertStringIncludes(String(r.corpo.dealUrl), `/registro-operacional/${REGISTRO}`);
+    assertStringIncludes(String(r.corpo.dealUrl), `/registro-operacional?registro=${REGISTRO}`);
     assertEquals(r.corpo.criado, true);
     assertEquals(r.corpo.eventoId, 'evento-1');
     assertEquals(r.corpo.registroId, REGISTRO);
@@ -351,5 +358,163 @@ Deno.test('registro-operacional: metodo diferente de POST responde 405', async (
     assertEquals(c.de('registro_operacional').length, 0);
   } finally {
     c.restaurar();
+  }
+});
+
+function comZapp() {
+  Deno.env.set('ZAPP_MENSAGENS_URL', 'https://zapp.test/functions/v1/external-send-message');
+  Deno.env.set('ZAPP_MENSAGENS_SECRET', 'segredo-teste');
+  Deno.env.set('ZAPP_MENSAGENS_TO', '5511999999999');
+}
+
+function semZapp() {
+  Deno.env.delete('ZAPP_MENSAGENS_URL');
+  Deno.env.delete('ZAPP_MENSAGENS_SECRET');
+  Deno.env.delete('ZAPP_MENSAGENS_TO');
+}
+
+Deno.test('registro-operacional: analise tributaria avisa o time pelo Zapp com o texto antigo', async () => {
+  comZapp();
+  const c = cenario();
+  try {
+    const r = await chamar({
+      empresaId: EMPRESA,
+      tipo: 'tributario.analise',
+      titulo: 'Recomendacao Tributaria — Acme — 2026-11',
+      valor: 120000,
+      dados: {
+        periodo: '2026-11',
+        regimeRecomendado: 'Lucro Presumido',
+        empresaNome: 'Acme Ltda',
+        economiaAnual: 120000,
+        signedUrl: 'https://storage.test/pdf.pdf',
+      },
+    });
+    assertEquals(r.status, 200, r.texto);
+    assertEquals(r.corpo.recado, 'enviado');
+
+    const [envio] = c.zapp();
+    assertExists(envio, 'nenhum recado enviado ao Zapp');
+    const corpo = envio.corpo as { text: string; project: string; recipients: unknown };
+    assertEquals(corpo.project, 'promo_finance');
+    assertStringIncludes(corpo.text, '*Análise Tributária — 2026-11*');
+    assertStringIncludes(corpo.text, 'Empresa: Acme Ltda');
+    assertStringIncludes(corpo.text, 'Regime recomendado: Lucro Presumido');
+    assertStringIncludes(corpo.text, 'Economia anual estimada: R$ 120.000');
+    assertStringIncludes(corpo.text, 'PDF: https://storage.test/pdf.pdf');
+  } finally {
+    c.restaurar();
+    semZapp();
+  }
+});
+
+Deno.test('registro-operacional: reenvio do mesmo fato nao repete o recado ao time', async () => {
+  comZapp();
+  const c = cenario({ registroExistente: { id: REGISTRO, status: 'aberto' } });
+  try {
+    const r = await chamar({
+      empresaId: EMPRESA,
+      tipo: 'sped.gerado',
+      titulo: 'SPED ECF 2025',
+      dados: { tipo: 'ECF', anoCalendario: 2025, status: 'transmitido', totalErros: 0, totalAvisos: 2 },
+    });
+    assertEquals(r.status, 200, r.texto);
+    assertEquals(r.corpo.criado, false);
+    assertEquals(c.zapp().length, 0, 'reenvio idempotente mandou mensagem de novo');
+  } finally {
+    c.restaurar();
+    semZapp();
+  }
+});
+
+Deno.test('registro-operacional: Zapp desligado nao derruba o registro do SPED', async () => {
+  semZapp();
+  const c = cenario();
+  try {
+    const r = await chamar({
+      empresaId: EMPRESA,
+      tipo: 'sped.gerado',
+      titulo: 'SPED ECD 2025 — Acme — 🔴 BLOQUEADO',
+      dados: {
+        tipo: 'ECD',
+        anoCalendario: 2025,
+        status: 'bloqueado',
+        empresaNome: 'Acme Ltda',
+        cnpj: '12345678000199',
+        totalErros: 3,
+        totalAvisos: 1,
+        totalLinhas: 500,
+        hashSha256: 'abcdef0123456789abcdef',
+        arquivoId: null,
+      },
+    });
+    assertEquals(r.status, 200, r.texto);
+    assertEquals(r.corpo.recado, 'desligado');
+    assertEquals(r.corpo.registroId, REGISTRO);
+    assertEquals(c.zapp().length, 0);
+
+    // A edge antiga também deixava o log local em audit_logs.
+    const [auditoria] = c.de('audit_logs', 'POST');
+    assertExists(auditoria, 'audit_logs nao gravado');
+    const linha = auditoria.corpo as Linha;
+    assertEquals(linha.table_name, 'sped_contabil_arquivos');
+    assertEquals(linha.action, 'OTHER');
+    const dados = linha.new_data as Linha;
+    assertEquals(dados.tipo, 'ECD');
+    assertEquals(dados.erros, 3);
+    assertEquals(dados.registro_operacional_id, REGISTRO);
+  } finally {
+    c.restaurar();
+  }
+});
+
+Deno.test('registro-operacional: boleto sai do Bitrix para o aviso do Zapp com o mesmo texto', async () => {
+  comZapp();
+  const c = cenario();
+  try {
+    const r = await chamar({
+      empresaId: EMPRESA,
+      tipo: 'boleto.enviado',
+      titulo: 'Boleto 000123',
+      valor: 1500.5,
+      dados: {
+        numero: '000123',
+        vencimento: '2026-12-31',
+        linha_digitavel: '34191.79001 01043.510047',
+        link: 'https://boleto.test/123.pdf',
+      },
+    });
+    assertEquals(r.status, 200, r.texto);
+    const [envio] = c.zapp();
+    assertExists(envio);
+    const texto = (envio.corpo as { text: string }).text;
+    assertStringIncludes(texto, '*BOLETO GERADO*');
+    assertStringIncludes(texto, 'Número: 000123');
+    assertStringIncludes(texto, 'Valor: R$ 1.500,50');
+    assertStringIncludes(texto, 'Boleto: https://boleto.test/123.pdf');
+  } finally {
+    c.restaurar();
+    semZapp();
+  }
+});
+
+Deno.test('registro-operacional: publicar=false grava sem barramento e sem recado', async () => {
+  comZapp();
+  const c = cenario();
+  try {
+    const r = await chamar({
+      empresaId: EMPRESA,
+      tipo: 'anomalia.revisada',
+      titulo: 'Anomalia confirmada',
+      publicar: false,
+      dados: { severidade: 'alta' },
+    });
+    assertEquals(r.status, 200, r.texto);
+    assertEquals(r.corpo.eventoId, null);
+    assertEquals(c.rpc('registro_operacional_publicar').length, 0);
+    assertEquals(c.zapp().length, 0);
+  } finally {
+    c.restaurar();
+    semZapp();
   }
 });

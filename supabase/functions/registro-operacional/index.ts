@@ -25,6 +25,8 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { mascararCnpj, semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
+import { enviarRecadoZapp, type ResultadoRecado } from '../_shared/zapp-notify.ts';
 import { RequestSchema, type Corpo, type CorpoRegistro } from './schema.ts';
 
 const URL_SB = Deno.env.get('SUPABASE_URL')!;
@@ -34,6 +36,9 @@ const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 // Mesmo alias de sync-aliquota-referencia: `ReturnType<typeof createClient>`
 // colapsa o generico e recusa o cliente real do Deno.
 type Supa = SupabaseClient<any, any, any>;
+
+/** Três partes separadas por ponto: a anon key do projeto também passa, por isso a checagem acima. */
+const JWT_VALIDO = /^[^.\s]+\.[^.\s]+\.[^.\s]+$/;
 
 
 /** Prefixo estável por tipo: sem ele, uma correção de título duplicaria o fato. */
@@ -46,6 +51,97 @@ function chavePadrao(c: Corpo): string {
   return `${prefixo}${c.origemId ?? 'sem-origem'}`;
 }
 
+/** Valor numérico que veio dentro de `dados` (o jsonb chega como desconhecido). */
+function numero(v: unknown): number | null {
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+
+function dinheiro(v: number): string {
+  return v.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+}
+
+/**
+ * Textos que antes iam como comentário no Deal do Bitrix24 e, desde 14/12/2026,
+ * saem pelo Zapp Web V2. São o único recado que o time recebia — por isso a
+ * formatação é copiada da edge antiga, não reinventada.
+ */
+export function textoDoFato(c: CorpoRegistro): string | null {
+  const d = c.dados ?? {};
+
+  if (c.tipo === 'tributario.analise') {
+    const periodo = semQuebraDeLinha(String(d.periodo ?? ''));
+    const regime = semQuebraDeLinha(String(d.regimeRecomendado ?? ''));
+    const empresa = semQuebraDeLinha(String(d.empresaNome ?? ''));
+    const economia = numero(d.economiaAnual) ?? c.valor ?? 0;
+    const economiaTxt =
+      economia > 0
+        ? `Economia anual estimada: R$ ${dinheiro(economia)}`
+        : 'Sem economia adicional vs. regime atual';
+    const pdf = typeof d.signedUrl === 'string' && d.signedUrl ? `\n\nPDF: ${d.signedUrl}` : '';
+    return `*Análise Tributária — ${periodo}*\n\nEmpresa: ${empresa}\nRegime recomendado: ${regime}\n${economiaTxt}${pdf}`;
+  }
+
+  if (c.tipo === 'sped.gerado') {
+    const status = String(d.status ?? '');
+    const statusLabel =
+      status === 'bloqueado' ? '🔴 BLOQUEADO' : status === 'transmitido' ? '✅ TRANSMITIDO' : '🟢 GERADO';
+    const linhas = [
+      `Geracao SPED ${semQuebraDeLinha(String(d.tipo ?? ''))} ${d.anoCalendario ?? ''}`,
+      `Empresa: ${semQuebraDeLinha(String(d.empresaNome ?? ''))} (${mascararCnpj(String(d.cnpj ?? ''))})`,
+      `Status: ${statusLabel}`,
+      `Erros: ${numero(d.totalErros) ?? 0} · Avisos: ${numero(d.totalAvisos) ?? 0}`,
+    ];
+    if (typeof d.totalLinhas === 'number') linhas.push(`Linhas: ${d.totalLinhas}`);
+    if (typeof d.totalLancamentos === 'number') linhas.push(`Lançamentos: ${d.totalLancamentos}`);
+    if (typeof d.hashSha256 === 'string' && d.hashSha256)
+      linhas.push(`Hash SHA-256: ${d.hashSha256.slice(0, 16)}…`);
+    return linhas.join('\n');
+  }
+
+  if (c.tipo === 'boleto.enviado') {
+    const valor = numero(c.valor);
+    const link = typeof d.link === 'string' && d.link ? d.link : null;
+    return [
+      '*BOLETO GERADO*',
+      `Número: ${d.numero ?? ''}`,
+      `Valor: R$ ${valor === null ? '' : valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+      `Vencimento: ${d.vencimento ?? ''}`,
+      `Linha digitável: ${d.linha_digitavel ?? ''}`,
+      link ? `Boleto: ${link}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  // Anomalia e elisão não mandavam recado ao time: já aparecem na tela.
+  return null;
+}
+
+/** `audit_logs` local que a edge antiga mantinha para a geração de SPED. */
+async function auditarSped(admin: Supa, c: CorpoRegistro, registroId: string): Promise<void> {
+  if (c.tipo !== 'sped.gerado') return;
+  const d = c.dados ?? {};
+  try {
+    await admin.from('audit_logs').insert({
+      action: 'OTHER',
+      table_name: 'sped_contabil_arquivos',
+      record_id: typeof d.arquivoId === 'string' ? d.arquivoId : null,
+      new_data: {
+        tipo: d.tipo ?? null,
+        ano: d.anoCalendario ?? null,
+        status: d.status ?? null,
+        erros: d.totalErros ?? null,
+        avisos: d.totalAvisos ?? null,
+        // Antes era o id do deal; agora aponta para o fato correspondente.
+        registro_operacional_id: registroId,
+      },
+      details: `Registro operacional: log de geração SPED ${d.tipo ?? ''} ${d.anoCalendario ?? ''} (${d.status ?? ''})`,
+    });
+  } catch {
+    // Trilha de auditoria é best-effort: o fato em `registro_operacional` já vale.
+  }
+}
+
 async function autorizar(
   req: Request,
   admin: Supa,
@@ -55,7 +151,17 @@ async function autorizar(
   if (!auth.startsWith('Bearer ')) {
     return { erro: problem(req, 'UNAUTHORIZED', 'Unauthorized') };
   }
+  // Defesa em profundidade: esta funcao grava com service_role e cria vinculo
+  // sozinha, entao aceitar a anon key aqui permitiria abrir registro em
+  // qualquer empresa. O gateway ja recusa token sem assinatura, mas a checagem
+  // fica no codigo porque o gateway nao e o dominio.
+  if (auth === `Bearer ${ANON}`) {
+    return { erro: problem(req, 'UNAUTHORIZED', 'Unauthorized') };
+  }
   const jwt = auth.replace('Bearer ', '');
+  if (!JWT_VALIDO.test(jwt)) {
+    return { erro: problem(req, 'UNAUTHORIZED', 'Unauthorized') };
+  }
   const comoUsuario = createClient(URL_SB, ANON, {
     global: { headers: { Authorization: auth } },
   });
@@ -157,6 +263,20 @@ async function registrar(
     });
   }
 
+  // Recado ao time: só na primeira gravação do fato. Reenvio idempotente não
+  // pode mandar a mesma mensagem duas vezes para o grupo.
+  let recado: ResultadoRecado | null = null;
+  if (c.publicar !== false) {
+    const texto = criado ? textoDoFato(c) : null;
+    if (texto) {
+      recado = await enviarRecadoZapp({ texto, requestId: chave });
+      if (recado !== 'enviado') {
+        logger.warn('recado_nao_entregue', { context: { registroId, resultado: recado } });
+      }
+    }
+    await auditarSped(admin, c, registroId);
+  }
+
   // Barramento: o fato vira evento para quem consome (sem acoplamento direto).
   // Falha de barramento não derruba o registro — e a função SQL já tolera
   // ambiente sem barramento.
@@ -199,20 +319,23 @@ async function registrar(
   }
 
   logger.info('registro_operacional_ok', {
-    context: { registroId, criado, tipo: c.tipo, eventoId },
+    context: { registroId, criado, tipo: c.tipo, eventoId, recado },
   });
+
+  const urlInterna = `/registro-operacional?registro=${registroId}`;
 
   return new Response(
     JSON.stringify({
       success: true,
       // Compatibilidade: os consumidores antigos liam dealId/dealUrl/canal.
       dealId: registroId,
-      dealUrl: `/registro-operacional/${registroId}`,
+      dealUrl: urlInterna,
       canal: 'registro_interno',
       registroId,
-      registroUrl: `/registro-operacional/${registroId}`,
+      registroUrl: urlInterna,
       criado,
       eventoId,
+      recado,
     }),
     { status: 200, headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' } }
   );
