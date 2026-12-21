@@ -8,6 +8,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { respostaJsonMalformado } from '../_shared/webhook-pipeline.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { RequestSchema } from './schema.ts';
 
@@ -87,7 +88,7 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = await req.json();
     } catch {
-      return problem(req, 'INVALID_JSON', 'JSON malformado');
+      return respostaJsonMalformado(corsHeaders);
     }
     const validacao = await validateContract(RequestSchema, raw, req);
     if (!validacao.success) return validacao.response;
