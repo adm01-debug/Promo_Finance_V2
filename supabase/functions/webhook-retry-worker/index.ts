@@ -62,11 +62,18 @@ const HANDLERS: Record<
     }
   },
 
-  // Bling/Bitrix24/WhatsApp: o corpo salvo é reenviado ao webhook de origem com
+  // Evento do extinto Bitrix24: o endpoint de origem responde 200 sem processar
+  // (aposentado — docs/migracao/BITRIX24-SUBSTITUICAO.md), então reenviar só
+  // queimaria tentativas. O registro é fechado como processado (replayed).
+  bitrix24: async () => {
+    // no-op: a chegada do evento já ficou registrada em `webhooks_log`.
+  },
+
+  // Bling/WhatsApp: o corpo salvo é reenviado ao webhook de origem com
   // a credencial compartilhada do provedor (integration_secrets, env como
   // bootstrap). Ninguém é chamado quando o segredo não está configurado.
   ...Object.fromEntries(
-    (['bling', 'bitrix24', 'whatsapp'] as const).map((source) => [
+    (['bling', 'whatsapp'] as const).map((source) => [
       source,
       async (
         payload: unknown,
