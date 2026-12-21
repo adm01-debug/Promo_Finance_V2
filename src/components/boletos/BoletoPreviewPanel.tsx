@@ -276,23 +276,23 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           </Badge>
         )}
 
-        {boleto.bitrix_id ? (
+        {boleto.bitrix_id && (
           <Badge variant="secondary" className="gap-1 flex items-center px-3">
             <Share2 className="h-3 w-3" />
-            Bitrix24: {boleto.bitrix_status || 'Sincronizado'}
+            Bitrix24 (legado): {boleto.bitrix_status || 'Sincronizado'}
           </Badge>
-        ) : (
-          <Button
-            variant="outline"
-            onClick={() => {
-              if (window.syncBitrixBoleto) window.syncBitrixBoleto(boleto.id);
-            }}
-            className="gap-2"
-          >
-            <RefreshCw className="h-4 w-4" />
-            Sincronizar Bitrix24
-          </Button>
         )}
+
+        <Button
+          variant="outline"
+          onClick={() => {
+            if (window.syncBitrixBoleto) window.syncBitrixBoleto(boleto.id);
+          }}
+          className="gap-2"
+        >
+          <RefreshCw className="h-4 w-4" />
+          Registrar no Registro Operacional
+        </Button>
 
         {!boleto.asaas_id && boleto.status !== 'pago' && boleto.status !== 'cancelado' && (
           <Button

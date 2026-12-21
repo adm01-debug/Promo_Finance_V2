@@ -150,6 +150,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['receber-venda-aprovada', 'text', 'hmac', false],
   ['relatorio-diario-anomalias', 'json', 'jwt', true],
   ['reprocessar-creditos-ibscbs', 'none', 'secret', false],
+  ['registro-operacional', 'json', 'jwt', true],
   ['scim-server', 'json', 'secret', false],
   ['sefaz-dfe-dispatcher', 'none', 'secret', false],
   ['sefaz-dfe-puxar', 'text', 'secret', false],

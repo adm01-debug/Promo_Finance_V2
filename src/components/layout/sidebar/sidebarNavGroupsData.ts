@@ -141,6 +141,7 @@ export const navGroups: NavGroup[] = [
       { icon: Tag, href: '/categorias' },
       { icon: Scale, href: '/orcamento-evento', highlight: true },
       { icon: FileText, href: '/boletos', highlight: true },
+      { icon: ClipboardCheck, href: '/registro-operacional', highlight: true },
     ],
   },
   {
