@@ -1,6 +1,7 @@
 # Arquitetura — Promo Finance
 
 ## Stack
+
 - **Frontend**: React 19 + Vite 8 + TypeScript 5 + Tailwind 3 + shadcn/ui
 - **Backend**: Lovable Cloud (Supabase) — Postgres, Auth, Edge Functions, Realtime
 - **Integrações**: Bling ERP v3, ASAAS, Bitrix24, Resend
@@ -31,15 +32,18 @@ flowchart TD
 ## Camadas
 
 ### 1. Apresentação (`src/pages`, `src/components`)
+
 - shadcn/ui + Tailwind com tokens semânticos HSL (ver `mem://design/unified-design-system-standards`).
 - ErrorBoundary global captura crashes e reporta para telemetria.
 - A11y: WCAG AA validado via axe-core em testes Vitest.
 
 ### 2. Lógica de domínio (`src/lib/tributario`, `src/lib/financeiro`)
+
 - Funções puras testáveis (988+ testes Vitest).
 - Orquestradores (ex: `orquestrador-elisao.ts`) coordenam múltiplas estratégias.
 
 ### 3. Acesso a dados (`src/hooks`, `src/integrations/supabase`)
+
 - Não existe camada `src/services`: o acesso ao banco fica em hooks TanStack Query (`src/hooks/**`, 309
   arquivos) e em 564 arquivos de `src/**`, sempre pelo client tipado de
   `src/integrations/supabase/client.ts`.
@@ -47,19 +51,20 @@ flowchart TD
 - Views otimizadas (`vw_contas_pagar_painel`, etc.) — `mem://performance/consumo-views-otimizadas`.
 
 ### 4. Backend (Postgres + Edge Functions)
+
 - RLS hardenizada em todas as tabelas (`mem://security/rls-hardening-rules`).
 - Funções security definer com `SET search_path = public` para evitar SQL injection.
 - Edge Functions com structured logging JSON e retry exponencial.
 
 ## Observabilidade
 
-| Sinal              | Origem                          | Consulta                                       |
-|--------------------|---------------------------------|------------------------------------------------|
-| Erros frontend     | `frontend_error_logs`           | RLS: user vê próprios; admin vê todos         |
-| Auditoria CRUD     | `auditoria_financeira`          | Trigger automático em tabelas críticas        |
-| Cron history       | `get_cron_run_history(job, n)`  | Admin only via RPC                             |
-| Edge Fn logs       | Painel Lovable Cloud            | JSON estruturado: `{level, event, fn, ctx}`   |
-| Auth               | `audit_logs`                    | `log_audit(action, table, record, ...)` RPC   |
+| Sinal          | Origem                         | Consulta                                    |
+| -------------- | ------------------------------ | ------------------------------------------- |
+| Erros frontend | `frontend_error_logs`          | RLS: user vê próprios; admin vê todos       |
+| Auditoria CRUD | `auditoria_financeira`         | Trigger automático em tabelas críticas      |
+| Cron history   | `get_cron_run_history(job, n)` | Admin only via RPC                          |
+| Edge Fn logs   | Painel Lovable Cloud           | JSON estruturado: `{level, event, fn, ctx}` |
+| Auth           | `audit_logs`                   | `log_audit(action, table, record, ...)` RPC |
 
 ## Segurança
 
@@ -72,13 +77,14 @@ flowchart TD
 
 - **Independent projects** (não monorepo) — `mem://architecture/independent-projects-strategy`.
 - **Proxy externo** para `clientes`/`fornecedores` via Edge Function `external-data` — `mem://integrations/proxy-dados-supabase-externo`.
-- **OpenRouter** (`https://openrouter.ai/api/v1/chat/completions`) para IA — usa `OPENROUTER_API_KEY`.
+- **DeepSeek** (`https://api.deepseek.com/chat/completions`) para IA — usa `DEEPSEEK_API_KEY` pelo client unico `supabase/functions/_shared/ia.ts`. A migracao OpenRouter -> DeepSeek absorveu as PRs #1270 e #1274.
 
 ## Padrões do `external-data` (Bridge de Dados)
 
 O acesso a dados de clientes e fornecedores externos deve obrigatoriamente seguir o contrato da Edge Function `external-data`. Este padrão evita dependências diretas de banco e permite fallback gracioso.
 
 ### Contrato de Requisição
+
 - **Endpoint**: `/functions/v1/external-data`
 - **Query Params**:
   - `tabela`: `clientes` | `fornecedores` (Obrigatório)
@@ -86,6 +92,7 @@ O acesso a dados de clientes e fornecedores externos deve obrigatoriamente segui
   - `page`/`limit`: Paginação (Opcional, default 1/50)
 
 ### Exemplo de Resposta (Sucesso)
+
 ```json
 {
   "data": [{ "id": "uuid", "razao_social": "Empresa X", ... }],
@@ -96,6 +103,7 @@ O acesso a dados de clientes e fornecedores externos deve obrigatoriamente segui
 ```
 
 ### Gestão de Erros e Fallback
+
 Se a integração não estiver configurada (`EXTERNAL_SUPABASE_URL` ausente), a função retorna status `200` com `fallback: true` e `data: []`. Devs devem tratar esse estado na UI para mostrar avisos de configuração em vez de erros de crash.
 
 ---
