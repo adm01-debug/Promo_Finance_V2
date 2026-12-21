@@ -4,9 +4,12 @@
 --
 -- Medido em producao (projeto bwwbeyolnnzppeuhgkcd, REST com service_role) em
 -- 2026-12-21, antes desta migration:
---   * 7 tabelas de integracao com 0 linhas: bitrix24_activities,
---     bitrix24_stage_mappings, bitrix24_tokens, bitrix_oauth_tokens,
---     bitrix_field_mappings, bitrix_sync_logs, bitrix_webhook_events;
+--   * 6 tabelas de integracao com 0 linhas: bitrix24_activities,
+--     bitrix24_tokens, bitrix_oauth_tokens, bitrix_field_mappings,
+--     bitrix_sync_logs, bitrix_webhook_events;
+--   * bitrix24_stage_mappings NAO e apagada: desde 20261214100600 ela guarda o
+--     status interno do titulo (status_interno <-> lalamove_status) e tem
+--     gatilho proprio (fn_bitrix_stage_mappings_sync_status);
 --   * todas as colunas de negocio com 0 valores preenchidos;
 --   * as colunas notificacoes do Bitrix em alert_configurations
 --     (notify_bitrix24_task = false em 100% das linhas, bitrix24_user_ids NULL).
@@ -83,7 +86,6 @@ DECLARE
 BEGIN
   FOREACH alvo IN ARRAY ARRAY[
     'bitrix24_activities',
-    'bitrix24_stage_mappings',
     'bitrix24_tokens',
     'bitrix_oauth_tokens',
     'bitrix_field_mappings',
@@ -101,7 +103,7 @@ BEGIN
 END
 $$;
 
--- A tabela legada bitrix24_tokens e o gatilho de sincronizacao de status das
--- stage mappings vao junto; o que sobrar de funcao dedicada some aqui.
-DROP FUNCTION IF EXISTS public.fn_bitrix_stage_mappings_sync_status() CASCADE;
+-- trigger_bitrix24_sync e legado sem gatilho ligado (referencia bitrix24_sync,
+-- tabela que nao existe) e some aqui. A funcao de sincronizacao das stage
+-- mappings fica: a tabela continua viva como catalogo de status interno.
 DROP FUNCTION IF EXISTS public.trigger_bitrix24_sync() CASCADE;

@@ -41,7 +41,6 @@ const SENSITIVE_TABLES = new Set<string>([
   'blocked_ips',
   'account_lockouts',
   'bling_tokens',
-  'bitrix_oauth_tokens',
   'security_alerts',
   'audit_logs',
 ]);
