@@ -247,12 +247,10 @@ export function useBoletos() {
     mutationFn: async ({
       id,
       status,
-      bitrix_status,
       eventos_pagamento,
     }: {
       id: string;
       status: Boleto['status'];
-      bitrix_status?: string;
       eventos_pagamento?: EventoPagamento[];
     }) => {
       const { data: currentBoleto, error: erroCurrentBoleto } = await supabase
@@ -273,12 +271,11 @@ export function useBoletos() {
         {
           status,
           data: new Date().toISOString(),
-          detalhe: `Status alterado para ${status}${bitrix_status ? ` (Bitrix: ${bitrix_status})` : ''}`,
+          detalhe: `Status alterado para ${status}`,
         },
       ];
 
       const updateData: BoletosUpdate = { status, rastreio_status: newRastreio };
-      if (bitrix_status) updateData.bitrix_status = bitrix_status;
       if (eventos_pagamento)
         updateData.eventos_pagamento = [...currentEventos, ...eventos_pagamento];
 
@@ -292,7 +289,7 @@ export function useBoletos() {
         boleto_id: id,
         tipo_evento: `status_${status}`,
         descricao: `Status do boleto atualizado para ${status}`,
-        metadados: { bitrix_status, progress: newRastreio.length },
+        metadados: { progress: newRastreio.length },
       });
     },
     onSuccess: () => {
