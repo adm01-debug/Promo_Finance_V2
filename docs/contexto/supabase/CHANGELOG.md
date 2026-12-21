@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 12:22 UTC
+
+- **migrations** adicionado (1): `20261221115000_promo_tarefas_modelo`
+
 ## 2026-12-21 11:15 UTC
 
 - **colunas** adicionado (242): `public.acesso_papeis.ativo`, `public.acesso_papeis.atualizado_em`, `public.acesso_papeis.colaborador_id`, `public.acesso_papeis.desde`, `public.acesso_papeis.id`, `public.acesso_papeis.origem_evento_id`, `public.acesso_papeis.papel`, `public.acesso_papeis.sistema`, `public.acesso_papeis.valido_ate`, `public.acesso_usuario.ativo`, `public.acesso_usuario.atualizado_em`, `public.acesso_usuario.auth_user_id`, `public.acesso_usuario.cargo_id`, `public.acesso_usuario.chefe_id`, `public.acesso_usuario.colaborador_id`, `public.acesso_usuario.departamento_id`, `public.acesso_usuario.dp_atualizado_em`, `public.acesso_usuario.email`, `public.acesso_usuario.situacao`, `public.acesso_usuario.valido_ate`, `public.regras_tarefa.ativa`, `public.regras_tarefa.atualizado_em`, `public.regras_tarefa.campos_travados`, `public.regras_tarefa.chave_negocio`, `public.regras_tarefa.checklist_modelo`, `public.regras_tarefa.coluna_id`, `public.regras_tarefa.conclusao`, `public.regras_tarefa.condicao`, `public.regras_tarefa.criado_em`, `public.regras_tarefa.descricao_modelo`, `public.regras_tarefa.evento`, `public.regras_tarefa.evento_conclusao`, `public.regras_tarefa.id`, `public.regras_tarefa.nome`, `public.regras_tarefa.prazo_campo`, `public.regras_tarefa.prioridade`, `public.regras_tarefa.quadro_id`, `public.regras_tarefa.responsavel`, `public.regras_tarefa.sistema`, `public.regras_tarefa.sla_horas_uteis` … (+202)

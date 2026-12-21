@@ -122985,6 +122985,12 @@
         "version": "20261220130000"
       },
       {
+        "name": "promo_tarefas_modelo",
+        "statements": 318,
+        "statements_sha": "3e03bd2c0794688c",
+        "version": "20261221115000"
+      },
+      {
         "name": "quorum_aprovacao_por_faixa_de_valor",
         "statements": 9,
         "statements_sha": "8b6470f923ba5e65",

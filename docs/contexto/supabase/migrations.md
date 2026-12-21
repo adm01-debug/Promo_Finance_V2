@@ -1253,6 +1253,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219150000 | [fk_notas_fiscais_ocr_conta_pagar](migrations/20261219150000_fk_notas_fiscais_ocr_conta_pagar.sql) | 1 |
 | 20261219160000 | [auditoria_guardada_para_sempre](migrations/20261219160000_auditoria_guardada_para_sempre.sql) | 4 |
 | 20261220130000 | [folha_faturamento_acesso_e_arquivo](migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql) | 13 |
+| 20261221115000 | [promo_tarefas_modelo](migrations/20261221115000_promo_tarefas_modelo.sql) | 318 |
 | 20261221120000 | [quorum_aprovacao_por_faixa_de_valor](migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql) | 9 |
 | 20261221130000 | [alcada_regra_da_empresa_antes_da_geral](migrations/20261221130000_alcada_regra_da_empresa_antes_da_geral.sql) | 1 |
 | 20261222110000 | [coleta_autorizada_e_duplicidade_tipo_array](migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql) | 2 |
