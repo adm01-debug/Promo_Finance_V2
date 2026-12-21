@@ -72,7 +72,7 @@ export function useSincronizarAnomaliaBitrix() {
       const { data: anomalia, error: anomErr } = await supabase
         .from('anomalias_detectadas')
         .select(
-          'id, empresa_id, tipo_anomalia, titulo, severidade, status, valor_envolvido, detectada_em'
+          'id, empresa_id, tipo_anomalia, severidade, status, valor_envolvido, detectada_em'
         )
         .eq('id', anomaliaId)
         .maybeSingle();
