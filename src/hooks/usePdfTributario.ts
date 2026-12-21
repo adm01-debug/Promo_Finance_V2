@@ -80,7 +80,7 @@ interface BitrixResponse {
 export function useEnviarBitrix24Tributario() {
   return useMutation<BitrixResponse, Error, EnviarBitrixParams>({
     mutationFn: async (params) => {
-      const { signedUrl, ...resto } = params;
+      const { signedUrl } = params;
       const { data, error } = await supabase.functions.invoke('registro-operacional', {
         body: {
           tipo: 'tributario.analise',
@@ -98,7 +98,6 @@ export function useEnviarBitrix24Tributario() {
             economiaAnual: params.economiaAnual,
             signedUrl,
           },
-          ...resto,
         },
       });
       if (error) throw error;
