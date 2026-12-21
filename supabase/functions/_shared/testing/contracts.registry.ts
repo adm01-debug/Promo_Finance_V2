@@ -160,6 +160,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['simular-real', 'json', 'jwt', true],
   ['simular-simples', 'json', 'jwt', true],
   ['sincronizar-anomalia-bitrix24', 'json', 'jwt', true],
+  ['sincronizar-elisao-tarefa', 'json', 'jwt', false],
   ['sincronizar-espelho-fontes', 'json', 'secret', false],
   ['sso-callback', 'form', 'jwt', false],
   ['sso-generate-metadata', 'json', 'jwt', true],
@@ -190,6 +191,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
 
 const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
+const UUID_ELISAO = '44444444-4444-4444-8444-444444444444';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
 /** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
@@ -349,6 +351,36 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       };
     },
     sucesso: [201],
+  },
+  'sincronizar-elisao-tarefa': {
+    schema: async () => (await import('../../sincronizar-elisao-tarefa/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../sincronizar-elisao-tarefa/index.ts');
+      const banco = fakeSupabase({
+        tabelas: {
+          elisao_tarefas_acionaveis: [
+            {
+              id: UUID_ELISAO,
+              titulo: 'Revisar creditos de IBS/CBS',
+              descricao: 'Oportunidade identificada na auditoria de creditos',
+              valor_envolvido: 62000,
+              prazo: '2026-03-31',
+              tipo: 'credito',
+              tipo_oportunidade: 'elisao',
+            },
+          ],
+        },
+      });
+      return {
+        handler: createHandler({
+          verifyJwt: async () => ({ userId: UUID_USUARIO }),
+          admin: banco.client,
+          agora: () => new Date('2026-01-05T12:00:00.000Z'),
+        }),
+        autenticar: async () => ({ Authorization: 'Bearer jwt-de-teste' }),
+      };
+    },
+    sucesso: [200],
   },
   'sincronizar-espelho-fontes': {
     schema: async () => (await import('../../sincronizar-espelho-fontes/schema.ts')).RequestSchema,
