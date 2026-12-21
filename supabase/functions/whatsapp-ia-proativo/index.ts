@@ -15,6 +15,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { buildZappConversaUrl, normalizarTelefoneZapp } from '../_shared/zapp-link.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('whatsapp-ia-proativo');
 
 interface AlertaProativo {
@@ -237,7 +238,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
       const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-      const openrouterApiKey = Deno.env.get('OPENROUTER_API_KEY');
+      const deepseekApiKey = Deno.env.get('DEEPSEEK_API_KEY');
 
       const supabase = dependencies.criarClient(supabaseUrl, supabaseKey);
 
@@ -410,22 +411,22 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         });
 
         // Usar IA para gerar mensagens personalizadas
-        if (openrouterApiKey && alertas.length > 0) {
+        if (deepseekApiKey && alertas.length > 0) {
           for (const alerta of alertas.slice(0, 10)) {
             // Limitar a 10 por vez
             try {
               const prompt = gerarPromptMensagem(alerta);
 
               const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-                'https://openrouter.ai/api/v1/chat/completions',
+                IA_CHAT_URL,
                 {
                   method: 'POST',
                   headers: {
-                    Authorization: `Bearer ${openrouterApiKey}`,
+                    Authorization: `Bearer ${deepseekApiKey}`,
                     'Content-Type': 'application/json',
                   },
                   body: JSON.stringify({
-                    model: 'google/gemini-3-flash-preview',
+                    ...IA_PADRAO,
                     messages: [
                       {
                         role: 'system',
@@ -765,25 +766,23 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           );
         }
 
-        if (!openrouterApiKey) {
+        if (!deepseekApiKey) {
           // Segredo ausente é falha do servidor (503), não do cliente (E-158).
-          return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
+          return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
         }
 
-        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-          'https://openrouter.ai/api/v1/chat/completions',
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${openrouterApiKey}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-3-flash-preview',
-              messages: [
-                {
-                  role: 'system',
-                  content: `Você é um assistente de cobrança profissional e empático.
+        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${deepseekApiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              {
+                role: 'system',
+                content: `Você é um assistente de cobrança profissional e empático.
 
               Contexto do cliente:
               ${JSON.stringify(contexto, null, 2)}
@@ -794,13 +793,12 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
               - Nunca seja agressivo ou ameaçador
               - Mantenha mensagens curtas (máximo 300 caracteres)
               - Sempre ofereça opções ao cliente`,
-                },
-                { role: 'user', content: pergunta_cliente },
-              ],
-              max_tokens: 200,
-            }),
-          }
-        );
+              },
+              { role: 'user', content: pergunta_cliente },
+            ],
+            max_tokens: 200,
+          }),
+        });
 
         if (!aiResponse.ok) {
           const errorText = await aiResponse.text();
