@@ -275,6 +275,24 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
         enabled: !!empresaId,
       }).data || [],
 
+    // Fatos correspondentes no Registro Operacional nativo (o antigo
+    // `bitrix_task_id` deixou de ser escrito; o vinculo e por origem).
+    registrosElisao:
+      useQuery({
+        queryKey: ['elisao-registros-operacionais', empresaId],
+        queryFn: async () => {
+          if (!empresaId) return [];
+          const { data, error } = await supabase
+            .from('registro_operacional')
+            .select('id, origem_id, chave_unica, status, atualizado_em')
+            .eq('empresa_id', empresaId)
+            .eq('tipo', 'elisao.tarefa');
+          if (error) throw error;
+          return data || [];
+        },
+        enabled: !!empresaId,
+      }).data || [],
+
     // Mutações para Aprovação e Sincronização
     decidirCredito: useMutation({
       mutationFn: async ({
