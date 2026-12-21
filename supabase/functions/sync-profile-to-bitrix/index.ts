@@ -150,7 +150,8 @@ Deno.serve(
           profile: {
             avatar_url: avatarUrl ?? null,
             telefone: telefoneNorm ?? null,
-            full_name: body.full_name !== undefined ? patch.full_name : (profile?.full_name ?? null),
+            full_name:
+              body.full_name !== undefined ? patch.full_name : (profile?.full_name ?? null),
           },
         });
       } catch (e) {
