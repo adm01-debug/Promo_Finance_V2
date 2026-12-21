@@ -26,8 +26,6 @@ export interface Boleto {
   status: 'pendente' | 'enviado' | 'pago' | 'vencido' | 'cancelado';
   asaas_id?: string | null;
   external_provider?: string | null;
-  bitrix_id?: string | null;
-  bitrix_status?: string | null;
   eventos_pagamento?: EventoPagamento[] | null;
   descricao: string | null;
   observacoes: string | null;

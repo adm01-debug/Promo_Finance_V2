@@ -17,7 +17,6 @@ on:
           - asaas-proxy
           - asaas-webhook
           - benchmarking-setorial
-          - bitrix24-sync
           - bitrix24-webhook
           - bling-proxy
           - bling-webhook
