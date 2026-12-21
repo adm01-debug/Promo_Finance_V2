@@ -46,7 +46,6 @@ export default function OportunidadesElisao() {
     tarefasAcionaveis,
     decidirCredito,
     registrarTarefa,
-    registrosElisao,
   } = useOportunidadesElisao({
     empresaId,
     contexto: {
@@ -151,11 +150,7 @@ export default function OportunidadesElisao() {
           decidirCredito={decidirCredito}
         />
         <AlertasTab alertas={alertas} />
-        <AcoesTab
-          tarefasAcionaveis={tarefasAcionaveis}
-          registrarTarefa={registrarTarefa}
-          registrosElisao={registrosElisao}
-        />
+        <AcoesTab tarefasAcionaveis={tarefasAcionaveis} registrarTarefa={registrarTarefa} />
         <CatalogoEstrategiasTab />
         <RegrasCreditosTab />
       </Tabs>
