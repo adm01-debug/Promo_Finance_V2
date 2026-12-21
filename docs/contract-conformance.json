@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-12T07:15:03.235Z",
+  "gerado": "2026-12-21T20:54:07.649Z",
   "funcoes": [
     {
       "funcao": "aceitar-convite",
@@ -239,35 +239,6 @@
       }
     },
     {
-      "funcao": "bitrix24-sync",
-      "entradas": {
-        "body": true,
-        "queryOuUrl": true,
-        "header": true
-      },
-      "validacao": {
-        "declaraSchema": true,
-        "bodyCoberto": true,
-        "semBodyDetectavel": false
-      },
-      "auth": {
-        "guards": [],
-        "quantos": 0
-      },
-      "contrato": {
-        "usa422": true,
-        "jsonMalformado": true,
-        "versionado": false
-      },
-      "testes": {
-        "existe": true,
-        "cobremInvalidJson": "sem-evidencia",
-        "arquivos": [
-          "index.test.ts"
-        ]
-      }
-    },
-    {
       "funcao": "bitrix24-webhook",
       "entradas": {
         "body": false,
@@ -363,7 +334,7 @@
       "entradas": {
         "body": true,
         "queryOuUrl": false,
-        "header": false
+        "header": true
       },
       "validacao": {
         "declaraSchema": true,
@@ -1142,9 +1113,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "segredo-cron_test.ts"
+        ]
       }
     },
     {
@@ -1199,7 +1172,8 @@
         "existe": true,
         "cobremInvalidJson": "sem-teste",
         "arquivos": [
-          "index.test.ts"
+          "index.test.ts",
+          "payload_test.ts"
         ]
       }
     },
@@ -1383,7 +1357,7 @@
       "entradas": {
         "body": true,
         "queryOuUrl": false,
-        "header": false
+        "header": true
       },
       "validacao": {
         "declaraSchema": true,
@@ -1454,9 +1428,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -1639,7 +1615,7 @@
       "entradas": {
         "body": true,
         "queryOuUrl": false,
-        "header": false
+        "header": true
       },
       "validacao": {
         "declaraSchema": true,
@@ -1882,9 +1858,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "realtime-probe_test.ts"
+        ]
       }
     },
     {
@@ -1968,6 +1946,7 @@
         "existe": true,
         "cobremInvalidJson": "sem-teste",
         "arquivos": [
+          "fin02_somente_leitura_test.ts",
           "index_test.ts",
           "sql-policy_test.ts"
         ]
@@ -2085,6 +2064,7 @@
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
+          "create-task_test.ts",
           "index.test.ts"
         ]
       }
@@ -2111,9 +2091,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "allowlist_test.ts"
+        ]
       }
     },
     {
@@ -2320,6 +2302,35 @@
       }
     },
     {
+      "funcao": "portal-cliente",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "index.test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "prever-carga-tributaria",
       "entradas": {
         "body": true,
@@ -2487,6 +2498,35 @@
       }
     },
     {
+      "funcao": "registro-operacional",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "index.test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "relatorio-diario-anomalias",
       "entradas": {
         "body": true,
@@ -2508,9 +2548,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2658,6 +2700,7 @@
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
+          "__tests__/isolamento_empresas_test.ts",
           "__tests__/payload_test.ts"
         ]
       }
@@ -2716,7 +2759,8 @@
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
-          "index.test.ts"
+          "index.test.ts",
+          "webpush_test.ts"
         ]
       }
     },
@@ -2815,6 +2859,33 @@
     },
     {
       "funcao": "sincronizar-anomalia-bitrix24",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": false,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": []
+      }
+    },
+    {
+      "funcao": "sincronizar-elisao-tarefa",
       "entradas": {
         "body": true,
         "queryOuUrl": false,
@@ -3161,7 +3232,7 @@
       "funcao": "sync-profile-to-bitrix",
       "entradas": {
         "body": true,
-        "queryOuUrl": true,
+        "queryOuUrl": false,
         "header": true
       },
       "validacao": {
@@ -3176,6 +3247,62 @@
       "contrato": {
         "usa422": false,
         "jsonMalformado": true,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "index.test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "tarefas-api",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": false,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": false,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": false,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": []
+      }
+    },
+    {
+      "funcao": "tarefas-inbox",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": false,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": false,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
         "versionado": false
       },
       "testes": {
@@ -3450,7 +3577,7 @@
       "entradas": {
         "body": true,
         "queryOuUrl": false,
-        "header": false
+        "header": true
       },
       "validacao": {
         "declaraSchema": true,
@@ -3458,8 +3585,10 @@
         "semBodyDetectavel": false
       },
       "auth": {
-        "guards": [],
-        "quantos": 0
+        "guards": [
+          "exigirVinculoEmpresa"
+        ],
+        "quantos": 1
       },
       "contrato": {
         "usa422": false,
@@ -3467,9 +3596,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
