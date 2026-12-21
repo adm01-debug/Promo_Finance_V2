@@ -10,18 +10,16 @@ const FONTE = await Deno.readTextFile(
 );
 
 Deno.test('sync-profile: nao depende mais do Bitrix24', () => {
-  for (
-    const proibido of [
-      'BITRIX24_',
-      'bitrix_oauth_tokens',
-      'bitrixCall',
-      'crm.contact',
-      'bitrix_not_configured',
-      'bitrix_contact_not_found',
-      'respostaIntegracaoDesativada',
-      'UF_CRM_AVATAR_URL',
-    ]
-  ) {
+  for (const proibido of [
+    'BITRIX24_',
+    'bitrix_oauth_tokens',
+    'bitrixCall',
+    'crm.contact',
+    'bitrix_not_configured',
+    'bitrix_contact_not_found',
+    'respostaIntegracaoDesativada',
+    'UF_CRM_AVATAR_URL',
+  ]) {
     assertFalse(FONTE.includes(proibido), `ainda referencia ${proibido}`);
   }
 });
@@ -44,9 +42,7 @@ Deno.test('sync-profile: registra a alteracao em audit_logs com o proprio usuari
 });
 
 Deno.test('sync-profile: mantem o contrato de nada a sincronizar', () => {
-  assert(
-    FONTE.includes("return res({ ok: true, skipped: true, reason: 'nothing_to_sync' });")
-  );
+  assert(FONTE.includes("return res({ ok: true, skipped: true, reason: 'nothing_to_sync' });"));
   assert(FONTE.includes('saved_fields: savedFields,'));
 });
 
