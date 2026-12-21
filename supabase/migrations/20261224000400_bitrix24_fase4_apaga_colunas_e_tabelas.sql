@@ -23,6 +23,11 @@
 -- preenchido — nada e apagado sem a medicao bater com zero.
 --
 -- Ordem: colunas de negocio -> tabelas de integracao -> funcoes de gatilho.
+--
+-- Excecao medida: alert_configurations.notify_bitrix24_task nasce com
+-- DEFAULT false, entao toda linha tem valor (false) e a guarda "tem valor
+-- preenchido" dispararia no replay. Para essa coluna a guarda e o que importa
+-- de verdade: nenhuma configuracao com o aviso LIGADO.
 
 -- 1. Colunas de negocio ------------------------------------------------------
 DO $$
@@ -69,6 +74,12 @@ BEGIN
     );
     EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS NOT NULL', alvo.tabela, alvo.coluna)
       INTO n;
+    -- boolean com DEFAULT false carrega valor em toda linha; o que nao pode
+    -- existir e configuracao que ainda aponte o aviso para o Bitrix24.
+    IF alvo.coluna = 'notify_bitrix24_task' THEN
+      EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS TRUE', alvo.tabela, alvo.coluna)
+        INTO n;
+    END IF;
     IF n > 0 THEN
       RAISE EXCEPTION 'bitrix24 fase 4: %.% tem % linha(s) preenchida(s); nao apagar sem backfill',
         alvo.tabela, alvo.coluna, n;
