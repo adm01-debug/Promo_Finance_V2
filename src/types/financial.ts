@@ -8,12 +8,7 @@ export type TipoTransacao = 'receita' | 'despesa';
 // duas metades do sistema ficavam com vocabulario diferente para a mesma forma
 // de cobranca.
 export type TipoCobranca =
-  | 'boleto'
-  | 'pix'
-  | 'cartao_credito'
-  | 'cartao_debito'
-  | 'transferencia'
-  | 'dinheiro';
+  'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
 export type PrioridadeAlerta = 'baixa' | 'media' | 'alta' | 'critica';
 export type EtapaReguaCobranca = 'preventiva' | 'lembrete' | 'cobranca' | 'negociacao' | 'juridico';
 
