@@ -177,7 +177,6 @@ export const navGroups: NavGroup[] = [
       },
       { icon: Code2, href: '/tributario/arquitetura' },
 
-      { sectionHeader: 'Integrações', icon: Building2, href: '/bitrix24' },
       { icon: ShoppingCart, href: '/bling' },
 
       { sectionHeader: 'Observabilidade', icon: BarChart3, href: '/admin/telemetria' },
