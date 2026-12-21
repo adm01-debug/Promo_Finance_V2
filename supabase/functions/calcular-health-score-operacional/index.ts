@@ -12,6 +12,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -165,33 +166,30 @@ async function calcularEmpresa(client: ReturnType<typeof createClient>, empresaI
 }
 
 async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
-  const apiKey = Deno.env.get('OPENROUTER_API_KEY');
+  const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
-    const { response: resp, text: respText } = await fetchComTimeout(
-      'https://openrouter.ai/api/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-3-flash-preview',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
-            },
-            {
-              role: 'user',
-              content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
-            },
-          ],
-        }),
-      }
-    );
+    const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
+          },
+          {
+            role: 'user',
+            content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
+          },
+        ],
+      }),
+    });
     if (!resp.ok) return '_Falha ao gerar insights._';
     const data = JSON.parse(respText);
     return data?.choices?.[0]?.message?.content ?? '_Sem insights._';

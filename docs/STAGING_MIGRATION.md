@@ -48,7 +48,7 @@ Detalhes por etapa: `scripts/staging-migrate.sh` (comentários no topo do arquiv
 ```bash
 export PROD_DB_URL=... STAGING_DB_URL=... STAGING_PROJECT_REF=...
 export STAGING_ANON_KEY=... SUPABASE_ACCESS_TOKEN=...
-export REQUIRED_SECRETS="OPENROUTER_API_KEY,MAPBOX_ACCESS_TOKEN,RESEND_API_KEY"
+export REQUIRED_SECRETS="DEEPSEEK_API_KEY,MAPBOX_ACCESS_TOKEN,RESEND_API_KEY"
 bash scripts/staging-migrate.sh --dry-run
 ```
 
