@@ -9,6 +9,7 @@ import { montarScoreHistorico } from './payload.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('executar-analise-preditiva');
 
 interface ResultadoEmpresa {
@@ -30,7 +31,7 @@ interface ResultadoEmpresa {
 async function analisarEmpresa(
   supabase: SupabaseClient,
   empresaId: string,
-  OPENROUTER_API_KEY: string,
+  DEEPSEEK_API_KEY: string,
   requestId: string
 ): Promise<ResultadoEmpresa> {
   // Buscar dados financeiros para análise
@@ -190,15 +191,15 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
   log.info('[executar-analise-preditiva] Chamando IA...');
 
   const { response: aiResp, text: aiText } = await fetchComTimeout(
-    'https://openrouter.ai/api/v1/chat/completions',
+    IA_CHAT_URL,
     {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
+        ...IA_PADRAO,
         messages: [
           {
             role: 'system',
@@ -409,9 +410,9 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     log.info('[executar-analise-preditiva] Iniciando análise preditiva agendada...');
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-    if (!OPENROUTER_API_KEY) {
-      throw new Error('OPENROUTER_API_KEY is not configured');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) {
+      throw new Error('DEEPSEEK_API_KEY is not configured');
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -433,7 +434,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const falhas: { empresa_id: string; erro: string }[] = [];
     for (const empresaId of empresaIds) {
       try {
-        resultados.push(await analisarEmpresa(supabase, empresaId, OPENROUTER_API_KEY, requestId));
+        resultados.push(await analisarEmpresa(supabase, empresaId, DEEPSEEK_API_KEY, requestId));
       } catch (erro) {
         const msg = erro instanceof Error ? erro.message : 'Erro desconhecido';
         log.error(`[executar-analise-preditiva] Falha na empresa ${empresaId}:`, {

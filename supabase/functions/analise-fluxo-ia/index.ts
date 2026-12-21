@@ -10,6 +10,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('analise-fluxo-ia');
 
 const DadosFluxoSchema = z.object({
@@ -72,9 +73,9 @@ export const handler = async (req: Request): Promise<Response> => {
     const dados = validation.data;
     log.info('Dados validados para análise:', { context: { args: [dados] } });
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-    if (!OPENROUTER_API_KEY) {
-      throw new Error('OPENROUTER_API_KEY não configurada');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) {
+      throw new Error('DEEPSEEK_API_KEY não configurada');
     }
 
     const prompt = `Você é um CFO especialista em análise financeira. Analise os seguintes dados de fluxo de caixa e forneça insights acionáveis.
@@ -100,15 +101,15 @@ REGRAS:
 5. Sugira ações concretas`;
 
     const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://openrouter.ai/api/v1/chat/completions',
+      IA_CHAT_URL,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'google/gemini-3-flash-preview',
+          ...IA_PADRAO,
           messages: [
             {
               role: 'system',

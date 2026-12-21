@@ -13,6 +13,7 @@ import {
   montarAtualizacaoSucesso,
   montarRegistroInicial,
 } from './payload.ts';
+import { IA_CHAT_URL, IA_PADRAO, lerTextoDoPdf } from '../_shared/ia.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -61,10 +62,10 @@ serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
-      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+      const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
       // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
       // baixar o arquivo ou gastar chamada de IA.
-      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
+      if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
       try {
         const supabase = createClient(
@@ -120,18 +121,23 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
+        const conteudoNota =
+          arquivo_base64 && arquivo_tipo === 'application/pdf'
+            ? { type: 'text', text: await lerTextoDoPdf(DEEPSEEK_API_KEY, arquivo_base64) }
+            : { type: 'image_url', image_url: { url: imageUrl } };
+
         // O timeout evita que um upstream travado segure o worker da edge até
         // o limite da plataforma — o registro fica preso em 'processando'.
         const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-          'https://openrouter.ai/api/v1/chat/completions',
+          IA_CHAT_URL,
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              model: 'google/gemini-3-flash-preview',
+              ...IA_PADRAO,
               messages: [
                 {
                   role: 'system',
@@ -142,7 +148,7 @@ serve(
                   role: 'user',
                   content: [
                     { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                    { type: 'image_url', image_url: { url: imageUrl } },
+                    conteudoNota,
                   ],
                 },
               ],

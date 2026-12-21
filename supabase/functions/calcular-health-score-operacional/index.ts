@@ -12,6 +12,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -165,11 +166,11 @@ async function calcularEmpresa(client: ReturnType<typeof createClient>, empresaI
 }
 
 async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
-  const apiKey = Deno.env.get('OPENROUTER_API_KEY');
+  const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
     const { response: resp, text: respText } = await fetchComTimeout(
-      'https://openrouter.ai/api/v1/chat/completions',
+      IA_CHAT_URL,
       {
         method: 'POST',
         headers: {
@@ -177,7 +178,7 @@ async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'google/gemini-3-flash-preview',
+          ...IA_PADRAO,
           messages: [
             {
               role: 'system',
