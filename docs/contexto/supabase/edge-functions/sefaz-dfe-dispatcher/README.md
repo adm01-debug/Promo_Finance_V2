@@ -4,7 +4,7 @@
 |---|---|
 | nome | sefaz-dfe-dispatcher |
 | status | ACTIVE |
-| versão | 174 |
+| versão | 175 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sefaz-dfe-dispatcher/index.ts |
 | import_map |  |
