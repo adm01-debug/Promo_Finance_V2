@@ -272,46 +272,48 @@ async function consultar(
   });
 }
 
-Deno.serve(
-  withEdgeObservability('registro-operacional', async (req) => {
-    const cors = corsHeadersPara(req);
-    if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+// Handler exportado para teste: `import.meta.main` fica falso quando o modulo
+// e importado, entao o servidor nao sobe dentro do teste.
+export const handler = withEdgeObservability('registro-operacional', async (req) => {
+  const cors = corsHeadersPara(req);
+  if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
-    const logger = createLogger('registro-operacional', getRequestId(req));
-    const admin = createClient(URL_SB, SERVICE ?? ANON);
+  const logger = createLogger('registro-operacional', getRequestId(req));
+  const admin = createClient(URL_SB, SERVICE ?? ANON);
 
-    try {
-      if (req.method !== 'POST') {
-        return problem(req, 'METHOD_NOT_ALLOWED', 'Método não permitido');
-      }
-      const bruto = await req.json().catch(() => null);
-      const parsed = CorpoSchema.safeParse(bruto);
-      if (!parsed.success) {
-        return problem(req, 'VALIDATION_ERROR', 'Payload inválido');
-      }
-      const corpo = parsed.data;
-
-      const autz = await autorizar(req, admin, corpo.empresaId);
-      if ('erro' in autz) return autz.erro;
-
-      if (corpo.action === 'consultar') {
-        if (!corpo.registroId) {
-          return problem(req, 'VALIDATION_ERROR', 'registroId obrigatório para consultar');
-        }
-        return await consultar(req, admin, corpo.registroId, corpo.empresaId);
-      }
-
-      if (!corpo.tipo || !corpo.titulo) {
-        return problem(req, 'VALIDATION_ERROR', 'tipo e titulo são obrigatórios para registrar');
-      }
-
-      return await registrar(req, admin, logger, corpo as CorpoRegistro, autz.userId);
-    } catch (err) {
-      const msg = mensagemErro(err);
-      logger.error('fn_failure', { error_message: msg, status_code: 500 });
-      await segundoPlano(logger.flush());
-      // Detalhe fica no log; ao cliente vai mensagem genérica sem internals.
-      return problem(req, 'INTERNAL', 'Erro ao registrar o fato');
+  try {
+    if (req.method !== 'POST') {
+      return problem(req, 'METHOD_NOT_ALLOWED', 'Método não permitido');
     }
-  })
-);
+    const bruto = await req.json().catch(() => null);
+    const parsed = CorpoSchema.safeParse(bruto);
+    if (!parsed.success) {
+      return problem(req, 'VALIDATION_ERROR', 'Payload inválido');
+    }
+    const corpo = parsed.data;
+
+    const autz = await autorizar(req, admin, corpo.empresaId);
+    if ('erro' in autz) return autz.erro;
+
+    if (corpo.action === 'consultar') {
+      if (!corpo.registroId) {
+        return problem(req, 'VALIDATION_ERROR', 'registroId obrigatório para consultar');
+      }
+      return await consultar(req, admin, corpo.registroId, corpo.empresaId);
+    }
+
+    if (!corpo.tipo || !corpo.titulo) {
+      return problem(req, 'VALIDATION_ERROR', 'tipo e titulo são obrigatórios para registrar');
+    }
+
+    return await registrar(req, admin, logger, corpo as CorpoRegistro, autz.userId);
+  } catch (err) {
+    const msg = mensagemErro(err);
+    logger.error('fn_failure', { error_message: msg, status_code: 500 });
+    await segundoPlano(logger.flush());
+    // Detalhe fica no log; ao cliente vai mensagem genérica sem internals.
+    return problem(req, 'INTERNAL', 'Erro ao registrar o fato');
+  }
+});
+
+if (import.meta.main) Deno.serve(handler);
