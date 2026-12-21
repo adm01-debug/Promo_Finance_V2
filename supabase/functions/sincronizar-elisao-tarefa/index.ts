@@ -1,7 +1,7 @@
 // Edge Function: sincronizar-elisao-tarefa
 // RB-023: a tarefa de recuperacao fiscal (oportunidade de elisao) vira Tarefa no
 // modulo de tarefas do proprio sistema. O Bitrix24 nao participa mais deste fluxo
-// (acao `sync_elisao_task` do `bitrix24-sync` fica legada e sem consumidor).
+// (a antiga edge `bitrix24-sync` foi removida na substituicao do Bitrix24).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
