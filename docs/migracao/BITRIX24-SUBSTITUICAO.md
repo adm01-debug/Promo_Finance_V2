@@ -90,8 +90,8 @@ operacionais: `useBitrixConexao`, `BitrixConexaoStatus`, `BitrixEstagiosPanel`,
 `regraAlertaModel` (`notify_bitrix24_task`, `bitrix24_user_ids`), `hooks/useBitrix24.ts`,
 `lib/bitrix/*`, `components/bitrix/*`, `components/integracoes/*`.
 
-Colunas `bitrix_*` e tabelas `bitrix%*` **não** foram apagadas: estão vazias (medido acima) e
-remover coluna é irreversível. Ficam inertes até a Fase 4.
+Colunas `bitrix_*` e tabelas `bitrix%*` **não** foram apagadas nesta entrega: estão vazias (medido
+acima) e remover coluna é irreversível. Ficam inertes até a Fase 4 de banco (seção 8.1).
 
 ## 5. Verificação executada
 
@@ -160,8 +160,8 @@ Estado em 2026-12-21 (PR #1268): a Fase 4 de código foi executada.
   removidas (só a `bitrix24-sync` as consumia). `BITRIX24_WEBHOOK_SECRET` fica, pelo webhook aposentado.
 - `bitrix24-webhook` continua publicado e dormente de propósito (seção 7 acima).
 
-Fica para a Fase 4 de banco (regra 8 — migration em PR própria, depois do deploy): apagar as colunas
-`bitrix_*` e as tabelas `bitrix%*`.
+A Fase 4 de banco (regra 8 — migration em PR própria, depois do deploy) apaga as colunas `bitrix_*`
+e as tabelas `bitrix%*`; está escrita na migration `20261224000400` e descrita na seção 8.1.
 
 ## 8. Fase 4 — aposentar (quando e como)
 
@@ -172,5 +172,46 @@ Depois de a migration estar em produção e o Registro Operacional em uso:
 2. **Conferir**: `SELECT count(*) FROM registro_operacional WHERE tipo='elisao.tarefa'` igual ao
    número de tarefas com `empresa_id` e o mesmo `origem_id` de cada uma.
 3. **Remover telas dormentes** listadas na seção 4 (apagar arquivo, não desligar por feature flag).
-4. **Só então** remover colunas `bitrix_*` (uma migration por coluna, com `DROP COLUMN`) e as
-   tabelas `bitrix%*` — nessa ordem, confirmando 0 linhas e 0 referências antes de cada passo.
+   Feito na Fase 3 (seção 7).
+4. **Só então** remover colunas `bitrix_*` e as tabelas `bitrix%*` — nessa ordem, confirmando
+   0 linhas e 0 referências antes de cada passo.
+
+### 8.1 Fase 4 de banco — executada na migration `20261224000400` (PR #1268, regra 8)
+
+Migration: `supabase/migrations/20261224000400_bitrix24_fase4_apaga_colunas_e_tabelas.sql`.
+Aguarda aplicação em produção pelo dono (DDL, regra 8). O que ela faz, em ordem:
+
+1. **Colunas de negócio** (26 pares tabela/coluna): confere `0` valores preenchidos e só então
+   `ALTER TABLE … DROP COLUMN IF EXISTS`. Tabela/coluna inexistente é pulada (`to_regclass` +
+   `information_schema.columns`), porque várias só existem no replay.
+   Exceção: `alert_configurations.notify_bitrix24_task` (boolean `DEFAULT false`) usa
+   `WHERE col IS TRUE` — o que não pode existir é aviso **ligado** para o Bitrix24.
+2. **Tabelas de integração** (6): `bitrix24_activities`, `bitrix24_tokens`, `bitrix_oauth_tokens`,
+   `bitrix_field_mappings`, `bitrix_sync_logs`, `bitrix_webhook_events`. Aborta se houver
+   qualquer linha; `DROP TABLE … CASCADE`.
+   Exceção medida no replay: `bitrix_field_mappings` nasce com o seed de 13 linhas da migration
+   `20251214201733` (mapeamento de campos do CRM legado). Em produção mediu **0 linhas**. A
+   migration só apaga se TODAS as linhas forem exatamente essas 13 (conferido linha a linha via
+   `EXCEPT` contra o seed); qualquer linha diferente aborta.
+3. **Função legada**: `DROP FUNCTION IF EXISTS public.trigger_bitrix24_sync() CASCADE`
+   (referencia `bitrix24_sync`, tabela que não existe; sem gatilho ligado).
+4. **`bitrix24_stage_mappings` NÃO é apagada**: desde `20261214100600` guarda o status interno do
+   título (`status_interno` ↔ `lalamove_status`) e tem gatilho próprio
+   (`fn_bitrix_stage_mappings_sync_status`), que também fica.
+
+Limpeza de código/infra na mesma entrega: `types.ts` (blocos das 6 tabelas e colunas `bitrix_*`
+removidos; `bitrix24_stage_mappings` reduzida a `id`, `created_at`, `lalamove_status`,
+`status_interno`), `useAnomaliasDetectadas.ts`, `audit-priority.ts`,
+`EntidadeRelacionadaCard.tsx`, `test-anon-surface.ts`, `test-privilege-baseline.sql` e
+`allowed-empresa-id-nullable.json`.
+
+**Pendente pós-aplicação em produção** (o baseline do Gate #26 e as allowlists comparam contra o
+banco real, por isso não mudam antes da migration rodar): rodar
+`scripts/integrity/dump-baseline.sh` e atualizar `expected-policies.json`, `schema-counts.json`,
+`test-canonical-db-gates.mjs` (`bitrix_oauth_tokens`) e `check-colunas-select.mjs`
+(`clientes.bitrix_*`, `bitrix_oauth_tokens.invalidado_*`) em PR `fix(ci)` — mesmo padrão de
+#1238/#1235/#1133.
+
+Verificação local do replay desde o zero: `aplicados=1264 falharam=0 total=1264`; gates
+`17_fk_sem_indice.sql` (0 fail), `16_isolamento_empresa.sql` (6, entre elas
+`bitrix24_stage_mappings`) e `17_tenant_empresa_id.sql` (pass, sem isenção órfã).
