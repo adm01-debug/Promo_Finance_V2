@@ -22,7 +22,7 @@ import { validateContract } from '../_shared/contract-validator.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { parseDoc } from '../_shared/sefaz/parser.ts';
+import { parseDoc, detectSchema } from '../_shared/sefaz/parser.ts';
 import { extrairIbscbs } from '../_shared/nfe/ibscbs.ts';
 import { extrairItens, itensParaRpc } from '../_shared/nfe/itens.ts';
 import { uploadNfeXml } from '../_shared/nfe/xml-storage.ts';
@@ -246,6 +246,13 @@ export function createHandler(deps?: Partial<Dependencias>) {
 
       const doc = parseDoc(xml);
       if (!doc || doc.kind !== 'nfe') {
+        const schema = detectSchema(xml);
+        if (schema === 'procNFe' || schema === 'resNFe') {
+          return json(422, {
+            error: 'chave_acesso_invalida',
+            message: 'A chave de acesso do XML nao fecha o digito verificador.',
+          });
+        }
         return json(422, { error: 'xml_nao_e_nfe', message: 'O XML recebido nao e uma NF-e.' });
       }
       if (doc.schemaTipo !== 'procNFe') {
@@ -253,9 +260,6 @@ export function createHandler(deps?: Partial<Dependencias>) {
           error: 'xml_sem_itens',
           message: 'Resumo (resNFe) nao traz itens nem grupo IBS/CBS.',
         });
-      }
-      if (!/^\d{44}$/.test(doc.chaveAcesso)) {
-        return json(422, { error: 'chave_acesso_invalida' });
       }
 
       // A NF-e de saida tem que ser emitida pela empresa da sessao. O `id` do
