@@ -7,7 +7,7 @@ limitação tenant-agnóstica de `has_role()`: `docs/ADR-003-PAPEIS-POR-EMPRESA.
 ## Papéis (`public.app_role`)
 
 | Papel          | Definição                                                                                 | Escopo                        |
-| -------------- | ----------------------------------------------------------------------------------------- | ----------------------------- |
+| -------------- | ----------------------------------------------------------------------------------------- | ------------------------------ |
 | `admin`        | Administrador — **global** por construção (sem `empresa_id` em `user_roles`, ver ADR-003) | plataforma                    |
 | `financeiro`   | Opera e aprova lançamentos, conciliação, cobrança                                         | empresa (via `user_empresas`) |
 | `operacional`  | Cadastros e movimentações sem aprovação                                                   | empresa                       |
@@ -20,12 +20,12 @@ Papéis de organização (`OrgPapel`, não confundir com `app_role`): `RESPONSAV
 ## Rotas privilegiadas (`src/routes/*Routes.tsx` + `ProtectedRoute`)
 
 As rotas do app exigem autenticação (`ProtectedRoute`); `requiredRoles` é usado
-apenas nas 30 rotas abaixo (lidas de `src/routes/*Routes.tsx`; o teste
+apenas nas 31 rotas abaixo (lidas de `src/routes/*Routes.tsx`; o teste
 `src/routes/__tests__/matriz-papeis.contract.test.ts` falha se esta tabela
 divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 
 | Rota                              | `requiredRoles`       | Arquivo                |
-| --------------------------------- | --------------------- | ---------------------- |
+| --------------------------------- | --------------------- | ----------------------- |
 | `/usuarios`                       | `admin`               | `adminRoutes.tsx`      |
 | `/audit-logs`                     | `admin`               | `adminRoutes.tsx`      |
 | `/seguranca`                      | `admin`               | `adminRoutes.tsx`      |
@@ -46,6 +46,7 @@ divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 | `/admin/filtros-compartilhados`   | `admin`               | `adminRoutes.tsx`      |
 | `/admin/api`                      | `admin`               | `adminRoutes.tsx`      |
 | `/admin/campos-customizados`      | `admin`               | `adminRoutes.tsx`      |
+| `/admin/alcada-pagamento`         | `admin`               | `adminRoutes.tsx`      |
 | `/admin/insights-ia`              | `admin`, `financeiro` | `adminRoutes.tsx`      |
 | `/admin/insights-ia/anomalia/:id` | `admin`, `financeiro` | `adminRoutes.tsx`      |
 | `/admin/auditoria-ia`             | `admin`, `financeiro` | `adminRoutes.tsx`      |
@@ -75,7 +76,7 @@ negativo em `e2e/auth/admin-rbac.e2e.ts` (roda só com
 ## Edge Functions — padrão de autorização
 
 | Guard                                              | Função                      | Uso                                                                      |
-| -------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------ |
+| --------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------- |
 | `exigirUsuarioAutenticado`                         | JWT válido                  | Todas as funções de usuário                                              |
 | `exigirVinculoEmpresa` / `exigirUsuarioComEmpresa` | JWT + `user_empresas` ativa | Funções escopo-empresa (~31 chamam `user_empresas`)                      |
 | `has_role('admin')`                                | Papel global                | ~17 funções — desvio global conhecido (ADR-003)                          |
@@ -89,7 +90,7 @@ O controle de alcance de dados é **RLS + `user_empresas`**, não `has_role`
 (tenant-agnóstico). Grupos críticos:
 
 | Grupo           | Tabelas (exemplos)                                                         | Controle                                          |
-| --------------- | -------------------------------------------------------------------------- | ------------------------------------------------- |
+| --------------- | --------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Financeiro      | `lancamentos`, `contas_pagar`, `contas_receber`, `movimentacoes_bancarias` | RLS por `empresa_id`                              |
 | Fiscal/SEFAZ    | `nfe_documentos`, `sped_*`, `obrigacoes_fiscais`                           | RLS por `empresa_id`                              |
 | Identidade      | `profiles`, `user_roles`, `user_empresas`, `user_sessions`                 | RLS por `user_id`/`empresa_id`                    |
