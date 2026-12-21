@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3ff976a364cd752f54b1649472da286b5f54985",
+  "commit": "0aa35b539a303533e2469a0e54491fbb1b93aebc",
   "branch": "main",
-  "data_commit": "2026-12-21T07:52:44-03:00",
+  "data_commit": "2026-12-21T15:20:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0aa35b5",
+    "data": "2026-12-21",
+    "assunto": "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)"
+   },
    {
     "sha": "c3ff976",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "7ca650a",
     "data": "2026-12-16",
     "assunto": "fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)"
-   },
-   {
-    "sha": "94ecd98",
-    "data": "2026-12-16",
-    "assunto": "fix(ci): retrato do Gate #26 acompanha a permissao removida pela FIN-23 (#1238)"
    }
   ],
-  "arquivos_mudados_7d": 257,
+  "arquivos_mudados_7d": 246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,14 +203,14 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "env.manifest.json",
-    "mudancas": 14
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "env.manifest.json",
     "mudancas": 14
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/configuracoes/SistemaTab.tsx",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Integracoes.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 376
+    "commits": 377
    },
    {
     "autor": "Copilot",
@@ -317,7 +317,7 @@
    },
    {
     "autor": "Claude",
-    "commits": 3
+    "commits": 2
    },
    {
     "autor": "validacao",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5248,
+  "arquivos_total": 5249,
   "arquivos_codigo": 3404,
   "linhas_codigo": 583092,
   "rotas": 135,
@@ -337,9 +337,9 @@
   "componentes": 1105,
   "hooks": 348,
   "edge_functions": 123,
-  "tabelas": 342,
-  "migrations": 1254,
-  "cron_jobs": 40,
+  "tabelas": 365,
+  "migrations": 1255,
+  "cron_jobs": 42,
   "testes": 1013,
   "workflows": 21,
   "scripts": 137,
@@ -1160,10 +1160,7 @@
   ],
   "rpcs_sem_definicao": [
    "get_cron_run_history",
-   "pg_try_advisory_lock",
-   "tarefas_api_atualizar",
-   "tarefas_api_listar",
-   "tarefas_processar_evento"
+   "pg_try_advisory_lock"
   ],
   "componentes_orfaos": [
    "src/components/contabilidade/sped-ecd-atoms.tsx",

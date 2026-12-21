@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c3ff976a364cd752f54b1649472da286b5f54985` (2026-12-21T07:52:44-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0aa35b539a303533e2469a0e54491fbb1b93aebc` (2026-12-21T15:20:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3257), SQL (1351), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3257), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5248 |
+| arquivos_total | 5249 |
 | arquivos_codigo | 3404 |
 | linhas_codigo | 583092 |
 | rotas | 135 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1105 |
 | hooks | 348 |
 | edge_functions | 123 |
-| tabelas | 342 |
-| migrations | 1254 |
-| cron_jobs | 40 |
+| tabelas | 365 |
+| migrations | 1255 |
+| cron_jobs | 42 |
 | testes | 1013 |
 | workflows | 21 |
 | scripts | 137 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
 - docs: docs (61), (raiz) (19), .github (2)
-- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (80%)"}
+- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -455,6 +455,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `pgss_baseline_cleanup` 0 4 1 * * (20260712220428_307d75db-6942-4dc3-9416-60e40dce8334.sql)
 - `pgss-weekly-baseline` 0 4 * * 0 (20260825130000_fixes_phd_validation.sql)
 - `processar-regua-cobranca-diario` 0 9 * * * (20260825130000_fixes_phd_validation.sql)
+- `promo-tarefas-robos` * * * * * (20261221115000_promo_tarefas_modelo.sql)
+- `promo-tarefas-varrer-atrasos` 15 11 * * 1-5 (20261221115000_promo_tarefas_modelo.sql)
 - `recarregar-seeds-fiscais-diario` 0 0 * * * (20261218100000_cron_recarregar_seeds_fiscais_real.sql)
 - `refresh-benchmark-setorial-weekly` 0 3 * * 0 (20260418140233_7d5861e9-57bc-4df3-827b-b9fda80cc806.sql)
 - `refresh-performance-alerts-weekly` 45 3 * * * (20260712194623_6779ec03-860d-4d19-89b2-044aa6594ba8.sql)
@@ -488,7 +490,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
-- rpcs_sem_definicao: 5 — ex.: get_cron_run_history, pg_try_advisory_lock, tarefas_api_atualizar
+- rpcs_sem_definicao: 2 — ex.: get_cron_run_history, pg_try_advisory_lock
 - componentes_orfaos: 24 — ex.: src/components/contabilidade/sped-ecd-atoms.tsx, src/components/nfe/SefazStatusPanel.tsx, src/components/reforma-tributaria/KPIComparativo.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
@@ -501,9 +503,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (26)
-- scripts/integrity/baseline/schema-counts.json (23)
+- scripts/integrity/baseline/schema-counts.json (24)
+- scripts/integrity/baseline/expected-policies.json (15)
 - env.manifest.json (14)
-- scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (12)
 - package.json (12)
 - bun.lock (11)
@@ -685,6 +687,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `0aa35b5` infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)
 - 2026-12-21 `c3ff976` feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)
 - 2026-12-20 `ce1e1d6` feat: ação "Pagar via PIX" em Contas a Pagar (RB-228 parte 1) (#1256)
 - 2026-12-18 `4bbb795` docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)
@@ -699,7 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4a4d0cc` fix(fis09): heatmap tributario anual com dado real (#1195)
 - 2026-12-17 `892a669` infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)
 - 2026-12-17 `a65c205` chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)
-- 2026-12-17 `89c64c4` fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

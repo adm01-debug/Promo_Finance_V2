@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3ff976a36` · branch `main` · 2026-12-21 10:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0aa35b539a` · branch `main` · 2026-12-21 19:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +566 linhas — lista completa em `context.json` | | | | | | |
+| … +576 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
 | `feedback_conciliacao_ia` | `created_at` | default now() |
-| … +2688 linhas — lista completa em `context.json` | | |
+| … +2769 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +17 linhas — lista completa em `context.json` | | | | |
+| … +23 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1225,11 +1225,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `arquivar_competencia_financeira` | Somente administrador ou financeiro pode arquivar. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Tabela não permitida. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Mês não encontrado. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| … +10 linhas — lista completa em `context.json` | | |
+| `tarefas_prazo_horas_uteis` | prazo_horas_uteis_longe_demais: % horas | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `tarefas_horas_uteis_entre` | horas_uteis_entre_longe_demais: % a % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `tarefas_proximo_dia_util` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `tarefas_ultimo_dia_util_ate` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +42 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1355,6 +1355,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fornecedor_creditos` | `status` | `ativo`, `cancelado`, `esgotado` | `ativo` |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
+| `tarefa_robo_execucoes` | `status` | `erro`, `ignorada`, `morta`, `ok`, `pendente` | `pendente` |
+| `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -5655,9 +5657,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
-| `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
-| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
-| `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| `from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +8 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
