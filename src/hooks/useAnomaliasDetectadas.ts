@@ -32,6 +32,8 @@ export interface Anomalia {
   resolvida_por: string | null;
   observacoes: string | null;
   bitrix_task_id: string | null;
+  /** RB-022: tarefa da revisão no módulo de tarefas (antes ia para o Bitrix24). */
+  tarefa_id?: string | null;
 }
 
 export function useAnomaliasDetectadas(filtroStatus?: Anomalia['status']) {
