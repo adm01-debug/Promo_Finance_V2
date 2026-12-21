@@ -2,11 +2,7 @@
  * RBT12 derivado do caixa real: fallback para empresa que nunca simulou regime.
  */
 import { describe, expect, it } from 'vitest';
-import {
-  mesclarRbt12,
-  rbt12PorRecebimentos,
-  type ContaRecebidaRbt12,
-} from '../rbt12-por-empresa';
+import { mesclarRbt12, rbt12PorRecebimentos, type ContaRecebidaRbt12 } from '../rbt12-por-empresa';
 
 const REF = new Date('2026-12-17T12:00:00.000Z');
 
@@ -27,20 +23,14 @@ function conta(over: Partial<ContaRecebidaRbt12>): ContaRecebidaRbt12 {
 describe('rbt12PorRecebimentos', () => {
   it('soma o que foi recebido dentro dos ultimos 12 meses', () => {
     const mapa = rbt12PorRecebimentos(
-      [
-        conta({ valor: 30_000 }),
-        conta({ valor: 20_000, data_emissao: '2026-02-10' }),
-      ],
+      [conta({ valor: 30_000 }), conta({ valor: 20_000, data_emissao: '2026-02-10' })],
       REF
     );
     expect(mapa).toEqual({ e1: 50_000 });
   });
 
   it('ignora conta cuja competencia caiu antes da janela', () => {
-    const mapa = rbt12PorRecebimentos(
-      [conta({ valor: 30_000, data_emissao: '2025-01-10' })],
-      REF
-    );
+    const mapa = rbt12PorRecebimentos([conta({ valor: 30_000, data_emissao: '2025-01-10' })], REF);
     expect(mapa).toEqual({});
   });
 

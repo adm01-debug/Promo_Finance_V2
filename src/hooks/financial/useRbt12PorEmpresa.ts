@@ -35,7 +35,9 @@ export function useRbt12PorEmpresa() {
       inicio.setUTCFullYear(inicio.getUTCFullYear() - 1);
       const { data: contas, error: erroContas } = await supabase
         .from('contas_receber')
-        .select('empresa_id, valor, valor_recebido, valor_final, data_emissao, data_vencimento, data_recebimento, status')
+        .select(
+          'empresa_id, valor, valor_recebido, valor_final, data_emissao, data_vencimento, data_recebimento, status'
+        )
         .is('deleted_at', null)
         .gte('data_vencimento', inicio.toISOString().slice(0, 10));
       // Caixa real é complemento: falhar aqui não pode derrubar a sugestão que

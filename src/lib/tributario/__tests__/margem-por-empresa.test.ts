@@ -50,10 +50,7 @@ describe('margemPorEmpresa', () => {
         mov({ valor_efetivo: 999_999, status: 'cancelado' }),
         mov({ valor_efetivo: 888_888, status: 'pendente' }),
       ],
-      [
-        mov({ valor_efetivo: 20_000 }),
-        mov({ valor_efetivo: 777_777, status: 'cancelado' }),
-      ],
+      [mov({ valor_efetivo: 20_000 }), mov({ valor_efetivo: 777_777, status: 'cancelado' })],
       REF
     );
     expect(mapa.e1).toBe(80);
@@ -82,7 +79,10 @@ describe('margemPorEmpresa', () => {
 
   it('separa empresas diferentes', () => {
     const mapa = margemPorEmpresa(
-      [mov({ empresa_id: 'a', valor_efetivo: 10_000 }), mov({ empresa_id: 'b', valor_efetivo: 10_000 })],
+      [
+        mov({ empresa_id: 'a', valor_efetivo: 10_000 }),
+        mov({ empresa_id: 'b', valor_efetivo: 10_000 }),
+      ],
       [mov({ empresa_id: 'a', valor_efetivo: 5_000 })],
       REF
     );
