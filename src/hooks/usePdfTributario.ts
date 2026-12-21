@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { openExternal } from '@/lib/open-external';
 
 interface GerarPdfParams {
   empresaId: string;
@@ -44,26 +43,24 @@ export function useGerarPdfTributario() {
   });
 }
 
-interface EnviarBitrixParams {
+interface EnviarAnaliseParams {
   empresaId: string;
   signedUrl: string;
   empresaNome: string;
   periodo: string;
   regimeRecomendado: string;
   economiaAnual: number;
-  dealId?: string;
 }
 
-interface BitrixResponse {
+interface EnvioAnaliseResponse {
   success: boolean;
-  dealId: string | null;
-  dealUrl: string | null;
-  /** `zapp` = recado entregue ao time; `bitrix24` = só o registro no CRM saiu. */
-  canal: 'zapp' | 'bitrix24';
+  registroId: string | null;
+  /** `zapp` = recado entregue ao time; `interno` = só o registro no histórico saiu. */
+  canal: 'zapp' | 'interno';
 }
 
-export function useEnviarBitrix24Tributario() {
-  return useMutation<BitrixResponse, Error, EnviarBitrixParams>({
+export function useEnviarAnaliseTributaria() {
+  return useMutation<EnvioAnaliseResponse, Error, EnviarAnaliseParams>({
     mutationFn: async (params) => {
       const { data, error } = await supabase.functions.invoke('enviar-bitrix24-tributario', {
         body: params,
@@ -71,18 +68,15 @@ export function useEnviarBitrix24Tributario() {
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
         throw new Error('Falha ao enviar a análise');
-      return data as BitrixResponse;
+      return data as EnvioAnaliseResponse;
     },
     onSuccess: (data) => {
       if (data.canal === 'zapp') {
         toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)');
         return;
       }
-      toast.success('Análise registrada no CRM', {
-        description: data.dealId ? `Deal #${data.dealId}` : undefined,
-        action: data.dealUrl
-          ? { label: 'Abrir no CRM', onClick: () => openExternal(data.dealUrl!) }
-          : undefined,
+      toast.success('Análise registrada no Finance', {
+        description: 'O WhatsApp do time não está configurado; o registro ficou salvo no histórico.',
       });
     },
     onError: (e) => toast.error(`Erro ao enviar a análise: ${e.message}`),
