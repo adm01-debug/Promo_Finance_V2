@@ -8,10 +8,10 @@ import type { Database } from '@/integrations/supabase/types';
 
 interface AcoesTabProps {
   tarefasAcionaveis: Database['public']['Tables']['elisao_tarefas_acionaveis']['Row'][];
-  sincronizarBitrix: { mutate: (id: string) => void; isPending: boolean };
+  registrarTarefa: { mutate: (id: string) => void; isPending: boolean };
 }
 
-export function AcoesTab({ tarefasAcionaveis, sincronizarBitrix }: AcoesTabProps) {
+export function AcoesTab({ tarefasAcionaveis, registrarTarefa }: AcoesTabProps) {
   return (
     <TabsContent value="acoes" className="space-y-4 mt-4">
       {tarefasAcionaveis.length === 0 ? (
@@ -24,16 +24,9 @@ export function AcoesTab({ tarefasAcionaveis, sincronizarBitrix }: AcoesTabProps
             <CardHeader className="pb-2">
               <div className="flex justify-between items-start">
                 <CardTitle className="text-base">{t.titulo}</CardTitle>
-                <Badge
-                  variant={
-                    (t.bitrix_sync_status ?? 'pendente') === 'sincronizado' ? 'success' : 'outline'
-                  }
-                  className="gap-1"
-                >
-                  {(t.bitrix_sync_status ?? 'pendente') === 'sincronizado' && (
-                    <CheckCircle2 className="h-3 w-3" />
-                  )}
-                  Bitrix: {(t.bitrix_sync_status ?? 'pendente').replace('_', ' ')}
+                <Badge variant={t.sincronizado_em ? 'success' : 'outline'} className="gap-1">
+                  {t.sincronizado_em && <CheckCircle2 className="h-3 w-3" />}
+                  {t.sincronizado_em ? 'Tarefa registrada' : 'Sem tarefa'}
                 </Badge>
               </div>
             </CardHeader>
@@ -50,13 +43,11 @@ export function AcoesTab({ tarefasAcionaveis, sincronizarBitrix }: AcoesTabProps
                   size="sm"
                   variant="outline"
                   className="gap-2"
-                  onClick={() => sincronizarBitrix.mutate(t.id)}
-                  disabled={sincronizarBitrix.isPending}
+                  onClick={() => registrarTarefa.mutate(t.id)}
+                  disabled={registrarTarefa.isPending}
                 >
-                  <RefreshCw
-                    className={`h-4 w-4 ${sincronizarBitrix.isPending && 'animate-spin'}`}
-                  />
-                  {t.bitrix_task_id ? 'Atualizar no Bitrix24' : 'Criar Tarefa no Bitrix24'}
+                  <RefreshCw className={`h-4 w-4 ${registrarTarefa.isPending && 'animate-spin'}`} />
+                  {t.sincronizado_em ? 'Atualizar tarefa' : 'Criar tarefa'}
                 </Button>
               </div>
             </CardContent>

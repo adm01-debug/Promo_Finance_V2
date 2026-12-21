@@ -327,16 +327,19 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
       onError: (e: Error) => toast.error(e.message),
     }),
 
-    sincronizarBitrix: useMutation({
+    // RB-023: a tarefa de recuperacao fiscal vira Tarefa no modulo de tarefas.
+    registrarTarefa: useMutation({
       mutationFn: async (tarefaId: string) => {
-        const { data, error } = await supabase.functions.invoke('bitrix24-sync', {
-          body: { action: 'sync_elisao_task', params: { id: tarefaId } },
+        const { data, error } = await supabase.functions.invoke('sincronizar-elisao-tarefa', {
+          body: { tarefaId },
         });
         if (error) throw error;
-        return data;
+        return data as { success?: boolean; taskId?: string; action?: string };
       },
-      onSuccess: () => {
-        toast.success('Tarefa sincronizada com Bitrix24');
+      onSuccess: (data) => {
+        toast.success(
+          data?.action === 'created' ? 'Tarefa criada no modulo de tarefas' : 'Tarefa atualizada'
+        );
         queryClient.invalidateQueries({ queryKey: ['elisao-tarefas-acionaveis', empresaId] });
       },
       onError: (e: Error) => toast.error(e.message),
