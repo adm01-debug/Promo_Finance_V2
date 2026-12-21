@@ -169,6 +169,11 @@ export const navGroups: NavGroup[] = [
         href: '/admin/campos-customizados',
         highlight: true,
       },
+      {
+        icon: ShieldCheck,
+        href: '/admin/alcada-pagamento',
+        highlight: true,
+      },
       { icon: Code2, href: '/tributario/arquitetura' },
 
       { sectionHeader: 'Integrações', icon: Building2, href: '/bitrix24' },
