@@ -4198,3 +4198,14 @@ end;
 $$;
 revoke all on function public.promo_tarefas_agenda_saude() from public, anon, authenticated;
 grant execute on function public.promo_tarefas_agenda_saude() to service_role;
+
+-- Gate 35 (retencao.toda_tabela_log_tem_politica): tarefa_eventos e o historico
+-- imutavel de cada tarefa (trigger tarefas_registrar_evento) e cresce a cada
+-- mudanca de tarefa. Mesma retencao das trilhas de auditoria (5 anos); a
+-- limpeza diaria usa public.retencao_politicas.
+insert into public.retencao_politicas (tabela, coluna, dias, filtro, motivo)
+select 'public.tarefa_eventos', 'criado_em', 1825, null,
+       'Historico de tarefas - retencao legal de 5 anos'
+ where not exists (
+   select 1 from public.retencao_politicas where tabela = 'public.tarefa_eventos'
+ );
