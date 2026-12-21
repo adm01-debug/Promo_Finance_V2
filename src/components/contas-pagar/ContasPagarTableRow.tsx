@@ -12,6 +12,7 @@ import {
   Tag,
   Banknote,
   History,
+  Zap,
 } from 'lucide-react';
 import { TableCell } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -57,6 +58,7 @@ export const ContasPagarTableRow = memo(
     onDelete,
     onRegistrarPagamento,
     onSolicitarAprovacao,
+    onPagarViaPix,
     estaAprovado,
     temSolicitacaoPendente,
     foiRejeitado,
@@ -318,6 +320,18 @@ export const ContasPagarTableRow = memo(
                 </DropdownMenuItem>
               )}
 
+              {(conta.status === 'pendente' ||
+                conta.status === 'vencido' ||
+                conta.status === 'parcial') &&
+                conta.fornecedor_id && (
+                  <DropdownMenuItem
+                    onClick={onPagarViaPix}
+                    className="gap-2 text-primary focus:text-primary focus:bg-primary/10"
+                  >
+                    <Zap className="h-4 w-4" /> Pagar via PIX
+                  </DropdownMenuItem>
+                )}
+
               {aguardandoSolicitacao && (
                 <DropdownMenuItem
                   onClick={onSolicitarAprovacao}
@@ -346,7 +360,7 @@ export const ContasPagarTableRow = memo(
       </>
     );
 
-    // Sem motion por linha (E-069): a lista é virtualizada e a animação de
+    // Sem motion por linha (E-069): a lista e virtualizada e a animacao de
     // entrada reanimava as linhas a cada scroll.
     return (
       <tr className="group hover:bg-card/[0.03] transition-all duration-300 border-none">

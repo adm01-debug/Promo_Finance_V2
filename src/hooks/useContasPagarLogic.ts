@@ -45,6 +45,7 @@ export function useContasPagarLogic() {
   const [ordenacao, setOrdenacao] = useState<string>('vencimento');
   const [formOpen, setFormOpen] = useState(false);
   const [pagamentoDialogOpen, setPagamentoDialogOpen] = useState(false);
+  const [pixDialogOpen, setPixDialogOpen] = useState(false);
   const [aprovacaoDialogOpen, setAprovacaoDialogOpen] = useState(false);
   const [contaParaAprovacao, setContaParaAprovacao] = useState<ContaPagarType | null>(null);
   const [selectedConta, setSelectedConta] = useState<ContaPagarType | null>(null);
@@ -478,6 +479,7 @@ export function useContasPagarLogic() {
     ordenacao,
     formOpen,
     pagamentoDialogOpen,
+    pixDialogOpen,
     aprovacaoDialogOpen,
     contaParaAprovacao,
     selectedConta,
@@ -527,6 +529,7 @@ export function useContasPagarLogic() {
     // Handlers
     setFormOpen,
     setPagamentoDialogOpen,
+    setPixDialogOpen,
     setAprovacaoDialogOpen,
     setSelectedConta,
     setEditingConta,
