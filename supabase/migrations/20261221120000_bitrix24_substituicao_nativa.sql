@@ -9,10 +9,12 @@
 --   * `elisao_tarefas_acionaveis` tem 5 linhas (2 pendentes, 2 em andamento,
 --     1 concluida) e nenhuma delas tem `bitrix_task_id` preenchido.
 --   Ou seja: o hub nunca foi conectado neste sistema. Nada de negócio mora lá,
---   mas três funções do produto ainda prometiam registrar algo no Bitrix:
---     - PDF tributário  -> Deal + comentário (e a UI oferecia "Abrir no CRM");
---     - SPED ECF/ECD    -> timeline + status do Deal;
---     - anomalia revisada -> Tarefa no Bitrix.
+--   mas o produto ainda prometia registrar algo no Bitrix:
+--     - PDF tributário    -> Deal + comentário (e a UI oferecia "Abrir no CRM");
+--     - SPED ECF/ECD      -> timeline + status do Deal + audit_logs;
+--     - anomalia revisada -> Tarefa no Bitrix;
+--     - boleto gerado     -> aviso ao time (hoje já sai pelo Zapp Web V2);
+--     - tarefa de elisão  -> Tarefa "[RECUPERAÇÃO FISCAL]" no Bitrix.
 --
 -- O QUE ESTA MIGRATION FAZ
 --   1. Cria o `registro_operacional` — o caderno da operação dentro do Finance.
@@ -23,8 +25,8 @@
 --   2. Cria `registro_operacional_publicar` — publica o fato no barramento de
 --      eventos (RB-004), que já existe em produção (`eventos_publicar`), para
 --      que outros sistemas da malha recebam sem acoplamento direto.
---   3. Migra o que existir de `elisao_tarefas_acionaveis` (hoje 0 linhas) para
---      não perder registro histórico caso tenham sido criados.
+--   3. Migra o que existir de `elisao_tarefas_acionaveis` (5 linhas em
+--      produção) para não perder o histórico das ações fiscais em andamento.
 --
 -- NÃO FAZ (de propósito): não remove as colunas `bitrix_*` nem apaga as tabelas
 -- `bitrix%*`. Elas ficam vazias e inertes até o cutover das telas (PR seguinte);
@@ -35,7 +37,7 @@
 -- 1. Caderno da operação -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.registro_operacional (
   id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  empresa_id        uuid REFERENCES public.empresas(id) ON DELETE CASCADE,
+  empresa_id        uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   tipo              text NOT NULL,
   titulo            text NOT NULL,
   resumo            text,
@@ -52,7 +54,7 @@ CREATE TABLE IF NOT EXISTS public.registro_operacional (
   responsavel_id    uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   criado_por        uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   -- Par idempotente do barramento: mesmo fato reenviado devolve o mesmo registro.
-  chave_unica       text UNIQUE,
+  chave_unica       text,
   concluido_em      timestamptz,
   criado_em         timestamptz NOT NULL DEFAULT now(),
   atualizado_em     timestamptz NOT NULL DEFAULT now()
@@ -63,6 +65,10 @@ COMMENT ON TABLE public.registro_operacional IS
 COMMENT ON COLUMN public.registro_operacional.chave_unica IS
   'Idempotência: o mesmo fato publicado duas vezes devolve o mesmo registro (mesma ideia de chave_unica do barramento de eventos).';
 
+-- Chave única por empresa, não global: dois tenants podem registrar o mesmo
+-- documento (mesmo CNPJ, mesma competência) sem colidir entre si.
+CREATE UNIQUE INDEX IF NOT EXISTS registro_operacional_empresa_chave_uidx
+  ON public.registro_operacional (empresa_id, chave_unica);
 CREATE INDEX IF NOT EXISTS registro_operacional_empresa_idx
   ON public.registro_operacional (empresa_id, criado_em DESC);
 CREATE INDEX IF NOT EXISTS registro_operacional_tipo_idx
@@ -79,6 +85,9 @@ BEGIN
   RETURN NEW;
 END;
 $$;
+
+-- Funcao de trigger: nao recebe chamada de fora, entao nao ganha EXECUTE.
+REVOKE ALL ON FUNCTION public.registro_operacional_touch() FROM PUBLIC;
 
 DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
 CREATE TRIGGER registro_operacional_touch
@@ -125,11 +134,18 @@ BEGIN
     coalesce(p_ids, '{}'::jsonb),
     p_chave_unica
   );
-EXCEPTION WHEN undefined_function THEN
+EXCEPTION
   -- Barramento ainda nao existir neste ambiente (ex.: banco de teste sem a
-  -- migration de eventos): o registro local continua valendo, so nao e
-  -- propagado. Nao e erro de negocio.
-  RETURN NULL;
+  -- migration de eventos) ou a chamada nao bater com a assinatura real:
+  -- o registro local continua valendo, so nao e propagado. Nao e erro de
+  -- negocio e nao pode derrubar o fato que o usuario acabou de registrar.
+  WHEN undefined_function OR undefined_object THEN
+    RETURN NULL;
+  WHEN OTHERS THEN
+    IF SQLERRM ILIKE '%function%does not exist%' THEN
+      RETURN NULL;
+    END IF;
+    RAISE;
 END;
 $$;
 
@@ -175,10 +191,11 @@ SELECT
   CASE WHEN t.status = 'concluida' THEN t.updated_at ELSE NULL END,
   'elisao.tarefa:' || t.id::text
 FROM public.elisao_tarefas_acionaveis t
-WHERE NOT EXISTS (
-  SELECT 1 FROM public.registro_operacional r
-  WHERE r.origem_tabela = 'elisao_tarefas_acionaveis' AND r.origem_id = t.id
-);
+WHERE t.empresa_id IS NOT NULL
+  AND NOT EXISTS (
+    SELECT 1 FROM public.registro_operacional r
+    WHERE r.origem_tabela = 'elisao_tarefas_acionaveis' AND r.origem_id = t.id
+  );
 
 -- 5. GRANT + RLS + policy na mesma migration --------------------------------
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.registro_operacional TO authenticated;
