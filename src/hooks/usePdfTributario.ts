@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 /**
  * Navegação para uma rota interna do próprio app (ex.: `/registro-operacional`).
@@ -50,35 +51,18 @@ export function useGerarPdfTributario() {
   });
 }
 
-<<<<<<< HEAD
-interface EnviarAnaliseParams {
-  empresaId: string;
-=======
 interface EnviarBitrixParams {
->>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
   signedUrl: string;
   empresaNome: string;
   periodo: string;
   regimeRecomendado: string;
   economiaAnual: number;
-<<<<<<< HEAD
-=======
   empresaId: string;
   dealId?: string;
->>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
 }
 
-interface EnvioAnaliseResponse {
+interface BitrixResponse {
   success: boolean;
-<<<<<<< HEAD
-  /**
-   * `zapp` = recado entregue ao time; `registro_interno` = fato registrado no
-   * proprio Finance (substituto nativo do Bitrix24).
-   */
-  canal: 'zapp' | 'registro_interno';
-  registroId?: string;
-  /** Rota interna do proprio Finance que abre o fato registrado. */
-=======
   dealId: string | null;
   dealUrl: string | null;
   /**
@@ -88,37 +72,23 @@ interface EnvioAnaliseResponse {
   canal: 'zapp' | 'registro_interno';
   registroId?: string;
   /** Rota interna do próprio Finance que abre o fato registrado. */
->>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
   registroUrl?: string;
   /** Resultado do recado no Zapp: entregue, desligado (sem canal) ou erro. */
   recado?: 'enviado' | 'desligado' | 'erro' | null;
 }
 
-/**
- * RB-023: a analise tributaria vira fato no Registro Operacional (substituto
- * nativo do Bitrix24). O recado ao time segue pelo Zapp Web V2 dentro da edge.
- */
 export function useEnviarBitrix24Tributario() {
-  return useMutation<EnvioAnaliseResponse, Error, EnviarAnaliseParams>({
+  return useMutation<BitrixResponse, Error, EnviarBitrixParams>({
     mutationFn: async (params) => {
       const { signedUrl } = params;
       const { data, error } = await supabase.functions.invoke('registro-operacional', {
         body: {
           tipo: 'tributario.analise',
-<<<<<<< HEAD
-          titulo: `Recomendacao Tributaria - ${params.empresaNome} - ${params.periodo}`,
-          resumo: `Regime recomendado: ${params.regimeRecomendado}`,
-          origemTabela: 'empresas',
-          origemId: params.empresaId,
-          empresaId: params.empresaId,
-          // Um fato por empresa+periodo: reenviar a mesma analise atualiza o registro.
-=======
           titulo: `Recomendação Tributária — ${params.empresaNome} — ${params.periodo}`,
           resumo: `Regime recomendado: ${params.regimeRecomendado}`,
           origemTabela: 'empresas',
           origemId: params.empresaId,
           // Um fato por empresa+período: reenviar a mesma análise atualiza o registro.
->>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
           chaveUnica: `periodo:${params.periodo}`,
           valor: params.economiaAnual,
           dados: {
@@ -132,22 +102,6 @@ export function useEnviarBitrix24Tributario() {
       });
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
-<<<<<<< HEAD
-        throw new Error('Falha ao registrar a analise');
-      return data as EnvioAnaliseResponse;
-    },
-    onSuccess: (data) => {
-      if (data.canal === 'zapp') {
-        toast.success('Analise registrada e enviada ao time pelo WhatsApp (Zapp Web V2)');
-        return;
-      }
-      toast.success('Analise registrada no Registro Operacional', {
-        description:
-          'O WhatsApp do time nao esta configurado; o fato ficou salvo e abre em /registro-operacional.',
-      });
-    },
-    onError: (e) => toast.error(`Erro ao registrar a analise: ${e.message}`),
-=======
         throw new Error('Falha ao registrar a análise');
       return data as BitrixResponse;
     },
@@ -177,6 +131,5 @@ export function useEnviarBitrix24Tributario() {
       });
     },
     onError: (e) => toast.error(`Erro ao registrar a análise: ${e.message}`),
->>>>>>> origin/claude/feat-bitrix24-substituicao-nativa-211226-0752
   });
 }
