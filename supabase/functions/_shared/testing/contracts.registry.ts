@@ -169,13 +169,13 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sso-logout', 'json', 'jwt', false],
   ['sso-test-login', 'json', 'jwt', true],
   ['sso-validate-config', 'json', 'jwt', true],
+  ['tarefas-api', 'text', 'hmac', false], // RB-024: sistema dono das tarefas; HMAC x-timestamp + corpo
+  ['tarefas-inbox', 'text', 'hmac', false], // RB-024: recebe os eventos da malha e abre/conclui tarefas
   ['sync-aliquota-referencia', 'none', 'secret', false],
   ['sync-catalogo-cclasstrib', 'none', 'secret', false],
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
   ['sync-fundamentacao-legal', 'none', 'secret', false],
   ['sync-profile-to-bitrix', 'text', 'jwt', true],
-  ['tarefas-api', 'text', 'hmac', false],
-  ['tarefas-inbox', 'text', 'hmac', false],
   ['upload-anexo', 'form', 'jwt', true],
   ['validar-token-contador', 'json', 'jwt', false],
   ['validate-ip-geo', 'json', 'public', false],
@@ -192,6 +192,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
 
 const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
+const UUID_ELISAO = '44444444-4444-4444-8444-444444444444';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
 /** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
@@ -351,6 +352,36 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       };
     },
     sucesso: [201],
+  },
+  'sincronizar-elisao-tarefa': {
+    schema: async () => (await import('../../sincronizar-elisao-tarefa/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../sincronizar-elisao-tarefa/index.ts');
+      const banco = fakeSupabase({
+        tabelas: {
+          elisao_tarefas_acionaveis: [
+            {
+              id: UUID_ELISAO,
+              titulo: 'Revisar creditos de IBS/CBS',
+              descricao: 'Oportunidade identificada na auditoria de creditos',
+              valor_envolvido: 62000,
+              prazo: '2026-03-31',
+              tipo: 'credito',
+              tipo_oportunidade: 'elisao',
+            },
+          ],
+        },
+      });
+      return {
+        handler: createHandler({
+          verifyJwt: async () => ({ userId: UUID_USUARIO }),
+          admin: banco.client,
+          agora: () => new Date('2026-01-05T12:00:00.000Z'),
+        }),
+        autenticar: async () => ({ Authorization: 'Bearer jwt-de-teste' }),
+      };
+    },
+    sucesso: [200],
   },
   'sincronizar-espelho-fontes': {
     schema: async () => (await import('../../sincronizar-espelho-fontes/schema.ts')).RequestSchema,

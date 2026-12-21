@@ -65,6 +65,11 @@ verify_jwt = false
 [functions.ci-security-gate-log]
 verify_jwt = false
 
+# verify_jwt=false: o handler valida o JWT com verifyJwt em deps (como sincronizar-anomalia-bitrix24)
+# e o gate de contrato precisa exercitar o corpo do handler em runtime.
+[functions.sincronizar-elisao-tarefa]
+verify_jwt = false
+
 # verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser e exige que userId/e-mail do corpo coincidam com o token
 [functions.send-device-alert]
 verify_jwt = false
@@ -133,11 +138,11 @@ verify_jwt = false
 [functions.cnpja-lookup]
 verify_jwt = false
 
+# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
 # verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao financeiro/admin
 [functions.portal-cliente]
 verify_jwt = false
 
-# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
 [functions.validar-token-contador]
 verify_jwt = false
 
@@ -278,6 +283,11 @@ verify_jwt = false
 [functions.log-sped-bitrix24]
 verify_jwt = true
 
+# Substituto nativo do Bitrix24: grava o fato em registro_operacional. Exige JWT
+# (a propria edge ainda confere claims.sub e o vinculo em user_empresas).
+[functions.registro-operacional]
+verify_jwt = true
+
 # verify_jwt=false: superficie MCP - guard compara x-mcp-secret com MCP_SECRET em tempo constante (timingSafeEqual) e bloqueia DDL, multi-statement e privilegios antes de executar
 [functions.mcp-query]
 verify_jwt = false
@@ -354,9 +364,13 @@ verify_jwt = true
 [functions.sync-profile-to-bitrix]
 verify_jwt = true
 
+# verify_jwt=false: chamada maquina-a-maquina do promo-tarefas (RB-024); a guarda
+# e a assinatura HMAC (PROMO_TAREFAS_WEBHOOK_SECRETS), verificada no handler.
 [functions.tarefas-api]
 verify_jwt = false
 
+# verify_jwt=false: recebedor de eventos que abre/conclui tarefas (RB-024);
+# mesma guarda HMAC do tarefas-api.
 [functions.tarefas-inbox]
 verify_jwt = false
 
