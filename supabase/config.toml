@@ -11,8 +11,6 @@ verify_jwt = false
 [functions.executar-regua-cobranca]
 verify_jwt = false
 
-[functions.bitrix24-sync]
-verify_jwt = true
 
 # verify_jwt=false: Webhook publico Bitrix24 - recebe POST do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bitrix-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.bitrix24-webhook]
