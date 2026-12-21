@@ -7,6 +7,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | objeto | role | privilégios |
 |---|---|---|
+| public.acesso_papeis | authenticated | SELECT |
+| public.acesso_papeis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.acesso_usuario | authenticated | SELECT |
+| public.acesso_usuario | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acessos_suspeitos | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.acessos_suspeitos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acoes_recomendadas | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -460,6 +464,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.regras_duplicidade | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regras_roteamento_financeiro | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.regras_roteamento_financeiro | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.regras_tarefa | authenticated | SELECT |
+| public.regras_tarefa | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regua_cobranca | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.regua_cobranca | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regua_cobranca_etapas | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -532,6 +538,42 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.sso_user_groups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sync_fontes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sync_fontes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_anexos | authenticated | INSERT, SELECT |
+| public.tarefa_anexos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_carteira | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_checklist | authenticated | INSERT, SELECT |
+| public.tarefa_checklist | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_colunas | authenticated | SELECT |
+| public.tarefa_colunas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_comentarios | authenticated | INSERT, SELECT |
+| public.tarefa_comentarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_config | authenticated | SELECT |
+| public.tarefa_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_eventos | authenticated | SELECT |
+| public.tarefa_eventos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_feriados | authenticated | SELECT |
+| public.tarefa_feriados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_modelos_aviso | authenticated | SELECT |
+| public.tarefa_modelos_aviso | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_motivos_cancelamento | authenticated | SELECT |
+| public.tarefa_motivos_cancelamento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_papeis_vagos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_quadros | authenticated | SELECT |
+| public.tarefa_quadros | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_robo_execucoes | authenticated | SELECT |
+| public.tarefa_robo_execucoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_robo_passos | authenticated | SELECT |
+| public.tarefa_robo_passos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_robo_versoes | authenticated | SELECT |
+| public.tarefa_robo_versoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_robos | authenticated | SELECT |
+| public.tarefa_robos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_rodizio_posicao | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_times_dp | authenticated | SELECT |
+| public.tarefa_times_dp | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefas | authenticated | SELECT |
+| public.tarefas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tax_audit_trail | authenticated | SELECT |
 | public.tax_audit_trail | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.templates_cobranca | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -666,6 +708,41 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.empresas_certificados.updated_at | authenticated | SELECT |
 | public.empresas_certificados.valido_ate | authenticated | SELECT |
 | public.empresas_certificados.valido_de | authenticated | SELECT |
+| public.tarefa_checklist.feito | authenticated | UPDATE |
+| public.tarefa_checklist.feito_em | authenticated | UPDATE |
+| public.tarefa_checklist.feito_por_id | authenticated | UPDATE |
+| public.tarefa_checklist.item | authenticated | UPDATE |
+| public.tarefa_checklist.posicao | authenticated | UPDATE |
+| public.tarefas.avisado_em | authenticated | UPDATE |
+| public.tarefas.chave_idempotencia | authenticated | INSERT |
+| public.tarefas.coluna_id | authenticated | INSERT, UPDATE |
+| public.tarefas.compra_id | authenticated | INSERT |
+| public.tarefas.criado_por_id | authenticated | INSERT |
+| public.tarefas.descricao | authenticated | INSERT, UPDATE |
+| public.tarefas.estimativa_minutos | authenticated | INSERT, UPDATE |
+| public.tarefas.etiquetas | authenticated | INSERT, UPDATE |
+| public.tarefas.fim_previsto | authenticated | INSERT, UPDATE |
+| public.tarefas.inicio_previsto | authenticated | INSERT, UPDATE |
+| public.tarefas.item_id | authenticated | INSERT |
+| public.tarefas.lembrar_em | authenticated | INSERT, UPDATE |
+| public.tarefas.motivo_cancelamento | authenticated | UPDATE |
+| public.tarefas.motivo_espera | authenticated | INSERT, UPDATE |
+| public.tarefas.os_id | authenticated | INSERT |
+| public.tarefas.pedido_id | authenticated | INSERT |
+| public.tarefas.posicao | authenticated | INSERT, UPDATE |
+| public.tarefas.prazo | authenticated | INSERT, UPDATE |
+| public.tarefas.prioridade | authenticated | INSERT, UPDATE |
+| public.tarefas.quadro_id | authenticated | INSERT, UPDATE |
+| public.tarefas.recurso_id | authenticated | INSERT, UPDATE |
+| public.tarefas.ref_id | authenticated | INSERT |
+| public.tarefas.ref_tipo | authenticated | INSERT |
+| public.tarefas.responsavel_id | authenticated | INSERT, UPDATE |
+| public.tarefas.resultado | authenticated | UPDATE |
+| public.tarefas.sistema | authenticated | INSERT |
+| public.tarefas.status | authenticated | INSERT, UPDATE |
+| public.tarefas.time_id | authenticated | INSERT |
+| public.tarefas.tipo | authenticated | INSERT |
+| public.tarefas.titulo | authenticated | INSERT, UPDATE |
 | public.user_passkeys.friendly_name | authenticated | UPDATE |
 
 
@@ -680,6 +757,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.rpc_observability_metrics_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.rpc_observability_metrics_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.rpc_observability_metrics_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.tarefa_eventos_seq_seq | anon | USAGE, SELECT, UPDATE |
+| public.tarefa_eventos_seq_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.tarefa_eventos_seq_seq | service_role | USAGE, SELECT, UPDATE |
+| public.tarefa_robo_passos_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.tarefa_robo_passos_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.tarefa_robo_passos_id_seq | service_role | USAGE, SELECT, UPDATE |
 
 
 ## Default privileges (aplicam-se a objetos NOVOS)

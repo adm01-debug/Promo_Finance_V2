@@ -251,6 +251,8 @@
 | public.regras_duplicidade | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.regras_roteamento_financeiro | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.regras_roteamento_financeiro | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.regras_tarefa | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.regras_tarefa | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
 | public.regua_cobranca_etapas | regua_id | public.regua_cobranca | id | CASCADE | NO ACTION |
 | public.regua_cobranca_etapas | template_id | public.templates_cobranca | id | NO ACTION | NO ACTION |
 | public.regua_cobranca_status | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
@@ -284,6 +286,25 @@
 | public.sso_role_mappings | provider_id | public.sso_providers | id | CASCADE | NO ACTION |
 | public.sso_sandbox_runs | provider_id | public.sso_providers | id | SET NULL | NO ACTION |
 | public.sso_user_groups | provider_id | public.sso_providers | id | CASCADE | NO ACTION |
+| public.tarefa_anexos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_checklist | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_comentarios | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_eventos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_alerta_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_passos | execucao_id | public.tarefa_robo_execucoes | id | NO ACTION | NO ACTION |
+| public.tarefa_robo_versoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefa_robos | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | coluna_retida_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
+| public.tarefas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.tarefas | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
 | public.tax_audit_trail | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.transacoes_bancarias | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.transacoes_bancarias | confirmado_por | auth.users | id | NO ACTION | NO ACTION |

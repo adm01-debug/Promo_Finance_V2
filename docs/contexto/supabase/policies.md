@@ -5,6 +5,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 
 | tabela | policy | cmd | tipo | roles | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
+| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = tarefas_meu_colaborador_id())` |  |
+| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `(auth_user_id = auth.uid())` |  |
 | public.acessos_suspeitos | acessos_suspeitos_tenant_select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |  |
 | public.acoes_recomendadas | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.acordos_parcelamento | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
@@ -479,6 +481,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.regras_contabilizacao_automatica | regras_contab_write | ALL | PERMISSIVE | authenticated | `(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'contador'::app_role)))` | `(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'contador'::app_role)))` |
 | public.regras_duplicidade | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.regras_roteamento_financeiro | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
+| public.regras_tarefa | regras_tarefa_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
 | public.regua_cobranca | regua_cobranca_empresa_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.regua_cobranca | regua_cobranca_tenant_rw | ALL | PERMISSIVE | authenticated | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |
 | public.regua_cobranca_etapas | Admins can manage stages | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM regua_cobranca r   WHERE ((r.id = regua_cobranca_etapas.regua_id) AND ((r.empresa_id IS NULL) OR empresa_acessivel(r.empresa_id))))))` |  |
@@ -558,6 +561,28 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sso_user_groups | sso_user_groups_select | SELECT | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
 | public.sync_fontes | sync_fontes escrita admin | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sync_fontes | sync_fontes leitura autenticada | SELECT | PERMISSIVE | authenticated | `has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role])` |  |
+| public.tarefa_anexos | tarefa_anexos_criar | INSERT | PERMISSIVE | authenticated |  | `((enviado_por_id = tarefas_meu_colaborador_id()) AND tarefas_pode_na_tarefa('editar'::text, tarefa_id))` |
+| public.tarefa_anexos | tarefa_anexos_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_checklist | tarefa_checklist_criar | INSERT | PERMISSIVE | authenticated |  | `tarefas_pode_na_tarefa('editar'::text, tarefa_id)` |
+| public.tarefa_checklist | tarefa_checklist_editar | UPDATE | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('editar'::text, tarefa_id)` | `(tarefas_pode_na_tarefa('editar'::text, tarefa_id) AND ((feito_por_id IS NULL) OR (feito_por_id = tarefas_meu_colaborador_id())))` |
+| public.tarefa_checklist | tarefa_checklist_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_colunas | tarefa_colunas_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_ver_quadro(quadro_id)` |  |
+| public.tarefa_comentarios | tarefa_comentarios_criar | INSERT | PERMISSIVE | authenticated |  | `((autor_tipo = 'pessoa'::text) AND (robo_id IS NULL) AND (autor_id = tarefas_meu_colaborador_id()) AND tarefas_pode_na_tarefa('comentar'::text, tarefa_id))` |
+| public.tarefa_comentarios | tarefa_comentarios_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_config | tarefa_config_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefa_eventos | tarefa_eventos_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_na_tarefa('ler'::text, tarefa_id)` |  |
+| public.tarefa_feriados | tarefa_feriados_ler | SELECT | PERMISSIVE | authenticated | `(removido_em IS NULL)` |  |
+| public.tarefa_modelos_aviso | tarefa_modelos_aviso_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_ler | SELECT | PERMISSIVE | authenticated | ` CASE     WHEN (quadro_id IS NULL) THEN (tarefas_meu_colaborador_id() IS NOT NULL)     ELSE tarefas_pode_ver_quadro(quadro_id) END` |  |
+| public.tarefa_quadros | tarefa_quadros_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode_ver_quadro(id)` |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robos r   WHERE (r.id = tarefa_robo_execucoes.robo_id)))` |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robo_execucoes e   WHERE (e.id = tarefa_robo_passos.execucao_id)))` |  |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_ler | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM tarefa_robos r   WHERE (r.id = tarefa_robo_versoes.robo_id)))` |  |
+| public.tarefa_robos | tarefa_robos_ler | SELECT | PERMISSIVE | authenticated | `((quadro_id IS NOT NULL) AND tarefas_pode_ver_quadro(quadro_id))` |  |
+| public.tarefa_times_dp | tarefa_times_dp_ler | SELECT | PERMISSIVE | authenticated | `(tarefas_meu_colaborador_id() IS NOT NULL)` |  |
+| public.tarefas | tarefas_criar | INSERT | PERMISSIVE | authenticated |  | `((criado_por_id = tarefas_meu_colaborador_id()) AND (regra_id IS NULL) AND (conclusao = 'manual'::text) AND ((chave_idempotencia IS NULL) OR starts_with(chave_idempotencia, (('tela:'::text \|\| (criado_por_id)::text) \|\| ':'::text))))` |
+| public.tarefas | tarefas_editar | UPDATE | PERMISSIVE | authenticated | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` | `tarefas_pode('editar'::text, responsavel_id, criado_por_id, time_id)` |
+| public.tarefas | tarefas_ler | SELECT | PERMISSIVE | authenticated | `tarefas_pode('ler'::text, responsavel_id, criado_por_id, time_id)` |  |
 | public.tax_audit_trail | tax_audit_select | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id)))` |  |
 | public.templates_cobranca | templates_cobranca_empresa_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.templates_cobranca | templates_cobranca_tenant_rw | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
@@ -642,3 +667,5 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | nfe_xml_service_delete | DELETE | PERMISSIVE | service_role | `(bucket_id = 'nfe-xml'::text)` |  |
 | storage.objects | nfe_xml_service_update | UPDATE | PERMISSIVE | service_role | `(bucket_id = 'nfe-xml'::text)` |  |
 | storage.objects | nfe_xml_service_write | INSERT | PERMISSIVE | service_role |  | `(bucket_id = 'nfe-xml'::text)` |
+| storage.objects | tarefas_anexos_enviar | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'tarefas-anexos'::text) AND tarefas_pode_no_anexo('editar'::text, name))` |
+| storage.objects | tarefas_anexos_ler | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'tarefas-anexos'::text) AND tarefas_pode_no_anexo('ler'::text, name))` |  |

@@ -10,6 +10,7 @@ Policies de `storage.objects`/`storage.buckets` em `policies.md`. Contagens em `
 | nfe-xml | não | 50.0 MB | application/xml, text/xml | 2026-08-25 16:24:12.262487+00:00 |
 | notas-fiscais-upload | não |  |  | 2026-11-13 14:47:24.023293+00:00 |
 | relatorios-tributarios | não |  |  | 2026-11-13 14:47:24.023293+00:00 |
+| tarefas-anexos | não | 25.0 MB |  | 2026-12-21 11:11:13.778518+00:00 |
 
 ## Configuração (Management API)
 
