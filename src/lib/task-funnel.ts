@@ -20,11 +20,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 
-export type TarefaFunil =
-  | 'conta_pagar_nova'
-  | 'conta_receber_nova'
-  | 'conciliacao'
-  | 'aprovacao';
+export type TarefaFunil = 'conta_pagar_nova' | 'conta_receber_nova' | 'conciliacao' | 'aprovacao';
 
 export type FaseFunil = 'iniciar' | 'concluir' | 'abandonar';
 

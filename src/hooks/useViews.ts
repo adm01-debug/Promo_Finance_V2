@@ -184,7 +184,10 @@ export function percentil(ordenados: number[], p: number): number | null {
 export function resumirFunil(
   linhas: { rating: string | null; navigation_type: string | null; value: number | null }[]
 ): FunilTarefaResumo[] {
-  const porTarefa = new Map<string, { iniciadas: number; concluidas: number[]; abandonadas: number }>();
+  const porTarefa = new Map<
+    string,
+    { iniciadas: number; concluidas: number[]; abandonadas: number }
+  >();
   for (const linha of linhas) {
     const tarefa = linha.rating;
     if (!tarefa) continue;

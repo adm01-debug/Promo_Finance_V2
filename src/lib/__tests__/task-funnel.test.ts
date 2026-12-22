@@ -131,16 +131,18 @@ describe('concluirTarefa (N-157)', () => {
     const { iniciarTarefa } = await carregar();
     iniciarTarefa('conciliacao');
     await vi.waitFor(() => expect(insert).toHaveBeenCalledTimes(1));
-    const primeiro = JSON.parse(
-      (store['promo:task-funnel:conciliacao'] ?? 'null') as string
-    ) as { sessionId: string; inicio: number };
+    const primeiro = JSON.parse((store['promo:task-funnel:conciliacao'] ?? 'null') as string) as {
+      sessionId: string;
+      inicio: number;
+    };
 
     relogio = 1000 + 2 * 60 * 60 * 1000 + 1;
     iniciarTarefa('conciliacao');
     await vi.waitFor(() => expect(insert).toHaveBeenCalledTimes(2));
-    const segundo = JSON.parse(
-      (store['promo:task-funnel:conciliacao'] ?? 'null') as string
-    ) as { sessionId: string; inicio: number };
+    const segundo = JSON.parse((store['promo:task-funnel:conciliacao'] ?? 'null') as string) as {
+      sessionId: string;
+      inicio: number;
+    };
 
     expect(segundo.sessionId).not.toBe(primeiro.sessionId);
     expect(segundo.inicio).toBe(relogio);

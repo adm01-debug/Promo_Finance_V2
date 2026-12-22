@@ -147,7 +147,12 @@ export default function Conciliacao() {
   useEffect(() => {
     if (totalTransacoes > 0 && !temPendencia) concluirTarefa('conciliacao');
   }, [totalTransacoes, temPendencia]);
-  useEffect(() => () => abandonarTarefa('conciliacao'), []);
+  useEffect(
+    () => () => {
+      abandonarTarefa('conciliacao');
+    },
+    []
+  );
   const sortedTransacoes = useMemo(() => {
     const arr = [...filteredTransacoes];
     const dir = sort.dir === 'asc' ? 1 : -1;
