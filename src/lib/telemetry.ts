@@ -4,6 +4,11 @@
  * Captura window.onerror, unhandledrejection e Web Vitals (LCP, FID, CLS, etc.),
  * persistindo em frontend_error_logs e frontend_performance_logs.
  *
+ * Também registra eventos de navegação (N-151/N-152: nav_page_view e nav_back)
+ * na mesma tabela de performance, sem DDL: metric_name = evento, value =
+ * permanência em ms, rating = label/rota ou método do Voltar, url = rota
+ * redigida e navigation_type = PUSH/POP/REPLACE ou in_app/parent.
+ *
  * Uso: chamar `initTelemetry()` uma única vez em src/main.tsx.
  */
 
@@ -81,8 +86,36 @@ let cachedAccessToken: string | null = null;
 // O flush de unload não pode await getUser() — user.id fica em cache aqui.
 let cachedUserId: string | null = null;
 
+export type NavEvent = 'nav_page_view' | 'nav_back';
+
+export interface NavEventData {
+  /** Rota em que o evento ocorreu (nav_back: origem; nav_page_view: rota visitada). */
+  from?: string;
+  /** Destino do Voltar (sem coluna própria na tabela; mantido na API do evento). */
+  to?: string;
+  /** Permanência na rota, em ms (nav_page_view). */
+  duracaoMs?: number;
+  /** Método do Voltar: button | swipe | keyboard | programmatic. */
+  method?: string;
+  /** O Voltar usou a pilha interna (navigate(-1)) em vez de subir para a rota-pai. */
+  inApp?: boolean;
+  /** Rótulo legível da rota visitada (ex.: "Contas a Pagar"). */
+  routeLabel?: string;
+  /** Tipo de navegação que levou à rota (PUSH | POP | REPLACE). */
+  navType?: string;
+}
+
+interface NavEventRow {
+  event: NavEvent;
+  from: string;
+  value: number;
+  rating: string;
+  navType: string;
+}
+
 const errorQueue: TelemetryPayload[] = [];
 const perfQueue: Metric[] = [];
+const navQueue: NavEventRow[] = [];
 let flushing = false;
 
 const MAX_QUEUE = 50;
@@ -144,6 +177,26 @@ function buildPerfRows(userId: string | null, batch: Metric[]) {
   }));
 }
 
+// N-154: UUID no path vira :id para que /admin/insights-ia/anomalia/<uuid1>
+// e <uuid2> sejam a mesma rota nas agregações de navegação.
+const UUID_SEGMENTO = /\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=\/|$)/gi;
+
+export function pathNavSanitizado(pathname: string): string {
+  return pathSemSegredo(pathname).replace(UUID_SEGMENTO, '/:id');
+}
+
+function buildNavRows(userId: string | null, batch: NavEventRow[]) {
+  return batch.map((n) => ({
+    user_id: userId,
+    metric_name: n.event,
+    value: n.value,
+    rating: n.rating,
+    url: window.location.origin + pathNavSanitizado(n.from),
+    user_agent: navigator.userAgent,
+    navigation_type: n.navType,
+  }));
+}
+
 // O unload fecha a aba antes do flush async terminar (await getUser +
 // inserts). `fetch` com keepalive continua depois do unload — mesma
 // semântica do sendBeacon, mas aceitando os headers que o PostgREST exige.
@@ -197,12 +250,21 @@ function flushQueuesKeepalive(userId: string | null): void {
   if (perfQueue.length > 0 && orcamento > 0) {
     const rows = loteKeepalive(buildPerfRows(userId, perfQueue), orcamento);
     perfQueue.splice(0, rows.length);
+    if (rows.length > 0) {
+      void post('frontend_performance_logs', rows);
+      orcamento -= new TextEncoder().encode(JSON.stringify(rows)).length;
+    }
+  }
+  if (navQueue.length > 0 && orcamento > 0) {
+    const rows = loteKeepalive(buildNavRows(userId, navQueue), orcamento);
+    navQueue.splice(0, rows.length);
     if (rows.length > 0) void post('frontend_performance_logs', rows);
   }
 }
 
 async function flushQueues(): Promise<void> {
-  if (flushing || (errorQueue.length === 0 && perfQueue.length === 0)) return;
+  if (flushing || (errorQueue.length === 0 && perfQueue.length === 0 && navQueue.length === 0))
+    return;
   flushing = true;
 
   try {
@@ -215,6 +277,7 @@ async function flushQueues(): Promise<void> {
     if (!user) {
       errorQueue.length = 0;
       perfQueue.length = 0;
+      navQueue.length = 0;
       return;
     }
 
@@ -231,6 +294,14 @@ async function flushQueues(): Promise<void> {
       const batch = perfQueue.splice(0, perfQueue.length);
       const rows = buildPerfRows(user?.id ?? null, batch);
       // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
+      await supabase.from('frontend_performance_logs').insert(rows);
+    }
+
+    // 3. Eventos de navegação (N-151/N-152)
+    if (navQueue.length > 0) {
+      const batch = navQueue.splice(0, navQueue.length);
+      const rows = buildNavRows(user?.id ?? null, batch);
+      // eslint-disable-next-line local/no-floating-supabase-write -- mesma fila das métricas de performance
       await supabase.from('frontend_performance_logs').insert(rows);
     }
   } catch (err) {
@@ -256,6 +327,32 @@ export function reportError(payload: TelemetryPayload): void {
 function reportMetric(metric: Metric): void {
   if (perfQueue.length >= MAX_QUEUE) perfQueue.shift();
   perfQueue.push(metric);
+  scheduleFlush();
+}
+
+/**
+ * Enfileira um evento de navegação (N-151 nav_page_view / N-152 nav_back).
+ * Usa a mesma fila, debounce e flush keepalive das métricas de Web Vitals.
+ */
+export function reportNavEvent(event: NavEvent, data: NavEventData = {}): void {
+  const row: NavEventRow =
+    event === 'nav_back'
+      ? {
+          event,
+          from: data.from ?? window.location.pathname,
+          value: 0,
+          rating: data.method ?? 'programmatic',
+          navType: data.inApp ? 'in_app' : 'parent',
+        }
+      : {
+          event,
+          from: data.from ?? window.location.pathname,
+          value: Math.max(0, Math.round(data.duracaoMs ?? 0)),
+          rating: data.routeLabel ?? '',
+          navType: data.navType ?? 'navigate',
+        };
+  if (navQueue.length >= MAX_QUEUE) navQueue.shift();
+  navQueue.push(row);
   scheduleFlush();
 }
 
