@@ -63,8 +63,8 @@ verify_jwt = false
 [functions.ci-security-gate-log]
 verify_jwt = false
 
-# verify_jwt=false: o handler valida o JWT com verifyJwt em deps (como sincronizar-anomalia-bitrix24)
-# e o gate de contrato precisa exercitar o corpo do handler em runtime.
+# verify_jwt=false: app autenticado - guard verifyJwt exige Authorization Bearer valido com userId
+# antes de acionar a tarefa de elisao; o gate de contrato exercita o corpo do handler em runtime.
 [functions.sincronizar-elisao-tarefa]
 verify_jwt = false
 
