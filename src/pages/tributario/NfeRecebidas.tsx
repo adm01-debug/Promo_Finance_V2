@@ -88,7 +88,8 @@ export default function NfeRecebidasPage() {
 
   async function downloadXml(xmlPath: string | null, label: string) {
     const url = xmlPath ? await getNfeXmlSignedUrl(xmlPath) : null;
-    abrirDownload(url, { tipo: 'nfe-xml', label, fileName: xmlPath?.split('/').pop() ?? null });
+    const info = { tipo: 'nfe-xml', label, fileName: xmlPath?.split('/').pop() ?? null };
+    abrirDownload(url, info);
   }
 
   function iniciarManifestacao(nfe: NfeRecebida, tipo: ManifestacaoTipo) {

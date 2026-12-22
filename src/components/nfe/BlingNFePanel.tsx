@@ -121,14 +121,9 @@ export function BlingNFePanel() {
   const handleDownload = (url: string | undefined, label: string) =>
     abrirDownload(
       url,
-      {
-        tipo: 'nfe-bling',
-        label,
-        fileName: url?.split('?')[0]?.split('/').pop() ?? null,
-      },
+      { tipo: 'nfe-bling', label, fileName: url?.split('?')[0]?.split('/').pop() ?? null },
       `Link ${label} indispon\u00edvel para esta nota.`
     );
-  };
 
   return (
     <div className="space-y-4">
