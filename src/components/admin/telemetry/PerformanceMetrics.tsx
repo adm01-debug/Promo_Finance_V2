@@ -78,9 +78,12 @@ export function PerformanceMetrics() {
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-muted-foreground">Rotas mais visitadas</p>
               {(navegacao.data?.rotas ?? []).slice(0, 5).map((r) => (
-                <div key={r.path} className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate" title={r.path}>
-                    {r.path.replace(/:\/\/[^/]+/, '')}
+                <div
+                  key={r.url}
+                  className="flex items-center justify-between gap-2 text-xs"
+                >
+                  <span className="truncate" title={r.url}>
+                    {r.url.replace(/:\/\/[^/]+/, '')}
                   </span>
                   <span className="tabular-nums text-muted-foreground shrink-0">
                     {r.visitas}

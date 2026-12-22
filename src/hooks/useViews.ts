@@ -144,7 +144,7 @@ export function useTransferenciasPainel(empresaId?: string) {
 // últimos 7 dias; agregado no banco para não truncar a leitura crua em 1.000
 // linhas). RLS: a view herda a policy de admin da tabela base.
 export interface NavegacaoRota7d {
-  path: string;
+  url: string;
   visitas: number;
   permanencia_media_ms: number;
 }

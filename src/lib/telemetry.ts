@@ -400,7 +400,7 @@ export function initTelemetry(): void {
   });
 
   window.addEventListener('beforeunload', () => {
-    if (errorQueue.length > 0 || perfQueue.length > 0) {
+    if (errorQueue.length > 0 || perfQueue.length > 0 || navQueue.length > 0) {
       // keepalive: o fetch async comum morreria com a aba antes do await.
       flushQueuesKeepalive(cachedUserId);
     }
