@@ -12,6 +12,7 @@ import type { Step, WizardResultado } from './types';
 import { buildDivergRows, createGoToAnchor } from './crosscheck';
 import { CrossCheckCard, RegistroRecibo, ResultadoAlertas } from './Step3DownloadParts';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Props {
   resultado: WizardResultado;
@@ -52,6 +53,7 @@ export function Step3Download({
   onClose,
   currentStep,
 }: Props) {
+  const jobs = useJobsOptional();
   const errosResultado = resultado.validacoes?.erros || [];
   const avisosResultado = resultado.validacoes?.avisos || [];
   const downloadBloqueado = errosResultado.length > 0;
@@ -203,7 +205,17 @@ export function Step3Download({
           total_lancamentos: resultado.total_lancamentos,
           total_linhas: resultado.total_linhas,
         }}
-        onDownloadTxt={() => openExternal(resultado.url)}
+        onDownloadTxt={() => {
+          jobs?.registrarConcluido(
+            {
+              tipo: 'sped-ecf',
+              label: `SPED ECF ${resultado.periodo?.inicio?.slice(0, 4) ?? ''}`.trim(),
+              empresa: resultado.empresa?.razao_social ?? null,
+            },
+            { url: resultado.url, fileName: resultado.file_name ?? null }
+          );
+          openExternal(resultado.url);
+        }}
         onDownloadZip={() => baixarZip()}
       />
 

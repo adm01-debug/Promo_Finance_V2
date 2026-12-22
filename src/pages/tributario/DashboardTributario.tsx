@@ -153,6 +153,7 @@ export default function DashboardTributario() {
                 exportarSped.mutate({
                   empresaId,
                   periodo: new Date().toISOString().slice(0, 7),
+                  empresaNome: empresaSelecionada?.razao_social ?? undefined,
                 })
               }
               className="gap-2 h-10 rounded-xl"

@@ -72,7 +72,7 @@ flowchart TD
 
 - **Independent projects** (não monorepo) — `mem://architecture/independent-projects-strategy`.
 - **Proxy externo** para `clientes`/`fornecedores` via Edge Function `external-data` — `mem://integrations/proxy-dados-supabase-externo`.
-- **OpenRouter** (`https://openrouter.ai/api/v1/chat/completions`) para IA — usa `OPENROUTER_API_KEY`.
+- **DeepSeek** (`https://api.deepseek.com/chat/completions`) para IA — usa `DEEPSEEK_API_KEY`.
 
 ## Padrões do `external-data` (Bridge de Dados)
 
