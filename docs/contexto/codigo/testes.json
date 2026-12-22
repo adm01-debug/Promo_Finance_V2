@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1015,
+ "total": 1016,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 909
+  "unit": 910
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 692
+   "arquivos": 693
   },
   {
    "padrao": "outro",
@@ -1903,6 +1903,16 @@
    "casos": 11
   },
   {
+   "arquivo": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "src/components/copilot/CopilotGlobalFloat.tsx",
+    "src/contexts/useEmpresaScope.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/custom-fields/__tests__/campos-customizados-valores.test.tsx",
    "tipo": "unit",
    "linhas": 136,
@@ -2146,7 +2156,7 @@
   {
    "arquivo": "src/components/layout/MainLayout.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 121,
    "testa": [
     "src/components/layout/MainLayout.tsx"
    ],
@@ -9459,6 +9469,7 @@
   "src/components/contas-receber/VincularManualmenteDialog.tsx": 1,
   "src/components/contas-receber/WebhookConfigPanel.tsx": 1,
   "src/components/contas-receber/WebhookDlqPanel.tsx": 1,
+  "src/components/copilot/CopilotGlobalFloat.tsx": 1,
   "src/components/custom-fields/CamposPersonalizados.tsx": 1,
   "src/components/custom-fields/CustomFieldsPanel.tsx": 1,
   "src/components/dashboard/AlertasPreditivosPanel.tsx": 1,
@@ -9602,7 +9613,7 @@
   "src/config/env.ts": 2,
   "src/config/reforma-tributaria.ts": 7,
   "src/contexts/EmpresaScopeContext.tsx": 4,
-  "src/contexts/useEmpresaScope.ts": 6,
+  "src/contexts/useEmpresaScope.ts": 7,
   "src/hooks/AuthProvider.tsx": 3,
   "src/hooks/admin/useBarramento.ts": 1,
   "src/hooks/anomaliaPreferencesValidation.ts": 1,

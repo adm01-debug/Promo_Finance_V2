@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "080f4cb92298afdb4a925dd4eebe6a38d440bdf5",
+  "sha": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 06:07 UTC",
-  "files_total": 5285,
-  "code_files": 4759,
-  "code_lines": 680448
+  "generated_at": "2026-12-22 06:50 UTC",
+  "files_total": 5286,
+  "code_files": 4760,
+  "code_lines": 680608
  },
  "version": "1.3.2",
- "facts_hash": "d7a043a82d8e51e7",
+ "facts_hash": "29a03a2ba282d73c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1765,
-   ".tsx": 1493,
+   ".tsx": 1494,
    ".sql": 1352,
    ".mjs": 86,
    ".py": 46,
@@ -81557,7 +81557,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1286,
+  "components_count": 1287,
   "hooks": [
    {
     "name": "useContacts",
@@ -85239,7 +85239,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 328,
+   "lines": 332,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -85305,8 +85305,8 @@
   },
   {
    "module": "src/components",
-   "files": 1283,
-   "lines": 210387,
+   "files": 1284,
+   "lines": 210541,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -86583,7 +86583,7 @@
   {
    "module": "supabase/functions",
    "files": 409,
-   "lines": 78169,
+   "lines": 78171,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -94236,7 +94236,7 @@
     "file": "supabase/functions/copilot-global/index.ts",
     "name": "CopilotGlobalBodySchema",
     "kind": "object",
-    "body": "{ contexto_pagina: z.string().max(64).optional(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }",
+    "body": "{ contexto_pagina: z.string().max(64).optional(), // N-199: recorte de empresa vindo do escopo do usuario (RLS segue mandando). empresa_id: z.string().uuid().optional().nullable(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }",
     "refines": [],
     "chain": []
    },
@@ -123017,6 +123017,11 @@
     "file": "src/components/contas-receber/WebhookDlqPanel.tsx",
     "name": "PAGINA_DLQ",
     "value": "20"
+   },
+   {
+    "file": "src/components/copilot/CopilotGlobalFloat.tsx",
+    "name": "SEM_EMPRESA",
+    "value": "'sem-empresa'"
    },
    {
     "file": "src/components/integracoes/WebhookEventsPanel.tsx",
@@ -151991,6 +151996,26 @@
    {
     "file": "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",
     "name": "abre o seletor de título ao clicar em Vincular Manualmente"
+   },
+   {
+    "file": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "name": "CopilotGlobalFloat - N-199"
+   },
+   {
+    "file": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "name": "restaura a conversa salva ao voltar para a mesma empresa e contexto"
+   },
+   {
+    "file": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "name": "mostra a empresa em foco no subtitulo do assistente"
+   },
+   {
+    "file": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "name": "sem EmpresaScopeProvider nao quebra e usa a sessao sem empresa"
+   },
+   {
+    "file": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "name": "guarda a conversa em sessao separada por empresa"
    },
    {
     "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
@@ -234122,7 +234147,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 171,
+   "lines": 175,
    "exports": [
     "default App"
    ],
@@ -246781,7 +246806,7 @@
   },
   "src/components/copilot/CopilotGlobalFloat.tsx": {
    "path": "src/components/copilot/CopilotGlobalFloat.tsx",
-   "lines": 262,
+   "lines": 308,
    "exports": [
     "function CopilotGlobalFloat"
    ],
@@ -246792,6 +246817,12 @@
     "Limite de requisições. Tente em alguns segundos.",
     "Sem permissão para usar o Copilot.",
     "Sessão expirada — refaça login."
+   ],
+   "params": [
+    {
+     "name": "SEM_EMPRESA",
+     "value": "'sem-empresa'"
+    }
    ],
    "status_values": [
     {
@@ -246833,6 +246864,24 @@
    "role_checks": [
     "assistant",
     "user"
+   ]
+  },
+  "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx": {
+   "path": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMPRESA_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    }
+   ],
+   "tests": [
+    "CopilotGlobalFloat - N-199",
+    "restaura a conversa salva ao voltar para a mesma empresa e contexto",
+    "mostra a empresa em foco no subtitulo do assistente",
+    "sem EmpresaScopeProvider nao quebra e usa a sessao sem empresa",
+    "guarda a conversa em sessao separada por empresa"
    ]
   },
   "src/components/custom-fields/CamposPersonalizados.tsx": {
@@ -249893,7 +249942,7 @@
   },
   "src/components/layout/MainLayout.test.tsx": {
    "path": "src/components/layout/MainLayout.test.tsx",
-   "lines": 126,
+   "lines": 122,
    "is_test": true,
    "doc": "N-097 - ordem do DOM (= ordem de Tab) do shell: SkipLinks → header → nav → main → overlays (banners, tours, indicadores). N-007 - o colapso da sidebar é persistido e sobrevive a reload.",
    "tests": [
@@ -249905,7 +249954,7 @@
   },
   "src/components/layout/MainLayout.tsx": {
    "path": "src/components/layout/MainLayout.tsx",
-   "lines": 151,
+   "lines": 150,
    "exports": [
     "const MainLayout"
    ]
@@ -307537,7 +307586,7 @@
   },
   "supabase/functions/copilot-global/index.ts": {
    "path": "supabase/functions/copilot-global/index.ts",
-   "lines": 369,
+   "lines": 371,
    "tables": [
     {
      "table": "contas_pagar",
@@ -307612,7 +307661,7 @@
     {
      "name": "CopilotGlobalBodySchema",
      "kind": "object",
-     "body": "{ contexto_pagina: z.string().max(64).optional(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }",
+     "body": "{ contexto_pagina: z.string().max(64).optional(), // N-199: recorte de empresa vindo do escopo do usuario (RLS segue mandando). empresa_id: z.string().uuid().optional().nullable(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }",
      "refines": [],
      "chain": []
     }
@@ -324092,10 +324141,24 @@
   }
  },
  "git": {
-  "sha": "080f4cb92298afdb4a925dd4eebe6a38d440bdf5",
+  "sha": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e045a0d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)",
+    "files": [
+     "src/App.tsx",
+     "src/components/copilot/CopilotGlobalFloat.tsx",
+     "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+     "src/components/layout/MainLayout.test.tsx",
+     "src/components/layout/MainLayout.tsx",
+     "supabase/functions/copilot-global/index.ts"
+    ]
+   },
    {
     "sha": "080f4cb",
     "date": "2026-12-22",
@@ -324434,18 +324497,6 @@
     "files": [
      "src/pages/Relatorios.tsx"
     ]
-   },
-   {
-    "sha": "7ca650a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(segurança): link do contador vale 7 dias, revogável e sem trancar o contador (#1239)",
-    "files": [
-     "src/components/tributario/onboarding/StepConvidarContador.tsx",
-     "supabase/functions/convidar-contador/index.ts",
-     "supabase/functions/validar-token-contador/index.test.ts",
-     "supabase/functions/validar-token-contador/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -324460,6 +324511,30 @@
    [
     "src/hooks/useConciliacaoTributaria.ts",
     2
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/copilot/CopilotGlobalFloat.tsx",
+    1
+   ],
+   [
+    "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/MainLayout.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/MainLayout.tsx",
+    1
+   ],
+   [
+    "supabase/functions/copilot-global/index.ts",
+    1
    ],
    [
     "public/sw.js",
@@ -324503,30 +324578,6 @@
    ],
    [
     "src/hooks/useRateLimitLogs.ts",
-    1
-   ],
-   [
-    "src/pages/AdminTelemetria.tsx",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-crons.json",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261221115000_promo_tarefas_modelo.sql",
-    1
-   ],
-   [
-    "docs/MATRIZ_PAPEIS.md",
     1
    ]
   ]

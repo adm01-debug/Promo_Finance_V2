@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 170,
+   "linhas": 174,
    "dominio": null,
    "hooks_locais": [
     "useIsMobile",
@@ -7055,7 +7055,7 @@
     "CopilotGlobalFloat"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 307,
    "dominio": "components/copilot",
    "hooks_locais": [],
    "tabelas": [],
@@ -8905,7 +8905,7 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 149,
    "dominio": "components/layout",
    "hooks_locais": [
     "useFinancialAlerts",

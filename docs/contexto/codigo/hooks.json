@@ -645,10 +645,11 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
+    "src/components/copilot/CopilotGlobalFloat.tsx",
     "src/components/dashboard/PrevisaoIA.tsx",
     "src/components/empresa/EmpresaActionPicker.tsx",
     "src/components/empresa/EmpresaBadge.tsx",
@@ -676,7 +677,7 @@
     "src/pages/Orcamentos.tsx",
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/admin/useBarramento.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "080f4cb92298afdb4a925dd4eebe6a38d440bdf5",
+  "commit": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
   "branch": "main",
-  "data_commit": "2026-12-22T02:07:22-03:00",
+  "data_commit": "2026-12-22T03:04:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e045a0d",
+    "data": "2026-12-22",
+    "assunto": "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)"
+   },
    {
     "sha": "080f4cb",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "a043dc3",
     "data": "2026-12-16",
     "assunto": "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)"
-   },
-   {
-    "sha": "e839d3e",
-    "data": "2026-12-16",
-    "assunto": "fix(seguranca): downloads fiscais valem 10 minutos (#1215)"
    }
   ],
-  "arquivos_mudados_7d": 234,
+  "arquivos_mudados_7d": 238,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 65
+    "mudancas": 67
    },
    {
     "pasta": "src/components/conciliacao",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "env.manifest.json",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5251,
-  "arquivos_codigo": 3406,
-  "linhas_codigo": 583203,
+  "arquivos_total": 5252,
+  "arquivos_codigo": 3407,
+  "linhas_codigo": 583362,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 365,
   "migrations": 1255,
   "cron_jobs": 42,
-  "testes": 1015,
+  "testes": 1016,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 260
@@ -708,15 +708,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 170
+   "linhas": 174
   },
   "src/__tests__": {
    "arquivos": 3,
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1283,
-   "linhas": 209104
+   "arquivos": 1284,
+   "linhas": 209257
   },
   "src/config": {
    "arquivos": 3,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 409,
-   "linhas": 77760
+   "linhas": 77762
   },
   "supabase/tests": {
    "arquivos": 2,

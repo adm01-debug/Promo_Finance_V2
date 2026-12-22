@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2412,
- "arestas": 10585,
+ "arestas": 10586,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -153,11 +153,11 @@
    "importado_por": 39
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 34
+   "arquivo": "src/contexts/useEmpresaScope.ts",
+   "importado_por": 36
   },
   {
-   "arquivo": "src/contexts/useEmpresaScope.ts",
+   "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 34
   },
   {
@@ -306,7 +306,7 @@
   },
   {
    "modulo": "components/layout",
-   "depende_de": 14,
+   "depende_de": 13,
    "importado_por": 7
   },
   {
@@ -335,6 +335,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "contexts",
+   "depende_de": 2,
+   "importado_por": 13
+  },
+  {
    "modulo": "pages/admin",
    "depende_de": 14,
    "importado_por": 1
@@ -348,11 +353,6 @@
    "modulo": "components/tributario",
    "depende_de": 11,
    "importado_por": 3
-  },
-  {
-   "modulo": "contexts",
-   "depende_de": 2,
-   "importado_por": 12
   },
   {
    "modulo": "pages/tributario",

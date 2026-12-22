@@ -1307,7 +1307,7 @@
    "nome": "copilot-global",
    "entrada": "supabase/functions/copilot-global/index.ts",
    "arquivos": 1,
-   "linhas": 368,
+   "linhas": 370,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

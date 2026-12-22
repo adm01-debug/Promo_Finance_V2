@@ -77,6 +77,7 @@
    "src/components/accessibility/RouteAnnouncer.tsx",
    "src/components/command-palette/CommandPalette.tsx",
    "src/components/common/StartupDiagnostic.tsx",
+   "src/components/copilot/CopilotGlobalFloat.tsx",
    "src/components/error/ErrorBoundary.tsx",
    "src/components/layout/KeyboardShortcutsProvider.tsx",
    "src/components/layout/VisualCorrectionOverlay.tsx",
@@ -4336,6 +4337,7 @@
    "src/components/ui/sheet.tsx",
    "src/components/ui/textarea.tsx",
    "src/config/env.ts",
+   "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/safe-markdown.ts"
@@ -5269,7 +5271,6 @@
   ],
   "src/components/layout/MainLayout.tsx": [
    "src/components/accessibility/SkipLinks.tsx",
-   "src/components/copilot/CopilotGlobalFloat.tsx",
    "src/components/layout/Header.tsx",
    "src/components/layout/MobileHeader.tsx",
    "src/components/layout/PageTransition.tsx",

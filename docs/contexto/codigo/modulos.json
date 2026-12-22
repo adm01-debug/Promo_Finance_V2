@@ -3250,22 +3250,32 @@
   {
    "modulo": "components/copilot",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 261,
+   "testes": 1,
+   "linhas": 307,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "useTemVinculoAtivo",
+    "useUserEmpresas"
+   ],
    "hooks_definidos": [],
    "edges": [
     "copilot-global"
    ],
    "tabelas": [
+    "empresas",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -3292,12 +3302,11 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [
-    "components/layout"
-   ],
+   "importado_por_outros_modulos": [],
    "depende_de_modulos": [
     "components/ui",
     "config",
+    "contexts",
     "integrations/supabase",
     "lib"
    ],
@@ -4830,7 +4839,7 @@
    "modulo": "components/layout",
    "arquivos": 29,
    "testes": 11,
-   "linhas": 2689,
+   "linhas": 2688,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4881,9 +4890,7 @@
     "useTransitionDefaults",
     "useTransition"
    ],
-   "edges": [
-    "copilot-global"
-   ],
+   "edges": [],
    "tabelas": [
     "alertas",
     "anomalia_toast_eventos",
@@ -4926,14 +4933,12 @@
    ],
    "flags": [],
    "papeis": [
-    "assistant",
     "button",
     "combobox",
     "dialog",
     "link",
     "presentation",
-    "region",
-    "user"
+    "region"
    ],
    "diretos": {
     "edges": [],
@@ -4951,7 +4956,6 @@
    ],
    "depende_de_modulos": [
     "components/accessibility",
-    "components/copilot",
     "components/design-system-debug",
     "components/empresa",
     "components/navigation",
@@ -7781,6 +7785,7 @@
     "components/admin",
     "components/auth",
     "components/cobranca",
+    "components/copilot",
     "components/dashboard",
     "components/empresa",
     "components/layout",
@@ -15288,7 +15293,6 @@
     "contabilizar-evento",
     "convidar-contador",
     "convidar-usuario",
-    "copilot-global",
     "copilot-tributario",
     "decidir-regime",
     "detectar-anomalias-financeiras",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `080f4cb922` · branch `main` · 2026-12-22 06:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e045a0d3eb` · branch `main` · 2026-12-22 06:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2445,7 +2445,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **CopilotGlobalBodySchema** (`supabase/functions/copilot-global/index.ts`, z.object):
   ```ts
-  { contexto_pagina: z.string().max(64).optional(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }
+  { contexto_pagina: z.string().max(64).optional(), // N-199: recorte de empresa vindo do escopo do usuario (RLS segue mandando). empresa_id: z.string().uuid().optional().nullable(), messages: z .array( z.object({ role: z.enum(['system', 'user', 'assistant', 'tool']), content: z.string().max(20000).optional(), tool_call_id: z.string().optional(), tool_calls: z.array(z.unknown()).optional(), }) ) .max(50) .optional(), }
   ```
 - **CopilotTributarioBodySchema** (`supabase/functions/copilot-tributario/index.ts`, z.object):
   ```ts
@@ -5090,6 +5090,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TAMANHO_MINIMO_BUSCA` | `2` | `src/components/contas-receber/VincularManualmenteDialog.tsx` |
 | `DEBOUNCE_BUSCA_MS` | `300` | `src/components/contas-receber/VincularManualmenteDialog.tsx` |
 | `PAGINA_DLQ` | `20` | `src/components/contas-receber/WebhookDlqPanel.tsx` |
+| `SEM_EMPRESA` | `'sem-empresa'` | `src/components/copilot/CopilotGlobalFloat.tsx` |
 | `LIMITE` | `100` | `src/components/integracoes/WebhookEventsPanel.tsx` |
 | `LIMITE_LISTA` | `50` | `src/components/integracoes/WebhookReplayPanel.tsx` |
 | `LIMITE_LOTE` | `500` | `src/components/integracoes/WebhookReplayPanel.tsx` |
@@ -5354,8 +5355,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `FCP_MAX` | `0.05` | `src/lib/tributario/icms/overlay.ts` |
 | `ALIQUOTA_INTERESTADUAL_REDUZIDA` | `0.07` | `src/lib/tributario/icms/tabelas.ts` |
 | `ALIQUOTA_INTERESTADUAL_GERAL` | `0.12` | `src/lib/tributario/icms/tabelas.ts` |
-| `ALIQUOTA_INTERESTADUAL_IMPORTADO` | `0.04` | `src/lib/tributario/icms/tabelas.ts` |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +215 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6209,7 +6209,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7583 testes em 786 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7588 testes em 787 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6513,7 +6513,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
-| … +486 linhas — lista completa em `context.json` | | |
+| … +487 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
