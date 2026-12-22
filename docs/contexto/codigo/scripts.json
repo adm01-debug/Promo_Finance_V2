@@ -137,7 +137,7 @@
   {
    "arquivo": "scripts/check-promo-tarefas.mjs",
    "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
-   "linhas": 88,
+   "linhas": 183,
    "env": [],
    "npm_scripts": [
     "check:promo-tarefas"

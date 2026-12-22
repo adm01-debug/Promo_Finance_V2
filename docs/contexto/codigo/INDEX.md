@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9ffce89a9edf7d359e85a71a46f52891e6f83f06` (2026-12-22T19:40:25Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e5ae243edda2d8facb9304b9109348fb3d162184` (2026-12-22T20:20:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3273), SQL (1356), Markdown (261), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3273), SQL (1357), Markdown (261), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5271 |
+| arquivos_total | 5272 |
 | arquivos_codigo | 3420 |
-| linhas_codigo | 584747 |
+| linhas_codigo | 584853 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 351 |
 | edge_functions | 123 |
 | tabelas | 365 |
-| migrations | 1255 |
+| migrations | 1256 |
 | cron_jobs | 42 |
 | testes | 1023 |
 | workflows | 22 |
@@ -515,8 +515,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/ci/README.md (8)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/config.toml (8)
-- docs/FUNCIONALIDADES_SEM_UI.md (7)
 - docs/ci/kpi.json (7)
+- src/lib/query-keys.ts (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `e5ae243` fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)
 - 2026-12-22 `9ffce89` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)
 - 2026-12-22 `e0ed891` fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)
 - 2026-12-22 `d8668fb` chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `9f0a5d6` feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)
 - 2026-12-21 `001a941` fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)
 - 2026-12-21 `be90455` chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)
-- 2026-12-21 `f29e9e4` fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

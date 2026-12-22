@@ -5598,7 +5598,7 @@
   {
    "arquivo": "src/lib/arquitetura/__tests__/edge-functions-imports.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 134,
    "testa": [],
    "casos": 7
   },
