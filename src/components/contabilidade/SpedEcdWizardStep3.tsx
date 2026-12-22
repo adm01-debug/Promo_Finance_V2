@@ -13,6 +13,7 @@ import { baixarSpedZip } from '@/lib/sped-zip';
 import { ValidacoesPreSpedDialog } from './ValidacoesPreSpedDialog';
 import { KpiCard } from './SpedEcdWizardBits';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Props {
   resultado: SpedGeracaoResult;
@@ -37,6 +38,7 @@ export function SpedEcdWizardStep3({
   onVoltarRevalidar,
   onFechar,
 }: Props) {
+  const jobs = useJobsOptional();
   const [hashCopied, setHashCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -256,7 +258,17 @@ export function SpedEcdWizardStep3({
           total_lancamentos: resultado.total_lancamentos,
           total_linhas: resultado.total_linhas,
         }}
-        onDownloadTxt={() => openExternal(resultado.url)}
+        onDownloadTxt={() => {
+          jobs?.registrarConcluido(
+            {
+              tipo: 'sped-ecd',
+              label: `SPED ECD ${resultado.periodo?.inicio?.slice(0, 4) ?? ''}`.trim(),
+              empresa: resultado.empresa?.razao_social ?? null,
+            },
+            { url: resultado.url, fileName: resultado.file_name ?? null }
+          );
+          openExternal(resultado.url);
+        }}
         onDownloadZip={() => baixarZip()}
       />
     </motion.div>
