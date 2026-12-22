@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useVisibleRefetchInterval } from '@/hooks/useVisibleRefetchInterval';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -40,6 +41,7 @@ export default function AdminEdgeHealth() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const intervalEdge = useVisibleRefetchInterval(30_000);
 
   useEffect(() => {
     if (!user) return;
@@ -62,7 +64,7 @@ export default function AdminEdgeHealth() {
       return (data || []) as unknown as HealthRow[];
     },
     enabled: isAdmin === true,
-    refetchInterval: 30_000,
+    refetchInterval: intervalEdge,
   });
 
   const { data: errors } = useQuery({
@@ -78,7 +80,7 @@ export default function AdminEdgeHealth() {
       return (data || []) as ErrorLog[];
     },
     enabled: isAdmin === true,
-    refetchInterval: 30_000,
+    refetchInterval: intervalEdge,
   });
 
   if (isAdmin === null) {
