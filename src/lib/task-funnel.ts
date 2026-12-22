@@ -78,7 +78,12 @@ function novoSessionId(): string {
   try {
     return crypto.randomUUID();
   } catch {
-    return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    // `randomUUID` exige contexto seguro; fora dele o identificador da sessão
+    // ainda precisa ser imprevisível (CodeQL js/insecure-randomness).
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const sufixo = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    return `s-${Date.now().toString(36)}-${sufixo}`;
   }
 }
 
