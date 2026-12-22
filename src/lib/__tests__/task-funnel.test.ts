@@ -177,7 +177,7 @@ describe('abandonarTarefa (N-157)', () => {
 
 describe('resiliência do funil (N-157)', () => {
   it('usuário anônimo não chama o banco (RLS exige autenticação)', async () => {
-    getUser.mockResolvedValue({ data: { user: null } });
+    getUser.mockResolvedValue({ data: { user: null } } as never);
     const { iniciarTarefa, concluirTarefa } = await carregar();
     iniciarTarefa('aprovacao');
     await flush();
