@@ -33,6 +33,7 @@ import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
 import { EmpresaSwitcher } from './EmpresaSwitcher';
+import { DownloadsTray } from './DownloadsTray';
 
 interface HeaderProps {
   sidebarCollapsed?: boolean;
@@ -149,6 +150,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
             <div className="w-px h-4 bg-border mx-1 hidden lg:block" />
 
             <KeyboardShortcutsDialog />
+            <DownloadsTray />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
