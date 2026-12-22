@@ -12,10 +12,10 @@ O motor `src/lib/tributario/recomendar-empresa.ts` pontua o CNPJ ideal para uma 
 | UF de destino/origem | `estado` | **Sim** (vem do contexto da operação, não da empresa) |
 | RBT12 (limite do Simples) | `rbt12` | **N.o** — derivado do caixa real |
 | Cr.dito acumulado de ICMS | `credito_icms` | **Sim** (campo cadastral) |
-| Margem média histórica | `margem_media` | **Não** |
+| Margem média histórica | `margem_media` | **Não** — derivada do caixa |
 
 Estado em 2026-12-17: `empresas.credito_icms` passou a existir (campo cadastral);
-`rbt12` continua fora da tabela e é derivado do caixa; `margem_media` segue sem fonte.
+`rbt12` e `margem_media` continuam fora da tabela e são derivados do caixa real.
 
 ## Efeito prático da ausência
 
@@ -45,5 +45,10 @@ na escolha. Isso evita sugerir em cima de dado inventado sem esconder a empresa.
    produção e `notas_fiscais` não tem CFOP nem marcador de entrada/saída. Apuração
    automática (crédito menos débito por período) continua dependendo de escrituração.
 
-Nada aqui é número inventado: RBT12 e crédito de ICMS vêm de dado real (caixa e cadastro).
-A única lacuna restante é `margem_media`, que depende de rateio de custo por empresa.
+3. **Margem média** — **RESOLVIDO**. `useMargemPorEmpresa` calcula
+   `(receita recebida - despesa paga) / receita recebida` dos últimos 12 meses por
+   empresa (`margemPorEmpresa`, em `src/lib/tributario/margem-por-empresa.ts`). O rateio
+   é no nível que o dado permite: despesa lançada na empresa, não por operação.
+
+Nada aqui é número inventado: as três lacunas foram fechadas com dado real — RBT12 e
+margem vêm do caixa lançado, e o crédito de ICMS é declarado no cadastro.
