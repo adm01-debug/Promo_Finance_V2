@@ -60,6 +60,7 @@ function AppRoutes() {
 
   return (
     <KeyboardShortcutsProvider>
+      <JobsProvider>
       <DataPrefetcher>
         <NavigationTracker />
         <RouteAnnouncer />
@@ -139,6 +140,7 @@ function AppRoutes() {
           </UnsavedGuardProvider>
         </Suspense>
       </DataPrefetcher>
+      </JobsProvider>
     </KeyboardShortcutsProvider>
   );
 }
