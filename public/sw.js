@@ -1,11 +1,14 @@
 // Service Worker for Push Notifications and Offline Cache
-const CACHE_NAME = 'promo-brindes-v3';
+const CACHE_NAME = 'promo-brindes-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.ico',
+  // N-194: public/offline.html existia e nenhum arquivo a servia.
+  '/offline.html',
 ];
+const OFFLINE_URL = '/offline.html';
 
 // Dynamic cache for API responses
 const API_CACHE_NAME = 'promo-brindes-api-v2';
@@ -130,8 +133,10 @@ async function networkFirstStrategy(request) {
     
     // Return offline page for navigation requests
     if (request.headers.get('accept')?.includes('text/html')) {
-      const offlineResponse = await caches.match('/');
+      const offlineResponse = await caches.match(OFFLINE_URL);
       if (offlineResponse) return offlineResponse;
+      const shell = await caches.match('/');
+      if (shell) return shell;
     }
     
     return new Response(JSON.stringify({ error: 'Offline', cached: false }), {
