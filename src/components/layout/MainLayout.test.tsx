@@ -43,9 +43,6 @@ vi.mock('@/components/pwa/InstallPWA', () => ({ InstallPWA: marca('install-pwa')
 vi.mock('@/components/ui/network-status-indicator', () => ({
   NetworkStatusIndicator: marca('network-status'),
 }));
-vi.mock('@/components/copilot/CopilotGlobalFloat', () => ({
-  CopilotGlobalFloat: marca('copilot'),
-}));
 vi.mock('@/components/onboarding/OnboardingChecklist', () => ({ OnboardingChecklist: () => null }));
 vi.mock('@/components/navigation/ContextualBreadcrumbs', () => ({
   ContextualBreadcrumbs: () => null,
@@ -76,7 +73,6 @@ const OVERLAYS = [
   'offline-banner',
   'install-pwa',
   'network-status',
-  'copilot',
 ];
 
 describe('MainLayout - ordem de tabulação (N-097)', () => {
