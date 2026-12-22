@@ -1923,6 +1923,60 @@ snapshot[`E-165 sincronizar-elisao-tarefa: matriz de contrato no handler real 4`
 }
 `;
 
+snapshot[`E-165 sincronizar-elisao-tarefa: matriz de contrato no handler real 5`] = `
+{
+  caso: "JSON truncado",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON malformado",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 sincronizar-elisao-tarefa: matriz de contrato no handler real 6`] = `
+{
+  caso: "corpo vazio",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON malformado",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 sincronizar-elisao-tarefa: matriz de contrato no handler real 7`] = `
+{
+  caso: "Content-Type form-urlencoded",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON malformado",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+  },
+  status: 422,
+}
+`;
+
 snapshot[`E-165 sso-logout: matriz de contrato no handler real 1`] = `
 {
   caso: "provider_id ausente",
