@@ -164,11 +164,7 @@ export function GestorCreditosTributarios({
       toast.error('Nenhum crédito para exportar.');
       return;
     }
-<<<<<<< HEAD
-    exportToCSV(
-=======
     void exportToCSV(
->>>>>>> origin/main
       creditosFiltrados,
       COLUNAS_EXPORT,
       `creditos-tributarios-${filtroTipo.toLowerCase()}-${empresaId ?? 'todas'}`
