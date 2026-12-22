@@ -275,24 +275,6 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
         enabled: !!empresaId,
       }).data || [],
 
-    // Fatos correspondentes no Registro Operacional nativo (o antigo
-    // `bitrix_task_id` deixou de ser escrito; o vínculo é `origem_id`).
-    registrosElisao:
-      useQuery({
-        queryKey: ['elisao-registros-operacionais', empresaId],
-        queryFn: async () => {
-          if (!empresaId) return [];
-          const { data, error } = await supabase
-            .from('registro_operacional')
-            .select('id, origem_id, status, atualizado_em')
-            .eq('empresa_id', empresaId)
-            .eq('tipo', 'elisao.tarefa');
-          if (error) throw error;
-          return data || [];
-        },
-        enabled: !!empresaId,
-      }).data || [],
-
     // Mutações para Aprovação e Sincronização
     decidirCredito: useMutation({
       mutationFn: async ({
@@ -345,65 +327,20 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
       onError: (e: Error) => toast.error(e.message),
     }),
 
-    // Registro Operacional nativo (substitui o sync da tarefa no Bitrix24).
-    // Nome preservado: `sincronizarBitrix` é o contrato de AcoesTab/OportunidadesElisao.
-    sincronizarBitrix: useMutation({
+    // RB-023: a tarefa de recuperacao fiscal vira Tarefa no modulo de tarefas.
+    registrarTarefa: useMutation({
       mutationFn: async (tarefaId: string) => {
-        const { data: tarefa, error: erroTarefa } = await supabase
-          .from('elisao_tarefas_acionaveis')
-          .select(
-            'id, empresa_id, titulo, descricao, tipo, tipo_oportunidade, status, valor_envolvido, economia_associada, prazo, data_vencimento, checklist'
-          )
-          .eq('id', tarefaId)
-          .maybeSingle();
-        if (erroTarefa) throw erroTarefa;
-        if (!tarefa) throw new Error('Tarefa não encontrada');
-
-        const statusFato =
-          tarefa.status === 'concluida'
-            ? 'concluido'
-            : tarefa.status === 'cancelada'
-              ? 'cancelado'
-              : tarefa.status === 'em_andamento'
-                ? 'em_andamento'
-                : 'aberto';
-
-        const valor =
-          tarefa.economia_associada && tarefa.economia_associada !== 0
-            ? tarefa.economia_associada
-            : (tarefa.valor_envolvido ?? null);
-
-        const { data, error } = await supabase.functions.invoke('registro-operacional', {
-          body: {
-            tipo: 'elisao.tarefa',
-            empresaId: tarefa.empresa_id,
-            titulo: tarefa.titulo,
-            resumo: tarefa.descricao ?? null,
-            status: statusFato,
-            origemTabela: 'elisao_tarefas_acionaveis',
-            origemId: tarefa.id,
-            valor,
-            dados: {
-              tipo_oportunidade: tarefa.tipo_oportunidade,
-              checklist: tarefa.checklist ?? [],
-              prazo: tarefa.prazo,
-              data_vencimento: tarefa.data_vencimento,
-              status_origem: tarefa.status,
-              tipo_origem: tarefa.tipo,
-            },
-          },
+        const { data, error } = await supabase.functions.invoke('sincronizar-elisao-tarefa', {
+          body: { tarefaId },
         });
         if (error) throw error;
-        if (!(data as { success?: boolean } | null)?.success)
-          throw new Error('Falha ao registrar a tarefa');
-        return data;
+        return data as { success?: boolean; taskId?: string; action?: string };
       },
-      onSuccess: () => {
-        toast.success('Tarefa registrada no Registro Operacional');
+      onSuccess: (data) => {
+        toast.success(
+          data?.action === 'created' ? 'Tarefa criada no modulo de tarefas' : 'Tarefa atualizada'
+        );
         queryClient.invalidateQueries({ queryKey: ['elisao-tarefas-acionaveis', empresaId] });
-        queryClient.invalidateQueries({
-          queryKey: ['elisao-registros-operacionais', empresaId],
-        });
       },
       onError: (e: Error) => toast.error(e.message),
     }),
