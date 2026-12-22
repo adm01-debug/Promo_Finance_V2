@@ -827,6 +827,8 @@
     "useEvidenciasPacotes",
     "useGerarEvidenciasStream",
     "useIntegridadeVerifier",
+    "useJobs",
+    "useJobsOptional",
     "useLocation",
     "useMemo",
     "useMotionValue",
@@ -855,6 +857,8 @@
     "useEvidenciasPacotes",
     "useGerarEvidenciasStream",
     "useIntegridadeVerifier",
+    "useJobs",
+    "useJobsOptional",
     "useRealtimeAuditToasts",
     "useSmartBack",
     "useTemVinculoAtivo",
@@ -893,7 +897,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -2466,6 +2470,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAbrirDownload",
     "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
@@ -2484,6 +2489,8 @@
     "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
+    "useJobs",
+    "useJobsOptional",
     "useMotionValue",
     "useMutation",
     "useQuery",
@@ -2499,6 +2506,7 @@
     "useWebhooksRecentes"
    ],
    "hooks_locais": [
+    "useAbrirDownload",
     "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
@@ -2514,6 +2522,8 @@
     "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
+    "useJobs",
+    "useJobsOptional",
     "useReativarEmpresa",
     "useReenfileirarWebhooks",
     "useUrlTab",
@@ -2563,7 +2573,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -5068,6 +5078,8 @@
     "useImportLancamentosLote",
     "useImportPlanoContas",
     "useIndicesContabeis",
+    "useJobs",
+    "useJobsOptional",
     "useLancamentosContabeis",
     "useLivroRazao",
     "useMemo",
@@ -5137,6 +5149,8 @@
     "useImportLancamentosLote",
     "useImportPlanoContas",
     "useIndicesContabeis",
+    "useJobs",
+    "useJobsOptional",
     "useLancamentosContabeis",
     "useLivroRazao",
     "usePlanoContaHistory",
@@ -5230,7 +5244,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 285
+   "arquivos_puxados": 286
   },
   {
    "protegida": false,
@@ -7742,6 +7756,7 @@
    "definida_em": "src/routes/fiscalRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAbrirDownload",
     "useAuth",
     "useBlingNFe",
     "useCallback",
@@ -7767,6 +7782,8 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
+    "useJobs",
+    "useJobsOptional",
     "useManifestarNfe",
     "useMemo",
     "useMotionValue",
@@ -7788,6 +7805,7 @@
     "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAbrirDownload",
     "useAuth",
     "useBlingNFe",
     "useCatalogoCclasstrib",
@@ -7809,6 +7827,8 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useJobs",
+    "useJobsOptional",
     "useManifestarNfe",
     "useNfeEventos",
     "useNfeRecebidas",
@@ -7873,7 +7893,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 153
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -9289,6 +9309,8 @@
     "useHeatmapTributario",
     "useHistoricoSimulacoesRegime",
     "useId",
+    "useJobs",
+    "useJobsOptional",
     "useListaNotasFiscaisOCR",
     "useLocation",
     "useMemo",
@@ -9341,6 +9363,8 @@
     "useFechamentoTributario",
     "useHeatmapTributario",
     "useHistoricoSimulacoesRegime",
+    "useJobs",
+    "useJobsOptional",
     "useListaNotasFiscaisOCR",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
@@ -9430,7 +9454,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -10376,6 +10400,8 @@
     "useHeatmapTributario",
     "useHistoricoSimulacoesRegime",
     "useId",
+    "useJobs",
+    "useJobsOptional",
     "useListaNotasFiscaisOCR",
     "useLocation",
     "useMemo",
@@ -10428,6 +10454,8 @@
     "useFechamentoTributario",
     "useHeatmapTributario",
     "useHistoricoSimulacoesRegime",
+    "useJobs",
+    "useJobsOptional",
     "useListaNotasFiscaisOCR",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
@@ -10517,7 +10545,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -11312,6 +11340,7 @@
    "definida_em": "src/routes/tributarioRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAbrirDownload",
     "useAuth",
     "useCertificadoAtivo",
     "useCertificadosDigitais",
@@ -11320,6 +11349,8 @@
     "useDefinirEmpresaPadrao",
     "useDesvincularNfe",
     "useEmpresaScope",
+    "useJobs",
+    "useJobsOptional",
     "useManifestarNfe",
     "useMemo",
     "useMotionValue",
@@ -11338,6 +11369,7 @@
     "useVincularNfe"
    ],
    "hooks_locais": [
+    "useAbrirDownload",
     "useAuth",
     "useCertificadoAtivo",
     "useCertificadosDigitais",
@@ -11345,6 +11377,8 @@
     "useDefinirEmpresaPadrao",
     "useDesvincularNfe",
     "useEmpresaScope",
+    "useJobs",
+    "useJobsOptional",
     "useManifestarNfe",
     "useNfeRecebidas",
     "useSugestoesContaPagar",
@@ -11376,7 +11410,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,

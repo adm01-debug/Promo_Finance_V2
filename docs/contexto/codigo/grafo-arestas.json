@@ -91,6 +91,7 @@
    "src/components/ui/toaster.tsx",
    "src/components/ui/tooltip.tsx",
    "src/components/ui/ux-validator.tsx",
+   "src/contexts/JobsContext.tsx",
    "src/hooks/AuthProvider.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useSelectiveEmpresaInvalidation.ts",
@@ -3193,6 +3194,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/contexts/jobs-core.ts",
    "src/hooks/useSpedContabil.ts",
    "src/lib/open-external.ts",
    "src/lib/sped-zip.ts",
@@ -3206,6 +3208,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
+   "src/contexts/jobs-core.ts",
    "src/hooks/useSpedEcfHistorico.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts",
@@ -3629,6 +3632,7 @@
   ],
   "src/components/contabilidade/sped-contabil/useSpedContabilState.ts": [
    "src/components/contabilidade/sped-contabil/types.ts",
+   "src/contexts/jobs-core.ts",
    "src/hooks/useSpedContabil.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts",
@@ -3703,6 +3707,7 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/contexts/jobs-core.ts",
    "src/hooks/useSpedContabil.ts",
    "src/lib/open-external.ts",
    "src/lib/utils.ts"
@@ -5237,6 +5242,12 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx"
   ],
+  "src/components/layout/DownloadsTray.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/contexts/jobs-core.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/layout/EmpresaSwitcher.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5249,6 +5260,7 @@
   ],
   "src/components/layout/Header.tsx": [
    "src/components/empresa/EmpresaScopeBar.tsx",
+   "src/components/layout/DownloadsTray.tsx",
    "src/components/layout/EmpresaSwitcher.tsx",
    "src/components/layout/KeyboardShortcutsDialog.tsx",
    "src/components/theme/ThemeContext.ts",
@@ -5471,8 +5483,8 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useBlingNFe.ts",
    "src/hooks/useNotasFiscaisLocais.ts",
-   "src/lib/formatters.ts",
-   "src/lib/open-external.ts"
+   "src/lib/downloads/central-downloads.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/nfe/CancelamentoNFe.tsx": [
    "src/components/ui/badge.tsx",
@@ -7827,6 +7839,10 @@
    "src/hooks/useUserEmpresas.ts",
    "src/lib/unsaved-guard.ts"
   ],
+  "src/contexts/JobsContext.tsx": [
+   "src/contexts/jobs-core.ts",
+   "src/lib/open-external.ts"
+  ],
   "src/contexts/useEmpresaScope.ts": [
    "src/hooks/useUserEmpresas.ts"
   ],
@@ -8587,6 +8603,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useEvidenciasPack.ts": [
+   "src/contexts/jobs-core.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts"
   ],
@@ -8611,6 +8628,7 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useExportarSped.ts": [
+   "src/contexts/jobs-core.ts",
    "src/lib/edge-function-error.ts",
    "src/lib/open-external.ts"
   ],
@@ -9234,6 +9252,7 @@
    "src/lib/sound-feedback.ts"
   ],
   "src/hooks/useSpedContabil.ts": [
+   "src/contexts/jobs-core.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts"
   ],
@@ -9438,6 +9457,10 @@
   ],
   "src/lib/custom-field-values.ts": [
    "src/hooks/useCustomFields.ts"
+  ],
+  "src/lib/downloads/central-downloads.ts": [
+   "src/contexts/jobs-core.ts",
+   "src/lib/open-external.ts"
   ],
   "src/lib/edge-function-error.ts": [
    "src/integrations/supabase/client.ts",
@@ -10450,7 +10473,7 @@
    "src/hooks/useEmpresas.ts",
    "src/hooks/useUrlTab.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/open-external.ts",
+   "src/lib/downloads/central-downloads.ts",
    "src/pages/Asaas.parts.tsx"
   ],
   "src/pages/AsaasQueueHistoryDialog.tsx": [
@@ -12424,8 +12447,8 @@
    "src/hooks/useManifestarNfe.ts",
    "src/hooks/useNfeRecebidas.ts",
    "src/hooks/useNfeVinculo.ts",
+   "src/lib/downloads/central-downloads.ts",
    "src/lib/formatters.ts",
-   "src/lib/open-external.ts",
    "src/pages/tributario/KpiCard.tsx",
    "src/pages/tributario/NfeRecebidas.helpers.ts"
   ],

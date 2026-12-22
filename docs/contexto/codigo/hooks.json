@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 348,
+ "total": 350,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -257,7 +257,7 @@
    "hooks_exportados": [
     "useSpedContabilState"
    ],
-   "linhas": 314,
+   "linhas": 324,
    "dominio": "components/contabilidade",
    "tabelas": [
     "empresas"
@@ -267,6 +267,7 @@
    "hooks_internos": [
     "useEffect",
     "useGerarSpedContabil",
+    "useJobsOptional",
     "useRegistrarTransmissaoSped",
     "useSpedContabilHistorico",
     "useState"
@@ -630,6 +631,36 @@
     "src/components/pix-hub/AprovacaoRapidaMobile.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/contexts/jobs-core.ts",
+   "hooks_exportados": [
+    "useJobs",
+    "useJobsOptional"
+   ],
+   "linhas": 147,
+   "dominio": "contexts",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext"
+   ],
+   "canais_realtime": [],
+   "usado_por": 10,
+   "usado_por_arquivos": [
+    "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+    "src/components/contabilidade/SpedEcfHistorico.tsx",
+    "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
+    "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
+    "src/components/layout/DownloadsTray.tsx",
+    "src/contexts/JobsContext.tsx",
+    "src/hooks/useEvidenciasPack.ts",
+    "src/hooks/useExportarSped.ts",
+    "src/hooks/useSpedContabil.ts",
+    "src/lib/downloads/central-downloads.ts"
+   ],
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/contexts/useEmpresaScope.ts",
@@ -4385,7 +4416,7 @@
    "hooks_exportados": [
     "useEvidenciasPacotes"
    ],
-   "linhas": 77,
+   "linhas": 92,
    "dominio": "hooks",
    "tabelas": [
     "evidencias_pacotes"
@@ -4395,6 +4426,7 @@
     "gerar-pacote-evidencias"
    ],
    "hooks_internos": [
+    "useJobsOptional",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -4497,7 +4529,7 @@
    "hooks_exportados": [
     "useExportarSped"
    ],
-   "linhas": 31,
+   "linhas": 61,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4505,6 +4537,7 @@
     "exportar-sped-contribuicoes"
    ],
    "hooks_internos": [
+    "useJobsOptional",
     "useMutation"
    ],
    "canais_realtime": [],
@@ -8161,7 +8194,7 @@
     "useSpedEcdValidacao",
     "useSpedEcfValidacao"
    ],
-   "linhas": 279,
+   "linhas": 293,
    "dominio": "hooks",
    "tabelas": [
     "empresas",
@@ -8174,6 +8207,7 @@
     "log-sped-bitrix24"
    ],
    "hooks_internos": [
+    "useJobsOptional",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -9054,6 +9088,28 @@
     "src/pages/OrcamentosFormDialog.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/lib/downloads/central-downloads.ts",
+   "hooks_exportados": [
+    "useAbrirDownload"
+   ],
+   "linhas": 26,
+   "dominio": "lib/downloads",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useJobsOptional"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/nfe/BlingNFePanel.tsx",
+    "src/pages/Asaas.tsx",
+    "src/pages/tributario/NfeRecebidas.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/lib/haptic-feedback.ts",

@@ -6,7 +6,7 @@
    "src/pages (132)"
   ],
   "componentes": [
-   "src/components (875)",
+   "src/components (876)",
    "src/pages (223)",
    "src/hooks (3)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (343)",
+   "src/lib (344)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (693)",
+   "co-localizado (__tests__) (696)",
    "outro (156)",
    "co-localizado (*.test) (108)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 44,
  "extensao_componentes": [
-  ".tsx (1105)"
+  ".tsx (1107)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)",
    "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)",
    "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)",
    "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)",
-   "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)",
-   "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)"
+   "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

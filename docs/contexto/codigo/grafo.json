@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2412,
- "arestas": 10586,
+ "nos": 2416,
+ "arestas": 10603,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 616
+   "importado_por": 617
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 310
+   "importado_por": 311
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "supabase/functions/_shared/resilience.ts",
@@ -277,7 +277,7 @@
   {
    "modulo": "lib",
    "depende_de": 14,
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "modulo": "hooks",
@@ -291,7 +291,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 74,
+   "depende_de": 75,
    "importado_por": 3
   },
   {
@@ -325,24 +325,29 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/contabilidade",
+   "depende_de": 16,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/contas-pagar",
    "depende_de": 15,
    "importado_por": 2
   },
   {
-   "modulo": "components/contabilidade",
-   "depende_de": 15,
-   "importado_por": 1
-  },
-  {
    "modulo": "contexts",
    "depende_de": 2,
-   "importado_por": 13
+   "importado_por": 15
   },
   {
    "modulo": "pages/admin",
    "depende_de": 14,
    "importado_por": 1
+  },
+  {
+   "modulo": "pages/tributario",
+   "depende_de": 12,
+   "importado_por": 3
   },
   {
    "modulo": "components/reforma-tributaria",
@@ -351,11 +356,6 @@
   },
   {
    "modulo": "components/tributario",
-   "depende_de": 11,
-   "importado_por": 3
-  },
-  {
-   "modulo": "pages/tributario",
    "depende_de": 11,
    "importado_por": 3
   },

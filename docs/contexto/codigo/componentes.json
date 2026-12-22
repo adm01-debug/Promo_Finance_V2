@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1105,
+ "total": 1107,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 174,
+   "linhas": 177,
    "dominio": null,
    "hooks_locais": [
     "useIsMobile",
@@ -5889,9 +5889,11 @@
     "Step3Download"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 241,
    "dominio": "components/contabilidade",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useJobsOptional"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6027,9 +6029,11 @@
     "SpedEcdWizardStep3"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 276,
    "dominio": "components/contabilidade",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useJobsOptional"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6041,9 +6045,10 @@
     "SpedEcfHistorico"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 250,
    "dominio": "components/contabilidade",
    "hooks_locais": [
+    "useJobsOptional",
     "useSpedEcfHistorico"
    ],
    "tabelas": [],
@@ -8850,6 +8855,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/layout/DownloadsTray.tsx",
+   "exports": [
+    "DownloadsTray"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "dominio": "components/layout",
+   "hooks_locais": [
+    "useJobsOptional"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/layout/EmpresaSwitcher.tsx",
    "exports": [
     "EmpresaSwitcher"
@@ -8871,7 +8892,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 332,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertas",
@@ -9252,9 +9273,10 @@
     "BlingNFePanel"
    ],
    "export_default": null,
-   "linhas": 417,
+   "linhas": 416,
    "dominio": "components/nfe",
    "hooks_locais": [
+    "useAbrirDownload",
     "useBlingNFe"
    ],
    "tabelas": [],
@@ -12893,7 +12915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 614,
+   "usado_por": 615,
    "orfao": false
   },
   {
@@ -13181,7 +13203,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -14162,6 +14184,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/contexts/JobsContext.tsx",
+   "exports": [
+    "JobsProvider"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "contexts",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/hooks/AuthProvider.tsx",
    "exports": [
     "AuthProvider"
@@ -14697,9 +14733,10 @@
     "Asaas"
    ],
    "export_default": "Asaas",
-   "linhas": 416,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
+    "useAbrirDownload",
     "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
@@ -16816,7 +16853,7 @@
     "DashboardTributario"
    ],
    "export_default": "DashboardTributario",
-   "linhas": 396,
+   "linhas": 397,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",
@@ -17113,9 +17150,10 @@
     "NfeRecebidasPage"
    ],
    "export_default": "NfeRecebidasPage",
-   "linhas": 409,
+   "linhas": 402,
    "dominio": "pages/tributario",
    "hooks_locais": [
+    "useAbrirDownload",
     "useCertificadoAtivo",
     "useDesvincularNfe",
     "useManifestarNfe",

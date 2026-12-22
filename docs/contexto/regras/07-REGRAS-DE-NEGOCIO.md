@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e045a0d3eb` · branch `main` · 2026-12-22 06:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2c6efc20c` · branch `main` · 2026-12-22 07:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1590,7 +1590,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `entregue` | compara | `src/components/admin/barramento/FilaSaidaBarramento.tsx`<br>`src/components/reforma-tributaria/ObrigacoesAcessorias.tsx`<br>`src/hooks/useEntregasObrigacoes.ts`<br>`src/lib/tributario/obrigacoes/conformidade.ts`<br>`src/pages/tributario/ObrigacoesAcessorias.tsx`<br>… +1 |
 | `status` | `enviado` | compara, escreve | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/contas-receber/DrawerCobrancasTab.tsx`<br>`src/components/contas-receber/EnviarCobrancaDialog.tsx`<br>`src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx`<br>… +7 |
 | `status` | `erro` | compara, escreve | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>… +13 |
-| `status` | `error` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>`src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx`<br>… +13 |
+| `status` | `error` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>`src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx`<br>… +16 |
 | `status` | `estornado` | compara, escreve | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx`<br>`src/hooks/useCreditosTributarios.ts` |
 | `status` | `estouro` | compara | `src/components/orcamento/OrcamentoCardsView.tsx`<br>`src/pages/OrcamentoEvento.tsx` |
 | `status` | `excluido` | escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
@@ -1664,9 +1664,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `revogada` | compara | `src/components/fornecedores/ChavePixFornecedorCard.tsx`<br>`src/hooks/useChavesPixFornecedor.ts` |
 | `status` | `revogado` | escreve | `src/hooks/useConvitesContador.ts` |
 | `status` | `revoked` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx`<br>`supabase/functions/open-finance/index.ts` |
-| `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`supabase/functions/detectar-anomalias-financeiras/index.ts`<br>`supabase/functions/webhook-simulator/index.ts` |
+| `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/layout/DownloadsTray.tsx`<br>`src/contexts/JobsContext.tsx`<br>… +3 |
 | `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
-| … +319 linhas — lista completa em `context.json` | | | |
+| … +326 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1762,6 +1762,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SortDirection | asc \| desc | `src/components/ui/sortable-header.tsx` |
 | ViewMode | side-by-side \| overlay \| diff \| split \| heatmap | `src/components/ui/ux-validator/types.ts` |
 | Breakpoint | mobile \| tablet \| desktop | `src/components/ui/ux-validator/types.ts` |
+| JobStatus | running \| success \| error | `src/contexts/jobs-core.ts` |
 | ScopeMode | consolidated \| focused | `src/contexts/useEmpresaScope.ts` |
 | ValidationCode | DURACAO_FORA_DO_RANGE \| DURACAO_NAO_INTEIRA \| SEVERIDADE_INVALIDA \| SEVERIDADES_VAZIAS_COM_TOAST_ATIVO \| TOAST_SEM_ACOES_COM_DRILL_DOWN_OBRIGATORIO \| DRAWER_SEM_ACOES | `src/hooks/anomaliaPreferencesValidation.ts` |
 | TOAST_ACAO_KEYS | 'drill_down', 'abrir_pagina', 'copiar_id', 'marcar_lida', | `src/hooks/anomaliaPreferencesValidation.ts` |
@@ -1971,8 +1972,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SituacaoFiltro | todos \| pendentes \| processados \| com_erro | `src/lib/webhooks/eventos.ts` |
 | SituacaoEvento | pendente \| processado \| com_erro | `src/lib/webhooks/eventos.ts` |
 | AcaoProcessamento | processar \| reabrir | `src/lib/webhooks/eventos.ts` |
-| VALID_TABS | 'inicio', 'plano', 'lancamentos', 'razao', 'livro-razao', 'balancete', 'indices', 'dre', 'auto', 'elisao', 'integracoes', 'auditoria', 'ecd', 'ecf', | `src/pages/Contabilidade.helpers.ts` |
-| … +63 linhas — lista completa em `context.json` | | |
+| … +64 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3321,6 +3321,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **aplicar()** — `src/contexts/EmpresaScopeContext.tsx`
   ```
   trocaDoUsuarioRef.current = true; aplicarEstado();
+  ```
+- **gerarId()** — `src/contexts/jobs-core.ts`
+  ```
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `job-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
   ```
 - **validateAnomaliaPreferencesPatch(patch: AnomaliaPreferencesPatch)** — `src/hooks/anomaliaPreferencesValidation.ts`
   ```
@@ -5110,6 +5114,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `'16rem'` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `'18rem'` | `src/components/ui/sidebar.tsx` |
+| `JOBS_TTL_MS` | `10` | `src/contexts/jobs-core.ts` |
+| `MAX_JOBS` | `30` | `src/contexts/jobs-core.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `LIMITE_ALERTAS` | `50` | `src/hooks/useAlertas.ts` |
 | `LIMITE_ALERTAS_HEADER` | `20` | `src/hooks/useAlertas.ts` |
@@ -5353,9 +5359,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `INTERNA_MAX` | `0.4` | `src/lib/tributario/icms/overlay.ts` |
 | `INTERNA_MIN` | `0.01` | `src/lib/tributario/icms/overlay.ts` |
 | `FCP_MAX` | `0.05` | `src/lib/tributario/icms/overlay.ts` |
-| `ALIQUOTA_INTERESTADUAL_REDUZIDA` | `0.07` | `src/lib/tributario/icms/tabelas.ts` |
-| `ALIQUOTA_INTERESTADUAL_GERAL` | `0.12` | `src/lib/tributario/icms/tabelas.ts` |
-| … +215 linhas — lista completa em `context.json` | | |
+| … +217 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5431,6 +5435,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `start: startOfDay(subDays(new Date(), 29)),` | `src/components/ui/quick-date-filters.tsx` |
 | `start: startOfDay(subDays(new Date(), 6)),` | `src/components/ui/quick-date-filters.tsx` |
 | `await new Promise((r) => setTimeout(r, 1500));` | `src/components/ui/ux-validator.tsx` |
+| `export const JOBS_TTL_MS = 10 * 60 * 1000;` | `src/contexts/jobs-core.ts` |
 | `dataVencimento = addMonths(dataVencimento, 1);` | `src/hooks/useAcordosParcelamento.ts` |
 | `const emTresDias = toISOLocal(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000));` | `src/hooks/useAlertas.ts` |
 | `(new Date(d.dataVencimento).getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24)` | `src/hooks/useAlertasPreditivos.ts` |
@@ -5660,8 +5665,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| `from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +7 linhas — lista completa em `context.json` | |
+| … +8 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6125,7 +6129,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1020 linhas — lista completa em `context.json` | |
+| … +1018 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6209,7 +6213,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7588 testes em 787 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7608 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6448,6 +6452,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx` | 10 | MobileBottomNav — item ativo (N-065) · rota exata marca o item como página atual · rota filha mantém o item-pai marcado, como  · nunca marca dois itens, nem duas  … |
 | `src/components/providers/__tests__/NavigationTracker.test.tsx` | 10 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — clique em notificação via service worker (N-186) · navega in-app para a URL da notificação, sem recarregar o documento … |
 | `src/components/security/__tests__/IpWhitelistPanel.test.tsx` | 10 | IpWhitelistPanel · lista IP, CIDR, descrição e avisa que a lista é só cadastro · mostra estado vazio · mostra erro de carregamento … |
+| `src/contexts/__tests__/JobsContext.test.tsx` | 10 | JobsContext · registra job em andamento com empresa e conclui com URL · marca falha com mensagem e persiste no localStorage · não perde jobs em andamento ao limpar concluídos … |
 | `src/hooks/useSelectiveEmpresaInvalidation.test.tsx` | 10 | deveRemoverNaTrocaDeEmpresa · remove queries escopadas por empresa · remove chaves que a heurística antiga deixava passar · preserva identidade do usuário e catálogos nacionais … |
 | `src/hooks/__tests__/useBeneficiosFiscais.test.tsx` | 10 | useBeneficiosFiscais · lista da tabela, ordenada por UF e código, normalizando numeric em string · expõe o erro da consulta · criar grava o payload e invalida o catálogo e a consulta rápida … |
 | `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · nao consulta sem empresa e lista com join quando ha empresa · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
@@ -6512,8 +6517,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx` | 8 | agruparPorFingerprint · soma ocorrências, mantém a maior severidade e o último registro · usa nome + mensagem quando não há fingerprint · RuntimeErrorsPanel … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
-| `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
-| … +487 linhas — lista completa em `context.json` | | |
+| … +490 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

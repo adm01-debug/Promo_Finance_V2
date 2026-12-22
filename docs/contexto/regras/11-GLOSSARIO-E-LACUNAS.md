@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e045a0d3eb` · branch `main` · 2026-12-22 06:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2c6efc20c` · branch `main` · 2026-12-22 07:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `ufs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `user_action_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_active_filters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +386 linhas — lista completa em `context.json` | | | |
+| … +387 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

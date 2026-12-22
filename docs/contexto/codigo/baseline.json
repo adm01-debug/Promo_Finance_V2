@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
+  "commit": "c2c6efc20c82955828c44e73dc91652778b3db1a",
   "branch": "main",
-  "data_commit": "2026-12-22T03:04:46-03:00",
+  "data_commit": "2026-12-22T03:43:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c2c6efc",
+    "data": "2026-12-22",
+    "assunto": "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)"
+   },
    {
     "sha": "e045a0d",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "43a76cb",
     "data": "2026-12-16",
     "assunto": "infra(ci): auditoria semanal de branches sem apagar nada (#1217)"
-   },
-   {
-    "sha": "a043dc3",
-    "data": "2026-12-16",
-    "assunto": "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)"
    }
   ],
-  "arquivos_mudados_7d": 238,
+  "arquivos_mudados_7d": 255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 206
+    "mudancas": 210
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 158
+    "mudancas": 160
    },
    {
     "pasta": "src/components/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 67
+    "mudancas": 70
    },
    {
     "pasta": "src/components/conciliacao",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "env.manifest.json",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Configuracoes.tsx",
+    "arquivo": "src/pages/Asaas.tsx",
     "mudancas": 6
    }
   ],
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5252,
-  "arquivos_codigo": 3407,
-  "linhas_codigo": 583362,
+  "arquivos_total": 5259,
+  "arquivos_codigo": 3414,
+  "linhas_codigo": 584312,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 143,
-  "componentes": 1105,
-  "hooks": 348,
+  "modulos": 144,
+  "componentes": 1107,
+  "hooks": 350,
   "edge_functions": 123,
   "tabelas": 365,
   "migrations": 1255,
   "cron_jobs": 42,
-  "testes": 1016,
+  "testes": 1019,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 260
@@ -708,27 +708,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 174
+   "linhas": 177
   },
   "src/__tests__": {
    "arquivos": 3,
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1284,
-   "linhas": 209257
+   "arquivos": 1286,
+   "linhas": 209548
   },
   "src/config": {
    "arquivos": 3,
    "linhas": 188
   },
   "src/contexts": {
-   "arquivos": 5,
-   "linhas": 712
+   "arquivos": 8,
+   "linhas": 1206
   },
   "src/hooks": {
    "arquivos": 480,
-   "linhas": 68982
+   "linhas": 69041
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 617,
-   "linhas": 84937
+   "arquivos": 619,
+   "linhas": 85042
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 326,
-   "linhas": 54048
+   "linhas": 54046
   },
   "src/routes": {
    "arquivos": 19,

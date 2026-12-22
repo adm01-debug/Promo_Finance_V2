@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1016,
+ "total": 1019,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 910
+  "unit": 913
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 693
+   "arquivos": 696
   },
   {
    "padrao": "outro",
@@ -2135,6 +2135,17 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/components/layout/DownloadsTray.tsx",
+    "src/contexts/JobsContext.tsx",
+    "src/contexts/jobs-core.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/layout/__tests__/PageHeader.showBack.test.tsx",
    "tipo": "unit",
    "linhas": 37,
@@ -3070,6 +3081,16 @@
     "src/contexts/useEmpresaScope.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/contexts/__tests__/JobsContext.test.tsx",
+   "tipo": "unit",
+   "linhas": 189,
+   "testa": [
+    "src/contexts/JobsContext.tsx",
+    "src/contexts/jobs-core.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts",
@@ -5788,6 +5809,17 @@
     "src/lib/contabilidade/tributos-detalhados.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/contexts/JobsContext.tsx",
+    "src/contexts/jobs-core.ts",
+    "src/lib/downloads/central-downloads.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
@@ -9497,6 +9529,7 @@
   "src/components/integracoes/WebhookReplayPanel.tsx": 1,
   "src/components/integracoes/WhatsAppConfigPanel.tsx": 1,
   "src/components/integracoes/open-finance/OpenFinanceConsentList.tsx": 1,
+  "src/components/layout/DownloadsTray.tsx": 1,
   "src/components/layout/EmpresaSwitcher.tsx": 1,
   "src/components/layout/Header.tsx": 1,
   "src/components/layout/MainLayout.tsx": 1,
@@ -9613,6 +9646,8 @@
   "src/config/env.ts": 2,
   "src/config/reforma-tributaria.ts": 7,
   "src/contexts/EmpresaScopeContext.tsx": 4,
+  "src/contexts/JobsContext.tsx": 3,
+  "src/contexts/jobs-core.ts": 3,
   "src/contexts/useEmpresaScope.ts": 7,
   "src/hooks/AuthProvider.tsx": 3,
   "src/hooks/admin/useBarramento.ts": 1,
@@ -9825,6 +9860,7 @@
   "src/lib/currency.ts": 2,
   "src/lib/custom-field-values.ts": 1,
   "src/lib/db-gates.ts": 2,
+  "src/lib/downloads/central-downloads.ts": 1,
   "src/lib/duplicidade/bloqueios.ts": 1,
   "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 4,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
+  "sha": "c2c6efc20c82955828c44e73dc91652778b3db1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 06:50 UTC",
-  "files_total": 5286,
-  "code_files": 4760,
-  "code_lines": 680608
+  "generated_at": "2026-12-22 07:12 UTC",
+  "files_total": 5293,
+  "code_files": 4767,
+  "code_lines": 681565
  },
  "version": "1.3.2",
- "facts_hash": "29a03a2ba282d73c",
+ "facts_hash": "04ff874ee0d9c18f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,8 +354,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1765,
-   ".tsx": 1494,
+   ".ts": 1767,
+   ".tsx": 1499,
    ".sql": 1352,
    ".mjs": 86,
    ".py": 46,
@@ -74663,7 +74663,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 100
+    "deps_count": 102
    },
    {
     "path": "",
@@ -74950,7 +74950,7 @@
      "get_asaas_payment_stats",
      "log_audit"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "/audit-logs",
@@ -75404,7 +75404,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "/contador/:token",
@@ -75909,7 +75909,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 129
+    "deps_count": 131
    },
    {
     "path": "/orcamento-evento",
@@ -81557,7 +81557,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1287,
+  "components_count": 1289,
   "hooks": [
    {
     "name": "useContacts",
@@ -81690,6 +81690,14 @@
    {
     "name": "useCelebrations",
     "file": "src/components/wrappers/CelebrationActions.tsx"
+   },
+   {
+    "name": "useJobsOptional",
+    "file": "src/contexts/jobs-core.ts"
+   },
+   {
+    "name": "useJobs",
+    "file": "src/contexts/jobs-core.ts"
    },
    {
     "name": "useEmpresaScope",
@@ -84140,6 +84148,10 @@
     "file": "src/hooks/useZodForm.ts"
    },
    {
+    "name": "useAbrirDownload",
+    "file": "src/lib/downloads/central-downloads.ts"
+   },
+   {
     "name": "useHaptic",
     "file": "src/lib/haptic-feedback.ts"
    },
@@ -85239,7 +85251,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 332,
+   "lines": 335,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -85262,6 +85274,7 @@
     "src/App.tsx",
     "src/components",
     "src/config",
+    "src/contexts",
     "src/hooks",
     "src/i18n",
     "src/index.css",
@@ -85305,8 +85318,8 @@
   },
   {
    "module": "src/components",
-   "files": 1284,
-   "lines": 210541,
+   "files": 1286,
+   "lines": 210834,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -85566,11 +85579,13 @@
   },
   {
    "module": "src/contexts",
-   "files": 5,
-   "lines": 717,
+   "files": 8,
+   "lines": 1214,
    "tables": [],
    "exports": [
     "EmpresaScopeContext.tsx: EmpresaScopeProvider",
+    "JobsContext.tsx: JobsProvider",
+    "jobs-core.ts: JOBS_STORAGE_KEY, JOBS_STORAGE_VERSION, JOBS_TTL_MS, MAX_JOBS, JobStatus, Job",
     "useEmpresaScope.ts: ScopeMode, EmpresaScopeContextValue, EmpresaScopeContext, useEmpresaScope"
    ],
    "docs": [
@@ -85591,16 +85606,19 @@
    ],
    "file_list": [
     "src/contexts/EmpresaScopeContext.tsx",
+    "src/contexts/JobsContext.tsx",
+    "src/contexts/jobs-core.ts",
     "src/contexts/useEmpresaScope.ts",
     "src/contexts/__tests__/EmpresaScopeContext.abas.test.tsx",
     "src/contexts/__tests__/EmpresaScopeContext.guardaTroca.test.tsx",
-    "src/contexts/__tests__/EmpresaScopeContext.test.tsx"
+    "src/contexts/__tests__/EmpresaScopeContext.test.tsx",
+    "src/contexts/__tests__/JobsContext.test.tsx"
    ]
   },
   {
    "module": "src/hooks",
    "files": 480,
-   "lines": 69462,
+   "lines": 69521,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -85987,8 +86005,8 @@
   },
   {
    "module": "src/lib",
-   "files": 617,
-   "lines": 85554,
+   "files": 619,
+   "lines": 85661,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -86105,6 +86123,7 @@
     "src/c",
     "src/components",
     "src/config",
+    "src/contexts",
     "src/d",
     "src/hooks",
     "src/integrations",
@@ -86198,7 +86217,7 @@
   {
    "module": "src/pages",
    "files": 326,
-   "lines": 54374,
+   "lines": 54372,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -95872,6 +95891,11 @@
     "values": "mobile | tablet | desktop"
    },
    {
+    "file": "src/contexts/jobs-core.ts",
+    "name": "JobStatus",
+    "values": "running | success | error"
+   },
+   {
     "file": "src/contexts/useEmpresaScope.ts",
     "name": "ScopeMode",
     "values": "consolidated | focused"
@@ -99147,10 +99171,6 @@
     "msg": "Informe o nome da regra"
    },
    {
-    "file": "src/components/nfe/BlingNFePanel.tsx",
-    "msg": "Link ${label} não disponível para esta nota."
-   },
-   {
     "file": "src/components/nfe/CancelamentoNFe.tsx",
     "msg": "Cancelamento indisponível: a integração SEFAZ ainda precisa ser homologada e confirmar protocolo real."
    },
@@ -99549,6 +99569,10 @@
    {
     "file": "src/config/env.ts",
     "msg": "[promo-finance] Configuração de ambiente inválida:\\n${issues}\\n\\n"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "msg": "useJobs precisa estar dentro de <JobsProvider>"
    },
    {
     "file": "src/contexts/useEmpresaScope.ts",
@@ -101601,14 +101625,6 @@
    {
     "file": "src/pages/tributario/Monofasico.tsx",
     "msg": ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
-   },
-   {
-    "file": "src/pages/tributario/NfeRecebidas.tsx",
-    "msg": "Falha ao gerar link do XML"
-   },
-   {
-    "file": "src/pages/tributario/NfeRecebidas.tsx",
-    "msg": "XML ainda não disponível"
    },
    {
     "file": "src/pages/tributario/ObrigacoesAcessorias.tsx",
@@ -123119,6 +123135,16 @@
     "value": "'18rem'"
    },
    {
+    "file": "src/contexts/jobs-core.ts",
+    "name": "JOBS_TTL_MS",
+    "value": "10"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "name": "MAX_JOBS",
+    "value": "30"
+   },
+   {
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
@@ -128764,6 +128790,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+    "field": "tipo",
+    "value": "sped-ecd",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/SpedEcfHistorico.tsx",
+    "field": "tipo",
+    "value": "sped-ecf",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/contabilidade/SpedEcfHistorico.tsx",
     "field": "tipo",
     "value": "ECF",
@@ -129169,6 +129207,12 @@
     "file": "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
     "field": "tipo",
     "value": "ECF",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
+    "field": "tipo",
+    "value": "sped-ecf",
     "kind": "escreve"
    },
    {
@@ -130930,6 +130974,54 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/DownloadsTray.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/layout/PageHeader.tsx",
     "field": "type",
     "value": "spring",
@@ -131036,6 +131128,12 @@
     "field": "type",
     "value": "time_window",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/nfe/BlingNFePanel.tsx",
+    "field": "tipo",
+    "value": "nfe-bling",
+    "kind": "escreve"
    },
    {
     "file": "src/components/nfe/CancelamentoNFe.tsx",
@@ -132748,6 +132846,96 @@
     "kind": "compara"
    },
    {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/JobsContext.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "field": "status",
+    "value": "running",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/AuthProvider.tsx",
     "field": "role",
     "value": "admin",
@@ -134170,6 +134358,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useEvidenciasPack.ts",
+    "field": "tipo",
+    "value": "evidencias",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useEvidenciasPack.ts",
+    "field": "tipo",
+    "value": "evidencias",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useExpertActions.ts",
     "field": "type",
     "value": "criar_alerta",
@@ -134299,6 +134499,12 @@
     "file": "src/hooks/useExpertConversations.ts",
     "field": "role",
     "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useExportarSped.ts",
+    "field": "tipo",
+    "value": "sped-contribuicoes",
     "kind": "escreve"
    },
    {
@@ -137536,6 +137742,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/Asaas.tsx",
+    "field": "tipo",
+    "value": "asaas-comprovante",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/AuditLogs.tsx",
     "field": "type",
     "value": "critical",
@@ -138697,6 +138909,12 @@
     "file": "src/pages/tributario/NfeRecebidas.tsx",
     "field": "status",
     "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/tributario/NfeRecebidas.tsx",
+    "field": "tipo",
+    "value": "nfe-xml",
     "kind": "escreve"
    },
    {
@@ -143094,6 +143312,12 @@
     "body": "trocaDoUsuarioRef.current = true; aplicarEstado();"
    },
    {
+    "file": "src/contexts/jobs-core.ts",
+    "name": "gerarId",
+    "params": "",
+    "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `job-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;"
+   },
+   {
     "file": "src/hooks/anomaliaPreferencesValidation.ts",
     "name": "validateAnomaliaPreferencesPatch",
     "params": "patch: AnomaliaPreferencesPatch",
@@ -145504,6 +145728,10 @@
    {
     "file": "src/components/ui/ux-validator.tsx",
     "line": "await new Promise((r) => setTimeout(r, 1500));"
+   },
+   {
+    "file": "src/contexts/jobs-core.ts",
+    "line": "export const JOBS_TTL_MS = 10 * 60 * 1000;"
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
@@ -152638,6 +152866,30 @@
     "name": "reflete o prop collapsed e só avisa a troca ao pai"
    },
    {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "DownloadsTray"
+   },
+   {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "mostra estado vazio quando não há jobs"
+   },
+   {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "exibe job em andamento e concluído com empresa e hora"
+   },
+   {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "limpar remove apenas os concluídos"
+   },
+   {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "job com erro mostra a mensagem de falha"
+   },
+   {
+    "file": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+    "name": "sem JobsProvider não quebra a página"
+   },
+   {
     "file": "src/components/layout/__tests__/PageHeader.showBack.test.tsx",
     "name": "PageHeader · showBack"
    },
@@ -155628,6 +155880,46 @@
    {
     "file": "src/contexts/__tests__/EmpresaScopeContext.test.tsx",
     "name": "toggleEmpresa (modo consolidado) também dispara os eventos de sincronização"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "JobsContext"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "registra job em andamento com empresa e conclui com URL"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "marca falha com mensagem e persiste no localStorage"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "não perde jobs em andamento ao limpar concluídos"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "remove um job pelo id"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "abrir retorna false sem URL e chama openExternal com URL válida"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "descarta jobs expirados do storage (TTL de 10 min)"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "job "
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "igora payload corrompido ou de versão desconhecida"
+   },
+   {
+    "file": "src/contexts/__tests__/JobsContext.test.tsx",
+    "name": "sincroniza entre abas pelo evento storage"
    },
    {
     "file": "src/hooks/use-mobile.test.tsx",
@@ -167472,6 +167764,22 @@
    {
     "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
     "name": "formata fracao em pt-BR"
+   },
+   {
+    "file": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+    "name": "useAbrirDownload"
+   },
+   {
+    "file": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+    "name": "abre o arquivo e registra o download concluído na bandeja"
+   },
+   {
+    "file": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+    "name": "sem URL não abre nada nem registra job"
+   },
+   {
+    "file": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+    "name": "funciona fora do JobsProvider (página isolada)"
    },
    {
     "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
@@ -203027,6 +203335,10 @@
       "compara:src/components/admin/DetectionRunProgress.tsx",
       "compara:src/components/compliance/EvidenciaStatusDialog.tsx",
       "compara:src/components/compliance/EvidenciasTab.tsx",
+      "compara:src/components/layout/DownloadsTray.tsx",
+      "compara:src/contexts/JobsContext.tsx",
+      "compara:src/contexts/jobs-core.ts",
+      "escreve:src/contexts/JobsContext.tsx",
       "escreve:supabase/functions/detectar-anomalias-financeiras/index.ts",
       "escreve:supabase/functions/webhook-simulator/index.ts",
       "filtra:supabase/functions/detectar-anomalias-financeiras/index.ts"
@@ -203369,11 +203681,14 @@
       "compara:src/components/compliance/EvidenciaStatusDialog.tsx",
       "compara:src/components/compliance/EvidenciasTab.tsx",
       "compara:src/components/contas-receber/WebhookConfigPanel.tsx",
+      "compara:src/components/layout/DownloadsTray.tsx",
       "compara:src/components/ui/file-upload.tsx",
       "compara:src/components/ui/ux-validator/ReportModal.tsx",
       "compara:src/components/ui/ux-validator/helpers.tsx",
+      "compara:src/contexts/jobs-core.ts",
       "compara:supabase/functions/_shared/testing/contract-harness.ts",
       "escreve:src/components/ui/file-upload.tsx",
+      "escreve:src/contexts/JobsContext.tsx",
       "escreve:src/hooks/useGerarEvidenciasStream.ts",
       "escreve:src/hooks/useManagedFilters.ts",
       "escreve:supabase/functions/_shared/proxy-audit.ts",
@@ -203551,7 +203866,10 @@
       "compara:src/components/contabilidade/SpedEcdPreviewDialog.tsx",
       "compara:src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx",
       "compara:src/components/expert/DocumentAnalyzer.tsx",
+      "compara:src/components/layout/DownloadsTray.tsx",
       "compara:src/components/ui/file-upload.tsx",
+      "compara:src/contexts/JobsContext.tsx",
+      "compara:src/contexts/jobs-core.ts",
       "compara:src/lib/filterHydrationTelemetry.ts",
       "compara:src/pages/configuracoes/FiltrosSalvos.tsx",
       "compara:src/pages/configuracoes/filtros-salvos/Badges.tsx",
@@ -203561,6 +203879,8 @@
       "escreve:src/components/comprovantes/ComprovanteOCR.tsx",
       "escreve:src/components/expert/DocumentAnalyzer.tsx",
       "escreve:src/components/ui/file-upload.tsx",
+      "escreve:src/contexts/JobsContext.tsx",
+      "escreve:src/contexts/jobs-core.ts",
       "escreve:src/hooks/useGerarEvidenciasStream.ts",
       "escreve:src/hooks/useManagedFilters.ts",
       "escreve:src/lib/conciliacao-page-helpers.ts",
@@ -204551,6 +204871,13 @@
       "escreve:supabase/functions/log-sped-bitrix24/index.ts",
       "filtra:src/hooks/useSpedEcfHistorico.ts"
      ],
+     "sped-ecd": [
+      "escreve:src/components/contabilidade/SpedEcdWizardStep3.tsx"
+     ],
+     "sped-ecf": [
+      "escreve:src/components/contabilidade/SpedEcfHistorico.tsx",
+      "escreve:src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx"
+     ],
      "erro": [
       "compara:supabase/functions/credito-analise/index.ts",
       "escreve:src/components/contabilidade/ValidacoesPreSpedDialog.tsx",
@@ -204676,6 +205003,9 @@
      ],
      "critico": [
       "compara:src/components/nfe/AlertasRejeicao.tsx"
+     ],
+     "nfe-bling": [
+      "escreve:src/components/nfe/BlingNFePanel.tsx"
      ],
      "CONTINGENCIA": [
       "compara:src/components/nfe/EventosHistorico.helpers.ts",
@@ -204830,6 +205160,12 @@
       "escreve:src/hooks/useDemonstrativosContabeis.ts",
       "escreve:src/lib/contabilidade/demonstrativos-competencia.ts",
       "escreve:src/types/reforma-tributaria/plano-contas.ts"
+     ],
+     "evidencias": [
+      "escreve:src/hooks/useEvidenciasPack.ts"
+     ],
+     "sped-contribuicoes": [
+      "escreve:src/hooks/useExportarSped.ts"
      ],
      "ambos": [
       "compara:src/hooks/useFinancialOperations.ts"
@@ -205108,6 +205444,12 @@
       "escreve:src/lib/tributario/obrigacoes/types.ts",
       "escreve:supabase/functions/_shared/obrigacoes/catalogo.ts",
       "escreve:supabase/functions/_shared/obrigacoes/types.ts"
+     ],
+     "asaas-comprovante": [
+      "escreve:src/pages/Asaas.tsx"
+     ],
+     "nfe-xml": [
+      "escreve:src/pages/tributario/NfeRecebidas.tsx"
      ],
      "fornecedor": [
       "escreve:supabase/functions/_shared/eventos-supply_test.ts"
@@ -234147,7 +234489,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 175,
+   "lines": 178,
    "exports": [
     "default App"
    ],
@@ -243007,7 +243349,7 @@
   },
   "src/components/contabilidade/SpedEcdWizardStep3.tsx": {
    "path": "src/components/contabilidade/SpedEcdWizardStep3.tsx",
-   "lines": 265,
+   "lines": 277,
    "exports": [
     "function SpedEcdWizardStep3"
    ],
@@ -243026,6 +243368,11 @@
      "field": "tipo",
      "value": "ECD",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sped-ecd",
+     "kind": "escreve"
     }
    ],
    "temporal": [
@@ -243034,7 +243381,7 @@
   },
   "src/components/contabilidade/SpedEcfHistorico.tsx": {
    "path": "src/components/contabilidade/SpedEcfHistorico.tsx",
-   "lines": 241,
+   "lines": 251,
    "exports": [
     "function SpedEcfHistorico"
    ],
@@ -243052,6 +243399,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "tipo",
+     "value": "sped-ecf",
+     "kind": "escreve"
+    },
     {
      "field": "tipo",
      "value": "ECF",
@@ -244441,7 +244793,7 @@
   },
   "src/components/contabilidade/sped-contabil/useSpedContabilState.ts": {
    "path": "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
-   "lines": 315,
+   "lines": 325,
    "exports": [
     "function useSpedContabilState"
    ],
@@ -244618,7 +244970,7 @@
   },
   "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx": {
    "path": "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
-   "lines": 230,
+   "lines": 242,
    "exports": [
     "function Step3Download"
    ],
@@ -244629,6 +244981,11 @@
     {
      "field": "tipo",
      "value": "ECF",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sped-ecf",
      "kind": "escreve"
     },
     {
@@ -249886,6 +250243,55 @@
     "deixa Saldos e Extrato indisponiveis em vez de botoes mortos"
    ]
   },
+  "src/components/layout/DownloadsTray.tsx": {
+   "path": "src/components/layout/DownloadsTray.tsx",
+   "lines": 145,
+   "exports": [
+    "function DownloadsTray"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/layout/EmpresaSwitcher.tsx": {
    "path": "src/components/layout/EmpresaSwitcher.tsx",
    "lines": 279,
@@ -249912,7 +250318,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 331,
+   "lines": 333,
    "exports": [
     "const Header"
    ],
@@ -250044,6 +250450,19 @@
    ],
    "hooks": [
     "usePageTransition"
+   ]
+  },
+  "src/components/layout/__tests__/DownloadsTray.test.tsx": {
+   "path": "src/components/layout/__tests__/DownloadsTray.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "DownloadsTray",
+    "mostra estado vazio quando não há jobs",
+    "exibe job em andamento e concluído com empresa e hora",
+    "limpar remove apenas os concluídos",
+    "job com erro mostra a mensagem de falha",
+    "sem JobsProvider não quebra a página"
    ]
   },
   "src/components/layout/__tests__/PageHeader.showBack.test.tsx": {
@@ -250693,12 +251112,16 @@
   },
   "src/components/nfe/BlingNFePanel.tsx": {
    "path": "src/components/nfe/BlingNFePanel.tsx",
-   "lines": 418,
+   "lines": 417,
    "exports": [
     "function BlingNFePanel"
    ],
-   "errors": [
-    "Link ${label} não disponível para esta nota."
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "nfe-bling",
+     "kind": "escreve"
+    }
    ],
    "percents": [
     "transition={{ delay: idx * 0.03 }}"
@@ -257804,6 +258227,148 @@
     }
    ]
   },
+  "src/contexts/JobsContext.tsx": {
+   "path": "src/contexts/JobsContext.tsx",
+   "lines": 159,
+   "exports": [
+    "function JobsProvider"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/contexts/jobs-core.ts": {
+   "path": "src/contexts/jobs-core.ts",
+   "lines": 148,
+   "exports": [
+    "const JOBS_STORAGE_KEY",
+    "const JOBS_STORAGE_VERSION",
+    "const JOBS_TTL_MS",
+    "const MAX_JOBS",
+    "type JobStatus",
+    "interface Job",
+    "interface JobInput",
+    "interface JobFinish",
+    "interface JobsContextValue",
+    "const JobsContext",
+    "function gerarId",
+    "function parsePersistedJobs",
+    "function serializeJobs",
+    "function safeStorage",
+    "function revogarBlob",
+    "function useJobsOptional",
+    "function useJobs"
+   ],
+   "errors": [
+    "useJobs precisa estar dentro de <JobsProvider>"
+   ],
+   "enums": [
+    {
+     "name": "JobStatus",
+     "values": "running | success | error"
+    }
+   ],
+   "params": [
+    {
+     "name": "JOBS_TTL_MS",
+     "value": "10"
+    },
+    {
+     "name": "MAX_JOBS",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useJobsOptional",
+    "useJobs"
+   ],
+   "calc_fns": [
+    {
+     "name": "gerarId",
+     "params": "",
+     "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `job-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;"
+    }
+   ],
+   "temporal": [
+    "export const JOBS_TTL_MS = 10 * 60 * 1000;"
+   ]
+  },
   "src/contexts/useEmpresaScope.ts": {
    "path": "src/contexts/useEmpresaScope.ts",
    "lines": 46,
@@ -257870,6 +258435,23 @@
     "EmpresaScopeContext — sincronização com sistema legado",
     "focusEmpresa dispara current-empresa-changed e sync-financial-filters com o id correto",
     "toggleEmpresa (modo consolidado) também dispara os eventos de sincronização"
+   ]
+  },
+  "src/contexts/__tests__/JobsContext.test.tsx": {
+   "path": "src/contexts/__tests__/JobsContext.test.tsx",
+   "lines": 190,
+   "is_test": true,
+   "tests": [
+    "JobsContext",
+    "registra job em andamento com empresa e conclui com URL",
+    "marca falha com mensagem e persiste no localStorage",
+    "não perde jobs em andamento ao limpar concluídos",
+    "remove um job pelo id",
+    "abrir retorna false sem URL e chama openExternal com URL válida",
+    "descarta jobs expirados do storage (TTL de 10 min)",
+    "job ",
+    "igora payload corrompido ou de versão desconhecida",
+    "sincroniza entre abas pelo evento storage"
    ]
   },
   "src/hooks/AuthProvider.tsx": {
@@ -264018,7 +264600,7 @@
   },
   "src/hooks/useEvidenciasPack.ts": {
    "path": "src/hooks/useEvidenciasPack.ts",
-   "lines": 78,
+   "lines": 93,
    "exports": [
     "interface EvidenciaPacote",
     "function useEvidenciasPacotes"
@@ -264039,6 +264621,18 @@
     "Falha ao gerar: ${e.message}",
     "Falha: ${e.message}",
     "Trilha de auditoria não registrada"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "evidencias",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "evidencias",
+     "kind": "escreve"
+    }
    ],
    "hooks": [
     "useEvidenciasPacotes"
@@ -264328,11 +264922,18 @@
   },
   "src/hooks/useExportarSped.ts": {
    "path": "src/hooks/useExportarSped.ts",
-   "lines": 32,
+   "lines": 62,
    "exports": [
     "function useExportarSped"
    ],
-   "doc": "Hook: exportação SPED EFD-Contribuições",
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "sped-contribuicoes",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Hook: exporta??o SPED EFD-Contribui??es",
    "hooks": [
     "useExportarSped"
    ]
@@ -270947,7 +271548,7 @@
   },
   "src/hooks/useSpedContabil.ts": {
    "path": "src/hooks/useSpedContabil.ts",
-   "lines": 280,
+   "lines": 294,
    "exports": [
     "interface ChecklistItem",
     "interface SpedValidacaoResult",
@@ -283229,6 +283830,27 @@
     "formata fracao em pt-BR"
    ]
   },
+  "src/lib/downloads/central-downloads.ts": {
+   "path": "src/lib/downloads/central-downloads.ts",
+   "lines": 27,
+   "exports": [
+    "function useAbrirDownload"
+   ],
+   "hooks": [
+    "useAbrirDownload"
+   ]
+  },
+  "src/lib/downloads/__tests__/central-downloads.test.tsx": {
+   "path": "src/lib/downloads/__tests__/central-downloads.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "useAbrirDownload",
+    "abre o arquivo e registra o download concluído na bandeja",
+    "sem URL não abre nada nem registra job",
+    "funciona fora do JobsProvider (página isolada)"
+   ]
+  },
   "src/lib/duplicidade/bloqueios.ts": {
    "path": "src/lib/duplicidade/bloqueios.ts",
    "lines": 62,
@@ -293519,7 +294141,7 @@
   },
   "src/pages/Asaas.tsx": {
    "path": "src/pages/Asaas.tsx",
-   "lines": 417,
+   "lines": 421,
    "exports": [
     "function Asaas"
    ],
@@ -293527,6 +294149,13 @@
     "Comprovante ainda não disponível para esta cobrança",
     "Erro ao buscar comprovante: ",
     "Usuário não autenticado"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "asaas-comprovante",
+     "kind": "escreve"
+    }
    ],
    "doc": "PÁGINA: ASAAS - Cobranças & Pagamentos (Full)",
    "side_effects": [
@@ -297644,7 +298273,7 @@
   },
   "src/pages/tributario/DashboardTributario.tsx": {
    "path": "src/pages/tributario/DashboardTributario.tsx",
-   "lines": 397,
+   "lines": 398,
    "exports": [
     "function DashboardTributario"
    ]
@@ -297921,18 +298550,19 @@
   },
   "src/pages/tributario/NfeRecebidas.tsx": {
    "path": "src/pages/tributario/NfeRecebidas.tsx",
-   "lines": 410,
+   "lines": 403,
    "exports": [
     "function NfeRecebidasPage"
-   ],
-   "errors": [
-    "Falha ao gerar link do XML",
-    "XML ainda não disponível"
    ],
    "status_values": [
     {
      "field": "status",
      "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "nfe-xml",
      "kind": "escreve"
     },
     {
@@ -324141,10 +324771,38 @@
   }
  },
  "git": {
-  "sha": "e045a0d3eb933f321895d94c4ec4810ba5feccf0",
+  "sha": "c2c6efc20c82955828c44e73dc91652778b3db1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c2c6efc",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)",
+    "files": [
+     "src/App.tsx",
+     "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+     "src/components/contabilidade/SpedEcfHistorico.tsx",
+     "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
+     "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
+     "src/components/layout/DownloadsTray.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/layout/__tests__/DownloadsTray.test.tsx",
+     "src/components/nfe/BlingNFePanel.tsx",
+     "src/contexts/JobsContext.tsx",
+     "src/contexts/__tests__/JobsContext.test.tsx",
+     "src/contexts/jobs-core.ts",
+     "src/hooks/useEvidenciasPack.ts",
+     "src/hooks/useExportarSped.ts",
+     "src/hooks/useSpedContabil.ts",
+     "src/lib/downloads/__tests__/central-downloads.test.tsx",
+     "src/lib/downloads/central-downloads.ts",
+     "src/pages/Asaas.tsx",
+     "src/pages/tributario/DashboardTributario.tsx",
+     "src/pages/tributario/NfeRecebidas.tsx"
+    ]
+   },
    {
     "sha": "e045a0d",
     "date": "2026-12-22",
@@ -324488,18 +325146,17 @@
      "supabase/functions/log-sped-bitrix24/index.ts",
      "supabase/functions/sincronizar-anomalia-bitrix24/index.ts"
     ]
-   },
-   {
-    "sha": "a15bcb1",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(fin20): relatorio sai por exportacao auditada, sem window.print (#1199)",
-    "files": [
-     "src/pages/Relatorios.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/contabilidade/SpedEcfHistorico.tsx",
+    2
+   ],
    [
     ".github/workflows/ci.yml",
     2
@@ -324513,71 +325170,63 @@
     2
    ],
    [
-    "src/App.tsx",
+    "src/components/contabilidade/SpedEcdWizardStep3.tsx",
     1
    ],
    [
-    "src/components/copilot/CopilotGlobalFloat.tsx",
+    "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
     1
    ],
    [
-    "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
+    "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
     1
    ],
    [
-    "src/components/layout/MainLayout.test.tsx",
+    "src/components/layout/DownloadsTray.tsx",
     1
    ],
    [
-    "src/components/layout/MainLayout.tsx",
+    "src/components/layout/Header.tsx",
     1
    ],
    [
-    "supabase/functions/copilot-global/index.ts",
+    "src/components/layout/__tests__/DownloadsTray.test.tsx",
     1
    ],
    [
-    "public/sw.js",
+    "src/components/nfe/BlingNFePanel.tsx",
     1
    ],
    [
-    "src/lib/__tests__/swOfflineFallback.test.ts",
+    "src/contexts/JobsContext.tsx",
     1
    ],
    [
-    "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+    "src/contexts/__tests__/JobsContext.test.tsx",
     1
    ],
    [
-    "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    "src/contexts/jobs-core.ts",
     1
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
+    "src/hooks/useEvidenciasPack.ts",
     1
    ],
    [
-    "graphify-out/manifest.json",
+    "src/hooks/useExportarSped.ts",
     1
    ],
    [
-    "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
+    "src/hooks/useSpedContabil.ts",
     1
    ],
    [
-    "src/components/security/RateLimitDashboard.tsx",
+    "src/lib/downloads/__tests__/central-downloads.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useBulkActions.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useBulkActions.ts",
-    1
-   ],
-   [
-    "src/hooks/useRateLimitLogs.ts",
+    "src/lib/downloads/central-downloads.ts",
     1
    ]
   ]
