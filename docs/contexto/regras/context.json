@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5a244b2b6e3801f9da898b944616fe459d5f6e91",
+  "sha": "d8668fb10a2fddbc905083fc237dfccf4c329a99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 12:35 UTC",
+  "generated_at": "2026-12-22 13:27 UTC",
   "files_total": 5300,
   "code_files": 4773,
   "code_lines": 681903
@@ -324973,10 +324973,19 @@
   }
  },
  "git": {
-  "sha": "5a244b2b6e3801f9da898b944616fe459d5f6e91",
+  "sha": "d8668fb10a2fddbc905083fc237dfccf4c329a99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d8668fb",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "5a244b2",
     "date": "2026-12-22",
@@ -325360,19 +325369,6 @@
     "files": [
      "supabase/functions/relatorio-diario-anomalias/index.test.ts"
     ]
-   },
-   {
-    "sha": "43a76cb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "infra(ci): auditoria semanal de branches sem apagar nada (#1217)",
-    "files": [
-     ".github/workflows/branch-hygiene-audit.yml",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/branch-podaveis.mjs",
-     "scripts/ci/branch-podaveis.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -325397,8 +325393,8 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "src/integrations/supabase/types.ts",
+    1
    ],
    [
     ".env.example",

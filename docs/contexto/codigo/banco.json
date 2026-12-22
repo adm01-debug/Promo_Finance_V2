@@ -13579,6 +13579,7 @@
     "created_by": "string | null",
     "data_emissao": "string | null",
     "data_pagamento": "string | null",
+    "deleted_at": "string | null",
     "desconto": "number | null",
     "descricao": "string | null",
     "empresa_id": "string | null",
@@ -13603,8 +13604,7 @@
    },
    "drift": {
     "so_na_migration": [
-     "transacao_conciliada_id",
-     "deleted_at"
+     "transacao_conciliada_id"
     ],
     "so_no_types": []
    },
@@ -15481,6 +15481,7 @@
     "contato": "string | null",
     "cpf_cnpj": "string | null",
     "created_at": "string | null",
+    "deleted_at": "string | null",
     "email": "string | null",
     "empresa_id": "string",
     "endereco": "string | null",
@@ -15512,8 +15513,7 @@
      "serasa_score",
      "boa_vista_score",
      "data_ultima_consulta_externa",
-     "ia_risco_comportamental",
-     "deleted_at"
+     "ia_risco_comportamental"
     ],
     "so_no_types": []
    },
@@ -15924,6 +15924,21 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20261220130000_folha_faturamento_acesso_e_arquivo.sql",
+   "colunas_types": {
+    "ano": "number | null",
+    "arquivado_em": "string",
+    "arquivado_por": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "mes": "number | null",
+    "registro": "NonNullable<Json>",
+    "registro_id": "string",
+    "tabela": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -27403,6 +27418,7 @@
     "cnpj_cpf": "string | null",
     "contato": "string | null",
     "created_at": "string | null",
+    "deleted_at": "string | null",
     "email": "string | null",
     "empresa_id": "string | null",
     "endereco": "string | null",
@@ -27434,8 +27450,7 @@
      "contato_telefone",
      "contato_financeiro_id",
      "bitrix_company_id",
-     "custom_fields",
-     "deleted_at"
+     "custom_fields"
     ],
     "so_no_types": []
    },
@@ -34136,6 +34151,7 @@
     "cliente_nome": "string | null",
     "created_at": "string | null",
     "data_emissao": "string | null",
+    "deleted_at": "string | null",
     "empresa_id": "string | null",
     "id": "string",
     "numero": "string | null",
@@ -34181,8 +34197,7 @@
      "asaas_xml_url",
      "asaas_rps_number",
      "bitrix_deal_id",
-     "observacoes",
-     "deleted_at"
+     "observacoes"
     ],
     "so_no_types": []
    },

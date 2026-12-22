@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a244b2b6e3801f9da898b944616fe459d5f6e91` (2026-12-22T10:51:00Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8668fb10a2fddbc905083fc237dfccf4c329a99` (2026-12-22T13:08:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5266 |
 | arquivos_codigo | 3420 |
-| linhas_codigo | 584644 |
+| linhas_codigo | 584727 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,8 +508,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (12)
 - package.json (11)
+- src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
-- src/integrations/supabase/types.ts (9)
 - .env.example (8)
 - bun.lock (8)
 - docs/ci/README.md (8)
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `d8668fb` chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)
 - 2026-12-22 `5a244b2` feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)
 - 2026-12-22 `2b7dfb2` infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)
 - 2026-12-22 `f01c55c` feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `f29e9e4` fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)
 - 2026-12-21 `0aa35b5` infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)
 - 2026-12-21 `c3ff976` feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)
-- 2026-12-20 `ce1e1d6` feat: ação "Pagar via PIX" em Contas a Pagar (RB-228 parte 1) (#1256)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
