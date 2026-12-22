@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f0a5d6f5d0fd86790214c1a1feaf20700a667e8",
+  "commit": "080f4cb92298afdb4a925dd4eebe6a38d440bdf5",
   "branch": "main",
-  "data_commit": "2026-12-22T00:46:59-03:00",
+  "data_commit": "2026-12-22T02:07:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "080f4cb",
+    "data": "2026-12-22",
+    "assunto": "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)"
+   },
    {
     "sha": "9f0a5d6",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "e839d3e",
     "data": "2026-12-16",
     "assunto": "fix(seguranca): downloads fiscais valem 10 minutos (#1215)"
-   },
-   {
-    "sha": "23454d2",
-    "data": "2026-12-16",
-    "assunto": "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)"
    }
   ],
-  "arquivos_mudados_7d": 232,
+  "arquivos_mudados_7d": 234,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 23
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 22
    },
    {
     "arquivo": "env.manifest.json",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5250,
-  "arquivos_codigo": 3405,
-  "linhas_codigo": 583169,
+  "arquivos_total": 5251,
+  "arquivos_codigo": 3406,
+  "linhas_codigo": 583203,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 365,
   "migrations": 1255,
   "cron_jobs": 42,
-  "testes": 1014,
+  "testes": 1015,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 260
@@ -540,7 +540,7 @@
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 253
+   "linhas": 258
   },
   "scripts/a11y": {
    "arquivos": 2,
@@ -739,8 +739,8 @@
    "linhas": 22344
   },
   "src/lib": {
-   "arquivos": 616,
-   "linhas": 84908
+   "arquivos": 617,
+   "linhas": 84937
   },
   "src/main.tsx": {
    "arquivos": 1,

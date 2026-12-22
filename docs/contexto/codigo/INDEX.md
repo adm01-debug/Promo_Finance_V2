@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f0a5d6f5d0fd86790214c1a1feaf20700a667e8` (2026-12-22T00:46:59-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `080f4cb92298afdb4a925dd4eebe6a38d440bdf5` (2026-12-22T02:07:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3258), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3259), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5250 |
-| arquivos_codigo | 3405 |
-| linhas_codigo | 583169 |
+| arquivos_total | 5251 |
+| arquivos_codigo | 3406 |
+| linhas_codigo | 583203 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 365 |
 | migrations | 1255 |
 | cron_jobs | 42 |
-| testes | 1014 |
+| testes | 1015 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 260 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (875), src/pages (223), src/hooks (3)
 - hooks: src/hooks (310), src/components (28), src/pages (6)
 - servicos_logica: src/lib (343), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (691), outro (156), co-localizado (*.test) (108)
+- testes: co-localizado (__tests__) (692), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -502,8 +502,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (23)
 - scripts/integrity/baseline/schema-counts.json (23)
+- docs/qa/05-PROGRESSO.md (22)
 - env.manifest.json (14)
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (13)
@@ -687,6 +687,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `080f4cb` feat(ux): pagina offline servida pelo service worker (N-194) (#1288)
 - 2026-12-22 `9f0a5d6` feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)
 - 2026-12-21 `001a941` fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)
 - 2026-12-21 `be90455` chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)
@@ -701,7 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `39cd91f` feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)
 - 2026-12-18 `75fd4bd` feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)
 - 2026-12-18 `5f921a6` fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)
-- 2026-12-18 `1ddbea0` fix(financeiro): quorum de aprovação por faixa de valor (#1179)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
