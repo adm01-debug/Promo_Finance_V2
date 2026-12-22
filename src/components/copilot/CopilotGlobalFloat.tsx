@@ -9,7 +9,7 @@ import { logger } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { env } from '@/config/env';
 import { renderMarkdown } from '@/lib/safe-markdown';
-import { EmpresaScopeContext } from '@/contexts/EmpresaScopeContext';
+import { EmpresaScopeContext } from '@/contexts/useEmpresaScope';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
