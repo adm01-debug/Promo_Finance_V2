@@ -38,10 +38,10 @@ import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
 import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/jobs-core';
+import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 
 export function BlingNFePanel() {
-  const jobs = useJobsOptional();
+  const abrirDownload = useAbrirDownload();
   const queryClient = useQueryClient();
   const {
     notas,
@@ -121,13 +121,15 @@ export function BlingNFePanel() {
 
   /** Gap #9: Download XML/DANFE */
   const handleDownload = (url: string | undefined, label: string) => {
-    if (!url) {
-      toast.error(`Link ${label} não disponível para esta nota.`);
-      return;
-    }
-    const arquivo = url.split('?')[0]?.split('/').pop();
-    jobs?.registrarConcluido({ tipo: 'nfe-bling', label }, { url, fileName: arquivo || null });
-    openExternal(url);
+    abrirDownload(
+      url,
+      {
+        tipo: 'nfe-bling',
+        label,
+        fileName: url?.split('?')[0]?.split('/').pop() ?? null,
+      },
+      `Link ${label} indispon\u00edvel para esta nota.`
+    );
   };
 
   return (
