@@ -215,9 +215,14 @@ export interface EventoFunilCru {
   value: number | string | null;
 }
 
-/** Percentil 0..100 da amostra (delega ao canônico de `observabilidade-banco`). */
+/**
+ * Percentil 0..1 da amostra. Interpola como o canônico de
+ * `observabilidade-banco` e arredonda para inteiro no fim (a duração exibida
+ * em ms não ganha nada com fração).
+ */
 export function percentil(amostra: number[], p: number): number | null {
-  return percentilCanonico(amostra, p * 100);
+  const valor = percentilCanonico(amostra, p * 100);
+  return valor === null ? null : Math.round(valor);
 }
 
 // N-157: agrega os eventos de `task_funnel` em uma linha por tarefa.

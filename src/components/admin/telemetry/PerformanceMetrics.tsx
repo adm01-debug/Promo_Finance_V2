@@ -167,7 +167,7 @@ export function NavegacaoPanel() {
                         <Badge variant="outline" className="text-[10px] px-1 h-4">
                           {v.metodo ?? '?'}
                         </Badge>
-                        <span className="text-muted-foreground tabular-nums">{v.voltas}×</span>
+                        <span className="text-muted-foreground tabular-nums">{v.voltas} vezes</span>
                       </span>
                     </li>
                   ))}
