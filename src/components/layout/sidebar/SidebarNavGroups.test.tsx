@@ -173,8 +173,10 @@ describe('ROUTE_META × título da página (N-082)', () => {
 describe('cobertura do menu', () => {
   // Apelidos e página pública: `/dashboard` é apelido de `/`; `/tributario` e
   // `/reforma-tributaria` abrem telas que já estão no menu (`/tributario/dashboard`
-  // e `/reforma-tributaria/visao-geral`); `/status` é a página pública de status.
-  const SEM_MENU_PENDENTE = ['/dashboard', '/status', '/reforma-tributaria', '/tributario'];
+  // e `/reforma-tributaria/visao-geral`); `/status` é a página pública de status;
+  // `/compras` — tela desligada por decisão de produto (RB-017), nenhum sistema
+  // deve apontar para ela pelo menu.
+  const SEM_MENU_PENDENTE = ['/dashboard', '/status', '/reforma-tributaria', '/tributario', '/compras'];
 
   function hrefsDoMenu(): Set<string> {
     const hrefs = new Set<string>();
