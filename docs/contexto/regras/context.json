@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2c6efc20c82955828c44e73dc91652778b3db1a",
+  "sha": "1ad9dbd013870d5904842f02212edca9be2b76e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 07:12 UTC",
-  "files_total": 5293,
-  "code_files": 4767,
-  "code_lines": 681565
+  "generated_at": "2026-12-22 07:34 UTC",
+  "files_total": 5295,
+  "code_files": 4769,
+  "code_lines": 681644
  },
  "version": "1.3.2",
- "facts_hash": "04ff874ee0d9c18f",
+ "facts_hash": "e6359aa930505f09",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -354,7 +354,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1767,
+   ".ts": 1769,
    ".tsx": 1499,
    ".sql": 1352,
    ".mjs": 86,
@@ -74786,7 +74786,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "/admin/system-health",
@@ -74822,7 +74822,7 @@
      "get_cron_run_history",
      "log_audit"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "/admin/telemetria",
@@ -76003,7 +76003,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "/reforma-tributaria, /reforma-tributaria/:tab",
@@ -84112,6 +84112,10 @@
     "file": "src/hooks/useVirtualRows.ts"
    },
    {
+    "name": "useVisibleRefetchInterval",
+    "file": "src/hooks/useVisibleRefetchInterval.ts"
+   },
+   {
     "name": "useWebAuthn",
     "file": "src/hooks/useWebAuthn.ts"
    },
@@ -85319,7 +85323,7 @@
   {
    "module": "src/components",
    "files": 1286,
-   "lines": 210834,
+   "lines": 210836,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -85617,8 +85621,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 480,
-   "lines": 69521,
+   "files": 482,
+   "lines": 69596,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -86217,7 +86221,7 @@
   {
    "module": "src/pages",
    "files": 326,
-   "lines": 54372,
+   "lines": 54374,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -159960,6 +159964,22 @@
    {
     "file": "src/hooks/__tests__/useVirtualListScrollRestoration.test.tsx",
     "name": "navegação nova (PUSH) não restaura"
+   },
+   {
+    "file": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    "name": "useVisibleRefetchInterval (N-195)"
+   },
+   {
+    "file": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    "name": "devolve o intervalo com a aba visivel"
+   },
+   {
+    "file": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    "name": "devolve false com a aba escondida e retoma ao voltar"
+   },
+   {
+    "file": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    "name": "respeita intervalo false como entrada"
    },
    {
     "file": "src/hooks/admin/__tests__/useBarramento.test.ts",
@@ -252111,7 +252131,7 @@
   },
   "src/components/pix-hub/PixDashboardRealtime.tsx": {
    "path": "src/components/pix-hub/PixDashboardRealtime.tsx",
-   "lines": 295,
+   "lines": 297,
    "exports": [
     "function PixDashboardRealtime"
    ],
@@ -259561,7 +259581,7 @@
   },
   "src/hooks/useAnomaliaDetectionRun.ts": {
    "path": "src/hooks/useAnomaliaDetectionRun.ts",
-   "lines": 139,
+   "lines": 141,
    "exports": [
     "interface AnomaliaDetectionRun",
     "function useAnomaliaDetectionRun"
@@ -272552,6 +272572,17 @@
     "useVirtualRows"
    ]
   },
+  "src/hooks/useVisibleRefetchInterval.ts": {
+   "path": "src/hooks/useVisibleRefetchInterval.ts",
+   "lines": 30,
+   "exports": [
+    "function useVisibleRefetchInterval"
+   ],
+   "doc": "N-195 - polling que pausa com a aba em segundo plano. `refetchOnWindowFocus` está desligado no cliente (`src/lib/queryClient.ts`), então 36 `refetchInterval` seguiam batendo no Supabase com a aba escondida, consumindo rede e quota sem ninguém olhar o número. Aqui o intervalo só vale com a página vis …",
+   "hooks": [
+    "useVisibleRefetchInterval"
+   ]
+  },
   "src/hooks/useWebAuthn.safety.test.tsx": {
    "path": "src/hooks/useWebAuthn.safety.test.tsx",
    "lines": 34,
@@ -274935,6 +274966,18 @@
     "Voltar do detalhe devolve a lista ao primeiro índice visível salvo",
     "o render inicial (índice 0) não apaga o índice salvo antes de restaurar, mesmo após reload",
     "navegação nova (PUSH) não restaura"
+   ]
+  },
+  "src/hooks/__tests__/useVisibleRefetchInterval.test.ts": {
+   "path": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "doc": "N-195 - polling para com a aba em segundo plano e volta ao reaparecer.",
+   "tests": [
+    "useVisibleRefetchInterval (N-195)",
+    "devolve o intervalo com a aba visivel",
+    "devolve false com a aba escondida e retoma ao voltar",
+    "respeita intervalo false como entrada"
    ]
   },
   "src/hooks/admin/useBarramento.ts": {
@@ -293958,7 +294001,7 @@
   },
   "src/pages/AdminEdgeHealth.tsx": {
    "path": "src/pages/AdminEdgeHealth.tsx",
-   "lines": 246,
+   "lines": 248,
    "exports": [
     "function AdminEdgeHealth"
    ],
@@ -324771,10 +324814,23 @@
   }
  },
  "git": {
-  "sha": "c2c6efc20c82955828c44e73dc91652778b3db1a",
+  "sha": "1ad9dbd013870d5904842f02212edca9be2b76e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1ad9dbd",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(ux): polling pausado fora de foco (N-195) (#1289)",
+    "files": [
+     "src/components/pix-hub/PixDashboardRealtime.tsx",
+     "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+     "src/hooks/useAnomaliaDetectionRun.ts",
+     "src/hooks/useVisibleRefetchInterval.ts",
+     "src/pages/AdminEdgeHealth.tsx"
+    ]
+   },
    {
     "sha": "c2c6efc",
     "date": "2026-12-22",
@@ -325133,19 +325189,6 @@
      "src/lib/reforma-tributaria/__tests__/conciliacao-nota.test.ts",
      "src/lib/reforma-tributaria/conciliacao-nota.ts"
     ]
-   },
-   {
-    "sha": "8ee4676",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)",
-    "files": [
-     "supabase/functions/_shared/bitrix-ip.ts",
-     "supabase/functions/_shared/bitrix-ip_test.ts",
-     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-     "supabase/functions/log-sped-bitrix24/index.ts",
-     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -325168,6 +325211,26 @@
    [
     "src/hooks/useConciliacaoTributaria.ts",
     2
+   ],
+   [
+    "src/components/pix-hub/PixDashboardRealtime.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useAnomaliaDetectionRun.ts",
+    1
+   ],
+   [
+    "src/hooks/useVisibleRefetchInterval.ts",
+    1
+   ],
+   [
+    "src/pages/AdminEdgeHealth.tsx",
+    1
    ],
    [
     "src/components/contabilidade/SpedEcdWizardStep3.tsx",
@@ -325207,26 +325270,6 @@
    ],
    [
     "src/contexts/jobs-core.ts",
-    1
-   ],
-   [
-    "src/hooks/useEvidenciasPack.ts",
-    1
-   ],
-   [
-    "src/hooks/useExportarSped.ts",
-    1
-   ],
-   [
-    "src/hooks/useSpedContabil.ts",
-    1
-   ],
-   [
-    "src/lib/downloads/__tests__/central-downloads.test.tsx",
-    1
-   ],
-   [
-    "src/lib/downloads/central-downloads.ts",
     1
    ]
   ]

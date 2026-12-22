@@ -232,6 +232,7 @@
     "useUserEmpresas",
     "useValidacoesIpGeo",
     "useVigiaSaude",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription",
     "useWeeklyTrendData"
    ],
@@ -5480,7 +5481,7 @@
    "modulo": "components/pix-hub",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 1177,
+   "linhas": 1179,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5521,7 +5522,8 @@
     "useSoundFeedback",
     "useTemVinculoAtivo",
     "useUpdateContaPagar",
-    "useUserEmpresas"
+    "useUserEmpresas",
+    "useVisibleRefetchInterval"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -7852,9 +7854,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 295,
+   "arquivos": 296,
    "testes": 12,
-   "linhas": 44362,
+   "linhas": 44393,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8442,6 +8444,7 @@
     "useVincularNfe",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebAuthn",
     "useWebPushSubscription",
     "useWebhooksLog",
@@ -8998,6 +9001,7 @@
     "useVigiaSaude",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebAuthn",
     "useWebPushSubscription",
     "useCreateWhatsAppCobranca",
@@ -9839,7 +9843,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 127,
+   "testes": 128,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12078,7 +12082,7 @@
    "modulo": "pages",
    "arquivos": 110,
    "testes": 1,
-   "linhas": 21222,
+   "linhas": 21224,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -12611,6 +12615,7 @@
     "useVerificacaoIntegracoes",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebAuthn",
     "useWebPushSubscription",
     "useWebhooksLog",
@@ -13349,6 +13354,7 @@
     "useValidacoesIpGeo",
     "useVigiaSaude",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription",
     "useWeeklyTrendData"
    ],
@@ -15344,6 +15350,7 @@
     "useVincularNfe",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription",
     "useWebhooksLog",
     "useWebhooksRecentes",

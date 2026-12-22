@@ -922,10 +922,12 @@
     "useQuery",
     "useSpring",
     "useState",
-    "useTransform"
+    "useTransform",
+    "useVisibleRefetchInterval"
    ],
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useVisibleRefetchInterval"
    ],
    "tabelas": [
     "edge_function_logs",
@@ -942,7 +944,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -1126,6 +1128,7 @@
     "useToast",
     "useTransform",
     "useUserEmpresas",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription"
    ],
    "hooks_locais": [
@@ -1165,6 +1168,7 @@
     "useTemVinculoAtivo",
     "useToast",
     "useUserEmpresas",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription"
    ],
    "tabelas": [
@@ -1222,7 +1226,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -1468,6 +1472,7 @@
     "useVigiaSaude",
     "useVirtualRows",
     "useVirtualizer",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription",
     "useWeeklyTrendData"
    ],
@@ -1545,6 +1550,7 @@
     "useValidacoesIpGeo",
     "useVigiaSaude",
     "useVirtualRows",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription",
     "useWeeklyTrendData"
    ],
@@ -1657,7 +1663,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 224
+   "arquivos_puxados": 225
   },
   {
    "protegida": true,
@@ -2014,6 +2020,7 @@
     "useState",
     "useToast",
     "useTransform",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription"
    ],
    "hooks_locais": [
@@ -2046,6 +2053,7 @@
     "useSavedFilterSubscriptions",
     "useSincronizarAnomaliaBitrix",
     "useToast",
+    "useVisibleRefetchInterval",
     "useWebPushSubscription"
    ],
    "tabelas": [
@@ -2106,7 +2114,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -8279,7 +8287,8 @@
     "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
-    "useUserEmpresas"
+    "useUserEmpresas",
+    "useVisibleRefetchInterval"
    ],
    "hooks_locais": [
     "useAprovarSolicitacao",
@@ -8317,7 +8326,8 @@
     "useSoundFeedback",
     "useTemVinculoAtivo",
     "useUpdateContaPagar",
-    "useUserEmpresas"
+    "useUserEmpresas",
+    "useVisibleRefetchInterval"
    ],
    "tabelas": [
     "aprovacao_comentarios",
@@ -8362,7 +8372,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,

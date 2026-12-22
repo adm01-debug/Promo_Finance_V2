@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2c6efc20c82955828c44e73dc91652778b3db1a` (2026-12-22T03:43:59-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ad9dbd013870d5904842f02212edca9be2b76e5` (2026-12-22T04:21:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3267), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3269), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5259 |
-| arquivos_codigo | 3414 |
-| linhas_codigo | 584312 |
+| arquivos_total | 5261 |
+| arquivos_codigo | 3416 |
+| linhas_codigo | 584389 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 144 |
 | componentes | 1107 |
-| hooks | 350 |
+| hooks | 351 |
 | edge_functions | 123 |
 | tabelas | 365 |
 | migrations | 1255 |
 | cron_jobs | 42 |
-| testes | 1019 |
+| testes | 1020 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 260 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (132)
 - componentes: src/components (876), src/pages (223), src/hooks (3)
-- hooks: src/hooks (310), src/components (28), src/pages (6)
+- hooks: src/hooks (311), src/components (28), src/pages (6)
 - servicos_logica: src/lib (344), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (696), outro (156), co-localizado (*.test) (108)
+- testes: co-localizado (__tests__) (697), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/admin | 0 | 0 | 128 | 127 | 14 | 71 |
+| components/admin | 0 | 0 | 128 | 128 | 14 | 71 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
 | components/aprovacoes | 0 | 0 | 7 | 21 | 0 | 9 |
 | components/asaas | 0 | 0 | 28 | 13 | 3 | 18 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 79 | 67 | 13 | 50 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 5 |
-| hooks | 0 | 0 | 295 | 590 | 65 | 231 |
+| hooks | 0 | 0 | 296 | 591 | 65 | 231 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 95 | 17 | 4 | 13 |
@@ -121,8 +121,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 137 | 0 | 0 | 14 |
-| pages | 11 | 64 | 110 | 458 | 54 | 210 |
-| pages/admin | 0 | 17 | 26 | 163 | 18 | 84 |
+| pages | 11 | 64 | 110 | 459 | 54 | 210 |
+| pages/admin | 0 | 17 | 26 | 164 | 18 | 84 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
 | pages/clientes | 0 | 3 | 6 | 28 | 1 | 16 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 123 | 21 | 72 |
-| routes | 0 | 0 | 17 | 618 | 76 | 253 |
+| routes | 0 | 0 | 17 | 619 | 76 | 253 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -503,7 +503,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (23)
-- docs/qa/05-PROGRESSO.md (20)
+- docs/qa/05-PROGRESSO.md (19)
 - env.manifest.json (14)
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (13)
@@ -687,6 +687,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `1ad9dbd` feat(ux): polling pausado fora de foco (N-195) (#1289)
 - 2026-12-22 `c2c6efc` feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)
 - 2026-12-22 `e045a0d` feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)
 - 2026-12-22 `080f4cb` feat(ux): pagina offline servida pelo service worker (N-194) (#1288)
@@ -701,7 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
 - 2026-12-18 `e903733` feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)
 - 2026-12-18 `14bf7c8` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)
-- 2026-12-18 `39cd91f` feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

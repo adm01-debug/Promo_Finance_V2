@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 350,
+ "total": 351,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1671,7 +1671,7 @@
    "hooks_exportados": [
     "useAnomaliaDetectionRun"
    ],
-   "linhas": 138,
+   "linhas": 140,
    "dominio": "hooks",
    "tabelas": [
     "anomalia_detection_runs"
@@ -1684,7 +1684,8 @@
     "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useVisibleRefetchInterval"
    ],
    "canais_realtime": [
     "anomalia_detection_runs_changes-${Math.random().toString(36).slice(2, 8)}"
@@ -8939,6 +8940,29 @@
     "src/pages/ConciliacaoPendentesConteudo.tsx",
     "src/pages/ContasPagar/components/List.tsx",
     "src/pages/admin-telemetria/TelemetriaTable.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useVisibleRefetchInterval.ts",
+   "hooks_exportados": [
+    "useVisibleRefetchInterval"
+   ],
+   "linhas": 29,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/pix-hub/PixDashboardRealtime.tsx",
+    "src/hooks/useAnomaliaDetectionRun.ts",
+    "src/pages/AdminEdgeHealth.tsx"
    ],
    "coberto_por_testes": 1
   },

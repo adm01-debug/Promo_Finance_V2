@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1019,
+ "total": 1020,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 913
+  "unit": 914
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 696
+   "arquivos": 697
   },
   {
    "padrao": "outro",
@@ -4308,6 +4308,15 @@
    "testa": [
     "src/hooks/useVirtualListScrollRestoration.ts",
     "src/lib/scrollMemory.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/hooks/useVisibleRefetchInterval.ts"
    ],
    "casos": 3
   },
@@ -9808,6 +9817,7 @@
   "src/hooks/useViews.ts": 1,
   "src/hooks/useVirtualListScrollRestoration.ts": 2,
   "src/hooks/useVirtualRows.ts": 1,
+  "src/hooks/useVisibleRefetchInterval.ts": 1,
   "src/hooks/useWebAuthn.ts": 1,
   "src/integrations/supabase/client.ts": 3,
   "src/integrations/supabase/types.ts": 5,

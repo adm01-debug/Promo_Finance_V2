@@ -9754,10 +9754,11 @@
     "PixDashboardRealtime"
    ],
    "export_default": null,
-   "linhas": 294,
+   "linhas": 296,
    "dominio": "components/pix-hub",
    "hooks_locais": [
-    "useEmpresas"
+    "useEmpresas",
+    "useVisibleRefetchInterval"
    ],
    "tabelas": [
     "asaas_payments",
@@ -14619,10 +14620,11 @@
     "AdminEdgeHealth"
    ],
    "export_default": "AdminEdgeHealth",
-   "linhas": 245,
+   "linhas": 247,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useVisibleRefetchInterval"
    ],
    "tabelas": [
     "edge_function_logs",
