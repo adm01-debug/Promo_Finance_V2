@@ -2,7 +2,7 @@
 // Resumo executivo do regime ótimo + 3 cenários ranqueados
 
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import { useSimulacaoRegimes } from '@/hooks/useSimulacaoRegimes';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
-import { useGerarPdfTributario, useEnviarBitrix24Tributario } from '@/hooks/usePdfTributario';
+import { useGerarPdfTributario, useEnviarAnaliseTributaria } from '@/hooks/usePdfTributario';
 import { baixarRelatorioPdf } from '@/lib/tributario/relatorio-pdf';
 import { toast } from 'sonner';
 import type { RegimeTributario, ResultadoCenario } from '@/lib/tributario';
@@ -52,7 +52,7 @@ export default function RecomendacaoExecutiva() {
   const { resultado, regimeAtual, setRegimeAtual, parametros, salvarSimulacao, isRecomendacaoIA } =
     useSimulacaoRegimes({ empresaId });
   const gerarPdf = useGerarPdfTributario();
-  const enviarBitrix = useEnviarBitrix24Tributario();
+  const enviarAnalise = useEnviarAnaliseTributaria();
 
   const cenariosOrdenados: ResultadoCenario[] = [...resultado.cenarios]
     .filter((c) => c.elegivel)
@@ -347,13 +347,13 @@ export default function RecomendacaoExecutiva() {
           </Button>
           <Button
             variant="outline"
-            disabled={!gerarPdf.data || enviarBitrix.isPending}
+            disabled={!gerarPdf.data || enviarAnalise.isPending}
             onClick={() => {
               if (!gerarPdf.data) {
                 toast.error('Gere o PDF primeiro');
                 return;
               }
-              enviarBitrix.mutate({
+              enviarAnalise.mutate({
                 empresaId: empresaId!,
                 signedUrl: gerarPdf.data.signedUrl,
                 empresaNome: gerarPdf.data.empresaNome,
@@ -363,18 +363,13 @@ export default function RecomendacaoExecutiva() {
               });
             }}
           >
-            {enviarBitrix.isPending ? (
+            {enviarAnalise.isPending ? (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" aria-hidden />
             ) : (
               <Send className="h-4 w-4 mr-2" aria-hidden />
             )}
             Avisar o time no WhatsApp
           </Button>
-          {enviarBitrix.data?.registroUrl ? (
-            <Button variant="link" size="sm" asChild>
-              <Link to={enviarBitrix.data.registroUrl}>Abrir o registro operacional</Link>
-            </Button>
-          ) : null}
         </CardContent>
       </Card>
 
