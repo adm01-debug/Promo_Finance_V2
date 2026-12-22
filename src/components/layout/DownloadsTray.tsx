@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { useJobsOptional, type Job } from '@/contexts/JobsContext';
+import { useJobsOptional, type Job } from '@/contexts/jobs-core';
 
 function formatarHora(ts?: number): string {
   if (!ts) return '';

@@ -16,7 +16,7 @@ import {
 import { HistoricoRow } from './sped-ecf-historico/HistoricoRow';
 import { ValidacoesDialog } from './sped-ecf-historico/ValidacoesDialog';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 /** FIN-11: obrigação legal — link curto, serve para baixar agora. */
 const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;

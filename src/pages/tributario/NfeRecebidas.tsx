@@ -49,7 +49,6 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
-import { useJobsOptional } from '@/contexts/JobsContext';
 import { getNfeXmlSignedUrl, useNfeRecebidas } from '@/hooks/useNfeRecebidas';
 import type { NfeFiltros, NfeRecebida } from '@/hooks/useNfeRecebidas';
 import { MANIFESTACAO_LABEL, useManifestarNfe } from '@/hooks/useManifestarNfe';
@@ -64,7 +63,6 @@ import { openExternal } from '@/lib/open-external';
 import { parseDateOnly } from '@/lib/formatters';
 
 export default function NfeRecebidasPage() {
-  const jobs = useJobsOptional();
   const [filtros, setFiltros] = useState<NfeFiltros>({
     status: 'todos',
     vinculadaContaPagar: 'todos',
@@ -98,10 +96,6 @@ export default function NfeRecebidasPage() {
       toast.error('Falha ao gerar link do XML');
       return;
     }
-    jobs?.registrarConcluido(
-      { tipo: 'nfe-xml', label: 'XML da NF-e recebida' },
-      { url, fileName: xmlPath.split('/').pop() ?? null },
-    );
     openExternal(url);
   }
 

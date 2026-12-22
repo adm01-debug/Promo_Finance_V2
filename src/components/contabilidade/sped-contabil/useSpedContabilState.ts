@@ -19,7 +19,7 @@ import {
   type ValidacaoFilter,
 } from './types';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Params {
   tipo: 'ECD' | 'ECF';

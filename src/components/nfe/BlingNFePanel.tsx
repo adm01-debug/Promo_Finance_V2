@@ -38,7 +38,7 @@ import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
 import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 export function BlingNFePanel() {
   const jobs = useJobsOptional();

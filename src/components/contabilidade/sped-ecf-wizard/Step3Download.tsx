@@ -12,7 +12,7 @@ import type { Step, WizardResultado } from './types';
 import { buildDivergRows, createGoToAnchor } from './crosscheck';
 import { CrossCheckCard, RegistroRecibo, ResultadoAlertas } from './Step3DownloadParts';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Props {
   resultado: WizardResultado;

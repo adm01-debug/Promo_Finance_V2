@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 export interface ChecklistItem {
   id: string;

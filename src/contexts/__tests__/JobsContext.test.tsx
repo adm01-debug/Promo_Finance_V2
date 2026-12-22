@@ -1,13 +1,13 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
+import { JobsProvider } from '@/contexts/JobsContext';
 import {
-  JobsProvider,
   JOBS_STORAGE_KEY,
   JOBS_TTL_MS,
   parsePersistedJobs,
   useJobs,
   type JobsContextValue,
-} from '@/contexts/JobsContext';
+} from '@/contexts/jobs-core';
 
 const store = new Map<string, string>();
 

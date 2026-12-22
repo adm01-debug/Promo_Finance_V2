@@ -44,7 +44,7 @@ import {
   QueueHistoryDialog,
 } from './Asaas.parts';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 const ASAAS_TABS = [
   'cobrancas',

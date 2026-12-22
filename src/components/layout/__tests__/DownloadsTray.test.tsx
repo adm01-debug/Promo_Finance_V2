@@ -1,7 +1,8 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { JobsProvider, useJobs, type JobsContextValue } from '@/contexts/JobsContext';
+import { JobsProvider } from '@/contexts/JobsContext';
+import { useJobs, type JobsContextValue } from '@/contexts/jobs-core';
 import { DownloadsTray } from '@/components/layout/DownloadsTray';
 
 const store = new Map<string, string>();

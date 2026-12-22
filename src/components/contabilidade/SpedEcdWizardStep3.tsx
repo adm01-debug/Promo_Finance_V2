@@ -13,7 +13,7 @@ import { baixarSpedZip } from '@/lib/sped-zip';
 import { ValidacoesPreSpedDialog } from './ValidacoesPreSpedDialog';
 import { KpiCard } from './SpedEcdWizardBits';
 import { openExternal } from '@/lib/open-external';
-import { useJobsOptional } from '@/contexts/JobsContext';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Props {
   resultado: SpedGeracaoResult;
