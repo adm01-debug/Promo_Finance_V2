@@ -132,6 +132,11 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     }
   }, [conta, open, form]);
 
+  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar".
+  useEffect(() => {
+    if (open && !isEditing) iniciarTarefa('conta_pagar_nova');
+  }, [open, isEditing]);
+
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {
       updateMutation.mutate(
@@ -205,6 +210,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
+          concluirTarefa('conta_pagar_nova');
           rascunho.limpar();
           form.reset();
           onOpenChange(false);

@@ -38,6 +38,7 @@ import { EmptyState } from '@/components/ui/micro-interactions';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { AprovacoesPendentesConteudo } from './AprovacoesPendentesConteudo';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
+import { iniciarTarefa, concluirTarefa } from '@/lib/task-funnel';
 
 export const AprovacoesPendentes = () => {
   const { data: solicitacoes, isLoading } = useSolicitacoesPendentes();
@@ -89,6 +90,7 @@ export const AprovacoesPendentes = () => {
   const handleAprovar = (solicitacaoId: string, descricao?: string) => {
     aprovarMutation.mutate(solicitacaoId, {
       onSuccess: () => {
+        concluirTarefa('aprovacao');
         celebrateApproval(descricao);
         if (detailsDialog.open) setDetailsDialog({ open: false, solicitacao: null });
       },
