@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 export interface EvidenciaPacote {
   id: string;
@@ -17,6 +18,7 @@ export interface EvidenciaPacote {
 
 export function useEvidenciasPacotes() {
   const qc = useQueryClient();
+  const jobs = useJobsOptional();
 
   const list = useQuery({
     queryKey: ['evidencias-pacotes'],
@@ -46,7 +48,14 @@ export function useEvidenciasPacotes() {
       if (data?.error) throw new Error(data.error);
       return data as { signed_url: string; pacote: EvidenciaPacote; audit_warning?: string | null };
     },
-    onSuccess: (d) => {
+    onSuccess: (d, input) => {
+      jobs?.registrarConcluido(
+        {
+          tipo: 'evidencias',
+          label: `Pacote de evidências ${input.periodo_inicio} a ${input.periodo_fim}`,
+        },
+        { url: d.signed_url, fileName: d.pacote?.storage_path?.split('/').pop() ?? null }
+      );
       toast.success('Pacote gerado com sucesso');
       if (d.audit_warning) {
         toast.warning('Trilha de auditoria não registrada', {
@@ -69,7 +78,13 @@ export function useEvidenciasPacotes() {
       if (error) throw error;
       return data.signedUrl;
     },
-    onSuccess: (url) => openExternal(url),
+    onSuccess: (url, storagePath) => {
+      jobs?.registrarConcluido(
+        { tipo: 'evidencias', label: storagePath.split('/').pop() ?? 'Pacote de evidências' },
+        { url, fileName: storagePath.split('/').pop() ?? null }
+      );
+      openExternal(url);
+    },
     onError: (e: Error) => toast.error(`Falha: ${e.message}`),
   });
 
