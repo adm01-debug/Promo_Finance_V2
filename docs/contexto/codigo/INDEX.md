@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2976d8bb4c0cfd2639b064a19e6d2c379ebe448` (2026-12-22T04:56:06-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f01c55c1fa0a53138d1db556ab0f00126b22ba8a` (2026-12-22T05:22:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3270), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3271), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5262 |
-| arquivos_codigo | 3417 |
-| linhas_codigo | 584502 |
+| arquivos_total | 5263 |
+| arquivos_codigo | 3418 |
+| linhas_codigo | 584593 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 365 |
 | migrations | 1255 |
 | cron_jobs | 42 |
-| testes | 1021 |
+| testes | 1022 |
 | workflows | 21 |
 | scripts | 137 |
 | docs_md | 260 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (876), src/pages (223), src/hooks (3)
 - hooks: src/hooks (311), src/components (28), src/pages (6)
 - servicos_logica: src/lib (344), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (698), outro (156), co-localizado (*.test) (108)
+- testes: co-localizado (__tests__) (699), outro (156), co-localizado (*.test) (108)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
@@ -508,8 +508,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (12)
 - package.json (12)
-- bun.lock (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
+- bun.lock (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (9)
 - supabase/config.toml (8)
@@ -687,6 +687,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `f01c55c` feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)
 - 2026-12-22 `a2976d8` feat(ux): recentes e favoritos por empresa (N-196) (#1287)
 - 2026-12-22 `1ad9dbd` feat(ux): polling pausado fora de foco (N-195) (#1289)
 - 2026-12-22 `c2c6efc` feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)
@@ -701,7 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `ce1e1d6` feat: ação "Pagar via PIX" em Contas a Pagar (RB-228 parte 1) (#1256)
 - 2026-12-18 `4bbb795` docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)
 - 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
-- 2026-12-18 `e903733` feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -9039,7 +9039,7 @@
     "RecentAndFavorites"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 241,
    "dominio": "components/layout",
    "hooks_locais": [
     "useEmpresaScope",

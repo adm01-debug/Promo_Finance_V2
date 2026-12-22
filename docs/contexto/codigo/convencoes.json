@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (698)",
+   "co-localizado (__tests__) (699)",
    "outro (156)",
    "co-localizado (*.test) (108)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)",
    "feat(ux): recentes e favoritos por empresa (N-196) (#1287)",
    "feat(ux): polling pausado fora de foco (N-195) (#1289)",
    "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)",
-   "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)",
-   "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)"
+   "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

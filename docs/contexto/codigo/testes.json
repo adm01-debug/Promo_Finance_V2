@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1021,
+ "total": 1022,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 915
+  "unit": 916
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 698
+   "arquivos": 699
   },
   {
    "padrao": "outro",
@@ -4201,6 +4201,15 @@
     "src/hooks/useRecentItems.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRecentItems.visao.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/useRecentItems.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useRegrasConciliacao.test.ts",
@@ -9800,7 +9809,7 @@
   "src/hooks/useQueuedMessage.ts": 1,
   "src/hooks/useRascunhoFormulario.ts": 1,
   "src/hooks/useRealtimeAlertas.ts": 1,
-  "src/hooks/useRecentItems.ts": 1,
+  "src/hooks/useRecentItems.ts": 2,
   "src/hooks/useReformaTributaria.ts": 1,
   "src/hooks/useRegimesEspeciais.ts": 1,
   "src/hooks/useRegrasConciliacao.ts": 1,

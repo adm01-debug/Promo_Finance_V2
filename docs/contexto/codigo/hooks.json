@@ -7150,7 +7150,7 @@
    "hooks_exportados": [
     "useRecentItems"
    ],
-   "linhas": 133,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7167,7 +7167,7 @@
     "src/components/layout/sidebar/RecentAndFavorites.tsx",
     "src/components/providers/NavigationTracker.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRefetchAnomaliasOnFocus.ts",
