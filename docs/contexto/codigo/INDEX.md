@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0ed8912d37275920fed415cc3257237c8f5ae3c` (2026-12-22T13:26:07-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9ffce89a9edf7d359e85a71a46f52891e6f83f06` (2026-12-22T19:40:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3273), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3273), SQL (1356), Markdown (261), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5266 |
+| arquivos_total | 5271 |
 | arquivos_codigo | 3420 |
 | linhas_codigo | 584747 |
 | rotas | 135 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1023 |
 | workflows | 22 |
 | scripts | 137 |
-| docs_md | 260 |
+| docs_md | 261 |
 
 ## Onde ficam as coisas
 - telas: src/pages (132)
@@ -503,7 +503,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (23)
-- docs/qa/05-PROGRESSO.md (18)
+- docs/qa/05-PROGRESSO.md (17)
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (12)
@@ -684,10 +684,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/migracao (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/migracao (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `9ffce89` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)
 - 2026-12-22 `e0ed891` fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)
 - 2026-12-22 `d8668fb` chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)
 - 2026-12-22 `5a244b2` feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `001a941` fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)
 - 2026-12-21 `be90455` chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)
 - 2026-12-21 `f29e9e4` fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)
-- 2026-12-21 `0aa35b5` infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

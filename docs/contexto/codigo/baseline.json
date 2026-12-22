@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e0ed8912d37275920fed415cc3257237c8f5ae3c",
+  "commit": "9ffce89a9edf7d359e85a71a46f52891e6f83f06",
   "branch": "main",
-  "data_commit": "2026-12-22T13:26:07-03:00",
+  "data_commit": "2026-12-22T19:40:25Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ffce89",
+    "data": "2026-12-22",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)"
+   },
    {
     "sha": "e0ed891",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "5f921a6",
     "data": "2026-12-18",
     "assunto": "fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)"
-   },
-   {
-    "sha": "1ddbea0",
-    "data": "2026-12-18",
-    "assunto": "fix(financeiro): quorum de aprovação por faixa de valor (#1179)"
    }
   ],
-  "arquivos_mudados_7d": 270,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "env.manifest.json",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5266,
+  "arquivos_total": 5271,
   "arquivos_codigo": 3420,
   "linhas_codigo": 584747,
   "rotas": 135,
@@ -343,7 +343,7 @@
   "testes": 1023,
   "workflows": 22,
   "scripts": 137,
-  "docs_md": 260
+  "docs_md": 261
  },
  "por_pasta": {
   "docs/auditoria": {

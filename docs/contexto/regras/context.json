@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e0ed8912d37275920fed415cc3257237c8f5ae3c",
+  "sha": "9ffce89a9edf7d359e85a71a46f52891e6f83f06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 16:30 UTC",
-  "files_total": 5300,
-  "code_files": 4773,
-  "code_lines": 681923
+  "generated_at": "2026-12-22 20:16 UTC",
+  "files_total": 5305,
+  "code_files": 4777,
+  "code_lines": 682008
  },
  "version": "1.3.2",
- "facts_hash": "508d2895fb588677",
+ "facts_hash": "573fb8ae3fa889f4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1771,
    ".tsx": 1501,
-   ".sql": 1352,
+   ".sql": 1356,
    ".mjs": 86,
    ".py": 46,
    ".js": 16,
@@ -84855,8 +84855,8 @@
   },
   {
    "module": "docs",
-   "files": 36,
-   "lines": 998,
+   "files": 40,
+   "lines": 1083,
    "tables": [],
    "exports": [],
    "docs": [
@@ -84908,7 +84908,11 @@
     "docs/archive/sql/scripts/tabelas_ausentes_r5.sql",
     "docs/archive/sql/scripts/views_corrigidas.sql",
     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
-    "docs/auditoria-20260912/reproduzir-lacunas.cjs"
+    "docs/auditoria-20260912/reproduzir-lacunas.cjs",
+    "docs/resgate-bd-docker/3932d39e9101.sql",
+    "docs/resgate-bd-docker/570434b55ba0.sql",
+    "docs/resgate-bd-docker/616441fa905d.sql",
+    "docs/resgate-bd-docker/ae4e40a22144.sql"
    ]
   },
   {
@@ -228642,6 +228646,22 @@
     "}, { filename: arquivo, timeout: 3000 });"
    ]
   },
+  "docs/resgate-bd-docker/3932d39e9101.sql": {
+   "path": "docs/resgate-bd-docker/3932d39e9101.sql",
+   "lines": 31
+  },
+  "docs/resgate-bd-docker/570434b55ba0.sql": {
+   "path": "docs/resgate-bd-docker/570434b55ba0.sql",
+   "lines": 32
+  },
+  "docs/resgate-bd-docker/616441fa905d.sql": {
+   "path": "docs/resgate-bd-docker/616441fa905d.sql",
+   "lines": 9
+  },
+  "docs/resgate-bd-docker/ae4e40a22144.sql": {
+   "path": "docs/resgate-bd-docker/ae4e40a22144.sql",
+   "lines": 13
+  },
   "e2e/alertas-preditivos.e2e.ts": {
    "path": "e2e/alertas-preditivos.e2e.ts",
    "lines": 9,
@@ -324986,10 +325006,23 @@
   }
  },
  "git": {
-  "sha": "e0ed8912d37275920fed415cc3257237c8f5ae3c",
+  "sha": "9ffce89a9edf7d359e85a71a46f52891e6f83f06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9ffce89",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)",
+    "files": [
+     "docs/resgate-bd-docker/3932d39e9101.sql",
+     "docs/resgate-bd-docker/570434b55ba0.sql",
+     "docs/resgate-bd-docker/616441fa905d.sql",
+     "docs/resgate-bd-docker/README.md",
+     "docs/resgate-bd-docker/ae4e40a22144.sql"
+    ]
+   },
    {
     "sha": "e0ed891",
     "date": "2026-12-22",
@@ -325372,16 +325405,6 @@
     "files": [
      "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md"
     ]
-   },
-   {
-    "sha": "89c64c4",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(tributario): conciliacao volta a cruzar operacoes, apuracao e creditos (#1248)",
-    "files": [
-     "src/hooks/__tests__/useConciliacaoTributaria.operacoes.test.tsx",
-     "src/hooks/useConciliacaoTributaria.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -325404,6 +325427,26 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "docs/resgate-bd-docker/3932d39e9101.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/570434b55ba0.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/616441fa905d.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/ae4e40a22144.sql",
+    1
    ],
    [
     "src/pages/Relatorios.tsx",
@@ -325443,26 +325486,6 @@
    ],
    [
     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-    1
-   ],
-   [
-    "src/lib/arquitetura/grafo-observado.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ia.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ia_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/analise-fluxo-ia/auth_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/analise-fluxo-ia/index.ts",
     1
    ]
   ]
