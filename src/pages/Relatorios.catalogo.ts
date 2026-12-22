@@ -84,5 +84,11 @@ export const relatoriosDisponiveis: ModeloRelatorio[] = [
     categoria: 'Fiscal',
     icon: ShieldCheck,
   },
-  { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
+  {
+    id: '11',
+    rota: '/inteligencia',
+    nome: 'Mapa de Riscos Quantum-Sentinel',
+    categoria: 'Inteligência',
+    icon: Brain,
+  },
 ];
