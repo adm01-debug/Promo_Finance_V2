@@ -118,7 +118,6 @@ export function useEnviarBitrix24Tributario() {
         });
         return;
       }
-<<<<<<< HEAD
       toast.success('Análise registrada no Registro Operacional', {
         description:
           data.recado === 'desligado'
@@ -129,11 +128,6 @@ export function useEnviarBitrix24Tributario() {
         action: data.registroUrl
           ? { label: 'Ver registro', onClick: () => navigateInterno(data.registroUrl!) }
           : undefined,
-=======
-      toast.success('Análise registrada no Finance', {
-        description:
-          'O WhatsApp do time não está configurado; o registro ficou salvo no histórico.',
->>>>>>> d7b87375f (chore: absorve os commits pendentes das PRs da familia Bitrix24)
       });
     },
     onError: (e) => toast.error(`Erro ao registrar a análise: ${e.message}`),

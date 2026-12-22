@@ -345,6 +345,7 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
       onError: (e: Error) => toast.error(e.message),
     }),
 
+<<<<<<< ours
     // Registro Operacional nativo (substitui o sync da tarefa no Bitrix24).
     // Nome preservado: `sincronizarBitrix` é o contrato de AcoesTab/OportunidadesElisao.
     sincronizarBitrix: useMutation({
@@ -400,6 +401,21 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
       },
       onSuccess: () => {
         toast.success('Tarefa registrada no Registro Operacional');
+=======
+    // RB-023: a tarefa de recuperacao fiscal vira Tarefa no modulo de tarefas.
+    registrarTarefa: useMutation({
+      mutationFn: async (tarefaId: string) => {
+        const { data, error } = await supabase.functions.invoke('sincronizar-elisao-tarefa', {
+          body: { tarefaId },
+        });
+        if (error) throw error;
+        return data as { success?: boolean; taskId?: string; action?: string };
+      },
+      onSuccess: (data) => {
+        toast.success(
+          data?.action === 'created' ? 'Tarefa criada no modulo de tarefas' : 'Tarefa atualizada'
+        );
+>>>>>>> theirs
         queryClient.invalidateQueries({ queryKey: ['elisao-tarefas-acionaveis', empresaId] });
         queryClient.invalidateQueries({
           queryKey: ['elisao-registros-operacionais', empresaId],
