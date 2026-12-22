@@ -164,10 +164,9 @@ export function NavegacaoPanel() {
                         {caminhoCurto(v.origem)}
                       </span>
                       <span className="flex items-center gap-2 shrink-0">
-                        <Badge variant="outline" className="text-[10px] px-1 h-4">
-                          {v.metodo ?? '?'}
-                        </Badge>
-                        <span className="text-muted-foreground tabular-nums">{v.voltas} vezes</span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {v.metodo ?? '?'} · {v.voltas} vezes
+                        </span>
                       </span>
                     </li>
                   ))}
