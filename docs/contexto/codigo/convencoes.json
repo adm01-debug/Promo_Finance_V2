@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (690)",
+   "co-localizado (__tests__) (691)",
    "outro (156)",
    "co-localizado (*.test) (108)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)",
    "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)",
    "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)",
    "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)",
-   "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)",
-   "feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)"
+   "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

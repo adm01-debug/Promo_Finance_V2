@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "001a941941c0f18ed66dea471361385539959edc",
+  "commit": "9f0a5d6f5d0fd86790214c1a1feaf20700a667e8",
   "branch": "main",
-  "data_commit": "2026-12-21T22:32:45-03:00",
+  "data_commit": "2026-12-22T00:46:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f0a5d6",
+    "data": "2026-12-22",
+    "assunto": "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)"
+   },
    {
     "sha": "001a941",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "23454d2",
     "data": "2026-12-16",
     "assunto": "fix(seguranca): relatorio tributario agendado so vai para e-mail interno (#1213)"
-   },
-   {
-    "sha": "c6628f1",
-    "data": "2026-12-16",
-    "assunto": "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)"
    }
   ],
-  "arquivos_mudados_7d": 231,
+  "arquivos_mudados_7d": 232,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5249,
-  "arquivos_codigo": 3404,
-  "linhas_codigo": 583025,
+  "arquivos_total": 5250,
+  "arquivos_codigo": 3405,
+  "linhas_codigo": 583169,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 365,
   "migrations": 1255,
   "cron_jobs": 42,
-  "testes": 1013,
+  "testes": 1014,
   "workflows": 21,
   "scripts": 137,
   "docs_md": 260
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1282,
-   "linhas": 208960
+   "arquivos": 1283,
+   "linhas": 209104
   },
   "src/config": {
    "arquivos": 3,
@@ -891,7 +891,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
-  "arquivos_acima_500_linhas": 38
+  "arquivos_acima_500_linhas": 39
  },
  "todos": [
   {

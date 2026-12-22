@@ -3512,7 +3512,7 @@
     "AcordoParcelamentoDialog"
    ],
    "export_default": null,
-   "linhas": 445,
+   "linhas": 520,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAcordosParcelamento",
@@ -13029,7 +13029,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {

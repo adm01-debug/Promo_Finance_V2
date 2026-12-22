@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "001a941941c0f18ed66dea471361385539959edc",
+  "sha": "9f0a5d6f5d0fd86790214c1a1feaf20700a667e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 04:18 UTC",
-  "files_total": 5283,
-  "code_files": 4757,
-  "code_lines": 680268
+  "generated_at": "2026-12-22 05:32 UTC",
+  "files_total": 5284,
+  "code_files": 4758,
+  "code_lines": 680413
  },
  "version": "1.3.2",
- "facts_hash": "be5412964a3bba8e",
+ "facts_hash": "084e1f55aa2d9903",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1764,
-   ".tsx": 1492,
+   ".tsx": 1493,
    ".sql": 1352,
    ".mjs": 86,
    ".py": 46,
@@ -81557,7 +81557,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1285,
+  "components_count": 1286,
   "hooks": [
    {
     "name": "useContacts",
@@ -85305,8 +85305,8 @@
   },
   {
    "module": "src/components",
-   "files": 1282,
-   "lines": 210242,
+   "files": 1283,
+   "lines": 210387,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -103121,6 +103121,10 @@
    {
     "file": "src/components/clientes/ClienteFormFields.tsx",
     "text": "Limite de Crédito */}"
+   },
+   {
+    "file": "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+    "text": "leitura final evita desconto/data errados que o cliente final enxerga."
    },
    {
     "file": "src/components/cobranca/NegociacaoIA.tsx",
@@ -149939,6 +149943,22 @@
    {
     "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.propostaIA.test.tsx",
     "name": "abre com desconto zero e 3 parcelas quando nao ha proposta"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    "name": "AcordoParcelamentoDialog - revisao antes de gravar (N-145)"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    "name": "nao grava o acordo so por enviar o formulario"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    "name": "mostra o resumo com total, primeira parcela e tabela das parcelas"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    "name": "grava somente depois de confirmar, com o numero de parcelas revisado"
    },
    {
     "file": "src/components/cobranca/__tests__/AcordosAtivosPanel.test.tsx",
@@ -239396,9 +239416,12 @@
   },
   "src/components/cobranca/AcordoParcelamentoDialog.tsx": {
    "path": "src/components/cobranca/AcordoParcelamentoDialog.tsx",
-   "lines": 446,
+   "lines": 521,
    "exports": [
     "function AcordoParcelamentoDialog"
+   ],
+   "rule_comments": [
+    "leitura final evita desconto/data errados que o cliente final enxerga."
    ]
   },
   "src/components/cobranca/AcordoParcelamentoDialog.types.ts": {
@@ -239928,6 +239951,18 @@
     "AcordoParcelamentoDialog — proposta aceita na Negociacao IA",
     "pre-preenche desconto, parcelas e observacoes da proposta",
     "abre com desconto zero e 3 parcelas quando nao ha proposta"
+   ]
+  },
+  "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx": {
+   "path": "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "doc": "N-145: o acordo grava um compromisso de varias parcelas. Antes ia direto do formulario para a RPC; agora passa por uma leitura final (ConfirmDialog warning) e so grava depois do \"Criar acordo\".",
+   "tests": [
+    "AcordoParcelamentoDialog - revisao antes de gravar (N-145)",
+    "nao grava o acordo so por enviar o formulario",
+    "mostra o resumo com total, primeira parcela e tabela das parcelas",
+    "grava somente depois de confirmar, com o numero de parcelas revisado"
    ]
   },
   "src/components/cobranca/__tests__/AcordosAtivosPanel.test.tsx": {
@@ -324029,10 +324064,20 @@
   }
  },
  "git": {
-  "sha": "001a941941c0f18ed66dea471361385539959edc",
+  "sha": "9f0a5d6f5d0fd86790214c1a1feaf20700a667e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9f0a5d6",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)",
+    "files": [
+     "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+     "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx"
+    ]
+   },
    {
     "sha": "001a941",
     "date": "2026-12-21",
@@ -324373,18 +324418,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "d036981",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(fin23): organizacao desativa em vez de apagar (#1237)",
-    "files": [
-     "src/hooks/useOrganizacoes.ts",
-     "src/lib/__tests__/queryClient.mutationCache.test.tsx",
-     "src/pages/organizacoes/Organizacoes.tsx",
-     "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -324407,6 +324440,14 @@
    [
     "src/hooks/useConciliacaoTributaria.ts",
     2
+   ],
+   [
+    "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+    1
+   ],
+   [
+    "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx",
+    1
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -324458,14 +324499,6 @@
    ],
    [
     "src/hooks/usePapeisAlcadaPagamento.ts",
-    1
-   ],
-   [
-    "src/lib/navigation.ts",
-    1
-   ],
-   [
-    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
     1
    ]
   ]

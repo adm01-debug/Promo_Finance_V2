@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `001a941941` · branch `main` · 2026-12-22 04:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f0a5d6f5d` · branch `main` · 2026-12-22 05:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6209,7 +6209,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7575 testes em 784 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7579 testes em 785 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6513,7 +6513,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
-| … +484 linhas — lista completa em `context.json` | | |
+| … +485 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6910,6 +6910,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Mesmo prazo da edge function: aviso 'pendente' recém-gravado pode estar em curso. */ | `src/components/clientes/AnaliseCreditoPanel.tsx` |
 | * N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty` | `src/components/clientes/ClienteForm.tsx` |
 | Limite de Crédito */} | `src/components/clientes/ClienteFormFields.tsx` |
+| leitura final evita desconto/data errados que o cliente final enxerga. | `src/components/cobranca/AcordoParcelamentoDialog.tsx` |
 | Proposta 1: Desconto à vista | `src/components/cobranca/NegociacaoIA.tsx` |
 | estourariam o limite de URI. | `src/components/cobranca/PrevisaoInadimplencia.tsx` |
 | varios titulos no mesmo vencimento, janelas diferentes podiam | `src/components/cobranca/PrevisaoInadimplencia.tsx` |
@@ -7136,5 +7137,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
-| … +865 linhas — lista completa em `context.json` | |
+| … +866 linhas — lista completa em `context.json` | |
