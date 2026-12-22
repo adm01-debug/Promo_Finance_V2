@@ -37,23 +37,28 @@ const VERSAO_CANONICA_SUPABASE_JS = '2.49.4';
  * o pin interno delas é responsabilidade do upstream e qualquer divergência é
  * barrada por `src/test/vendor/promo-tarefas-lock.test.ts`. A versão canônica vale
  * para o código deste repositório.
+ *
+ * O lock traz `hash`/`arquivos` (hash do conteúdo); o pin do supabase-js não está
+ * nele, então a isenção é feita pelos arquivos que o lock prova idênticos ao
+ * snapshot do upstream. Assim o lock continua sendo a fonte da verdade e não
+ * existe lista paralela para sair de sincronia.
  */
-const PASTAS_VENDORIZADAS = (() => {
+const ARQUIVOS_SOB_O_LOCK = (() => {
   try {
     const lock = JSON.parse(readFileSync(join(process.cwd(), '.promo-tarefas.lock'), 'utf8')) as {
-      pastas?: Record<string, { destino?: string }>;
+      pastas?: Record<string, { destino?: string; arquivos?: Record<string, string> }>;
     };
-    return Object.values(lock.pastas ?? {})
-      .map((pasta) => pasta.destino)
-      .filter((destino): destino is string => Boolean(destino))
-      .map((destino) => `${destino}/`);
+    return new Set(
+      Object.values(lock.pastas ?? {}).flatMap((pasta) =>
+        Object.keys(pasta.arquivos ?? {}).map((arquivo) => `${pasta.destino}/${arquivo}`)
+      )
+    );
   } catch {
-    return [];
+    return new Set<string>();
   }
 })();
 
-const ehVendorizado = (arquivo: string) =>
-  PASTAS_VENDORIZADAS.some((prefixo) => arquivo.startsWith(prefixo));
+const ehVendorizado = (arquivo: string) => ARQUIVOS_SOB_O_LOCK.has(arquivo);
 
 const REGEX_ESPECIFICADOR = /from\s+['"]([^'"]+)['"]/g;
 
