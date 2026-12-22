@@ -51,7 +51,11 @@ import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
+<<<<<<< ours
 // Modelos cuja exporta??o existe de fato nesta tela. Os demais mostram o porque
+=======
+// Modelos cuja exportação existe de fato nesta tela. Os demais mostram o porquê
+>>>>>>> theirs
 // em vez de fingir que geraram um arquivo.
 const MODELOS_EXPORTAVEIS = ['2'];
 
@@ -81,7 +85,12 @@ export default function Relatorios() {
 
   // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
   const abrirModelo = (modelo: ModeloRelatorio) => {
+<<<<<<< ours
     // "Comparativo de Per?odos" mora numa aba desta pr?pria tela, n?o numa rota.
+=======
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota:
+    // mandar para a mesma URL sem trocar `?tab=` deixaria o botão sem efeito.
+>>>>>>> theirs
     if (modelo.id === '7') {
       setTab('comparativo');
       return;
