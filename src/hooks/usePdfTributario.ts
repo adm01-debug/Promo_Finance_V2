@@ -76,8 +76,12 @@ export function useEnviarAnaliseTributaria() {
         return;
       }
       toast.success('Análise registrada no Finance', {
+<<<<<<< ours
         description:
           'O WhatsApp do time não está configurado; o registro ficou salvo no histórico.',
+=======
+        description: 'O WhatsApp do time não está configurado; o registro ficou salvo no histórico.',
+>>>>>>> theirs
       });
     },
     onError: (e) => toast.error(`Erro ao enviar a análise: ${e.message}`),

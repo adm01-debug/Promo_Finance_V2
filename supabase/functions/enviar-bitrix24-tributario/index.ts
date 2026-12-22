@@ -148,10 +148,20 @@ Deno.serve(
         context: { registroId, empresaId: body.empresaId, canal },
       });
       await segundoPlano(logger.flush());
+<<<<<<< ours
       return new Response(JSON.stringify({ success: true, registroId, canal }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+=======
+      return new Response(
+        JSON.stringify({ success: true, registroId, canal }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
+>>>>>>> theirs
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('fn_failure', {
