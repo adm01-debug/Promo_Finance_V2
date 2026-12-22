@@ -149,10 +149,14 @@ Deno.serve(
       });
       await segundoPlano(logger.flush());
 <<<<<<< ours
+<<<<<<< ours
+=======
+>>>>>>> theirs
       return new Response(JSON.stringify({ success: true, registroId, canal }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+<<<<<<< ours
 =======
       return new Response(
         JSON.stringify({ success: true, registroId, canal }),
@@ -161,6 +165,8 @@ Deno.serve(
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         }
       );
+>>>>>>> theirs
+=======
 >>>>>>> theirs
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
