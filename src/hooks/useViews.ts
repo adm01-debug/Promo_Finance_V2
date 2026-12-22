@@ -140,6 +140,41 @@ export function useTransferenciasPainel(empresaId?: string) {
   });
 }
 
+// Hook para vw_navegacao_7d (N-151: uso de cada rota e do Voltar nos
+// últimos 7 dias; agregado no banco para não truncar a leitura crua em 1.000
+// linhas). RLS: a view herda a policy de admin da tabela base.
+export interface NavegacaoRota7d {
+  url: string;
+  visitas: number;
+  permanencia_media_ms: number;
+}
+
+export interface NavegacaoVoltar7d {
+  origem: string;
+  metodo: string;
+  voltas: number;
+}
+
+export function useNavegacao7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-7d'],
+    queryFn: async () => {
+      const [rotas, voltas] = await Promise.all([
+        supabase.from('vw_navegacao_7d' as never).select('*'),
+        supabase.from('vw_navegacao_voltar_7d' as never).select('*'),
+      ]);
+      if (rotas.error) throw rotas.error;
+      if (voltas.error) throw voltas.error;
+      return {
+        rotas: (rotas.data ?? []) as NavegacaoRota7d[],
+        voltas: (voltas.data ?? []) as NavegacaoVoltar7d[],
+      };
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
 // Hook para vw_frontend_performance_24h (Core Web Vitals agregados no banco)
 export function useFrontendPerformance24h() {
   return useQuery({
