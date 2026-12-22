@@ -14,6 +14,7 @@ import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
+import { CopilotGlobalFloat } from '@/components/copilot/CopilotGlobalFloat';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { StartupDiagnostic } from '@/components/common/StartupDiagnostic';
 // Ferramentas visuais de debug: carregadas sob demanda e só com `?visualDebug`
@@ -65,6 +66,9 @@ function AppRoutes() {
         <NavigationTracker />
         <RouteAnnouncer />
         <CommandPalette />
+        {/* N-199: montado fora do shell. Dentro do `MainLayout` ele remontava a
+            cada troca de rota (conversa zerada) e faltava nas rotas sem shell. */}
+        <CopilotGlobalFloat />
         {/* No mobile, "top-right" cai sobre o MobileHeader fixo (BackButton
             inclusive) - desloca para o fim da tela, com offset acima da
             MobileBottomNav (h-20 + safe-area) nesse viewport. */}
