@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d8668fb10a2fddbc905083fc237dfccf4c329a99",
+  "commit": "e0ed8912d37275920fed415cc3257237c8f5ae3c",
   "branch": "main",
-  "data_commit": "2026-12-22T13:08:18Z",
+  "data_commit": "2026-12-22T13:26:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e0ed891",
+    "data": "2026-12-22",
+    "assunto": "fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)"
+   },
    {
     "sha": "d8668fb",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "1ddbea0",
     "data": "2026-12-18",
     "assunto": "fix(financeiro): quorum de aprovação por faixa de valor (#1179)"
-   },
-   {
-    "sha": "7550f9f",
-    "data": "2026-12-17",
-    "assunto": "fix(test): elimina timer pendente do virtualizer no unmount (#1247)"
    }
   ],
   "arquivos_mudados_7d": 270,
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/copilot-global/index.ts",
+    "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 6
    }
   ],
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5266,
   "arquivos_codigo": 3420,
-  "linhas_codigo": 584727,
+  "linhas_codigo": 584747,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 326,
-   "linhas": 54048
+   "linhas": 54068
   },
   "src/routes": {
    "arquivos": 19,

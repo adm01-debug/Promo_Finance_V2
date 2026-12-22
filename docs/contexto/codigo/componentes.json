@@ -16416,7 +16416,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 376,
+   "linhas": 396,
    "dominio": "pages",
    "hooks_locais": [
     "useComparativoPeriodos",
