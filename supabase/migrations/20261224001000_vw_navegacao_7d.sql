@@ -38,31 +38,3 @@ GRANT SELECT ON public.vw_navegacao_7d TO authenticated;
 GRANT SELECT ON public.vw_navegacao_7d TO service_role;
 GRANT SELECT ON public.vw_navegacao_voltar_7d TO authenticated;
 GRANT SELECT ON public.vw_navegacao_voltar_7d TO service_role;
-
--- N-157: funil das tarefas-nucleo nos ultimos 7 dias.
---
--- Cada tentativa grava tres eventos correlacionados pelo `url` (o
--- `urlComSessao` do task-funnel isola a aba): iniciar, e depois concluir ou
--- abandonar. A agregacao roda aqui para o painel nao depender do corte de
--- 1.000 linhas do PostgREST.
-CREATE OR REPLACE VIEW public.vw_funil_tarefas_7d
-WITH (security_invoker = true) AS
-SELECT rating AS tarefa,
-       count(*) FILTER (WHERE navigation_type = 'iniciar')::bigint AS iniciadas,
-       count(*) FILTER (WHERE navigation_type = 'concluir')::bigint AS concluidas,
-       count(*) FILTER (WHERE navigation_type = 'abandonar')::bigint AS abandonadas,
-       avg(value) FILTER (WHERE navigation_type = 'concluir') AS duracao_media_ms,
-       percentile_cont(0.5) WITHIN GROUP (ORDER BY value)
-         FILTER (WHERE navigation_type = 'concluir') AS p50_ms,
-       percentile_cont(0.75) WITHIN GROUP (ORDER BY value)
-         FILTER (WHERE navigation_type = 'concluir') AS p75_ms
-  FROM public.frontend_performance_logs
- WHERE metric_name = 'task_funnel'
-   AND created_at >= now() - interval '7 days'
- GROUP BY rating
- ORDER BY 2 DESC;
-
-GRANT SELECT ON public.vw_funil_tarefas_7d TO authenticated;
-GRANT SELECT ON public.vw_funil_tarefas_7d TO service_role;
-
--- Reverter: DROP VIEW public.vw_funil_tarefas_7d;

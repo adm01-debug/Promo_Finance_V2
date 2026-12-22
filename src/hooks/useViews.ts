@@ -196,11 +196,53 @@ export interface FunilTarefa7d {
   iniciadas: number;
   concluidas: number;
   abandonadas: number;
-  duracaoMediaMs: number | null;
   p50Ms: number | null;
   p75Ms: number | null;
   /** Concluidas / iniciadas, em %. 0 quando ainda nao houve inicio. */
   taxaConclusao: number;
+}
+
+export interface EventoFunilCru {
+  rating: string | null;
+  navigation_type: string | null;
+  value: number | string | null;
+}
+
+/** Percentil por interpolacao linear (mesma conta de `percentile_cont`). */
+export function percentil(amostra: number[], p: number): number | null {
+  if (amostra.length === 0) return null;
+  const ordenada = [...amostra].sort((a, b) => a - b);
+  const pos = (ordenada.length - 1) * p;
+  const baixo = Math.floor(pos);
+  const alto = Math.ceil(pos);
+  if (baixo === alto) return ordenada[baixo];
+  return ordenada[baixo] + (ordenada[alto] - ordenada[baixo]) * (pos - baixo);
+}
+
+// N-157: agrega os eventos de `task_funnel` em uma linha por tarefa.
+export function resumirFunil(eventos: EventoFunilCru[]): FunilTarefa7d[] {
+  const porTarefa = new Map<string, { iniciadas: number; concluidas: number; abandonadas: number; duracoes: number[] }>();
+  for (const e of eventos) {
+    if (!e.rating) continue;
+    const alvo = porTarefa.get(e.rating) ?? { iniciadas: 0, concluidas: 0, abandonadas: 0, duracoes: [] };
+    if (e.navigation_type === 'iniciar') alvo.iniciadas += 1;
+    else if (e.navigation_type === 'concluir') {
+      alvo.concluidas += 1;
+      alvo.duracoes.push(Number(e.value ?? 0));
+    } else if (e.navigation_type === 'abandonar') alvo.abandonadas += 1;
+    porTarefa.set(e.rating, alvo);
+  }
+  return [...porTarefa.entries()]
+    .map(([tarefa, a]) => ({
+      tarefa,
+      iniciadas: a.iniciadas,
+      concluidas: a.concluidas,
+      abandonadas: a.abandonadas,
+      p50Ms: percentil(a.duracoes, 0.5),
+      p75Ms: percentil(a.duracoes, 0.75),
+      taxaConclusao: a.iniciadas > 0 ? (a.concluidas / a.iniciadas) * 100 : 0,
+    }))
+    .sort((a, b) => b.iniciadas - a.iniciadas);
 }
 
 // N-157: funil das tarefas-nucleo (lancar conta, conciliar, aprovar) em 7 dias.
@@ -208,31 +250,15 @@ export function useFunilTarefas7d() {
   return useQuery({
     queryKey: ['views', 'funil-tarefas-7d'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('vw_funil_tarefas_7d' as never).select('*');
+      const desde = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const { data, error } = await supabase
+        .from('frontend_performance_logs' as never)
+        .select('rating, navigation_type, value')
+        .eq('metric_name', 'task_funnel')
+        .gte('created_at', desde)
+        .limit(5000);
       if (error) throw error;
-      return ((data ?? []) as unknown as {
-        tarefa: string;
-        iniciadas: number | string;
-        concluidas: number | string;
-        abandonadas: number | string;
-        duracao_media_ms: number | string | null;
-        p50_ms: number | string | null;
-        p75_ms: number | string | null;
-      }[]).map((l) => {
-        const iniciadas = Number(l.iniciadas ?? 0);
-        const concluidas = Number(l.concluidas ?? 0);
-        const num = (v: number | string | null) => (v === null ? null : Number(v));
-        return {
-          tarefa: l.tarefa,
-          iniciadas,
-          concluidas,
-          abandonadas: Number(l.abandonadas ?? 0),
-          duracaoMediaMs: num(l.duracao_media_ms),
-          p50Ms: num(l.p50_ms),
-          p75Ms: num(l.p75_ms),
-          taxaConclusao: iniciadas > 0 ? (concluidas / iniciadas) * 100 : 0,
-        } satisfies FunilTarefa7d;
-      });
+      return resumirFunil((data ?? []) as unknown as EventoFunilCru[]);
     },
     staleTime: STALE_TIMES.dashboard,
     refetchInterval: 60000,
