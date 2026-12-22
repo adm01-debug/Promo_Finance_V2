@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1020,
+ "total": 1021,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 914
+  "unit": 915
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 697
+   "arquivos": 698
   },
   {
    "padrao": "outro",
@@ -4192,6 +4192,15 @@
     "src/hooks/useRealtimeAlertas.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useRecentItems.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useRegrasConciliacao.test.ts",
@@ -9791,6 +9800,7 @@
   "src/hooks/useQueuedMessage.ts": 1,
   "src/hooks/useRascunhoFormulario.ts": 1,
   "src/hooks/useRealtimeAlertas.ts": 1,
+  "src/hooks/useRecentItems.ts": 1,
   "src/hooks/useReformaTributaria.ts": 1,
   "src/hooks/useRegimesEspeciais.ts": 1,
   "src/hooks/useRegrasConciliacao.ts": 1,
@@ -10501,7 +10511,6 @@
    "src/hooks/useRealizadoMetas.ts",
    "src/hooks/useRealtimeAnomalias.ts",
    "src/hooks/useRealtimeAuditToasts.ts",
-   "src/hooks/useRecentItems.ts",
    "src/hooks/useRefetchAnomaliasOnFocus.ts",
    "src/hooks/useRegimesTributariosEmpresa.ts",
    "src/hooks/useRegrasAlerta.ts",

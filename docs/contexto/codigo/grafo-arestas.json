@@ -9062,6 +9062,9 @@
    "src/lib/audit-priority.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useRecentItems.ts": [
+   "src/hooks/useAuth.tsx"
+  ],
   "src/hooks/useReformaTributaria.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",

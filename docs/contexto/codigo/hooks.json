@@ -2291,7 +2291,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -7150,14 +7150,16 @@
    "hooks_exportados": [
     "useRecentItems"
    ],
-   "linhas": 107,
+   "linhas": 133,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -7165,7 +7167,7 @@
     "src/components/layout/sidebar/RecentAndFavorites.tsx",
     "src/components/providers/NavigationTracker.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRefetchAnomaliasOnFocus.ts",

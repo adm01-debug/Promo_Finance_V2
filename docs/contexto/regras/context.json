@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ad9dbd013870d5904842f02212edca9be2b76e5",
+  "sha": "a2976d8bb4c0cfd2639b064a19e6d2c379ebe448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 07:34 UTC",
-  "files_total": 5295,
-  "code_files": 4769,
-  "code_lines": 681644
+  "generated_at": "2026-12-22 08:09 UTC",
+  "files_total": 5296,
+  "code_files": 4770,
+  "code_lines": 681758
  },
  "version": "1.3.2",
- "facts_hash": "e6359aa930505f09",
+ "facts_hash": "a6581686c7a18b6e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1769,
-   ".tsx": 1499,
+   ".tsx": 1500,
    ".sql": 1352,
    ".mjs": 86,
    ".py": 46,
@@ -85621,8 +85621,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 482,
-   "lines": 69596,
+   "files": 483,
+   "lines": 69710,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -100677,6 +100677,10 @@
    {
     "file": "src/hooks/useRealtimeAnomalias.ts",
     "msg": "Não foi possível copiar"
+   },
+   {
+    "file": "src/hooks/useRecentItems.ts",
+    "msg": "formato inesperado"
    },
    {
     "file": "src/hooks/useReformaTributaria.ts",
@@ -123412,6 +123416,11 @@
     "file": "src/hooks/useRealtimeAuditToasts.ts",
     "name": "MAX_IDS",
     "value": "500"
+   },
+   {
+    "file": "src/hooks/useRecentItems.ts",
+    "name": "SEM_EMPRESA",
+    "value": "'sem-empresa'"
    },
    {
     "file": "src/hooks/useRecentItems.ts",
@@ -159676,6 +159685,30 @@
    {
     "file": "src/hooks/__tests__/useRealtimeAlertas.escopo.test.tsx",
     "name": "payload de outra empresa não gera toast; da empresa ativa gera"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "useRecentItems por empresa (N-196)"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "usa chave propria por empresa e uma chave extra fora do escopo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "grava o recente na chave da empresa ativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "nao mostra os recentes da empresa anterior ao trocar de empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "preserva a lista antiga global migrando para a empresa ativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "name": "limpa so os recentes da empresa ativa"
    },
    {
     "file": "src/hooks/__tests__/useRegrasConciliacao.test.ts",
@@ -269374,11 +269407,20 @@
   },
   "src/hooks/useRecentItems.ts": {
    "path": "src/hooks/useRecentItems.ts",
-   "lines": 108,
+   "lines": 134,
    "exports": [
+    "function recentesKey",
+    "function favoritosKey",
     "function useRecentItems"
    ],
+   "errors": [
+    "formato inesperado"
+   ],
    "params": [
+    {
+     "name": "SEM_EMPRESA",
+     "value": "'sem-empresa'"
+    },
     {
      "name": "MAX_RECENT",
      "value": "5"
@@ -274785,6 +274827,23 @@
     "sem empresa ativa não assina canal",
     "filtra o canal pela empresa ativa",
     "payload de outra empresa não gera toast; da empresa ativa gera"
+   ]
+  },
+  "src/hooks/__tests__/useRecentItems.empresa.test.tsx": {
+   "path": "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "rule_comments": [
+    "A lista de uma empresa nao pode vazar para outra, a chave antiga (global)"
+   ],
+   "doc": "N-196 - Recentes e favoritos por empresa. A lista de uma empresa nao pode vazar para outra, a chave antiga (global) tem que ser migrada na primeira leitura e \"sem empresa\" cai em chave propria.",
+   "tests": [
+    "useRecentItems por empresa (N-196)",
+    "usa chave propria por empresa e uma chave extra fora do escopo",
+    "grava o recente na chave da empresa ativa",
+    "nao mostra os recentes da empresa anterior ao trocar de empresa",
+    "preserva a lista antiga global migrando para a empresa ativa",
+    "limpa so os recentes da empresa ativa"
    ]
   },
   "src/hooks/__tests__/useRegrasConciliacao.test.ts": {
@@ -324814,10 +324873,20 @@
   }
  },
  "git": {
-  "sha": "1ad9dbd013870d5904842f02212edca9be2b76e5",
+  "sha": "a2976d8bb4c0cfd2639b064a19e6d2c379ebe448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a2976d8",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(ux): recentes e favoritos por empresa (N-196) (#1287)",
+    "files": [
+     "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+     "src/hooks/useRecentItems.ts"
+    ]
+   },
    {
     "sha": "1ad9dbd",
     "date": "2026-12-22",
@@ -325178,17 +325247,6 @@
      "supabase/functions/_shared/destinatarios-internos_test.ts",
      "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts"
     ]
-   },
-   {
-    "sha": "c6628f1",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)",
-    "files": [
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/lib/reforma-tributaria/__tests__/conciliacao-nota.test.ts",
-     "src/lib/reforma-tributaria/conciliacao-nota.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -325209,8 +325267,12 @@
     2
    ],
    [
-    "src/hooks/useConciliacaoTributaria.ts",
-    2
+    "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRecentItems.ts",
+    1
    ],
    [
     "src/components/pix-hub/PixDashboardRealtime.tsx",
@@ -325266,10 +325328,6 @@
    ],
    [
     "src/contexts/__tests__/JobsContext.test.tsx",
-    1
-   ],
-   [
-    "src/contexts/jobs-core.ts",
     1
    ]
   ]
