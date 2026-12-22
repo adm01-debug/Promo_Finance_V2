@@ -190,3 +190,51 @@ export function useFrontendPerformance24h() {
     refetchInterval: 60000,
   });
 }
+
+export interface FunilTarefa7d {
+  tarefa: string;
+  iniciadas: number;
+  concluidas: number;
+  abandonadas: number;
+  duracaoMediaMs: number | null;
+  p50Ms: number | null;
+  p75Ms: number | null;
+  /** Concluidas / iniciadas, em %. 0 quando ainda nao houve inicio. */
+  taxaConclusao: number;
+}
+
+// N-157: funil das tarefas-nucleo (lancar conta, conciliar, aprovar) em 7 dias.
+export function useFunilTarefas7d() {
+  return useQuery({
+    queryKey: ['views', 'funil-tarefas-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('vw_funil_tarefas_7d' as never).select('*');
+      if (error) throw error;
+      return ((data ?? []) as unknown as {
+        tarefa: string;
+        iniciadas: number | string;
+        concluidas: number | string;
+        abandonadas: number | string;
+        duracao_media_ms: number | string | null;
+        p50_ms: number | string | null;
+        p75_ms: number | string | null;
+      }[]).map((l) => {
+        const iniciadas = Number(l.iniciadas ?? 0);
+        const concluidas = Number(l.concluidas ?? 0);
+        const num = (v: number | string | null) => (v === null ? null : Number(v));
+        return {
+          tarefa: l.tarefa,
+          iniciadas,
+          concluidas,
+          abandonadas: Number(l.abandonadas ?? 0),
+          duracaoMediaMs: num(l.duracao_media_ms),
+          p50Ms: num(l.p50_ms),
+          p75Ms: num(l.p75_ms),
+          taxaConclusao: iniciadas > 0 ? (concluidas / iniciadas) * 100 : 0,
+        } satisfies FunilTarefa7d;
+      });
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
