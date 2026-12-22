@@ -35,9 +35,7 @@ import {
 } from 'lucide-react';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
-import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
-import { openExternal } from '@/lib/open-external';
 import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 
 export function BlingNFePanel() {
@@ -120,7 +118,7 @@ export function BlingNFePanel() {
   };
 
   /** Gap #9: Download XML/DANFE */
-  const handleDownload = (url: string | undefined, label: string) => {
+  const handleDownload = (url: string | undefined, label: string) =>
     abrirDownload(
       url,
       {

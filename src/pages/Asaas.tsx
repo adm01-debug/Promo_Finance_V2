@@ -43,7 +43,6 @@ import {
   BoletoPreviewDialog,
   QueueHistoryDialog,
 } from './Asaas.parts';
-import { openExternal } from '@/lib/open-external';
 import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 
 const ASAAS_TABS = [

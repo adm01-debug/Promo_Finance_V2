@@ -48,7 +48,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'sonner';
 import { getNfeXmlSignedUrl, useNfeRecebidas } from '@/hooks/useNfeRecebidas';
 import type { NfeFiltros, NfeRecebida } from '@/hooks/useNfeRecebidas';
 import { MANIFESTACAO_LABEL, useManifestarNfe } from '@/hooks/useManifestarNfe';
@@ -88,12 +87,8 @@ export default function NfeRecebidasPage() {
   }, [data]);
 
   async function downloadXml(xmlPath: string | null, label: string) {
-    if (!xmlPath) return toast.error('XML indispon\u00edvel');
-    abrirDownload(await getNfeXmlSignedUrl(xmlPath), {
-      tipo: 'nfe-xml',
-      label,
-      fileName: xmlPath.split('/').pop() ?? null,
-    });
+    const url = xmlPath ? await getNfeXmlSignedUrl(xmlPath) : null;
+    abrirDownload(url, { tipo: 'nfe-xml', label, fileName: xmlPath?.split('/').pop() ?? null });
   }
 
   function iniciarManifestacao(nfe: NfeRecebida, tipo: ManifestacaoTipo) {
@@ -310,9 +305,7 @@ export default function NfeRecebidasPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() =>
-                              downloadXml(n.xml_path, `XML NF-e ${n.numero ?? n.chave_acesso}`)
-                            }
+                            onClick={() => downloadXml(n.xml_path, 'XML da NF-e')}
                             disabled={!n.xml_path}
                           >
                             <Download className="mr-1 h-4 w-4" /> XML
