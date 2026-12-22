@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { useVisibleRefetchInterval } from '@/hooks/useVisibleRefetchInterval';
 
 export interface AnomaliaDetectionRun {
   id: string;
@@ -25,6 +26,7 @@ const ACTIVE_STATUSES = ['queued', 'running'] as const;
 export function useAnomaliaDetectionRun() {
   const qc = useQueryClient();
   const lastCompletedRef = useRef<string | null>(null);
+  const intervalAnomalias = useVisibleRefetchInterval(15_000);
 
   const activeRunQuery = useQuery({
     queryKey: ['anomalia-runs', 'active'],
@@ -40,7 +42,7 @@ export function useAnomaliaDetectionRun() {
       return (data ?? null) as AnomaliaDetectionRun | null;
     },
     staleTime: 5_000,
-    refetchInterval: 15_000,
+    refetchInterval: intervalAnomalias,
   });
 
   // Realtime: atualiza progresso e dispara invalidações em conclusão

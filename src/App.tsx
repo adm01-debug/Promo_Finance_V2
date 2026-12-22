@@ -14,6 +14,8 @@ import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
+import { JobsProvider } from '@/contexts/JobsContext';
+import { CopilotGlobalFloat } from '@/components/copilot/CopilotGlobalFloat';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { StartupDiagnostic } from '@/components/common/StartupDiagnostic';
 // Ferramentas visuais de debug: carregadas sob demanda e só com `?visualDebug`
@@ -61,86 +63,91 @@ function AppRoutes() {
 
   return (
     <KeyboardShortcutsProvider>
-      <DataPrefetcher>
-        <NavigationTracker />
-        <RouteAnnouncer />
-        <CommandPalette />
-        {/* No mobile, "top-right" cai sobre o MobileHeader fixo (BackButton
+      <JobsProvider>
+        <DataPrefetcher>
+          <NavigationTracker />
+          <RouteAnnouncer />
+          <CommandPalette />
+          {/* N-199: montado fora do shell. Dentro do `MainLayout` ele remontava a
+              cada troca de rota (conversa zerada) e faltava nas rotas sem shell. */}
+          <CopilotGlobalFloat />
+          {/* No mobile, "top-right" cai sobre o MobileHeader fixo (BackButton
             inclusive) - desloca para o fim da tela, com offset acima da
             MobileBottomNav (h-20 + safe-area) nesse viewport. */}
-        <Toaster
-          richColors
-          closeButton
-          position={isMobile ? 'bottom-center' : 'top-right'}
-          offset={
-            isMobile ? { bottom: 'calc(5rem + env(safe-area-inset-bottom) + 12px)' } : undefined
-          }
-        />
-        {visualDebugAtivo && (
-          <Suspense fallback={null}>
-            <VisualValidator />
-            <VisualCorrectionOverlay />
-          </Suspense>
-        )}
-        {/* Voltar-fecha-modal FORA do Suspense: a paleta de comandos
+          <Toaster
+            richColors
+            closeButton
+            position={isMobile ? 'bottom-center' : 'top-right'}
+            offset={
+              isMobile ? { bottom: 'calc(5rem + env(safe-area-inset-bottom) + 12px)' } : undefined
+            }
+          />
+          {visualDebugAtivo && (
+            <Suspense fallback={null}>
+              <VisualValidator />
+              <VisualCorrectionOverlay />
+            </Suspense>
+          )}
+          {/* Voltar-fecha-modal FORA do Suspense: a paleta de comandos
             (montada acima) pode abrir um dialog enquanto o chunk lazy
             carrega — o gerenciador precisa já estar montado. */}
-        <ModalHistoryManager />
-        {/* Fallback neutro (N-072): rota protegida suspende no Suspense do
+          <ModalHistoryManager />
+          {/* Fallback neutro (N-072): rota protegida suspende no Suspense do
             LayoutProtegido, com o esqueleto dentro do shell (E-066). Este só
             dispara em rota fora do layout (login, 404...), que não tem shell. */}
-        <Suspense fallback={<PageLoading />}>
-          {/* Guarda de não-salvos acima das rotas: vale para todas as
+          <Suspense fallback={<PageLoading />}>
+            {/* Guarda de não-salvos acima das rotas: vale para todas as
               páginas, com ou sem MainLayout. */}
-          <UnsavedGuardProvider>
-            <Routes>
-              {/* Rotas sem shell: mesma transição de página do app (N-030). */}
-              <Route element={<LayoutPublico />}>
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/auth/corporate" element={<CorporateOnboarding />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/contador/:token" element={<ContadorReadonly />} />
-                <Route path="/portal/:token" element={<PortalClientePublico />} />
-                {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
+            <UnsavedGuardProvider>
+              <Routes>
+                {/* Rotas sem shell: mesma transição de página do app (N-030). */}
+                <Route element={<LayoutPublico />}>
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/auth/corporate" element={<CorporateOnboarding />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  <Route path="/contador/:token" element={<ContadorReadonly />} />
+                  <Route path="/portal/:token" element={<PortalClientePublico />} />
+                  {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
                   o `health` anônimo devolve o status agregado e o status por dependência
                   (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}
-                <Route path="/status" element={<StatusPage />} />
-                {import.meta.env.DEV && (
-                  <Route path="/design-system-debug" element={<DesignSystemDebug />} />
-                )}
-                {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
-                {import.meta.env.DEV && (
-                  <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
-                )}
-              </Route>
+                  <Route path="/status" element={<StatusPage />} />
+                  {import.meta.env.DEV && (
+                    <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+                  )}
+                  {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
+                  {import.meta.env.DEV && (
+                    <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+                  )}
+                </Route>
 
-              {/* Casca unica autenticada: MainLayout monta uma vez e so
+                {/* Casca unica autenticada: MainLayout monta uma vez e so
                   o conteudo do <Outlet> troca entre rotas. */}
-              <Route element={<LayoutProtegido />}>
-                {analiseRoutes()}
+                <Route element={<LayoutProtegido />}>
+                  {analiseRoutes()}
 
-                {contabilRoutes()}
+                  {contabilRoutes()}
 
-                {financeiroRoutes()}
+                  {financeiroRoutes()}
 
-                {geralRoutes()}
+                  {geralRoutes()}
 
-                {fiscalRoutes()}
+                  {fiscalRoutes()}
 
-                {adminRoutes()}
+                  {adminRoutes()}
 
-                {reformaTributariaRoutes()}
+                  {reformaTributariaRoutes()}
 
-                {tributarioRoutes()}
-              </Route>
+                  {tributarioRoutes()}
+                </Route>
 
-              <Route element={<LayoutPublico />}>
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </UnsavedGuardProvider>
-        </Suspense>
-      </DataPrefetcher>
+                <Route element={<LayoutPublico />}>
+                  <Route path="*" element={<NotFound />} />
+                </Route>
+              </Routes>
+            </UnsavedGuardProvider>
+          </Suspense>
+        </DataPrefetcher>
+      </JobsProvider>
     </KeyboardShortcutsProvider>
   );
 }

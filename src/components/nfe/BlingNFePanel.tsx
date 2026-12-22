@@ -35,11 +35,11 @@ import {
 } from 'lucide-react';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
-import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
-import { openExternal } from '@/lib/open-external';
+import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 
 export function BlingNFePanel() {
+  const abrirDownload = useAbrirDownload();
   const queryClient = useQueryClient();
   const {
     notas,
@@ -118,13 +118,12 @@ export function BlingNFePanel() {
   };
 
   /** Gap #9: Download XML/DANFE */
-  const handleDownload = (url: string | undefined, label: string) => {
-    if (!url) {
-      toast.error(`Link ${label} não disponível para esta nota.`);
-      return;
-    }
-    openExternal(url);
-  };
+  const handleDownload = (url: string | undefined, label: string) =>
+    abrirDownload(
+      url,
+      { tipo: 'nfe-bling', label, fileName: url?.split('?')[0]?.split('/').pop() ?? null },
+      `Link ${label} indisponível para esta nota.`
+    );
 
   return (
     <div className="space-y-4">
