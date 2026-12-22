@@ -15,6 +15,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('analyze-document');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -54,10 +55,10 @@ export const handler = async (req: Request): Promise<Response> => {
 
     const { fileName, fileType, fileContent } = validation.data;
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
     // Segredo ausente é falha do servidor (503 nomeando o segredo), não 500
     // genérico: o operador precisa saber o que falta no ambiente.
-    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
+    if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
     // fileName vem do cliente e pode conter PII em texto livre — fora do
     // evento persistido; o tipo MIME já diz o que precisamos saber.
@@ -154,20 +155,17 @@ ${textContent}
       ];
     }
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://openrouter.ai/api/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: isImage ? 'google/gemini-3-flash-preview' : 'google/gemini-3-flash-preview',
-          messages,
-        }),
-      }
-    );
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages,
+      }),
+    });
 
     if (!aiResp.ok) {
       const errorText = aiText;

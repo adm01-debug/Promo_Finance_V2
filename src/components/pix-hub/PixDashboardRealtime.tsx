@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useVisibleRefetchInterval } from '@/hooks/useVisibleRefetchInterval';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -18,6 +19,7 @@ import { useEmpresas } from '@/hooks/useFinancialData';
 
 export function PixDashboardRealtime() {
   const { data: empresas = [] } = useEmpresas();
+  const intervalPix = useVisibleRefetchInterval(15_000);
 
   const { data: transferenciasHoje = [], isLoading: lt } = useQuery({
     queryKey: ['pix-dashboard-hoje'],
@@ -31,7 +33,7 @@ export function PixDashboardRealtime() {
       if (error) throw error;
       return data || [];
     },
-    refetchInterval: 15000, // Refresh every 15s
+    refetchInterval: intervalPix, // 15s com a aba visível (N-195)
   });
 
   const { data: pagamentosHoje = [], isLoading: lp } = useQuery({
@@ -47,7 +49,7 @@ export function PixDashboardRealtime() {
       if (error) throw error;
       return data || [];
     },
-    refetchInterval: 15000,
+    refetchInterval: intervalPix,
   });
 
   const isLoading = lt || lp;
