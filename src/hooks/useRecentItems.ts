@@ -10,11 +10,19 @@ interface RecentItem {
   path: string;
   label: string;
   timestamp: number;
+  /** N-197: rota + query string do momento em que a tela foi visitada. */
+  to?: string;
 }
 
 interface FavoriteItem {
   path: string;
   label: string;
+  /**
+   * N-197: caminho de volta com a visão que estava na tela (rota + query
+   * string). `path` fica sendo a rota pura, usada para marcar o item ativo e
+   * para desfavoritar; `to` é o que o link abre.
+   */
+  to?: string;
 }
 
 // N-196: as chaves antigas eram globais e misturavam os recentes de todas as
@@ -70,7 +78,7 @@ export function useRecentItems() {
 
   // Add item to recent
   const addRecentItem = useCallback(
-    (path: string, label: string) => {
+    (path: string, label: string, search = '') => {
       // Skip dashboard and common routes
       if (path === '/' || path === '/auth') return;
 
@@ -79,7 +87,9 @@ export function useRecentItems() {
         const filtered = prev.filter((item) => item.path !== path);
 
         // Add to front
-        const updated = [{ path, label, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT);
+        const item: RecentItem = { path, label, timestamp: Date.now() };
+        if (search) item.to = `${path}${search}`;
+        const updated = [item, ...filtered].slice(0, MAX_RECENT);
 
         localStorage.setItem(recentKey, JSON.stringify(updated));
         return updated;
@@ -90,7 +100,7 @@ export function useRecentItems() {
 
   // Toggle favorite
   const toggleFavorite = useCallback(
-    (path: string, label: string) => {
+    (path: string, label: string, search = '') => {
       setFavoriteItems((prev) => {
         const exists = prev.some((item) => item.path === path);
 
@@ -98,7 +108,7 @@ export function useRecentItems() {
         if (exists) {
           updated = prev.filter((item) => item.path !== path);
         } else {
-          updated = [...prev, { path, label }];
+          updated = [...prev, { path, label, to: search ? `${path}${search}` : undefined }];
         }
 
         localStorage.setItem(favoritesKey, JSON.stringify(updated));
