@@ -265,7 +265,7 @@ export function SpedEcdWizardStep3({
               label: `SPED ECD ${resultado.periodo?.inicio?.slice(0, 4) ?? ''}`.trim(),
               empresa: resultado.empresa?.razao_social ?? null,
             },
-            { url: resultado.url, fileName: resultado.file_name ?? null },
+            { url: resultado.url, fileName: resultado.file_name ?? null }
           );
           openExternal(resultado.url);
         }}

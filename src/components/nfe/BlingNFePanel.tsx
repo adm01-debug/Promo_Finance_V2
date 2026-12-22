@@ -122,7 +122,7 @@ export function BlingNFePanel() {
     abrirDownload(
       url,
       { tipo: 'nfe-bling', label, fileName: url?.split('?')[0]?.split('/').pop() ?? null },
-      `Link ${label} indispon\u00edvel para esta nota.`
+      `Link ${label} indisponível para esta nota.`
     );
 
   return (

@@ -221,7 +221,7 @@ export function useGerarSpedContabil() {
           url: data.url,
           fileName: data.file_name,
           detalhe: `${data.total_linhas} linhas`,
-        },
+        }
       );
       if (!data._silent) openExternal(data.url);
     },

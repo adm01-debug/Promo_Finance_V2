@@ -54,7 +54,7 @@ export function useEvidenciasPacotes() {
           tipo: 'evidencias',
           label: `Pacote de evidências ${input.periodo_inicio} a ${input.periodo_fim}`,
         },
-        { url: d.signed_url, fileName: d.pacote?.storage_path?.split('/').pop() ?? null },
+        { url: d.signed_url, fileName: d.pacote?.storage_path?.split('/').pop() ?? null }
       );
       toast.success('Pacote gerado com sucesso');
       if (d.audit_warning) {
@@ -81,7 +81,7 @@ export function useEvidenciasPacotes() {
     onSuccess: (url, storagePath) => {
       jobs?.registrarConcluido(
         { tipo: 'evidencias', label: storagePath.split('/').pop() ?? 'Pacote de evidências' },
-        { url, fileName: storagePath.split('/').pop() ?? null },
+        { url, fileName: storagePath.split('/').pop() ?? null }
       );
       openExternal(url);
     },

@@ -32,7 +32,7 @@ function montar() {
   render(
     <JobsProvider>
       <Sonda />
-    </JobsProvider>,
+    </JobsProvider>
   );
   return api!;
 }
@@ -45,7 +45,11 @@ describe('JobsContext', () => {
       id = jobs.registrar({ tipo: 'sped', label: 'SPED ECD 2025', empresa: 'ACME' });
     });
     expect(api!.ativosCount).toBe(1);
-    expect(api!.ativos[0]).toMatchObject({ status: 'running', empresa: 'ACME', label: 'SPED ECD 2025' });
+    expect(api!.ativos[0]).toMatchObject({
+      status: 'running',
+      empresa: 'ACME',
+      label: 'SPED ECD 2025',
+    });
 
     act(() => {
       api!.concluir(id, { url: 'https://exemplo/arquivo.txt', fileName: 'arq.txt' });
@@ -121,7 +125,15 @@ describe('JobsContext', () => {
     const expirado = JSON.stringify({
       v: 1,
       savedAt: agora - JOBS_TTL_MS - 1000,
-      jobs: [{ id: '1', tipo: 'x', label: 'velho', status: 'success', criadoEm: agora - JOBS_TTL_MS - 1000 }],
+      jobs: [
+        {
+          id: '1',
+          tipo: 'x',
+          label: 'velho',
+          status: 'success',
+          criadoEm: agora - JOBS_TTL_MS - 1000,
+        },
+      ],
     });
     expect(parsePersistedJobs(expirado, agora)).toEqual([]);
 
@@ -138,7 +150,15 @@ describe('JobsContext', () => {
     const raw = JSON.stringify({
       v: 1,
       savedAt: agora,
-      jobs: [{ id: '1', tipo: 'x', label: 'travado', status: 'running', criadoEm: agora - JOBS_TTL_MS - 5000 }],
+      jobs: [
+        {
+          id: '1',
+          tipo: 'x',
+          label: 'travado',
+          status: 'running',
+          criadoEm: agora - JOBS_TTL_MS - 5000,
+        },
+      ],
     });
     const jobs = parsePersistedJobs(raw, agora);
     expect(jobs).toHaveLength(1);
@@ -147,7 +167,9 @@ describe('JobsContext', () => {
 
   it('igora payload corrompido ou de versão desconhecida', () => {
     expect(parsePersistedJobs('nao-json')).toEqual([]);
-    expect(parsePersistedJobs(JSON.stringify({ v: 99, savedAt: Date.now(), jobs: [] }))).toEqual([]);
+    expect(parsePersistedJobs(JSON.stringify({ v: 99, savedAt: Date.now(), jobs: [] }))).toEqual(
+      []
+    );
   });
 
   it('sincroniza entre abas pelo evento storage', () => {
@@ -155,7 +177,9 @@ describe('JobsContext', () => {
     const raw = JSON.stringify({
       v: 1,
       savedAt: Date.now(),
-      jobs: [{ id: 'z', tipo: 'x', label: 'da outra aba', status: 'success', criadoEm: Date.now() }],
+      jobs: [
+        { id: 'z', tipo: 'x', label: 'da outra aba', status: 'success', criadoEm: Date.now() },
+      ],
     });
     act(() => {
       window.dispatchEvent(new StorageEvent('storage', { key: JOBS_STORAGE_KEY, newValue: raw }));

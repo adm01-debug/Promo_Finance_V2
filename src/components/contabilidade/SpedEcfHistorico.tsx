@@ -136,7 +136,7 @@ export function SpedEcfHistorico({ empresaId }: Props) {
         label: h.storage_path.split('/').pop() || `ECF-${h.ano_calendario}.txt`,
         empresa: h.razao_social ?? null,
       },
-      { url: data.signedUrl, fileName: h.storage_path.split('/').pop() ?? null },
+      { url: data.signedUrl, fileName: h.storage_path.split('/').pop() ?? null }
     );
     openExternal(data.signedUrl);
   };

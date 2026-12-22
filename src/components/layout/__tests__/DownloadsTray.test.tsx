@@ -29,7 +29,7 @@ function montar() {
     <JobsProvider>
       <Sonda />
       <DownloadsTray />
-    </JobsProvider>,
+    </JobsProvider>
   );
   return api!;
 }
@@ -39,7 +39,9 @@ describe('DownloadsTray', () => {
     const user = userEvent.setup();
     montar();
     await user.click(screen.getByTestId('downloads-tray-trigger'));
-    expect(await screen.findByTestId('downloads-vazio')).toHaveTextContent(/Nenhum download ainda/i);
+    expect(await screen.findByTestId('downloads-vazio')).toHaveTextContent(
+      /Nenhum download ainda/i
+    );
   });
 
   it('exibe job em andamento e concluído com empresa e hora', async () => {
@@ -49,12 +51,12 @@ describe('DownloadsTray', () => {
       jobs.registrar({ tipo: 'sped', label: 'SPED ECD 2025', empresa: 'ACME' });
       jobs.registrarConcluido(
         { tipo: 'evidencias', label: 'Pacote de evidencias', empresa: 'ACME' },
-        { url: 'https://exemplo/pacote.zip' },
+        { url: 'https://exemplo/pacote.zip' }
       );
     });
     expect(screen.getByTestId('downloads-tray-trigger')).toHaveAttribute(
       'aria-label',
-      'Downloads (1 em andamento)',
+      'Downloads (1 em andamento)'
     );
 
     await user.click(screen.getByTestId('downloads-tray-trigger'));

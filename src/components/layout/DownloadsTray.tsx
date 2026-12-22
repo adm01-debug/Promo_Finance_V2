@@ -37,9 +37,7 @@ export function DownloadsTray() {
   const { jobs, ativosCount, concluidos, abrir, remover, limparConcluidos } = jobsCtx;
 
   const ariaLabel =
-    ativosCount > 0
-      ? `Downloads (${ativosCount} em andamento)`
-      : `Downloads (${jobs.length})`;
+    ativosCount > 0 ? `Downloads (${ativosCount} em andamento)` : `Downloads (${jobs.length})`;
 
   return (
     <DropdownMenu>
@@ -82,7 +80,10 @@ export function DownloadsTray() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {jobs.length === 0 ? (
-          <div className="p-6 text-center text-xs text-muted-foreground" data-testid="downloads-vazio">
+          <div
+            className="p-6 text-center text-xs text-muted-foreground"
+            data-testid="downloads-vazio"
+          >
             Nenhum download ainda. Os arquivos gerados aparecem aqui, mesmo em outra tela.
           </div>
         ) : (
@@ -91,7 +92,7 @@ export function DownloadsTray() {
               key={job.id}
               className={cn(
                 'p-3 flex items-start gap-3 border-b last:border-0',
-                job.status === 'success' ? 'cursor-pointer' : 'cursor-default',
+                job.status === 'success' ? 'cursor-pointer' : 'cursor-default'
               )}
               disabled={job.status !== 'success'}
               onClick={() => {
@@ -107,7 +108,12 @@ export function DownloadsTray() {
                   {job.label}
                 </span>
                 <span className="block text-[11px] text-muted-foreground truncate">
-                  {[job.empresa, job.status === 'running' ? 'Gerando…' : formatarHora(job.finalizadoEm ?? job.criadoEm)]
+                  {[
+                    job.empresa,
+                    job.status === 'running'
+                      ? 'Gerando…'
+                      : formatarHora(job.finalizadoEm ?? job.criadoEm),
+                  ]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>

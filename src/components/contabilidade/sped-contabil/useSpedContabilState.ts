@@ -245,7 +245,7 @@ export function useSpedContabilState({ tipo, empresaId }: Params) {
         label: storage_path.split('/').pop() ?? `SPED ${tipo}`,
         empresa: empresaDados?.razao_social ?? null,
       },
-      { url: data.signedUrl, fileName: storage_path.split('/').pop() ?? null },
+      { url: data.signedUrl, fileName: storage_path.split('/').pop() ?? null }
     );
     openExternal(data.signedUrl);
   };

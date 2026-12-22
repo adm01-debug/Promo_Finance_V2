@@ -2,8 +2,10 @@ import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-const openExternal = vi.fn(() => true);
-vi.mock('@/lib/open-external', () => ({ openExternal: (...a: unknown[]) => openExternal(...a) }));
+const openExternal = vi.fn((_url: unknown, _opcoes?: { mesmaAba?: boolean }) => true);
+vi.mock('@/lib/open-external', () => ({
+  openExternal: (...a: Parameters<typeof openExternal>) => openExternal(...a),
+}));
 
 import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 import { useJobs, type JobsContextValue } from '@/contexts/jobs-core';
@@ -47,6 +49,7 @@ describe('useAbrirDownload', () => {
         tipo: 'nfe-xml',
         label: 'XML da NF-e',
         empresa: 'ACME',
+        fileName: 'nfe-1.xml',
       });
     });
     expect(ok).toBe(true);
