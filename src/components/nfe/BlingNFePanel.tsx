@@ -38,8 +38,10 @@ import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
 import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/JobsContext';
 
 export function BlingNFePanel() {
+  const jobs = useJobsOptional();
   const queryClient = useQueryClient();
   const {
     notas,
@@ -123,6 +125,8 @@ export function BlingNFePanel() {
       toast.error(`Link ${label} não disponível para esta nota.`);
       return;
     }
+    const arquivo = url.split('?')[0]?.split('/').pop();
+    jobs?.registrarConcluido({ tipo: 'nfe-bling', label }, { url, fileName: arquivo || null });
     openExternal(url);
   };
 
