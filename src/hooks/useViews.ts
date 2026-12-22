@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
+import { percentil as percentilCanonico } from '@/lib/observabilidade-banco';
 
 // Hook para vw_saldos_contas
 export function useSaldosContas(empresaId?: string) {
@@ -214,15 +215,9 @@ export interface EventoFunilCru {
   value: number | string | null;
 }
 
-/** Percentil com posicao `p * n` e vizinho seguinte (arredondamento simples). */
+/** Percentil 0..100 da amostra (delega ao canônico de `observabilidade-banco`). */
 export function percentil(amostra: number[], p: number): number | null {
-  if (amostra.length === 0) return null;
-  const ordenada = [...amostra].sort((a, b) => a - b);
-  const pos = ordenada.length * p;
-  const baixo = Math.min(ordenada.length - 1, Math.floor(pos));
-  const alto = Math.min(ordenada.length - 1, baixo + 1);
-  if (baixo === alto) return ordenada[baixo];
-  return ordenada[baixo] + (ordenada[alto] - ordenada[baixo]) * (pos - baixo);
+  return percentilCanonico(amostra, p * 100);
 }
 
 // N-157: agrega os eventos de `task_funnel` em uma linha por tarefa.

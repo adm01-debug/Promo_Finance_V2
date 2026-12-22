@@ -110,13 +110,13 @@ export function NavegacaoPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Route className="h-4 w-4" /> Navegacao (7 dias)
+          <Route className="h-4 w-4" /> Navegação (7 dias)
         </CardTitle>
       </CardHeader>
       <CardContent>
         {semDados ? (
           <p className="text-xs text-muted-foreground py-4 text-center">
-            Ainda sem eventos de navegacao ? os numeros aparecem assim que alguem trocar de tela.
+            Ainda sem eventos de navegação — os numeros aparecem assim que alguem trocar de tela.
           </p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
@@ -147,11 +147,11 @@ export function NavegacaoPanel() {
             </div>
             <div>
               <div className="text-xs text-muted-foreground font-medium mb-2 flex items-center gap-1">
-                <Undo2 className="h-3.5 w-3.5" /> Saidas pelo Voltar
+                <Undo2 className="h-3.5 w-3.5" /> Saídas pelo Voltar
               </div>
               {!voltar || voltar.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-2">
-                  Nenhuma saida pelo Voltar no periodo.
+                  Nenhuma saída pelo Voltar no período.
                 </p>
               ) : (
                 <ul className="space-y-1">
@@ -167,7 +167,7 @@ export function NavegacaoPanel() {
                         <Badge variant="outline" className="text-[10px] px-1 h-4">
                           {v.metodo ?? '?'}
                         </Badge>
-                        <span className="text-muted-foreground tabular-nums">{v.voltas} ?</span>
+                        <span className="text-muted-foreground tabular-nums">{v.voltas}×</span>
                       </span>
                     </li>
                   ))}
