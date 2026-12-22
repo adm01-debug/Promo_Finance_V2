@@ -27,7 +27,9 @@ describe('favorito com visao (N-197)', () => {
   it('guarda a query atual no favorito', () => {
     const { result } = renderHook(() => useRecentItems());
 
-    act(() => result.current.toggleFavorite('/conciliacao', 'Conciliacao', '?mes=2026-11&so=divergencias'));
+    act(() =>
+      result.current.toggleFavorite('/conciliacao', 'Conciliacao', '?mes=2026-11&so=divergencias')
+    );
 
     const [fav] = result.current.favoriteItems;
     expect(fav.path).toBe('/conciliacao');
@@ -48,7 +50,11 @@ describe('favorito com visao (N-197)', () => {
     expect(recente.to).toBe('/conciliacao?mes=2026-11');
 
     act(() =>
-      result.current.toggleFavorite(recente.path, recente.label, recente.to?.slice(recente.path.length))
+      result.current.toggleFavorite(
+        recente.path,
+        recente.label,
+        recente.to?.slice(recente.path.length)
+      )
     );
     expect(result.current.favoriteItems[0].to).toBe('/conciliacao?mes=2026-11');
   });
