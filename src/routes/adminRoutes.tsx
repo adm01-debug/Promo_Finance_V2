@@ -30,6 +30,7 @@ import {
   CustomFieldsAdmin,
   AdminErrosFrontend,
   AdminBarramento,
+  AlcadaPagamentoAdmin,
 } from './adminPages';
 
 export function adminRoutes() {
@@ -256,6 +257,14 @@ export function adminRoutes() {
         element={
           <ProtectedRoute requiredRoles={['admin']}>
             <CustomFieldsAdmin />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/alcada-pagamento"
+        element={
+          <ProtectedRoute requiredRoles={['admin']}>
+            <AlcadaPagamentoAdmin />
           </ProtectedRoute>
         }
       />
