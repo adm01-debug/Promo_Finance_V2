@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,15 @@ import { logger } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { env } from '@/config/env';
 import { renderMarkdown } from '@/lib/safe-markdown';
+import { EmpresaScopeContext } from '@/contexts/EmpresaScopeContext';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
+
+interface Conversa {
+  contexto: string;
+  empresaId: string | null;
+  messages: Msg[];
+}
 
 function detectarContexto(pathname: string): string {
   if (pathname.startsWith('/admin')) return 'admin';
@@ -36,17 +43,50 @@ function sugestoesPorContexto(contexto: string): string[] {
   return ['Resumo do dia.', 'Quais ações urgentes pendentes?', 'Qual meu saldo líquido projetado?'];
 }
 
+const SEM_EMPRESA = 'sem-empresa';
+
 export function CopilotGlobalFloat() {
   const location = useLocation();
   const contexto = detectarContexto(location.pathname);
-  const storageKey = `copilot_global_history_${contexto}_v1`;
+  // Opcional: rotas sem EmpresaScopeProvider seguem sem recorte de empresa.
+  const scope = useContext(EmpresaScopeContext);
+  const empresaId = scope?.currentEmpresaId ?? null;
+  const storageKey = useMemo(
+    () => `copilot_global_history_${contexto}_${empresaId ?? SEM_EMPRESA}_v1`,
+    [contexto, empresaId]
+  );
+  const nomeEmpresa = useMemo(() => {
+    if (!empresaId || !scope) return null;
+    const e = scope.availableEmpresas.find((v) => v.empresa_id === empresaId)?.empresa;
+    return e?.nome_fantasia || e?.razao_social || null;
+  }, [empresaId, scope]);
 
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Msg[]>([]);
+  const [conversa, setConversa] = useState<Conversa>({ contexto, empresaId, messages: [] });
+  const messages = conversa.messages;
+  const setMessages = useCallback(
+    (action: Msg[] | ((prev: Msg[]) => Msg[])) => {
+      setConversa((prev) => ({
+        contexto,
+        empresaId,
+        messages: typeof action === 'function' ? action(prev.messages) : action,
+      }));
+    },
+    [contexto, empresaId]
+  );
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  // Contexto ou empresa mudaram: abre sessao propria (sem arrastar a outra).
+  useEffect(() => {
+    setConversa((prev) =>
+      prev.contexto === contexto && prev.empresaId === empresaId
+        ? prev
+        : { contexto, empresaId, messages: [] }
+    );
+  }, [contexto, empresaId]);
 
   useEffect(() => {
     try {
@@ -55,16 +95,20 @@ export function CopilotGlobalFloat() {
     } catch {
       setMessages([]);
     }
-  }, [storageKey]);
+  }, [storageKey, setMessages]);
 
   useEffect(() => {
+    if (conversa.contexto !== contexto || conversa.empresaId !== empresaId) return;
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(messages));
     } catch {
       // ignore
     }
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, storageKey]);
+  }, [messages, storageKey, conversa.contexto, conversa.empresaId, contexto, empresaId]);
+
+  // Desmontou no meio da resposta: cancela o fetch para nao deixar stream orfao.
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   const enviar = async (texto: string) => {
     const conteudo = texto.trim();
@@ -89,6 +133,7 @@ export function CopilotGlobalFloat() {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           contexto_pagina: contexto,
+          empresa_id: empresaId,
           messages: [...messages, novoMsg],
         }),
         signal: controller.signal,
@@ -184,7 +229,8 @@ export function CopilotGlobalFloat() {
             )}
           </div>
           <p className="text-xs text-muted-foreground text-left">
-            Assistente IA contextual · {contexto}
+            Assistente IA · {contexto}
+            {nomeEmpresa ? ` · ${nomeEmpresa}` : ''}
           </p>
         </SheetHeader>
 

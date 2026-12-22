@@ -21,7 +21,6 @@ import { MobileHeader } from './MobileHeader';
 import { SkipLinks } from '@/components/accessibility/SkipLinks';
 import { useSwipeBack } from '@/hooks/useSwipeBack';
 import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
-import { CopilotGlobalFloat } from '@/components/copilot/CopilotGlobalFloat';
 import { OnboardingTour } from '@/components/onboarding/OnboardingTour';
 import { useFinancialAlerts } from '@/hooks/useFinancialAlerts';
 import { useMainHeadingLabel } from '@/hooks/useMainHeadingLabel';
@@ -143,8 +142,8 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         <NetworkStatusIndicator showDetails />
       </div>
 
-      {/* Copilot Global IA P14 */}
-      <CopilotGlobalFloat />
+      {/* N-199: o Copilot Global saiu daqui para o `AppRoutes` - dentro do
+          shell ele remontava a cada troca de rota e perdia a conversa. */}
     </div>
   );
 };
