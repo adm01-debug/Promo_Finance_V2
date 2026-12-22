@@ -451,8 +451,8 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
               disabled={isLoading}
             />
             <p className="text-xs text-muted-foreground">
-              Saldo credor de ICMS a compensar. Em branco = nunca informado; o
-              assistente tributário só considera este critério acima de R$ 10.000.
+              Saldo credor de ICMS a compensar. Em branco = nunca informado; o assistente tributário
+              só considera este critério acima de R$ 10.000.
             </p>
             {errors.credito_icms && (
               <p className="text-sm text-destructive">{errors.credito_icms.message}</p>

@@ -25,17 +25,13 @@ describe('credito_icms fim a fim', () => {
   });
 
   it('nunca informado nao gera alerta de credito', () => {
-    const { candidatas } = empresasParaCandidatas([
-      { ...cadastro, credito_icms: null },
-    ]);
+    const { candidatas } = empresasParaCandidatas([{ ...cadastro, credito_icms: null }]);
     const [rec] = recomendarEmpresa(candidatas, ctx);
     expect(rec.alertas.join(' ')).not.toMatch(/Cr.dito ICMS acumulado alto/);
   });
 
   it('saldo abaixo do piso de R$ 10.000 nao gera alerta', () => {
-    const { candidatas } = empresasParaCandidatas([
-      { ...cadastro, credito_icms: 9_999 },
-    ]);
+    const { candidatas } = empresasParaCandidatas([{ ...cadastro, credito_icms: 9_999 }]);
     const [rec] = recomendarEmpresa(candidatas, ctx);
     expect(rec.alertas.join(' ')).not.toMatch(/Cr.dito ICMS acumulado alto/);
   });
