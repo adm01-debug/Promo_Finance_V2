@@ -117,7 +117,7 @@ export function iniciarTarefa(tarefa: TarefaFunil): void {
   const existente = ler(tarefa);
   const t = agora();
   if (existente && t - existente.inicio < DURACAO_MAXIMA_MS) return;
-  const sessionId = existente?.sessionId ?? novoSessionId();
+  const sessionId = novoSessionId();
   try {
     storage()?.setItem(PREFIXO_CHAVE + tarefa, JSON.stringify({ inicio: t, sessionId }));
   } catch {

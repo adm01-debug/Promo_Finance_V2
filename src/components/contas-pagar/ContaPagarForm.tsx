@@ -34,6 +34,7 @@ import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
+import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -82,6 +83,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   // já remove sentinela + marcadores em sequência antes de confirmar.
   const requestClose = (next: boolean) => {
     if (!next) {
+      // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
+      if (!isEditing) abandonarTarefa('conta_pagar_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
