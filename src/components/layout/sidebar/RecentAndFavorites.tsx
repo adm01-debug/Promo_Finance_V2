@@ -120,7 +120,12 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                   {favoriteItems.map((item) => (
                     <div key={item.path} className="flex items-center gap-1 group/item">
                       <Link
-                        to={item.path}
+                        to={item.to ?? item.path}
+                        title={
+                          item.to && item.to !== item.path
+                            ? `Abre com a vis\u00e3o salva: ${item.to}`
+                            : undefined
+                        }
                         className={cn(
                           'flex-1 px-3 py-1.5 text-xs rounded-md transition-all truncate font-medium',
                           location.pathname === item.path
@@ -210,7 +215,9 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                           'h-7 w-7 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all rounded-lg',
                           isFavorite(item.path) && 'opacity-100'
                         )}
-                        onClick={() => toggleFavorite(item.path, item.label)}
+                        onClick={() =>
+                          toggleFavorite(item.path, item.label, item.to?.slice(item.path.length))
+                        }
                       >
                         <Star
                           className={cn(

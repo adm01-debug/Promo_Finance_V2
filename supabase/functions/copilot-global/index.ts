@@ -14,6 +14,8 @@ const log = createLogger('copilot-global');
 
 const CopilotGlobalBodySchema = z.object({
   contexto_pagina: z.string().max(64).optional(),
+  // N-199: recorte de empresa vindo do escopo do usuario (RLS segue mandando).
+  empresa_id: z.string().uuid().optional().nullable(),
   messages: z
     .array(
       z.object({
