@@ -139,7 +139,8 @@ export const AprovacoesPendentes = () => {
       </Card>
     );
   }
-
+  // N-157: com pendências na tela, o relógio da tarefa "aprovar" começa.
+  if (solicitacoes?.length) iniciarTarefa('aprovacao');
   if (!solicitacoes?.length) {
     return (
       <Card className="border-border/50">
