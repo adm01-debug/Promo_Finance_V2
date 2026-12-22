@@ -56,3 +56,15 @@ regexes = [
   '''p13_resumo_executivo_semanal''',
   '''p13_gerar_acoes_recomendadas''',
 ]
+
+[[allowlists]]
+description = ".promo-tarefas.lock - hash SHA-256 da copia vendor do kit promo-tarefas eh checksum de integridade, nao credencial (generic-api-key false positive confirmado no SARIF)"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''(^|/)\.promo-tarefas\.lock$''',
+]
+regexes = [
+  '''(?i)^[0-9a-f]{40}$''',
+  '''(?i)^[0-9a-f]{64}$''',
+]
