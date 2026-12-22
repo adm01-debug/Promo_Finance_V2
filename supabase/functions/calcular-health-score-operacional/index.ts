@@ -12,6 +12,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -165,33 +166,30 @@ async function calcularEmpresa(client: ReturnType<typeof createClient>, empresaI
 }
 
 async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
-  const apiKey = Deno.env.get('LOVABLE_API_KEY');
+  const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
-    const { response: resp, text: respText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-2.5-flash',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
-            },
-            {
-              role: 'user',
-              content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
-            },
-          ],
-        }),
-      }
-    );
+    const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
+          },
+          {
+            role: 'user',
+            content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
+          },
+        ],
+      }),
+    });
     if (!resp.ok) return '_Falha ao gerar insights._';
     const data = JSON.parse(respText);
     return data?.choices?.[0]?.message?.content ?? '_Sem insights._';
@@ -216,6 +214,21 @@ serve(
         const url = Deno.env.get('SUPABASE_URL')!;
         const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
         const client = createClient(url, key);
+
+        // STEP 36: só a chamada de usuário é limitada; cron interno roda 1x por dia
+        // e aplicar limite por IP bloquearia o próprio agendador.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(client, {
+            endpoint: 'calcular-health-score-operacional',
+            ip,
+            limit: 20,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
 
         const rawBody = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
         const validation = validatePayload(

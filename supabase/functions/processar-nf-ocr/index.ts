@@ -13,6 +13,7 @@ import {
   montarAtualizacaoSucesso,
   montarRegistroInicial,
 } from './payload.ts';
+import { IA_CHAT_URL, IA_PADRAO, lerTextoDoPdf } from '../_shared/ia.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -61,10 +62,10 @@ serve(
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
-      const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+      const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
       // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
       // baixar o arquivo ou gastar chamada de IA.
-      if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+      if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
       try {
         const supabase = createClient(
@@ -79,6 +80,18 @@ serve(
         if (!user) {
           return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
+
+        // STEP 36: OCR de nota é chamada de visão (cara) — limite apertado.
+        const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+        const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+        const rl = await checkRateLimit(supabase, {
+          endpoint: 'processar-nf-ocr',
+          ip,
+          limit: 10,
+          windowSeconds: 60,
+          userAgent: req.headers.get('user-agent'),
+        });
+        if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
         const rawJson = await req.json().catch(() => ({}));
         const OcrSchema = z
@@ -108,37 +121,39 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
+        const conteudoNota =
+          arquivo_base64 && arquivo_tipo === 'application/pdf'
+            ? { type: 'text', text: await lerTextoDoPdf(DEEPSEEK_API_KEY, arquivo_base64) }
+            : { type: 'image_url', image_url: { url: imageUrl } };
+
         // O timeout evita que um upstream travado segure o worker da edge até
         // o limite da plataforma — o registro fica preso em 'processando'.
-        const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-          'https://ai.gateway.lovable.dev/v1/chat/completions',
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
-              messages: [
-                {
-                  role: 'system',
-                  content:
-                    'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
-                },
-                {
-                  role: 'user',
-                  content: [
-                    { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                    { type: 'image_url', image_url: { url: imageUrl } },
-                  ],
-                },
-              ],
-              tools: [TOOL_DEF],
-              tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
-            }),
-          }
-        );
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
+              },
+              {
+                role: 'user',
+                content: [
+                  { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
+                  conteudoNota,
+                ],
+              },
+            ],
+            tools: [TOOL_DEF],
+            tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
+          }),
+        });
 
         if (!aiResp.ok) {
           const errTxt = aiRespText;

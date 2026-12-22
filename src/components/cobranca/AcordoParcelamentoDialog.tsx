@@ -9,7 +9,6 @@ import {
   Calculator,
   CalendarIcon,
   FileText,
-  Loader2,
   Percent,
   User,
   DollarSign,
@@ -22,6 +21,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
@@ -56,10 +56,15 @@ export function AcordoParcelamentoDialog({
   valorTotal = 0,
   clienteNome = '',
   empresaId,
+  propostaIA = null,
 }: AcordoParcelamentoDialogProps) {
   const { criarAcordo, isCriando } = useAcordosParcelamento();
   const { customCelebration } = useConfetti();
   const [numeroParcelas, setNumeroParcelas] = useState(3);
+  // N-145: o acordo e um compromisso de varias parcelas; confirmar so depois da
+  // leitura final evita desconto/data errados que o cliente final enxerga.
+  const [revisando, setRevisando] = useState(false);
+  const [pendente, setPendente] = useState<FormValues | null>(null);
 
   const form = useForm<z.input<typeof formSchema>, unknown, FormValues>({
     resolver: zodResolver(formSchema),
@@ -79,18 +84,34 @@ export function AcordoParcelamentoDialog({
 
   useEffect(() => {
     if (open) {
+      const parcelasProposta = propostaIA
+        ? Number(/\d+/.exec(propostaIA.condicoes.join(' '))?.[0] ?? 3)
+        : 3;
+      const numeroParcelasInicial = Math.min(60, Math.max(1, parcelasProposta));
       form.reset({
         cliente_nome: clienteNome,
         valor_original: valorTotal,
-        numero_parcelas: 3,
+        numero_parcelas: numeroParcelasInicial,
         data_primeiro_vencimento: new Date(),
         dia_vencimento: 10,
-        desconto_percentual: 0,
+        desconto_percentual: propostaIA
+          ? Number(
+              (
+                ((propostaIA.valorOriginal - propostaIA.valorProposto) / propostaIA.valorOriginal) *
+                100
+              ).toFixed(2)
+            )
+          : 0,
         juros_percentual: 0,
+        observacoes: propostaIA
+          ? `Proposta IA aceita: ${propostaIA.descricao} (${propostaIA.condicoes.join('; ')})`
+          : '',
       });
-      setNumeroParcelas(3);
+      setNumeroParcelas(numeroParcelasInicial);
+      setRevisando(false);
+      setPendente(null);
     }
-  }, [open, clienteNome, valorTotal, form]);
+  }, [open, clienteNome, valorTotal, propostaIA, form]);
 
   const valorOriginal = form.watch('valor_original');
   const descontoPercentual = form.watch('desconto_percentual');
@@ -106,6 +127,14 @@ export function AcordoParcelamentoDialog({
   }, [valorOriginal, descontoPercentual, jurosPercentual, numeroParcelas]);
 
   const onSubmit = (values: FormValues) => {
+    setPendente(values);
+    setRevisando(true);
+  };
+
+  const confirmarAcordo = () => {
+    const values = pendente;
+    if (!values) return;
+    setRevisando(false);
     criarAcordo(
       {
         cliente_nome: values.cliente_nome,
@@ -150,6 +179,16 @@ export function AcordoParcelamentoDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {propostaIA && (
+              <div className="rounded-md border border-primary/20 bg-primary/5 p-3 text-sm flex items-start gap-2">
+                <FileText className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
+                <span>
+                  Acordo originado da proposta aceita na Negociação IA:{' '}
+                  <strong>{propostaIA.descricao}</strong> — valor proposto{' '}
+                  {formatCurrency(propostaIA.valorProposto)}. Revise as condições antes de salvar.
+                </span>
+              </div>
+            )}
             {contasReceberId.length === 0 && clienteNome.length > 0 && (
               <div className="rounded-md border border-yellow-200 bg-yellow-50 p-3 text-sm text-yellow-800 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
@@ -399,21 +438,82 @@ export function AcordoParcelamentoDialog({
                 Cancelar
               </Button>
               <Button type="submit" disabled={isCriando}>
-                {isCriando ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Criando...
-                  </>
-                ) : (
-                  <>
-                    <FileText className="mr-2 h-4 w-4" />
-                    Criar Acordo
-                  </>
-                )}
+                <FileText className="mr-2 h-4 w-4" />
+                Revisar e criar
               </Button>
             </DialogFooter>
           </form>
         </Form>
+
+        {/* N-145: leitura final antes de gravar o compromisso. */}
+        <ConfirmDialog
+          open={revisando}
+          onOpenChange={(aberto) => {
+            if (!aberto) setRevisando(false);
+          }}
+          variant="warning"
+          title="Confirmar acordo de parcelamento"
+          description="Revise as condicoes abaixo. O acordo gera parcelas que o cliente final enxerga."
+          confirmLabel="Criar acordo"
+          cancelLabel="Voltar e revisar"
+          isLoading={isCriando}
+          onConfirm={confirmarAcordo}
+        >
+          {pendente && (
+            <div className="space-y-3 text-sm">
+              <div className="grid grid-cols-2 gap-2">
+                <span className="text-muted-foreground">Cliente</span>
+                <span className="font-medium text-right">{pendente.cliente_nome}</span>
+                <span className="text-muted-foreground">Valor original</span>
+                <span className="text-right">{formatCurrency(simulacao.valorOriginal)}</span>
+                <span className="text-muted-foreground">
+                  Desconto ({pendente.desconto_percentual.toFixed(2)}%)
+                </span>
+                <span className="text-right text-destructive">
+                  -{formatCurrency(simulacao.desconto)}
+                </span>
+                <span className="text-muted-foreground">
+                  Juros ({pendente.juros_percentual.toFixed(2)}%)
+                </span>
+                <span className="text-right">+{formatCurrency(simulacao.juros)}</span>
+                <span className="text-muted-foreground">Total do acordo</span>
+                <span className="text-right font-semibold">
+                  {formatCurrency(simulacao.valorTotal)}
+                </span>
+                <span className="text-muted-foreground">Primeira parcela</span>
+                <span className="text-right">
+                  {format(pendente.data_primeiro_vencimento, 'dd/MM/yyyy', { locale: ptBR })}
+                </span>
+              </div>
+              <Separator />
+              <p className="font-medium">
+                {numeroParcelas}x de {formatCurrency(simulacao.valorParcela)}
+              </p>
+              <div className="max-h-48 overflow-y-auto rounded-md border">
+                <table className="w-full text-xs">
+                  <thead className="bg-muted/50">
+                    <tr>
+                      <th className="px-2 py-1 text-left font-medium">Parcela</th>
+                      <th className="px-2 py-1 text-right font-medium">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Array.from({ length: numeroParcelas }, (_, i) => (
+                      <tr key={i} className="border-t">
+                        <td className="px-2 py-1">
+                          {i + 1} de {numeroParcelas}
+                        </td>
+                        <td className="px-2 py-1 text-right">
+                          {formatCurrency(simulacao.valorParcela)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </ConfirmDialog>
       </DialogContent>
     </Dialog>
   );

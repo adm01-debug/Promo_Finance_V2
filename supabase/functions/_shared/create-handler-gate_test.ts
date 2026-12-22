@@ -44,7 +44,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'exportar-sped-contribuicoes',
   'gerar-acoes-recomendadas',
   'gerar-alertas',
-  'gerar-alertas-dispatcher',
   'gerar-dre-tributaria',
   'gerar-heatmap-tributario',
   'gerar-pacote-evidencias',
@@ -69,7 +68,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'processar-nf-ocr',
   'processar-solicitacao-lgpd',
   'projecao-reforma',
-  'relatorio-diario-anomalias',
   'sefaz-dfe-dispatcher',
   'sefaz-dfe-puxar',
   'sefaz-manifestar',
@@ -88,7 +86,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'verificar-conformidade-fiscal',
   'webhook-replay',
   'webhook-simulator',
-  'whatsapp-ai-analyzer',
 ];
 
 const RAIZ = new URL('../', import.meta.url);

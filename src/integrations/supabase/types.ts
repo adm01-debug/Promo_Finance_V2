@@ -3446,6 +3446,7 @@ export type Database = {
           created_by: string | null
           data_emissao: string | null
           data_pagamento: string | null
+          deleted_at: string | null
           desconto: number | null
           descricao: string | null
           empresa_id: string | null
@@ -3487,6 +3488,7 @@ export type Database = {
           created_by?: string | null
           data_emissao?: string | null
           data_pagamento?: string | null
+          deleted_at?: string | null
           desconto?: number | null
           descricao?: string | null
           empresa_id?: string | null
@@ -3527,6 +3529,7 @@ export type Database = {
           created_by?: string | null
           data_emissao?: string | null
           data_pagamento?: string | null
+          deleted_at?: string | null
           desconto?: number | null
           descricao?: string | null
           empresa_id?: string | null
@@ -4172,6 +4175,7 @@ export type Database = {
           contato: string | null
           cpf_cnpj: string | null
           created_at: string | null
+          deleted_at: string | null
           email: string | null
           empresa_id: string
           endereco: string | null
@@ -4199,6 +4203,7 @@ export type Database = {
           contato?: string | null
           cpf_cnpj?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           email?: string | null
           empresa_id: string
           endereco?: string | null
@@ -4225,6 +4230,7 @@ export type Database = {
           contato?: string | null
           cpf_cnpj?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           email?: string | null
           empresa_id?: string
           endereco?: string | null
@@ -4374,6 +4380,72 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      competencias_arquivadas: {
+        Row: {
+          ano: number | null
+          arquivado_em: string
+          arquivado_por: string
+          empresa_id: string
+          id: string
+          mes: number | null
+          registro: NonNullable<Json>
+          registro_id: string
+          tabela: string
+        }
+        ComputedFields: never
+        Insert: {
+          ano?: number | null
+          arquivado_em?: string
+          arquivado_por: string
+          empresa_id: string
+          id?: string
+          mes?: number | null
+          registro: NonNullable<Json>
+          registro_id: string
+          tabela: string
+        }
+        Update: {
+          ano?: number | null
+          arquivado_em?: string
+          arquivado_por?: string
+          empresa_id?: string
+          id?: string
+          mes?: number | null
+          registro?: NonNullable<Json>
+          registro_id?: string
+          tabela?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "competencias_arquivadas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "competencias_arquivadas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "competencias_arquivadas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "competencias_arquivadas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
       }
       conciliacoes: {
         Row: {
@@ -6377,6 +6449,7 @@ export type Database = {
           bitrix_sync_erro: string | null
           bitrix_sync_status: string | null
           bitrix_task_id: string | null
+          checklist: NonNullable<Json>
           created_at: string
           data_vencimento: string | null
           descricao: string | null
@@ -6398,6 +6471,7 @@ export type Database = {
           bitrix_sync_erro?: string | null
           bitrix_sync_status?: string | null
           bitrix_task_id?: string | null
+          checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
           descricao?: string | null
@@ -6418,6 +6492,7 @@ export type Database = {
           bitrix_sync_erro?: string | null
           bitrix_sync_status?: string | null
           bitrix_task_id?: string | null
+          checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
           descricao?: string | null
@@ -8761,6 +8836,7 @@ export type Database = {
           cnpj_cpf: string | null
           contato: string | null
           created_at: string | null
+          deleted_at: string | null
           email: string | null
           empresa_id: string | null
           endereco: string | null
@@ -8785,6 +8861,7 @@ export type Database = {
           cnpj_cpf?: string | null
           contato?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           email?: string | null
           empresa_id?: string | null
           endereco?: string | null
@@ -8808,6 +8885,7 @@ export type Database = {
           cnpj_cpf?: string | null
           contato?: string | null
           created_at?: string | null
+          deleted_at?: string | null
           email?: string | null
           empresa_id?: string | null
           endereco?: string | null
@@ -11516,6 +11594,7 @@ export type Database = {
           cliente_nome: string | null
           created_at: string | null
           data_emissao: string | null
+          deleted_at: string | null
           empresa_id: string | null
           id: string
           numero: string | null
@@ -11541,6 +11620,7 @@ export type Database = {
           cliente_nome?: string | null
           created_at?: string | null
           data_emissao?: string | null
+          deleted_at?: string | null
           empresa_id?: string | null
           id?: string
           numero?: string | null
@@ -11565,6 +11645,7 @@ export type Database = {
           cliente_nome?: string | null
           created_at?: string | null
           data_emissao?: string | null
+          deleted_at?: string | null
           empresa_id?: string | null
           id?: string
           numero?: string | null
@@ -19987,6 +20068,10 @@ export type Database = {
         Args: { p_solicitacao_id: string }
         Returns: Json
       }
+      arquivar_competencia_financeira: {
+        Args: { p_id: string; p_tabela: string }
+        Returns: string
+      }
       auditar_acessos_cross_tenant: { Args: { _horas?: number }; Returns: Json }
       avaliar_regras_duplicidade_pagar: {
         Args: {
@@ -21387,6 +21472,7 @@ export type Database = {
           cliente_nome: string | null
           created_at: string | null
           data_emissao: string | null
+          deleted_at: string | null
           empresa_id: string | null
           id: string
           numero: string | null

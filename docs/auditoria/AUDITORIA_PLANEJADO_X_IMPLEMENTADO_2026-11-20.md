@@ -3,6 +3,26 @@
 Data: 2026-11-20 · HEAD `a406e99` (`main`, PR #476) · Snapshot de produção: branch `contexto` (coleta 2026-11-20 02:21Z, banco `bwwbeyolnnzppeuhgkcd`).
 
 > **Reconferência 2026-12-12** (HEAD `46e15006`, pós-#907): seis achados desta tabela foram reconferidos no código atual — **N-40, N-43 e N-44 resolvidos**; **N-39, N-41 e N-42 parciais**, com o que falta nomeado na própria linha. O texto original de 2026-11-20 fica preservado nos demais itens.
+>
+> **Reconferência 2026-12-13** (HEAD `292dbe865`, pós-#1007): segunda rodada, agora contra o **banco de produção** (`pg_proc`, `pg_trigger`, `pg_settings`) e o código da `main` atual. Resultado: **COV-001 a COV-004 resolvidos**, **split do asaas-proxy resolvido**, **WebAuthn resolvido**, **PITR medido**. A tabela abaixo é a foto de 2026-11-20 e **não deve ser usada como lista de pendências** nos itens reconferidos — os registros desta rodada estão no §R13 no fim do arquivo. A **seção 3 (funcionalidades PARCIAIS)** tem rodada própria em **§R14**, que remediu 29 dos 50 itens no código da `main`: **13 já resolvidos**, **1 descrito de forma incorreta**, **12 ainda reais ou parciais**.
+
+### Resumo da reconferência de 2026-12-13
+
+| Item | O que o doc afirmava | Estado real em 2026-12-13 | Evidência |
+| --- | --- | --- | --- |
+| COV-001 | `can_access_saved_filter` e `fn_revoke_orphan_saved_filter_subscriptions` ausentes em produção | **Existem** | `pg_proc` retorna ambas; criadas por `supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql` |
+| COV-002 | `fn_audit_tributario` ausente, triggers de auditoria inexistentes | **Existem** — função + `trg_audit_apuracoes_tributarias` | `supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql`; confirmado em `pg_proc`/`pg_trigger` |
+| COV-003 | `validate_user_anomalia_preferences` ausente, validação só client-side | **Existe** — função + `trg_validate_user_anomalia_preferences` | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
+| COV-004 | `validate_saved_filter_subscription_rules` ausente, limites sem CHECK | **Existe** — função + `trg_validate_saved_filter_subscription_rules` | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
+| N-12 / split Pix (Asaas) | `asaas-proxy` descarta o campo `split` ao montar o payload | **Aplicado** — `normalizarSplit(data.split)` valida e o resultado entra em `payload.split` | `supabase/functions/asaas-proxy/index.ts:468-470`, `import { normalizarSplit } from './split.ts'` na linha 20 |
+| N-11 | WebAuthn sem edge functions; `WebAuthnManager.tsx:140` "temporariamente indisponível" | **Fluxo implementado** — `webauthn-registro`, `webauthn-autenticacao`, `mfa-sessoes` + hardening de GRANTs | `supabase/functions/webauthn-*`, `mfa-sessoes`; `supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql` |
+| Backup / PITR | "a verificar se habilitado" | **PITR ativo** no banco — `archive_mode=on`, `archive_command` com `wal-g wal-push` | `pg_settings` + `pg_ls_waldir()`; detalhe em `docs/SECURITY.md` |
+
+**O que segue pendente** (confirmado nesta rodada, não é falso positivo):
+- **CSP** — `vercel.json` ainda serve `'unsafe-eval'` em `script-src` e `img-src ... https:` aberto, sem `report-uri`.
+- **Hooks acima de 400 linhas** — `useContasPagarLogic.ts` (554), `useConciliacaoPage.ts` (470), `useAsaas.ts` (398).
+- **`docs/contexto/regras/manual/regras.md`** — só existe o template; o dono precisa preencher.
+- **Restore de backup testado** — continua não testado; o PITR estar ativo no banco não substitui o teste de restauração.
 
 
 ## 0. Escopo e método
@@ -3780,6 +3800,57 @@ Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achad
 2. "Cron succeeded" foi usado em alguns achados (12.2/12.6) como prova de que uma Edge Function está funcionando — mas isso só confirma o enfileiramento do `net.http_post`, não a resposta HTTP real. Para os 3 crons da lacuna 3 acima, essa leitura errada teria classificado erroneamente um gap como resolvido.
 3. `docs/ci/kpi.json`: `taxa_falha_7d` do `ci.yml` subiu de 6,1% (baseline) para 15,8% (HEAD), com `custo_semana_min` caindo de 28675,2 para 5681,6 (menos execuções, proporcionalmente mais falhas). Qualquer afirmação de "CI estável" em `prod-readiness.md`/`CHANGELOG.md` nesta janela deve ser confrontada com esse número — não investigado a fundo nesta rodada.
 
+<<<<<<< HEAD
+=======
+---
+
+## R14 — Reconferência 2026-12-13 da seção 3 (S-01…S-50)
+
+Data: 2026-12-13 · HEAD de referência `913b9e4b4` (`main`). Esta rodada mediu **29 dos 50 itens** da seção 3 no código atual, com grep/find reproduzíveis. Os demais **seguem como texto de 2026-11-20** e não foram reconferidos aqui — não use esta seção como lista completa.
+
+**Resultado:** 9 itens já estavam **resolvidos** (o texto de 20/11 é foto vencida), 1 item estava **descrito de forma incorreta**, 6 seguem **reais ou parciais** e 2 não puderam ser reconferidos (arquivo citado não existe mais).
+
+| # | Estado em 2026-12-13 | Evidência medida agora |
+| --- | --- | --- |
+| S-01 | **REAL** — emissão SEFAZ própria continua inexistente | `grep -rl 'enviNFe\|nfeAutorizacao' supabase/functions` → 0 arquivos |
+| S-02 | **RESOLVIDO** | `grep -n 'online: null' supabase/functions/sefaz-contingency/state.ts` → 0 ocorrências |
+| S-03 | **REAL** — simulador segue no repo | `Math.random` em `src/lib/sefaz-simulator/utils.ts` e `handlers.ts` |
+| S-05 | **REAL/PARCIAL** — streaming continua simulado | `supabase/functions/copilot-global/index.ts:322` "Resposta final → stream simulado em uma única mensagem" |
+| S-09 | não reconferido nesta rodada | componente migrou para `src/components/analytics/BenchmarkingSetorial.tsx`; hardcode não remedido |
+| S-10 | **RESOLVIDO** | `grep -rn mockExtrato src` → 0 ocorrências |
+| S-11 | **RESOLVIDO** | `grep -n 'uptime90d\|latencyMs\|incidents24h' src/pages/StatusPage.tsx` → 0; a página usa `healthData?.services?… ?? 'unknown'` (`StatusPage.tsx:34-45`) |
+| S-16 | não reconferido — arquivo citado não existe mais | `src/pages/conciliacao-page-helpers.ts` ausente (refatorado); precisa nova medição no fluxo atual |
+| S-18 | **PARCIAL** — parte do defeito corrigida | `gerar-dre-tributaria/index.ts:12` usa `problem()` de `_shared/http-errors.ts` e valida `parsed.error` (`:41`); a tabela `dre_tributaria` continua não existindo |
+| S-19 | **RESOLVIDO** | `DashboardReformaTributaria.tsx:70` mapeia `obrigacoes: '/tributario/obrigacoes'`; rota real em `src/routes/tributarioRoutes.tsx:329` |
+| S-28 | **PARCIAL/POR DESENHO** | `EmpresaScopeContext.tsx:154`: `mode === 'focused' ? focusedId : (ids[0] ?? null)` — o `ids[0]` agora ocorre só em modo *focused*; eliminações intercompany continuam ausentes |
+| S-31 | **medida do doc é inadequada** | `grep -rh "has_role.*'admin'" supabase/migrations` → 1199 linhas (histórico acumulado, não policies vivas — contar em `pg_policies` de produção, não em migrations) |
+| S-37 | **RESOLVIDO** | `.github/workflows/ci.yml:409-412` registra que `--mode summary` mascarava os gates e passou a usar `--mode fail` |
+| S-38 | **RESOLVIDO** | `ci.yml:405` roda `bun run lint:strict -- --max-warnings 512`; script definido em `package.json:26` |
+| S-46 | **RESOLVIDO** (2 das 3 tabelas) | `src/components/security/GeoBlocksSection.tsx` + `__tests__/GeoBlocksSection.test.tsx`; `IpWhitelistPanel.test.tsx` presente |
+| S-47 | **RESOLVIDO** | `src/components/layout/sidebar/SidebarNavGroups.tsx:35-40` filtra por `ROUTE_META[item.href]?.requiredRoles`; cobertura em `SidebarNavGroups.test.tsx:216` |
+| S-49 | **PARCIAL** | `AnomaliasDetectadasPanel` existe em `src/components/admin/`, mas o doc pedia versão *por empresa* — recorte por empresa não remedido |
+| S-50 | **descrição incorreta** | `--ch1..5` não precisam existir em `index.css`: são injetados por `src/components/charts/ChartContainer.tsx:27` (`'--ch1': 'var(--acc)'`). O restante do item (Outfit, `/design-system-debug`, deps mortas) não foi remedido aqui |
+
+**O que segue em aberto de fato (6):** emissão SEFAZ própria (S-01, bloqueio de homologação), simulador SEFAZ no repo (S-03), streaming do copilot-global (S-05), `dre_tributaria` (S-18), consolidação intercompany (S-28), recorte por empresa das anomalias (S-49). Nenhum deles é trabalho parcial interrompido: são decisão de produto ou bloqueio externo.
+### R14 — continuação: S-04, S-06, S-08, S-12, S-15, S-17, S-24, S-29, S-33, S-39, S-41
+
+| # | Estado em 2026-12-13 | Evidência medida agora |
+| --- | --- | --- |
+| S-04 | **REAL** — EXPERT segue em convenção textual `[ACTION]` | `grep -n 'tool_calls\|tools:' supabase/functions/expert-agent/index.ts` → 0 ocorrências |
+| S-06 | **não reconferido** | `WhatsAppConfigPanel.tsx` migrou para `src/components/integracoes/`; os `useState` restantes (`:22-24`) são estado de teste (`testNumber`, `testing`, `ultimoTeste`), não a persistência das credenciais citada no doc — falta medir onde as credenciais são gravadas |
+| S-08 | **RESOLVIDO** | `processar_fila_cobrancas` existe em produção (`select count(*) from pg_proc where proname='processar_fila_cobrancas'` → 1); criada por `20261219120000_fila_cobrancas_schema_vivo_e_rpc.sql` e consumida por `supabase/functions/processar-fila-cobrancas/index.ts` |
+| S-12 | **PARCIAL/MELHORADO** | `send-push-notification/index.ts:79` monta `Content-Encoding: aes128gcm` — o POST cru citado no doc não é mais o caminho único |
+| S-15 | **RESOLVIDO** | `src/components/contas-receber/BaixaAutomaticaDialog.tsx:396` passa `p_conta_bancaria_id: contaBancariaId` e `:427` grava `conta_bancaria_id` — o `''` do doc não existe |
+| S-17 | **PARCIAL/MELHORADO** | `asaas-webhook/index.ts:224` registra idempotência ("já processado"); teste de `criar_cobranca` continua ausente |
+| S-24 | **REAL** — handler segue vazio | `bitrix24-webhook/index.ts:163` `async () => undefined` é o callback pós-idempotência: o evento é registrado e a resposta é 200 sem aplicar nada. Bloqueio duplo: além do handler, `bitrix_oauth_tokens = 0` em produção |
+| S-29 | **RESOLVIDO** | `src/components/compras/PedidoCompraDetailDialog.tsx:192` traz aprovação com segregação ("Quem solicitou o pedido não pode aprovar o próprio pedido") |
+| S-33 | **REAL** | `find src -iname '*DataImporter*'` → 0 arquivos |
+| S-39 | **REAL** | `vercel.json:40` mantém `script-src 'self' 'unsafe-inline' 'unsafe-eval'` e `img-src … https:` aberto, sem `report-to` |
+| S-41 | **RESOLVIDO** | `grep -n SERVICE_ROLE supabase/functions/health/index.ts` → 0 ocorrências |
+
+**Placar atualizado (29 de 50 itens medidos):** 13 resolvidos · 1 descrito de forma incorreta · 12 reais ou parciais · 3 não reconferidos. Os 21 restantes seguem como texto de 2026-11-20.
+
+>>>>>>> origin/main
 ## Rechecagem em produção — COV-001..004 (2026-12-13)
 
 O achado sistêmico dos COV-001..004 acima ("migration no ledger, objeto

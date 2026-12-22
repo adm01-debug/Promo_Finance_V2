@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { ContaPagarForm } from '@/components/contas-pagar/ContaPagarForm';
 import { RegistrarPagamentoDialog } from '@/components/contas-pagar/RegistrarPagamentoDialog';
+import { PagarViaPixDialog } from '@/components/contas-pagar/PagarViaPixDialog';
 import { ContasPagarKPIs } from '@/components/contas-pagar/ContasPagarKPIs';
 import { ContasPagarList } from './ContasPagar/components/List';
 import { ContasPagarFilters } from './ContasPagar/components/Filters';
@@ -103,6 +104,7 @@ export default function ContasPagar() {
           columns={contasPagarColumns}
           filename="contas_pagar"
           title="Relatório de Contas a Pagar"
+          recurso="contas_pagar"
         />
         <Button
           size="lg"
@@ -224,6 +226,10 @@ export default function ContasPagar() {
                 logic.setPagamentoDialogOpen(true);
               }}
               onSolicitarAprovacao={logic.abrirModalAprovacao}
+              onPagarViaPix={(conta) => {
+                logic.setSelectedConta(conta);
+                logic.setPixDialogOpen(true);
+              }}
               getApprovalStatus={logic.getApprovalStatus}
               historicoAprovacaoPorConta={logic.historicoAprovacaoPorConta}
               profilesMap={
@@ -268,6 +274,12 @@ export default function ContasPagar() {
            * linha nao tem empresa_id -- registro legado.
            */
           empresaId={logic.selectedConta?.empresa_id ?? logic.empresaIdAtual}
+        />
+
+        <PagarViaPixDialog
+          conta={logic.selectedConta}
+          open={logic.pixDialogOpen}
+          onOpenChange={logic.setPixDialogOpen}
         />
 
         <SolicitarAprovacaoDialog

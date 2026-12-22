@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Activity, RefreshCw, Trash2, Download, FileText } from 'lucide-react';
+import { Activity, RefreshCw, Download, FileText } from 'lucide-react';
 import { TelemetryCharts } from '@/components/admin/telemetry/TelemetryCharts';
 import { TelemetriaTable } from './admin-telemetria/TelemetriaTable';
 import { TelemetriaStatsCards } from '@/components/admin/telemetry/TelemetriaStatsCards';
@@ -55,7 +55,7 @@ export default function AdminTelemetriaPage() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('24h');
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>(undefined);
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>(undefined);
-  const { confirmar, confirmDialog } = useConfirm();
+  const { confirmDialog } = useConfirm();
 
   const getTimeThreshold = (): { from: string; to: string } => {
     const now = new Date();
@@ -117,17 +117,6 @@ export default function AdminTelemetriaPage() {
     refetchInterval: 30000,
     staleTime: 10000,
   });
-
-  const handleCleanup = async () => {
-    const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const { error } = await supabase.from('query_telemetry').delete().lt('created_at', threshold);
-    if (error) {
-      toast.error('Erro ao limpar dados antigos');
-    } else {
-      toast.success('Dados com mais de 7 dias removidos');
-      refetch();
-    }
-  };
 
   // ── Export CSV ──
   const handleExportCSV = () => {
@@ -308,24 +297,6 @@ export default function AdminTelemetriaPage() {
           >
             <FileText className="h-3.5 w-3.5 mr-1.5" />
             PDF
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              confirmar(
-                {
-                  title: 'Apagar a telemetria com mais de 7 dias?',
-                  description:
-                    'Os registros antigos de consultas somem da base e dos gráficos. Esta ação não pode ser desfeita.',
-                  confirmText: 'Apagar',
-                },
-                handleCleanup
-              )
-            }
-          >
-            <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-            Limpar +7d
           </Button>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
             <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />

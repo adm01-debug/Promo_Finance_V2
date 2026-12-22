@@ -165,7 +165,7 @@ async function withAuthEnvironment(run: () => Promise<void>): Promise<void> {
     'SUPABASE_ANON_KEY',
     'SUPABASE_URL',
     'INTERNAL_SECRET_INTERNAL_JOBS',
-    'LOVABLE_API_KEY',
+    'DEEPSEEK_API_KEY',
   ] as const;
   const previous = new Map(names.map((name) => [name, Deno.env.get(name)]));
 
@@ -173,7 +173,7 @@ async function withAuthEnvironment(run: () => Promise<void>): Promise<void> {
   Deno.env.set('SUPABASE_ANON_KEY', 'anon-publica-teste');
   Deno.env.set('SUPABASE_URL', 'http://supabase.invalid');
   Deno.env.set('INTERNAL_SECRET_INTERNAL_JOBS', 'segredo-interno-teste');
-  Deno.env.delete('LOVABLE_API_KEY');
+  Deno.env.delete('DEEPSEEK_API_KEY');
 
   try {
     await run();
@@ -265,7 +265,7 @@ Deno.test(
     assertEquals(response.status, 200);
     assertEquals(
       (await response.json()).whatsapp_link,
-      'https://wa.me/5511999999999?text=mensagem%20de%20teste'
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511999999999&origem=finance&texto=mensagem+de+teste'
     );
     // A allowlist CORS devolve a origem primária para requisições sem Origin
     assertEquals(
@@ -626,9 +626,61 @@ Deno.test('whatsapp-ia-proativo: histórico usa empresa e cliente da conta autor
   assertEquals(calls.ai, 0);
 });
 
+Deno.test('whatsapp-ia-proativo: telefone sem link não grava histórico de cobrança', async () => {
+  const calls = counters();
+  const dbCalls: DbCall[] = [];
+  const handler = createHandler(
+    dependencies(
+      calls,
+      {},
+      {
+        contasPorId: {
+          [CONTA_AUTORIZADA]: {
+            data: {
+              id: CONTA_AUTORIZADA,
+              empresa_id: EMPRESA_AUTORIZADA,
+              cliente_id: CLIENTE_AUTORIZADO,
+            },
+            error: null,
+          },
+        },
+        clientesPorId: {
+          [CLIENTE_AUTORIZADO]: {
+            data: { id: CLIENTE_AUTORIZADO, empresa_id: EMPRESA_AUTORIZADA },
+            error: null,
+          },
+        },
+      },
+      dbCalls
+    )
+  );
+  const response = await handler(
+    post({
+      action: 'enviar-mensagem',
+      data: {
+        conta_receber_id: CONTA_AUTORIZADA,
+        telefone: '1234',
+        mensagem: 'mensagem que não sai',
+      },
+    })
+  );
+
+  // Sem link do Zapp não há envio: registrar a cobrança como gerada mentiria no
+  // histórico e a resposta `success: true` esconderia o telefone inválido.
+  assertEquals(response.status, 422);
+  const corpo = await response.json();
+  assertEquals(corpo.code, 'VALIDATION_ERROR');
+  assertEquals(corpo.fields?.[0]?.path, 'data.telefone');
+  assertEquals(
+    dbCalls.filter((call) => call.table === 'historico_cobranca_whatsapp'),
+    []
+  );
+  assertEquals(calls.ai, 0);
+});
+
 Deno.test('whatsapp-ia-proativo: empresa alheia no contexto não chega à IA', async () => {
   await withAuthEnvironment(async () => {
-    Deno.env.set('LOVABLE_API_KEY', 'lovable-teste');
+    Deno.env.set('DEEPSEEK_API_KEY', 'deepseek-teste');
     const calls = counters();
     const handler = createHandler(dependencies(calls));
     const response = await handler(
@@ -819,7 +871,7 @@ Deno.test(
     assertEquals(body.numero, '5511987654321');
     assertEquals(
       body.whatsapp_link,
-      'https://wa.me/5511987654321?text=cobran%C3%A7a%20automatizada'
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511987654321&origem=finance&texto=cobran%C3%A7a+automatizada'
     );
     assertEquals(calls.ai, 0);
   }

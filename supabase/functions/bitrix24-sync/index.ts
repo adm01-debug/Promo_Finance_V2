@@ -9,6 +9,7 @@ import {
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
+import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import {
   respostaIntegracaoDesativada,
@@ -993,14 +994,16 @@ async function syncElisaoTask(
 
 async function syncBoleto(
   supabase: any,
-  accessToken: string,
+  _accessToken: string,
   boleto: any,
-  userId: string
+  _userId: string
 ): Promise<{ success: boolean; message: string; bitrix_id?: string }> {
-  log.info(`[bitrix24-sync] Syncing boleto ${boleto.id} to Bitrix...`);
+  log.info(`[bitrix24-sync] Avisando boleto ${boleto.id} pelo Zapp Web V2...`);
 
   try {
-    // 1. Localizar o Deal no Bitrix (pela conta_receber)
+    // O deal do Bitrix24 é só enriquecimento: o aviso ao time não depende dele.
+    // O Bitrix24 nunca foi conectado em produção (bitrix_oauth_tokens = 0), então
+    // exigir o deal fazia todo aviso de boleto falhar.
     let dealId = boleto.bitrix_id;
 
     if (!dealId && boleto.conta_receber_id) {
@@ -1012,36 +1015,40 @@ async function syncBoleto(
       dealId = conta?.bitrix_deal_id;
     }
 
-    if (!dealId) {
-      throw new Error('Deal Bitrix24 não encontrado para este boleto');
+    const valor =
+      typeof boleto.valor === 'number'
+        ? boleto.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })
+        : boleto.valor;
+    const link = boleto.link_fatura || boleto.link_boleto;
+    const texto = [
+      '*BOLETO GERADO*',
+      `Número: ${boleto.numero}`,
+      `Valor: R$ ${valor}`,
+      `Vencimento: ${boleto.vencimento}`,
+      `Linha digitável: ${boleto.linha_digitavel}`,
+      link ? `Boleto: ${link}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const recado = await enviarRecadoZapp({ texto });
+    const bitrix_id = dealId ?? undefined;
+
+    if (recado === 'desligado') {
+      return {
+        success: false,
+        message: 'Canal do Zapp Web V2 não configurado; boleto registrado só no Finance',
+        bitrix_id,
+      };
     }
-
-    // 2. Atualizar o Deal com informações do boleto
-    const message = `
-      <b>BOLETO GERADO</b><br/>
-      Número: ${boleto.numero}<br/>
-      Valor: R$ ${boleto.valor}<br/>
-      Vencimento: ${boleto.vencimento}<br/>
-      Linha Digitável: ${boleto.linha_digitavel}<br/>
-      <a href="${boleto.link_fatura || boleto.link_boleto}">Clique aqui para ver o boleto</a>
-    `;
-
-    const result = await callBitrixAPI('crm.timeline.item.add', accessToken, {
-      fields: {
-        ENTITY_ID: dealId,
-        ENTITY_TYPE_ID: 2, // 2 = Deal
-        BASE_ID: dealId,
-        BASE_TYPE_ID: 2,
-        CONTENT: message,
-      },
-    });
-
-    if (result.error) throw new Error(result.error_description || result.error);
+    if (recado === 'erro') {
+      return { success: false, message: 'Erro ao avisar o time pelo Zapp Web V2', bitrix_id };
+    }
 
     return {
       success: true,
-      message: 'Boleto sincronizado com o timeline do Bitrix24',
-      bitrix_id: dealId,
+      message: 'Boleto avisado ao time pelo Zapp Web V2',
+      bitrix_id,
     };
   } catch (error: any) {
     log.error('[bitrix24-sync] Boleto sync failed:', {

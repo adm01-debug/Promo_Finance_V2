@@ -116,10 +116,24 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
 
   const economiaTotal = oportunidades.reduce((acc, curr) => acc + (curr.valor_estimado || 0), 0);
 
+  // Regime e gap vêm da simulação mais recente (a query já ordena por created_at
+  // desc). Sem simulação não há como comparar com o cenário otimizado, e o card
+  // mostra "não apurado" em vez de um percentual fixo.
+  const simulacaoRecente = simulacoes[0];
+  const cargaAtual = simulacaoRecente?.carga_atual ?? 0;
+  const gapPercentual =
+    cargaAtual > 0 && simulacaoRecente
+      ? ((cargaAtual - simulacaoRecente.carga_simulada) / cargaAtual) * 100
+      : null;
+
   return (
     <div className="space-y-6">
       {/* Header Stat Cards */}
-      <ElisaoStatCards economiaTotal={economiaTotal} />
+      <ElisaoStatCards
+        economiaTotal={economiaTotal}
+        regimeAtual={simulacaoRecente?.regime_atual ?? null}
+        gapPercentual={gapPercentual}
+      />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="grid w-full grid-cols-3 md:w-auto md:inline-grid">
@@ -164,7 +178,11 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                   size="sm"
                   className="gap-2"
                   onClick={() =>
-                    exportToPDF(auditoriaLogs, COLUNAS_LAUDO, 'Laudo de Elegibilidade de Créditos')
+                    void exportToPDF(
+                      auditoriaLogs,
+                      COLUNAS_LAUDO,
+                      'Laudo de Elegibilidade de Créditos'
+                    )
                   }
                   disabled={auditoriaLogs.length === 0}
                 >

@@ -48,7 +48,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'sonner';
 import { getNfeXmlSignedUrl, useNfeRecebidas } from '@/hooks/useNfeRecebidas';
 import type { NfeFiltros, NfeRecebida } from '@/hooks/useNfeRecebidas';
 import { MANIFESTACAO_LABEL, useManifestarNfe } from '@/hooks/useManifestarNfe';
@@ -59,10 +58,11 @@ import { CertificadoAusenteAlert } from '@/components/tributario/CertificadoAuse
 import { useCertificadoAtivo } from '@/hooks/useCertificadoAtivo';
 import { KpiCard } from './KpiCard';
 import { currency, STATUS_LABELS } from './NfeRecebidas.helpers';
-import { openExternal } from '@/lib/open-external';
+import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 import { parseDateOnly } from '@/lib/formatters';
 
 export default function NfeRecebidasPage() {
+  const abrirDownload = useAbrirDownload();
   const [filtros, setFiltros] = useState<NfeFiltros>({
     status: 'todos',
     vinculadaContaPagar: 'todos',
@@ -86,17 +86,10 @@ export default function NfeRecebidasPage() {
     return { total, pendentes, semVinculo, count: data.length };
   }, [data]);
 
-  async function downloadXml(id: string, xmlPath: string | null) {
-    if (!xmlPath) {
-      toast.error('XML ainda não disponível');
-      return;
-    }
-    const url = await getNfeXmlSignedUrl(xmlPath);
-    if (!url) {
-      toast.error('Falha ao gerar link do XML');
-      return;
-    }
-    openExternal(url);
+  async function downloadXml(xmlPath: string | null, label: string) {
+    const url = xmlPath ? await getNfeXmlSignedUrl(xmlPath) : null;
+    const info = { tipo: 'nfe-xml', label, fileName: xmlPath?.split('/').pop() ?? null };
+    abrirDownload(url, info);
   }
 
   function iniciarManifestacao(nfe: NfeRecebida, tipo: ManifestacaoTipo) {
@@ -313,7 +306,7 @@ export default function NfeRecebidasPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => downloadXml(n.id, n.xml_path)}
+                            onClick={() => downloadXml(n.xml_path, 'XML da NF-e')}
                             disabled={!n.xml_path}
                           >
                             <Download className="mr-1 h-4 w-4" /> XML

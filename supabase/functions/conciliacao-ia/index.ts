@@ -10,6 +10,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('conciliacao-ia');
 
 const TransacaoExtratoSchema = z.object({
@@ -139,9 +140,9 @@ serve(
           );
         }
 
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+        const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
         // Segredo ausente é falha do servidor (503 nomeando o segredo).
-        if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+        if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
         log.info(
           `Analisando ${transacoes.length} transações contra ${lancamentos.length} lançamentos`
@@ -183,24 +184,21 @@ ${JSON.stringify(historicoFeedback, null, 2)}`
 
 Encontre os melhores matches e retorne o JSON conforme especificado.`;
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout(
-          'https://ai.gateway.lovable.dev/v1/chat/completions',
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
-              messages: [
-                { role: 'system', content: SYSTEM_PROMPT },
-                { role: 'user', content: userPrompt },
-              ],
-              temperature: 0.2,
-            }),
-          }
-        );
+        const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...IA_PADRAO,
+            messages: [
+              { role: 'system', content: SYSTEM_PROMPT },
+              { role: 'user', content: userPrompt },
+            ],
+            temperature: 0.2,
+          }),
+        });
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

@@ -29,15 +29,21 @@ export interface GerarInput {
   periodo_fim: string;
   escopos: string[];
   empresa_id?: string;
+  /** FIN-08: por que o pacote está sendo tirado (mín. 10 caracteres). */
+  justificativa: string;
 }
+
+/** Mínimo aceito pelo servidor (zod `.min(10)`) — validado antes do request. */
+export const JUSTIFICATIVA_MIN = 10;
 
 const PROJECT_ID = env.SUPABASE_PROJECT_ID;
 const FUNCTION_URL = `https://${PROJECT_ID}.supabase.co/functions/v1/gerar-pacote-evidencias?stream=1`;
 
 const STORAGE_KEY = 'compliance:last-evidence-pack';
 const STORAGE_VERSION = 1;
-// TTL alinhado com a URL assinada do pacote (7 dias)
-const STORAGE_TTL_MS = 7 * 24 * 3600 * 1000;
+// TTL alinhado com a URL assinada do pacote. FIN-08: o servidor emite o link
+// por 10 minutos, então o snapshot não deve prometer mais que isso.
+const STORAGE_TTL_MS = 10 * 60 * 1000;
 
 interface PersistedSnapshot {
   v: number;

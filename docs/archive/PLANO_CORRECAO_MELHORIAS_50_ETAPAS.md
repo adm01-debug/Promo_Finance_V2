@@ -1,5 +1,47 @@
 # Plano de Correções e Melhorias — 50 Etapas
 
+> ⚠ **Documento arquivado — não é backlog.** Reconferido em 2026-12-13 contra a `main`
+> `7032b3046` e o banco de produção. A maior parte das etapas foi entregue, várias **por
+> caminho diferente do que este plano descrevia** — quem ler daqui para baixo e tentar
+> "implementar o que falta" vai duplicar trabalho que já existe. Reconferência item a item:
+>
+> | Etapa do plano | Estado em 13/12 | O que existe hoje |
+> | --- | --- | --- |
+> | 01–05 baseline e inventário | **RESOLVIDO** | inventários em `docs/`, `schema-drift.yml`, `migration-ledger.yml` no CI |
+> | 06–10 reconciliação de tabelas/RPC/views/buckets | **RESOLVIDO** | migração para `bwwbeyolnnzppeuhgkcd` concluída; origem desligada |
+> | 11 `pg_net` | **RESOLVIDO** | 47 crons ativos em prod chamando edges |
+> | 12 reconciliar 16 crons | **RESOLVIDO** | 47 jobs em prod |
+> | 13 régua de cobrança ponta a ponta | **RESOLVIDO** | `fila_cobrancas`, `execucoes_regua`, `execucoes_cobranca` com índices medidos |
+> | 14–15 automações tributárias/observabilidade | **RESOLVIDO** | `gerar-alertas-tributarios`, `executar-fechamento-tributario`, `monitor-health`, `monitor-table-bloat-daily` |
+> | 16 `orquestrador-elisao` (edge + Zod) | **ENTREGUE POR OUTRA VIA** | elisão é client-side sobre `elisao_simulacoes_regime`/`elisao_simulacoes` — `src/components/contabilidade/elisao/` com `NovaSimulacaoElisaoDialog` e testes. **Não criar edge** |
+> | 17 `importar-xml-nfe` (edge) | **ENTREGUE POR OUTRA VIA** | parser próprio `src/lib/nfe/parse-ibscbs` + `useImportacaoXMLNFe` + validador NCM/CST + página `ImportacaoXML`, ligada em sidebar e command palette |
+> | 18 `exportar-sped` (uma edge) | **SUPERADO** | três edges: `exportar-sped-contribuicoes`, `gerar-sped-ecd`, `gerar-sped-ecf` |
+> | 19 `previsao-tributaria-ia` | **ENTREGUE** | edge `prever-carga-tributaria` |
+> | 20 `api-keys-manage` | **ENTREGUE** | `supabase/functions/api-keys-manage/` com teste |
+> | 21–22 `webauthn-register`/`webauthn-verify` | **ENTREGUE COM OUTRO NOME** | `webauthn-registro` + `webauthn-autenticacao` + `mfa-sessoes` + `20261214120700_passkeys_mfa_so_servidor_escreve.sql` |
+> | 23–24 emissão NF-e simulada | **RESOLVIDO** | fluxo real por `nfe-upload-certificado`, `nfe-vinculo-proxy`, `guardar-xml-nfe-autorizada` |
+> | 25 Open Finance simulado | **RESOLVIDO** | `OpenFinancePanel` + consentimento/importação reais; teste `open-finance-sem-extrato-fabricado.test.tsx` guarda contra extrato inventado |
+> | 26–27 shards E2E e skips | **SUPERADO** | em vez de consertar shards, o CI passou a rodar um **gate E2E crítico** focado (`ci.yml` "E2E Critical Gate") |
+> | 28 gates de banco no CI | **RESOLVIDO** | `schema-drift.yml`, `migration-ledger.yml`, `supabase-linter.yml`, `prod-migrate.yml` |
+> | 29 cobertura até 85% | **PARCIAL DE PROPÓSITO** | `vitest.config.ts:74-78` fixa piso em `lines:66`, `statements:65` |
+> | 30 auditar qualidade dos testes | **RESOLVIDO** | suítes de regressão por funcionalidade recuperada |
+> | 31 regenerar tipos Supabase | **RESOLVIDO** | `src/integrations/supabase/types.ts` com 22.205 linhas |
+> | 32 remover `@ts-nocheck` | **RESOLVIDO** | `grep -rn @ts-nocheck src supabase` = **0** |
+> | 34 isolamento multiempresa | **RESOLVIDO** | 19 views com `security_invoker`, 0 tabelas sem RLS, 0 acesso `anon` |
+> | 35 CSP enforcement | **PENDENTE — decisão do dono** | `vercel.json` ainda tem `'unsafe-eval'`; medido: 0 usos de `eval`/`new Function` no código. Ver `docs/CSP_REVISAO.md` |
+> | 36–38 Asaas/Bling/Bitrix24 ponta a ponta | **RESOLVIDO** | proxies com timeout, retry/backoff e testes (`enviar-bitrix24-tributario` com backoff exponencial) |
+> | 39 filas, retries e DLQ | **RESOLVIDO** | `webhook-retry-worker` + `useAsaasWebhookReplay` |
+> | 40 logística herdada | **RESOLVIDO** | módulo absorvido por `Bling`/expedição |
+> | 41–42 bundle por rota e lazy | **RESOLVIDO** | **140** `lazy(` em `src/` e `manualChunks` em `vite.config.ts` |
+> | 43 revalidar índices com telemetria | **RESOLVIDO** | 312 FKs de coluna única, 311 com índice; `20261117225000_indices_recuperados_da_445.sql` recriou os 44 que o DROP de 406 havia derrubado |
+> | 44 SRE Command Center | **RESOLVIDO** | painel operacional + `vw_edge_health` |
+> | 45 SLOs, alertas e runbooks | **RESOLVIDO** | `docs/RUNBOOK.md` + `docs/runbooks/` (5 runbooks) |
+> | 46–50 homologação/encerramento | **RESOLVIDO** | ambiente de produção em uso, com telemetria ativa |
+>
+> **Único item realmente pendente: etapa 35 (CSP).** Pendente por decisão, não por falta de
+> execução — endurecer CSP em produção é mudança de infraestrutura que o dono aprova.
+>
+
 > Criado em 24/08/2026 a partir da revisão de `ESTADO_ATUAL.md` e
 > `docs/PLANO_EXCELENCIA_10_10.md`.
 >

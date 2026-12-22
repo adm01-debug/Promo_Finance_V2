@@ -8,7 +8,7 @@ import {
   obterAliquotasTransicao,
   verificarIsencao,
 } from './regras';
-import type { DadosOperacao, ResultadoCalculo } from './types';
+import type { AliquotaAntiga, DadosOperacao, ResultadoCalculo } from './types';
 
 /** Calcula todos os tributos da Reforma Tributária */
 export function calcularTributosReforma(
@@ -46,6 +46,8 @@ export function calcularTributosReforma(
       faseTransicao,
       anoCalculo: anoReferencia,
       detalhamento,
+      // Operação isenta não apura residual: alíquota presumida é irrelevante.
+      aliquotasPadrao: [],
     };
   }
 
@@ -65,6 +67,9 @@ export function calcularTributosReforma(
     aliquotaIBS = reducoes.ibs;
     const regimeConfig = REGIMES_ESPECIAIS.find((r) => r.regime === dados.regimeEspecial);
     detalhamento.push(`Regime especial aplicado: ${regimeConfig?.descricao}`);
+    detalhamento.push(
+      `Redução efetiva acumulada (art. 7º-A): CBS ${reducoes.reducaoEfetivaCBS.toFixed(2)}% • IBS ${reducoes.reducaoEfetivaIBS.toFixed(2)}%`
+    );
     detalhamento.push(`Alíquota CBS após redução: ${aliquotaCBS.toFixed(2)}%`);
     detalhamento.push(`Alíquota IBS após redução: ${aliquotaIBS.toFixed(2)}%`);
   }
@@ -88,6 +93,15 @@ export function calcularTributosReforma(
   const aliquotaISS = dados.aliquotaISS ?? 5;
   const aliquotaPIS = dados.aliquotaPIS ?? 1.65;
   const aliquotaCOFINS = dados.aliquotaCOFINS ?? 7.6;
+
+  // Fallback silencioso era o achado 9 do ADR-003: sem alíquota informada o
+  // motor assumia 18/5/1,65/7,6 e o resultado não dizia que era suposição.
+  const aliquotasPadrao: AliquotaAntiga[] = [];
+  if (dados.aliquotaICMS == null) aliquotasPadrao.push('ICMS');
+  if (dados.aliquotaISS == null) aliquotasPadrao.push('ISS');
+  if (dados.aliquotaPIS == null) aliquotasPadrao.push('PIS');
+  if (dados.aliquotaCOFINS == null) aliquotasPadrao.push('COFINS');
+
   const linhaCronograma = obterLinhaCronograma(anoReferencia);
 
   const icmsAntigo = calcularComArredondamento(valorBase, aliquotaICMS);
@@ -127,6 +141,13 @@ export function calcularTributosReforma(
     );
   }
   detalhamento.push(`Split payment: desligado (arts. 31-35 LC 214/2025)`);
+  if (aliquotasPadrao.length > 0) {
+    detalhamento.push(
+      `Alíquota de ${aliquotasPadrao.join(', ')} não informada na operação — ` +
+        `aplicado o padrão do motor (ICMS 18%, ISS 5%, PIS 1,65%, COFINS 7,6%). ` +
+        `O valor apurado não reflete a alíquota real do produto/serviço.`
+    );
+  }
 
   return {
     valorBase,
@@ -155,5 +176,6 @@ export function calcularTributosReforma(
     faseTransicao,
     anoCalculo: anoReferencia,
     detalhamento,
+    aliquotasPadrao,
   };
 }

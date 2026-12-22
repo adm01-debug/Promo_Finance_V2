@@ -1,7 +1,7 @@
 # Arquitetura — Promo Finance
 
 ## Stack
-- **Frontend**: React 18 + Vite 5 + TypeScript + Tailwind + shadcn/ui
+- **Frontend**: React 19 + Vite 8 + TypeScript 5 + Tailwind 3 + shadcn/ui
 - **Backend**: Lovable Cloud (Supabase) — Postgres, Auth, Edge Functions, Realtime
 - **Integrações**: Bling ERP v3, ASAAS, Bitrix24, Resend
 
@@ -39,8 +39,10 @@ flowchart TD
 - Funções puras testáveis (988+ testes Vitest).
 - Orquestradores (ex: `orquestrador-elisao.ts`) coordenam múltiplas estratégias.
 
-### 3. Acesso a dados (`src/services`)
-- Sempre via `supabase` client tipado.
+### 3. Acesso a dados (`src/hooks`, `src/integrations/supabase`)
+- Não existe camada `src/services`: o acesso ao banco fica em hooks TanStack Query (`src/hooks/**`, 309
+  arquivos) e em 564 arquivos de `src/**`, sempre pelo client tipado de
+  `src/integrations/supabase/client.ts`.
 - Leituras de single record usam `.maybeSingle()` (`mem://backend/supabase-query-resilience`).
 - Views otimizadas (`vw_contas_pagar_painel`, etc.) — `mem://performance/consumo-views-otimizadas`.
 
@@ -70,7 +72,7 @@ flowchart TD
 
 - **Independent projects** (não monorepo) — `mem://architecture/independent-projects-strategy`.
 - **Proxy externo** para `clientes`/`fornecedores` via Edge Function `external-data` — `mem://integrations/proxy-dados-supabase-externo`.
-- **Lovable AI Gateway** para IA (sem API key custom) — usa `LOVABLE_API_KEY`.
+- **DeepSeek** (`https://api.deepseek.com/chat/completions`) para IA — usa `DEEPSEEK_API_KEY`.
 
 ## Padrões do `external-data` (Bridge de Dados)
 

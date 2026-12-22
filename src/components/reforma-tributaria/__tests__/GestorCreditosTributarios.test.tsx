@@ -23,6 +23,14 @@ vi.mock('../NaoCumulatividadeInfoCard', () => ({
 }));
 vi.mock('@/lib/export-utils', () => ({ exportToCSV: mockExportCSV }));
 vi.mock('sonner', () => ({ toast: { error: mockToastError, success: vi.fn() } }));
+<<<<<<< HEAD
+=======
+// O diálogo de crédito manual usa um hook próprio; aqui ele não é o assunto do
+// teste e montar um segundo consumo do hook mascararia a asserção das linhas.
+vi.mock('../CreditoManualDialog', () => ({
+  CreditoManualDialog: () => null,
+}));
+>>>>>>> origin/main
 
 const credito = (over: Record<string, unknown> = {}) => ({
   id: 'c1',
@@ -43,8 +51,12 @@ const credito = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+// O Gestor monta o CreditoManualDialog mesmo fechado, e o dialog le
+// `criarCredito` do hook: sem o stub ele quebra o render da tela inteira.
+const criarCredito = { mutate: vi.fn(), isPending: false };
+
 const monta = (lista: Record<string, unknown>[]) =>
-  mockUseCreditos.mockReturnValue({ creditos: lista, isLoading: false });
+  mockUseCreditos.mockReturnValue({ creditos: lista, isLoading: false, criarCredito });
 
 describe('GestorCreditosTributarios - coluna Disponível (etapa 48/88)', () => {
   beforeEach(() => {

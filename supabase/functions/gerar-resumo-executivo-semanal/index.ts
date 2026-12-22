@@ -9,6 +9,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('gerar-resumo-executivo-semanal');
 
 const ResumoSemanalBodySchema = z.object({
@@ -37,7 +38,7 @@ interface KPIs {
 
 async function gerarResumoEmpresa(
   supabase: any,
-  LOVABLE_API_KEY: string,
+  DEEPSEEK_API_KEY: string,
   empresaId: string,
   semanaInicio: string,
   semanaFim: string
@@ -122,23 +123,23 @@ Dados da semana ${semanaInicio} a ${semanaFim}:
 
 Tom: executivo, direto, em português brasileiro. Máximo 600 palavras.`;
 
-  const { response: aiResp, text: aiText } = await fetchComTimeout(
-    'https://ai.gateway.lovable.dev/v1/chat/completions',
-    {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'openai/gpt-5-mini',
-        messages: [
-          {
-            role: 'system',
-            content: 'Você gera resumos executivos semanais em markdown para gestores.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    }
-  );
+  const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      ...IA_PADRAO,
+      messages: [
+        {
+          role: 'system',
+          content: 'Você gera resumos executivos semanais em markdown para gestores.',
+        },
+        { role: 'user', content: prompt },
+      ],
+    }),
+  });
 
   if (!aiResp.ok) {
     if (aiResp.status === 429) throw new Error('Rate limit excedido');
@@ -163,12 +164,26 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY')!;
         const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
         );
+
+        // STEP 36: só a chamada de usuário é limitada; o cron semanal roda 1x.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(supabase, {
+            endpoint: 'gerar-resumo-executivo-semanal',
+            ip,
+            limit: 10,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
 
         const rawBody = await req.json().catch(() => ({}));
         const validation = await validateContract(ResumoSemanalBodySchema, rawBody, req);
@@ -209,7 +224,7 @@ serve(
           try {
             const { kpis, resumoMd } = await gerarResumoEmpresa(
               supabase,
-              LOVABLE_API_KEY,
+              DEEPSEEK_API_KEY,
               emp.id,
               sIni,
               sFim

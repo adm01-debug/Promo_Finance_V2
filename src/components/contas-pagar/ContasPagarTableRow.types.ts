@@ -5,6 +5,9 @@ export interface ContaPagarView {
   data_vencimento: string;
   descricao: string;
   fornecedor_nome: string | null;
+  fornecedor_id?: string | null;
+  empresa_id?: string | null;
+  valor_pago?: number | null;
   categoria: string | null;
   numero_documento: string | null;
   valor: number;
@@ -40,6 +43,7 @@ export interface ContasPagarTableRowProps {
   onDelete: () => void;
   onRegistrarPagamento: () => void;
   onSolicitarAprovacao: () => void;
+  onPagarViaPix: () => void;
   estaAprovado: boolean;
   temSolicitacaoPendente: boolean;
   foiRejeitado: boolean;

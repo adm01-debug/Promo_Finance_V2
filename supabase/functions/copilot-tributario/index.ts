@@ -11,6 +11,7 @@ import { problem } from '../_shared/http-errors.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { withTimeout } from '../_shared/resilience.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
 // fetch resolve, antes de o stream começar a fluir (não corta a resposta).
@@ -132,19 +133,19 @@ Deno.serve(
         }
       }
 
-      const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-      if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY ausente');
+      const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+      if (!DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY ausente');
 
       const aiResp = await withTimeout(
         (signal) =>
-          fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+          fetch(IA_CHAT_URL, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
+              ...IA_PADRAO,
               stream: true,
               messages: [{ role: 'system', content: SYSTEM_PROMPT + contextoSistema }, ...messages],
             }),

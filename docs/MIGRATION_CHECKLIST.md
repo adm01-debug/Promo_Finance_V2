@@ -4,6 +4,8 @@ Guia operacional passo a passo para replicar **schema + segurança + performance
 
 Última atualização: 2026-07-21
 
+> **Nota de 2026-12-13:** este checklist é um **procedimento reutilizável**, não um registro de trabalho pendente. A migração concreta que ele descrevia (origem `lszcmoymovkpckehlagr` → destino `bwwbeyolnnzppeuhgkcd`) **já foi concluída** e o projeto de origem está desligado — ver a nota no topo de [`migracao/PLANO-CORRECAO-60-ETAPAS.md`](migracao/PLANO-CORRECAO-60-ETAPAS.md). As caixas abaixo ficam desmarcadas de propósito: marcar "concluído" aqui daria a impressão falsa de que existe uma migração em andamento. Se um dia houver outra migração entre projetos, o texto serve como roteiro e as caixas passam a valer para ela.
+
 ---
 
 ## Escopo
@@ -20,7 +22,7 @@ Guia operacional passo a passo para replicar **schema + segurança + performance
 - [ ] Acesso ao **projeto de destino**: mesma coisa + access token (`sbp_...`) da conta dona
 - [ ] `supabase` CLI ≥ 1.180 instalado localmente (`supabase --version`)
 - [ ] `psql` ≥ 15 instalado
-- [ ] Repositório do projeto clonado com a pasta `supabase/migrations/` íntegra (356 migrations)
+- [ ] Repositório do projeto clonado com a pasta `supabase/migrations/` íntegra (1254 migrations)
 - [ ] Janela de manutenção acordada (schema-only é rápido: 5–15 min)
 
 ---
@@ -68,7 +70,7 @@ Guia operacional passo a passo para replicar **schema + segurança + performance
 
 ## Fase 3 — Migração de Schema
 
-11. [ ] **Aplicar todas as 356 migrations em ordem cronológica**:
+11. [ ] **Aplicar todas as 1254 migrations em ordem cronológica**:
     ```bash
     supabase db push
     ```
@@ -194,6 +196,6 @@ Após todas as fases fecharem em verde, rodar antes de considerar o destino em p
 ## Notas técnicas
 
 - Checklist é **idempotente até a Fase 2**; a partir da Fase 3 rode em janela de manutenção
-- Migrations do repositório são a fonte de verdade — nunca use `pg_dump --schema-only` como substituto, porque ele perde a ordem semântica das 356 migrations e o Supabase CLI não reconhece o histórico
+- Migrations do repositório são a fonte de verdade — nunca use `pg_dump --schema-only` como substituto, porque ele perde a ordem semântica das 1254 migrations e o Supabase CLI não reconhece o histórico
 - Cron jobs (`pg_cron`) **não migram por schema dump** — são armazenados em `cron.job` e precisam de re-scheduling manual via `INSERT` (procedimento separado, fora deste escopo)
 - Edge Functions e seus secrets seguem procedimento próprio em `docs/RUNBOOK.md` §6

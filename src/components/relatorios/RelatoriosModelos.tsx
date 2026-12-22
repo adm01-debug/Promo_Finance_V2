@@ -3,12 +3,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Eye, Download, type LucideIcon } from 'lucide-react';
 
-export interface Modelo {
+export interface ModeloRelatorio {
   id: string;
   nome: string;
   categoria: string;
   icon: LucideIcon;
-  /** Tela que entrega este relat?rio; sem ela o modelo ainda n?o ? ger?vel. */
+  /** Tela que entrega este relatorio; sem ela o modelo ainda nao e geravel. */
   rota?: string;
 }
 
@@ -17,17 +17,21 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-export function RelatoriosModelos({
-  modelos,
-  onAbrir,
-}: {
-  modelos: Modelo[];
-  onAbrir: (modelo: Modelo) => void;
-}) {
+interface Props {
+  modelos: ModeloRelatorio[];
+  /** Abre a tela que produz o relatório. Sem handler, o botão fica desabilitado. */
+  onVisualizar?: (modelo: ModeloRelatorio) => void;
+  /** Exporta o arquivo. Só habilita para os ids listados em `exportaveis`. */
+  onGerar?: (modelo: ModeloRelatorio) => void;
+  exportaveis?: string[];
+}
+
+export function RelatoriosModelos({ modelos, onVisualizar, onGerar, exportaveis = [] }: Props) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {modelos.map((relatorio) => {
         const Icon = relatorio.icon;
+        const podeGerar = Boolean(onGerar) && exportaveis.includes(relatorio.id);
         return (
           <motion.div key={relatorio.id} variants={itemVariants}>
             <Card className="hover:shadow-lg transition-all cursor-pointer group">
@@ -41,11 +45,27 @@ export function RelatoriosModelos({
                     <p className="text-xs text-muted-foreground mt-1">{relatorio.categoria}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => onAbrir(relatorio)}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onVisualizar?.(relatorio)}
+                      disabled={!onVisualizar}
+                      aria-label={`Visualizar ${relatorio.nome}`}
+                    >
                       <Eye className="h-3 w-3 mr-1" />
                       Visualizar
                     </Button>
-                    <Button size="sm" onClick={() => onAbrir(relatorio)}>
+                    <Button
+                      size="sm"
+                      onClick={() => onGerar?.(relatorio)}
+                      disabled={!podeGerar}
+                      aria-label={`Gerar ${relatorio.nome}`}
+                      title={
+                        podeGerar
+                          ? 'Gerar o arquivo deste relatório'
+                          : 'Este modelo ainda não tem exportação própria — use "Visualizar" para abrir a tela que o gera'
+                      }
+                    >
                       <Download className="h-3 w-3 mr-1" />
                       Gerar
                     </Button>

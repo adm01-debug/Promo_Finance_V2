@@ -15,6 +15,7 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -146,6 +147,18 @@ Deno.serve(
         Deno.env.get('SUPABASE_URL')!,
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
       );
+
+      // STEP 36: decisão de regime chama IA e é cara por chamada.
+      const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+      const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+      const rl = await checkRateLimit(sb, {
+        endpoint: 'decidir-regime',
+        ip,
+        limit: 30,
+        windowSeconds: 60,
+        userAgent: req.headers.get('user-agent'),
+      });
+      if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const raw = await req.json().catch(() => ({}));
       const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
@@ -290,8 +303,8 @@ Deno.serve(
       // AI Justification logic kept...
       let justificativaIA = null;
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-        if (LOVABLE_API_KEY) {
+        const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+        if (DEEPSEEK_API_KEY) {
           const prompt = `Analise os cenários tributários abaixo e forneça uma recomendação executiva curta (máx 3 frases) em português:
         ${JSON.stringify(resultado.cenarios)}
         
@@ -299,15 +312,15 @@ Deno.serve(
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
           const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            IA_CHAT_URL,
             {
               method: 'POST',
               headers: {
-                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                model: 'google/gemini-2.0-flash-exp',
+                ...IA_PADRAO,
                 messages: [
                   { role: 'system', content: 'Você é um consultor tributário sênior.' },
                   { role: 'user', content: prompt },

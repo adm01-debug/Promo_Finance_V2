@@ -15,6 +15,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('benchmarking-setorial');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -56,8 +57,8 @@ export const handler = async (req: Request): Promise<Response> => {
     }
     const { metricas, setor } = validation.data;
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) return erros.segredoAusente(req, 'LOVABLE_API_KEY');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
     const prompt = `Você é um consultor financeiro especialista no setor de "${
       setor || 'Eventos e Produção'
@@ -105,27 +106,24 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
 - Taxa de recorrência de clientes
 - Ticket médio por evento`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-3-flash-preview',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
-            },
-            { role: 'user', content: prompt },
-          ],
-        }),
-      }
-    );
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Você é um analista financeiro sênior especializado em benchmarking setorial. Responda sempre com JSON válido.',
+          },
+          { role: 'user', content: prompt },
+        ],
+      }),
+    });
 
     if (!aiResp.ok) {
       if (aiResp.status === 429) {

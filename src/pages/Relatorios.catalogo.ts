@@ -11,9 +11,9 @@ import {
   ShieldCheck,
   Brain,
 } from 'lucide-react';
-import type { Modelo } from '@/components/relatorios/RelatoriosModelos';
+import type { ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
 
-export const relatoriosDisponiveis: Modelo[] = [
+export const relatoriosDisponiveis: ModeloRelatorio[] = [
   {
     id: '1',
     rota: '/contabilidade',

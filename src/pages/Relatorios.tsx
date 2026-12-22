@@ -7,7 +7,6 @@ import {
   Filter,
   BarChart3,
   RefreshCw,
-  Printer,
   Mail,
   ChevronDown,
   ArrowUpDown,
@@ -44,7 +43,11 @@ import { RelatoriosVisaoGeral } from '@/components/relatorios/RelatoriosVisaoGer
 import { RelatoriosFilters } from '@/components/relatorios/RelatoriosFilters';
 import { RelatoriosComparativo } from '@/components/relatorios/RelatoriosComparativo';
 import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado';
+<<<<<<< HEAD
 import { RelatoriosModelos, type Modelo } from '@/components/relatorios/RelatoriosModelos';
+=======
+import { RelatoriosModelos, type ModeloRelatorio } from '@/components/relatorios/RelatoriosModelos';
+>>>>>>> origin/main
 import { useNavigate } from 'react-router-dom';
 import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { PageBackground } from '@/components/layout/PageHeader';
@@ -52,6 +55,10 @@ import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
+// Modelos cuja exportação existe de fato nesta tela. Os demais mostram o porquê
+// em vez de fingir que geraram um arquivo.
+const MODELOS_EXPORTAVEIS = ['2'];
+
 const RELATORIOS_TABS = [
   'visao-geral',
   'drill-down',
@@ -77,7 +84,17 @@ export default function Relatorios() {
   const navigate = useNavigate();
 
   // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
+<<<<<<< HEAD
   const abrirModelo = (modelo: Modelo) => {
+=======
+  const abrirModelo = (modelo: ModeloRelatorio) => {
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota:
+    // mandar para a mesma URL sem trocar `?tab=` deixaria o botão sem efeito.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
+>>>>>>> origin/main
     if (!modelo.rota) {
       toast({
         title: 'Relatório ainda não disponível',
@@ -87,6 +104,14 @@ export default function Relatorios() {
     }
     navigate(modelo.rota);
   };
+<<<<<<< HEAD
+=======
+
+  const gerarModelo = (modelo: ModeloRelatorio) => {
+    if (!MODELOS_EXPORTAVEIS.includes(modelo.id)) return;
+    void handleExport('pdf');
+  };
+>>>>>>> origin/main
 
   const { data: empresas } = useEmpresas();
   const { data: contasBancarias } = useContasBancarias();
@@ -171,14 +196,6 @@ export default function Relatorios() {
     } finally {
       setIsGenerating(false);
     }
-  };
-
-  const handlePrint = () => {
-    window.print();
-    toast({
-      title: 'Preparando impressão',
-      description: 'O relatório está sendo preparado para impressão.',
-    });
   };
 
   const handleEmail = () => {
@@ -274,10 +291,6 @@ export default function Relatorios() {
               empresa={empresaNome}
               periodo={`${periodoInicio} a ${periodoFim}`}
             />
-            <Button variant="outline" onClick={handlePrint}>
-              <Printer className="h-4 w-4 mr-2" />
-              Imprimir
-            </Button>
             <Button
               variant="outline"
               onClick={handleEmail}
@@ -372,7 +385,16 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
+<<<<<<< HEAD
             <RelatoriosModelos modelos={relatoriosDisponiveis} onAbrir={abrirModelo} />
+=======
+            <RelatoriosModelos
+              modelos={relatoriosDisponiveis}
+              onVisualizar={abrirModelo}
+              onGerar={gerarModelo}
+              exportaveis={MODELOS_EXPORTAVEIS}
+            />
+>>>>>>> origin/main
           </TabsContent>
 
           <TabsContent value="agendados">

@@ -1,0 +1,117 @@
+name: Branch Hygiene Audit
+
+# Auditoria semanal, SOMENTE LEITURA, de branches remotas.
+# Reforca a regra de zero perda: nao apaga nada, apenas publica no Job Summary
+# quais branches sao patch-equivalentes a `main` (todo o conteudo ja esta na
+# main) e quais ainda carregam commits unicos e devem ser preservadas.
+# Origem: `scripts/ci/branch-podaveis.mjs` (portado do Zapp_Web_V2) e o item 3
+# das acoes do `docs/GAP_ANALYSIS_ZAPP_PF.md`.
+
+on:
+  schedule:
+    - cron: '56 7 * * 1' # segunda 07:56 UTC, fora do minuto 0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: branch-hygiene-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Relatorio de branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Testar o gerador do comando
+        run: node --test scripts/ci/branch-podaveis.unit.mjs
+
+      - name: Coletar branches patch-equivalentes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch origin main --quiet
+          EQUIVALENTES="$RUNNER_TEMP/branch-equivalentes.tsv"
+          : > "$EQUIVALENTES"
+          # Uma linha por branch remota: nome e epoch do ultimo commit.
+          git for-each-ref --format='%(refname:short) %(committerdate:unix)' refs/remotes/origin \
+            | while read -r ref epoch; do
+                branch="${ref#origin/}"
+                [ "$branch" = "HEAD" ] && continue
+                [ "$branch" = "main" ] && continue
+                # Patch-equivalente = nenhum commit da branch fora da main.
+                if [ -z "$(git cherry origin/main "origin/$branch" | grep '^+' || true)" ]; then
+                  printf '%s\t%s\n' "$branch" "$epoch" >> "$EQUIVALENTES"
+                fi
+              done
+          echo "patch-equivalentes: $(wc -l < "$EQUIVALENTES")"
+
+      - name: Listar PRs abertas e branches protegidas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          LIMITE=200
+          gh pr list --repo "$REPO" --state open --limit "$LIMITE" \
+            --json headRefName > "$RUNNER_TEMP/prs-abertas.json"
+          # Branch protegida: a API de protecao responde 200. Falha de rede nao
+          # pode virar "desprotegida" -- nesse caso o script falha fechado.
+          : > "$RUNNER_TEMP/branches-protegidas.txt"
+          git for-each-ref --format='%(refname:short)' refs/remotes/origin \
+            | sed 's#^origin/##' | grep -v '^HEAD$' \
+            | while read -r b; do
+                if gh api "repos/$REPO/branches/$b/protection" >/dev/null 2>&1; then
+                  echo "$b" >> "$RUNNER_TEMP/branches-protegidas.txt"
+                fi
+              done
+          echo "PRs abertas: $(node -e "console.log(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).length)" "$RUNNER_TEMP/prs-abertas.json")"
+
+      - name: Gerar relatorio
+        run: |
+          set -euo pipefail
+          node scripts/ci/branch-podaveis.mjs \
+            --equivalentes "$RUNNER_TEMP/branch-equivalentes.tsv" \
+            --prs "$RUNNER_TEMP/prs-abertas.json" \
+            --protegidas "$RUNNER_TEMP/branches-protegidas.txt" \
+            --limite-prs 200 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Resumo de branches com commits unicos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo ""
+            echo "### Branches com commits unicos (PRESERVAR)"
+            echo ""
+            echo "Estas NAO sao patch-equivalentes: o conteudo nao esta na main."
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          git for-each-ref --format='%(refname:short)|%(committerdate:iso8601)|%(authorname)' refs/remotes/origin \
+            | while IFS='|' read -r ref data autor; do
+                branch="${ref#origin/}"
+                [ "$branch" = "HEAD" ] && continue
+                if [ -n "$(git cherry origin/main "origin/$branch" 2>/dev/null | grep '^+' || true)" ]; then
+                  echo "- \`$branch\` -- $data, $autor" >> "$GITHUB_STEP_SUMMARY"
+                fi
+              done

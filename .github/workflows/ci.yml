@@ -248,6 +248,23 @@ jobs:
         # devDependency; `glob` não está em `dependencies`. A glob@14.0.6
         # também instalada já não é afetada. Revisitar quando sucrase e
         # @sentry/bundler-plugins subirem para glob >=14.0.6.
+        # GHSA-rfgr-cjwv-66j6 (semver >=7.0.0 <7.8.6, ReDoS no parse de
+        # range): so entra por ferramentas de build/lint (eslint-plugin-
+        # import/-react, typescript-eslint, @vitest/coverage-v8 > make-dir).
+        # Os ranges auditados sao os nossos, nunca input de usuario. Sem
+        # consumidor direto de `semver`, forcar o bump exigiria overrides
+        # sobre 4 transitivas. Revisitar quando essas ferramentas pedirem
+        # semver >=7.8.6.
+        # GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, DoS por pareamento
+        # incorreto de low-surrogate): entra só por `jsdom` (devDependency,
+        # ambiente de teste). O jsdom 23.2.0 exige parse5 ^7 — o parse5 8 é
+        # ESM puro (quebra `require` do jsdom 23) — e o fix só entra com
+        # jsdom >=28 (31.3.0 usa parse5 ^8.1.1). Bump 23 → 31.3.0 foi medido:
+        # zera o audit (parse5 8.1.1), mas quebra 10 testes em 4 arquivos
+        # (ex.: scrollIntoView do Radix em jsdom 31). Migração própria,
+        # fora deste diff. Além disso a entrada é HTML controlado (fixtures
+        # de teste), nunca de terceiro; prod é build estático na Vercel,
+        # sem jsdom. Revisitar no bump do jsdom para a linha >=28.
         # GHSA-3924-r96c-gp9w (minimatch >=11.0.6 <=11.0.9): chave de
         # prototype contorna a ponderação do cache compartilhado do matcher.
         # Mesmos caminhos devDependency do GHSA-c859-jr93-m5j4 acima (eslint,
@@ -277,6 +294,8 @@ jobs:
           --ignore=GHSA-fc5q-39xc-vjpf
           --ignore=GHSA-c6wh-w8c3-cv3g
           --ignore=GHSA-3924-r96c-gp9w
+          --ignore=GHSA-rfgr-cjwv-66j6
+          --ignore=GHSA-wp8c-jm64-5g84
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
@@ -501,6 +520,25 @@ jobs:
             exit 1
           fi
           echo "✅ has_any_role e has_role exigem is_active e expires_at."
+
+      - name: Guarda - quorum de aprovacao respeita a faixa de valor (pgTAP)
+        # Item 49 da auditoria de 2026-12-05: a RPC de aprovacao e o gatilho de
+        # contas_pagar liam o quorum com ORDER BY valor_minimo_aprovacao ASC,
+        # entao exigir 2 aprovadores acima de R$ 50.000 era configuracao
+        # decorativa. Teste estatico: le pg_get_functiondef e nao escreve nada.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql 2>&1 | tee quorum_faixa.tap
+          if grep -q "not ok" quorum_faixa.tap; then
+            echo "::error::Quorum de aprovacao voltou a ignorar a faixa de valor: pagamento acima do piso aprova com menos gente do que o configurado."
+            grep "not ok" quorum_faixa.tap
+            exit 1
+          fi
+          echo "OK: quorum de aprovacao usa a faixa de valor (RPC e gatilho)."
 
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna

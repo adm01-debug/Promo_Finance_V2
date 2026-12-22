@@ -10,6 +10,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('analise-fluxo-ia');
 
 const DadosFluxoSchema = z.object({
@@ -72,9 +73,9 @@ export const handler = async (req: Request): Promise<Response> => {
     const dados = validation.data;
     log.info('Dados validados para análise:', { context: { args: [dados] } });
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY não configurada');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    if (!DEEPSEEK_API_KEY) {
+      throw new Error('DEEPSEEK_API_KEY não configurada');
     }
 
     const prompt = `Você é um CFO especialista em análise financeira. Analise os seguintes dados de fluxo de caixa e forneça insights acionáveis.
@@ -99,72 +100,69 @@ REGRAS:
 4. Priorize alertas de risco
 5. Sugira ações concretas`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(
-      'https://ai.gateway.lovable.dev/v1/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-2.5-flash',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Você é um CFO especialista. Responda APENAS com JSON válido seguindo a estrutura: {"resumo": "string", "insights": [{"tipo": "alerta|oportunidade|recomendacao", "titulo": "string", "descricao": "string", "impacto": "string opcional", "prioridade": "alta|media|baixa"}], "acoes_sugeridas": ["string"], "score_saude": number}',
-            },
-            { role: 'user', content: prompt },
-          ],
-          tools: [
-            {
-              type: 'function',
-              function: {
-                name: 'analise_fluxo',
-                description: 'Retorna análise estruturada do fluxo de caixa',
-                parameters: {
-                  type: 'object',
-                  properties: {
-                    resumo: {
-                      type: 'string',
-                      description: 'Resumo executivo da situação financeira em 1-2 frases',
-                    },
-                    insights: {
-                      type: 'array',
-                      items: {
-                        type: 'object',
-                        properties: {
-                          tipo: {
-                            type: 'string',
-                            enum: ['alerta', 'oportunidade', 'recomendacao'],
-                          },
-                          titulo: { type: 'string' },
-                          descricao: { type: 'string' },
-                          impacto: { type: 'string' },
-                          prioridade: { type: 'string', enum: ['alta', 'media', 'baixa'] },
+    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...IA_PADRAO,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Você é um CFO especialista. Responda APENAS com JSON válido seguindo a estrutura: {"resumo": "string", "insights": [{"tipo": "alerta|oportunidade|recomendacao", "titulo": "string", "descricao": "string", "impacto": "string opcional", "prioridade": "alta|media|baixa"}], "acoes_sugeridas": ["string"], "score_saude": number}',
+          },
+          { role: 'user', content: prompt },
+        ],
+        tools: [
+          {
+            type: 'function',
+            function: {
+              name: 'analise_fluxo',
+              description: 'Retorna análise estruturada do fluxo de caixa',
+              parameters: {
+                type: 'object',
+                properties: {
+                  resumo: {
+                    type: 'string',
+                    description: 'Resumo executivo da situação financeira em 1-2 frases',
+                  },
+                  insights: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      properties: {
+                        tipo: {
+                          type: 'string',
+                          enum: ['alerta', 'oportunidade', 'recomendacao'],
                         },
-                        required: ['tipo', 'titulo', 'descricao', 'prioridade'],
+                        titulo: { type: 'string' },
+                        descricao: { type: 'string' },
+                        impacto: { type: 'string' },
+                        prioridade: { type: 'string', enum: ['alta', 'media', 'baixa'] },
                       },
-                    },
-                    acoes_sugeridas: {
-                      type: 'array',
-                      items: { type: 'string' },
-                    },
-                    score_saude: {
-                      type: 'number',
-                      description: 'Score de saúde financeira de 0 a 100',
+                      required: ['tipo', 'titulo', 'descricao', 'prioridade'],
                     },
                   },
-                  required: ['resumo', 'insights', 'acoes_sugeridas', 'score_saude'],
+                  acoes_sugeridas: {
+                    type: 'array',
+                    items: { type: 'string' },
+                  },
+                  score_saude: {
+                    type: 'number',
+                    description: 'Score de saúde financeira de 0 a 100',
+                  },
                 },
+                required: ['resumo', 'insights', 'acoes_sugeridas', 'score_saude'],
               },
             },
-          ],
-          tool_choice: { type: 'function', function: { name: 'analise_fluxo' } },
-        }),
-      }
-    );
+          },
+        ],
+        tool_choice: { type: 'function', function: { name: 'analise_fluxo' } },
+      }),
+    });
 
     if (!aiResp.ok) {
       const errorText = aiText;

@@ -16,6 +16,10 @@ import {
 import { HistoricoRow } from './sped-ecf-historico/HistoricoRow';
 import { ValidacoesDialog } from './sped-ecf-historico/ValidacoesDialog';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
+
+/** FIN-11: obrigação legal — link curto, serve para baixar agora. */
+const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
 
 interface Props {
   empresaId?: string;
@@ -25,6 +29,7 @@ interface Props {
 const ECD_PATTERN = /\b(ECD|cross[-\s]?check|K355|L100|hash)\b/i;
 
 export function SpedEcfHistorico({ empresaId }: Props) {
+  const jobs = useJobsOptional();
   const { data: historico = [], isLoading } = useSpedEcfHistorico(empresaId);
   const [errosAbertos, setErrosAbertos] = useState<SpedEcfHistoricoRow | null>(null);
   const [searchAno, setSearchAno] = useState('');
@@ -120,18 +125,26 @@ export function SpedEcfHistorico({ empresaId }: Props) {
   const handleDownloadTxt = async (h: SpedEcfHistoricoRow) => {
     const { data, error } = await supabase.storage
       .from('relatorios-tributarios')
-      .createSignedUrl(h.storage_path, 60 * 60);
+      .createSignedUrl(h.storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
     if (error || !data) {
       toast.error('Falha ao gerar link');
       return;
     }
+    jobs?.registrarConcluido(
+      {
+        tipo: 'sped-ecf',
+        label: h.storage_path.split('/').pop() || `ECF-${h.ano_calendario}.txt`,
+        empresa: h.razao_social ?? null,
+      },
+      { url: data.signedUrl, fileName: h.storage_path.split('/').pop() ?? null }
+    );
     openExternal(data.signedUrl);
   };
 
   const handleDownloadZip = async (h: SpedEcfHistoricoRow) => {
     const { data, error } = await supabase.storage
       .from('relatorios-tributarios')
-      .createSignedUrl(h.storage_path, 60 * 60);
+      .createSignedUrl(h.storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
     if (error || !data) {
       toast.error('Falha ao gerar link');
       return;

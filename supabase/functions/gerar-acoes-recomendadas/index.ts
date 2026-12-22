@@ -9,6 +9,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('gerar-acoes-recomendadas');
 
 const AcoesRecomendadasBodySchema = z.object({
@@ -36,11 +37,25 @@ serve(
       if (!guard.ok) return guard.resposta;
 
       try {
-        const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY')!;
+        const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY')!;
         const supabase = createClient(
           Deno.env.get('SUPABASE_URL')!,
           Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
         );
+
+        // STEP 36: só a chamada de usuário é limitada; o cron roda 1x por dia.
+        if (guard.dados.origem === 'usuario') {
+          const ip = (req.headers.get('x-forwarded-for') ?? 'unknown').split(',')[0].trim();
+          const { checkRateLimit, rateLimitResponse } = await import('../_shared/rate-limit.ts');
+          const rl = await checkRateLimit(supabase, {
+            endpoint: 'gerar-acoes-recomendadas',
+            ip,
+            limit: 10,
+            windowSeconds: 60,
+            userAgent: req.headers.get('user-agent'),
+          });
+          if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
+        }
 
         const rawBody = await req.json().catch(() => ({}));
         const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody, req);
@@ -150,27 +165,24 @@ Retorne JSON puro (sem markdown):
 
 Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne array vazio.`;
 
-            const { response: aiResp, text: aiRespText } = await fetchComTimeout(
-              'https://ai.gateway.lovable.dev/v1/chat/completions',
-              {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${LOVABLE_API_KEY}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  model: 'google/gemini-2.5-flash',
-                  messages: [
-                    {
-                      role: 'system',
-                      content: 'Você gera planos de ação executivos em JSON puro.',
-                    },
-                    { role: 'user', content: prompt },
-                  ],
-                  response_format: { type: 'json_object' },
-                }),
-              }
-            );
+            const { response: aiResp, text: aiRespText } = await fetchComTimeout(IA_CHAT_URL, {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                ...IA_PADRAO,
+                messages: [
+                  {
+                    role: 'system',
+                    content: 'Você gera planos de ação executivos em JSON puro.',
+                  },
+                  { role: 'user', content: prompt },
+                ],
+                response_format: { type: 'json_object' },
+              }),
+            });
 
             if (!aiResp.ok) {
               if (aiResp.status === 429) throw new Error('Rate limit');

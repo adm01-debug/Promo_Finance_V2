@@ -140,7 +140,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       .replace(/=+$/, '');
 
     // JWT assinado contém payload, mas o que vai por e-mail é o rawToken
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    // FIN-21: link do contador vale 7 dias. O token existia para durar um mes
+    // inteiro mesmo depois do aceite, e nao havia como encurtar sem reemitir.
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     const key = await importHmacKey(JWT_SECRET);
     const signedJwt = await createJwt(
       { alg: 'HS256', typ: 'JWT' },
@@ -148,7 +150,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         sub: rawToken,
         empresa_id,
         role: 'contador_readonly',
-        exp: getNumericDate(60 * 60 * 24 * 30),
+        exp: getNumericDate(60 * 60 * 24 * 7),
       },
       key
     );
@@ -185,7 +187,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a">
           <h2 style="margin:0 0 12px">Acesso de contador concedido</h2>
           <p>Olá${nome ? `, ${nome}` : ''}.</p>
-          <p>Você recebeu acesso de leitura ao painel tributário desta empresa. O link abaixo é válido por 30 dias.</p>
+          <p>Você recebeu acesso de leitura ao painel tributário desta empresa. O link abaixo é válido por 7 dias e pode ser revogado pela empresa a qualquer momento.</p>
           <p style="margin:24px 0">
             <a href="${link}" style="background:#2563eb;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">Acessar painel</a>
           </p>

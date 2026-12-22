@@ -1,5 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { AlertTriangle, TrendingDown, Target, Sparkles, DollarSign } from 'lucide-react';
+import { AlertTriangle, Target, Sparkles, DollarSign } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatCurrency, formatPercentage } from '@/lib/formatters';
 import { getRiskBg } from './inadimplencia-config';
@@ -28,10 +28,9 @@ export function InadimplenciaKpis({ taxaGeralRamo, totaisRamo }: InadimplenciaKp
                 className={`h-8 w-8 ${taxaGeralRamo > 15 ? 'text-warning' : 'text-success'}`}
               />
             </div>
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold">
-              <TrendingDown className="h-3 w-3" />
-              <span>-2.4% vs mês anterior</span>
-            </div>
+            <p className="mt-4 text-xs font-medium opacity-70">
+              Comparado ao limite saudável do ramo
+            </p>
           </CardContent>
         </Card>
       </motion.div>
