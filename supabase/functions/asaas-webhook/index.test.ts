@@ -252,6 +252,7 @@ Deno.test(
         'rate_limit_check:rpc',
         'webhook_claim:rpc',
         'asaas_payments:select',
+        'asaas_customers:select',
         'asaas_payments:insert',
         'asaas_audit_trail:insert',
         'webhook_mark_success:rpc',

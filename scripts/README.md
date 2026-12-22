@@ -20,7 +20,7 @@ Ordem é obrigatória: crons dependem de funções PL/pgSQL (schema) e de HTTP p
 ```bash
 export SUPABASE_ACCESS_TOKEN=sbp_...
 export SUPABASE_PROJECT_REF=<novo-ref>
-export REQUIRED_SECRETS="OPENROUTER_API_KEY,RESEND_API_KEY,MAPBOX_ACCESS_TOKEN"
+export REQUIRED_SECRETS="DEEPSEEK_API_KEY,RESEND_API_KEY,MAPBOX_ACCESS_TOKEN"
 
 # preview
 ./scripts/migrate-functions.sh --dry-run
