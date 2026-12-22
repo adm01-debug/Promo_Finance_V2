@@ -9,7 +9,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { withTimeout } from '../_shared/resilience.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('expert-agent');
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
@@ -152,9 +151,9 @@ export const handler = async (req: Request) => {
     }
     const { messages, context, conversationSummary } = validation.data;
 
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
 
-    if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     // Build context-aware system prompt with memory
     let enhancedSystemPrompt = SYSTEM_PROMPT;
@@ -181,14 +180,14 @@ Baseado nos dados financeiros acima, você DEVE:
 
     const response = await withTimeout(
       (signal) =>
-        fetch(IA_CHAT_URL, {
+        fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            ...IA_PADRAO,
+            model: 'google/gemini-3-flash-preview',
             messages: [{ role: 'system', content: enhancedSystemPrompt }, ...messages],
             stream: true,
           }),
