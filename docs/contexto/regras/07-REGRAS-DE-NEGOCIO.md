@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b7dfb2d62` · branch `main` · 2026-12-22 10:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a244b2b6e` · branch `main` · 2026-12-22 12:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1447,6 +1447,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `criar_conta_receber` | compara | `src/hooks/useExpertActions.ts` |
 | `type` | `critical` | compara, escreve | `src/components/audit/AuditSecurityAlerts.tsx`<br>`src/pages/AuditLogs.tsx`<br>`src/pages/AuditLogsFiltros.tsx` |
 | `type` | `date` | escreve | `src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/ia.ts`<br>`supabase/functions/_shared/ia_test.ts` |
 | `type` | `divergencia` | compara, escreve | `src/components/conciliacao/ConciliacaoAuditPanel.tsx`<br>`src/components/conciliacao/ConciliacaoAuditPanelConteudo.tsx` |
 | `type` | `dragenter` | compara | `src/components/conciliacao/ImportarExtratoDialog.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx` |
 | `type` | `dragleave` | compara | `src/components/conciliacao/ImportarExtratoDialog.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx` |
@@ -1665,8 +1666,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `revogado` | escreve | `src/hooks/useConvitesContador.ts` |
 | `status` | `revoked` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/layout/DownloadsTray.tsx`<br>`src/contexts/JobsContext.tsx`<br>… +3 |
-| `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
-| … +326 linhas — lista completa em `context.json` | | | |
+| … +327 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4612,7 +4612,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **gerarInsightsIA(score: Record<string, number>)** — `supabase/functions/calcular-health-score-operacional/index.ts`
   ```
-  const apiKey = Deno.env.get('OPENROUTER_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout( 'https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ model: 'google/gemini-3-flash-preview', messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em ma …
+  const apiKey = Deno.env.get('DEEPSEEK_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ ...IA_PADRAO, messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.', }, { rol …
   ```
 - **aplicarLimite(alvo: Analise, limite: number)** — `supabase/functions/credito-analise/index.ts`
   ```
@@ -4678,7 +4678,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const url = Deno.env.get('SUPABASE_URL'); const anonKey = Deno.env.get('SUPABASE_ANON_KEY'); if (!url || !anonKey) { console.warn('⚠️ Ambiente local incompleto. Pulando validação de contrato real.'); return; } console.log('🧪 Iniciando validação de contrato: external-data...'); try { const supabase = createClient(url, anonKey); // Testa o comportamento de fallback (sem auth real ou sem config externa) const { data, error } = await supabase.functions.invoke('external-data', { method: 'GET', query_ …
   ```
-- **gerarResumoEmpresa(supabase: any, OPENROUTER_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string)** — `supabase/functions/gerar-resumo-executivo-semanal/index.ts`
+- **gerarResumoEmpresa(supabase: any, DEEPSEEK_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string)** — `supabase/functions/gerar-resumo-executivo-semanal/index.ts`
   ```
   // semanaFimExclusive = dia seguinte a semanaFim, para incluir o dia // inteiro de semanaFim nos filtros de created_at (timestamptz). const semanaFimExclusive = new Date(semanaFim + 'T00:00:00Z'); semanaFimExclusive.setUTCDate(semanaFimExclusive.getUTCDate() + 1); const semanaFimExclusiveIso = semanaFimExclusive.toISOString(); // Agrega KPIs últimos 7 dias const { data: receitas, error: errReceitas } = await supabase .from('contas_receber') .select('valor') .eq('empresa_id', empresaId) .gte('dat …
   ```
@@ -6129,7 +6129,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1019 linhas — lista completa em `context.json` | |
+| … +1021 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

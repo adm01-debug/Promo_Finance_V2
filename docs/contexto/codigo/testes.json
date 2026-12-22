@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1022,
+ "total": 1023,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 916
+  "unit": 917
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 156
+   "arquivos": 157
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5255,7 +5255,7 @@
   {
    "arquivo": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 61,
+   "linhas": 63,
    "testa": [],
    "casos": 2
   },
@@ -8107,6 +8107,15 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/_shared/ia_test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "supabase/functions/_shared/ia.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/magic-bytes_test.ts",
    "tipo": "unit",
    "linhas": 253,
@@ -10154,6 +10163,7 @@
   "supabase/functions/_shared/fuzzer.ts": 2,
   "supabase/functions/_shared/handler-deps.ts": 1,
   "supabase/functions/_shared/http-errors.ts": 1,
+  "supabase/functions/_shared/ia.ts": 1,
   "supabase/functions/_shared/load-tester.ts": 1,
   "supabase/functions/_shared/magic-bytes.ts": 1,
   "supabase/functions/_shared/nfe/ibscbs.ts": 2,

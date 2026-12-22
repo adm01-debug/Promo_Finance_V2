@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2417,
- "arestas": 10607,
+ "nos": 2418,
+ "arestas": 10625,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -146,7 +146,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/resilience.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/lib/escopoEmpresa.ts",

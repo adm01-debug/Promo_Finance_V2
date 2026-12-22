@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10",
+  "sha": "5a244b2b6e3801f9da898b944616fe459d5f6e91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 10:16 UTC",
-  "files_total": 5298,
-  "code_files": 4771,
-  "code_lines": 681850
+  "generated_at": "2026-12-22 12:35 UTC",
+  "files_total": 5300,
+  "code_files": 4773,
+  "code_lines": 681903
  },
  "version": "1.3.2",
- "facts_hash": "d041d22adcc84168",
+ "facts_hash": "8e05d84676ada281",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,7 +362,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1769,
+   ".ts": 1771,
    ".tsx": 1501,
    ".sql": 1352,
    ".mjs": 86,
@@ -76278,7 +76278,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76286,8 +76286,8 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Erro na API: ${aiResp.status}",
-     "OPENROUTER_API_KEY não configurada"
+     "DEEPSEEK_API_KEY não configurada",
+     "Erro na API: ${aiResp.status}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -76312,7 +76312,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76342,7 +76342,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76484,7 +76484,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76649,7 +76649,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76722,7 +76722,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -76730,8 +76730,8 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Erro na API de IA: ${aiResp.status}",
-     "OPENROUTER_API_KEY não configurada"
+     "DEEPSEEK_API_KEY não configurada",
+     "Erro na API de IA: ${aiResp.status}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -76857,7 +76857,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -77023,7 +77023,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -77053,18 +77053,16 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "Edge: copilot-tributario — chat IA streaming SSE com tool calling",
     "errors": [
-     "OPENROUTER_API_KEY ausente"
+     "DEEPSEEK_API_KEY ausente"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -77141,7 +77139,7 @@
      "tax_audit_trail"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -77482,7 +77480,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -77493,9 +77491,9 @@
     "doc": "",
     "errors": [
      "AI gateway error: ${aiResp.status}",
+     "DEEPSEEK_API_KEY is not configured",
      "Invalid JSON response from AI",
-     "No content in AI response",
-     "OPENROUTER_API_KEY is not configured"
+     "No content in AI response"
     ],
     "side_effects": [
      "invoke("
@@ -77620,13 +77618,11 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -77710,7 +77706,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -77972,7 +77968,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "RESEND_API_KEY",
      "RESEND_FROM",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -78219,7 +78215,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -78701,7 +78697,7 @@
      "notas_fiscais_ocr"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -79751,7 +79747,7 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -86023,7 +86019,7 @@
   {
    "module": "src/lib",
    "files": 619,
-   "lines": 85661,
+   "lines": 85663,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -86618,8 +86614,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 409,
-   "lines": 78171,
+   "files": 411,
+   "lines": 78222,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -86783,6 +86779,7 @@
     "fuzzer.ts: FuzzPayload, Fuzzer",
     "handler-deps.ts: DepsServico, depsServicoPadrao",
     "http-errors.ts: CODIGOS_ERRO, CodigoErro, CorpoErro, problem, erros",
+    "ia.ts: IA_CHAT_URL, IA_OCR_URL, IA_PADRAO, lerTextoDoPdf",
     "load-tester.ts: runLoadTest",
     "logger.ts: LogLevel, Logger, createLogger",
     "magic-bytes.ts: TipoDetectado, diretorioCentralZip, diretorioCentralZipRemoto, entradasDiretorioCentral, validarZipDiretorioCompleto, detectarTipo",
@@ -86797,8 +86794,7 @@
     "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada",
     "string-utils.ts: timingSafeEqual",
     "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
-    "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
-    "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec"
+    "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -86868,6 +86864,8 @@
     "supabase/functions/_shared/handler-deps.ts",
     "supabase/functions/_shared/http-errors.ts",
     "supabase/functions/_shared/http-errors_test.ts",
+    "supabase/functions/_shared/ia.ts",
+    "supabase/functions/_shared/ia_test.ts",
     "supabase/functions/_shared/load-tester.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/magic-bytes.ts",
@@ -86900,9 +86898,7 @@
     "supabase/functions/_shared/webhook-auth.ts",
     "supabase/functions/_shared/webhook-auth_test.ts",
     "supabase/functions/_shared/webhook-idempotency.ts",
-    "supabase/functions/_shared/webhook-pipeline.ts",
-    "supabase/functions/_shared/webhook-pipeline_test.ts",
-    "supabase/functions/_shared/zapp-link.ts"
+    "supabase/functions/_shared/webhook-pipeline.ts"
    ]
   },
   {
@@ -91827,6 +91823,25 @@
    "CRON_DISPATCH_SECRET": [
     "supabase/functions/sefaz-dfe-dispatcher/index.ts"
    ],
+   "DEEPSEEK_API_KEY": [
+    "supabase/functions/analise-fluxo-ia/index.ts",
+    "supabase/functions/analise-preditiva/index.ts",
+    "supabase/functions/analyze-document/index.ts",
+    "supabase/functions/benchmarking-setorial/index.ts",
+    "supabase/functions/calcular-health-score-operacional/index.ts",
+    "supabase/functions/categorizar-despesa/index.ts",
+    "supabase/functions/conciliacao-ia/index.ts",
+    "supabase/functions/copilot-global/index.ts",
+    "supabase/functions/copilot-tributario/index.ts",
+    "supabase/functions/decidir-regime/index.ts",
+    "supabase/functions/executar-analise-preditiva/index.ts",
+    "supabase/functions/expert-agent/index.ts",
+    "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+    "supabase/functions/insights-relatorio/index.ts",
+    "supabase/functions/processar-nf-ocr/index.ts",
+    "supabase/functions/whatsapp-ia-proativo/index.ts"
+   ],
    "DENO_TESTING": [
     "supabase/functions/_shared/console-persist.ts",
     "supabase/functions/conciliacao-proxy/index.ts",
@@ -91890,25 +91905,6 @@
    ],
    "NODE_ENV": [
     "src/components/error/ErrorBoundary.tsx"
-   ],
-   "OPENROUTER_API_KEY": [
-    "supabase/functions/analise-fluxo-ia/index.ts",
-    "supabase/functions/analise-preditiva/index.ts",
-    "supabase/functions/analyze-document/index.ts",
-    "supabase/functions/benchmarking-setorial/index.ts",
-    "supabase/functions/calcular-health-score-operacional/index.ts",
-    "supabase/functions/categorizar-despesa/index.ts",
-    "supabase/functions/conciliacao-ia/index.ts",
-    "supabase/functions/copilot-global/index.ts",
-    "supabase/functions/copilot-tributario/index.ts",
-    "supabase/functions/decidir-regime/index.ts",
-    "supabase/functions/executar-analise-preditiva/index.ts",
-    "supabase/functions/expert-agent/index.ts",
-    "supabase/functions/gerar-acoes-recomendadas/index.ts",
-    "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-    "supabase/functions/insights-relatorio/index.ts",
-    "supabase/functions/processar-nf-ocr/index.ts",
-    "supabase/functions/whatsapp-ia-proativo/index.ts"
    ],
    "OPEN_FINANCE_CLIENT_ID": [
     "supabase/functions/open-finance/index.ts"
@@ -92956,10 +92952,6 @@
    ],
    "https://ipwho.is": [
     "supabase/functions/validate-ip-geo/index.ts"
-   ],
-   "https://openrouter.ai": [
-    "supabase/functions/copilot-tributario/index.ts",
-    "supabase/functions/expert-agent/index.ts"
    ],
    "https://www1.nfe.fazenda.gov.br": [
     "supabase/functions/_shared/sefaz/__mocks__/soap-mock_test.ts"
@@ -101816,6 +101808,14 @@
     "msg": "resolver empresa do usuario: ${error.message}"
    },
    {
+    "file": "supabase/functions/_shared/ia.ts",
+    "msg": "Leitura do PDF falhou (${response.status})"
+   },
+   {
+    "file": "supabase/functions/_shared/ia.ts",
+    "msg": "O PDF não tem texto legível"
+   },
+   {
     "file": "supabase/functions/_shared/rate-limit.ts",
     "msg": "Too Many Requests"
    },
@@ -101961,11 +101961,11 @@
    },
    {
     "file": "supabase/functions/analise-fluxo-ia/index.ts",
-    "msg": "Erro na API: ${aiResp.status}"
+    "msg": "DEEPSEEK_API_KEY não configurada"
    },
    {
     "file": "supabase/functions/analise-fluxo-ia/index.ts",
-    "msg": "OPENROUTER_API_KEY não configurada"
+    "msg": "Erro na API: ${aiResp.status}"
    },
    {
     "file": "supabase/functions/analise-preditiva/index.ts",
@@ -102093,11 +102093,11 @@
    },
    {
     "file": "supabase/functions/categorizar-despesa/index.ts",
-    "msg": "Erro na API de IA: ${aiResp.status}"
+    "msg": "DEEPSEEK_API_KEY não configurada"
    },
    {
     "file": "supabase/functions/categorizar-despesa/index.ts",
-    "msg": "OPENROUTER_API_KEY não configurada"
+    "msg": "Erro na API de IA: ${aiResp.status}"
    },
    {
     "file": "supabase/functions/compare-schemas/index.ts",
@@ -102109,7 +102109,7 @@
    },
    {
     "file": "supabase/functions/copilot-tributario/index.ts",
-    "msg": "OPENROUTER_API_KEY ausente"
+    "msg": "DEEPSEEK_API_KEY ausente"
    },
    {
     "file": "supabase/functions/decidir-regime/index.ts",
@@ -102149,15 +102149,15 @@
    },
    {
     "file": "supabase/functions/executar-analise-preditiva/index.ts",
+    "msg": "DEEPSEEK_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/functions/executar-analise-preditiva/index.ts",
     "msg": "Invalid JSON response from AI"
    },
    {
     "file": "supabase/functions/executar-analise-preditiva/index.ts",
     "msg": "No content in AI response"
-   },
-   {
-    "file": "supabase/functions/executar-analise-preditiva/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/executar-relatorios/index.ts",
@@ -139220,6 +139220,18 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/ia.ts",
+    "field": "type",
+    "value": "disabled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/ia_test.ts",
+    "field": "type",
+    "value": "disabled",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/magic-bytes.ts",
     "field": "tipo",
     "value": "pdf",
@@ -141963,6 +141975,18 @@
    },
    {
     "file": "supabase/functions/processar-nf-ocr/index.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-nf-ocr/index.ts",
+    "field": "type",
+    "value": "image_url",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-nf-ocr/index.ts",
     "field": "role",
     "value": "system",
     "kind": "escreve"
@@ -141977,12 +142001,6 @@
     "file": "supabase/functions/processar-nf-ocr/index.ts",
     "field": "type",
     "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/processar-nf-ocr/index.ts",
-    "field": "type",
-    "value": "image_url",
     "kind": "escreve"
    },
    {
@@ -145273,7 +145291,7 @@
     "file": "supabase/functions/calcular-health-score-operacional/index.ts",
     "name": "gerarInsightsIA",
     "params": "score: Record<string, number>",
-    "body": "const apiKey = Deno.env.get('OPENROUTER_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout( 'https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ model: 'google/gemini-3-flash-preview', messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em ma …"
+    "body": "const apiKey = Deno.env.get('DEEPSEEK_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ ...IA_PADRAO, messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.', }, { rol …"
    },
    {
     "file": "supabase/functions/credito-analise/index.ts",
@@ -145374,7 +145392,7 @@
    {
     "file": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     "name": "gerarResumoEmpresa",
-    "params": "supabase: any, OPENROUTER_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string",
+    "params": "supabase: any, DEEPSEEK_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string",
     "body": "// semanaFimExclusive = dia seguinte a semanaFim, para incluir o dia // inteiro de semanaFim nos filtros de created_at (timestamptz). const semanaFimExclusive = new Date(semanaFim + 'T00:00:00Z'); semanaFimExclusive.setUTCDate(semanaFimExclusive.getUTCDate() + 1); const semanaFimExclusiveIso = semanaFimExclusive.toISOString(); // Agrega KPIs últimos 7 dias const { data: receitas, error: errReceitas } = await supabase .from('contas_receber') .select('valor') .eq('empresa_id', empresaId) .gte('dat …"
    },
    {
@@ -203255,6 +203273,10 @@
      "work": [
       "escreve:src/lib/scim/userTemplate.ts",
       "escreve:supabase/functions/scim-server/index.ts"
+     ],
+     "disabled": [
+      "escreve:supabase/functions/_shared/ia.ts",
+      "escreve:supabase/functions/_shared/ia_test.ts"
      ],
      "registration": [
       "escreve:supabase/functions/_shared/webauthn-regras_test.ts"
@@ -281278,7 +281300,7 @@
   },
   "src/lib/__tests__/rate-limit-ia.contract.test.ts": {
    "path": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-   "lines": 62,
+   "lines": 64,
    "is_test": true,
    "rule_comments": [
     "* Contrato do rate limit nas edges que chamam IA externa.",
@@ -302676,6 +302698,39 @@
    "path": "supabase/functions/_shared/http-errors_test.ts",
    "lines": 124
   },
+  "supabase/functions/_shared/ia.ts": {
+   "path": "supabase/functions/_shared/ia.ts",
+   "lines": 37,
+   "exports": [
+    "const IA_CHAT_URL",
+    "const IA_OCR_URL",
+    "const IA_PADRAO",
+    "function lerTextoDoPdf"
+   ],
+   "errors": [
+    "Leitura do PDF falhou (${response.status})",
+    "O PDF não tem texto legível"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Ponto único do provedor de IA: endereço, modelo e opções do DeepSeek."
+  },
+  "supabase/functions/_shared/ia_test.ts": {
+   "path": "supabase/functions/_shared/ia_test.ts",
+   "lines": 34,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    }
+   ]
+  },
   "supabase/functions/_shared/load-tester.ts": {
    "path": "supabase/functions/_shared/load-tester.ts",
    "lines": 79,
@@ -305661,18 +305716,18 @@
   },
   "supabase/functions/analise-fluxo-ia/index.ts": {
    "path": "supabase/functions/analise-fluxo-ia/index.ts",
-   "lines": 342,
+   "lines": 340,
    "exports": [
     "const handler"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "Erro na API: ${aiResp.status}",
-    "OPENROUTER_API_KEY não configurada"
+    "DEEPSEEK_API_KEY não configurada",
+    "Erro na API: ${aiResp.status}"
    ],
    "zod": [
     {
@@ -305824,7 +305879,7 @@
   },
   "supabase/functions/analise-preditiva/index.ts": {
    "path": "supabase/functions/analise-preditiva/index.ts",
-   "lines": 370,
+   "lines": 368,
    "tables": [
     {
      "table": "contas_bancarias",
@@ -305867,7 +305922,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -305910,12 +305965,12 @@
   },
   "supabase/functions/analyze-document/index.ts": {
    "path": "supabase/functions/analyze-document/index.ts",
-   "lines": 221,
+   "lines": 219,
    "exports": [
     "const handler"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -306650,12 +306705,12 @@
   },
   "supabase/functions/benchmarking-setorial/index.ts": {
    "path": "supabase/functions/benchmarking-setorial/index.ts",
-   "lines": 181,
+   "lines": 179,
    "exports": [
     "const handler"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -307332,7 +307387,7 @@
   },
   "supabase/functions/calcular-health-score-operacional/index.ts": {
    "path": "supabase/functions/calcular-health-score-operacional/index.ts",
-   "lines": 334,
+   "lines": 332,
    "tables": [
     {
      "table": "apuracoes_tributarias",
@@ -307425,7 +307480,7 @@
     "has_role"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -307468,7 +307523,7 @@
     {
      "name": "gerarInsightsIA",
      "params": "score: Record<string, number>",
-     "body": "const apiKey = Deno.env.get('OPENROUTER_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout( 'https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ model: 'google/gemini-3-flash-preview', messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em ma …"
+     "body": "const apiKey = Deno.env.get('DEEPSEEK_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ ...IA_PADRAO, messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.', }, { rol …"
     }
    ],
    "pagination": [
@@ -307525,18 +307580,18 @@
   },
   "supabase/functions/categorizar-despesa/index.ts": {
    "path": "supabase/functions/categorizar-despesa/index.ts",
-   "lines": 208,
+   "lines": 206,
    "exports": [
     "const handler"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "Erro na API de IA: ${aiResp.status}",
-    "OPENROUTER_API_KEY não configurada"
+    "DEEPSEEK_API_KEY não configurada",
+    "Erro na API de IA: ${aiResp.status}"
    ],
    "status_values": [
     {
@@ -307753,9 +307808,9 @@
   },
   "supabase/functions/conciliacao-ia/index.ts": {
    "path": "supabase/functions/conciliacao-ia/index.ts",
-   "lines": 287,
+   "lines": 285,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -308364,7 +308419,7 @@
   },
   "supabase/functions/copilot-global/index.ts": {
    "path": "supabase/functions/copilot-global/index.ts",
-   "lines": 371,
+   "lines": 369,
    "tables": [
     {
      "table": "contas_pagar",
@@ -308430,7 +308485,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -308522,7 +308577,7 @@
   },
   "supabase/functions/copilot-tributario/index.ts": {
    "path": "supabase/functions/copilot-tributario/index.ts",
-   "lines": 201,
+   "lines": 202,
    "tables": [
     {
      "table": "user_roles",
@@ -308546,17 +308601,14 @@
      "regime_tributario"
     ]
    },
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "OPENROUTER_API_KEY ausente"
+    "DEEPSEEK_API_KEY ausente"
    ],
    "zod": [
     {
@@ -308902,7 +308954,7 @@
   },
   "supabase/functions/decidir-regime/index.ts": {
    "path": "supabase/functions/decidir-regime/index.ts",
-   "lines": 391,
+   "lines": 392,
    "tables": [
     {
      "table": "empresas",
@@ -308952,7 +309004,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -309978,7 +310030,7 @@
   },
   "supabase/functions/executar-analise-preditiva/index.ts": {
    "path": "supabase/functions/executar-analise-preditiva/index.ts",
-   "lines": 482,
+   "lines": 480,
    "exports": [
     "const handler"
    ],
@@ -310068,15 +310120,15 @@
     "send-push-notification"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI gateway error: ${aiResp.status}",
+    "DEEPSEEK_API_KEY is not configured",
     "Invalid JSON response from AI",
-    "No content in AI response",
-    "OPENROUTER_API_KEY is not configured"
+    "No content in AI response"
    ],
    "status_values": [
     {
@@ -310688,15 +310740,12 @@
   },
   "supabase/functions/expert-agent/index.ts": {
    "path": "supabase/functions/expert-agent/index.ts",
-   "lines": 249,
+   "lines": 250,
    "exports": [
     "const handler"
    ],
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -310928,7 +310977,7 @@
   },
   "supabase/functions/gerar-acoes-recomendadas/index.ts": {
    "path": "supabase/functions/gerar-acoes-recomendadas/index.ts",
-   "lines": 252,
+   "lines": 250,
    "tables": [
     {
      "table": "empresas",
@@ -311007,7 +311056,7 @@
     "detectar_duplicidades_financeiras"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -311913,7 +311962,7 @@
   },
   "supabase/functions/gerar-resumo-executivo-semanal/index.ts": {
    "path": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-   "lines": 318,
+   "lines": 316,
    "tables": [
     {
      "table": "contas_receber",
@@ -311981,7 +312030,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "RESEND_API_KEY",
     "RESEND_FROM",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -312026,7 +312075,7 @@
    "calc_fns": [
     {
      "name": "gerarResumoEmpresa",
-     "params": "supabase: any, OPENROUTER_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string",
+     "params": "supabase: any, DEEPSEEK_API_KEY: string, empresaId: string, semanaInicio: string, semanaFim: string",
      "body": "// semanaFimExclusive = dia seguinte a semanaFim, para incluir o dia // inteiro de semanaFim nos filtros de created_at (timestamptz). const semanaFimExclusive = new Date(semanaFim + 'T00:00:00Z'); semanaFimExclusive.setUTCDate(semanaFimExclusive.getUTCDate() + 1); const semanaFimExclusiveIso = semanaFimExclusive.toISOString(); // Agrega KPIs últimos 7 dias const { data: receitas, error: errReceitas } = await supabase .from('contas_receber') .select('valor') .eq('empresa_id', empresaId) .gte('dat …"
     }
    ],
@@ -312879,12 +312928,12 @@
   },
   "supabase/functions/insights-relatorio/index.ts": {
    "path": "supabase/functions/insights-relatorio/index.ts",
-   "lines": 175,
+   "lines": 173,
    "exports": [
     "const handler"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -314209,7 +314258,7 @@
   },
   "supabase/functions/processar-nf-ocr/index.ts": {
    "path": "supabase/functions/processar-nf-ocr/index.ts",
-   "lines": 207,
+   "lines": 210,
    "tables": [
     {
      "table": "notas_fiscais_ocr",
@@ -314230,7 +314279,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -314343,6 +314392,16 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "image_url",
+     "kind": "escreve"
+    },
+    {
      "field": "role",
      "value": "system",
      "kind": "escreve"
@@ -314355,11 +314414,6 @@
     {
      "field": "type",
      "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "image_url",
      "kind": "escreve"
     },
     {
@@ -318302,7 +318356,7 @@
   },
   "supabase/functions/whatsapp-ia-proativo/index.ts": {
    "path": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "lines": 919,
+   "lines": 917,
    "exports": [
     "interface WhatsappIaProativoDependencies",
     "function createHandler",
@@ -318366,7 +318420,7 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -324919,10 +324973,48 @@
   }
  },
  "git": {
-  "sha": "2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10",
+  "sha": "5a244b2b6e3801f9da898b944616fe459d5f6e91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5a244b2",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)",
+    "files": [
+     ".env.example",
+     "docs/ARCHITECTURE.md",
+     "docs/RUNBOOK.md",
+     "docs/STAGING_MIGRATION.md",
+     "env.manifest.json",
+     "scripts/README.md",
+     "scripts/migrate-functions.sh",
+     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+     "src/lib/arquitetura/grafo-observado.json",
+     "supabase/functions/_shared/ia.ts",
+     "supabase/functions/_shared/ia_test.ts",
+     "supabase/functions/analise-fluxo-ia/auth_test.ts",
+     "supabase/functions/analise-fluxo-ia/index.ts",
+     "supabase/functions/analise-preditiva/index.ts",
+     "supabase/functions/analyze-document/index.ts",
+     "supabase/functions/benchmarking-setorial/index.ts",
+     "supabase/functions/calcular-health-score-operacional/index.ts",
+     "supabase/functions/categorizar-despesa/index.ts",
+     "supabase/functions/conciliacao-ia/index.ts",
+     "supabase/functions/copilot-global/index.ts",
+     "supabase/functions/copilot-tributario/index.ts",
+     "supabase/functions/decidir-regime/index.ts",
+     "supabase/functions/executar-analise-preditiva/index.ts",
+     "supabase/functions/expert-agent/index.ts",
+     "supabase/functions/gerar-acoes-recomendadas/index.ts",
+     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+     "supabase/functions/insights-relatorio/index.ts",
+     "supabase/functions/processar-nf-ocr/index.ts",
+     "supabase/functions/whatsapp-ia-proativo/index.ts",
+     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
+    ]
+   },
    {
     "sha": "2b7dfb2",
     "date": "2026-12-22",
@@ -325281,19 +325373,17 @@
      "scripts/ci/branch-podaveis.mjs",
      "scripts/ci/branch-podaveis.unit.mjs"
     ]
-   },
-   {
-    "sha": "a043dc3",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): dump LGPD vale 10 minutos em vez de 24 horas (#1214)",
-    "files": [
-     "src/pages/CentroPrivacidadeLGPD.tsx",
-     "supabase/functions/processar-solicitacao-lgpd/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/copilot-global/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
+    2
+   ],
    [
     "src/hooks/useRecentItems.ts",
     2
@@ -325311,67 +325401,59 @@
     2
    ],
    [
-    ".github/workflows/graphify-diario.yml",
+    ".env.example",
     1
    ],
    [
-    "docs/ci/README.md",
+    "docs/ARCHITECTURE.md",
     1
    ],
    [
-    "src/components/layout/sidebar/RecentAndFavorites.tsx",
+    "docs/RUNBOOK.md",
     1
    ],
    [
-    "src/components/providers/NavigationTracker.tsx",
+    "docs/STAGING_MIGRATION.md",
     1
    ],
    [
-    "src/hooks/__tests__/useRecentItems.visao.test.tsx",
+    "env.manifest.json",
     1
    ],
    [
-    "src/hooks/__tests__/useRecentItems.empresa.test.tsx",
+    "scripts/README.md",
     1
    ],
    [
-    "src/components/pix-hub/PixDashboardRealtime.tsx",
+    "scripts/migrate-functions.sh",
     1
    ],
    [
-    "src/hooks/__tests__/useVisibleRefetchInterval.test.ts",
+    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
     1
    ],
    [
-    "src/hooks/useAnomaliaDetectionRun.ts",
+    "src/lib/arquitetura/grafo-observado.json",
     1
    ],
    [
-    "src/hooks/useVisibleRefetchInterval.ts",
+    "supabase/functions/_shared/ia.ts",
     1
    ],
    [
-    "src/pages/AdminEdgeHealth.tsx",
+    "supabase/functions/_shared/ia_test.ts",
     1
    ],
    [
-    "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+    "supabase/functions/analise-fluxo-ia/auth_test.ts",
     1
    ],
    [
-    "src/components/contabilidade/SpedEcfHistorico.tsx",
+    "supabase/functions/analise-fluxo-ia/index.ts",
     1
    ],
    [
-    "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
-    1
-   ],
-   [
-    "src/components/contabilidade/sped-ecf-wizard/Step3Download.tsx",
-    1
-   ],
-   [
-    "src/components/layout/DownloadsTray.tsx",
+    "supabase/functions/analise-preditiva/index.ts",
     1
    ]
   ]

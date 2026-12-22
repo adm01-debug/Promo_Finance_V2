@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3271)",
+   "TypeScript (3273)",
    "SQL (1352)",
    "Markdown (260)",
    "JSON (104)",
@@ -1438,6 +1438,7 @@
    "CI_GATE_LOG_SECRET",
    "CNPJA_API_KEY",
    "CRON_DISPATCH_SECRET",
+   "DEEPSEEK_API_KEY",
    "DENO_TESTING",
    "EXTERNAL_SUPABASE_SERVICE_KEY",
    "EXTERNAL_SUPABASE_URL",
@@ -1446,7 +1447,6 @@
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "OPENAI_API_KEY",
-   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
    "PROMO_EVENTOS_CRON_SECRET",
@@ -1515,6 +1515,7 @@
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
    "CNPJA_API_KEY",
    "CRON_DISPATCH_SECRET",
+   "DEEPSEEK_API_KEY",
    "DENO_TESTING",
    "EDGE_FUNCTION_NAME",
    "EDGE_SENTRY_DSN",
@@ -1525,7 +1526,6 @@
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "NFE_CERT_MASTER_KEY_PREV",
-   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
    "PROMO_EVENTOS_CRON_SECRET",
@@ -1678,10 +1678,6 @@
   ],
   "hosts_externos": [
    {
-    "host": "openrouter.ai",
-    "arquivos": 17
-   },
-   {
     "host": "api.resend.com",
     "arquivos": 15
    },
@@ -1751,6 +1747,10 @@
    },
    {
     "host": "api.cnpja.com",
+    "arquivos": 2
+   },
+   {
+    "host": "api.deepseek.com",
     "arquivos": 2
    },
    {
@@ -2271,11 +2271,11 @@
    "CI_GATE_LOG_SECRET",
    "CNPJA_API_KEY",
    "CRON_DISPATCH_SECRET",
+   "DEEPSEEK_API_KEY",
    "EDGE_SENTRY_DSN",
    "MAPBOX_ACCESS_TOKEN",
    "N8N_DISPATCH_SECRET",
    "OPENAI_API_KEY",
-   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
