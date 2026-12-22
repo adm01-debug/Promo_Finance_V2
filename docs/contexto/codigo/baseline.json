@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
+  "commit": "001a941941c0f18ed66dea471361385539959edc",
   "branch": "main",
-  "data_commit": "2026-12-21T18:00:39-03:00",
+  "data_commit": "2026-12-21T22:32:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "001a941",
+    "data": "2026-12-21",
+    "assunto": "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)"
+   },
    {
     "sha": "be90455",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "c6628f1",
     "data": "2026-12-16",
     "assunto": "fix(tributario): conciliacao compara IBS/CBS da nota, nao o ICMS antigo (#1206)"
-   },
-   {
-    "sha": "8ee4676",
-    "data": "2026-12-16",
-    "assunto": "fix(fin18): Bitrix guarda so identificador, sem dado pessoal (#1196)"
    }
   ],
-  "arquivos_mudados_7d": 251,
+  "arquivos_mudados_7d": 231,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",

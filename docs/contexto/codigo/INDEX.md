@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be90455c2920fd20daeed78d2717fd4eee2d0a62` (2026-12-21T18:00:39-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `001a941941c0f18ed66dea471361385539959edc` (2026-12-21T22:32:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -502,11 +502,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (25)
+- docs/qa/05-PROGRESSO.md (24)
 - scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (14)
 - scripts/integrity/baseline/expected-policies.json (14)
-- .github/workflows/ci.yml (12)
+- .github/workflows/ci.yml (13)
 - package.json (12)
 - bun.lock (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
@@ -687,6 +687,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `001a941` fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)
 - 2026-12-21 `be90455` chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)
 - 2026-12-21 `f29e9e4` fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)
 - 2026-12-21 `0aa35b5` infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)
@@ -701,7 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `5f921a6` fix(seg02): whatsapp-ai-analyzer valida a empresa antes de gravar (#1202)
 - 2026-12-18 `1ddbea0` fix(financeiro): quorum de aprovação por faixa de valor (#1179)
 - 2026-12-17 `7550f9f` fix(test): elimina timer pendente do virtualizer no unmount (#1247)
-- 2026-12-17 `4a4d0cc` fix(fis09): heatmap tributario anual com dado real (#1195)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

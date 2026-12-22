@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
+  "sha": "001a941941c0f18ed66dea471361385539959edc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-21 22:24 UTC",
+  "generated_at": "2026-12-22 04:18 UTC",
   "files_total": 5283,
   "code_files": 4757,
   "code_lines": 680268
@@ -324029,10 +324029,19 @@
   }
  },
  "git": {
-  "sha": "be90455c2920fd20daeed78d2717fd4eee2d0a62",
+  "sha": "001a941941c0f18ed66dea471361385539959edc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "001a941",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "be90455",
     "date": "2026-12-21",
@@ -324376,24 +324385,19 @@
      "src/pages/organizacoes/Organizacoes.tsx",
      "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql"
     ]
-   },
-   {
-    "sha": "dbcc4bf",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(ci): retrato do Gate #26 acompanha os 4 indices da #1185 (#1235)",
-    "files": [
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/integrity/baseline/schema-counts.json",
-    3
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
@@ -324462,10 +324466,6 @@
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    1
-   ],
-   [
-    "src/routes/adminPages.ts",
     1
    ]
   ]
