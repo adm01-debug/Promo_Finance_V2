@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f01c55c1fa0a53138d1db556ab0f00126b22ba8a` (2026-12-22T05:22:55-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10` (2026-12-22T10:08:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3271), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (27)
+- linguagens: TypeScript (3271), SQL (1352), Markdown (260), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5263 |
+| arquivos_total | 5264 |
 | arquivos_codigo | 3418 |
 | linhas_codigo | 584593 |
 | rotas | 135 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 1255 |
 | cron_jobs | 42 |
 | testes | 1022 |
-| workflows | 21 |
+| workflows | 22 |
 | scripts | 137 |
 | docs_md | 260 |
 
@@ -503,7 +503,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (23)
-- docs/qa/05-PROGRESSO.md (19)
+- docs/qa/05-PROGRESSO.md (18)
 - env.manifest.json (14)
 - scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (12)
@@ -512,10 +512,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/AdminTelemetria.tsx (9)
+- docs/ci/README.md (8)
 - supabase/config.toml (8)
 - .env.example (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (7)
-- docs/ci/README.md (7)
 - docs/ci/kpi.json (7)
 
 ## Workflows
@@ -530,6 +530,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dependency-review.yml` — Dependency Review (pull_request)
 - `estado-real.yml` — Estado real (CI e edge functions) (push, schedule, workflow_dispatch; cron 38 11 * * 1)
 - `functions-deploy.yml` — Deploy controlado de Edge Function (workflow_dispatch)
+- `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 - `graphify.yml` — Graphify — mapas privados (pull_request, push, workflow_dispatch)
 - `inventario-estado.yml` — Inventário do estado real (semanal) (pull_request, push, schedule, workflow_dispatch; cron 41 9 * * 1)
 - `migration-ledger.yml` — Migration Ledger Check (workflow_dispatch)
@@ -687,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `2b7dfb2` infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)
 - 2026-12-22 `f01c55c` feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)
 - 2026-12-22 `a2976d8` feat(ux): recentes e favoritos por empresa (N-196) (#1287)
 - 2026-12-22 `1ad9dbd` feat(ux): polling pausado fora de foco (N-195) (#1289)
@@ -701,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `c3ff976` feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)
 - 2026-12-20 `ce1e1d6` feat: ação "Pagar via PIX" em Contas a Pagar (RB-228 parte 1) (#1256)
 - 2026-12-18 `4bbb795` docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)
-- 2026-12-18 `cb7712a` feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

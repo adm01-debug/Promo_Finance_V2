@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f01c55c1fa0a53138d1db556ab0f00126b22ba8a",
+  "sha": "2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 08:34 UTC",
-  "files_total": 5297,
+  "generated_at": "2026-12-22 10:16 UTC",
+  "files_total": 5298,
   "code_files": 4771,
   "code_lines": 681850
  },
  "version": "1.3.2",
- "facts_hash": "6c31c4d30fe19c50",
+ "facts_hash": "d041d22adcc84168",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -268,6 +268,14 @@
     "file": ".github/workflows/functions-deploy.yml",
     "name": "Deploy controlado de Edge Function",
     "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/graphify-diario.yml",
+    "name": "Grafo do Graphify (diario)",
+    "triggers": [
+     "schedule",
      "workflow_dispatch"
     ]
    },
@@ -81535,6 +81543,11 @@
     "kind": "GitHub Actions cron",
     "detail": "38 11 * * 1",
     "file": ".github/workflows/estado-real.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "17 6 * * *",
+    "file": ".github/workflows/graphify-diario.yml"
    },
    {
     "kind": "GitHub Actions cron",
@@ -324906,10 +324919,20 @@
   }
  },
  "git": {
-  "sha": "f01c55c1fa0a53138d1db556ab0f00126b22ba8a",
+  "sha": "2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2b7dfb2",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)",
+    "files": [
+     ".github/workflows/graphify-diario.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "f01c55c",
     "date": "2026-12-22",
@@ -325268,19 +325291,6 @@
      "src/pages/CentroPrivacidadeLGPD.tsx",
      "supabase/functions/processar-solicitacao-lgpd/index.ts"
     ]
-   },
-   {
-    "sha": "e839d3e",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): downloads fiscais valem 10 minutos (#1215)",
-    "files": [
-     "src/components/contabilidade/SpedEcfHistorico.tsx",
-     "supabase/functions/exportar-sped-contribuicoes/index.ts",
-     "supabase/functions/gerar-pdf-tributario/index.ts",
-     "supabase/functions/gerar-sped-ecd/index.ts",
-     "supabase/functions/gerar-sped-ecf/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -325293,16 +325303,20 @@
     2
    ],
    [
-    "src/components/contabilidade/SpedEcfHistorico.tsx",
-    2
-   ],
-   [
     ".github/workflows/ci.yml",
     2
    ],
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    ".github/workflows/graphify-diario.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
    ],
    [
     "src/components/layout/sidebar/RecentAndFavorites.tsx",
@@ -325345,6 +325359,10 @@
     1
    ],
    [
+    "src/components/contabilidade/SpedEcfHistorico.tsx",
+    1
+   ],
+   [
     "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
     1
    ],
@@ -325354,14 +325372,6 @@
    ],
    [
     "src/components/layout/DownloadsTray.tsx",
-    1
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/DownloadsTray.test.tsx",
     1
    ]
   ]

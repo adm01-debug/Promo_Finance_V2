@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f01c55c1fa0a53138d1db556ab0f00126b22ba8a",
+  "commit": "2b7dfb2d62fd5e80c99e4e9dd7c1bd664a7f7b10",
   "branch": "main",
-  "data_commit": "2026-12-22T05:22:55-03:00",
+  "data_commit": "2026-12-22T10:08:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2b7dfb2",
+    "data": "2026-12-22",
+    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)"
+   },
    {
     "sha": "f01c55c",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "892a669",
     "data": "2026-12-17",
     "assunto": "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)"
-   },
-   {
-    "sha": "a65c205",
-    "data": "2026-12-17",
-    "assunto": "chore(docs): inventario completo dos orfaos de src/ em 2026-12-17 (#1250)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "env.manifest.json",
@@ -238,6 +238,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
    {
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5263,
+  "arquivos_total": 5264,
   "arquivos_codigo": 3418,
   "linhas_codigo": 584593,
   "rotas": 135,
@@ -341,7 +341,7 @@
   "migrations": 1255,
   "cron_jobs": 42,
   "testes": 1022,
-  "workflows": 21,
+  "workflows": 22,
   "scripts": 137,
   "docs_md": 260
  },

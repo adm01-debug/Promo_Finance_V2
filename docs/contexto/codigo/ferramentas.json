@@ -10,7 +10,7 @@
    "JavaScript (104)",
    "Python (46)",
    "Shell (30)",
-   "YAML (27)"
+   "YAML (28)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -572,6 +572,30 @@
     "actions/checkout",
     "actions/upload-artifact",
     "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/graphify-diario.yml",
+   "nome": "Grafo do Graphify (diario)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "regerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
    ]
   },
   {
