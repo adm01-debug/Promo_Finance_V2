@@ -88,7 +88,13 @@ export function createHandler(deps: HandlerDeps) {
     try {
       raw = await req.json();
     } catch {
+<<<<<<< HEAD
       return respostaJsonMalformado(corsHeaders);
+=======
+      return problem(req, 'VALIDATION_ERROR', 'Payload inválido', [
+        { path: '$', message: 'JSON malformado', code: 'invalid_json' },
+      ]);
+>>>>>>> d7b87375f (chore: absorve os commits pendentes das PRs da familia Bitrix24)
     }
     const validacao = await validateContract(RequestSchema, raw, req);
     if (!validacao.success) return validacao.response;
