@@ -51,42 +51,49 @@ export function PerformanceMetrics() {
   if (isLoading) return <Skeleton className="h-[200px] w-full" />;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Activity className="h-4 w-4" /> Core Web Vitals (24h)
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {metrics?.map((m) => {
-            const rating = getMetricRating(m.metric_name, m.avg_value);
-            return (
-              <div key={m.metric_name} className="flex flex-col gap-1">
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                  {getMetricIcon(m.metric_name)}
-                  {m.metric_name}
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <Activity className="h-4 w-4" /> Core Web Vitals (24h)
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {metrics?.map((m) => {
+              const rating = getMetricRating(m.metric_name, m.avg_value);
+              return (
+                <div key={m.metric_name} className="flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
+                    {getMetricIcon(m.metric_name)}
+                    {m.metric_name}
+                  </div>
+                  <div className="text-xl font-bold">{formatValue(m.metric_name, m.avg_value)}</div>
+                  <Badge
+                    variant={
+                      rating === 'good'
+                        ? 'outline'
+                        : rating === 'poor'
+                          ? 'destructive'
+                          : 'secondary'
+                    }
+                    className="w-fit text-[10px] px-1 h-4"
+                  >
+                    {rating === 'good' ? 'Bom' : rating === 'poor' ? 'Pobre' : 'Melhorar'}
+                  </Badge>
                 </div>
-                <div className="text-xl font-bold">{formatValue(m.metric_name, m.avg_value)}</div>
-                <Badge
-                  variant={
-                    rating === 'good' ? 'outline' : rating === 'poor' ? 'destructive' : 'secondary'
-                  }
-                  className="w-fit text-[10px] px-1 h-4"
-                >
-                  {rating === 'good' ? 'Bom' : rating === 'poor' ? 'Pobre' : 'Melhorar'}
-                </Badge>
-              </div>
-            );
-          })}
-          {(!metrics || metrics.length === 0) && (
-            <p className="text-xs text-muted-foreground col-span-full py-4 text-center">
-              Aguardando coleta de dados de performance...
-            </p>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+              );
+            })}
+            {(!metrics || metrics.length === 0) && (
+              <p className="text-xs text-muted-foreground col-span-full py-4 text-center">
+                Aguardando coleta de dados de performance...
+              </p>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      <NavegacaoPanel />
+    </div>
   );
 }
 
@@ -114,14 +121,25 @@ export function NavegacaoPanel() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <div className="text-xs text-muted-foreground font-medium mb-2">Rotas mais visitadas</div>
+              <div className="text-xs text-muted-foreground font-medium mb-2">
+                Rotas mais visitadas
+              </div>
               <ul className="space-y-1">
                 {(rotas ?? []).slice(0, 10).map((r) => (
-                  <li key={r.url} className="flex items-center justify-between text-xs border-b last:border-0 py-1">
-                    <span className="truncate mr-2" title={r.url}>{caminhoCurto(r.url)}</span>
+                  <li
+                    key={r.url}
+                    className="flex items-center justify-between text-xs border-b last:border-0 py-1"
+                  >
+                    <span className="truncate mr-2" title={r.url}>
+                      {caminhoCurto(r.url)}
+                    </span>
                     <span className="flex items-center gap-2 shrink-0">
-                      <Badge variant="secondary" className="text-[10px] px-1 h-4 tabular-nums">{r.visitas}</Badge>
-                      <span className="text-muted-foreground tabular-nums">{formatarDuracao(r.permanencia_media_ms)}</span>
+                      <Badge variant="secondary" className="text-[10px] px-1 h-4 tabular-nums">
+                        {r.visitas}
+                      </Badge>
+                      <span className="text-muted-foreground tabular-nums">
+                        {formatarDuracao(r.permanencia_media_ms)}
+                      </span>
                     </span>
                   </li>
                 ))}
@@ -131,15 +149,24 @@ export function NavegacaoPanel() {
               <div className="text-xs text-muted-foreground font-medium mb-2 flex items-center gap-1">
                 <Undo2 className="h-3.5 w-3.5" /> Saidas pelo Voltar
               </div>
-              {(!voltar || voltar.length === 0) ? (
-                <p className="text-xs text-muted-foreground py-2">Nenhuma saida pelo Voltar no periodo.</p>
+              {!voltar || voltar.length === 0 ? (
+                <p className="text-xs text-muted-foreground py-2">
+                  Nenhuma saida pelo Voltar no periodo.
+                </p>
               ) : (
                 <ul className="space-y-1">
                   {voltar.slice(0, 10).map((v) => (
-                    <li key={`${v.origem}-${v.metodo}`} className="flex items-center justify-between text-xs border-b last:border-0 py-1">
-                      <span className="truncate mr-2" title={v.origem}>{caminhoCurto(v.origem)}</span>
+                    <li
+                      key={`${v.origem}-${v.metodo}`}
+                      className="flex items-center justify-between text-xs border-b last:border-0 py-1"
+                    >
+                      <span className="truncate mr-2" title={v.origem}>
+                        {caminhoCurto(v.origem)}
+                      </span>
                       <span className="flex items-center gap-2 shrink-0">
-                        <Badge variant="outline" className="text-[10px] px-1 h-4">{v.metodo ?? '?'}</Badge>
+                        <Badge variant="outline" className="text-[10px] px-1 h-4">
+                          {v.metodo ?? '?'}
+                        </Badge>
                         <span className="text-muted-foreground tabular-nums">{v.voltas} ?</span>
                       </span>
                     </li>

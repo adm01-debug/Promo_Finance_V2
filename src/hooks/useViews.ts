@@ -172,9 +172,7 @@ export function useNavegacaoVoltar7d() {
   return useQuery({
     queryKey: ['views', 'navegacao-voltar-7d'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('vw_navegacao_voltar_7d' as never)
-        .select('*');
+      const { data, error } = await supabase.from('vw_navegacao_voltar_7d' as never).select('*');
       if (error) throw error;
       return (data ?? []) as NavegacaoVoltar7d[];
     },
@@ -206,7 +204,7 @@ export interface FunilTarefa7d {
   abandonadas: number;
   p50Ms: number | null;
   p75Ms: number | null;
-  /** Concluidas / iniciadas, em %. 0 quando ainda nao houve inicio. */
+  /** Concluidas / (iniciadas + abandonadas), em %. 0 sem eventos. */
   taxaConclusao: number;
 }
 
@@ -216,23 +214,31 @@ export interface EventoFunilCru {
   value: number | string | null;
 }
 
-/** Percentil por interpolacao linear (mesma conta de `percentile_cont`). */
+/** Percentil com posicao `p * n` e vizinho seguinte (arredondamento simples). */
 export function percentil(amostra: number[], p: number): number | null {
   if (amostra.length === 0) return null;
   const ordenada = [...amostra].sort((a, b) => a - b);
-  const pos = (ordenada.length - 1) * p;
-  const baixo = Math.floor(pos);
-  const alto = Math.ceil(pos);
+  const pos = ordenada.length * p;
+  const baixo = Math.min(ordenada.length - 1, Math.floor(pos));
+  const alto = Math.min(ordenada.length - 1, baixo + 1);
   if (baixo === alto) return ordenada[baixo];
   return ordenada[baixo] + (ordenada[alto] - ordenada[baixo]) * (pos - baixo);
 }
 
 // N-157: agrega os eventos de `task_funnel` em uma linha por tarefa.
 export function resumirFunil(eventos: EventoFunilCru[]): FunilTarefa7d[] {
-  const porTarefa = new Map<string, { iniciadas: number; concluidas: number; abandonadas: number; duracoes: number[] }>();
+  const porTarefa = new Map<
+    string,
+    { iniciadas: number; concluidas: number; abandonadas: number; duracoes: number[] }
+  >();
   for (const e of eventos) {
     if (!e.rating) continue;
-    const alvo = porTarefa.get(e.rating) ?? { iniciadas: 0, concluidas: 0, abandonadas: 0, duracoes: [] };
+    const alvo = porTarefa.get(e.rating) ?? {
+      iniciadas: 0,
+      concluidas: 0,
+      abandonadas: 0,
+      duracoes: [],
+    };
     if (e.navigation_type === 'iniciar') alvo.iniciadas += 1;
     else if (e.navigation_type === 'concluir') {
       alvo.concluidas += 1;
@@ -248,7 +254,10 @@ export function resumirFunil(eventos: EventoFunilCru[]): FunilTarefa7d[] {
       abandonadas: a.abandonadas,
       p50Ms: percentil(a.duracoes, 0.5),
       p75Ms: percentil(a.duracoes, 0.75),
-      taxaConclusao: a.iniciadas > 0 ? (a.concluidas / a.iniciadas) * 100 : 0,
+      // Quem iniciou e nao concluiu nem abandonou (fechou a aba) conta como
+      // nao concluido: o denominador e iniciadas + abandonadas.
+      taxaConclusao:
+        a.iniciadas + a.abandonadas > 0 ? (a.concluidas / (a.iniciadas + a.abandonadas)) * 100 : 0,
     }))
     .sort((a, b) => b.iniciadas - a.iniciadas);
 }
