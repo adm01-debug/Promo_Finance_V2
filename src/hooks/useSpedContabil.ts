@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 export interface ChecklistItem {
   id: string;
@@ -145,6 +146,7 @@ async function postBitrixLog(payload: {
 
 export function useGerarSpedContabil() {
   const qc = useQueryClient();
+  const jobs = useJobsOptional();
   return useMutation({
     mutationFn: async ({
       empresaId,
@@ -209,6 +211,18 @@ export function useGerarSpedContabil() {
         signedUrl: data.url,
         arquivoId: data.arquivo_id ?? null,
       });
+      jobs?.registrarConcluido(
+        {
+          tipo: `sped-${vars.tipo.toLowerCase()}`,
+          label: `SPED ${vars.tipo} ${vars.anoCalendario}`,
+          empresa: data.empresa?.razao_social ?? null,
+        },
+        {
+          url: data.url,
+          fileName: data.file_name,
+          detalhe: `${data.total_linhas} linhas`,
+        }
+      );
       if (!data._silent) openExternal(data.url);
     },
     onError: (e: Error) => toast.error(`Falha ao gerar SPED: ${e.message}`),

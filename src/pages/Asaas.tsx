@@ -43,7 +43,7 @@ import {
   BoletoPreviewDialog,
   QueueHistoryDialog,
 } from './Asaas.parts';
-import { openExternal } from '@/lib/open-external';
+import { useAbrirDownload } from '@/lib/downloads/central-downloads';
 
 const ASAAS_TABS = [
   'cobrancas',
@@ -58,6 +58,7 @@ const ASAAS_TABS = [
 ] as const;
 
 export default function Asaas() {
+  const abrirDownload = useAbrirDownload();
   const [tab, setTab] = useUrlTab('cobrancas', ASAAS_TABS);
   const { data: empresas, isLoading: loadingEmpresas } = useAllEmpresas();
   const empresaId = empresas?.[0]?.id;
@@ -145,7 +146,10 @@ export default function Asaas() {
     try {
       const result = await obterComprovante.mutateAsync(asaasId);
       if (result?.url) {
-        openExternal(result.url);
+        abrirDownload(result.url, {
+          tipo: 'asaas-comprovante',
+          label: `Comprovante Asaas ${asaasId}`,
+        });
       } else {
         toast.error('Comprovante ainda não disponível para esta cobrança');
       }
