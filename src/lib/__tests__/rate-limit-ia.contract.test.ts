@@ -24,7 +24,6 @@ const ENDPOINT_IA =
 // DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts` (URL importada, nao literal na edge).
 const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL|\bIA_(CHAT|OCR)_URL\b/;
 
-
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
     .filter((entrada) => entrada.isDirectory() && entrada.name !== '_shared')
