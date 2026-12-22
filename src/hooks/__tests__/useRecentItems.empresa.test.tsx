@@ -60,9 +60,7 @@ describe('useRecentItems por empresa (N-196)', () => {
   });
 
   it('preserva a lista antiga global migrando para a empresa ativa', () => {
-    store['promo-recent-items'] = JSON.stringify([
-      { path: '/dre', label: 'DRE', timestamp: 1 },
-    ]);
+    store['promo-recent-items'] = JSON.stringify([{ path: '/dre', label: 'DRE', timestamp: 1 }]);
     store['promo-favorite-items'] = JSON.stringify([{ path: '/dre', label: 'DRE' }]);
     authState.currentEmpresaId = 'e1';
 

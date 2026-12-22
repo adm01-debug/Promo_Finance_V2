@@ -69,38 +69,44 @@ export function useRecentItems() {
   }, [recentKey, favoritesKey]);
 
   // Add item to recent
-  const addRecentItem = useCallback((path: string, label: string) => {
-    // Skip dashboard and common routes
-    if (path === '/' || path === '/auth') return;
+  const addRecentItem = useCallback(
+    (path: string, label: string) => {
+      // Skip dashboard and common routes
+      if (path === '/' || path === '/auth') return;
 
-    setRecentItems((prev) => {
-      // Remove if already exists
-      const filtered = prev.filter((item) => item.path !== path);
+      setRecentItems((prev) => {
+        // Remove if already exists
+        const filtered = prev.filter((item) => item.path !== path);
 
-      // Add to front
-      const updated = [{ path, label, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT);
+        // Add to front
+        const updated = [{ path, label, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT);
 
-      localStorage.setItem(recentKey, JSON.stringify(updated));
-      return updated;
-    });
-  }, [recentKey]);
+        localStorage.setItem(recentKey, JSON.stringify(updated));
+        return updated;
+      });
+    },
+    [recentKey]
+  );
 
   // Toggle favorite
-  const toggleFavorite = useCallback((path: string, label: string) => {
-    setFavoriteItems((prev) => {
-      const exists = prev.some((item) => item.path === path);
+  const toggleFavorite = useCallback(
+    (path: string, label: string) => {
+      setFavoriteItems((prev) => {
+        const exists = prev.some((item) => item.path === path);
 
-      let updated: FavoriteItem[];
-      if (exists) {
-        updated = prev.filter((item) => item.path !== path);
-      } else {
-        updated = [...prev, { path, label }];
-      }
+        let updated: FavoriteItem[];
+        if (exists) {
+          updated = prev.filter((item) => item.path !== path);
+        } else {
+          updated = [...prev, { path, label }];
+        }
 
-      localStorage.setItem(favoritesKey, JSON.stringify(updated));
-      return updated;
-    });
-  }, [favoritesKey]);
+        localStorage.setItem(favoritesKey, JSON.stringify(updated));
+        return updated;
+      });
+    },
+    [favoritesKey]
+  );
 
   // Check if item is favorite
   const isFavorite = useCallback(
