@@ -16,6 +16,7 @@ import {
 import { HistoricoRow } from './sped-ecf-historico/HistoricoRow';
 import { ValidacoesDialog } from './sped-ecf-historico/ValidacoesDialog';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 /** FIN-11: obrigação legal — link curto, serve para baixar agora. */
 const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
@@ -28,6 +29,7 @@ interface Props {
 const ECD_PATTERN = /\b(ECD|cross[-\s]?check|K355|L100|hash)\b/i;
 
 export function SpedEcfHistorico({ empresaId }: Props) {
+  const jobs = useJobsOptional();
   const { data: historico = [], isLoading } = useSpedEcfHistorico(empresaId);
   const [errosAbertos, setErrosAbertos] = useState<SpedEcfHistoricoRow | null>(null);
   const [searchAno, setSearchAno] = useState('');
@@ -128,6 +130,14 @@ export function SpedEcfHistorico({ empresaId }: Props) {
       toast.error('Falha ao gerar link');
       return;
     }
+    jobs?.registrarConcluido(
+      {
+        tipo: 'sped-ecf',
+        label: h.storage_path.split('/').pop() || `ECF-${h.ano_calendario}.txt`,
+        empresa: h.razao_social ?? null,
+      },
+      { url: data.signedUrl, fileName: h.storage_path.split('/').pop() ?? null }
+    );
     openExternal(data.signedUrl);
   };
 
