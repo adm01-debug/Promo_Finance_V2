@@ -159,16 +159,24 @@ export function useNavegacao7d() {
   return useQuery({
     queryKey: ['views', 'navegacao-7d'],
     queryFn: async () => {
-      const [rotas, voltas] = await Promise.all([
-        supabase.from('vw_navegacao_7d' as never).select('*'),
-        supabase.from('vw_navegacao_voltar_7d' as never).select('*'),
-      ]);
-      if (rotas.error) throw rotas.error;
-      if (voltas.error) throw voltas.error;
-      return {
-        rotas: (rotas.data ?? []) as NavegacaoRota7d[],
-        voltas: (voltas.data ?? []) as NavegacaoVoltar7d[],
-      };
+      const { data, error } = await supabase.from('vw_navegacao_7d' as never).select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoRota7d[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
+export function useNavegacaoVoltar7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-voltar-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('vw_navegacao_voltar_7d' as never)
+        .select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoVoltar7d[];
     },
     staleTime: STALE_TIMES.dashboard,
     refetchInterval: 60000,
