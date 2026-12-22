@@ -48,7 +48,11 @@ function montar(path: string, scope: EmpresaScopeContextValue | null) {
     </MemoryRouter>
   );
   const resultado = render(
-    scope ? <EmpresaScopeContext.Provider value={scope}>{arvore}</EmpresaScopeContext.Provider> : arvore
+    scope ? (
+      <EmpresaScopeContext.Provider value={scope}>{arvore}</EmpresaScopeContext.Provider>
+    ) : (
+      arvore
+    )
   );
   return resultado;
 }
