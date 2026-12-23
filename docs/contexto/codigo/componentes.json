@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1107,
+ "total": 1108,
  "orfaos": 24,
  "nomes_duplicados": {
   "Accordion": [
@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 177,
+   "linhas": 179,
    "dominio": null,
    "hooks_locais": [
     "useIsMobile",
@@ -12867,7 +12867,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 518,
    "orfao": false
   },
   {
@@ -12916,7 +12916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 615,
+   "usado_por": 616,
    "orfao": false
   },
   {
@@ -12957,7 +12957,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 544,
+   "usado_por": 545,
    "orfao": false
   },
   {
@@ -16393,6 +16393,22 @@
    ],
    "tabelas": [],
    "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PortalClientePublico.tsx",
+   "exports": [
+    "PortalClientePublico"
+   ],
+   "export_default": "PortalClientePublico",
+   "linhas": 240,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [
+    "portal-cliente"
+   ],
    "usado_por": 1,
    "orfao": false
   },

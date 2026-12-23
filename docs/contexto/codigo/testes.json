@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1023,
+ "total": 1024,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 917
+  "unit": 918
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 108
+   "arquivos": 109
   },
   {
    "padrao": "e2e/",
@@ -5317,7 +5317,7 @@
   {
    "arquivo": "src/lib/__tests__/route-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 143,
+   "linhas": 144,
    "testa": [
     "src/components/command-palette/commandPaletteManagement.ts",
     "src/components/command-palette/commandPaletteNavigation.ts",
@@ -8917,6 +8917,16 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/portal-cliente/index.test.ts",
+   "tipo": "unit",
+   "linhas": 178,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/portal-cliente/index.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts",
    "tipo": "unit",
    "linhas": 94,
@@ -10188,7 +10198,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 23,
+  "supabase/functions/_shared/testing/contract-harness.ts": 24,
   "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
   "supabase/functions/_shared/validation.ts": 8,
@@ -10252,6 +10262,7 @@
   "supabase/functions/observabilidade-banco/index.ts": 1,
   "supabase/functions/observabilidade-banco/schema.ts": 1,
   "supabase/functions/open-finance/index.ts": 1,
+  "supabase/functions/portal-cliente/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
   "supabase/functions/receber-venda-aprovada/index.ts": 2,
@@ -10321,6 +10332,7 @@
    "src/pages/NotasFiscais.tsx",
    "src/pages/Orcamentos.tsx",
    "src/pages/PagamentosRecorrentes.tsx",
+   "src/pages/PortalClientePublico.tsx",
    "src/pages/ReformaTributaria.tsx",
    "src/pages/Relatorios.tsx",
    "src/pages/SimuladorAntecipacao.tsx",

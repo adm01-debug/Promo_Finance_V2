@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3a1ef3e07` · branch `main` · 2026-12-23 11:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f186901106` · branch `main` · 2026-12-23 13:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2619,6 +2619,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   'acao', [ z.object({ acao: z.literal('registrar'), referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]
   ```
+- **PortalTokenSchema** (`supabase/functions/portal-cliente/schema.ts`, z.object):
+  ```ts
+  { token: z.string().trim().min(10).max(64), }
+  ```
 - **ReqBodySchema** (`supabase/functions/prever-carga-tributaria/index.ts`, z.object):
   ```ts
   { empresa_id: z.string().uuid(), meses_historico: z.number().int().min(3).max(24).default(12), }
@@ -4718,6 +4722,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const analise = analisarSqlMcp(sql); if (!analise.somenteLeitura) return sql; const semPontoEVirgula = sql.replace(/;\s*$/, ''); return `SELECT * FROM (${semPontoEVirgula}) AS __mcp_limited LIMIT ${limiteSeguro}`;
   ```
+- **ipValido(valor: string | null | undefined)** — `supabase/functions/portal-cliente/index.ts`
+  ```
+  if (!valor) return null; const v = valor.trim(); if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v)) return v; if (/^[0-9a-f:]+$/i.test(v) && v.includes(':')) return v; return null;
+  ```
+- **parcela(atual: number | null, total: number | null)** — `supabase/functions/portal-cliente/index.ts`
+  ```
+  if (!total || total <= 1) return null; return `${atual ?? 1}/${total}`;
+  ```
 - **corpoValido(extra: Record<string, unknown> = {})** — `supabase/functions/receber-venda-aprovada/reenvio_test.ts`
   ```
   
@@ -5542,6 +5554,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `if (value === '7') ini = subDays(hoje, 7);` | `src/pages/DashboardReceber.tsx` |
 | `let ini = subDays(hoje, 30);` | `src/pages/DashboardReceber.tsx` |
 | `setTimeout(() => setCopiedId(null), 2000);` | `src/pages/Expert.tsx` |
+| `setTimeout(() => setCopiado(null), 2000);` | `src/pages/PortalClientePublico.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/pages/admin/ApiManagement.tsx` |
 | `const [fromIso, setFromIso] = useState<string>(subDays(new Date(), 30).toISOString());` | `src/pages/admin/AuditSsoProfileSync.tsx` |
 | `fromIso: subDays(new Date(), 30).toISOString(),` | `src/pages/admin/SSOJitEvents.tsx` |
@@ -5668,8 +5681,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| `from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +8 linhas — lista completa em `context.json` | |
+| … +9 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5813,6 +5825,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `supabase/functions/health/index.ts` |
 | 1 | `supabase/functions/monitor-health/index.ts` |
 | 1 | `supabase/functions/observabilidade-banco/index.ts` |
+| 500 | `supabase/functions/portal-cliente/index.ts` |
 | 1000 | `supabase/functions/processar-solicitacao-lgpd/index.ts` |
 | 1 | `supabase/functions/receber-venda-aprovada/index.ts` |
 | 1000 | `supabase/functions/relatorio-diario-anomalias/index.ts` |
@@ -6217,7 +6230,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7625 testes em 793 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7633 testes em 794 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6521,7 +6534,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx` | 8 | agruparPorFingerprint · soma ocorrências, mantém a maior severidade e o último registro · usa nome + mensagem quando não há fingerprint · RuntimeErrorsPanel … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
-| … +493 linhas — lista completa em `context.json` | | |
+| … +494 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6708,6 +6721,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `invoke(` | `src/pages/ContadorReadonly.tsx` |
 | `asaas` | `src/pages/Integracoes.tsx` |
 | `asaas` | `src/pages/PixHub.tsx` |
+| `invoke(` | `src/pages/PortalClientePublico.tsx` |
 | `asaas` | `src/pages/StatusPage.tsx` |
 | `invoke(` | `src/pages/StatusPage.tsx` |
 | `invoke(` | `src/pages/auth/CorporateOnboarding.hook.ts` |
@@ -6838,8 +6852,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
 | `asaas` | `supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql` |
-| `asaas` | `supabase/migrations/20260728130820_c525ef8a-673f-4f31-a5cb-b2f7eea6fa35.sql` |
-| … +62 linhas — lista completa em `context.json` | |
+| … +63 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7145,4 +7158,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| … +866 linhas — lista completa em `context.json` | |
+| … +868 linhas — lista completa em `context.json` | |

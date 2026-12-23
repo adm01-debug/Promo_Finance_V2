@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3a1ef3e07d90c574e1077139e3dfc4b8f8c72a0",
+  "commit": "f186901106a9b3536bebffb5d9083e0537798723",
   "branch": "main",
-  "data_commit": "2026-12-23T11:54:13Z",
+  "data_commit": "2026-12-23T09:42:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f186901",
+    "data": "2026-12-23",
+    "assunto": "feat(cp14): portal publico do cliente final por link com token (#1310)"
+   },
    {
     "sha": "d3a1ef3",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "cb7712a",
     "data": "2026-12-18",
     "assunto": "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)"
-   },
-   {
-    "sha": "e903733",
-    "data": "2026-12-18",
-    "assunto": "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)"
    }
   ],
-  "arquivos_mudados_7d": 213,
+  "arquivos_mudados_7d": 198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 199
+    "mudancas": 200
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 156
+    "mudancas": 154
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/components/tributario",
@@ -218,6 +218,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 10
    },
@@ -226,8 +230,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 10
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
    },
    {
     "arquivo": ".env.example",
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5273,
-  "arquivos_codigo": 3420,
-  "linhas_codigo": 584894,
-  "rotas": 135,
+  "arquivos_total": 5277,
+  "arquivos_codigo": 3424,
+  "linhas_codigo": 585609,
+  "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
-  "componentes": 1107,
+  "componentes": 1108,
   "hooks": 351,
-  "edge_functions": 123,
+  "edge_functions": 124,
   "tabelas": 365,
   "migrations": 1257,
   "cron_jobs": 42,
-  "testes": 1023,
+  "testes": 1024,
   "workflows": 22,
   "scripts": 137,
   "docs_md": 261
@@ -708,7 +708,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 177
+   "linhas": 179
   },
   "src/__tests__": {
    "arquivos": 3,
@@ -740,15 +740,15 @@
   },
   "src/lib": {
    "arquivos": 619,
-   "linhas": 85049
+   "linhas": 85050
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 326,
-   "linhas": 54087
+   "arquivos": 327,
+   "linhas": 54327
   },
   "src/routes": {
    "arquivos": 19,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 411,
-   "linhas": 77811
+   "arquivos": 414,
+   "linhas": 78283
   },
   "supabase/tests": {
    "arquivos": 2,

@@ -15526,6 +15526,7 @@
     "credito-solicitacao",
     "enviar-sms-cobranca",
     "executar-analise-preditiva",
+    "portal-cliente",
     "receber-venda-aprovada",
     "whatsapp-ia-proativo"
    ],
@@ -18478,6 +18479,7 @@
     "executar-relatorios",
     "gerar-alertas",
     "gerar-resumo-executivo-semanal",
+    "portal-cliente",
     "receber-venda-aprovada",
     "whatsapp-ia-proativo"
    ],
@@ -39644,7 +39646,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "portal-cliente"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -39819,7 +39823,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "portal-cliente"
+   ],
    "triggers": [
     "set_updated_at_a3e34a0da7a4b2d1563e"
    ],

@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2418,
- "arestas": 10625,
+ "nos": 2421,
+ "arestas": 10640,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 617
+   "importado_por": 618
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 545
+   "importado_por": 546
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 518
+   "importado_por": 519
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 386
+   "importado_por": 387
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -58,11 +58,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 122
+   "importado_por": 123
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -77,15 +77,15 @@
    "importado_por": 101
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 90
-  },
-  {
    "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
+   "importado_por": 91
+  },
+  {
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 90
   },
   {
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/hooks/useFinancialData.ts",

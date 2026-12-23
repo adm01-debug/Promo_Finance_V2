@@ -99,6 +99,7 @@
    "src/pages/Auth.tsx",
    "src/pages/ContadorReadonly.tsx",
    "src/pages/NotFound.tsx",
+   "src/pages/PortalClientePublico.tsx",
    "src/pages/ResetPassword.tsx",
    "src/pages/StatusPage.tsx",
    "src/pages/ThemeDiagnostics.tsx",
@@ -11394,6 +11395,12 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useFinancialData.ts"
   ],
+  "src/pages/PortalClientePublico.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/pages/ReformaTributaria.tsx": [
    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx"
   ],
@@ -14145,6 +14152,20 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/zod.ts"
+  ],
+  "supabase/functions/portal-cliente/index.ts": [
+   "supabase/functions/_shared/contract-validator.ts",
+   "supabase/functions/_shared/correlation.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/rate-limit-auth.ts",
+   "supabase/functions/portal-cliente/schema.ts"
+  ],
+  "supabase/functions/portal-cliente/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/prever-carga-tributaria/index.ts": [

@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 135,
+  "urls": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 134
+  "lazy": 135
  },
  "urls": [
   {
@@ -8375,6 +8375,42 @@
    "arquivos_puxados": 77
   },
   {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/portal/:token",
+   "componente": "PortalClientePublico",
+   "arquivo": "src/pages/PortalClientePublico.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useMemo",
+    "useMotionValue",
+    "useSpring",
+    "useState",
+    "useTransform"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
+   "rpcs": [],
+   "edges": [
+    "portal-cliente"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 14
+  },
+  {
    "protegida": true,
    "wrappers": [
     "ProtectedRoute"
@@ -13633,6 +13669,7 @@
   "PfVinculada": "src/pages/tributario/PfVinculada.tsx",
   "PisCofinsCreditosPage": "src/pages/tributario/PisCofinsCreditos.tsx",
   "PixHub": "src/pages/PixHub.tsx",
+  "PortalClientePublico": "src/pages/PortalClientePublico.tsx",
   "PortalTokensPage": "src/pages/clientes/PortalTokens.tsx",
   "PreferenciasDigestPage": "src/pages/tributario/PreferenciasDigest.tsx",
   "ProjecaoReformaPage": "src/pages/tributario/ProjecaoReforma.tsx",

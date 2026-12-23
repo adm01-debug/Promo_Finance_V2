@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3273)",
+   "TypeScript (3277)",
    "SQL (1358)",
    "Markdown (261)",
    "JSON (104)",
@@ -2347,6 +2347,7 @@
    "monitorar-erros-frontend",
    "n8n-callback",
    "notify-performance-alert",
+   "portal-cliente",
    "prever-carga-tributaria",
    "receber-venda-aprovada",
    "reprocessar-creditos-ibscbs",
@@ -2629,6 +2630,7 @@
    "/contador/:token",
    "/convite/:token",
    "/design-system-debug",
+   "/portal/:token",
    "/reset-password",
    "/status",
    "/theme-diagnostics"

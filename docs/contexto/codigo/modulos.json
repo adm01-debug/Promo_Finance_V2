@@ -12080,9 +12080,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 110,
+   "arquivos": 111,
    "testes": 1,
-   "linhas": 21263,
+   "linhas": 21503,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -12149,6 +12149,7 @@
     "/orcamentos",
     "/pagamentos-recorrentes",
     "/pix-hub",
+    "/portal/:token",
     "/reforma-tributaria",
     "/reforma-tributaria/:tab",
     "/relatorios",
@@ -12163,7 +12164,7 @@
     "/vendedores"
    ],
    "rotas_http": [],
-   "componentes": 89,
+   "componentes": 90,
    "hooks_locais": [
     "useAbrirDownload",
     "useAcoesRecomendadas",
@@ -12664,6 +12665,7 @@
     "notify-saved-filter",
     "observabilidade-banco",
     "open-finance",
+    "portal-cliente",
     "processar-fila-cobrancas",
     "processar-nf-ocr",
     "processar-solicitacao-lgpd",
@@ -13010,6 +13012,7 @@
     "edges": [
      "benchmarking-setorial",
      "health",
+     "portal-cliente",
      "sso-callback",
      "sync-profile-to-bitrix",
      "validar-token-contador"

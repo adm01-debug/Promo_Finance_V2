@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (132)"
+   "src/pages (133)"
   ],
   "componentes": [
    "src/components (876)",
-   "src/pages (223)",
+   "src/pages (224)",
    "src/hooks (3)"
   ],
   "hooks": [
@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (699)",
    "outro (157)",
-   "co-localizado (*.test) (108)"
+   "co-localizado (*.test) (109)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -45,9 +45,9 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (81%)"
  },
- "barrels_index": 44,
+ "barrels_index": 45,
  "extensao_componentes": [
-  ".tsx (1107)"
+  ".tsx (1108)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cp14): portal publico do cliente final por link com token (#1310)",
    "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)",
    "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)",
    "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)",
-   "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)"
+   "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
