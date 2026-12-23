@@ -77,6 +77,20 @@ async function fetchCnpjaWithRetry(
   throw lastError ?? new Error('CNPJá: falha desconhecida após retries');
 }
 
+/** Lê o cache vigente sem chamar o provedor. Devolve `null` quando não há entrada válida. */
+async function lerCache(
+  admin: ReturnType<typeof createClient>,
+  cnpj: string
+): Promise<{ data: unknown; fetched_at: string } | null> {
+  const { data } = await admin
+    .from('cnpja_cache')
+    .select('data, fetched_at, expires_at')
+    .eq('cnpj', cnpj)
+    .gt('expires_at', new Date().toISOString())
+    .maybeSingle();
+  return (data as { data: unknown; fetched_at: string } | null) ?? null;
+}
+
 Deno.serve(
   withEdgeObservability('cnpja-lookup', async (req: Request) => {
     const corsHeaders = corsHeadersPara(req);
@@ -137,13 +151,7 @@ Deno.serve(
       const forcarReconsulta = validation.data.force === true;
       let cached: { data: unknown; fetched_at: string } | null = null;
       if (!forcarReconsulta) {
-        const { data } = await admin
-          .from('cnpja_cache')
-          .select('data, fetched_at, expires_at')
-          .eq('cnpj', cnpj)
-          .gt('expires_at', new Date().toISOString())
-          .maybeSingle();
-        cached = data ?? null;
+        cached = await lerCache(admin, cnpj);
       }
 
       if (cached) {
