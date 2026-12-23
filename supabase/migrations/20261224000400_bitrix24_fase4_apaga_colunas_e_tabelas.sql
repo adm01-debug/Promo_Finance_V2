@@ -13,7 +13,13 @@
 --   * bitrix24_stage_mappings NAO e apagada: desde 20261214100600 ela guarda o
 --     status interno do titulo (status_interno <-> lalamove_status) e tem
 --     gatilho proprio (fn_bitrix_stage_mappings_sync_status);
---   * todas as colunas de negocio com 0 valores preenchidos;
+--   * todas as colunas de negocio com 0 valores preenchidos, com uma excecao
+--     medida em 2026-12-23 no projeto bwwbeyolnnzppeuhgkcd:
+--     elisao_tarefas_acionaveis.bitrix_sync_status tem 5 linhas
+--     (todas de 2026-07-29) com o valor 'pendente' e bitrix_task_id NULL —
+--     tarefas que ficaram na fila de uma sincronizacao que nunca rodou e
+--     nunca chegaram ao Bitrix. Essa coluna so aceita 'pendente' e
+--     'nao_sincronizado'; qualquer 'sincronizado'/'erro' aborta;
 --   * as colunas notificacoes do Bitrix em alert_configurations
 --     (notify_bitrix24_task = false em 100% das linhas, bitrix24_user_ids NULL).
 -- As colunas de business que nunca existiram em producao (contas_pagar,
@@ -79,6 +85,22 @@ BEGIN
     -- existir e configuracao que ainda aponte o aviso para o Bitrix24.
     IF alvo.coluna = 'notify_bitrix24_task' THEN
       EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS TRUE', alvo.tabela, alvo.coluna)
+        INTO n;
+    -- excecao medida em producao em 2026-12-23: 5 linhas de
+    -- elisao_tarefas_acionaveis (todas de 2026-07-29) com
+    -- bitrix_sync_status = 'pendente' e bitrix_task_id NULL — ficaram
+    -- esperando uma sincronizacao que nunca aconteceu e nunca chegaram ao
+    -- Bitrix. Nenhum codigo le essa coluna (so migrations antigas). O que nao
+    -- pode existir e uma tarefa que tenha ido ao Bitrix: bitrix_task_id,
+    -- bitrix_sync_erro e bitrix_sync_status = 'sincronizado' continuam
+    -- abortando se aparecer qualquer linha.
+    ELSIF alvo.tabela = 'elisao_tarefas_acionaveis' AND alvo.coluna = 'bitrix_sync_status' THEN
+      EXECUTE format($f$
+        SELECT count(*) FROM public.%I
+         WHERE %I IS NOT NULL
+           AND %I <> 'pendente'
+           AND %I <> 'nao_sincronizado'
+      $f$, alvo.tabela, alvo.coluna, alvo.coluna, alvo.coluna)
         INTO n;
     ELSE
       EXECUTE format('SELECT count(*) FROM public.%I WHERE %I IS NOT NULL', alvo.tabela, alvo.coluna)
