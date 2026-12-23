@@ -15,6 +15,7 @@ import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 const log = createLogger('overlay-rejeicoes-auditoria');
 
 const RejeicaoSchema = z.object({
@@ -38,6 +39,8 @@ const RejeicaoSchema = z.object({
 const BodySchema = z.discriminatedUnion('acao', [
   z.object({
     acao: z.literal('registrar'),
+    // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa.
+    empresaId: z.string().uuid(),
     referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     rejeicoes: z.array(RejeicaoSchema).max(1000),
   }),
@@ -113,6 +116,19 @@ Deno.serve(
       }
 
       if (body.acao === 'resolver') {
+        // Manager só resolve rejeição de empresa a que está vinculado (mesma
+        // regra da RLS: admin global, demais por empresa_acessivel).
+        if (!isAdmin) {
+          const { data: alvo, error: alvoError } = await admin
+            .from('overlay_rejeicoes_auditoria')
+            .select('empresa_id')
+            .eq('id', body.id)
+            .maybeSingle();
+          if (alvoError) return res({ error: 'read_failed' }, 500);
+          if (!alvo) return res({ error: 'not_found' }, 404);
+          const vinculo = await exigirVinculoEmpresa(userId, alvo.empresa_id as string, req);
+          if (!vinculo.ok) return vinculo.resposta;
+        }
         const { error } = await admin
           .from('overlay_rejeicoes_auditoria')
           .update({
@@ -132,11 +148,15 @@ Deno.serve(
 
       // acao === "registrar"
       const { referencia, rejeicoes } = body;
+      const vinculo = await exigirVinculoEmpresa(userId, body.empresaId, req);
+      if (!vinculo.ok) return vinculo.resposta;
+      const empresaId = vinculo.dados.empresaId;
       if (rejeicoes.length === 0) return res({ inseridos: 0, atualizados: 0 });
 
       const { data: existentes, error: readError } = await admin
         .from('overlay_rejeicoes_auditoria')
         .select('id, catalogo, identificador, campo, motivo, ocorrencias')
+        .eq('empresa_id', empresaId)
         .eq('referencia', referencia);
       if (readError) {
         log.error('[auditoria-overlay] falha ao ler existentes', {
@@ -174,6 +194,7 @@ Deno.serve(
           continue;
         }
         novos.push({
+          empresa_id: empresaId,
           catalogo: r.catalogo,
           identificador: r.identificador,
           descricao: r.descricao ?? null,
