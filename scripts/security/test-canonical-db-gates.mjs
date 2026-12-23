@@ -675,6 +675,9 @@ export function evaluateWriteWithoutRolePolicies(
     const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
     if (comPapel.length === 0) continue;
     for (const frouxa of policies) {
+      // RESTRICTIVE so restringe: uma irmã `false` (ex.: _sem_delete) bloqueia a
+      // ação em vez de anular a permissiva, então não é frouxa para este gate.
+      if (isRestrictive(frouxa)) continue;
       if (isTruthyFlag(frouxa.temPapel ?? frouxa.tem_papel) || allowedKeys.has(policyKey(frouxa))) {
         continue;
       }
@@ -695,6 +698,10 @@ export function evaluateWriteWithoutRolePolicies(
 
 function nomePolicy(row) {
   return String(row.policyName ?? row.policyname);
+}
+
+function isRestrictive(row) {
+  return String(row.permissive ?? '').trim().toUpperCase() === 'RESTRICTIVE';
 }
 
 function isTruthyFlag(value) {
@@ -997,6 +1004,7 @@ export async function runCanonicalDbGates({
         tablename,
         policyname,
         cmd,
+        permissive,
         pg_catalog.array_to_string(roles, ',') AS roles_csv,
         (
           COALESCE(qual, '') ILIKE '%has_role%'
@@ -1070,6 +1078,7 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
+        permissive: row.permissive,
         temPapel: row.tem_papel,
       }))
     ),
