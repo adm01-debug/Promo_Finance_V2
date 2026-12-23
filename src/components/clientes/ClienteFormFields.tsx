@@ -148,23 +148,11 @@ export function ClienteFormFields({ form }: Props) {
                   />
                 </div>
               </FormControl>
-              <div className="flex flex-wrap items-center gap-2">
-                <BotaoBuscarCnpj cnpj={String(field.value ?? '')} onResultado={aplicarConsulta} />
-                {consulta && (
-                  <>
-                    <SituacaoCadastralBadge
-                      situacao={consulta.data.situacaoCadastral}
-                      consultadoEm={consulta.cachedAt ?? new Date().toISOString()}
-                      origem={consulta.cached ? 'cache' : undefined}
-                    />
-                    <BotaoBuscarCnpj
-                      cnpj={String(field.value ?? '')}
-                      onResultado={aplicarConsulta}
-                      forcarReconsulta
-                    />
-                  </>
-                )}
-              </div>
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
               <FormMessage />
             </FormItem>
           )}
