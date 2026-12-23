@@ -7,7 +7,10 @@
  *     "patch": { "status": "doing", "prazo": "..." } }
  *
  * Quem decide conflito é a `versao` (versão velha → 409). Campo travado, campo
- * fora da lista e "concluir à mão" uma tarefa que só fecha por evento → 422.
+ * fora da lista, "concluir à mão" uma tarefa que só fecha por evento e mover
+ * para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem
+ * motivo da lista do quadro (A-04, `patch.motivo_cancelamento`) e concluir sem o
+ * resultado que o quadro exige (A-06, `patch.resultado`) → 422.
  */
 import type { BancoTarefas } from './banco.ts';
 import { json, lerPostAssinado, UUID } from './http.ts';
@@ -19,6 +22,12 @@ const STATUS_HTTP: Record<string, number> = {
   campo_travado: 422,
   conclusao_por_evento: 422,
   checklist_obrigatorio: 422,
+  coluna_cheia: 422,
+  limite_por_pessoa: 422,
+  coluna_incoerente: 422,
+  motivo_cancelamento_obrigatorio: 422,
+  motivo_cancelamento_invalido: 422,
+  resultado_obrigatorio: 422,
 };
 
 export function criarHandlerApi(opts: {

@@ -8,6 +8,13 @@
  * foi editado, criado ou apagado. Mudança no módulo só entra por PR em
  * adm01-debug/promo-tarefas e chega aqui por um novo `vendor-sync`.
  *
+ * Com `--kit <raiz do promo-tarefas>` a conferência deixa de ser contra o
+ * próprio lock e passa a ser contra o manifesto publicado da versão que o lock
+ * declara (`manifesto/<versao>.json` no kit): reprova `hash_divergente
+ * <arquivo>` quando a cópia não bate com o manifesto daquela versão, e
+ * `kit_atrasado <versao do lock> < <versao do kit>` quando o kit já publicou
+ * versão mais nova, nomeando os arquivos que mudaram.
+ *
  * Este arquivo é copiado igual para cada sistema; não depende de nada além do Node.
  */
 import crypto from 'node:crypto';
@@ -63,16 +70,22 @@ export function conferir(raizDoSistema) {
       else if (atual.arquivos[rel] !== h) daPasta.push(`${registro.destino}/${rel}: editado`);
     }
     for (const rel of Object.keys(atual.arquivos)) {
-      if (!(rel in esperados)) daPasta.push(`${registro.destino}/${rel}: criado fora do promo-tarefas`);
+      if (!(rel in esperados))
+        daPasta.push(`${registro.destino}/${rel}: criado fora do promo-tarefas`);
     }
     // Lock adulterado (lista de arquivos batendo, hash total não): ainda é reprovação.
     if (daPasta.length === 0) daPasta.push(`${nome}: hash diferente do lock (${registro.destino})`);
     problemas.push(...daPasta);
   }
-  if (Object.keys(lock.pastas ?? {}).length === 0) problemas.push(`${NOME_DO_LOCK} sem pastas registradas`);
+  if (Object.keys(lock.pastas ?? {}).length === 0)
+    problemas.push(`${NOME_DO_LOCK} sem pastas registradas`);
   return problemas;
 }
 
+/**
+ * Compara a cópia com o manifesto publicado pelo kit, em vez do lock local.
+ * `raizDoKit` é um checkout do adm01-debug/promo-tarefas.
+ */
 export function conferirContraManifesto(raizDoSistema, raizDoKit) {
   const caminhoDoLock = path.join(raizDoSistema, NOME_DO_LOCK);
   if (!fs.existsSync(caminhoDoLock)) return [`${NOME_DO_LOCK} não encontrado em ${raizDoSistema}`];
@@ -88,22 +101,8 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
   const daVersaoDoLock = doManifesto(lock.versao);
   if (!daVersaoDoLock) problemas.push(`manifesto_ausente ${lock.versao}`);
 
-  // Só o que ESTE sistema recebeu: o manifesto publica todas as pastas do kit, e
-  // conferir as que nunca foram copiadas acusaria "apagado na cópia" à toa.
-  // Lock sem pastas registradas (formato antigo) não declara escopo: confere tudo.
-  const recebidas = Object.keys(lock.pastas ?? {});
-  const noEscopo = (origemRel) => recebidas.length === 0 || recebidas.includes(origemRel);
-  // Pasta que o lock diz ter recebido e o manifesto não publica não passa calada.
-  if (daVersaoDoLock) {
-    for (const origemRel of recebidas) {
-      if (!daVersaoDoLock.pastas?.[origemRel])
-        problemas.push(`pasta_ausente_no_manifesto ${origemRel}`);
-    }
-  }
-
   // A cópia tem de bater com o manifesto da versão que ela mesma declara.
   for (const [origemRel, registro] of Object.entries(daVersaoDoLock?.pastas ?? {})) {
-    if (!noEscopo(origemRel)) continue;
     const pasta = path.join(raizDoSistema, registro.destino);
     const atual = hashDaPasta(pasta);
     for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
@@ -122,7 +121,6 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
     const atrasados = [];
     const novo = doManifesto(versaoDoKit);
     for (const [origemRel, registro] of Object.entries(novo?.pastas ?? {})) {
-      if (!noEscopo(origemRel)) continue;
       const antigo = daVersaoDoLock?.pastas?.[origemRel]?.arquivos ?? {};
       for (const [rel, h] of Object.entries(registro.arquivos ?? {})) {
         if (antigo[rel] !== h) atrasados.push(`${origemRel}/${rel}`);
@@ -139,19 +137,11 @@ export function conferirContraManifesto(raizDoSistema, raizDoKit) {
   return problemas;
 }
 
-const executadoDireto = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const executadoDireto =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (executadoDireto) {
   const iKit = process.argv.indexOf('--kit');
-  if (iKit !== -1 && (!process.argv[iKit + 1] || process.argv[iKit + 1].startsWith('--'))) {
-    console.error(
-      'check-promo-tarefas: --kit pede o caminho de um checkout do adm01-debug/promo-tarefas.'
-    );
-    console.error(
-      'uso: node scripts/check-promo-tarefas.mjs [raiz-do-sistema] --kit <checkout do promo-tarefas>'
-    );
-    process.exit(2);
-  }
-  const raizDoKit = iKit === -1 ? null : path.resolve(process.argv[iKit + 1]);
+  const raizDoKit = iKit === -1 ? null : path.resolve(process.argv[iKit + 1] ?? '.');
   const posicional = process.argv
     .slice(2)
     .find((a) => !a.startsWith('--') && a !== process.argv[iKit + 1]);
@@ -159,25 +149,14 @@ if (executadoDireto) {
   const problemas = raizDoKit ? conferirContraManifesto(raiz, raizDoKit) : conferir(raiz);
   if (problemas.length) {
     console.error(
-      'check-promo-tarefas: a c\u00f3pia vendor do promo-tarefas foi alterada neste reposit\u00f3rio.'
+      'check-promo-tarefas: a cópia vendor do promo-tarefas foi alterada neste repositório.'
     );
     for (const p of problemas) console.error(raizDoKit ? `ERRO ${p}` : `  - ${p}`);
-    console.error(
-      'Mudan\u00e7a no m\u00f3dulo s\u00f3 por PR em adm01-debug/promo-tarefas + novo vendor-sync.'
-    );
-    if (problemas.some((p) => p.startsWith('kit_atrasado'))) {
-      const recebidas = Object.keys(
-        JSON.parse(fs.readFileSync(path.join(raiz, NOME_DO_LOCK), 'utf8')).pastas ?? {}
-      );
-      console.error(
-        `kit_atrasado: o kit publicou vers\u00e3o mais nova que a c\u00f3pia. Para atualizar, no checkout do kit (${raizDoKit}):`
-      );
-      console.error(
-        `  node scripts/vendor-sync.mjs ${raiz}${recebidas.length ? ` --pastas=${recebidas.join(',')}` : ''}`
-      );
-    }
+    console.error('Mudança no módulo só por PR em adm01-debug/promo-tarefas + novo vendor-sync.');
     process.exit(1);
   }
   const lock = JSON.parse(fs.readFileSync(path.join(raiz, NOME_DO_LOCK), 'utf8'));
-  console.log(`check-promo-tarefas: ok (versão ${lock.versao}, commit ${lock.commit ?? 'desconhecido'})`);
+  console.log(
+    `check-promo-tarefas: ok (versão ${lock.versao}, commit ${lock.commit ?? 'desconhecido'})`
+  );
 }

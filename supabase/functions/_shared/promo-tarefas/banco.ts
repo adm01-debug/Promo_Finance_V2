@@ -14,11 +14,17 @@ export interface ResultadoDoEvento {
   repetido: boolean;
   criadas: string[];
   concluidas: string[];
+  /** A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */
+  retidas?: Array<{ tarefa_id: string; coluna_id: string; motivo: 'coluna_cheia' }>;
 }
 
 export interface ResultadoAtualizacao {
   ok: boolean;
-  erro?: 'nao_encontrada' | 'versao_desatualizada' | 'campo_nao_permitido' | 'campo_travado' | 'conclusao_por_evento' | 'checklist_obrigatorio';
+  erro?:
+    | 'nao_encontrada' | 'versao_desatualizada' | 'campo_nao_permitido' | 'campo_travado'
+    | 'conclusao_por_evento' | 'checklist_obrigatorio'
+    | 'coluna_cheia' | 'limite_por_pessoa' | 'coluna_incoerente'
+    | 'motivo_cancelamento_obrigatorio' | 'motivo_cancelamento_invalido' | 'resultado_obrigatorio';
   versao?: number;
   campo?: string;
 }
@@ -39,5 +45,14 @@ export function travaDoErro(erro: unknown): ResultadoAtualizacao['erro'] | null 
   const texto = JSON.stringify(erro ?? '') + String((erro as { message?: string })?.message ?? '');
   if (texto.includes('conclusao_por_evento') || texto.includes('só conclui pelo evento')) return 'conclusao_por_evento';
   if (texto.includes('checklist_obrigatorio') || texto.includes('item obrigatório pendente')) return 'checklist_obrigatorio';
+  // A-05 (tarefas_conferir_coluna): a API responde recusa (422), não falha 500.
+  if (texto.includes('coluna_cheia')) return 'coluna_cheia';
+  if (texto.includes('limite_por_pessoa')) return 'limite_por_pessoa';
+  if (texto.includes('coluna_incoerente')) return 'coluna_incoerente';
+  // A-04 / A-06 (tarefas_conferir_fechamento): cancelar sem motivo da lista e
+  // concluir sem o resultado que o quadro exige também são recusa (422).
+  if (texto.includes('motivo_cancelamento_obrigatorio')) return 'motivo_cancelamento_obrigatorio';
+  if (texto.includes('motivo_cancelamento_invalido')) return 'motivo_cancelamento_invalido';
+  if (texto.includes('resultado_obrigatorio')) return 'resultado_obrigatorio';
   return null;
 }
