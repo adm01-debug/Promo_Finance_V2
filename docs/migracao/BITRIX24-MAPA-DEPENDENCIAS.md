@@ -1,10 +1,10 @@
 # Mapa exaustivo das dependências do Bitrix24
 
 Levantamento feito sobre `origin/main` (commit `69e0b5ae0`) em 2026-12-23, como
-insumo obrigatório da regra do dono: *"só remova ou desligue uma integração com o
+insumo obrigatório da regra do dono: _"só remova ou desligue uma integração com o
 Bitrix24 depois que o substituto estiver implementado, testado e funcionando, e
 depois que os dados necessários tiverem sido migrados e conferidos. Nenhuma
-funcionalidade nova deve ser construída dependendo do Bitrix24."*
+funcionalidade nova deve ser construída dependendo do Bitrix24."_
 
 Este documento **não** substitui o registro de execução da substituição (que
 acompanha as migrations e a PR que a implementa). Ele responde a uma pergunta
@@ -16,14 +16,14 @@ histórico inerte** — para que nenhuma remoção se apoie em suposição.
 Busca case-insensitive por `bitrix` em `src/`, `supabase/`, `scripts/` e
 `.github/` da `main`:
 
-| Área | Arquivos que citam Bitrix |
-| --- | --- |
-| `supabase/migrations/` | 64 |
-| `src/` (componentes, páginas, hooks, lib) | 69 |
-| `supabase/functions/` | 44 |
-| `scripts/` | 17 |
-| `.github/` | 2 |
-| **Total** | **198** |
+| Área                                      | Arquivos que citam Bitrix |
+| ----------------------------------------- | ------------------------- |
+| `supabase/migrations/`                    | 64                        |
+| `src/` (componentes, páginas, hooks, lib) | 69                        |
+| `supabase/functions/`                     | 44                        |
+| `scripts/`                                | 17                        |
+| `.github/`                                | 2                         |
+| **Total**                                 | **198**                   |
 
 Esses 198 **não** são 198 dependências: a maioria são migrations históricas
 (imutáveis por contrato do ledger) e comentários. O que decide a substituição é
@@ -31,27 +31,44 @@ a seção 2.
 
 ## 2. Código vivo — o que realmente fala com o Bitrix24
 
-Busca por chamada HTTP real (`bitrix24.com`, `oauth/bitrix`, `/rest/<n>/`):
+Busca por chamada HTTP real (`bitrix24.com`, `oauth/bitrix`, `/rest/<n>/`,
+`fetch(`, `BITRIX24_DOMAIN`) separando código de produção de testes e fixtures:
 
-- **Nenhum arquivo de produção.** Todas as ocorrências estão em testes e
-  fixtures (`bitrix24-webhook/__contracts__/valid/*.json`,
+- **Testes/fixtures** (não executam em produção): `bitrix24-webhook/__contracts__/valid/*.json`,
   `bitrix24-sync/index.test.ts`, `src/lib/bitrix/__tests__/conexao.test.ts`,
-  `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`).
+  `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`.
+- **Código de produção, SIM** — 5 edge functions fazem `fetch()` para o REST do
+  Bitrix e estão registradas no `.github/workflows/functions-deploy.yml`
+  (deploy automático). Contagem medida em `origin/main` por função:
 
-Conclusão verificável: **o hub nunca foi ligado em produção**. O que existe é
-superfície de produto (telas que prometiam "Enviar para o Bitrix") e
-encanamento dormente.
+| Função                       | `fetch(` | `BITRIX24_DOMAIN` |
+| ------------------------------- | -------- | ----------------- |
+| `enviar-bitrix24-tributario`    | 1        | 2                 |
+| `log-sped-bitrix24`             | 1        | 2                 |
+| `sincronizar-anomalia-bitrix24` | 1        | 1                 |
+| `sync-profile-to-bitrix`        | 3        | 1                 |
+| `bitrix24-sync`                 | 2        | 1                 |
+
+Total: **8 chamadas HTTP reais** em 5 funções deployadas. Consumidores na UI:
+`src/hooks/usePdfTributario.ts` (já tem `canal: 'zapp' | 'bitrix24'`),
+`src/hooks/useSincronizarAnomaliaBitrix.ts`, `src/hooks/useSpedContabil.ts`,
+`src/pages/MeuPerfil.tsx`.
+
+**Correção de uma versão anterior deste mapa**, que afirmava "o hub nunca foi
+ligado em produção": era verdade para o **hub de UI**, não para estas 5 funções.
+A tela prometia "Enviar para o Bitrix" e o encanamento **não era dormente** —
+estava ativo e disparado por 4 pontos da interface.
 
 ### 2.1 Edge functions
 
-| Função | Papel hoje | Destino |
-| --- | --- | --- |
-| `bitrix24-sync` | sincronização com a API do Bitrix; consome `BITRIX24_CLIENT_ID`/`SECRET`/`DOMAIN` | remover (substituto: `registro-operacional`) |
-| `bitrix24-webhook` | recebe eventos do Bitrix; guarda `BITRIX24_WEBHOOK_SECRET` | aposentar, mantendo publicado e sem efeito |
-| `enviar-bitrix24-tributario` | envia análise tributária como deal | virar registro interno |
-| `log-sped-bitrix24` | registra geração de SPED na timeline | virar registro interno |
-| `sincronizar-anomalia-bitrix24` | abre tarefa de anomalia | virar tarefa nativa |
-| `sync-profile-to-bitrix` | espelha perfil | virar registro interno |
+| Função                          | Papel hoje                                                                        | Destino                                      |
+| ------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| `bitrix24-sync`                 | sincronização com a API do Bitrix; consome `BITRIX24_CLIENT_ID`/`SECRET`/`DOMAIN` | remover (substituto: `registro-operacional`) |
+| `bitrix24-webhook`              | recebe eventos do Bitrix; guarda `BITRIX24_WEBHOOK_SECRET`                        | aposentar, mantendo publicado e sem efeito   |
+| `enviar-bitrix24-tributario`    | envia análise tributária como deal                                                | virar registro interno                       |
+| `log-sped-bitrix24`             | registra geração de SPED na timeline                                              | virar registro interno                       |
+| `sincronizar-anomalia-bitrix24` | abre tarefa de anomalia                                                           | virar tarefa nativa                          |
+| `sync-profile-to-bitrix`        | espelha perfil                                                                    | virar registro interno                       |
 
 ### 2.2 Frontend
 
@@ -62,8 +79,8 @@ encanamento dormente.
   `BitrixWebhookPanel` (+ aba e chip em `Integracoes.tsx` e `SistemaTab`).
 - Hooks: `useBitrix24`, `useBitrixConexao`, `useSincronizarAnomaliaBitrix`.
 - Libs: `src/lib/bitrix/conexao.ts`, `src/lib/bitrix/estagios.ts`.
-- 22 arquivos em `src/` citam Bitrix (todos os acima mais tipos, testes e
-  comentários).
+- 22 arquivos em `src/` têm "Bitrix" no próprio nome; 69 citam a palavra em
+  algum lugar (os 22 mais tipos, testes e comentários).
 
 ### 2.3 Banco
 
