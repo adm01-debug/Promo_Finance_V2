@@ -6,6 +6,9 @@ import { useLogAudit } from './useAuditLog';
 
 export type EventoBitrix = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
 
+/** Nome antigo mantido: `AnomaliasList` importa `EventoAnomalia`. */
+export type EventoAnomalia = EventoBitrix;
+
 interface SyncResponse {
   success?: boolean;
   skipped?: boolean;
