@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 19:42 UTC
+
+- **constraints** alterado (6): `public.anomalias_detectadas.anomalias_detectadas_user_id_fkey`, `public.aprovacao_assinaturas.aprovacao_assinaturas_user_id_fkey`, `public.clientes.clientes_user_id_fkey`, `public.contas_pagar.contas_pagar_user_id_fkey`, `public.contas_receber.contas_receber_user_id_fkey`, `public.fornecedores.fornecedores_user_id_fkey`
+- **functions** removido (2): `public.registrar_pagamento_titulo(p_conta_pagar_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text)`, `public.registrar_recebimento_titulo(p_conta_receber_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text)`
+- **functions** alterado (6): `public.empresa_acessivel(_empresa_id uuid)`, `public.is_user_locked(_email text)`, `public.processar_fila_cobrancas(p_limite integer)`, `public.r2top5_limpa_tentativas(p_email text)`, `public.r2top5_registra_tentativa_falha(p_email text, p_ip_address inet, p_user_agent text)`, `public.saldo_aberto_titulo(p_conta_pagar_id uuid, p_conta_receber_id uuid)`
+- **lints** removido (1): `rpc_anon_executable:public.saldo_aberto_titulo(p_conta_pagar_id uuid, p_conta_receber_id uuid)`
+- **migrations** adicionado (3): `20261224002000_seg_fecha_rpcs_expostas`, `20261224002100_fin_remove_overload_baixa_sem_lock`, `20261224002200_fin_remove_cascade_auth_users`
+
 ## 2026-12-23 12:27 UTC
 
 - **functions** alterado (1): `public.arquivar_competencia_financeira(p_tabela text, p_id uuid)`

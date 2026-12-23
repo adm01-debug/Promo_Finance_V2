@@ -21,10 +21,10 @@
 | public.anomalia_toast_eventos | anomalia_id | public.anomalias_detectadas | id | CASCADE | NO ACTION |
 | public.anomalia_toast_eventos | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.anomalia_toast_eventos | user_id | auth.users | id | CASCADE | NO ACTION |
-| public.anomalias_detectadas | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.anomalias_detectadas | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.api_keys | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.aprovacao_assinaturas | solicitacao_id | public.solicitacoes_aprovacao | id | CASCADE | NO ACTION |
-| public.aprovacao_assinaturas | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.aprovacao_assinaturas | user_id | auth.users | id | RESTRICT | NO ACTION |
 | public.aprovacao_comentarios | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.apuracoes_irpj_csll | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.apuracoes_irpj_csll | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -60,7 +60,7 @@
 | public.categorias | plano_conta_id | public.plano_contas | id | NO ACTION | NO ACTION |
 | public.centros_custo | parent_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.centros_custo | user_id | auth.users | id | NO ACTION | NO ACTION |
-| public.clientes | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.clientes | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.clientes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.competencias_arquivadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.conciliacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
@@ -74,14 +74,14 @@
 | public.contas_pagar | conta_bancaria_id | public.contas_bancarias | id | SET NULL | NO ACTION |
 | public.contas_pagar | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.contas_pagar | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |
-| public.contas_pagar | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.contas_pagar | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.contas_pagar | transacao_conciliada_id | public.transacoes_bancarias | id | SET NULL | NO ACTION |
 | public.contas_receber | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.contas_receber | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.contas_receber | cliente_id | public.clientes | id | SET NULL | NO ACTION |
 | public.contas_receber | conta_bancaria_id | public.contas_bancarias | id | SET NULL | NO ACTION |
 | public.contas_receber | empresa_id | public.empresas | id | CASCADE | NO ACTION |
-| public.contas_receber | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.contas_receber | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.contas_receber | transacao_conciliada_id | public.transacoes_bancarias | id | SET NULL | NO ACTION |
 | public.contas_receber | vendedor_id | public.vendedores | id | SET NULL | NO ACTION |
 | public.contratos | cliente_id | public.clientes | id | SET NULL | NO ACTION |
@@ -152,7 +152,7 @@
 | public.fornecedor_creditos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.fornecedor_creditos | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.fornecedores | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
-| public.fornecedores | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.fornecedores | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.frontend_performance_logs | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.geo_blocks | blocked_by | auth.users | id | NO ACTION | NO ACTION |
 | public.health_scores_operacionais | empresa_id | public.empresas | id | NO ACTION | NO ACTION |

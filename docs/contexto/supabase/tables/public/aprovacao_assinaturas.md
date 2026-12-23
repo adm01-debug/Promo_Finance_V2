@@ -31,7 +31,7 @@
 | aprovacao_assinaturas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | aprovacao_assinaturas_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes_aprovacao(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | aprovacao_assinaturas_unica | UNIQUE | `UNIQUE (solicitacao_id, user_id)` |  |  | sim |
-| aprovacao_assinaturas_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| aprovacao_assinaturas_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 
 
 ## Índices

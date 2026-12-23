@@ -82,7 +82,7 @@
 | contas_receber_frequencia_recorrencia_check | CHECK | `CHECK (frequencia_recorrencia IS NULL OR (frequencia_recorrencia = ANY (ARRAY['semanal'::text, 'quinzenal'::text, 'mensal'::text, 'bimestral'::text, 'trimestral'::text, 'semestral'::text, 'anual'::text])))` |  |  | sim |
 | contas_receber_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | contas_receber_status_check | CHECK | `CHECK (status::text = ANY (ARRAY['pendente'::character varying, 'pago'::character varying, 'vencido'::character varying, 'cancelado'::character varying, 'parcial'::character varying, 'em_acordo'::character varying]::text[]))` |  |  | sim |
-| contas_receber_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| contas_receber_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contas_receber_valor_check | CHECK | `CHECK (valor >= 0::numeric)` |  |  | sim |
 | fk_contas_receber_transacao_conciliada | FOREIGN KEY | `FOREIGN KEY (transacao_conciliada_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | fk_contas_receber_vendedor | FOREIGN KEY | `FOREIGN KEY (vendedor_id) REFERENCES vendedores(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |

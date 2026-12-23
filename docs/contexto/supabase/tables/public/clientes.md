@@ -53,7 +53,7 @@
 | clientes_cpf_cnpj_key | UNIQUE | `UNIQUE (cpf_cnpj)` |  |  | sim |
 | clientes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | clientes_tipo_check | CHECK | `CHECK (tipo::text = ANY (ARRAY['PF'::character varying::text, 'PJ'::character varying::text]))` |  |  | sim |
-| clientes_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| clientes_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | fk_clientes_empresa | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 

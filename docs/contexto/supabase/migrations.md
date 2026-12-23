@@ -1261,3 +1261,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224000200 | [fin23_organizacao_desativa_em_vez_de_cascatear](migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql) | 9 |
 | 20261224000500 | [fin14_folha_faturamento_restrito_a_financeiro](migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql) | 1 |
 | 20261224000600 | [fin14_sem_delete_folha_faturamento](migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql) | 1 |
+| 20261224002000 | [seg_fecha_rpcs_expostas](migrations/20261224002000_seg_fecha_rpcs_expostas.sql) | 0 |
+| 20261224002100 | [fin_remove_overload_baixa_sem_lock](migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql) | 0 |
+| 20261224002200 | [fin_remove_cascade_auth_users](migrations/20261224002200_fin_remove_cascade_auth_users.sql) | 0 |

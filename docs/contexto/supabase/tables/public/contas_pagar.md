@@ -71,7 +71,7 @@
 | contas_pagar_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | contas_pagar_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contas_pagar_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| contas_pagar_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| contas_pagar_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contas_pagar_valor_check | CHECK | `CHECK (valor >= 0::numeric)` |  |  | sim |
 | fk_contas_pagar_transacao_conciliada | FOREIGN KEY | `FOREIGN KEY (transacao_conciliada_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 

@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_FAILED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -60982,9 +60982,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "anomalias_detectadas_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -61177,9 +61177,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
         "name": "aprovacao_assinaturas_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "RESTRICT",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -63440,9 +63440,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "clientes_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -64152,9 +64152,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "contas_pagar_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -64353,9 +64353,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "contas_receber_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -67978,9 +67978,9 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "fornecedores_user_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -84136,6 +84136,7 @@
             "public.registrar_pagamento_nao_realizado",
             "public.resolver_bloqueio_duplicidade",
             "public.resolver_pagamento_nao_realizado",
+            "public.saldo_aberto_titulo",
             "public.salvar_nfe_autorizada",
             "public.solicitacao_aprovacao_visivel",
             "public.validar_chave_pix_fornecedor"
@@ -89208,7 +89209,7 @@
         "definition": null,
         "definition_sha": "8557361026d29c37",
         "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -90339,7 +90340,7 @@
         ],
         "definition": null,
         "definition_sha": "3748b29eddc59a76",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -90699,7 +90700,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "cb9bd1f28822aca7",
+        "definition_sha": "75dd8c88857715d8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -90729,7 +90730,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "05081734aba39cdf",
+        "definition_sha": "6e52dfd5a4e426f8",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -91485,45 +91486,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text",
-        "callers": {
-          "code": [
-            {
-              "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-              "hits": 1
-            },
-            {
-              "file": "src/hooks/useContasPagarLogic.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "b8f4a0bbb2b6b8f6",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "registrar_pagamento_titulo",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone",
         "callers": {
           "code": [
@@ -91555,49 +91517,6 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "registrar_pagamento_titulo",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_conta_receber_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text",
-        "callers": {
-          "code": [
-            {
-              "file": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-              "hits": 1
-            },
-            {
-              "file": "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
-              "hits": 1
-            },
-            {
-              "file": "src/hooks/useContasReceberLogic.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "19843d6c7fa8c358",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "registrar_recebimento_titulo",
         "owner": "postgres",
         "returns": "void",
         "schema": "public",
@@ -92258,12 +92177,12 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "da414476ff4372b3",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "definition_sha": "e7de056ac37d09c8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "saldo_aberto_titulo",
         "owner": "postgres",
@@ -116273,12 +116192,6 @@
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.resolve_sso_providers_for_domain(p_domain text)",
         "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.saldo_aberto_titulo(p_conta_pagar_id uuid, p_conta_receber_id uuid)",
-        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -123305,6 +123218,21 @@
         "statements": 1,
         "statements_sha": "32f6b9887c45c7ab",
         "version": "20261224000600"
+      },
+      {
+        "name": "seg_fecha_rpcs_expostas",
+        "statements": null,
+        "version": "20261224002000"
+      },
+      {
+        "name": "fin_remove_overload_baixa_sem_lock",
+        "statements": null,
+        "version": "20261224002100"
+      },
+      {
+        "name": "fin_remove_cascade_auth_users",
+        "statements": null,
+        "version": "20261224002200"
       }
     ],
     "policies": [

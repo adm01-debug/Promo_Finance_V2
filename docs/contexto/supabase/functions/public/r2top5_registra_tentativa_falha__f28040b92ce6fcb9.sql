@@ -12,25 +12,25 @@ DECLARE
   v_motivo text;
   v_suspeito boolean := false;
 BEGIN
-  -- Endpoint público: sem teto, um laço de inserts faz a tabela crescer sem
-  -- freio. A contagem é sobre eventos recentes e o índice (endpoint, ip) já existe.
-  IF p_ip_address IS NOT NULL THEN
-    IF (SELECT count(*) FROM public.login_attempts
-         WHERE ip_address = p_ip_address::text
-           AND created_at > now() - interval '1 minute') >= 120 THEN
-      RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes'
-        USING ERRCODE = '54000';
-    END IF;
+  IF (
+    SELECT count(*) FROM public.login_attempts la
+     WHERE la.created_at > now() - interval '1 minute'
+       AND (
+         (p_ip_address IS NOT NULL AND la.ip_address = p_ip_address::text)
+         OR (p_ip_address IS NULL AND la.ip_address IS NULL AND lower(la.email) = v_email)
+       )
+  ) >= 120 THEN
+    RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes'
+      USING ERRCODE = '54000';
+  END IF;
 
+  IF p_ip_address IS NOT NULL THEN
     SELECT count(DISTINCT email) > 5 INTO v_suspeito
     FROM public.login_attempts
     WHERE ip_address = p_ip_address::text
       AND created_at > now() - interval '10 minutes';
   END IF;
 
-  -- Histórico: uma linha por evento, que é o que admin consulta.
-  -- user_email é NOT NULL no schema do repositório e existe em produção com as
-  -- duas colunas de e-mail; preencher as duas mantém o insert válido nos dois.
   INSERT INTO public.login_attempts
     (email, user_email, ip_address, user_agent, success, blocked_reason,
      is_suspicious, counted_as_attempt)
