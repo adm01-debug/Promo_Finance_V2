@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d108d785a1a350d2d7260dd1a490f5e2291825ea",
+  "sha": "83ef2262af0dc9d7853ec00d69d3da115d5ead02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-23 18:49 UTC",
+  "generated_at": "2026-12-23 19:01 UTC",
   "files_total": 5312,
   "code_files": 4783,
-  "code_lines": 683003
+  "code_lines": 683039
  },
  "version": "1.3.2",
- "facts_hash": "9e15e30076c48806",
+ "facts_hash": "e065e052ca4725e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78642,7 +78642,10 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "edge_function_logs",
-     "overlay_rejeicoes_auditoria"
+     "integration_secrets",
+     "overlay_rejeicoes_auditoria",
+     "user_empresas",
+     "user_roles"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -85694,7 +85697,7 @@
   {
    "module": "src/hooks",
    "files": 484,
-   "lines": 69793,
+   "lines": 69800,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -86293,7 +86296,7 @@
   {
    "module": "src/pages",
    "files": 327,
-   "lines": 54674,
+   "lines": 54681,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -86678,7 +86681,7 @@
   {
    "module": "supabase/functions",
    "files": 414,
-   "lines": 78697,
+   "lines": 78719,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -91233,6 +91236,7 @@
     "campo",
     "catalogo",
     "descricao",
+    "empresa_id",
     "id",
     "identificador",
     "motivo",
@@ -94694,7 +94698,7 @@
     "file": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
     "name": "BodySchema",
     "kind": "discriminatedUnion",
-    "body": "'acao', [ z.object({ acao: z.literal('registrar'), referencia: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]",
+    "body": "'acao', [ z.object({ acao: z.literal('registrar'), // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa. empresaId: z.string().uuid(), referencia: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]",
     "refines": [],
     "chain": []
    },
@@ -101682,6 +101686,10 @@
     "msg": "Não foi possível registrar as rejeições. Verifique suas permissões."
    },
    {
+    "file": "src/pages/tributario/AuditoriaOverlay.tsx",
+    "msg": "Selecione uma empresa para registrar a auditoria."
+   },
+   {
     "file": "src/pages/tributario/CalculadoraTributaria.tsx",
     "msg": "Falha ao gerar PDF: ${(e as Error).message}"
    },
@@ -107244,6 +107252,10 @@
    {
     "file": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
     "text": "3) Validação de entrada."
+   },
+   {
+    "file": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
+    "text": "regra da RLS: admin global, demais por empresa_acessivel)."
    },
    {
     "file": "supabase/functions/portal-cliente/index.ts",
@@ -268412,7 +268424,7 @@
   },
   "src/hooks/useOverlayRejeicoesAuditoria.ts": {
    "path": "src/hooks/useOverlayRejeicoesAuditoria.ts",
-   "lines": 111,
+   "lines": 118,
    "exports": [
     "interface RejeicaoAuditoriaRegistro",
     "interface FiltrosAuditoriaOverlay",
@@ -298495,14 +298507,15 @@
   },
   "src/pages/tributario/AuditoriaOverlay.tsx": {
    "path": "src/pages/tributario/AuditoriaOverlay.tsx",
-   "lines": 354,
+   "lines": 361,
    "exports": [
     "function AuditoriaOverlay"
    ],
    "errors": [
     ";\nimport { Skeleton } from ",
     "Não foi possível atualizar a situação da rejeição.",
-    "Não foi possível registrar as rejeições. Verifique suas permissões."
+    "Não foi possível registrar as rejeições. Verifique suas permissões.",
+    "Selecione uma empresa para registrar a auditoria."
    ],
    "rule_comments": [
     "* Apresentação apenas: todos os agregados vêm do motor puro"
@@ -314310,8 +314323,12 @@
   },
   "supabase/functions/overlay-rejeicoes-auditoria/index.ts": {
    "path": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
-   "lines": 207,
+   "lines": 229,
    "tables": [
+    {
+     "table": "overlay_rejeicoes_auditoria",
+     "op": "select"
+    },
     {
      "table": "overlay_rejeicoes_auditoria",
      "op": "update"
@@ -314333,6 +314350,7 @@
     "overlay_rejeicoes_auditoria": [
      "campo",
      "catalogo",
+     "empresa_id",
      "id",
      "identificador",
      "motivo",
@@ -314358,13 +314376,14 @@
     {
      "name": "BodySchema",
      "kind": "discriminatedUnion",
-     "body": "'acao', [ z.object({ acao: z.literal('registrar'), referencia: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]",
+     "body": "'acao', [ z.object({ acao: z.literal('registrar'), // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa. empresaId: z.string().uuid(), referencia: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]",
      "refines": [],
      "chain": []
     }
    ],
    "rule_comments": [
-    "3) Validação de entrada."
+    "3) Validação de entrada.",
+    "regra da RLS: admin global, demais por empresa_acessivel)."
    ],
    "doc": "API de auditoria das rejeições dos overlays de catálogo fiscal. Ações: - registrar: recebe o lote de rejeições detectadas em runtime e faz o upsert idempotente em `public.overlay_rejeicoes_auditoria` (incrementa ocorrências quando a mesma rejeição volta a ocorrer). - resolver: marca/desmarca uma rej …",
    "uses_service_role": true
@@ -325349,10 +325368,21 @@
   }
  },
  "git": {
-  "sha": "d108d785a1a350d2d7260dd1a490f5e2291825ea",
+  "sha": "83ef2262af0dc9d7853ec00d69d3da115d5ead02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "83ef226",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)",
+    "files": [
+     "src/hooks/useOverlayRejeicoesAuditoria.ts",
+     "src/pages/tributario/AuditoriaOverlay.tsx",
+     "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
+    ]
+   },
    {
     "sha": "d108d78",
     "date": "2026-12-23",
@@ -325726,19 +325756,6 @@
      "src/lib/__tests__/helloWeb.test.ts",
      "src/lib/helloWeb.ts"
     ]
-   },
-   {
-    "sha": "14bf7c8",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)",
-    "files": [
-     "src/lib/__tests__/zappWeb.test.ts",
-     "src/lib/zappWeb.ts",
-     "supabase/functions/_shared/zapp-link.ts",
-     "supabase/functions/_shared/zapp-link_test.ts",
-     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -325767,12 +325784,20 @@
     2
    ],
    [
-    "supabase/functions/whatsapp-ia-proativo/index_test.ts",
+    "src/hooks/useRecentItems.ts",
     2
    ],
    [
-    "src/hooks/useRecentItems.ts",
-    2
+    "src/hooks/useOverlayRejeicoesAuditoria.ts",
+    1
+   ],
+   [
+    "src/pages/tributario/AuditoriaOverlay.tsx",
+    1
+   ],
+   [
+    "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
+    1
    ],
    [
     "src/pages/tributario/GlossarioTributario.tsx",
@@ -325812,14 +325837,6 @@
    ],
    [
     "supabase/functions/portal-cliente/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/portal-cliente/schema.ts",
-    1
-   ],
-   [
-    "scripts/integrity/02_rls.sql",
     1
    ]
   ]

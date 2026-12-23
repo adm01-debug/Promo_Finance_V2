@@ -12107,6 +12107,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
+   "src/contexts/useEmpresaScope.ts",
    "src/hooks/useCatalogosFiscais.ts",
    "src/hooks/useOverlayRejeicoesAuditoria.ts",
    "src/lib/tributario/catalogos/rejeicoes-auditoria.ts"
@@ -14149,10 +14150,12 @@
    "supabase/functions/_shared/resilience.ts"
   ],
   "supabase/functions/overlay-rejeicoes-auditoria/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/zod.ts"
   ],

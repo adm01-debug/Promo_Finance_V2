@@ -3587,7 +3587,7 @@
    "nome": "overlay-rejeicoes-auditoria",
    "entrada": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 228,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3607,10 +3607,12 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth-guard.ts",
     "contract-response.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "zod.ts"
    ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d108d785a1a350d2d7260dd1a490f5e2291825ea",
+  "commit": "83ef2262af0dc9d7853ec00d69d3da115d5ead02",
   "branch": "main",
-  "data_commit": "2026-12-23T18:30:12Z",
+  "data_commit": "2026-12-23T18:53:02Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "83ef226",
+    "data": "2026-12-23",
+    "assunto": "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)"
+   },
    {
     "sha": "d108d78",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "0aa35b5",
     "data": "2026-12-21",
     "assunto": "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)"
-   },
-   {
-    "sha": "c3ff976",
-    "data": "2026-12-21",
-    "assunto": "feat: tela admin de alçada de pagamento a fornecedor (RB-010 / RB-228 parte 2) (#1258)"
    }
   ],
-  "arquivos_mudados_7d": 197,
+  "arquivos_mudados_7d": 200,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "src/lib/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "pasta": "src/components/nfe",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5278,
   "arquivos_codigo": 3424,
-  "linhas_codigo": 585629,
+  "linhas_codigo": 585665,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 484,
-   "linhas": 69309
+   "linhas": 69316
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 327,
-   "linhas": 54347
+   "linhas": 54354
   },
   "src/routes": {
    "arquivos": 19,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 414,
-   "linhas": 78283
+   "linhas": 78305
   },
   "supabase/tests": {
    "arquivos": 2,

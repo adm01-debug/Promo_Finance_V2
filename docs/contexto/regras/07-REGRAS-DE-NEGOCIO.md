@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d108d785a1` · branch `main` · 2026-12-23 18:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83ef2262af` · branch `main` · 2026-12-23 19:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2617,7 +2617,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **BodySchema** (`supabase/functions/overlay-rejeicoes-auditoria/index.ts`, z.discriminatedUnion):
   ```ts
-  'acao', [ z.object({ acao: z.literal('registrar'), referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]
+  'acao', [ z.object({ acao: z.literal('registrar'), // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa. empresaId: z.string().uuid(), referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), rejeicoes: z.array(RejeicaoSchema).max(1000), }), z.object({ acao: z.literal('resolver'), id: z.string().uuid(), resolvido: z.boolean(), observacao: z.string().max(500).nullable().optional(), }), ]
   ```
 - **PortalTokenSchema** (`supabase/functions/portal-cliente/schema.ts`, z.object):
   ```ts
@@ -6146,7 +6146,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1021 linhas — lista completa em `context.json` | |
+| … +1022 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7158,4 +7158,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| … +868 linhas — lista completa em `context.json` | |
+| … +869 linhas — lista completa em `context.json` | |

@@ -676,7 +676,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
@@ -706,6 +706,7 @@
     "src/hooks/useScoringClientes.ts",
     "src/pages/OrcamentoEvento.tsx",
     "src/pages/Orcamentos.tsx",
+    "src/pages/tributario/AuditoriaOverlay.tsx",
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
    "coberto_por_testes": 7
@@ -6348,7 +6349,7 @@
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay"
    ],
-   "linhas": 110,
+   "linhas": 117,
    "dominio": "hooks",
    "tabelas": [
     "overlay_rejeicoes_auditoria"

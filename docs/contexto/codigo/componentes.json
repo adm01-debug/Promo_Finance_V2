@@ -16607,10 +16607,11 @@
     "AuditoriaOverlay"
    ],
    "export_default": "AuditoriaOverlay",
-   "linhas": 353,
+   "linhas": 360,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useCatalogosFiscais",
+    "useEmpresaScope",
     "useOverlayRejeicoesAuditoria",
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay"

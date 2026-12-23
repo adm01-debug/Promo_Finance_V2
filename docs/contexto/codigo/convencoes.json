@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)",
    "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)",
    "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)",
    "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)",
-   "feat(cp14): portal publico do cliente final por link com token (#1310)",
-   "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)"
+   "feat(cp14): portal publico do cliente final por link com token (#1310)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
