@@ -31,16 +31,33 @@ a seção 2.
 
 ## 2. Código vivo — o que realmente fala com o Bitrix24
 
-Busca por chamada HTTP real (`bitrix24.com`, `oauth/bitrix`, `/rest/<n>/`):
+Busca por chamada HTTP real (`bitrix24.com`, `oauth/bitrix`, `/rest/<n>/`,
+`fetch(`, `BITRIX24_DOMAIN`) separando código de produção de testes e fixtures:
 
-- **Nenhum arquivo de produção.** Todas as ocorrências estão em testes e
-  fixtures (`bitrix24-webhook/__contracts__/valid/*.json`,
+- **Testes/fixtures** (não executam em produção): `bitrix24-webhook/__contracts__/valid/*.json`,
   `bitrix24-sync/index.test.ts`, `src/lib/bitrix/__tests__/conexao.test.ts`,
-  `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`).
+  `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`.
+- **Código de produção, SIM** — 5 edge functions fazem `fetch()` para o REST do
+  Bitrix e estão registradas no `.github/workflows/functions-deploy.yml`
+  (deploy automático). Contagem medida em `origin/main` por função:
 
-Conclusão verificável: **o hub nunca foi ligado em produção**. O que existe é
-superfície de produto (telas que prometiam "Enviar para o Bitrix") e
-encanamento dormente.
+| Função                       | `fetch(` | `BITRIX24_DOMAIN` |
+| ------------------------------- | -------- | ----------------- |
+| `enviar-bitrix24-tributario`    | 1        | 2                 |
+| `log-sped-bitrix24`             | 1        | 2                 |
+| `sincronizar-anomalia-bitrix24` | 1        | 1                 |
+| `sync-profile-to-bitrix`        | 3        | 1                 |
+| `bitrix24-sync`                 | 2        | 1                 |
+
+Total: **8 chamadas HTTP reais** em 5 funções deployadas. Consumidores na UI:
+`src/hooks/usePdfTributario.ts` (já tem `canal: 'zapp' | 'bitrix24'`),
+`src/hooks/useSincronizarAnomaliaBitrix.ts`, `src/hooks/useSpedContabil.ts`,
+`src/pages/MeuPerfil.tsx`.
+
+**Correção de uma versão anterior deste mapa**, que afirmava "o hub nunca foi
+ligado em produção": era verdade para o **hub de UI**, não para estas 5 funções.
+A tela prometia "Enviar para o Bitrix" e o encanamento **não era dormente** —
+estava ativo e disparado por 4 pontos da interface.
 
 ### 2.1 Edge functions
 
