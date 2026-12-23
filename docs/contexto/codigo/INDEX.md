@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53919762450c06062703f5c205c6cd6e564ed00a` (2026-12-23T17:42:24Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d108d785a1a350d2d7260dd1a490f5e2291825ea` (2026-12-23T18:30:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5278 |
 | arquivos_codigo | 3424 |
-| linhas_codigo | 585625 |
+| linhas_codigo | 585629 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -691,6 +691,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `d108d78` fix: glossário tributário mostra erro em vez de "nenhum termo" quando a consulta falha (#1323)
 - 2026-12-23 `5391976` fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)
 - 2026-12-23 `69e0b5a` chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)
 - 2026-12-23 `f186901` feat(cp14): portal publico do cliente final por link com token (#1310)
@@ -705,7 +706,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `2b7dfb2` infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)
 - 2026-12-22 `f01c55c` feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)
 - 2026-12-22 `a2976d8` feat(ux): recentes e favoritos por empresa (N-196) (#1287)
-- 2026-12-22 `1ad9dbd` feat(ux): polling pausado fora de foco (N-195) (#1289)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

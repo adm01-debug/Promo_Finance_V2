@@ -12298,6 +12298,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
   ],

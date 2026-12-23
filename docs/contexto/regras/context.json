@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "53919762450c06062703f5c205c6cd6e564ed00a",
+  "sha": "d108d785a1a350d2d7260dd1a490f5e2291825ea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-23 18:35 UTC",
+  "generated_at": "2026-12-23 18:49 UTC",
   "files_total": 5312,
   "code_files": 4783,
-  "code_lines": 682999
+  "code_lines": 683003
  },
  "version": "1.3.2",
- "facts_hash": "e1005eb95c1819b0",
+ "facts_hash": "9e15e30076c48806",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -86293,7 +86293,7 @@
   {
    "module": "src/pages",
    "files": 327,
-   "lines": 54670,
+   "lines": 54674,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -298731,7 +298731,7 @@
   },
   "src/pages/tributario/GlossarioTributario.tsx": {
    "path": "src/pages/tributario/GlossarioTributario.tsx",
-   "lines": 121,
+   "lines": 125,
    "exports": [
     "function GlossarioTributario"
    ],
@@ -325349,10 +325349,19 @@
   }
  },
  "git": {
-  "sha": "53919762450c06062703f5c205c6cd6e564ed00a",
+  "sha": "d108d785a1a350d2d7260dd1a490f5e2291825ea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d108d78",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)",
+    "files": [
+     "src/pages/tributario/GlossarioTributario.tsx"
+    ]
+   },
    {
     "sha": "5391976",
     "date": "2026-12-23",
@@ -325730,21 +325739,6 @@
      "supabase/functions/_shared/zapp-link_test.ts",
      "supabase/functions/whatsapp-ia-proativo/index_test.ts"
     ]
-   },
-   {
-    "sha": "39cd91f",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)",
-    "files": [
-     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-     "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx",
-     "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
-     "src/hooks/useAliquotasReferencia.ts",
-     "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
-     "src/lib/tributario/catalogos/aliquotas-referencia.ts",
-     "src/pages/tributario/CatalogosFiscais.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -325779,6 +325773,10 @@
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "src/pages/tributario/GlossarioTributario.tsx",
+    1
    ],
    [
     "src/pages/tributario/OnboardingTributario.tsx",
@@ -325822,10 +325820,6 @@
    ],
    [
     "scripts/integrity/02_rls.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
     1
    ]
   ]
