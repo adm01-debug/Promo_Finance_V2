@@ -16,6 +16,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('overlay-rejeicoes-auditoria');
 
 const RejeicaoSchema = z.object({
@@ -124,8 +125,8 @@ Deno.serve(
             .select('empresa_id')
             .eq('id', body.id)
             .maybeSingle();
-          if (alvoError) return res({ error: 'read_failed' }, 500);
-          if (!alvo) return res({ error: 'not_found' }, 404);
+          if (alvoError) return problem(req, 'INTERNAL', 'Falha ao ler a rejeição.');
+          if (!alvo) return problem(req, 'NOT_FOUND', 'Rejeição não encontrada.');
           const vinculo = await exigirVinculoEmpresa(userId, alvo.empresa_id as string, req);
           if (!vinculo.ok) return vinculo.resposta;
         }
