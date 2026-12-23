@@ -8,6 +8,7 @@ import {
   BarChart3,
   RefreshCw,
   Mail,
+  Printer,
   ChevronDown,
   ArrowUpDown,
   Clock,
@@ -187,6 +188,14 @@ export default function Relatorios() {
     }
   };
 
+  const handlePrint = () => {
+    window.print();
+    toast({
+      title: 'Preparando impressão',
+      description: 'O relatório está sendo preparado para impressão.',
+    });
+  };
+
   const handleEmail = () => {
     toast({
       title: 'Enviar por e-mail',
@@ -280,6 +289,10 @@ export default function Relatorios() {
               empresa={empresaNome}
               periodo={`${periodoInicio} a ${periodoFim}`}
             />
+            <Button variant="outline" onClick={handlePrint}>
+              <Printer className="h-4 w-4 mr-2" />
+              Imprimir
+            </Button>
             <Button
               variant="outline"
               onClick={handleEmail}
