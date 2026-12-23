@@ -25,6 +25,7 @@ const SEM_META_PERMITIDO = new Set([
   '/auth/corporate',
   '/reset-password',
   '/contador/:token',
+  '/portal/:token',
   '/convite/:token',
   '/design-system-debug',
   '/__especimes',
