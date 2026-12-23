@@ -1259,3 +1259,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261222110000 | [coleta_autorizada_e_duplicidade_tipo_array](migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql) | 2 |
 | 20261224000100 | [fin12_soft_delete_tabelas_de_negocio](migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql) | 12 |
 | 20261224000200 | [fin23_organizacao_desativa_em_vez_de_cascatear](migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql) | 9 |
+| 20261224000500 | [fin14_folha_faturamento_restrito_a_financeiro](migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql) | 1 |

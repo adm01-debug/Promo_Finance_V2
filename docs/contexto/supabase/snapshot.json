@@ -84102,7 +84102,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 112,
+          "code_total_files": 113,
           "cron": [],
           "db": [
             "public.arquivar_competencia_financeira",
@@ -88307,7 +88307,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 226,
+          "code_total_files": 227,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -123289,6 +123289,12 @@
         "statements": 9,
         "statements_sha": "521c2f162d2ba990",
         "version": "20261224000200"
+      },
+      {
+        "name": "fin14_folha_faturamento_restrito_a_financeiro",
+        "statements": 1,
+        "statements_sha": "3451897ff46de780",
+        "version": "20261224000500"
       }
     ],
     "policies": [
@@ -126313,7 +126319,19 @@
         ],
         "schema": "public",
         "table": "faturamento_mensal",
-        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "using": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "faturamento_mensal_sem_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faturamento_mensal",
+        "using": "false",
         "with_check": null
       },
       {
@@ -126327,6 +126345,18 @@
         "table": "faturamento_mensal",
         "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "faturamento_mensal_write_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faturamento_mensal",
+        "using": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))",
+        "with_check": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))"
       },
       {
         "cmd": "DELETE",
@@ -126469,7 +126499,19 @@
         ],
         "schema": "public",
         "table": "folha_pagamento",
-        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "using": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "folha_pagamento_sem_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folha_pagamento",
+        "using": "false",
         "with_check": null
       },
       {
@@ -126483,6 +126525,18 @@
         "table": "folha_pagamento",
         "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "folha_pagamento_write_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "folha_pagamento",
+        "using": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))",
+        "with_check": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role)))"
       },
       {
         "cmd": "ALL",
