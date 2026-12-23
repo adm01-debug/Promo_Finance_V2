@@ -81341,9 +81341,13 @@
             {
               "file": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -123295,6 +123299,12 @@
         "statements": 1,
         "statements_sha": "3451897ff46de780",
         "version": "20261224000500"
+      },
+      {
+        "name": "fin14_sem_delete_folha_faturamento",
+        "statements": 1,
+        "statements_sha": "32f6b9887c45c7ab",
+        "version": "20261224000600"
       }
     ],
     "policies": [

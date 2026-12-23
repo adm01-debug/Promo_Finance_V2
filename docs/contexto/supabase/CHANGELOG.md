@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 12:27 UTC
+
+- **functions** alterado (1): `public.arquivar_competencia_financeira(p_tabela text, p_id uuid)`
+- **migrations** adicionado (1): `20261224000600_fin14_sem_delete_folha_faturamento`
+
 ## 2026-12-23 00:41 UTC
 
 - **functions** alterado (2): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`

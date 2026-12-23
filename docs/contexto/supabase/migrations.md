@@ -1260,3 +1260,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224000100 | [fin12_soft_delete_tabelas_de_negocio](migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql) | 12 |
 | 20261224000200 | [fin23_organizacao_desativa_em_vez_de_cascatear](migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql) | 9 |
 | 20261224000500 | [fin14_folha_faturamento_restrito_a_financeiro](migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql) | 1 |
+| 20261224000600 | [fin14_sem_delete_folha_faturamento](migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql) | 1 |
