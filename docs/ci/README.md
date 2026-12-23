@@ -4,12 +4,13 @@
 > `estado-real.yml` roda `--check` e abre PR quando este arquivo divergir do bloco
 > `# docs:` de cada workflow. Para mudar o que está aqui, mude o bloco no YAML.
 
-**22 workflows — 8 com bloco `# docs:`, 14 sem.**
+**23 workflows — 9 com bloco `# docs:`, 14 sem.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
 | Auto Update PR Branches | [`auto-update-pr-branch.yml`](../../.github/workflows/auto-update-pr-branch.yml) | push em main, fim de CI Pipeline/Supabase Linter/Deno Edge Function Tests, agendado (minuto 11 e 41) e dispatch | fila de atualização serial — só a próxima PR atrasada é atualizada por execução; as demais esperam sem gastar CI | a fila para e as PRs atrasadas ficam BEHIND até o próximo evento | Job Summary com a fila (próxima, esperando, bloqueadas por check obrigatório, em conflito real) | 5344 | 0.3% |
 | Automação local | [`automation-local.yml`](../../.github/workflows/automation-local.yml) | PR para main, push em main e execução manual. | Contratos estáticos e suites locais de automação em fixtures isoladas. | O job falha; nenhum patch, commit, publicação ou deploy é executado. | O check fica vermelho no GitHub para o autor da PR e mantenedores. | 22057.4 | 0.8% |
+| Aviso de CI vermelha na main | [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | fim de qualquer run dos workflows que rodam na main (workflow_run) e deployment_status com state failure/error/success | toda reprovação na main vira issue aberta no GitHub, com link do run, commit, autor e job que falhou | o job fica vermelho e a reprovação original continua sem aviso (a issue não é aberta) | issue com a label `ci-vermelha` — uma por workflow, reaproveitada por comentário e fechada sozinha quando volta a passar | — | — |
 | Contexto para agentes de IA (10 min) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; a cada 10 min (minuto 7); dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial bwwbeyolnnzppeuhgkcd, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão | ninguém (a branch contexto é a prova; errors.md em supabase/ lista seções com falha) | 5602.1 | 1.4% |
 | Estado real (CI e edge functions) | [`estado-real.yml`](../../.github/workflows/estado-real.yml) | segunda 11:38 UTC (08:38 BRT), push em main que toque workflows ou supabase/functions, e dispatch | docs/ci/README.md, docs/ci/MATRIZ_EDGE_TABELA.md e docs/ci/kpi.json refeitos do estado real (YAML dos workflows, .from() das edge functions, API do Actions) | o job fica vermelho e os docs gerados continuam como estavam | PR automation/estado-real quando algum doc divergir, e a issue [kpi-actions] com o custo semanal | 433.4 | 34.3% |
 | Grafo do Graphify (diario) | [`graphify-diario.yml`](../../.github/workflows/graphify-diario.yml) | agendado (todo dia 06:17 UTC) e dispatch manual | graphify-out/GRAPH_REPORT.md e graphify-out/manifest.json regerados do codigo da main (graphify update, so AST, sem IA) | o job fica vermelho e o grafo guardado na main nao e atualizado | PR automation/graphify com o grafo novo (auto-merge quando a CI passar) | — | — |
@@ -32,6 +33,13 @@
 - **O que prova:** Contratos estáticos e suites locais de automação em fixtures isoladas.
 - **Quando falha:** O job falha; nenhum patch, commit, publicação ou deploy é executado.
 - **Quem é avisado:** O check fica vermelho no GitHub para o autor da PR e mantenedores.
+
+### Aviso de CI vermelha na main (`aviso-ci-vermelha.yml`)
+
+- **Gatilho:** fim de qualquer run dos workflows que rodam na main (workflow_run) e deployment_status com state failure/error/success
+- **O que prova:** toda reprovação na main vira issue aberta no GitHub, com link do run, commit, autor e job que falhou
+- **Quando falha:** o job fica vermelho e a reprovação original continua sem aviso (a issue não é aberta)
+- **Quem é avisado:** issue com a label `ci-vermelha` — uma por workflow, reaproveitada por comentário e fechada sozinha quando volta a passar
 
 ### Contexto para agentes de IA (10 min) (`contexto.yml`)
 
@@ -84,6 +92,11 @@
 |---|---|---|
 | [`auto-update-pr-branch.yml`](../../.github/workflows/auto-update-pr-branch.yml) | **uma-por-vez** | so UMA PR e atualizada por execucao, mesmo com varias atrasadas — e o ponto (R1 do Zapp_Web_V2, origem deste workflow): atualizar todas de uma vez faz as N recomecarem a CI ao mesmo tempo, disputando runner, sem nenhuma chegar ao merge mais rapido. |
 | [`auto-update-pr-branch.yml`](../../.github/workflows/auto-update-pr-branch.yml) | **conflito-fica** | PR com mergeStateStatus DIRTY nunca e atualizada por este workflow — e conflito real, so o autor resolve (rebase na sua branch, nunca nesta automacao). |
+| [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | **sem-issue-em-pr** | run de pull_request ou de branch que não é a default nunca abre issue, por desenho |
+| [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | **sem-issue-nova** | segunda falha do mesmo workflow vira comentário na issue aberta, não issue nova |
+| [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | **sem-comentario-repetido** | rerun do mesmo commit não comenta de novo (dedupe pelo sha no marcador HTML) |
+| [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | **deploy-fora-da-main** | deployment_status cujo commit não é da main é ignorado (compare contra a default branch) |
+| [`aviso-ci-vermelha.yml`](../../.github/workflows/aviso-ci-vermelha.yml) | **lista-de-nomes** | workflow novo ou renomeado só vira aviso depois de entrar na lista `workflows:` deste arquivo |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **sem-commit** | "nada mudou" no publicar significa que nenhuma das três fontes mudou desde a última publicação |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **metricas** | métricas/manifests do banco aguardam 60 min desde a coleta publicada; commits de código não reiniciam o prazo |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **banco-pulado** | sem o secret SUPABASE_DB_URL (ou PROD_DB_URL) o job do banco sai verde com aviso e a pasta supabase/ fica como estava |
