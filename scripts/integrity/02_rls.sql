@@ -19,7 +19,7 @@ rls_off AS (
 ),
 -- Policies com predicado literal 'true' fora da whitelist
 overpermissive AS (
-  SELECT string_agg(distinct tablename || ':' || policyname, ',') AS list
+  SELECT string_agg(distinct tablename || ':' || policyname || '=' || CASE WHEN qual = 'true' THEN 'USING' ELSE 'WITH CHECK' END, ',') AS list
   FROM pg_policies p
   WHERE schemaname = 'public'
     AND (qual = 'true' OR with_check = 'true')
