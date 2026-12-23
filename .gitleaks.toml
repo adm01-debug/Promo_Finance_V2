@@ -56,3 +56,14 @@ regexes = [
   '''p13_resumo_executivo_semanal''',
   '''p13_gerar_acoes_recomendadas''',
 ]
+
+[[allowlists]]
+description = "Teste do despachante do kit promo-tarefas - literal ficticio do proprio teste, nunca existiu em ambiente (generic-api-key false positive)"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''supabase/functions/_shared/promo-tarefas/despachante-cron\.test\.ts''',
+]
+regexes = [
+  '''segredo-do-cron-com-mais-de-32-caracteres''',
+]
