@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e5ae243edda2d8facb9304b9109348fb3d162184",
+  "sha": "f19760def853726c61818fdb4af16e6e749a51a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-22 23:31 UTC",
+  "generated_at": "2026-12-23 11:16 UTC",
   "files_total": 5306,
   "code_files": 4778,
-  "code_lines": 682186
+  "code_lines": 682214
  },
  "version": "1.3.2",
- "facts_hash": "28f86448c03773da",
+ "facts_hash": "b22c9b9e82bb5b24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -85033,7 +85033,7 @@
   {
    "module": "scripts",
    "files": 180,
-   "lines": 55586,
+   "lines": 55614,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -148854,6 +148854,14 @@
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
     "name": "evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova quando ela sai dela"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma"
    },
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
@@ -234066,7 +234074,7 @@
   },
   "scripts/security/test-canonical-db-gates.mjs": {
    "path": "scripts/security/test-canonical-db-gates.mjs",
-   "lines": 1205,
+   "lines": 1214,
    "exports": [
     "const EXPECTED_PROJECT_REF",
     "const REQUIRED_MIGRATIONS",
@@ -234139,7 +234147,7 @@
   },
   "scripts/security/test-canonical-db-gates.test.mjs": {
    "path": "scripts/security/test-canonical-db-gates.test.mjs",
-   "lines": 765,
+   "lines": 784,
    "is_test": true,
    "env": [
     "PATH"
@@ -234179,6 +234187,8 @@
     "evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã com papel",
     "evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel",
     "evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova quando ela sai dela",
+    "evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa",
+    "evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma",
     "evaluateNullEmpresaPolicies exige baseline exato",
     "evaluateAnonWriteGrants reprova extra e ausência isoladamente",
     "evaluatePerformanceAlertConstraint exige exatamente uma linha com os três valores",
@@ -325024,10 +325034,22 @@
   }
  },
  "git": {
-  "sha": "e5ae243edda2d8facb9304b9109348fb3d162184",
+  "sha": "f19760def853726c61818fdb4af16e6e749a51a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f19760d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "scripts/security/test-canonical-db-gates.mjs",
+     "scripts/security/test-canonical-db-gates.test.mjs"
+    ]
+   },
    {
     "sha": "e5ae243",
     "date": "2026-12-22",
@@ -325412,23 +325434,17 @@
      "supabase/functions/gerar-heatmap-tributario/index.test.ts",
      "supabase/functions/gerar-heatmap-tributario/index.ts"
     ]
-   },
-   {
-    "sha": "892a669",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "infra(arquitetura): gate falha quando arquivo de src/ fica sem consumidor (#1252)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "scripts/automation.config.json",
-     "scripts/gerar-orfaos-conhecidos.ts",
-     "src/lib/arquitetura/__tests__/orfaos-src.test.ts",
-     "src/lib/arquitetura/orfaos-conhecidos.json",
-     "src/lib/arquitetura/orfaos-src.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
+   ],
    [
     "supabase/functions/copilot-global/index.ts",
     2
@@ -325448,6 +325464,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.mjs",
+    1
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.test.mjs",
+    1
    ],
    [
     "scripts/check-promo-tarefas.mjs",
@@ -325491,22 +325515,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "docs/ARCHITECTURE.md",
-    1
-   ],
-   [
-    "docs/RUNBOOK.md",
-    1
-   ],
-   [
-    "docs/STAGING_MIGRATION.md",
     1
    ]
   ]

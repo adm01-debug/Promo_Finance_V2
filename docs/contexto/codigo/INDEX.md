@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e5ae243edda2d8facb9304b9109348fb3d162184` (2026-12-22T20:20:00-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f19760def853726c61818fdb4af16e6e749a51a1` (2026-12-23T07:43:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5272 |
 | arquivos_codigo | 3420 |
-| linhas_codigo | 584853 |
+| linhas_codigo | 584881 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -502,10 +502,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (23)
-- docs/qa/05-PROGRESSO.md (17)
+- scripts/integrity/baseline/schema-counts.json (24)
+- docs/qa/05-PROGRESSO.md (16)
 - env.manifest.json (15)
-- scripts/integrity/baseline/expected-policies.json (14)
+- scripts/integrity/baseline/expected-policies.json (15)
 - .github/workflows/ci.yml (12)
 - package.json (10)
 - src/integrations/supabase/types.ts (10)
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `f19760d` fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)
 - 2026-12-22 `e5ae243` fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)
 - 2026-12-22 `9ffce89` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)
 - 2026-12-22 `e0ed891` fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `080f4cb` feat(ux): pagina offline servida pelo service worker (N-194) (#1288)
 - 2026-12-22 `9f0a5d6` feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)
 - 2026-12-21 `001a941` fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)
-- 2026-12-21 `be90455` chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

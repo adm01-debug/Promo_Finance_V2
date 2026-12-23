@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e5ae243edda2d8facb9304b9109348fb3d162184",
+  "commit": "f19760def853726c61818fdb4af16e6e749a51a1",
   "branch": "main",
-  "data_commit": "2026-12-22T20:20:00-03:00",
+  "data_commit": "2026-12-23T07:43:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f19760d",
+    "data": "2026-12-23",
+    "assunto": "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)"
+   },
    {
     "sha": "e5ae243",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "39cd91f",
     "data": "2026-12-18",
     "assunto": "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)"
-   },
-   {
-    "sha": "75fd4bd",
-    "data": "2026-12-18",
-    "assunto": "feat(tributario): regimes especiais no comparativo, na ordem dos beneficios (#1205)"
    }
   ],
-  "arquivos_mudados_7d": 268,
+  "arquivos_mudados_7d": 214,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -184,12 +184,12 @@
     "mudancas": 58
    },
    {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 53
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 54
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 52
+    "pasta": "src/components/conciliacao",
+    "mudancas": 53
    },
    {
     "pasta": "src/components/nfe",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "env.manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5272,
   "arquivos_codigo": 3420,
-  "linhas_codigo": 584853,
+  "linhas_codigo": 584881,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "scripts/security": {
    "arquivos": 20,
-   "linhas": 6294
+   "linhas": 6322
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -814,7 +814,7 @@
   },
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 1204
+   "linhas": 1213
   },
   {
    "arquivo": "scripts/automation.mjs",
