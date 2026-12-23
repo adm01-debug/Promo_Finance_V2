@@ -3802,12 +3802,12 @@ Compartilhado = está em `src/components/ui`, `layout`, `shared`, `common`, `nav
 | `src/components/ui/alert-dialog.tsx` | 25 | Aberto |
 | `src/components/ui/alert.tsx` | 100 | Medido |
 | `src/components/ui/avatar.tsx` | 1 | Medido |
-| `src/components/ui/badge.tsx` | 517 | Aberto |
+| `src/components/ui/badge.tsx` | 518 | Aberto |
 | `src/components/ui/breadcrumb.tsx` | 2 | Medido |
 | `src/components/ui/bulk-actions-bar.tsx` | 4 | Aberto |
-| `src/components/ui/button.tsx` | 615 | Aberto |
+| `src/components/ui/button.tsx` | 616 | Aberto |
 | `src/components/ui/calendar.tsx` | 10 | Aberto |
-| `src/components/ui/card.tsx` | 544 | Aberto |
+| `src/components/ui/card.tsx` | 545 | Aberto |
 | `src/components/ui/chart.tsx` | 0 | Medido |
 | `src/components/ui/checkbox.tsx` | 34 | Aberto |
 | `src/components/ui/collapse.tsx` | 0 | Medido |
@@ -3923,5 +3923,6 @@ Defeitos de função ou de dado, vistos no caminho. Nenhum virou etapa.
 - **Aparelho e leitor de tela reais.** O zoom do iPhone é deduzido do tamanho da letra.
 - **"Saldo Projetado" negativo em verde** no painel por empresa: o código manda vermelho (`src/components/dashboard-empresa/EmpresaKpis.tsx:79`) e a imagem mostrou verde. Causa não confirmada.
 - **Anexos A e B de estados e itens marcados "varredura".** Conferidos por amostra, não um a um.
+- **Rota nova `/portal/:token`.** Entrou na `main` no commit `f186901` (`src/pages/PortalClientePublico.tsx:1`) depois das medições; não foi renderizada nem conta nas 135 rotas.
 
 <!-- prettier-ignore-end -->
