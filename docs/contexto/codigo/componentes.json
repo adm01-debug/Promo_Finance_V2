@@ -13543,7 +13543,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -17255,7 +17255,7 @@
     "OnboardingTributario"
    ],
    "export_default": "OnboardingTributario",
-   "linhas": 398,
+   "linhas": 414,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",

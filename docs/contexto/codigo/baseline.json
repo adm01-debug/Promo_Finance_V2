@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f186901106a9b3536bebffb5d9083e0537798723",
+  "commit": "53919762450c06062703f5c205c6cd6e564ed00a",
   "branch": "main",
-  "data_commit": "2026-12-23T09:42:39-03:00",
+  "data_commit": "2026-12-23T17:42:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5391976",
+    "data": "2026-12-23",
+    "assunto": "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)"
+   },
+   {
+    "sha": "69e0b5a",
+    "data": "2026-12-23",
+    "assunto": "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)"
+   },
    {
     "sha": "f186901",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "ce1e1d6",
     "data": "2026-12-20",
     "assunto": "feat: ação \"Pagar via PIX\" em Contas a Pagar (RB-228 parte 1) (#1256)"
-   },
-   {
-    "sha": "4bbb795",
-    "data": "2026-12-18",
-    "assunto": "docs(plano60): fecha E02, E21 e E48 da auditoria de migracao (#1251)"
-   },
-   {
-    "sha": "cb7712a",
-    "data": "2026-12-18",
-    "assunto": "feat(fin03-04): exportacao de cadastro deixa rastro na trilha (#1243)"
    }
   ],
-  "arquivos_mudados_7d": 198,
+  "arquivos_mudados_7d": 196,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 146
+    "mudancas": 147
    },
    {
     "pasta": "src/lib/__tests__",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5277,
+  "arquivos_total": 5278,
   "arquivos_codigo": 3424,
-  "linhas_codigo": 585609,
+  "linhas_codigo": 585625,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -343,7 +343,7 @@
   "testes": 1024,
   "workflows": 22,
   "scripts": 137,
-  "docs_md": 261
+  "docs_md": 262
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 327,
-   "linhas": 54327
+   "linhas": 54343
   },
   "src/routes": {
    "arquivos": 19,

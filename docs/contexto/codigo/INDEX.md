@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f186901106a9b3536bebffb5d9083e0537798723` (2026-12-23T09:42:39-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53919762450c06062703f5c205c6cd6e564ed00a` (2026-12-23T17:42:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3277), SQL (1358), Markdown (261), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3277), SQL (1358), Markdown (262), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5277 |
+| arquivos_total | 5278 |
 | arquivos_codigo | 3424 |
-| linhas_codigo | 585609 |
+| linhas_codigo | 585625 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1024 |
 | workflows | 22 |
 | scripts | 137 |
-| docs_md | 261 |
+| docs_md | 262 |
 
 ## Onde ficam as coisas
 - telas: src/pages (133)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
-- docs: docs (61), (raiz) (19), .github (2)
+- docs: docs (62), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -637,6 +637,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_TECNICA_EXAUSTIVA_2026-09-02_R2_LIVE.md` — Auditoria Técnica Exaustiva R2 (validação live) — Promo Finance V2 (323 linhas)
 - `docs/AUDITORIA_UX_NAVEGACAO.md` — Auditoria de UX e Navegabilidade — Promo_Finance_V2 (794 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Finance_V2 (178 linhas)
+- `docs/BRANCHES_OBSOLETAS_AUDITORIA.md` — Branches obsoletas — registro de auditoria (95 linhas)
 - `docs/COMPONENTS.md` — Documentação dos Componentes UI Aprimorados (499 linhas)
 - `docs/CSP_REVISAO.md` — Revisão CSP — Content Security Policy (86 linhas)
 - `docs/DATA_MIGRATION.md` — Runbook — Migração de Dados PROD → STAGING (170 linhas)
@@ -690,6 +691,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `5391976` fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)
+- 2026-12-23 `69e0b5a` chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)
 - 2026-12-23 `f186901` feat(cp14): portal publico do cliente final por link com token (#1310)
 - 2026-12-23 `d3a1ef3` feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)
 - 2026-12-23 `299dc83` fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)
@@ -703,8 +706,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `f01c55c` feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)
 - 2026-12-22 `a2976d8` feat(ux): recentes e favoritos por empresa (N-196) (#1287)
 - 2026-12-22 `1ad9dbd` feat(ux): polling pausado fora de foco (N-195) (#1289)
-- 2026-12-22 `c2c6efc` feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)
-- 2026-12-22 `e045a0d` feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

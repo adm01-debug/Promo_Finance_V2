@@ -33,7 +33,7 @@
    "scripts/ci (20)"
   ],
   "docs": [
-   "docs (61)",
+   "docs (62)",
    "(raiz) (19)",
    ".github (2)"
   ]
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)",
+   "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)",
    "feat(cp14): portal publico do cliente final por link com token (#1310)",
    "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)",
-   "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)",
-   "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)",
-   "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)"
+   "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

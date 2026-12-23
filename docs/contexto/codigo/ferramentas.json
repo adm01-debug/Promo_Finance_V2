@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3277)",
    "SQL (1358)",
-   "Markdown (261)",
+   "Markdown (262)",
    "JSON (104)",
    "JavaScript (104)",
    "Python (46)",
@@ -1097,6 +1097,11 @@
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Finance_V2",
    "linhas": 178
+  },
+  {
+   "arquivo": "docs/BRANCHES_OBSOLETAS_AUDITORIA.md",
+   "titulo": "Branches obsoletas — registro de auditoria",
+   "linhas": 95
   },
   {
    "arquivo": "docs/COMPONENTS.md",
