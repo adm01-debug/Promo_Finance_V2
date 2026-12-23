@@ -7,11 +7,12 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, BookOpen, ExternalLink, Info } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function GlossarioTributario() {
   const [search, setSearch] = useState('');
 
-  const { data: termos = [], isLoading } = useQuery({
+  const consulta = useQuery({
     queryKey: ['glossario-tributario'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -22,6 +23,7 @@ export default function GlossarioTributario() {
       return data || [];
     },
   });
+  const { data: termos = [], isLoading } = consulta;
 
   const termosFiltrados = useMemo(() => {
     return termos.filter(
@@ -58,7 +60,9 @@ export default function GlossarioTributario() {
           </div>
         </div>
 
-        {isLoading ? (
+        {consulta.isError ? (
+          <QueryErrorState queries={consulta} title="Não foi possível carregar o glossário" />
+        ) : isLoading ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <Skeleton key={i} className="h-40 w-full" />
