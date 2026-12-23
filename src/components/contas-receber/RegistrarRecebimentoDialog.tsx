@@ -50,6 +50,8 @@ interface ContaReceber {
   valor_recebido: number | null;
   data_vencimento: string;
   status: string;
+  /** Versao do titulo lida na lista: vai como p_expected_updated_at (lock otimista). */
+  updated_at?: string | null;
 }
 
 interface RegistrarRecebimentoDialogProps {
@@ -117,9 +119,18 @@ export function RegistrarRecebimentoDialog({
         p_data: data.data_recebimento,
         p_conta_bancaria_id: data.conta_bancaria_id || undefined,
         p_observacoes: data.observacoes || undefined,
+        // Sem a versao vista, o Postgres escolhia a sobrecarga sem lock: duas
+        // pessoas baixando o mesmo titulo ao mesmo tempo gravavam as duas baixas.
+        p_expected_updated_at: conta.updated_at ?? undefined,
       });
 
-      if (error) throw error;
+      if (error) {
+        throw new Error(
+          error.message === 'conflito_versao'
+            ? 'O título mudou enquanto este diálogo estava aberto. Feche, recarregue a lista e registre o recebimento de novo.'
+            : error.message
+        );
+      }
     },
 
     onSuccess: () => {
@@ -140,7 +151,12 @@ export function RegistrarRecebimentoDialog({
       logger.error('Error registering receipt:', error);
       toast({
         title: 'Erro ao registrar recebimento',
-        description: 'Não foi possível registrar o recebimento. Tente novamente.',
+        // O motivo precisa chegar ao usuario: em conflito de versao, "tente
+        // novamente" sozinho manda repetir uma acao que so falha de novo.
+        description:
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível registrar o recebimento. Tente novamente.',
         variant: 'destructive',
       });
     },

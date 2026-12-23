@@ -186,9 +186,18 @@ export function RegistrarPagamentoDialog({
         p_data: data.data_pagamento,
         p_conta_bancaria_id: data.conta_bancaria_id || undefined,
         p_observacoes: data.observacoes || undefined,
+        // Sem a versao vista, o Postgres escolhia a sobrecarga sem lock: duas
+        // pessoas baixando o mesmo titulo ao mesmo tempo gravavam as duas baixas.
+        p_expected_updated_at: conta.updated_at ?? undefined,
       });
 
-      if (error) throw error;
+      if (error) {
+        throw new Error(
+          error.message === 'conflito_versao'
+            ? 'O título mudou enquanto este diálogo estava aberto. Feche, recarregue a lista e registre o pagamento de novo.'
+            : error.message
+        );
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
