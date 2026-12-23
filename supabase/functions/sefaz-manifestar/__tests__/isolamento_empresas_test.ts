@@ -68,10 +68,7 @@ function montarFetch(cenario: Cenario) {
   return { fetchMock, urls };
 }
 
-async function comFetch(
-  cenario: Cenario,
-  corpo: (urls: string[]) => Promise<void>
-): Promise<void> {
+async function comFetch(cenario: Cenario, corpo: (urls: string[]) => Promise<void>): Promise<void> {
   mockEnv();
   const originalFetch = globalThis.fetch;
   const { fetchMock, urls } = montarFetch(cenario);
@@ -125,7 +122,10 @@ Deno.test({
       assertEquals(response.status, 404);
       const body = await response.json();
       assertEquals(body.error, 'nfe_nao_encontrada');
-      assertEquals(urls.some((u) => u.includes('/rest/v1/user_empresas')), false);
+      assertEquals(
+        urls.some((u) => u.includes('/rest/v1/user_empresas')),
+        false
+      );
     });
   },
 });
@@ -143,7 +143,10 @@ Deno.test({
       assertNotEquals(response.status, 403);
       const body = await response.json();
       assertNotEquals(body.error, 'sem_permissao_empresa');
-      assertEquals(urls.some((u) => u.includes('/rest/v1/user_empresas')), true);
+      assertEquals(
+        urls.some((u) => u.includes('/rest/v1/user_empresas')),
+        true
+      );
     });
   },
 });
