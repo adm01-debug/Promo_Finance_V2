@@ -569,14 +569,35 @@ export function pendingPrTables(env = process.env, runGit = defaultRunGit) {
   if (!baseRef) return new Set();
 
   try {
-    const arquivos = runGit([
+    const arquivosDoPr = () => runGit([
       'diff',
       '--name-only',
       '--diff-filter=A',
       `origin/${baseRef}...HEAD`,
       '--',
       'supabase/migrations/',
-    ])
+    ]);
+    let bruto;
+    try {
+      bruto = arquivosDoPr();
+    } catch {
+      // Checkout raso (`fetch-depth` 1, como no workflow do linter) nao tem
+      // `origin/<base>`: o diff estoura, `pendingPrTables` voltaria vazio e o
+      // gate acusaria "ausentes" a policy literal-true de toda tabela nova do
+      // PR (regressao do #1043, de novo na #1321). Buscamos a base e repetimos.
+      // Profundidade 200 e nao 1: com `--depth 1` a base buscada nao tem
+      // ancestral comum com o HEAD e o diff `A...B` responde "no merge base".
+      runGit([
+        'fetch',
+        '--quiet',
+        '--depth',
+        '200',
+        'origin',
+        `+refs/heads/${baseRef}:refs/remotes/origin/${baseRef}`,
+      ]);
+      bruto = arquivosDoPr();
+    }
+    const arquivos = bruto
       .split('\n')
       .map((linha) => linha.trim())
       .filter(Boolean);
