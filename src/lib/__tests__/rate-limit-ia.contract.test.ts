@@ -19,10 +19,9 @@ import { join } from 'node:path';
  * chamador único e confiável).
  */
 const DIR = join(process.cwd(), 'supabase/functions');
+// DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
-  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com/;
-// DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts` (URL importada, nao literal na edge).
-const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL|\bIA_(CHAT|OCR)_URL\b/;
+  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
