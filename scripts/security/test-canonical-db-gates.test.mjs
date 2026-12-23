@@ -481,6 +481,25 @@ test("evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova qu
   assert.throws(() => evaluateWriteWithoutRolePolicies(rows, []), /asaas_config_update_admin/);
 });
 
+test("evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa", () => {
+  const rows = [
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_write_financeiro", cmd: "ALL", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_sem_delete", cmd: "DELETE", permissive: "RESTRICTIVE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 2);
+});
+
+test("evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma", () => {
+  const rows = [
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_write_financeiro", cmd: "ALL", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_delete_livre", cmd: "DELETE", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies(rows, []),
+    /faturamento_mensal: faturamento_mensal_delete_livre \(DELETE\)/,
+  );
+});
+
 test("evaluateNullEmpresaPolicies exige baseline exato", () => {
   assert.equal(evaluateNullEmpresaPolicies([]).checked, 0);
   assert.throws(
