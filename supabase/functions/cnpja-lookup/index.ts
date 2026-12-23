@@ -166,6 +166,20 @@ Deno.serve(
         );
       }
 
+      if (validation.data.somenteCache === true) {
+        // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
+        logger.info('cache_miss_somente_cache', {
+          duration_ms: Date.now() - t0,
+          status_code: 200,
+          context: { cnpj },
+        });
+        await logger.flush();
+        return new Response(JSON.stringify({ data: null, cached: false, sem_cache: true }), {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
       logger.info('cache_miss', { context: { cnpj } });
 
       // 2) Rate limit antes de chamada externa
