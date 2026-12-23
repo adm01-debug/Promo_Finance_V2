@@ -111,7 +111,7 @@ async function dispatchWithRetry(
     try {
       const res = await fetch(cfg.webhook_url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(cfg.headers ?? {}) },
+        headers: { 'Content-Type': 'application/json', ...filtrarCabecalhos(cfg.headers) },
         body: JSON.stringify(body),
         signal: ctrl.signal,
         redirect: OPCOES_REDIRECT,
@@ -185,9 +185,20 @@ Deno.serve(
           .gte('max_risk_score', risk);
 
         if (cfgErr) throw new Error(`configs: ${cfgErr.message}`);
-        const matched = (configs ?? []).filter((c) =>
-          matchesFilters(c.filters as Record<string, unknown>, body.payload)
-        ) as WorkflowConfig[];
+        const allowlist = Deno.env.get('N8N_ALLOWED_HOSTS');
+        const bloqueadas: { workflow: string; motivo: string }[] = [];
+        const matched = ((configs ?? []) as WorkflowConfig[]).filter((c) => {
+          if (!matchesFilters(c.filters as Record<string, unknown>, body.payload)) return false;
+          if (!hostPermitido(c.webhook_url, allowlist)) {
+            bloqueadas.push({ workflow: c.name, motivo: 'destino fora da allowlist' });
+            return false;
+          }
+          return true;
+        });
+        if (bloqueadas.length > 0) {
+          log.warn('n8n-dispatch: destinos bloqueados pela allowlist', { context: { bloqueadas } });
+          await log.flush();
+        }
 
         const enriched = {
           event_type: body.event_type,
@@ -232,6 +243,7 @@ Deno.serve(
             event_type: body.event_type,
             risk_score: risk,
             dispatched: results.length,
+            bloqueadas,
             results,
           }),
           { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
