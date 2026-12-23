@@ -58,12 +58,23 @@ regexes = [
 ]
 
 [[allowlists]]
-description = "Teste do despachante do kit promo-tarefas - literal ficticio do proprio teste, nunca existiu em ambiente (generic-api-key false positive)"
+description = "Kit promo-tarefas vendorizado: literal ficticio de teste e hashes SHA-256 do .promo-tarefas.lock nao sao credenciais (generic-api-key false positive)"
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = [
-  '''supabase/functions/_shared/promo-tarefas/despachante-cron\.test\.ts''',
+  '''supabase/functions/_shared/promo-tarefas/''',
 ]
 regexes = [
   '''segredo-do-cron-com-mais-de-32-caracteres''',
+]
+
+[[allowlists]]
+description = "Arquivo de trava do vendor-sync do kit: so versao, commit e hashes SHA-256 dos arquivos, nenhuma credencial"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''\.promo-tarefas\.lock''',
+]
+regexes = [
+  '''^[0-9a-f]{64}$''',
 ]
