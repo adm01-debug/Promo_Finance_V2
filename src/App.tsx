@@ -47,6 +47,7 @@ const Auth = lazy(() => import('./pages/Auth'));
 const CorporateOnboarding = lazy(() => import('./pages/auth/CorporateOnboarding'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const ContadorReadonly = lazy(() => import('./pages/ContadorReadonly'));
+const PortalClientePublico = lazy(() => import('./pages/PortalClientePublico'));
 const DesignSystemDebug = lazy(() => import('./pages/design-system-debug'));
 // Galeria de espécimes Vela (gate G2/G3) — bundle só em DEV
 const Especimes = lazy(() => import('./pages/dev/Especimes'));
@@ -105,6 +106,7 @@ function AppRoutes() {
                   <Route path="/auth/corporate" element={<CorporateOnboarding />} />
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/contador/:token" element={<ContadorReadonly />} />
+                  <Route path="/portal/:token" element={<PortalClientePublico />} />
                   {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
                   o `health` anônimo devolve o status agregado e o status por dependência
                   (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}

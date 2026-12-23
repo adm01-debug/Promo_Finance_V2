@@ -35,15 +35,17 @@ export interface FiltrosAuditoriaOverlay {
   catalogo?: CatalogoOverlay | 'todos';
   situacao?: 'todas' | 'abertas' | 'resolvidas';
   busca?: string;
+  /** Empresa em foco: a auditoria é registrada e lida por empresa. */
+  empresaId?: string | null;
 }
 
 const CHAVE = ['overlay-rejeicoes-auditoria'] as const;
 
 export function useOverlayRejeicoesAuditoria(filtros: FiltrosAuditoriaOverlay = {}) {
-  const { catalogo = 'todos', situacao = 'abertas', busca = '' } = filtros;
+  const { catalogo = 'todos', situacao = 'abertas', busca = '', empresaId = null } = filtros;
 
   return useQuery<RejeicaoAuditoriaRegistro[]>({
-    queryKey: [...CHAVE, catalogo, situacao, busca],
+    queryKey: [...CHAVE, empresaId, catalogo, situacao, busca],
     staleTime: 60 * 1000,
     queryFn: async () => {
       let query = supabase
@@ -54,6 +56,7 @@ export function useOverlayRejeicoesAuditoria(filtros: FiltrosAuditoriaOverlay = 
         .order('ultima_deteccao', { ascending: false })
         .limit(500);
 
+      if (empresaId) query = query.eq('empresa_id', empresaId);
       if (catalogo !== 'todos') query = query.eq('catalogo', catalogo);
       if (situacao === 'abertas') query = query.is('resolvido_em', null);
       if (situacao === 'resolvidas') query = query.not('resolvido_em', 'is', null);
@@ -77,7 +80,11 @@ export function useRegistrarRejeicoesOverlay() {
 
   return useMutation({
     meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
-    mutationFn: async (payload: { referencia: string; rejeicoes: RejeicaoAuditavel[] }) => {
+    mutationFn: async (payload: {
+      empresaId: string;
+      referencia: string;
+      rejeicoes: RejeicaoAuditavel[];
+    }) => {
       const { data, error } = await supabase.functions.invoke('overlay-rejeicoes-auditoria', {
         body: { acao: 'registrar', ...payload },
       });
