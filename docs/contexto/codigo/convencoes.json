@@ -33,7 +33,7 @@
    "scripts/ci (20)"
   ],
   "docs": [
-   "docs (62)",
+   "docs (63)",
    "(raiz) (19)",
    ".github (2)"
   ]
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)",
+   "chore: baseline de contagem de funções vai de 352 para 350 (#1334)",
    "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)",
    "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)",
-   "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)",
-   "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)",
-   "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)"
+   "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

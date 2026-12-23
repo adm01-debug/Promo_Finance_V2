@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d5295124e1162bb781e31bb810fa11d008e81f9",
+  "commit": "fd0b81cee35234621ca7f68750581cf96ec9f0ad",
   "branch": "main",
-  "data_commit": "2026-12-23T19:29:11Z",
+  "data_commit": "2026-12-23T21:03:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd0b81c",
+    "data": "2026-12-23",
+    "assunto": "docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)"
+   },
+   {
+    "sha": "54a6eda",
+    "data": "2026-12-23",
+    "assunto": "chore: baseline de contagem de funções vai de 352 para 350 (#1334)"
+   },
    {
     "sha": "2d52951",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "001a941",
     "data": "2026-12-21",
     "assunto": "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)"
-   },
-   {
-    "sha": "be90455",
-    "data": "2026-12-21",
-    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)"
-   },
-   {
-    "sha": "f29e9e4",
-    "data": "2026-12-21",
-    "assunto": "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)"
    }
   ],
-  "arquivos_mudados_7d": 199,
+  "arquivos_mudados_7d": 184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 114
+    "mudancas": 113
    },
    {
     "pasta": "src/components/contas-receber",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "src/components/conciliacao",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5277,
+  "arquivos_total": 5278,
   "arquivos_codigo": 3423,
   "linhas_codigo": 585155,
   "rotas": 136,
@@ -343,7 +343,7 @@
   "testes": 1024,
   "workflows": 22,
   "scripts": 137,
-  "docs_md": 262
+  "docs_md": 263
  },
  "por_pasta": {
   "docs/auditoria": {
