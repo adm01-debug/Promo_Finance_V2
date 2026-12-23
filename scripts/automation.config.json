@@ -128,14 +128,6 @@
       "reason": "DEC-01/RB-009: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
-      "id": "promo-tarefas-ledger",
-      "kind": "legacy",
-      "files": ["scripts/check-migrations.mjs"],
-      "manual": ["node", "scripts/check-migrations.mjs"],
-      "triggers": ["manual"],
-      "reason": "Cópia do kit promo-tarefas (vendor-sync): confere o ledger de migrations (supabase/migrations/ledger.json). O Finance ainda não tem ledger.json, então a operação é só manual — nenhum workflow a chama. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-ac9e14a43aebfb27",
       "kind": "legacy",
       "files": ["scripts/ai-context/gerar.unit.mjs"],
@@ -470,6 +462,22 @@
       "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventÃ¡rio; execuÃ§Ã£o manual controlada apÃ³s revisar parÃ¢metros e ambiente. O dispatcher nÃ£o executa esta operaÃ§Ã£o. Arquivo TypeScript de apoio: a invocaÃ§Ã£o manual verifica somente o inventÃ¡rio; execuÃ§Ã£o operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-gerar-orfaos-conhecidos",
+      "kind": "legacy",
+      "files": ["scripts/gerar-orfaos-conhecidos.ts"],
+      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
+      "triggers": ["manual"],
+      "reason": "Regenerador manual de src/lib/arquitetura/orfaos-conhecidos.json, no mesmo molde de scripts/gerar-grafo-arquitetura.ts: sem chamador literal no inventario, execucao manual controlada (bun run scripts/gerar-orfaos-conhecidos.ts; --check so compara). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": ["scripts/check-migrations.mjs"],
+      "manual": ["node", "scripts/check-migrations.mjs"],
+      "triggers": ["manual"],
+      "reason": "Confere o ledger fechado de supabase/migrations/ledger.json contra o diretorio (migration fora do ledger, corpo vazio, data do nome vs data do commit, confirm_project_ref vs config.toml, sha256 imutavel). Ainda nao ha workflow consumindo o ledger, por isso entra como operacao manual; quando o ledger nascer o check passa a rodar no CI."
     },
     {
       "id": "legacy-180e130008dacbfc",
@@ -1347,6 +1355,22 @@
       "manual": ["bash", "-lc", "act -j quality -n"],
       "triggers": ["manual"],
       "reason": "O ci.yml e o workflow que executa os gates; nao tem runner interno do automation.mjs. Verificado no Actions."
+    },
+    {
+      "id": "gate-branch-podaveis",
+      "kind": "helper",
+      "files": ["scripts/ci/branch-podaveis.mjs", "scripts/ci/branch-podaveis.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
+      "triggers": ["manual", "nightly"],
+      "callers": [".github/workflows/branch-hygiene-audit.yml"]
+    },
+    {
+      "id": "workflow-branch-hygiene",
+      "kind": "legacy",
+      "files": [".github/workflows/branch-hygiene-audit.yml"],
+      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "Auditoria semanal de branches: so workflow_dispatch/schedule, sem runner interno do automation.mjs."
     }
   ],
   "ci": [
