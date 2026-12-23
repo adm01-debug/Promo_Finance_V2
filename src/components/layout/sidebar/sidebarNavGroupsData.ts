@@ -99,7 +99,6 @@ export const navGroups: NavGroup[] = [
         href: '/inteligencia#alertas-preditivos',
         highlight: true,
       },
-      { icon: ShoppingCart, href: '/compras', highlight: true },
       { icon: ArrowDownCircle, href: '/dashboard-receber' },
       { icon: RefreshCcw, href: '/pagamentos-recorrentes' },
       { icon: QrCode, href: '/pix-hub' },
