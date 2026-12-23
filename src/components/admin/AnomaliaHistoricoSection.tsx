@@ -48,9 +48,15 @@ function isReopenBatch(entry: AnomaliaAuditEntry): boolean {
 function actionLabel(entry: AnomaliaAuditEntry): string {
   if (isReopenBatch(entry)) return 'Reaberta em lote';
   if (entry.details?.startsWith('REOPEN:')) return ACTION_LABEL.REOPEN;
+<<<<<<< HEAD
   if (entry.details?.startsWith('TAREFA_REVISAO:')) return 'Tarefa da revisão';
   // Legado: auditoria gravada antes do RB-022 (tarefa vivia no Bitrix24).
   if (entry.details?.startsWith('BITRIX24_SYNC:')) return 'Sincronização legada (Bitrix24)';
+=======
+  // Linhas antigas (antes do Registro Operacional) continuam legíveis.
+  if (entry.details?.startsWith('BITRIX24_SYNC:')) return 'Sincronização Bitrix24';
+  if (entry.details?.startsWith('REGISTRO_OPERACIONAL:')) return 'Registro Operacional';
+>>>>>>> 33e59ea32 (feat(bitrix24): substitui o Bitrix24 por registro operacional nativo)
   return ACTION_LABEL[entry.action] ?? entry.action;
 }
 
