@@ -463,6 +463,17 @@ test("evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã co
   );
 });
 
+test("evaluateWriteWithoutRolePolicies ignora a RESTRICTIVE: ela soma em AND e nunca anula", () => {
+  // Caso real (FIN-14): o DELETE negado é `AS RESTRICTIVE ... USING (false)`.
+  // Lida como PERMISSIVE, ela "anulava" o INSERT com papel e reprovava o gate
+  // mesmo com o banco correto — falso positivo que travava a PR.
+  const rows = [
+    { tableName: "folha_pagamento", policyName: "folha_pagamento_sem_delete", cmd: "DELETE", permissive: "RESTRICTIVE", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "folha_pagamento", policyName: "folha_pagamento_insert_financeiro", cmd: "INSERT", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 2);
+});
+
 test("evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel", () => {
   const rows = [
     { tableName: "tenant", policyName: "tenant_insert", cmd: "INSERT", rolesCsv: "authenticated", temPapel: false },
@@ -479,6 +490,25 @@ test("evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova qu
   ];
   assert.equal(evaluateWriteWithoutRolePolicies(rows).checked, 2);
   assert.throws(() => evaluateWriteWithoutRolePolicies(rows, []), /asaas_config_update_admin/);
+});
+
+test("evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa", () => {
+  const rows = [
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_write_financeiro", cmd: "ALL", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_sem_delete", cmd: "DELETE", permissive: "RESTRICTIVE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 2);
+});
+
+test("evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma", () => {
+  const rows = [
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_write_financeiro", cmd: "ALL", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "faturamento_mensal", policyName: "faturamento_mensal_delete_livre", cmd: "DELETE", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies(rows, []),
+    /faturamento_mensal: faturamento_mensal_delete_livre \(DELETE\)/,
+  );
 });
 
 test("evaluateNullEmpresaPolicies exige baseline exato", () => {

@@ -136,7 +136,11 @@ verify_jwt = false
 [functions.cnpja-lookup]
 verify_jwt = false
 
+<<<<<<< HEAD
 # verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao financeiro/admin
+=======
+# verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao para authenticated.
+>>>>>>> origin/main
 [functions.portal-cliente]
 verify_jwt = false
 
