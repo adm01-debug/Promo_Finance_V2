@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
+  "sha": "d3a1ef3e07d90c574e1077139e3dfc4b8f8c72a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-23 11:31 UTC",
+  "generated_at": "2026-12-23 11:56 UTC",
   "files_total": 5307,
   "code_files": 4779,
-  "code_lines": 682251
+  "code_lines": 682264
  },
  "version": "1.3.2",
- "facts_hash": "b859e6643c8fc2a0",
+ "facts_hash": "84b629894ad7c5ca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -86250,7 +86250,7 @@
   {
    "module": "src/pages",
    "files": 326,
-   "lines": 54400,
+   "lines": 54413,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -296096,7 +296096,7 @@
   },
   "src/pages/Relatorios.tsx": {
    "path": "src/pages/Relatorios.tsx",
-   "lines": 397,
+   "lines": 410,
    "exports": [
     "function Relatorios"
    ],
@@ -325048,10 +325048,19 @@
   }
  },
  "git": {
-  "sha": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
+  "sha": "d3a1ef3e07d90c574e1077139e3dfc4b8f8c72a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d3a1ef3",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)",
+    "files": [
+     "src/pages/Relatorios.tsx"
+    ]
+   },
    {
     "sha": "299dc83",
     "date": "2026-12-23",
@@ -325435,21 +325444,16 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "7550f9f",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(test): elimina timer pendente do virtualizer no unmount (#1247)",
-    "files": [
-     "src/hooks/useVirtualRows.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/pages/Relatorios.tsx",
+    2
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -325521,10 +325525,6 @@
    ],
    [
     "docs/resgate-bd-docker/README.md",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/ae4e40a22144.sql",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `299dc83ea9e143280d9d0e8510a7feedaf8d5531` (2026-12-23T11:29:57Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3a1ef3e07d90c574e1077139e3dfc4b8f8c72a0` (2026-12-23T11:54:13Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5273 |
 | arquivos_codigo | 3420 |
-| linhas_codigo | 584881 |
+| linhas_codigo | 584894 |
 | rotas | 135 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `d3a1ef3` feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)
 - 2026-12-23 `299dc83` fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)
 - 2026-12-23 `f19760d` fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)
 - 2026-12-22 `e5ae243` fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `c2c6efc` feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)
 - 2026-12-22 `e045a0d` feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)
 - 2026-12-22 `080f4cb` feat(ux): pagina offline servida pelo service worker (N-194) (#1288)
-- 2026-12-22 `9f0a5d6` feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

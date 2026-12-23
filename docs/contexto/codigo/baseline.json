@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
+  "commit": "d3a1ef3e07d90c574e1077139e3dfc4b8f8c72a0",
   "branch": "main",
-  "data_commit": "2026-12-23T11:29:57Z",
+  "data_commit": "2026-12-23T11:54:13Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d3a1ef3",
+    "data": "2026-12-23",
+    "assunto": "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)"
+   },
    {
     "sha": "299dc83",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "e903733",
     "data": "2026-12-18",
     "assunto": "feat(contas-receber): canal Telefone abre a central do Hello V3 (#1254)"
-   },
-   {
-    "sha": "14bf7c8",
-    "data": "2026-12-18",
-    "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)"
    }
   ],
   "arquivos_mudados_7d": 213,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 154
+    "mudancas": 153
    },
    {
     "pasta": "src/pages/tributario",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/Relatorios.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5273,
   "arquivos_codigo": 3420,
-  "linhas_codigo": 584881,
+  "linhas_codigo": 584894,
   "rotas": 135,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 326,
-   "linhas": 54074
+   "linhas": 54087
   },
   "src/routes": {
    "arquivos": 19,
