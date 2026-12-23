@@ -11,6 +11,8 @@ export interface ContaPagar {
   valor_pago: number | null;
   data_vencimento: string;
   status: string;
+  /** Versao do titulo lida na lista: vai como p_expected_updated_at (lock otimista). */
+  updated_at?: string | null;
   aprovado_por?: string | null;
   aprovado_em?: string | null;
 }
