@@ -1,10 +1,12 @@
 {
   "geradoPor": "bun run scripts/gerar-orfaos-conhecidos.ts",
   "referencia": "docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md",
-  "totalProducao": 2047,
-  "totalAlcancaveis": 2002,
+  "totalProducao": 2059,
+  "totalAlcancaveis": 2010,
   "orfaos": [
     "src/components/auth/PermissionGate.hoc.tsx",
+    "src/components/compras/ConferenciaRecebimento.tsx",
+    "src/components/compras/PedidoCompraForm.tsx",
     "src/components/contabilidade/sped-ecd-atoms.tsx",
     "src/components/contabilidade/sped-ecd-types.ts",
     "src/components/layout/page-transition.constants.ts",
@@ -46,7 +48,9 @@
     "src/lib/arquitetura/analisador-imports.ts",
     "src/lib/arquitetura/escopo-empresa.ts",
     "src/lib/arquitetura/orfaos-src.ts",
-    "src/lib/conciliacao-tributaria.ts",
+    "src/lib/compras/conferencia-pedido.ts",
+    "src/lib/compras/conferencia-recebimento.ts",
+    "src/lib/compras/pedidos.ts",
     "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx"
   ]
 }
