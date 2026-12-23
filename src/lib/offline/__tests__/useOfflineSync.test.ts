@@ -158,14 +158,12 @@ describe('fila offline (UX-04)', () => {
         tabela: 'metas_financeiras',
         acao: 'insert',
         payload: { n: 1 },
-        criadoEm: 1,
       });
       await enfileirarOperacao({
         tipo: 'criar_meta',
         tabela: 'metas_financeiras',
         acao: 'insert',
         payload: { n: 2 },
-        criadoEm: 2,
       });
 
       expect(store.size).toBe(2);
