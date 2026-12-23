@@ -6,7 +6,7 @@
    "src/pages (133)"
   ],
   "componentes": [
-   "src/components (876)",
+   "src/components (875)",
    "src/pages (224)",
    "src/hooks (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 45,
  "extensao_componentes": [
-  ".tsx (1108)"
+  ".tsx (1107)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)",
    "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)",
    "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)",
    "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)",
-   "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)",
-   "feat(cp14): portal publico do cliente final por link com token (#1310)"
+   "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

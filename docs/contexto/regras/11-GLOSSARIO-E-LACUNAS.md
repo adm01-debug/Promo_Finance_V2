@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83ef2262af` · branch `main` · 2026-12-23 19:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d5295124e` · branch `main` · 2026-12-23 20:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -341,7 +341,7 @@
 | status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | status | valor `protocolado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | status | valor `extra` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`escreve:src/components/compliance/verificar-integridade/types.ts`<br>`escreve:src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
-| status | valor `pendente_aprovacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PedidoCompraDetailDialog.tsx`<br>`compara:src/lib/compras/pedidos.ts`<br>`compara:src/pages/Compras.tsx`<br>`escreve:src/components/compras/PedidoCompraForm.tsx` |
+| status | valor `pendente_aprovacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/compras/pedidos.ts`<br>`escreve:src/components/compras/PedidoCompraForm.tsx` |
 | status | valor `uploading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`compara:src/components/ui/file-upload.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx` |
 | status | valor `analyzing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |
 | status | valor `complete` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |

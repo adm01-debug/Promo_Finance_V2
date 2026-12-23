@@ -2292,7 +2292,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 173,
+   "usado_por": 172,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2319,11 +2319,11 @@
     "src/components/command-palette/CommandPalette.tsx",
     "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
-    "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx"
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
+    "src/components/conciliacao/SessoesConciliacaoPanel.tsx"
    ],
    "coberto_por_testes": 5
   },

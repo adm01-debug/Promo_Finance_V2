@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83ef2262af` · branch `main` · 2026-12-23 19:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d5295124e` · branch `main` · 2026-12-23 20:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1542,7 +1542,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `all` | compara, escreve | `src/hooks/financial/useContasPagar.ts`<br>`src/hooks/financial/useContasReceber.ts`<br>`src/pages/Clientes.tsx`<br>`src/pages/Fornecedores.tsx` |
 | `status` | `analyzing` | compara, escreve | `src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/expert/DocumentAnalyzer.tsx` |
 | `status` | `aprovada` | compara | `src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx` |
-| `status` | `aprovado` | compara, escreve, filtra | `src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/clientes/AnaliseCreditoPanel.tsx`<br>`src/components/compras/PedidoCompraDetailDialog.tsx`<br>`src/components/contabilidade/elisao/ValidarNotasDialog.tsx`<br>… +8 |
+| `status` | `aprovado` | compara, escreve, filtra | `src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/clientes/AnaliseCreditoPanel.tsx`<br>`src/components/contabilidade/elisao/ValidarNotasDialog.tsx`<br>`src/components/contas-pagar/RegistrarPagamentoDialog.tsx`<br>… +6 |
 | `status` | `assinado` | compara | `src/components/documentos/AssinaturaDigital.tsx` |
 | `status` | `atencao` | compara | `src/lib/tributario/catalogos/saude.ts`<br>`src/pages/OrcamentoEvento.tsx`<br>`supabase/functions/verificar-conformidade-fiscal/index.ts` |
 | `status` | `atendida` | compara, escreve | `src/pages/CentroPrivacidadeLGPD.tsx`<br>`supabase/functions/processar-solicitacao-lgpd/escrita.ts` |
@@ -1556,7 +1556,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `bloqueado` | compara, escreve | `src/hooks/useSpedContabil.ts`<br>`supabase/functions/log-sped-bitrix24/index.ts` |
 | `status` | `calculado` | compara, escreve | `src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useIRPJCSLL.ts` |
 | `status` | `cancelada` | compara, filtra | `src/components/conciliacao/SessoesConciliacaoHistorico.tsx`<br>`src/components/nfe/NFePreview.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useNotasFiscaisLocais.ts`<br>`src/pages/NotasFiscais.tsx` |
-| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +32 |
+| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +31 |
 | `status` | `cancelled` | escreve | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `status` | `compensado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx` |
 | `status` | `complete` | compara, escreve | `src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/expert/DocumentAnalyzer.tsx` |
@@ -1636,7 +1636,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `parcial` | compara, escreve | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>`src/lib/transaction-matcher/converters.ts`<br>… +1 |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +66 |
-| `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraDetailDialog.tsx`<br>`src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts`<br>`src/pages/Compras.tsx` |
+| `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
 | `status` | `processada` | compara, escreve | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts`<br>`supabase/functions/processar-nf-ocr/payload.ts` |
@@ -1650,7 +1650,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `rascunho` | compara, escreve, filtra | `src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`src/components/reforma-tributaria/PerDcompPanel.tsx`<br>`src/components/reforma-tributaria/irpj-csll/IRPJCSLLCalculadora.tsx`<br>`src/components/reforma-tributaria/per-dcomp/PerDcompTable.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>… +3 |
 | `status` | `read` | compara | `supabase/functions/whatsapp-webhook/index.ts` |
 | `status` | `realizado` | escreve | `src/components/financeiro/TransferenciaDialog.tsx`<br>`src/hooks/useFinancialOperations.ts` |
-| `status` | `recebido` | compara, filtra | `src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/VincularManualmenteDialog.tsx`<br>`src/components/contas-receber/row/AcoesCell.tsx`<br>`src/hooks/useCalculadoraDadosReais.ts`<br>`src/hooks/useContasReceberLogic.calculos.ts`<br>… +4 |
+| `status` | `recebido` | compara, filtra | `src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/VincularManualmenteDialog.tsx`<br>`src/components/contas-receber/row/AcoesCell.tsx`<br>`src/hooks/useCalculadoraDadosReais.ts`<br>`src/hooks/useContasReceberLogic.calculos.ts`<br>… +3 |
 | `status` | `recolhido` | compara | `src/components/reforma-tributaria/RetencoesFonte.tsx`<br>`src/hooks/useRetencoesFonte.ts` |
 | `status` | `regravado` | compara, escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `rejected` | compara | `src/lib/adaptive-chunk.ts`<br>`supabase/functions/sefaz-dfe-dispatcher/index.ts` |
@@ -6127,7 +6127,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao ler ZIP: ${e instanceof Error ? e.message :  | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
 | JSON inválido: ${e instanceof Error ? e.message :  | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
 | manifest.json não encontrado ou inválido dentro do ZIP. | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
-| Erro ao atualizar pedido:  | `src/components/compras/PedidoCompraDetailDialog.tsx` |
 | Erro ao criar pedido:  | `src/components/compras/PedidoCompraForm.tsx` |
 | Usuário não autenticado | `src/components/compras/PedidoCompraForm.tsx` |
 | Erro ao analisar  | `src/components/comprovantes/ComprovanteOCR.tsx` |
@@ -6146,7 +6145,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1022 linhas — lista completa em `context.json` | |
+|  className= | `src/components/configuracoes/RegraDuplicidadeDialog.tsx` |
+| … +1021 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -2036,13 +2036,13 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 1,
-   "linhas": 830,
+   "linhas": 583,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useCentrosCusto",
@@ -2118,9 +2118,7 @@
     ],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [
-    "pages"
-   ],
+   "importado_por_outros_modulos": [],
    "depende_de_modulos": [
     "components/ui",
     "hooks",
@@ -2131,7 +2129,6 @@
    "pacotes_externos": [
     "@hookform/resolvers",
     "@tanstack/react-query",
-    "date-fns",
     "react-hook-form",
     "sonner",
     "zod"
@@ -4845,7 +4842,7 @@
    "modulo": "components/layout",
    "arquivos": 30,
    "testes": 12,
-   "linhas": 2841,
+   "linhas": 2840,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11095,8 +11092,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "components/compras",
-    "pages"
+    "components/compras"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []
@@ -12082,7 +12078,7 @@
    "modulo": "pages",
    "arquivos": 111,
    "testes": 1,
-   "linhas": 21503,
+   "linhas": 21233,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -12787,7 +12783,6 @@
     "indices_uso_excecoes",
     "ip_whitelist",
     "itens_lista_iss",
-    "itens_pedido_compra",
     "kpis_operacionais",
     "lancamentos_contabeis",
     "login_attempts",
@@ -12812,7 +12807,6 @@
     "parcelas_acordo",
     "partidas_contabeis",
     "password_reset_requests",
-    "pedidos_compra",
     "per_dcomp",
     "permissions",
     "pix_templates",
@@ -13028,7 +13022,6 @@
      "edge_function_logs",
      "fornecedores",
      "password_reset_requests",
-     "pedidos_compra",
      "profiles",
      "query_telemetry",
      "regime_decision_cache",
@@ -13065,7 +13058,6 @@
     "components/centros-custo",
     "components/clientes",
     "components/cobranca",
-    "components/compras",
     "components/comprovantes",
     "components/conciliacao",
     "components/configuracoes",
@@ -13112,7 +13104,6 @@
     "hooks/financial",
     "integrations/supabase",
     "lib",
-    "lib/compras",
     "lib/conciliacao",
     "lib/downloads",
     "lib/financeiro",
@@ -15563,7 +15554,6 @@
     "integrity_alerts",
     "ip_whitelist",
     "itens_lista_iss",
-    "itens_pedido_compra",
     "kpis_operacionais",
     "lancamentos_contabeis",
     "login_attempts",
@@ -15594,7 +15584,6 @@
     "parcelas_acordo",
     "partidas_contabeis",
     "password_reset_requests",
-    "pedidos_compra",
     "per_dcomp",
     "permissions",
     "pix_templates",

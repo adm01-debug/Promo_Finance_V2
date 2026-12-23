@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2421,
- "arestas": 10645,
+ "nos": 2420,
+ "arestas": 10628,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 618
+   "importado_por": 617
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 519
+   "importado_por": 517
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 410
+   "importado_por": 408
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 387
+   "importado_por": 385
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 268
+   "importado_por": 267
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 178
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 176
+   "importado_por": 177
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 176
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 175
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -113,11 +113,11 @@
    "importado_por": 63
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 61
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 59
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 59
   },
   {
@@ -230,6 +230,8 @@
   "public/sw-push.js",
   "public/sw.js",
   "src/components/auth/PermissionGate.hoc.tsx",
+  "src/components/compras/ConferenciaRecebimento.tsx",
+  "src/components/compras/PedidoCompraForm.tsx",
   "src/components/contabilidade/sped-ecd-atoms.tsx",
   "src/components/layout/page-transition.constants.ts",
   "src/components/nfe/SefazStatusPanel.tsx",
@@ -266,6 +268,7 @@
   "src/hooks/useGlobalFilterSync.ts",
   "src/hooks/usePrefetchRoutes.tsx",
   "src/lib/arquitetura/escopo-empresa.ts",
+  "src/lib/compras/pedidos.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
   "supabase/functions/bitrix24-webhook/schema.ts",
   "supabase/functions/bling-webhook/schema.ts",
@@ -291,7 +294,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 75,
+   "depende_de": 73,
    "importado_por": 3
   },
   {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83ef2262af0dc9d7853ec00d69d3da115d5ead02",
+  "commit": "2d5295124e1162bb781e31bb810fa11d008e81f9",
   "branch": "main",
-  "data_commit": "2026-12-23T18:53:02Z",
+  "data_commit": "2026-12-23T19:29:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d52951",
+    "data": "2026-12-23",
+    "assunto": "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)"
+   },
    {
     "sha": "83ef226",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "f29e9e4",
     "data": "2026-12-21",
     "assunto": "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)"
-   },
-   {
-    "sha": "0aa35b5",
-    "data": "2026-12-21",
-    "assunto": "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)"
    }
   ],
-  "arquivos_mudados_7d": 200,
+  "arquivos_mudados_7d": 199,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 58
+    "mudancas": 60
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -326,15 +326,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5278,
-  "arquivos_codigo": 3424,
-  "linhas_codigo": 585665,
+  "arquivos_total": 5277,
+  "arquivos_codigo": 3423,
+  "linhas_codigo": 585155,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
-  "componentes": 1108,
+  "componentes": 1107,
   "hooks": 351,
   "edge_functions": 124,
   "tabelas": 365,
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1286,
-   "linhas": 209559
+   "arquivos": 1285,
+   "linhas": 209319
   },
   "src/config": {
    "arquivos": 3,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 327,
-   "linhas": 54354
+   "linhas": 54084
   },
   "src/routes": {
    "arquivos": 19,
@@ -1163,6 +1163,8 @@
    "pg_try_advisory_lock"
   ],
   "componentes_orfaos": [
+   "src/components/compras/ConferenciaRecebimento.tsx",
+   "src/components/compras/PedidoCompraForm.tsx",
    "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",

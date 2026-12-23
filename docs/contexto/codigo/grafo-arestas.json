@@ -2402,17 +2402,6 @@
    "src/lib/compras/conferencia-recebimento.ts",
    "src/lib/formatters.ts"
   ],
-  "src/components/compras/PedidoCompraDetailDialog.tsx": [
-   "src/components/compras/ConferenciaRecebimento.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
-   "src/lib/compras/conferencia-pedido.ts",
-   "src/lib/formatters.ts"
-  ],
   "src/components/compras/PedidoCompraForm.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -10767,16 +10756,8 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Compras.tsx": [
-   "src/components/compras/PedidoCompraDetailDialog.tsx",
-   "src/components/compras/PedidoCompraForm.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
-   "src/lib/compras/pedidos.ts",
-   "src/lib/formatters.ts"
+   "src/components/ui/card.tsx"
   ],
   "src/pages/ComprovanteOCR.tsx": [
    "src/components/comprovantes/ComprovanteOCR.tsx"

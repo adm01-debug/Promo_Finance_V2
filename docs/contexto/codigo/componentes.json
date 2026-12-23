@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1108,
- "orfaos": 24,
+ "total": 1107,
+ "orfaos": 26,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -4161,26 +4161,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/compras/PedidoCompraDetailDialog.tsx",
-   "exports": [
-    "PedidoCompraDetailDialog"
-   ],
-   "export_default": null,
-   "linhas": 247,
-   "dominio": "components/compras",
-   "hooks_locais": [
-    "useAuth"
-   ],
-   "tabelas": [
-    "pedidos_compra"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/compras/PedidoCompraForm.tsx",
@@ -4200,8 +4182,8 @@
     "pedidos_compra"
    ],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/comprovantes/ComprovanteOCR.tsx",
@@ -12867,7 +12849,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 518,
+   "usado_por": 516,
    "orfao": false
   },
   {
@@ -12916,7 +12898,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 616,
+   "usado_por": 615,
    "orfao": false
   },
   {
@@ -13153,7 +13135,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -13352,7 +13334,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -15335,12 +15317,10 @@
     "Compras"
    ],
    "export_default": "Compras",
-   "linhas": 328,
+   "linhas": 58,
    "dominio": "pages",
    "hooks_locais": [],
-   "tabelas": [
-    "pedidos_compra"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

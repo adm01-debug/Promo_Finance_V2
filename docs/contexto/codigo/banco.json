@@ -38217,7 +38217,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_valida_aprovacao_pedido_compra",
