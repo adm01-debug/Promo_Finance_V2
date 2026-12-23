@@ -19,6 +19,7 @@ import {
 import { applyCnpjMask } from '@/lib/masks';
 import { useCnpjaLookup, type CnpjaData } from '@/hooks/useCnpjaLookup';
 import { useAllEmpresas, useCriarEmpresa } from '@/hooks/useEmpresas';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { StepConvidarContador } from '@/components/tributario/onboarding/StepConvidarContador';
@@ -91,7 +92,8 @@ export default function OnboardingTributario() {
   const passo = passoComApoio(step, !!cnpjData, !!empresaSelecionadaId);
 
   const lookup = useCnpjaLookup();
-  const { data: empresas = [] } = useAllEmpresas();
+  const empresasQuery = useAllEmpresas();
+  const { data: empresas = [] } = empresasQuery;
   const criarEmpresa = useCriarEmpresa();
 
   const empresaExistente = (empresas || []).find(
@@ -306,9 +308,23 @@ export default function OnboardingTributario() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label>Empresa existente</Label>
-                  <Select value={empresaSelecionadaId} onValueChange={setEmpresaSelecionadaId}>
+                  <QueryErrorState
+                    queries={empresasQuery}
+                    title="Não foi possível carregar as empresas"
+                  />
+                  <Select
+                    value={empresaSelecionadaId}
+                    onValueChange={setEmpresaSelecionadaId}
+                    disabled={empresasQuery.isLoading || empresasQuery.isError}
+                  >
                     <SelectTrigger>
-                      <SelectValue placeholder="Selecione uma empresa..." />
+                      <SelectValue
+                        placeholder={
+                          empresasQuery.isLoading
+                            ? 'Carregando empresas...'
+                            : 'Selecione uma empresa...'
+                        }
+                      />
                     </SelectTrigger>
                     <SelectContent>
                       {(empresas || []).map((e) => (
