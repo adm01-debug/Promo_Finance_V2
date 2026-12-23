@@ -176,7 +176,13 @@ describe('cobertura do menu', () => {
   // e `/reforma-tributaria/visao-geral`); `/status` é a página pública de status;
   // `/compras` — tela desligada por decisão de produto (RB-017), nenhum sistema
   // deve apontar para ela pelo menu.
-  const SEM_MENU_PENDENTE = ['/dashboard', '/status', '/reforma-tributaria', '/tributario', '/compras'];
+  const SEM_MENU_PENDENTE = [
+    '/dashboard',
+    '/status',
+    '/reforma-tributaria',
+    '/tributario',
+    '/compras',
+  ];
 
   function hrefsDoMenu(): Set<string> {
     const hrefs = new Set<string>();

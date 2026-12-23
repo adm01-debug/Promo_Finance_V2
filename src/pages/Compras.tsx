@@ -36,13 +36,13 @@ export default function Compras() {
         <Card className="p-10 border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] ring-1 ring-line-2 max-w-2xl">
           <h2 className="text-xl font-black mb-3">Esta tela foi desligada (RB-017)</h2>
           <p className="text-muted-foreground font-medium mb-2">
-            O pedido de compra deixou de ser criado aqui no Finance. Agora ele nasce no
-            Supply: a solicitação de compra vira pedido de pagamento e chega aqui já como
-            conta a pagar, pronta para a tarefa "Pagar fornecedor".
+            O pedido de compra deixou de ser criado aqui no Finance. Agora ele nasce no Supply: a
+            solicitação de compra vira pedido de pagamento e chega aqui já como conta a pagar,
+            pronta para a tarefa "Pagar fornecedor".
           </p>
           <p className="text-muted-foreground font-medium mb-6">
-            Nenhum pedido de compra anterior foi apagado — os dados continuam no banco.
-            Para acompanhar pagamentos, use Contas a Pagar.
+            Nenhum pedido de compra anterior foi apagado — os dados continuam no banco. Para
+            acompanhar pagamentos, use Contas a Pagar.
           </p>
           <Button
             size="lg"
