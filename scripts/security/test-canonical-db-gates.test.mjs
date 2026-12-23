@@ -463,6 +463,17 @@ test("evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã co
   );
 });
 
+test("evaluateWriteWithoutRolePolicies ignora a RESTRICTIVE: ela soma em AND e nunca anula", () => {
+  // Caso real (FIN-14): o DELETE negado é `AS RESTRICTIVE ... USING (false)`.
+  // Lida como PERMISSIVE, ela "anulava" o INSERT com papel e reprovava o gate
+  // mesmo com o banco correto — falso positivo que travava a PR.
+  const rows = [
+    { tableName: "folha_pagamento", policyName: "folha_pagamento_sem_delete", cmd: "DELETE", permissive: "RESTRICTIVE", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "folha_pagamento", policyName: "folha_pagamento_insert_financeiro", cmd: "INSERT", permissive: "PERMISSIVE", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 2);
+});
+
 test("evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel", () => {
   const rows = [
     { tableName: "tenant", policyName: "tenant_insert", cmd: "INSERT", rolesCsv: "authenticated", temPapel: false },
