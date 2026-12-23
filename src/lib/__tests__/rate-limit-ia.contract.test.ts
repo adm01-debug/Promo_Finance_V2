@@ -21,7 +21,13 @@ import { join } from 'node:path';
 const DIR = join(process.cwd(), 'supabase/functions');
 // DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
+<<<<<<< HEAD
   /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
+=======
+  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com/;
+// DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts` (URL importada, nao literal na edge).
+const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL|\bIA_(CHAT|OCR)_URL\b/;
+>>>>>>> b74e9a31b1 (style: formata o teste de rate-limit-ia apos o merge com a main)
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
