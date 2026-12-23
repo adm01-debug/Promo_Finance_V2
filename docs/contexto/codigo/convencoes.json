@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)",
    "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)",
    "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)",
-   "fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)",
-   "chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)"
+   "fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

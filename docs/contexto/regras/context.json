@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f19760def853726c61818fdb4af16e6e749a51a1",
+  "sha": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-23 11:16 UTC",
-  "files_total": 5306,
-  "code_files": 4778,
-  "code_lines": 682214
+  "generated_at": "2026-12-23 11:31 UTC",
+  "files_total": 5307,
+  "code_files": 4779,
+  "code_lines": 682251
  },
  "version": "1.3.2",
- "facts_hash": "b22c9b9e82bb5b24",
+ "facts_hash": "b859e6643c8fc2a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1771,
    ".tsx": 1501,
-   ".sql": 1357,
+   ".sql": 1358,
    ".mjs": 86,
    ".py": 46,
    ".js": 16,
@@ -60513,6 +60513,7 @@
    "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql",
    "supabase/migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql",
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
+   "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -74146,6 +74147,13 @@
      "faturamento_mensal",
      "folha_pagamento"
     ]
+   },
+   {
+    "src": "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+    "tabelas": [
+     "faturamento_mensal",
+     "folha_pagamento"
+    ]
    }
   ]
  },
@@ -86915,8 +86923,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1256,
-   "lines": 105472,
+   "files": 1257,
+   "lines": 105509,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -211374,6 +211382,7 @@
    "supabase/migrations/20261221115000_promo_tarefas_modelo.sql",
    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
+   "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -324779,6 +324788,11 @@
    "lines": 72,
    "uses_service_role": true
   },
+  "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql": {
+   "path": "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+   "lines": 37,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -325034,10 +325048,21 @@
   }
  },
  "git": {
-  "sha": "f19760def853726c61818fdb4af16e6e749a51a1",
+  "sha": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "299dc83",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/integrity/02_rls.sql",
+     "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql"
+    ]
+   },
    {
     "sha": "f19760d",
     "date": "2026-12-23",
@@ -325419,24 +325444,13 @@
     "files": [
      "src/hooks/useVirtualRows.ts"
     ]
-   },
-   {
-    "sha": "4a4d0cc",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(fis09): heatmap tributario anual com dado real (#1195)",
-    "files": [
-     "docs/api/ERROS.md",
-     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
-     "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
-     "src/hooks/useHeatmapTributario.ts",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/gerar-heatmap-tributario/index.test.ts",
-     "supabase/functions/gerar-heatmap-tributario/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".github/workflows/ci.yml",
+    3
+   ],
    [
     "scripts/integrity/baseline/expected-policies.json",
     2
@@ -325462,8 +325476,12 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "scripts/integrity/02_rls.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+    1
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
@@ -325507,14 +325525,6 @@
    ],
    [
     "docs/resgate-bd-docker/ae4e40a22144.sql",
-    1
-   ],
-   [
-    "src/pages/Relatorios.tsx",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     1
    ]
   ]

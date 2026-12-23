@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f19760def853726c61818fdb4af16e6e749a51a1",
+  "commit": "299dc83ea9e143280d9d0e8510a7feedaf8d5531",
   "branch": "main",
-  "data_commit": "2026-12-23T07:43:54-03:00",
+  "data_commit": "2026-12-23T11:29:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "299dc83",
+    "data": "2026-12-23",
+    "assunto": "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)"
+   },
    {
     "sha": "f19760d",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "14bf7c8",
     "data": "2026-12-18",
     "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1253)"
-   },
-   {
-    "sha": "39cd91f",
-    "data": "2026-12-18",
-    "assunto": "feat(tributario): catalogo oficial de aliquotas IBS/CBS como fonte unica (#1207)"
    }
   ],
-  "arquivos_mudados_7d": 214,
+  "arquivos_mudados_7d": 213,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5272,
+  "arquivos_total": 5273,
   "arquivos_codigo": 3420,
   "linhas_codigo": 584881,
   "rotas": 135,
@@ -338,7 +338,7 @@
   "hooks": 351,
   "edge_functions": 123,
   "tabelas": 365,
-  "migrations": 1256,
+  "migrations": 1257,
   "cron_jobs": 42,
   "testes": 1023,
   "workflows": 22,
