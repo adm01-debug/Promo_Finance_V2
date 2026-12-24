@@ -3,7 +3,6 @@ import { useFunilTarefas7d } from '@/hooks/useViews';
 import { Filter, ListChecks } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatarDuracao } from './formatar-duracao';
 
 const ROTULO_TAREFA: Record<string, string> = {
   conta_pagar_nova: 'Lançar conta a pagar',
@@ -11,6 +10,13 @@ const ROTULO_TAREFA: Record<string, string> = {
   conciliacao: 'Conciliar extrato',
   aprovacao: 'Aprovar pagamento',
 };
+
+function formatarDuracao(ms: number | null): string {
+  if (ms === null) return '—';
+  if (ms >= 60000) return `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`;
+  if (ms >= 1000) return `${Math.round(ms / 1000)}s`;
+  return `${Math.round(ms)}ms`;
+}
 
 /**
  * N-157: funil das tarefas-núcleo nos últimos 7 dias — quantas começaram,
