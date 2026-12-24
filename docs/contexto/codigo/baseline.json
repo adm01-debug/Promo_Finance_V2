@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d40d8859cbae462854db67ebef32e1693975eff3",
+  "commit": "d770b99a1a682ff82a3647ce6e6e3e890c474bd7",
   "branch": "main",
-  "data_commit": "2026-12-24T09:24:56Z",
+  "data_commit": "2026-12-24T11:27:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d770b99",
+    "data": "2026-12-24",
+    "assunto": "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)"
+   },
    {
     "sha": "d40d885",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "5a244b2",
     "data": "2026-12-22",
     "assunto": "feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)"
-   },
-   {
-    "sha": "2b7dfb2",
-    "data": "2026-12-22",
-    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)"
    }
   ],
-  "arquivos_mudados_7d": 187,
+  "arquivos_mudados_7d": 188,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 147
+    "mudancas": 145
    },
    {
     "pasta": "src/lib/__tests__",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5287,
+  "arquivos_total": 5288,
   "arquivos_codigo": 3427,
   "linhas_codigo": 585868,
   "rotas": 136,
@@ -337,8 +337,8 @@
   "componentes": 1107,
   "hooks": 352,
   "edge_functions": 124,
-  "tabelas": 365,
-  "migrations": 1261,
+  "tabelas": 366,
+  "migrations": 1262,
   "cron_jobs": 42,
   "testes": 1027,
   "workflows": 22,

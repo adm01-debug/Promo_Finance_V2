@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d40d8859cb` · branch `main` · 2026-12-24 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d770b99a1a` · branch `main` · 2026-12-24 12:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +576 linhas — lista completa em `context.json` | | | | | | |
+| … +577 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
-| … +2770 linhas — lista completa em `context.json` | | |
+| … +2772 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -6855,7 +6855,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
-| … +64 linhas — lista completa em `context.json` | |
+| … +65 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

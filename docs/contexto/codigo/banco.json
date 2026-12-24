@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1261,
+ "migrations": 1262,
  "seeds": [],
  "avisos": [
   "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -319,7 +319,9 @@
   "admin_tabelas_particionadas",
   "analisar_sentimento_whatsapp",
   "aprovar_solicitacao_pagamento",
+  "arquivar_audit_logs",
   "arquivar_competencia_financeira",
+  "audit_log_venceu_janela",
   "audit_trigger_function",
   "audit_trigger_generic",
   "auditar_acessos_cross_tenant",
@@ -10615,6 +10617,45 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "audit_logs_arquivo": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "audit_logs_arquivo_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_audit_logs_arquivo_created",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
+     "nome": "uq_audit_logs_arquivo_id",
+     "colunas": "id",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "audit_logs_default": {
    "colunas": {},

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d40d8859cbae462854db67ebef32e1693975eff3",
+  "sha": "d770b99a1a682ff82a3647ce6e6e3e890c474bd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 11:15 UTC",
-  "files_total": 5321,
-  "code_files": 4790,
-  "code_lines": 683355
+  "generated_at": "2026-12-24 12:20 UTC",
+  "files_total": 5322,
+  "code_files": 4791,
+  "code_lines": 683583
  },
  "version": "1.3.2",
- "facts_hash": "e432b9dad02af8d6",
+ "facts_hash": "0c4de89234ec28b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1778,
    ".tsx": 1501,
-   ".sql": 1362,
+   ".sql": 1363,
    ".mjs": 86,
    ".py": 46,
    ".js": 16,
@@ -33194,6 +33194,23 @@
     "comment": "",
     "origin": "migration"
    },
+   "audit_logs_arquivo": {
+    "columns": [
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+     }
+    ],
+    "constraints": [
+     "LIKE public.audit_logs INCLUDING DEFAULTS"
+    ],
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "comment": "Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui.",
+    "origin": "migration"
+   },
    "_contas": {
     "columns": [
      {
@@ -42096,6 +42113,16 @@
     "src": "supabase/migrations/20261221115000_promo_tarefas_modelo.sql"
    },
    {
+    "name": "audit_logs_arquivo_select_admin",
+    "table": "audit_logs_arquivo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
     "name": "Somente admin gerencia configs n8n",
     "table": "n8n_workflow_configs",
     "cmd": "ALL",
@@ -45170,10 +45197,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_retroativa', 'eventos_c …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_arquivados bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_re …",
     "raises": [],
     "tables": [
      "cron_job_logs",
@@ -51408,6 +51435,31 @@
      "configuracoes_aprovacao",
      "escopo",
      "usaveis"
+    ]
+   },
+   "audit_log_venceu_janela": {
+    "args": "p_created_at timestamptz, p_table_name text, p_nao_financeiro_dias integer, p_financeiro_anos integer",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT p_created_at < CASE WHEN p_table_name = ANY (ARRAY[ 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ]) THEN now() - make_interval(days => p_financeiro_anos * 365) ELSE now() - make_interval(days => p_nao_financeiro_dias) END;",
+    "raises": [],
+    "tables": []
+   },
+   "arquivar_audit_logs": {
+    "args": "p_nao_financeiro_dias integer DEFAULT 180, p_financeiro_anos integer DEFAULT 5",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_arquivados bigint := 0; v_lote bigint := 0; BEGIN LOOP INSERT INTO public.audit_logs_arquivo SELECT a.*, now() FROM public.audit_logs a WHERE public.audit_log_venceu_janela( a.created_at, a.table_name, p_nao_financeiro_dias, p_financeiro_anos) ORDER BY a.created_at LIMIT 5000 ON CONFLICT (id) DO NOTHING; DELETE FROM public.audit_logs a USING public.audit_logs_arquivo q WHERE q.id = a.id AND public.audit_log_venceu_janela( a.created_at, a.table_name, p_nao_financeiro_dias, p_financeiro_anos); GET DIAGNOSTICS v_lote = ROW_COUNT; v_arquivados := v_arquivados + v_lote; EXIT WHEN v_lote = 0; END LOOP; RETURN v_arquivados; END;",
+    "raises": [],
+    "tables": [
+     "audit_logs",
+     "audit_logs_arquivo"
     ]
    },
    "como_usuario": {
@@ -58793,6 +58845,22 @@
     "src": "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql"
    },
    {
+    "name": "uq_audit_logs_arquivo_id",
+    "table": "audit_logs_arquivo",
+    "columns": "id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "name": "idx_audit_logs_arquivo_created",
+    "table": "audit_logs_arquivo",
+    "columns": "created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
     "name": "idx_centros_custo_ativos",
     "table": "centros_custo",
     "columns": "id",
@@ -60539,6 +60607,7 @@
    "supabase/migrations/20261224000300_fis_credito_icms_cadastro_empresa.sql",
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+   "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
    "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
    "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
@@ -60873,7 +60942,8 @@
    "tarefa_robos": "enabled",
    "tarefa_robo_versoes": "enabled",
    "tarefa_robo_execucoes": "enabled",
-   "tarefa_robo_passos": "enabled"
+   "tarefa_robo_passos": "enabled",
+   "audit_logs_arquivo": "enabled"
   },
   "grants": [
    {
@@ -71887,6 +71957,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_venceu_janela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_log_venceu_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_audit_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_audit_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "n8n_workflow_configs",
     "objkind": "table",
     "roles": "anon",
@@ -73987,6 +74113,7 @@
    "column:fornecedores.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de compras.",
    "column:organizacoes.ativo": "false = organização desativada. Apagar de fato é bloqueado (FIN-23): o vinculo com membros e convites e RESTRICT e nao ha policy de DELETE.",
    "column:empresas.credito_icms": "Saldo de cr?dito de ICMS acumulado declarado pelo operador, em reais. NULL = nunca informado; 0 = informado e zerado. Lido por src/lib/tributario/recomendar-empresa.ts (crit?rio de cr?dito acumulado).",
+   "table:audit_logs_arquivo": "Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui.",
    "column:centros_custo.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o vínculo com lançamentos."
   },
   "types_file": "src/integrations/supabase/types.ts",
@@ -87000,8 +87127,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1261,
-   "lines": 105622,
+   "files": 1262,
+   "lines": 105850,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -93333,6 +93460,7 @@
    "acessos_suspeitos",
    "alerts",
    "aprovacao_assinaturas",
+   "audit_logs_arquivo",
    "bitrix24_activities",
    "bitrix24_tokens",
    "catalogos_fiscais_cargas",
@@ -123011,6 +123139,16 @@
     "table": "tarefa_robo_passos",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "audit_logs_arquivo",
+    "column": "arquivado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "audit_logs_arquivo",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING DEFAULTS"
    },
    {
     "table": "_contas",
@@ -180979,6 +181117,10 @@
    {
     "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -189583,6 +189725,16 @@
     "src": "supabase/migrations/20261221115000_promo_tarefas_modelo.sql"
    },
    {
+    "name": "audit_logs_arquivo_select_admin",
+    "table": "audit_logs_arquivo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
     "name": "Somente admin gerencia configs n8n",
     "table": "n8n_workflow_configs",
     "cmd": "ALL",
@@ -192657,10 +192809,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_retroativa', 'eventos_c …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_arquivados bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_re …",
     "raises": [],
     "tables": [
      "cron_job_logs",
@@ -198895,6 +199047,31 @@
      "configuracoes_aprovacao",
      "escopo",
      "usaveis"
+    ]
+   },
+   "audit_log_venceu_janela": {
+    "args": "p_created_at timestamptz, p_table_name text, p_nao_financeiro_dias integer, p_financeiro_anos integer",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT p_created_at < CASE WHEN p_table_name = ANY (ARRAY[ 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ]) THEN now() - make_interval(days => p_financeiro_anos * 365) ELSE now() - make_interval(days => p_nao_financeiro_dias) END;",
+    "raises": [],
+    "tables": []
+   },
+   "arquivar_audit_logs": {
+    "args": "p_nao_financeiro_dias integer DEFAULT 180, p_financeiro_anos integer DEFAULT 5",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_arquivados bigint := 0; v_lote bigint := 0; BEGIN LOOP INSERT INTO public.audit_logs_arquivo SELECT a.*, now() FROM public.audit_logs a WHERE public.audit_log_venceu_janela( a.created_at, a.table_name, p_nao_financeiro_dias, p_financeiro_anos) ORDER BY a.created_at LIMIT 5000 ON CONFLICT (id) DO NOTHING; DELETE FROM public.audit_logs a USING public.audit_logs_arquivo q WHERE q.id = a.id AND public.audit_log_venceu_janela( a.created_at, a.table_name, p_nao_financeiro_dias, p_financeiro_anos); GET DIAGNOSTICS v_lote = ROW_COUNT; v_arquivados := v_arquivados + v_lote; EXIT WHEN v_lote = 0; END LOOP; RETURN v_arquivados; END;",
+    "raises": [],
+    "tables": [
+     "audit_logs",
+     "audit_logs_arquivo"
     ]
    },
    "como_usuario": {
@@ -206898,6 +207075,15 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "audit_logs_arquivo": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "auditoria_financeira": {
     "rls": "enabled",
     "SELECT": [
@@ -211627,6 +211813,7 @@
    "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
+   "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -211645,6 +211832,7 @@
    "admin_tabelas_particionadas",
    "anexo_comprovante_so_servidor",
    "aprovador_na_alcada",
+   "arquivar_audit_logs",
    "arquivar_competencia_financeira",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
@@ -223043,6 +223231,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "audit_logs_arquivo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "audit_log_venceu_janela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "audit_log_venceu_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_audit_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_audit_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "n8n_workflow_configs",
     "objkind": "table",
     "roles": "anon",
@@ -226374,6 +226618,7 @@
    "tarefa_robo_passos": [
     "criado_em"
    ],
+   "audit_logs_arquivo": [],
    "_contas": [],
    "frontend_error_logs_2026_01": [
     "created_at"
@@ -228582,7 +228827,7 @@
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "304/323 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "304/324 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -325252,6 +325497,14 @@
    "lines": 37,
    "uses_service_role": true
   },
+  "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql": {
+   "path": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+   "lines": 228,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql": {
    "path": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
    "lines": 15
@@ -325519,10 +325772,19 @@
   }
  },
  "git": {
-  "sha": "d40d8859cbae462854db67ebef32e1693975eff3",
+  "sha": "d770b99a1a682ff82a3647ce6e6e3e890c474bd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d770b99",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)",
+    "files": [
+     "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+    ]
+   },
    {
     "sha": "d40d885",
     "date": "2026-12-24",
@@ -325884,29 +326146,11 @@
      "src/pages/tributario/DashboardTributario.tsx",
      "src/pages/tributario/NfeRecebidas.tsx"
     ]
-   },
-   {
-    "sha": "e045a0d",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)",
-    "files": [
-     "src/App.tsx",
-     "src/components/copilot/CopilotGlobalFloat.tsx",
-     "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
-     "src/components/layout/MainLayout.test.tsx",
-     "src/components/layout/MainLayout.tsx",
-     "supabase/functions/copilot-global/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
-    3
-   ],
-   [
-    "src/App.tsx",
     3
    ],
    [
@@ -325918,16 +326162,20 @@
     2
    ],
    [
-    "src/pages/Relatorios.tsx",
+    "src/App.tsx",
     2
    ],
    [
-    "supabase/functions/copilot-global/index.ts",
+    "src/pages/Relatorios.tsx",
     2
    ],
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    1
    ],
    [
     "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
