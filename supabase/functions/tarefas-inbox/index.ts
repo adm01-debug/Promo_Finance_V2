@@ -10,19 +10,13 @@ import { criarHandlerInbox } from '../_shared/promo-tarefas/inbox.ts';
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
 // nem exigir SUPABASE_URL (EX-03).
 if (import.meta.main) {
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-    {
-      auth: { persistSession: false },
-    }
-  );
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+    auth: { persistSession: false },
+  });
 
-  Deno.serve(
-    criarHandlerInbox({
-      segredos: lerSegredos(Deno.env.get('PROMO_TAREFAS_WEBHOOK_SECRETS')),
-      banco: criarBancoSupabase(supabase),
-      modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
-    })
-  );
+  Deno.serve(criarHandlerInbox({
+    segredos: lerSegredos(Deno.env.get('PROMO_TAREFAS_WEBHOOK_SECRETS')),
+    banco: criarBancoSupabase(supabase),
+    modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
+  }));
 }
