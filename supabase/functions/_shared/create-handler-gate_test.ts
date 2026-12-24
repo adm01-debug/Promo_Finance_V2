@@ -70,7 +70,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'projecao-reforma',
   'sefaz-dfe-dispatcher',
   'sefaz-dfe-puxar',
-  'sefaz-manifestar',
   'send-device-alert',
   'simular-presumido',
   'simular-real',
