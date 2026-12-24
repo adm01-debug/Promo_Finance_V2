@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `96067a2983` · branch `main` · 2026-12-24 18:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `924b5d231d` · branch `main` · 2026-12-24 21:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1108,7 +1108,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_recebimento_titulo` | forbidden_conta_bancaria | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
 | `registrar_recebimento_titulo` | conflito_versao | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
-| `r2top5_registra_tentativa_falha` | r2top5_registra_tentativa_falha: limite de requisicoes | `supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql` |
 | `registrar_evento_receber` | Acesso negado: autenticacao requerida | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
 | `registrar_evento_receber` | Conta nao informada | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
 | `registrar_evento_receber` | Conta a receber inexistente | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
@@ -1229,7 +1228,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_horas_uteis_entre` | horas_uteis_entre_longe_demais: % a % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `tarefas_proximo_dia_util` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `tarefas_ultimo_dia_util_ate` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +42 linhas — lista completa em `context.json` | | |
+| `tarefas_andar_dias_uteis` | dias_uteis_fora_da_faixa: % (sentido %) | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5687,7 +5687,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +10 linhas — lista completa em `context.json` | |
+| … +20 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

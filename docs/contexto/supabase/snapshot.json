@@ -84110,7 +84110,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 113,
+          "code_total_files": 114,
           "cron": [],
           "db": [
             "public.arquivar_competencia_financeira",
@@ -89198,9 +89198,13 @@
             {
               "file": "supabase/migrations/20260904000200_grant_anon_increment_failed_attempts.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90330,9 +90334,13 @@
             {
               "file": "supabase/functions/processar-fila-cobrancas/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90695,9 +90703,13 @@
             {
               "file": "src/hooks/useAuthValidation.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -90726,8 +90738,13 @@
       {
         "args": "p_email text, p_ip_address inet, p_user_agent text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -92170,9 +92187,13 @@
             {
               "file": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.confirmar_conciliacao_manual"

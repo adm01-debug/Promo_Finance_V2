@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "96067a2983e20425180ab27c3ce934c5805ffdcf",
+  "commit": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
   "branch": "main",
-  "data_commit": "2026-12-24T17:19:58Z",
+  "data_commit": "2026-12-24T18:45:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "924b5d2",
+    "data": "2026-12-24",
+    "assunto": "fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)"
+   },
    {
     "sha": "96067a2",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "299dc83",
     "data": "2026-12-23",
     "assunto": "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)"
-   },
-   {
-    "sha": "f19760d",
-    "data": "2026-12-23",
-    "assunto": "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)"
    }
   ],
-  "arquivos_mudados_7d": 206,
+  "arquivos_mudados_7d": 207,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5292,
+  "arquivos_total": 5293,
   "arquivos_codigo": 3427,
   "linhas_codigo": 586037,
   "rotas": 136,
@@ -338,7 +338,7 @@
   "hooks": 352,
   "edge_functions": 124,
   "tabelas": 366,
-  "migrations": 1262,
+  "migrations": 1263,
   "cron_jobs": 42,
   "testes": 1027,
   "workflows": 22,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "96067a2983e20425180ab27c3ce934c5805ffdcf",
+  "sha": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 18:56 UTC",
-  "files_total": 5325,
-  "code_files": 4791,
-  "code_lines": 683752
+  "generated_at": "2026-12-24 21:02 UTC",
+  "files_total": 5326,
+  "code_files": 4792,
+  "code_lines": 684012
  },
  "version": "1.3.2",
- "facts_hash": "22d6950d20333ff8",
+ "facts_hash": "3eec580baca9f745",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1778,
    ".tsx": 1501,
-   ".sql": 1363,
+   ".sql": 1364,
    ".mjs": 86,
    ".py": 46,
    ".js": 16,
@@ -49345,13 +49345,13 @@
     ]
    },
    "r2top5_registra_tentativa_falha": {
-    "args": "p_email text, p_ip_address inet DEFAULT NULL, p_user_agent text DEFAULT NULL",
-    "returns": "TABLE (bloqueado boolean, tentativas integer, motivo text)",
+    "args": "p_email text, p_ip_address inet DEFAULT NULL::inet, p_user_agent text DEFAULT NULL::text",
+    "returns": "TABLE(bloqueado boolean, tentativas integer, motivo text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_email text := lower(btrim(p_email)); v_registro public.login_attempts%ROWTYPE; v_conta integer; v_duracao interval; v_motivo text; v_suspeito boolean := false; BEGIN IF p_ip_address IS NOT NULL THEN IF (SELECT count(*) FROM public.login_attempts WHERE ip_address = p_ip_address::text AND created_at > now() - interval '1 minute') >= 120 THEN RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes' USING ERRCODE = '54000'; END IF; SELECT count(DISTINCT email) > 5 INTO v_suspeito FROM public.login_attempts WHERE ip_address = p_ip_address::text AND created_at > now() - interval '10 minutes'; END IF; INSERT INTO public.login_attempts (email, user_email, ip_address, user_a …",
+    "body": "DECLARE v_email text := lower(btrim(p_email)); v_registro public.login_attempts%ROWTYPE; v_conta integer; v_duracao interval; v_motivo text; v_suspeito boolean := false; BEGIN IF ( SELECT count(*) FROM public.login_attempts la WHERE la.created_at > now() - interval '1 minute' AND ( (p_ip_address IS NOT NULL AND la.ip_address = p_ip_address::text) OR (p_ip_address IS NULL AND la.ip_address IS NULL AND lower(la.email) = v_email) ) ) >= 120 THEN RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes' USING ERRCODE = '54000'; END IF; IF p_ip_address IS NOT NULL THEN SELECT count(DISTINCT email) > 5 INTO v_suspeito FROM public.login_attempts WHERE ip_address = p_ip_address::text …",
     "raises": [
      "r2top5_registra_tentativa_falha: limite de requisicoes"
     ],
@@ -49365,28 +49365,34 @@
     "args": "p_email text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_email text := lower(btrim(p_email)); BEGIN IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; UPDATE public.login_attempts SET locked_until = NULL, block_reason = NULL, attempt_count = 0 WHERE lower(email) = v_email AND (attempt_count > 0 OR locked_until IS NOT NULL); DELETE FROM public.login_attempts WHERE lower(email) = v_email AND NOT counted_as_attempt AND created_at > now() - interval '1 hour'; END;",
-    "raises": [],
+    "body": "DECLARE v_email text := lower(btrim(p_email)); v_caller text := lower(btrim(auth.email())); BEGIN IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; IF v_caller IS NULL OR v_caller <> v_email THEN RAISE EXCEPTION 'permission denied: can only clear own login attempts' USING ERRCODE = '42501'; END IF; UPDATE public.login_attempts SET locked_until = NULL, block_reason = NULL, attempt_count = 0 WHERE lower(email) = v_email AND (attempt_count > 0 OR locked_until IS NOT NULL); DELETE FROM public.login_attempts WHERE lower(email) = v_email AND NOT counted_as_attempt AND created_at > now() - interval '1 hour'; END;",
+    "raises": [
+     "permission denied: can only clear own login attempts"
+    ],
     "tables": [
      "login_attempts"
     ]
    },
    "saldo_aberto_titulo": {
-    "args": "p_conta_pagar_id uuid DEFAULT NULL, p_conta_receber_id uuid DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid",
     "returns": "numeric",
-    "lang": "sql",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN p_conta_pagar_id IS NOT NULL THEN COALESCE((SELECT cp.valor FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id), 0) - COALESCE(( SELECT sum(m.valor) FROM public.movimentacoes m WHERE m.conta_pagar_id = p_conta_pagar_id AND m.deleted_at IS NULL ), 0) WHEN p_conta_receber_id IS NOT NULL THEN COALESCE((SELECT cr.valor FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id), 0) - COALESCE(( SELECT sum(m.valor) FROM public.movimentacoes m WHERE m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ), 0) ELSE 0 END;",
-    "raises": [],
+    "body": "DECLARE v_empresa uuid; v_saldo numeric; BEGIN IF p_conta_pagar_id IS NOT NULL THEN SELECT cp.empresa_id INTO v_empresa FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; ELSIF p_conta_receber_id IS NOT NULL THEN SELECT cr.empresa_id INTO v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id; ELSE RETURN 0; END IF; IF (SELECT auth.uid()) IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'permission denied: titulo fora das empresas do usuario' USING ERRCODE = '42501'; END IF; IF p_conta_pagar_id IS NOT NULL THEN SELECT COALESCE((SELECT cp.valor FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id), 0) - COALESCE(( SELECT sum(m.valor …",
+    "raises": [
+     "permission denied: titulo fora das empresas do usuario"
+    ],
     "tables": [
      "contas_pagar",
      "contas_receber",
-     "movimentacoes"
+     "movimentacoes",
+     "v_empresa",
+     "v_saldo"
     ]
    },
    "contas_pagar_transicao_status": {
@@ -60611,6 +60617,7 @@
    "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
    "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
+   "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -72020,6 +72027,86 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "processar_fila_cobrancas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "processar_fila_cobrancas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "saldo_aberto_titulo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "saldo_aberto_titulo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_limpa_tentativas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "r2top5_limpa_tentativas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
@@ -73180,11 +73267,6 @@
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    },
    {
-    "function": "r2top5_registra_tentativa_falha",
-    "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql"
-   },
-   {
     "function": "registrar_evento_receber",
     "msg": "Acesso negado: autenticacao requerida",
     "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
@@ -73973,6 +74055,21 @@
     "function": "contas_pagar_alcada_aprovacao",
     "msg": "Pagamento acima da alçada exige aprovação",
     "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "saldo_aberto_titulo",
+    "msg": "permission denied: titulo fora das empresas do usuario",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "r2top5_limpa_tentativas",
+    "msg": "permission denied: can only clear own login attempts",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "r2top5_registra_tentativa_falha",
+    "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -87128,8 +87225,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1262,
-   "lines": 105850,
+   "files": 1263,
+   "lines": 106110,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -147043,6 +147140,46 @@
     "line": "v_resta := p_horas * interval '1 hour';"
    },
    {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "AND created_at > now() - interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "AND created_at > now() - interval '10 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "AND last_attempt_at > now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "ELSE interval '2 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHEN v_conta = 3 THEN interval '1 minute'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHEN v_conta = 4 THEN interval '5 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHEN v_conta = 5 THEN interval '15 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHEN v_conta = 6 THEN interval '30 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHEN v_conta = 7 THEN interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    "line": "WHERE la.created_at > now() - interval '1 minute'"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,"
    },
@@ -196989,13 +197126,13 @@
     ]
    },
    "r2top5_registra_tentativa_falha": {
-    "args": "p_email text, p_ip_address inet DEFAULT NULL, p_user_agent text DEFAULT NULL",
-    "returns": "TABLE (bloqueado boolean, tentativas integer, motivo text)",
+    "args": "p_email text, p_ip_address inet DEFAULT NULL::inet, p_user_agent text DEFAULT NULL::text",
+    "returns": "TABLE(bloqueado boolean, tentativas integer, motivo text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_email text := lower(btrim(p_email)); v_registro public.login_attempts%ROWTYPE; v_conta integer; v_duracao interval; v_motivo text; v_suspeito boolean := false; BEGIN IF p_ip_address IS NOT NULL THEN IF (SELECT count(*) FROM public.login_attempts WHERE ip_address = p_ip_address::text AND created_at > now() - interval '1 minute') >= 120 THEN RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes' USING ERRCODE = '54000'; END IF; SELECT count(DISTINCT email) > 5 INTO v_suspeito FROM public.login_attempts WHERE ip_address = p_ip_address::text AND created_at > now() - interval '10 minutes'; END IF; INSERT INTO public.login_attempts (email, user_email, ip_address, user_a …",
+    "body": "DECLARE v_email text := lower(btrim(p_email)); v_registro public.login_attempts%ROWTYPE; v_conta integer; v_duracao interval; v_motivo text; v_suspeito boolean := false; BEGIN IF ( SELECT count(*) FROM public.login_attempts la WHERE la.created_at > now() - interval '1 minute' AND ( (p_ip_address IS NOT NULL AND la.ip_address = p_ip_address::text) OR (p_ip_address IS NULL AND la.ip_address IS NULL AND lower(la.email) = v_email) ) ) >= 120 THEN RAISE EXCEPTION 'r2top5_registra_tentativa_falha: limite de requisicoes' USING ERRCODE = '54000'; END IF; IF p_ip_address IS NOT NULL THEN SELECT count(DISTINCT email) > 5 INTO v_suspeito FROM public.login_attempts WHERE ip_address = p_ip_address::text …",
     "raises": [
      "r2top5_registra_tentativa_falha: limite de requisicoes"
     ],
@@ -197009,28 +197146,34 @@
     "args": "p_email text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_email text := lower(btrim(p_email)); BEGIN IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; UPDATE public.login_attempts SET locked_until = NULL, block_reason = NULL, attempt_count = 0 WHERE lower(email) = v_email AND (attempt_count > 0 OR locked_until IS NOT NULL); DELETE FROM public.login_attempts WHERE lower(email) = v_email AND NOT counted_as_attempt AND created_at > now() - interval '1 hour'; END;",
-    "raises": [],
+    "body": "DECLARE v_email text := lower(btrim(p_email)); v_caller text := lower(btrim(auth.email())); BEGIN IF v_email IS NULL OR v_email = '' THEN RETURN; END IF; IF v_caller IS NULL OR v_caller <> v_email THEN RAISE EXCEPTION 'permission denied: can only clear own login attempts' USING ERRCODE = '42501'; END IF; UPDATE public.login_attempts SET locked_until = NULL, block_reason = NULL, attempt_count = 0 WHERE lower(email) = v_email AND (attempt_count > 0 OR locked_until IS NOT NULL); DELETE FROM public.login_attempts WHERE lower(email) = v_email AND NOT counted_as_attempt AND created_at > now() - interval '1 hour'; END;",
+    "raises": [
+     "permission denied: can only clear own login attempts"
+    ],
     "tables": [
      "login_attempts"
     ]
    },
    "saldo_aberto_titulo": {
-    "args": "p_conta_pagar_id uuid DEFAULT NULL, p_conta_receber_id uuid DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid",
     "returns": "numeric",
-    "lang": "sql",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN p_conta_pagar_id IS NOT NULL THEN COALESCE((SELECT cp.valor FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id), 0) - COALESCE(( SELECT sum(m.valor) FROM public.movimentacoes m WHERE m.conta_pagar_id = p_conta_pagar_id AND m.deleted_at IS NULL ), 0) WHEN p_conta_receber_id IS NOT NULL THEN COALESCE((SELECT cr.valor FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id), 0) - COALESCE(( SELECT sum(m.valor) FROM public.movimentacoes m WHERE m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ), 0) ELSE 0 END;",
-    "raises": [],
+    "body": "DECLARE v_empresa uuid; v_saldo numeric; BEGIN IF p_conta_pagar_id IS NOT NULL THEN SELECT cp.empresa_id INTO v_empresa FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; ELSIF p_conta_receber_id IS NOT NULL THEN SELECT cr.empresa_id INTO v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id; ELSE RETURN 0; END IF; IF (SELECT auth.uid()) IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'permission denied: titulo fora das empresas do usuario' USING ERRCODE = '42501'; END IF; IF p_conta_pagar_id IS NOT NULL THEN SELECT COALESCE((SELECT cp.valor FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id), 0) - COALESCE(( SELECT sum(m.valor …",
+    "raises": [
+     "permission denied: titulo fora das empresas do usuario"
+    ],
     "tables": [
      "contas_pagar",
      "contas_receber",
-     "movimentacoes"
+     "movimentacoes",
+     "v_empresa",
+     "v_saldo"
     ]
    },
    "contas_pagar_transicao_status": {
@@ -200496,11 +200639,6 @@
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    },
    {
-    "function": "r2top5_registra_tentativa_falha",
-    "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
-    "src": "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql"
-   },
-   {
     "function": "registrar_evento_receber",
     "msg": "Acesso negado: autenticacao requerida",
     "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
@@ -201289,6 +201427,21 @@
     "function": "contas_pagar_alcada_aprovacao",
     "msg": "Pagamento acima da alçada exige aprovação",
     "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
+   },
+   {
+    "function": "saldo_aberto_titulo",
+    "msg": "permission denied: titulo fora das empresas do usuario",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "r2top5_limpa_tentativas",
+    "msg": "permission denied: can only clear own login attempts",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "r2top5_registra_tentativa_falha",
+    "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -211842,6 +211995,7 @@
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+   "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -223319,6 +223473,86 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "processar_fila_cobrancas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "processar_fila_cobrancas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "saldo_aberto_titulo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "saldo_aberto_titulo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_limpa_tentativas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "r2top5_limpa_tentativas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
    },
    {
     "kind": "revoke",
@@ -325569,6 +325803,23 @@
    "path": "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
    "lines": 44
   },
+  "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql": {
+   "path": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+   "lines": 260,
+   "temporal": [
+    "AND created_at > now() - interval '1 hour';",
+    "AND created_at > now() - interval '10 minutes';",
+    "AND last_attempt_at > now() - interval '24 hours'",
+    "ELSE interval '2 hours'",
+    "WHEN v_conta = 3 THEN interval '1 minute'",
+    "WHEN v_conta = 4 THEN interval '5 minutes'",
+    "WHEN v_conta = 5 THEN interval '15 minutes'",
+    "WHEN v_conta = 6 THEN interval '30 minutes'",
+    "WHEN v_conta = 7 THEN interval '1 hour'",
+    "WHERE la.created_at > now() - interval '1 minute'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -325824,10 +326075,19 @@
   }
  },
  "git": {
-  "sha": "96067a2983e20425180ab27c3ce934c5805ffdcf",
+  "sha": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "924b5d2",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)",
+    "files": [
+     "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+    ]
+   },
    {
     "sha": "96067a2",
     "date": "2026-12-24",
@@ -326148,51 +326408,9 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "5a244b2",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)",
-    "files": [
-     ".env.example",
-     "docs/ARCHITECTURE.md",
-     "docs/RUNBOOK.md",
-     "docs/STAGING_MIGRATION.md",
-     "env.manifest.json",
-     "scripts/README.md",
-     "scripts/migrate-functions.sh",
-     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "supabase/functions/_shared/ia.ts",
-     "supabase/functions/_shared/ia_test.ts",
-     "supabase/functions/analise-fluxo-ia/auth_test.ts",
-     "supabase/functions/analise-fluxo-ia/index.ts",
-     "supabase/functions/analise-preditiva/index.ts",
-     "supabase/functions/analyze-document/index.ts",
-     "supabase/functions/benchmarking-setorial/index.ts",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
-     "supabase/functions/categorizar-despesa/index.ts",
-     "supabase/functions/conciliacao-ia/index.ts",
-     "supabase/functions/copilot-global/index.ts",
-     "supabase/functions/copilot-tributario/index.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/executar-analise-preditiva/index.ts",
-     "supabase/functions/expert-agent/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-     "supabase/functions/insights-relatorio/index.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "env.manifest.json",
-    3
-   ],
    [
     ".impeccable/hook.cache.json",
     2
@@ -326206,6 +326424,10 @@
     2
    ],
    [
+    "env.manifest.json",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
@@ -326216,6 +326438,10 @@
    [
     "src/pages/Relatorios.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+    1
    ],
    [
     "supabase/functions/_shared/contract-coverage_test.ts",
@@ -326263,10 +326489,6 @@
    ],
    [
     "supabase/functions/external-data/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-data/index.ts",
     1
    ]
   ]
