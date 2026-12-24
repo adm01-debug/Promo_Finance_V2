@@ -99,7 +99,6 @@ export const navGroups: NavGroup[] = [
         href: '/inteligencia#alertas-preditivos',
         highlight: true,
       },
-      { icon: ShoppingCart, href: '/compras', highlight: true },
       { icon: ArrowDownCircle, href: '/dashboard-receber' },
       { icon: RefreshCcw, href: '/pagamentos-recorrentes' },
       { icon: QrCode, href: '/pix-hub' },
@@ -167,6 +166,11 @@ export const navGroups: NavGroup[] = [
       {
         icon: Settings2,
         href: '/admin/campos-customizados',
+        highlight: true,
+      },
+      {
+        icon: ShieldCheck,
+        href: '/admin/alcada-pagamento',
         highlight: true,
       },
       { icon: Code2, href: '/tributario/arquitetura' },

@@ -165,7 +165,7 @@ async function withAuthEnvironment(run: () => Promise<void>): Promise<void> {
     'SUPABASE_ANON_KEY',
     'SUPABASE_URL',
     'INTERNAL_SECRET_INTERNAL_JOBS',
-    'OPENROUTER_API_KEY',
+    'DEEPSEEK_API_KEY',
   ] as const;
   const previous = new Map(names.map((name) => [name, Deno.env.get(name)]));
 
@@ -173,7 +173,7 @@ async function withAuthEnvironment(run: () => Promise<void>): Promise<void> {
   Deno.env.set('SUPABASE_ANON_KEY', 'anon-publica-teste');
   Deno.env.set('SUPABASE_URL', 'http://supabase.invalid');
   Deno.env.set('INTERNAL_SECRET_INTERNAL_JOBS', 'segredo-interno-teste');
-  Deno.env.delete('OPENROUTER_API_KEY');
+  Deno.env.delete('DEEPSEEK_API_KEY');
 
   try {
     await run();
@@ -265,7 +265,7 @@ Deno.test(
     assertEquals(response.status, 200);
     assertEquals(
       (await response.json()).whatsapp_link,
-      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999999999&origem=finance&texto=mensagem+de+teste'
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511999999999&origem=finance&texto=mensagem+de+teste'
     );
     // A allowlist CORS devolve a origem primária para requisições sem Origin
     assertEquals(
@@ -680,7 +680,7 @@ Deno.test('whatsapp-ia-proativo: telefone sem link não grava histórico de cobr
 
 Deno.test('whatsapp-ia-proativo: empresa alheia no contexto não chega à IA', async () => {
   await withAuthEnvironment(async () => {
-    Deno.env.set('OPENROUTER_API_KEY', 'openrouter-teste');
+    Deno.env.set('DEEPSEEK_API_KEY', 'deepseek-teste');
     const calls = counters();
     const handler = createHandler(dependencies(calls));
     const response = await handler(
@@ -871,7 +871,7 @@ Deno.test(
     assertEquals(body.numero, '5511987654321');
     assertEquals(
       body.whatsapp_link,
-      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511987654321&origem=finance&texto=cobran%C3%A7a+automatizada'
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511987654321&origem=finance&texto=cobran%C3%A7a+automatizada'
     );
     assertEquals(calls.ai, 0);
   }

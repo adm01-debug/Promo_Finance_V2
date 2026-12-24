@@ -19,6 +19,7 @@ import {
   type ValidacaoFilter,
 } from './types';
 import { openExternal } from '@/lib/open-external';
+import { useJobsOptional } from '@/contexts/jobs-core';
 
 interface Params {
   tipo: 'ECD' | 'ECF';
@@ -26,6 +27,7 @@ interface Params {
 }
 
 export function useSpedContabilState({ tipo, empresaId }: Params) {
+  const jobs = useJobsOptional();
   const [ano, setAno] = useState(() => {
     if (typeof window === 'undefined') return new Date().getFullYear() - 1;
     try {
@@ -237,6 +239,14 @@ export function useSpedContabilState({ tipo, empresaId }: Params) {
       toast.error('Falha ao gerar link');
       return;
     }
+    jobs?.registrarConcluido(
+      {
+        tipo: `sped-${tipo.toLowerCase()}`,
+        label: storage_path.split('/').pop() ?? `SPED ${tipo}`,
+        empresa: empresaDados?.razao_social ?? null,
+      },
+      { url: data.signedUrl, fileName: storage_path.split('/').pop() ?? null }
+    );
     openExternal(data.signedUrl);
   };
 

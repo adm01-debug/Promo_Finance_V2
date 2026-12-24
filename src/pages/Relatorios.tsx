@@ -8,6 +8,7 @@ import {
   BarChart3,
   RefreshCw,
   Mail,
+  Printer,
   ChevronDown,
   ArrowUpDown,
   Clock,
@@ -51,6 +52,10 @@ import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
+// Modelos cuja exportação existe de fato nesta tela. Os demais mostram o porquê
+// em vez de fingir que geraram um arquivo.
+const MODELOS_EXPORTAVEIS = ['2'];
+
 const RELATORIOS_TABS = [
   'visao-geral',
   'drill-down',
@@ -77,6 +82,12 @@ export default function Relatorios() {
 
   // Modelos sem tela de destino ainda não têm gerador: avisa em vez de fingir.
   const abrirModelo = (modelo: ModeloRelatorio) => {
+    // "Comparativo de Períodos" mora numa aba desta própria tela, não numa rota:
+    // mandar para a mesma URL sem trocar `?tab=` deixaria o botão sem efeito.
+    if (modelo.id === '7') {
+      setTab('comparativo');
+      return;
+    }
     if (!modelo.rota) {
       toast({
         title: 'Relatório ainda não disponível',
@@ -85,6 +96,11 @@ export default function Relatorios() {
       return;
     }
     navigate(modelo.rota);
+  };
+
+  const gerarModelo = (modelo: ModeloRelatorio) => {
+    if (!MODELOS_EXPORTAVEIS.includes(modelo.id)) return;
+    void handleExport('pdf');
   };
 
   const { data: empresas } = useEmpresas();
@@ -170,6 +186,14 @@ export default function Relatorios() {
     } finally {
       setIsGenerating(false);
     }
+  };
+
+  const handlePrint = () => {
+    window.print();
+    toast({
+      title: 'Preparando impressão',
+      description: 'O relatório está sendo preparado para impressão.',
+    });
   };
 
   const handleEmail = () => {
@@ -265,6 +289,10 @@ export default function Relatorios() {
               empresa={empresaNome}
               periodo={`${periodoInicio} a ${periodoFim}`}
             />
+            <Button variant="outline" onClick={handlePrint}>
+              <Printer className="h-4 w-4 mr-2" />
+              Imprimir
+            </Button>
             <Button
               variant="outline"
               onClick={handleEmail}
@@ -359,7 +387,12 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="modelos">
-            <RelatoriosModelos modelos={relatoriosDisponiveis} onVisualizar={abrirModelo} />
+            <RelatoriosModelos
+              modelos={relatoriosDisponiveis}
+              onVisualizar={abrirModelo}
+              onGerar={gerarModelo}
+              exportaveis={MODELOS_EXPORTAVEIS}
+            />
           </TabsContent>
 
           <TabsContent value="agendados">

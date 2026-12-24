@@ -93,6 +93,7 @@ function props(lista: Props['contas'], over: Partial<Props> = {}): Props {
     onDelete: () => {},
     onRegistrarPagamento: () => {},
     onSolicitarAprovacao: () => {},
+    onPagarViaPix: () => {},
     getApprovalStatus: () => ({
       estaAprovado: false,
       temSolicitacaoPendente: false,
