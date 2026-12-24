@@ -13,8 +13,6 @@ import { alertShape, schema } from './schema.ts';
 
 // Mesmo fornecedor (Resend) de monitor-health: guarda de tempo na mesma ordem.
 const RESEND_TIMEOUT_MS = 10000;
-// Janela em que o mesmo alerta (source + alert_key) não gera outro aviso.
-const JANELA_REAVISO_MS = 24 * 60 * 60 * 1000;
 
 type AlertBody = { alert: AlertPayload } | AlertPayload;
 
@@ -37,17 +35,6 @@ export interface HandlerDeps {
     entregueEm: string | null;
   }) => Promise<void>;
   nowIso: () => string;
-  /**
-   * Diz se o mesmo alerta (source + alert_key), com severidade igual ou maior,
-   * já teve aviso entregue na janela de reaviso. Opcional: sem ela, todo
-   * alerta avisa, como antes.
-   */
-  jaAvisadoRecentemente?: (alerta: {
-    alertId: string | null;
-    source: string | null;
-    alertKey: string | null;
-    severity: string;
-  }) => Promise<boolean>;
 }
 
 type AlertPayload = z.infer<typeof alertShape>;
@@ -87,22 +74,6 @@ export function createHandler(deps: HandlerDeps) {
 
     if (alert.severity !== 'critical' && alert.severity !== 'warning') {
       return res({ ok: true, skipped: 'severity' }, 200);
-    }
-
-    // `performance_alerts` tem uma linha por (source, alert_key, hora). Consulta
-    // que continua lenta ganha uma linha nova a cada hora e o gatilho AFTER
-    // INSERT chama esta função de novo: o mesmo aviso saía de hora em hora
-    // (medido na Resend em 14/12/2026: 5 e-mails por hora, 120 por dia).
-    if (
-      deps.jaAvisadoRecentemente &&
-      (await deps.jaAvisadoRecentemente({
-        alertId: alert.id ?? null,
-        source: alert.source ?? null,
-        alertKey: alert.alert_key ?? null,
-        severity: alert.severity,
-      }))
-    ) {
-      return res({ ok: true, skipped: 'ja_avisado_24h' }, 200);
     }
 
     const slackUrl = deps.getEnv('SLACK_WEBHOOK_URL');
@@ -230,23 +201,6 @@ function defaultDeps(): HandlerDeps {
       if (error) throw new Error(error.message);
     },
     nowIso: () => new Date().toISOString(),
-    jaAvisadoRecentemente: async ({ alertId, source, alertKey, severity }) => {
-      if (!admin || !source || !alertKey) return false;
-      let consulta = admin
-        .from('performance_alerts')
-        .select('id')
-        .eq('source', source)
-        .eq('alert_key', alertKey)
-        // Piora de warning para critical ainda avisa: só um aviso de severidade
-        // igual ou maior segura o novo.
-        .in('severity', severity === 'critical' ? ['critical'] : ['warning', 'critical'])
-        .gte('notified_at', new Date(Date.now() - JANELA_REAVISO_MS).toISOString());
-      if (alertId) consulta = consulta.neq('id', alertId);
-      const { data, error } = await consulta.limit(1);
-      // Falha na consulta não pode calar alerta: na dúvida, avisa.
-      if (error) return false;
-      return (data ?? []).length > 0;
-    },
   };
 }
 

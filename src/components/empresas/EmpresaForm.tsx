@@ -70,7 +70,6 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
       codigo_fpas: '',
       aliquota_rat: 2,
       aliquota_terceiros: 5.8,
-      credito_icms: null,
     },
   });
 
@@ -95,7 +94,6 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         codigo_fpas: empresa.codigo_fpas || '',
         aliquota_rat: paraPercentual(empresa.aliquota_rat) ?? 2,
         aliquota_terceiros: paraPercentual(empresa.aliquota_terceiros) ?? 5.8,
-        credito_icms: empresa.credito_icms ?? null,
       });
     }
     formSincronizadoRef.current = true;
@@ -165,7 +163,6 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         codigo_fpas: data.codigo_fpas || null,
         aliquota_rat: paraFracao(data.aliquota_rat),
         aliquota_terceiros: paraFracao(data.aliquota_terceiros),
-        credito_icms: data.credito_icms ?? null,
       };
 
       if (isEditing && empresa) {
@@ -434,28 +431,6 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
             </p>
             {errors.aliquota_terceiros && (
               <p className="text-sm text-destructive">{errors.aliquota_terceiros.message}</p>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="credito_icms">Crédito de ICMS acumulado (R$)</Label>
-            <Input
-              id="credito_icms"
-              type="number"
-              step="0.01"
-              min={0}
-              {...register('credito_icms', { valueAsNumber: true })}
-              placeholder="0,00"
-              disabled={isLoading}
-            />
-            <p className="text-xs text-muted-foreground">
-              Saldo credor de ICMS a compensar. Em branco = nunca informado; o assistente tributário
-              só considera este critério acima de R$ 10.000.
-            </p>
-            {errors.credito_icms && (
-              <p className="text-sm text-destructive">{errors.credito_icms.message}</p>
             )}
           </div>
         </div>

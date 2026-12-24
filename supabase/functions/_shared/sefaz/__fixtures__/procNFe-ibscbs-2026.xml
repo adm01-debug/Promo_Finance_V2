@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
   <NFe>
-    <infNFe Id="NFe35260712345678000199550010000000011000000020" versao="4.00">
+    <infNFe Id="NFe35260712345678000199550010000000011000000023" versao="4.00">
       <ide>
         <cUF>35</cUF>
         <cNF>00000001</cNF>
@@ -135,7 +135,7 @@
     <infProt>
       <tpAmb>2</tpAmb>
       <verAplic>CALC-RFB</verAplic>
-      <chNFe>35260712345678000199550010000000011000000020</chNFe>
+      <chNFe>35260712345678000199550010000000011000000023</chNFe>
       <dhRecbto>2026-07-22T10:00:05-03:00</dhRecbto>
       <nProt>135260000000001</nProt>
       <digVal>abc123</digVal>

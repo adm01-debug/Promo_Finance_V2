@@ -34,49 +34,6 @@ interface WorkflowConfig {
   timeout_ms: number;
 }
 
-/**
- * FIN-17 — sem allowlist o cadastro de webhook vira canal de saída: quem edita
- * `n8n_workflow_configs` escolhe o destino do payload. `N8N_ALLOWED_HOSTS`
- * (separada por vírgula) fixa os domínios aceitos; sem ela, nenhum destino
- * passa (falha fechada) — a integração nunca fica aberta por omissão.
- */
-export function hostPermitido(url: string, allowlist: string | undefined): boolean {
-  const hosts = (allowlist ?? '')
-    .split(',')
-    .map((h) => h.trim().toLowerCase())
-    .filter(Boolean);
-  if (hosts.length === 0) return false;
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    return false;
-  }
-  if (parsed.protocol !== 'https:') return false;
-  if (parsed.port && parsed.port !== '443') return false;
-  if (parsed.username || parsed.password) return false;
-  const host = parsed.hostname.toLowerCase();
-  return hosts.some((h) => host === h || host.endsWith(`.${h}`));
-}
-
-/**
- * O fetch segue redirecionamento por padrao: um host da allowlist podia
- * devolver 302 para fora dela e a allowlist seria contornada. 'error' corta
- * na primeira resposta 3xx, antes de qualquer envio para outro destino.
- */
-export const OPCOES_REDIRECT: RequestRedirect = 'error';
-
-const CABECALHOS_PERMITIDOS = new Set(['content-type', 'accept', 'user-agent', 'x-webhook-token']);
-
-/** Cabecalhos livres permitidos na config descartam credenciais de outro servico. */
-export function filtrarCabecalhos(headers: Record<string, string> | null | undefined) {
-  const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(headers ?? {})) {
-    if (CABECALHOS_PERMITIDOS.has(k.toLowerCase()) && typeof v === 'string') out[k] = v;
-  }
-  return out;
-}
-
 function matchesFilters(
   filters: Record<string, unknown>,
   payload: Record<string, unknown>
@@ -111,10 +68,9 @@ async function dispatchWithRetry(
     try {
       const res = await fetch(cfg.webhook_url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...filtrarCabecalhos(cfg.headers) },
+        headers: { 'Content-Type': 'application/json', ...(cfg.headers ?? {}) },
         body: JSON.stringify(body),
         signal: ctrl.signal,
-        redirect: OPCOES_REDIRECT,
       });
       clearTimeout(timer);
       const text = await res.text().catch(() => '');
@@ -185,20 +141,9 @@ Deno.serve(
           .gte('max_risk_score', risk);
 
         if (cfgErr) throw new Error(`configs: ${cfgErr.message}`);
-        const allowlist = Deno.env.get('N8N_ALLOWED_HOSTS');
-        const bloqueadas: { workflow: string; motivo: string }[] = [];
-        const matched = ((configs ?? []) as WorkflowConfig[]).filter((c) => {
-          if (!matchesFilters(c.filters as Record<string, unknown>, body.payload)) return false;
-          if (!hostPermitido(c.webhook_url, allowlist)) {
-            bloqueadas.push({ workflow: c.name, motivo: 'destino fora da allowlist' });
-            return false;
-          }
-          return true;
-        });
-        if (bloqueadas.length > 0) {
-          log.warn('n8n-dispatch: destinos bloqueados pela allowlist', { context: { bloqueadas } });
-          await log.flush();
-        }
+        const matched = (configs ?? []).filter((c) =>
+          matchesFilters(c.filters as Record<string, unknown>, body.payload)
+        ) as WorkflowConfig[];
 
         const enriched = {
           event_type: body.event_type,
@@ -243,7 +188,6 @@ Deno.serve(
             event_type: body.event_type,
             risk_score: risk,
             dispatched: results.length,
-            bloqueadas,
             results,
           }),
           { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
