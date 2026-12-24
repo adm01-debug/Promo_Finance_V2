@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { WifiOff, RefreshCw, CloudOff, Database, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
-import { useOfflineSync } from '@/hooks/useOfflineSync';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
 import { sounds } from '@/lib/sound-feedback';
@@ -17,14 +16,13 @@ interface OfflineBannerProps {
 }
 
 export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(function OfflineBanner(
-  { className, position = 'top', showPendingCount = true, pendingChanges }: OfflineBannerProps,
+  { className, position = 'top', showPendingCount = true, pendingChanges = 0 }: OfflineBannerProps,
   _ref
 ) {
   const { isOnline } = useNetworkStatus();
   const [wasOffline, setWasOffline] = useState(false);
   const [showReconnected, setShowReconnected] = useState(false);
-  const { pendentes, sincronizando: isSyncing, sincronizar } = useOfflineSync();
-  const totalPendentes = pendingChanges ?? pendentes;
+  const [isSyncing, setIsSyncing] = useState(false);
 
   useEffect(() => {
     if (!isOnline) {
@@ -46,12 +44,12 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
   }, [isOnline, wasOffline]);
 
   const handleSync = async () => {
+    setIsSyncing(true);
     sounds.click();
-    const resultado = await sincronizar();
-    if (resultado.processadas > 0) {
-      sounds.success();
-      triggerHaptic('success');
-    }
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setIsSyncing(false);
+    sounds.success();
+    triggerHaptic('success');
   };
 
   if (isOnline && !showReconnected) {
@@ -88,19 +86,17 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                   <div>
                     <p className="font-medium text-sm">Você está offline</p>
                     <p className="text-xs opacity-80">
-                      {totalPendentes > 0
-                        ? `${totalPendentes} alteração${totalPendentes > 1 ? 'ões' : ''} aguardando sincronização`
-                        : 'Suas alterações serão sincronizadas quando a conexão for restaurada'}
+                      Suas alterações serão sincronizadas quando a conexão for restaurada
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {showPendingCount && totalPendentes > 0 && (
+                  {showPendingCount && pendingChanges > 0 && (
                     <div className="flex items-center gap-1.5 bg-background/20 rounded-full px-3 py-1">
                       <Database className="h-3.5 w-3.5" />
                       <span className="text-xs font-medium">
-                        {totalPendentes} pendente{totalPendentes > 1 ? 's' : ''}
+                        {pendingChanges} pendente{pendingChanges > 1 ? 's' : ''}
                       </span>
                     </div>
                   )}
@@ -110,11 +106,10 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                     size="sm"
                     className="bg-background/20 hover:bg-background/30 border-0"
                     onClick={handleSync}
-                    disabled={isSyncing || !isOnline || totalPendentes === 0}
-                    title={!isOnline ? 'Aguarde a conexão voltar para sincronizar' : undefined}
+                    disabled={isSyncing}
                   >
                     <RefreshCw className={cn('h-4 w-4 mr-1.5', isSyncing && 'animate-spin')} />
-                    {isSyncing ? 'Sincronizando...' : 'Sincronizar'}
+                    {isSyncing ? 'Verificando...' : 'Verificar'}
                   </Button>
                 </div>
               </div>
@@ -159,9 +154,7 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
 
                 <div className="flex-1">
                   <p className="font-medium text-sm">Conexão restaurada!</p>
-                  <p className="text-xs opacity-80">
-                    {isSyncing ? 'Sincronizando suas alterações...' : 'Alterações sincronizadas.'}
-                  </p>
+                  <p className="text-xs opacity-80">Sincronizando suas alterações...</p>
                 </div>
 
                 <motion.div

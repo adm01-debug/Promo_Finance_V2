@@ -37,7 +37,6 @@ export const queryKeys = {
     gestao: (includeInactive?: boolean) => ['empresas', 'gestao', !!includeInactive] as const,
     /** RBT12 mais recente por empresa, derivado de `regimes_simulados`. */
     rbt12: () => ['empresas', 'rbt12'] as const,
-    margem: () => ['empresas', 'margem'] as const,
   },
 
   centrosCusto: {

@@ -11,6 +11,8 @@ verify_jwt = false
 [functions.executar-regua-cobranca]
 verify_jwt = false
 
+[functions.bitrix24-sync]
+verify_jwt = true
 
 # verify_jwt=false: Webhook publico Bitrix24 - recebe POST do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bitrix-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.bitrix24-webhook]
@@ -61,11 +63,6 @@ verify_jwt = false
 
 # verify_jwt=false: chamado pelo job de CI - guard authorizeSharedSecret compara x-ci-gate-secret com CI_GATE_LOG_SECRET (comparacao em tempo constante)
 [functions.ci-security-gate-log]
-verify_jwt = false
-
-# verify_jwt=false: app autenticado - guard verifyJwt exige Authorization Bearer valido com userId
-# antes de acionar a tarefa de elisao; o gate de contrato exercita o corpo do handler em runtime.
-[functions.sincronizar-elisao-tarefa]
 verify_jwt = false
 
 # verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser e exige que userId/e-mail do corpo coincidam com o token
@@ -136,7 +133,7 @@ verify_jwt = false
 [functions.cnpja-lookup]
 verify_jwt = false
 
-# verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao financeiro/admin
+# verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao para authenticated.
 [functions.portal-cliente]
 verify_jwt = false
 
@@ -281,11 +278,6 @@ verify_jwt = false
 [functions.log-sped-bitrix24]
 verify_jwt = true
 
-# Substituto nativo do Bitrix24: grava o fato em registro_operacional. Exige JWT
-# (a propria edge ainda confere claims.sub e o vinculo em user_empresas).
-[functions.registro-operacional]
-verify_jwt = true
-
 # verify_jwt=false: superficie MCP - guard compara x-mcp-secret com MCP_SECRET em tempo constante (timingSafeEqual) e bloqueia DDL, multi-statement e privilegios antes de executar
 [functions.mcp-query]
 verify_jwt = false
@@ -361,16 +353,6 @@ verify_jwt = true
 
 [functions.sync-profile-to-bitrix]
 verify_jwt = true
-
-# verify_jwt=false: chamada maquina-a-maquina do promo-tarefas (RB-024); a guarda
-# e a assinatura HMAC (PROMO_TAREFAS_WEBHOOK_SECRETS), verificada no handler.
-[functions.tarefas-api]
-verify_jwt = false
-
-# verify_jwt=false: recebedor de eventos que abre/conclui tarefas (RB-024);
-# mesma guarda HMAC do tarefas-api.
-[functions.tarefas-inbox]
-verify_jwt = false
 
 [functions.upload-anexo]
 verify_jwt = true

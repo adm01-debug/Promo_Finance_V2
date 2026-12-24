@@ -107,6 +107,16 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "bitrix_field_mappings",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "bitrix_sync_logs",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
       "tabela": "bling_sync_logs",
       "dimensao": "fk_empresas",
       "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"

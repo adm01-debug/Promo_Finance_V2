@@ -17,6 +17,7 @@ const CANAIS_NOTIFY: ReadonlyArray<[keyof RegraAlerta, string]> = [
   ['notify_email', 'E-mail'],
   ['notify_slack', 'Slack'],
   ['notify_sms', 'SMS'],
+  ['notify_bitrix24_task', 'Bitrix24'],
   ['notify_n8n_webhook', 'N8N'],
 ];
 

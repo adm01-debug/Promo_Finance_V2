@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { CheckCircle2, Eye, ListTodo, Search } from 'lucide-react';
+import { CheckCircle2, Eye, Search } from 'lucide-react';
 import type { Anomalia } from '@/hooks/useAnomaliasDetectadas';
 import { useAnomaliasDetectadas } from '@/hooks/useAnomaliasDetectadas';
 import { useSincronizarAnomaliaBitrix } from '@/hooks/useSincronizarAnomaliaBitrix';
@@ -67,14 +67,9 @@ export function AnomaliaHeader({ anomalia }: { anomalia: Anomalia }) {
             <Badge variant="outline" className="capitalize">
               {anomalia.status}
             </Badge>
-            {anomalia.tarefa_id && (
-              <Badge
-                variant="secondary"
-                className="text-xs gap-1"
-                title={`Tarefa da revisão: ${anomalia.tarefa_id}`}
-              >
-                <ListTodo className="h-3 w-3" />
-                Tarefa #{anomalia.tarefa_id?.slice(0, 8)}
+            {anomalia.bitrix_task_id && (
+              <Badge variant="secondary" className="text-xs">
+                Bitrix24 #{anomalia.bitrix_task_id}
               </Badge>
             )}
             <span className="text-xs text-muted-foreground tabular-nums">

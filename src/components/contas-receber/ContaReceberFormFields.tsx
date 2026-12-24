@@ -4,7 +4,6 @@ import { CategorizacaoIABadge } from './CategorizacaoIABadge';
 import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
-import { useMargemPorEmpresa } from '@/hooks/financial/useMargemPorEmpresa';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -40,17 +39,15 @@ export function ContaReceberFormFields({
 }: Props) {
   const [clienteSearch, setClienteSearch] = useState('');
   const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
-  const { data: margemPorEmpresaMap } = useMargemPorEmpresa();
   const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
     () =>
       empresasParaCandidatas(
         empresas.map((empresa) => ({
           ...empresa,
           rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
-          margem_media: margemPorEmpresaMap?.[empresa.id] ?? null,
         }))
       ),
-    [empresas, rbt12PorEmpresaMap, margemPorEmpresaMap]
+    [empresas, rbt12PorEmpresaMap]
   );
 
   const filteredClientes = useMemo(() => {

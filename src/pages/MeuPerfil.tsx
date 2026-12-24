@@ -63,8 +63,8 @@ export default function MeuPerfil() {
         .eq('id', user.id);
       if (error) throw error;
       toast.success('Perfil atualizado!');
-      // O sync nativo normaliza o telefone e registra auditoria em profiles.
-      // Ele é best-effort: a falha dele não invalida o save.
+      // Telefone e avatar são os campos que o CRM espelha. A integração tem
+      // kill-switch e pode estar desligada: a falha dela não invalida o save.
       try {
         await invokeEdge(
           'sync-profile-to-bitrix',

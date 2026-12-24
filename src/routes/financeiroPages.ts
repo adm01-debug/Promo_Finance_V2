@@ -21,4 +21,3 @@ export const PortalTokensPage = lazy(() => import('../pages/clientes/PortalToken
 export const ScoringClientesPage = lazy(() => import('../pages/clientes/ScoringClientes'));
 export const AnaliseCreditoPage = lazy(() => import('../pages/clientes/AnaliseCredito'));
 export const Compras = lazy(() => import('../pages/Compras'));
-export const RegistroOperacional = lazy(() => import('../pages/RegistroOperacional'));

@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import { useSimulacaoRegimes } from '@/hooks/useSimulacaoRegimes';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
-import { useGerarPdfTributario, useEnviarAnaliseTributaria } from '@/hooks/usePdfTributario';
+import { useGerarPdfTributario, useEnviarBitrix24Tributario } from '@/hooks/usePdfTributario';
 import { baixarRelatorioPdf } from '@/lib/tributario/relatorio-pdf';
 import { toast } from 'sonner';
 import type { RegimeTributario, ResultadoCenario } from '@/lib/tributario';
@@ -52,7 +52,7 @@ export default function RecomendacaoExecutiva() {
   const { resultado, regimeAtual, setRegimeAtual, parametros, salvarSimulacao, isRecomendacaoIA } =
     useSimulacaoRegimes({ empresaId });
   const gerarPdf = useGerarPdfTributario();
-  const enviarAnalise = useEnviarAnaliseTributaria();
+  const enviarBitrix = useEnviarBitrix24Tributario();
 
   const cenariosOrdenados: ResultadoCenario[] = [...resultado.cenarios]
     .filter((c) => c.elegivel)
@@ -347,13 +347,13 @@ export default function RecomendacaoExecutiva() {
           </Button>
           <Button
             variant="outline"
-            disabled={!gerarPdf.data || enviarAnalise.isPending}
+            disabled={!gerarPdf.data || enviarBitrix.isPending}
             onClick={() => {
               if (!gerarPdf.data) {
                 toast.error('Gere o PDF primeiro');
                 return;
               }
-              enviarAnalise.mutate({
+              enviarBitrix.mutate({
                 empresaId: empresaId!,
                 signedUrl: gerarPdf.data.signedUrl,
                 empresaNome: gerarPdf.data.empresaNome,
@@ -363,7 +363,7 @@ export default function RecomendacaoExecutiva() {
               });
             }}
           >
-            {enviarAnalise.isPending ? (
+            {enviarBitrix.isPending ? (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" aria-hidden />
             ) : (
               <Send className="h-4 w-4 mr-2" aria-hidden />

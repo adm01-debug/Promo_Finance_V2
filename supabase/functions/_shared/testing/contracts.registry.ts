@@ -68,6 +68,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['asaas-proxy', 'json', 'jwt', false],
   ['asaas-webhook', 'text', 'secret', false],
   ['benchmarking-setorial', 'json', 'jwt', false],
+  ['bitrix24-sync', 'json', 'jwt', true],
   ['bitrix24-webhook', 'form', 'hmac', false], // E-170: JSON ou form-urlencoded
   ['bling-proxy', 'json', 'jwt', false],
   ['bling-webhook', 'text', 'hmac', false],
@@ -149,7 +150,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['receber-venda-aprovada', 'text', 'hmac', false],
   ['relatorio-diario-anomalias', 'json', 'jwt', true],
   ['reprocessar-creditos-ibscbs', 'none', 'secret', false],
-  ['registro-operacional', 'json', 'jwt', true],
   ['scim-server', 'json', 'secret', false],
   ['sefaz-dfe-dispatcher', 'none', 'secret', false],
   ['sefaz-dfe-puxar', 'text', 'secret', false],
@@ -160,7 +160,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['simular-real', 'json', 'jwt', true],
   ['simular-simples', 'json', 'jwt', true],
   ['sincronizar-anomalia-bitrix24', 'json', 'jwt', true],
-  ['sincronizar-elisao-tarefa', 'json', 'jwt', false],
   ['sincronizar-espelho-fontes', 'json', 'secret', false],
   ['sso-callback', 'form', 'jwt', false],
   ['sso-generate-metadata', 'json', 'jwt', true],
@@ -168,8 +167,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sso-logout', 'json', 'jwt', false],
   ['sso-test-login', 'json', 'jwt', true],
   ['sso-validate-config', 'json', 'jwt', true],
-  ['tarefas-api', 'text', 'hmac', false], // RB-024: sistema dono das tarefas; HMAC x-timestamp + corpo
-  ['tarefas-inbox', 'text', 'hmac', false], // RB-024: recebe os eventos da malha e abre/conclui tarefas
   ['sync-aliquota-referencia', 'none', 'secret', false],
   ['sync-catalogo-cclasstrib', 'none', 'secret', false],
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
@@ -191,7 +188,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
 
 const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
-const UUID_ELISAO = '44444444-4444-4444-8444-444444444444';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
 /** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
@@ -351,36 +347,6 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       };
     },
     sucesso: [201],
-  },
-  'sincronizar-elisao-tarefa': {
-    schema: async () => (await import('../../sincronizar-elisao-tarefa/schema.ts')).RequestSchema,
-    montar: async () => {
-      const { createHandler } = await import('../../sincronizar-elisao-tarefa/index.ts');
-      const banco = fakeSupabase({
-        tabelas: {
-          elisao_tarefas_acionaveis: [
-            {
-              id: UUID_ELISAO,
-              titulo: 'Revisar creditos de IBS/CBS',
-              descricao: 'Oportunidade identificada na auditoria de creditos',
-              valor_envolvido: 62000,
-              prazo: '2026-03-31',
-              tipo: 'credito',
-              tipo_oportunidade: 'elisao',
-            },
-          ],
-        },
-      });
-      return {
-        handler: createHandler({
-          verifyJwt: async () => ({ userId: UUID_USUARIO }),
-          admin: banco.client,
-          agora: () => new Date('2026-01-05T12:00:00.000Z'),
-        }),
-        autenticar: async () => ({ Authorization: 'Bearer jwt-de-teste' }),
-      };
-    },
-    sucesso: [200],
   },
   'sincronizar-espelho-fontes': {
     schema: async () => (await import('../../sincronizar-espelho-fontes/schema.ts')).RequestSchema,

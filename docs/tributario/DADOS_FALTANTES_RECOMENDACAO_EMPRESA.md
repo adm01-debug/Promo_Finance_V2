@@ -10,12 +10,12 @@ O motor `src/lib/tributario/recomendar-empresa.ts` pontua o CNPJ ideal para uma 
 | Regime tributário × tipo de operação | `regime_tributario` | **Sim** (`string \| null`) |
 | Empresa ativa | `ativo` | **Sim** (`boolean`) |
 | UF de destino/origem | `estado` | **Sim** (vem do contexto da operação, não da empresa) |
-| RBT12 (limite do Simples) | `rbt12` | **N.o** — derivado do caixa real |
-| Cr.dito acumulado de ICMS | `credito_icms` | **Sim** (campo cadastral) |
-| Margem média histórica | `margem_media` | **Não** — derivada do caixa |
+| RBT12 (limite do Simples) | `rbt12` | **Não** |
+| Crédito acumulado de ICMS | `credito_icms` | **Não** |
+| Margem média histórica | `margem_media` | **Não** |
 
-Estado em 2026-12-17: `empresas.credito_icms` passou a existir (campo cadastral);
-`rbt12` e `margem_media` continuam fora da tabela e são derivados do caixa real.
+Confirmado em `src/integrations/supabase/types.ts` (tabela `empresas`) — não há coluna `rbt12`,
+`credito_icms` nem `margem_media`.
 
 ## Efeito prático da ausência
 
@@ -35,20 +35,13 @@ na escolha. Isso evita sugerir em cima de dado inventado sem esconder a empresa.
 
 ## Como fechar cada lacuna
 
-1. **RBT12** — **RESOLVIDO**. `useRbt12PorEmpresa` lê `contas_receber` e soma o caixa
-   efetivamente recebido nos últimos 12 meses (`rbt12PorRecebimentos`, em
-   `src/lib/tributario/rbt12-por-empresa.ts`). A simulação de regime continua tendo
-   prioridade, porque é declaração explícita do usuário; o caixa real só preenche quem
-   nunca simulou. Nenhuma coluna nova.
-2. **Crédito de ICMS** — **RESOLVIDO** como campo cadastral (`empresas.credito_icms`).
-   Não há fonte derivável: `operacoes_icms` e `notas_fiscais_itens` estão vazias em
-   produção e `notas_fiscais` não tem CFOP nem marcador de entrada/saída. Apuração
-   automática (crédito menos débito por período) continua dependendo de escrituração.
+1. **RBT12** — derivável de `contas_receber` (soma dos últimos 12 meses por `empresa_id`, por
+   competência de emissão). Não precisa de coluna nova: pode ser calculado no hook que monta as
+   candidatas.
+2. **Crédito de ICMS** — exige controle de apuração (crédito menos débito por período). Só faz
+   sentido com escrituração; hoje não há tabela de apuração de ICMS por empresa.
+3. **Margem média** — derivável de receita − custo por operação; depende de rateio de custo por
+   empresa, que ainda não existe.
 
-3. **Margem média** — **RESOLVIDO**. `useMargemPorEmpresa` calcula
-   `(receita recebida - despesa paga) / receita recebida` dos últimos 12 meses por
-   empresa (`margemPorEmpresa`, em `src/lib/tributario/margem-por-empresa.ts`). O rateio
-   é no nível que o dado permite: despesa lançada na empresa, não por operação.
-
-Nada aqui é número inventado: as três lacunas foram fechadas com dado real — RBT12 e
-margem vêm do caixa lançado, e o crédito de ICMS é declarado no cadastro.
+Nenhuma das três pode ser inventada no formulário: alimentar o motor com número estimado faria a
+sugestão parecer mais confiável do que é. Até existir a fonte, o motor decide com o que tem.

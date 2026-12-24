@@ -38,7 +38,6 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/conciliacao': { label: 'Conciliação' },
   '/cobrancas': { label: 'Cobranças' },
   '/boletos': { label: 'Boletos' },
-  '/registro-operacional': { label: 'Registro Operacional' },
   '/financeiro': { label: 'Visão Geral Financeira' },
   '/clientes': { label: 'Gestão de Clientes' },
   '/clientes/portal-tokens': { label: 'Tokens do Portal', parent: '/clientes' },
@@ -216,6 +215,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/seguranca': { label: 'Segurança', parent: '/configuracoes', requiredRoles: ['admin'] },
   '/demonstrativos': { label: 'Demonstrativos' },
   '/contabilidade': { label: 'Contabilidade & SPED', requiredRoles: ['admin', 'financeiro'] },
+  '/bitrix24': { label: 'Bitrix24', parent: '/integracoes' },
   '/asaas': {
     label: 'Asaas Pagamentos',
     parent: '/integracoes',

@@ -269,20 +269,17 @@ O que **está** disponível no seletor do SPED é `EFD-Contribuições`, e ele g
 verdade. Os três tipos acima aparecem com badge "Em breve" apenas para o operador saber que a
 modalidade existe no produto.
 
-### Dados faltantes que limitavam a recomendação tributária — RESOLVIDO
+### Dados faltantes que limitam a recomendação tributária
 
 O assistente de CNPJ (`EmpresaActionPicker`) está ligado em contas a pagar, contas a receber e
-boletos. As três colunas que o motor de recomendação sabe usar e não existiam em
-`public.empresas` foram fechadas em 2026-12-17, com dado real:
+boletos, mas duas colunas que o motor de recomendação sabe usar **não existem** em
+`public.empresas` (conferido no pooler de produção em 2026-12-13):
 
-- `credito_icms` — **coluna criada** (`20261224000300_fis_credito_icms_cadastro_empresa.sql`)
-  e campo novo no formulário da empresa. Não havia fonte derivável: `operacoes_icms` e
-  `notas_fiscais_itens` estão vazias em produção e `notas_fiscais` não tem CFOP.
-- `rbt12` — **sem coluna, derivado**: `useRbt12PorEmpresa` soma o caixa recebido nos
-  últimos 12 meses (`rbt12PorRecebimentos`). A simulação de regime continua com prioridade;
-  o caixa só preenche quem nunca simulou. O sublimite de R$ 4,8M do Simples passou a valer.
-- `margem_media` — **sem coluna, derivada**: `useMargemPorEmpresa` calcula
-  `(receita recebida - despesa paga) / receita recebida` (`margemPorEmpresa`), ligando o
-  desempate por rentabilidade histórica.
+- `rbt12` — não está em `empresas`. A fonte real é `regimes_simulados.rbt12`, lida por
+  `useRbt12PorEmpresa` (`src/hooks/financial/useRbt12PorEmpresa.ts:20`) e injetada nos formulários.
+  Empresa que nunca simulou regime fica sem RBT12, e então o motor não projeta o sublimite de
+  R$ 4,8M do Simples (`src/lib/tributario/recomendar-empresa.ts:102`).
+- `credito_icms` — não existe e não tem fonte. O critério de crédito acumulado
+  (`recomendar-empresa.ts:89`) fica inerte até a coluna ser criada e passar a ser preenchida.
 
-Detalhe em `docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md`.
+Nenhum dos dois quebra a sugestão: ela apenas decide com menos informação.

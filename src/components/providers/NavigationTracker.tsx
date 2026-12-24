@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useRecentItems } from '@/hooks/useRecentItems';
 import { useAuth } from '@/hooks/useAuth';
@@ -13,7 +13,6 @@ import {
 import { getScrollPosition, persistScrollPositions, saveScrollPosition } from '@/lib/scrollMemory';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { resolveSwNavTarget } from '@/lib/sw-nav';
-import { reportNavEvent } from '@/lib/telemetry';
 
 // Routes to exclude from tracking
 const excludedRoutes = ['/auth', '/404'];
@@ -29,30 +28,6 @@ export function NavigationTracker() {
   const prevPathRef = useRef<string | null>(null);
   const firstRenderRef = useRef(true);
   const navigate = useNavigate();
-  // N-151: rota corrente e instante de entrada, para emitir nav_page_view
-  // com o tempo de permanência quando a rota muda ou a aba é fechada.
-  const navInicioRef = useRef<{ pathname: string; navType: string; at: number } | null>(null);
-
-  const fecharPageViewAtual = useCallback((manterAberto = false) => {
-    const atual = navInicioRef.current;
-    if (!atual) return;
-    reportNavEvent('nav_page_view', {
-      from: atual.pathname,
-      routeLabel: getRouteLabel(atual.pathname),
-      duracaoMs: Date.now() - atual.at,
-      navType: atual.navType,
-    });
-    navInicioRef.current = manterAberto ? { ...atual, at: Date.now() } : null;
-  }, []);
-
-  // Fecha a rota corrente ao sair da aba: a fila é esvaziada no beforeunload
-  // pelo keepalive do telemetry. Em bfcache (persisted) mantém a rota aberta
-  // com o relógio zerado — o tempo escondido não entra na permanência.
-  useEffect(() => {
-    const onPageHide = (event: PageTransitionEvent) => fecharPageViewAtual(event.persisted);
-    window.addEventListener('pagehide', onPageHide);
-    return () => window.removeEventListener('pagehide', onPageHide);
-  }, [fecharPageViewAtual]);
 
   // Clique em notificação com a aba aberta: o service worker foca a aba e
   // pede a navegação por mensagem (em vez de client.navigate, que recarrega
@@ -114,21 +89,8 @@ export function NavigationTracker() {
     // navigate(-1) poderia devolver a página de autenticação.
     const untracked = excludedRoutes.includes(pathname) || isSensitiveRoute(pathname);
     if (untracked) {
-      fecharPageViewAtual();
       resetNavStack();
     } else {
-      const anterior = navInicioRef.current;
-      if (anterior && anterior.pathname !== pathname) {
-        reportNavEvent('nav_page_view', {
-          from: anterior.pathname,
-          routeLabel: getRouteLabel(anterior.pathname),
-          duracaoMs: Date.now() - anterior.at,
-          navType: anterior.navType,
-        });
-      }
-      if (!anterior || anterior.pathname !== pathname) {
-        navInicioRef.current = { pathname, navType: navigationType, at: Date.now() };
-      }
       recordNavEntry({ key, pathname, search }, navigationType);
     }
 
@@ -171,7 +133,7 @@ export function NavigationTracker() {
         }
       }
     }
-  }, [location, navigationType, fecharPageViewAtual]);
+  }, [location, navigationType]);
 
   useEffect(() => {
     const path = location.pathname;

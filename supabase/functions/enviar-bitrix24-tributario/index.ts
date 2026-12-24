@@ -1,6 +1,5 @@
 // Edge Function: enviar-bitrix24-tributario
-// Registra a análise tributária no audit_logs do Finance e avisa o time pelo Zapp.
-// O Deal no Bitrix24 foi removido (substituição do Bitrix24).
+// Cria Deal no Bitrix24 + anexa PDF tributário + comentário com resumo
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
@@ -9,9 +8,11 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
+import { integracaoDesativada } from '../_shared/resilience.ts';
 import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
 const _BxTribSchema = z.object({
   empresaId: z.string().uuid(),
   signedUrl: z.string().url(),
@@ -19,6 +20,7 @@ const _BxTribSchema = z.object({
   periodo: z.string().min(1),
   regimeRecomendado: z.string().min(1),
   economiaAnual: z.number(),
+  dealId: z.string().optional(),
 });
 
 interface ReqBody {
@@ -28,6 +30,41 @@ interface ReqBody {
   periodo: string;
   regimeRecomendado: string;
   economiaAnual: number;
+  dealId?: string;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function bitrixCall(
+  method: string,
+  params: Record<string, unknown>,
+  attempt = 0
+): Promise<Record<string, unknown>> {
+  const domain = Deno.env.get('BITRIX24_DOMAIN');
+  const token = Deno.env.get('BITRIX24_ACCESS_TOKEN');
+  if (!domain || !token) throw new Error('Bitrix24 não configurado');
+
+  const url = `https://${domain}/rest/${method}.json?auth=${token}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+    // Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  if (res.status === 429 || res.status >= 500) {
+    if (attempt < 3) {
+      await sleep(2 ** attempt * 500);
+      return bitrixCall(method, params, attempt + 1);
+    }
+  }
+
+  const data = await res.json();
+  if (data.error) {
+    throw new Error(`Bitrix erro: ${data.error_description ?? data.error}`);
+  }
+  return data;
 }
 
 Deno.serve(
@@ -80,78 +117,92 @@ Deno.serve(
         return problem(req, 'FORBIDDEN', 'Acesso negado a esta empresa');
       }
 
-      // O recado sai pelo Zapp Web V2; o histórico fica no registro local abaixo.
+      // O kill-switch do Bitrix24 não fecha mais a função: desde 14/12/2026 a
+      // mensagem ao time sai pelo Zapp Web V2 e o deal é só registro. Ele agora
+      // decide apenas se o deal é tentado, mais abaixo.
 
+      const titulo = `Recomendação Tributária — ${semQuebraDeLinha(body.empresaNome)} — ${semQuebraDeLinha(body.periodo)}`;
       const economiaTxt =
         body.economiaAnual > 0
           ? `Economia anual estimada: R$ ${body.economiaAnual.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`
           : 'Sem economia adicional vs. regime atual';
+      // FIN-18: o deal fica no CRM; a URL assinada do PDF nao vai junto.
+      const comentario = `Analise Tributaria — ${semQuebraDeLinha(body.periodo)}\n\nRegime recomendado: ${semQuebraDeLinha(body.regimeRecomendado)}\n${economiaTxt}`;
 
-      // Recado ao time pelo Zapp Web V2 (porta única de mensagens).
+      let dealId = body.dealId;
+      let dealUrl: string | null = null;
+
+      // 1. Recado ao time pelo Zapp Web V2 (decisão do dono, 14/12/2026).
+      // Antes a análise ia como comentário na timeline de um deal Bitrix24 que
+      // nunca foi conectado em produção — a mensagem não chegava a ninguém.
       const recado = await enviarRecadoZapp({
         texto: `*Análise Tributária — ${body.periodo}*\n\nEmpresa: ${body.empresaNome}\nRegime recomendado: ${body.regimeRecomendado}\n${economiaTxt}\n\nPDF: ${body.signedUrl}`,
       });
 
-      // Registro próprio (substitui o Deal no Bitrix24): a análise fica no
-      // audit_logs do Finance, sem a URL assinada do PDF, e o recado sai pelo Zapp.
-      let registroId: string | null = null;
-      try {
-        const admin = createClient(
-          supabaseUrl,
-          Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? anonKey
-        );
-        const { data: registro, error: regErr } = await admin
-          .from('audit_logs')
-          .insert({
-            user_id: userId,
-            action: 'OTHER',
-            table_name: 'empresas',
-            record_id: body.empresaId,
-            new_data: {
-              tipo: 'analise_tributaria',
-              periodo: body.periodo,
-              regime_recomendado: body.regimeRecomendado,
-              economia_anual: body.economiaAnual,
-            },
-            details: `Análise Tributária — ${body.periodo} — ${body.regimeRecomendado}`,
-          })
-          .select('id')
-          .single();
-        if (regErr) throw regErr;
-        registroId = registro?.id ? String(registro.id) : null;
-      } catch (regErr) {
-        // Histórico perdido não invalida o recado entregue.
-        logger.warn('registro_analise_falhou', {
-          error_message: mensagemErro(regErr),
-          context: { empresaId: body.empresaId },
-        });
+      // 2. Deal no Bitrix24 é registro opcional: ele não pode ser pré-requisito
+      // para o recado ter saído, nem derrubar a resposta quando falha.
+      if (!integracaoDesativada('bitrix24')) {
+        try {
+          if (!dealId) {
+            // Cria novo Deal
+            const dealRes = (await bitrixCall('crm.deal.add', {
+              fields: {
+                TITLE: titulo,
+                COMMENTS: comentario,
+                OPPORTUNITY: body.economiaAnual,
+                CURRENCY_ID: 'BRL',
+                STAGE_ID: 'NEW',
+              },
+            })) as { result?: number };
+            dealId = String(dealRes.result ?? '');
+          } else {
+            // Atualiza Deal existente
+            await bitrixCall('crm.deal.update', {
+              id: dealId,
+              fields: {
+                TITLE: titulo,
+                COMMENTS: comentario,
+              },
+            });
+          }
+          dealUrl = `https://${Deno.env.get('BITRIX24_DOMAIN')}/crm/deal/details/${dealId}/`;
+        } catch (dealErr) {
+          // Histórico do CRM perdido não invalida o recado entregue.
+          logger.warn('bitrix_deal_falhou', {
+            error_message: mensagemErro(dealErr),
+            context: { empresaId: body.empresaId },
+          });
+        }
       }
 
-      const canal = recado === 'enviado' ? 'zapp' : registroId ? 'interno' : null;
+      const canal = recado === 'enviado' ? 'zapp' : dealUrl ? 'bitrix24' : null;
       if (!canal) {
         logger.error('fn_failure', {
           duration_ms: Date.now() - t0,
           status_code: 503,
-          error_message: 'recado e registro local indisponíveis',
+          error_message: 'recado e deal indisponíveis',
         });
         await segundoPlano(logger.flush());
         return problem(
           req,
           'SECRET_MISSING',
-          'Nenhum canal de entrega disponível: Zapp Web V2 desligado e registro local falhou'
+          'Nenhum canal de entrega disponível: Zapp Web V2 e Bitrix24 estão desligados'
         );
       }
 
       logger.info('fn_success', {
         duration_ms: Date.now() - t0,
         status_code: 200,
-        context: { registroId, empresaId: body.empresaId, canal },
+        context: { dealId, empresaId: body.empresaId, canal },
       });
       await segundoPlano(logger.flush());
-      return new Response(JSON.stringify({ success: true, registroId, canal }), {
-        status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({ success: true, dealId: dealId ?? null, dealUrl, canal }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('fn_failure', {
@@ -160,8 +211,9 @@ Deno.serve(
         error_message: msg,
       });
       await segundoPlano(logger.flush());
-      // Detalhe do erro fica só no log — ao cliente vai mensagem genérica.
-      return problem(req, 'INTERNAL', 'Erro ao registrar a análise tributária');
+      // Detalhe do erro (inclui error_description do Bitrix24) fica só no
+      // log — ao cliente vai mensagem genérica, sem internals de terceiros.
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

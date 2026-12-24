@@ -11,6 +11,7 @@ import {
   Bell,
   Mail,
   Phone,
+  History,
   FileText,
   Send,
   CheckCircle2,
@@ -194,6 +195,30 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
                   salvarConfig.mutate({ failure_threshold: parseInt(e.target.value) })
                 }
               />
+            </div>
+          </div>
+        </div>
+
+        <Separator />
+
+        <div className="space-y-4">
+          <h3 className="text-sm font-bold flex items-center gap-2">
+            <History className="h-4 w-4" /> Integração Bitrix24
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="asaas-config-etapa-gatilho-auto-boleto">
+                Etapa Gatilho (Auto-Boleto)
+              </Label>
+              <Input
+                id="asaas-config-etapa-gatilho-auto-boleto"
+                placeholder="Ex: WON, C1:PREPARATION..."
+                value={config?.bitrix_trigger_stage || 'WON'}
+                onChange={(e) => salvarConfig.mutate({ bitrix_trigger_stage: e.target.value })}
+              />
+              <p className="text-[10px] text-muted-foreground">
+                ID da etapa no Bitrix24 que dispara a geração automática.
+              </p>
             </div>
           </div>
         </div>

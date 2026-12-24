@@ -57,7 +57,7 @@ export default function Boletos() {
     syncBitrixBoleto,
   } = useBoletos();
 
-  // Nome preservado por compatibilidade; hoje registra o boleto no Registro Operacional.
+  // Make syncBitrixBoleto available for the preview panel
   window.syncBitrixBoleto = syncBitrixBoleto;
 
   const filteredBoletos =

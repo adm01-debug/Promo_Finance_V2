@@ -39,7 +39,7 @@ describe('Integracoes - KPIs com fonte (item 43)', () => {
       </MemoryRouter>
     );
     expect(valorDoKpi('Ativas')).toBe('3');
-    expect(valorDoKpi('Em Configuração')).toBe('0');
+    expect(valorDoKpi('Em Configuração')).toBe('1');
   });
 
   it('endpoints vêm da lista documentada, não de um literal', () => {

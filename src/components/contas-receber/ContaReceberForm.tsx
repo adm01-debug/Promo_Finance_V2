@@ -33,7 +33,6 @@ import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
-import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -139,8 +138,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   // já remove sentinela + marcadores em sequência antes de confirmar.
   const requestClose = (next: boolean) => {
     if (!next) {
-      // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_receber_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -188,11 +185,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       setShowClienteSelect(false);
     }
   }, [conta, open, form]);
-
-  // N-157: abrir a criação é o início da tarefa "lançar conta a receber".
-  useEffect(() => {
-    if (open && !isEditing) iniciarTarefa('conta_receber_nova');
-  }, [open, isEditing]);
 
   const createMutation = useMutation({
     mutationFn: async (data: ContaReceberFormData) => {
@@ -258,7 +250,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
-      concluirTarefa('conta_receber_nova');
       rascunho.limpar();
       form.reset();
       onOpenChange(false);

@@ -24,8 +24,8 @@ export function PortalClientePanel({ clienteId, clienteEmail }: Props) {
   const revokeToken = useRevokePortalToken();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const copyLink = (token: string, id: string) => {
-    navigator.clipboard.writeText(`${window.location.origin}/portal/${token}`);
+  const copyToken = (token: string, id: string) => {
+    navigator.clipboard.writeText(token);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
@@ -47,9 +47,7 @@ export function PortalClientePanel({ clienteId, clienteEmail }: Props) {
             <Key className="h-5 w-5 text-primary" />
             <div>
               <CardTitle>Portal do Cliente</CardTitle>
-              <CardDescription>
-                Links de acesso ao portal self-service do cliente (/portal/&lt;token&gt;)
-              </CardDescription>
+              <CardDescription>Tokens de acesso ao portal self-service</CardDescription>
             </div>
           </div>
           <Button
@@ -95,10 +93,10 @@ export function PortalClientePanel({ clienteId, clienteEmail }: Props) {
                 </div>
                 <div className="flex gap-1">
                   <Button
-                    aria-label="Copiar link do portal"
+                    aria-label="Copiar token"
                     size="icon"
                     variant="ghost"
-                    onClick={() => copyLink(t.token, t.id)}
+                    onClick={() => copyToken(t.token, t.id)}
                   >
                     {copiedId === t.id ? (
                       <Check className="h-4 w-4 text-success" />

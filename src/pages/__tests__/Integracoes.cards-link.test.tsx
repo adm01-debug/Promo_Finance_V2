@@ -30,9 +30,9 @@ function renderizar() {
 }
 
 describe('Integracoes - cards levam às telas de destino (etapa 195)', () => {
-  it('Bling e Asaas são links para as telas filhas', () => {
+  it('Bling, Asaas e Bitrix24 são links para as telas filhas', () => {
     renderizar();
-    for (const href of ['/bling', '/asaas']) {
+    for (const href of ['/bling', '/asaas', '/bitrix24']) {
       const link = document.querySelector(`a[href="${href}"]`);
       expect(link, href).not.toBeNull();
     }

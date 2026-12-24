@@ -7,9 +7,5 @@ registrarTesteCompat({
   funcao: 'bitrix24-webhook',
   handler,
   base: new URL('./', import.meta.url),
-  env: {
-    BITRIX24_WEBHOOK_SECRET: 'bitrix-compat',
-    SUPABASE_URL: 'https://test.supabase.co',
-    SUPABASE_SERVICE_ROLE_KEY: 'test-service-key',
-  },
+  env: { BITRIX24_WEBHOOK_SECRET: 'bitrix-compat' },
 });

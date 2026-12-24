@@ -1,5 +1,5 @@
 // Destino (empresa, dono) dos alertas de integracao, compartilhado entre
-// bling-webhook e bling-proxy (etapa 067, movido ao _shared na 077).
+// bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077).
 //
 // As Edge Functions rodam com service_role, que ignora RLS na escrita.
 // `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda

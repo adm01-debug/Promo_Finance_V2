@@ -150,7 +150,7 @@ Deno.test('webhook-retry-worker: source sem handler não vai ao DLQ e é contado
 
 /** Payload de um source com handler e o que o replay deve produzir. */
 function cenarioSource(opts: {
-  source: 'bling' | 'whatsapp';
+  source: 'bling' | 'bitrix24' | 'whatsapp';
   segredo?: string | null;
   status?: number;
 }) {
@@ -188,7 +188,7 @@ function cenarioSource(opts: {
   return { handler, banco, chamadas };
 }
 
-for (const source of ['bling', 'whatsapp'] as const) {
+for (const source of ['bling', 'bitrix24', 'whatsapp'] as const) {
   Deno.test(
     `070: replay de ${source} chama o webhook de origem com x-webhook-token do provedor`,
     () =>
@@ -212,7 +212,7 @@ for (const source of ['bling', 'whatsapp'] as const) {
 
 Deno.test('070: source sem segredo configurado não chama o webhook e volta ao backoff', () =>
   comServiceKey(async () => {
-    const { handler, banco, chamadas } = cenarioSource({ source: 'bling', segredo: null });
+    const { handler, banco, chamadas } = cenarioSource({ source: 'bitrix24', segredo: null });
 
     const r = await invoke(handler, { body: {}, headers: interno });
 
@@ -220,41 +220,9 @@ Deno.test('070: source sem segredo configurado não chama o webhook e volta ao b
     assertEquals(chamadas.length, 0);
     assertEquals(banco.de('webhook_mark_failure')[0].args, {
       p_id: 'w-1',
-      p_error: 'segredo de webhook ausente para replay de bling',
+      p_error: 'segredo de webhook ausente para replay de bitrix24',
       p_retryable: true,
     });
-  })
-);
-
-Deno.test('070: evento do Bitrix24 aposentado é fechado sem chamar o webhook', () =>
-  comServiceKey(async () => {
-    const banco = fakeSupabase({
-      rpc: {
-        webhook_dequeue_retries: () => [
-          { id: 'w-b24', source: 'bitrix24', event_type: 'ONCRMDEALADD', payload: {} },
-        ],
-        webhook_mark_success: () => null,
-        webhook_mark_failure: () => [{ status: 'retrying', will_retry: true }],
-      },
-    });
-    const chamadas: string[] = [];
-    const handler = createHandler({
-      supabase: () => banco.client,
-      env: fakeEnv({ SUPABASE_URL: 'http://localhost:54321' }).get,
-      exigirChamadaInterna,
-      fetch: async (url) => {
-        chamadas.push(String(url));
-        return new Response('{}', { status: 200 });
-      },
-    });
-
-    const r = await invoke(handler, { body: {}, headers: interno });
-
-    // Reenviar ao endpoint aposentado queimaria tentativas sem efeito.
-    assertEquals(r.corpo, { picked: 1, ok: 1, failed: 0, semHandler: 0 });
-    assertEquals(chamadas.length, 0);
-    assertEquals(banco.de('webhook_mark_success').length, 1);
-    assertEquals(banco.de('webhook_mark_failure').length, 0);
   })
 );
 

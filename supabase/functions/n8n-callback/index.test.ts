@@ -3,7 +3,6 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 Deno.env.set('DENO_TESTING', '1');
 
 const { createHandler } = await import('./index.ts');
-import { montarTaskRow } from './create-task.ts';
 type Processamento = Awaited<ReturnType<Parameters<typeof createHandler>[0]['processar']>>;
 
 type InsertCall = { table: string; row: Record<string, unknown> };
@@ -42,16 +41,22 @@ async function inserir(
   return data;
 }
 
-async function executeAction(
-  admin: AdminFake,
-  body: CallbackBody,
-  externalId: string
-): Promise<unknown> {
+async function executeAction(admin: AdminFake, body: CallbackBody): Promise<unknown> {
   const p = body.payload;
   const texto = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : null);
   if (body.action === 'create_task') {
-    // Bitrix24 fora do caminho: a tarefa nasce em `tarefas` (modulo nativo).
-    return await inserir(admin, 'tarefas', montarTaskRow(p, externalId));
+    const activityId = typeof p.activity_id === 'number' ? p.activity_id : null;
+    const dealId = typeof p.deal_id === 'number' ? p.deal_id : null;
+    if (activityId === null || dealId === null) {
+      throw new Error('create_task: activity_id e deal_id inteiros sao obrigatorios');
+    }
+    return await inserir(admin, 'bitrix24_activities', {
+      activity_type: 'task',
+      subject: texto(p.subject) ?? texto(p.title) ?? 'Task via n8n',
+      order_id: texto(p.order_id),
+      activity_id: activityId,
+      deal_id: dealId,
+    });
   }
   if (body.action === 'create_alert') {
     const severity = (texto(p.severity) ?? 'warning').toLowerCase();
@@ -98,7 +103,7 @@ type CallbackBody = {
 
 /**
  * Executa a mesma decisão de escrita do handler de produção (create_task →
- * tarefas, create_alert → alerts, log → audit_logs) contra o
+ * bitrix24_activities, create_alert → alerts, log → audit_logs) contra o
  * `admin` fake, para o fake de idempotência gravar de verdade.
  */
 function makeDeps(
@@ -177,7 +182,7 @@ function makeDeps(
         if (vistos.has(chave)) return { claim: { ...claim, alreadyProcessed: true } };
         vistos.add(chave);
         const body = args.payload as unknown as CallbackBody;
-        const result = await executeAction(admin, body, args.externalId);
+        const result = await executeAction(admin, body);
         return { claim, result };
       },
       admin,
@@ -255,13 +260,12 @@ Deno.test('n8n-callback: E-171 rate limit depois da auth e antes de gravar', asy
   assertEquals(calls.inserts.length, 0);
 });
 
-Deno.test('n8n-callback: create_task insere em tarefas (modulo nativo)', async () => {
+Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () => {
   const { deps, calls } = makeDeps({
     secret: 'segredo-correto',
     bodyResult: {
       action: 'create_task',
-      payload: { subject: 'Task via fluxo', deal_id: 4321 },
-      event_id: 'n8n-exec-1',
+      payload: { subject: 'Task via fluxo', activity_id: 9001, deal_id: 4321 },
     },
     insertResult: { data: { id: 'task-1' }, error: null },
   });
@@ -275,19 +279,13 @@ Deno.test('n8n-callback: create_task insere em tarefas (modulo nativo)', async (
   assertEquals(calls.readBytes, 1);
   assertEquals(calls.inserts.length, 1);
   assertEquals(calls.inserts[0], {
-    table: 'tarefas',
+    table: 'bitrix24_activities',
     row: {
-      sistema: 'finance',
-      tipo: 'n8n_task',
-      titulo: 'Task via fluxo',
-      descricao: 'Negocio Bitrix (deal_id): 4321',
-      time_id: 'finance',
-      status: 'todo',
-      prioridade: 'medium',
-      etiquetas: ['n8n'],
-      origem_evento: 'n8n.callback',
-      conclusao: 'manual',
-      chave_idempotencia: 'n8n-callback:n8n-exec-1',
+      activity_type: 'task',
+      subject: 'Task via fluxo',
+      order_id: null,
+      activity_id: 9001,
+      deal_id: 4321,
     },
   });
 });
@@ -385,44 +383,27 @@ Deno.test('n8n-callback: E-179 falha retryable responde 200 com will_retry', asy
   assertEquals(calls.inserts.length, 0);
 });
 
-Deno.test(
-  'n8n-callback: create_task sem deal_id abre tarefa nativa (sem vinculo Bitrix)',
-  async () => {
-    const { deps, calls } = makeDeps({
-      secret: 'segredo-correto',
-      bodyResult: {
-        action: 'create_task',
-        payload: { subject: 'Sem vinculo' },
-        event_id: 'sem-deal',
-      },
-    });
-    const res = await createHandler(deps)(req());
-    assertEquals(res.status, 200);
-    assertEquals(calls.inserts.length, 1);
-    assertEquals(calls.inserts[0].table, 'tarefas');
-    assertEquals(calls.inserts[0].row.titulo, 'Sem vinculo');
-    assertEquals(calls.inserts[0].row.descricao, null);
-  }
-);
+Deno.test('n8n-callback: E-210 create_task sem deal_id é 422 e não escreve', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'Sem vinculo' } },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.inserts.length, 0);
+  const corpo = await res.json();
+  assertEquals(corpo.fields[0].path, 'payload.deal_id');
+});
 
-Deno.test(
-  'n8n-callback: create_task com deal_id nao numerico ignora o vinculo legado',
-  async () => {
-    const { deps, calls } = makeDeps({
-      secret: 'segredo-correto',
-      bodyResult: {
-        action: 'create_task',
-        payload: { subject: 'x', deal_id: 'abc' },
-        event_id: 'deal-invalido',
-      },
-    });
-    const res = await createHandler(deps)(req());
-    assertEquals(res.status, 200);
-    assertEquals(calls.inserts.length, 1);
-    assertEquals(calls.inserts[0].table, 'tarefas');
-    assertEquals(calls.inserts[0].row.descricao, null);
-  }
-);
+Deno.test('n8n-callback: E-210 create_task com deal_id não inteiro é 422', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'x', deal_id: 'abc' } },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.inserts.length, 0);
+});
 
 Deno.test('n8n-callback: E-211 create_alert grava na empresa informada', async () => {
   const { deps, calls } = makeDeps({

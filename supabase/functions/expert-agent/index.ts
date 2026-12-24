@@ -9,6 +9,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { withTimeout } from '../_shared/resilience.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('expert-agent');
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
@@ -116,7 +117,7 @@ Você tem acesso ao histórico da conversa atual. Use-o para:
 - Emissão de NF-e integrada com SEFAZ
 - Sistema de aprovações por alçada de valor
 - Régua de cobrança automatizada
-- Registro operacional interno (tarefas, boletos e análises)`;
+- Integração com Bitrix24 CRM`;
 
 export const handler = async (req: Request) => {
   const corsHeaders = corsHeadersPara(req);
@@ -151,9 +152,9 @@ export const handler = async (req: Request) => {
     }
     const { messages, context, conversationSummary } = validation.data;
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
 
-    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
+    if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
     // Build context-aware system prompt with memory
     let enhancedSystemPrompt = SYSTEM_PROMPT;
@@ -180,14 +181,14 @@ Baseado nos dados financeiros acima, você DEVE:
 
     const response = await withTimeout(
       (signal) =>
-        fetch('https://openrouter.ai/api/v1/chat/completions', {
+        fetch(IA_CHAT_URL, {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            model: 'google/gemini-3-flash-preview',
+            ...IA_PADRAO,
             messages: [{ role: 'system', content: enhancedSystemPrompt }, ...messages],
             stream: true,
           }),

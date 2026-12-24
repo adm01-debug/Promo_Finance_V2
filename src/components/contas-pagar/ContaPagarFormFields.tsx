@@ -28,7 +28,6 @@ import { CategorizacaoIABadge } from './CategorizacaoIABadge';
 import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
-import { useMargemPorEmpresa } from '@/hooks/financial/useMargemPorEmpresa';
 
 const tipoCobrancaOptions = [
   { value: 'boleto', label: 'Boleto', icon: Banknote },
@@ -63,17 +62,15 @@ export function ContaPagarFormFields({
   categorias = [],
 }: Props) {
   const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
-  const { data: margemPorEmpresaMap } = useMargemPorEmpresa();
   const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
     () =>
       empresasParaCandidatas(
         empresas.map((empresa) => ({
           ...empresa,
           rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
-          margem_media: margemPorEmpresaMap?.[empresa.id] ?? null,
         }))
       ),
-    [empresas, rbt12PorEmpresaMap, margemPorEmpresaMap]
+    [empresas, rbt12PorEmpresaMap]
   );
 
   const empresaIdAtual = form.watch('empresa_id');

@@ -242,6 +242,7 @@ export function useAsaas(empresaId?: string) {
         alert_email_address?: string;
         alert_whatsapp_number?: string;
         failure_threshold?: number;
+        bitrix_trigger_stage?: string;
       };
 
       return {
@@ -256,6 +257,7 @@ export function useAsaas(empresaId?: string) {
         alert_email_address: conf.alert_email_address || '',
         alert_whatsapp_number: conf.alert_whatsapp_number || '',
         failure_threshold: conf.failure_threshold || 5,
+        bitrix_trigger_stage: conf.bitrix_trigger_stage || 'WON',
       };
     },
     enabled: !!empresaId,

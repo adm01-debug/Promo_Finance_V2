@@ -18,7 +18,6 @@ import { parseCurrencyInput } from '@/lib/formatters';
 import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
-import { useMargemPorEmpresa } from '@/hooks/financial/useMargemPorEmpresa';
 
 interface NovoBoletoFormProps {
   onClose: () => void;
@@ -60,17 +59,15 @@ export function NovoBoletoForm({
   });
 
   const { data: rbt12PorEmpresaMap } = useRbt12PorEmpresa();
-  const { data: margemPorEmpresaMap } = useMargemPorEmpresa();
   const { candidatas: empresasCandidatas, avisos: avisosEmpresa } = useMemo(
     () =>
       empresasParaCandidatas(
         (empresas ?? []).map((empresa) => ({
           ...empresa,
           rbt12: rbt12PorEmpresaMap?.[empresa.id] ?? empresa.rbt12 ?? null,
-          margem_media: margemPorEmpresaMap?.[empresa.id] ?? null,
         }))
       ),
-    [empresas, rbt12PorEmpresaMap, margemPorEmpresaMap]
+    [empresas, rbt12PorEmpresaMap]
   );
 
   const searchParams = new URLSearchParams(window.location.search);

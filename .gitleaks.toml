@@ -56,14 +56,3 @@ regexes = [
   '''p13_resumo_executivo_semanal''',
   '''p13_gerar_acoes_recomendadas''',
 ]
-
-[[allowlists]]
-description = "Arquivo .promo-tarefas.lock lista apenas hashes SHA-256 dos arquivos gerados pelo vendor-sync; os hashes hex de 64 chars acionam generic-api-key por entropia, mas nao sao credenciais"
-targetRules = ["generic-api-key"]
-condition = "AND"
-paths = [
-  '''(^|/)\.promo-tarefas\.lock$''',
-]
-regexes = [
-  '''(?i)^[0-9a-f]{64}$''',
-]

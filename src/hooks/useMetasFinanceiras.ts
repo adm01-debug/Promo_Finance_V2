@@ -2,12 +2,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
-import { enfileirarOperacao } from '@/lib/offline/fila-offline';
-
-/** Avisa o banner offline que há item novo na fila. */
-function notificarFilaOffline() {
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event('offline-queue:changed'));
-}
 
 export interface MetaFinanceira {
   id: string;
@@ -51,34 +45,17 @@ export function useCreateMeta() {
       ano: number;
       mes: number;
     }) => {
-      const payload = { ...input, user_id: user?.id ?? null };
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        const enfileirada = await enfileirarOperacao({
-          tipo: 'criar_meta',
-          tabela: 'metas_financeiras',
-          acao: 'insert',
-          payload,
-        });
-        if (!enfileirada) throw new Error('Sem conexão e sem armazenamento local disponível');
-        notificarFilaOffline();
-        return enfileirada;
-      }
       const { data, error } = await supabase
         .from('metas_financeiras')
-        .insert(payload)
+        .insert({ ...input, user_id: user?.id ?? null })
         .select()
         .single();
       if (error) throw error;
       return data;
     },
-    onSuccess: (_data, variables) => {
+    onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['metas-financeiras'] });
-      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-      toast.success(
-        offline
-          ? `Meta "${variables.titulo}" salva offline e será sincronizada ao reconectar`
-          : 'Meta criada!'
-      );
+      toast.success('Meta criada!');
     },
     onError: (e: Error) => toast.error(`Erro: ${e.message}`),
   });
@@ -111,18 +88,6 @@ export function useDeleteMeta() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        const enfileirada = await enfileirarOperacao({
-          tipo: 'remover_meta',
-          tabela: 'metas_financeiras',
-          acao: 'update',
-          payload: { ativo: false },
-          filtro: { coluna: 'id', valor: id },
-        });
-        if (!enfileirada) throw new Error('Sem conexão e sem armazenamento local disponível');
-        notificarFilaOffline();
-        return;
-      }
       const { error } = await supabase
         .from('metas_financeiras')
         .update({ ativo: false })
@@ -131,8 +96,7 @@ export function useDeleteMeta() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['metas-financeiras'] });
-      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-      toast.success(offline ? 'Remoção salva offline e será sincronizada' : 'Meta removida!');
+      toast.success('Meta removida!');
     },
     onError: (e: Error) => toast.error(`Erro: ${e.message}`),
   });

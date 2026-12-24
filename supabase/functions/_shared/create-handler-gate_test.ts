@@ -15,6 +15,7 @@ import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.t
 const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'aceitar-convite',
   'analise-preditiva',
+  'bitrix24-sync',
   'bling-proxy',
   'calcular-health-score-operacional',
   'calculo-iva',
@@ -36,6 +37,8 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'enviar-relatorios-tributarios-agendados',
   // RB-009: cópias versionadas do promo-tarefas (DEC-01); não se editam aqui. Saem
   // da lista quando o promo-tarefas exportar o handler com `import.meta.main`.
+  'eventos-despachante',
+  'eventos-inbox',
   'executar-fechamento-tributario',
   'executar-relatorios',
   'exportar-sped-contribuicoes',
@@ -67,7 +70,7 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'projecao-reforma',
   'sefaz-dfe-dispatcher',
   'sefaz-dfe-puxar',
-
+  'sefaz-manifestar',
   'send-device-alert',
   'simular-presumido',
   'simular-real',

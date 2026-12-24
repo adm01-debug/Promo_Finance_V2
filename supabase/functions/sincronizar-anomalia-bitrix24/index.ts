@@ -1,12 +1,11 @@
 // Edge Function: sincronizar-anomalia-bitrix24
-// RB-022: a revisão da anomalia abre/atualiza uma Tarefa no módulo de tarefas do
-// próprio sistema (promo-tarefas). O Bitrix24 não participa mais deste fluxo; o
-// nome da função fica igual para o app e o deploy não precisarem mudar junto.
+// Cria/atualiza uma Tarefa no Bitrix24 quando uma anomalia é revisada
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
+import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
@@ -28,15 +27,54 @@ interface ReqBody {
 }
 
 const TIPO_LABEL: Record<string, string> = {
-  movimentacao_outlier: 'Movimenta\u00e7\u00e3o at\u00edpica',
+  movimentacao_outlier: 'Movimentação atípica',
   pagamento_duplicado: 'Pagamento duplicado',
   conta_pagar_alta: 'Conta a pagar alta',
-  conciliacao_atrasada: 'Concilia\u00e7\u00e3o atrasada',
-  mudanca_regime_brusca: 'Varia\u00e7\u00e3o brusca de regime',
+  conciliacao_atrasada: 'Conciliação atrasada',
+  mudanca_regime_brusca: 'Variação brusca de regime',
 };
 
-const TIME_ID = 'finance';
-const REF_TIPO = 'anomalia_detectada';
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function bitrixCall(
+  domain: string,
+  token: string,
+  method: string,
+  params: Record<string, unknown> | unknown[],
+  attempt = 0
+): Promise<Record<string, unknown>> {
+  const url = `https://${domain}/rest/${method}.json?auth=${token}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+    // Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.
+    signal: AbortSignal.timeout(15_000),
+  });
+
+  if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+    await sleep(2 ** attempt * 500);
+    return bitrixCall(domain, token, method, params, attempt + 1);
+  }
+
+  const data = await res.json();
+  if (data.error) {
+    throw new Error(`Bitrix erro: ${data.error_description ?? data.error}`);
+  }
+  return data;
+}
+
+function priorityFromSeveridade(s: string): number {
+  if (s === 'critica') return 2;
+  if (s === 'alta') return 1;
+  return 0;
+}
+
+function statusBitrix(evento: Evento): number {
+  // 2 = pendente, 5 = concluído (Bitrix task statuses)
+  if (evento === 'confirmada' || evento === 'falso_positivo') return 5;
+  return 2;
+}
 
 function eventoLabel(e: Evento): string {
   switch (e) {
@@ -47,20 +85,9 @@ function eventoLabel(e: Evento): string {
     case 'parecer':
       return 'Parecer atualizado';
     case 'reaberta':
-      return 'Reaberta para investiga\u00e7\u00e3o';
+      return 'Reaberta para investigação';
   }
 }
-
-function prioridadeDe(severidade: string): 'low' | 'medium' | 'high' | 'urgent' {
-  if (severidade === 'critica') return 'urgent';
-  if (severidade === 'alta') return 'high';
-  if (severidade === 'baixa') return 'low';
-  return 'medium';
-}
-
-// Falso positivo é decisão final: a tarefa nasce (ou vai) como cancelada. O
-// motivo tem que estar na lista do quadro (tarefas_conferir_fechamento).
-const MOTIVO_CANCELAMENTO = 'Falso positivo';
 
 Deno.serve(
   withEdgeObservability('sincronizar-anomalia-bitrix24', async (req) => {
@@ -86,7 +113,9 @@ Deno.serve(
       if (claimsErr || !claimsData?.claims) {
         return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
-      const atorId = String(claimsData.claims.sub ?? '');
+
+      const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
+      if (inativa) return inativa;
 
       const _raw = await req.json();
       const _v = await validateContract(_SyncAnomSchema, _raw, req);
@@ -95,8 +124,16 @@ Deno.serve(
       // campo já sai como 422 com `fields` (E-157).
       const body = _v.data as unknown as ReqBody;
 
-      // Service role para ler a anomalia e o histórico da tarefa sem depender
-      // das policies de leitura do app.
+      const domain = Deno.env.get('BITRIX24_DOMAIN');
+      const bitrixToken = Deno.env.get('BITRIX24_ACCESS_TOKEN');
+      if (!domain || !bitrixToken) {
+        return new Response(
+          JSON.stringify({ success: false, skipped: true, reason: 'Bitrix24 não configurado' }),
+          { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      // Carrega a anomalia com service role para garantir leitura
       const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
       const supabaseAdmin = createClient(supabaseUrl, serviceKey);
       const { data: anomalia, error: anomErr } = await supabaseAdmin
@@ -109,106 +146,75 @@ Deno.serve(
       }
 
       const tipoLabel = TIPO_LABEL[anomalia.tipo_anomalia] ?? anomalia.tipo_anomalia;
-      const titulo = `[Anomalia] ${tipoLabel} · ${anomalia.severidade}`;
-      // FIN-18: tarefa é registro operacional. Vai identificador, severidade e
-      // status; o texto do parecer fica no sistema.
-      const descricao =
-        `${anomalia.descricao ?? tipoLabel}\n\n` +
+      const titulo = `[Anomalia] ${tipoLabel} — ${anomalia.severidade}`;
+      const drillUrl = `${supabaseUrl.replace(/\/+$/, '')}`.includes('supabase.co')
+        ? `/admin/insights-ia/anomalia/${anomalia.id}`
+        : `/admin/insights-ia/anomalia/${anomalia.id}`;
+      // FIN-18: task no Bitrix e registro operacional. Vai identificador,
+      // severidade e status; o texto do parecer fica no sistema.
+      const description =
+        `${tipoLabel}\n\n` +
         `Severidade: ${anomalia.severidade}\n` +
         `Status: ${anomalia.status}\n` +
         `Detectada em: ${new Date(anomalia.detectada_em).toLocaleString('pt-BR')}\n\n` +
-        `Evento: ${eventoLabel(body.evento)}`;
+        `Evento: ${eventoLabel(body.evento)}\n` +
+        `Detalhes: ${drillUrl}`;
 
-      const etiquetas = ['anomalia', anomalia.tipo_anomalia, anomalia.severidade];
-      const prioridade = prioridadeDe(anomalia.severidade);
-      const cancelada = body.evento === 'falso_positivo';
-      const statusNovo = cancelada ? ('cancelled' as const) : ('todo' as const);
-      const motivoCancelamento = cancelada ? MOTIVO_CANCELAMENTO : null;
+      const tags = ['lovable-anomalia', anomalia.tipo_anomalia, anomalia.severidade];
+      const status = statusBitrix(body.evento);
+      const priority = priorityFromSeveridade(anomalia.severidade);
 
-      let taskId = (anomalia.tarefa_id as string | null) ?? null;
-      let action: 'created' | 'updated' = taskId ? 'updated' : 'created';
-
-      if (taskId) {
-        const { data: atual, error: errAtual } = await supabaseAdmin
-          .from('tarefas')
-          .select('id, status')
-          .eq('id', taskId)
-          .maybeSingle();
-        if (errAtual) throw new Error(`tarefa: ${errAtual.message}`);
-        if (!atual) taskId = null;
-      }
+      let taskId = anomalia.bitrix_task_id as string | null;
+      let action: 'created' | 'updated' = 'updated';
 
       if (taskId) {
-        // Reaberta depois de concluída/cancelada volta para a fila do time.
-        const reabrir = body.evento === 'reaberta';
-        const { error: errUpd } = await supabaseAdmin
-          .from('tarefas')
-          .update({
-            titulo,
-            prioridade,
-            etiquetas,
-            status: statusNovo,
-            motivo_cancelamento: motivoCancelamento,
-            ...(reabrir ? { responsavel_id: null } : {}),
-          })
-          .eq('id', taskId);
-        if (errUpd) throw new Error(`tarefa: ${errUpd.message}`);
-        await supabaseAdmin
-          .from('anomalias_detectadas')
-          .update({ tarefa_id: taskId })
-          .eq('id', anomalia.id);
-      } else {
-        const { data: nova, error: errIns } = await supabaseAdmin
-          .from('tarefas')
-          .insert({
-            sistema: 'finance',
-            tipo: 'revisar_anomalia',
-            titulo,
-            descricao,
-            criado_por_id: atorId || null,
-            time_id: TIME_ID,
-            status: statusNovo,
-            prioridade,
-            etiquetas,
-            origem_evento: `anomalia.${body.evento}`,
-            ref_tipo: REF_TIPO,
-            ref_id: anomalia.id,
-            conclusao: 'manual',
-            motivo_cancelamento: motivoCancelamento,
-            chave_idempotencia: `${REF_TIPO}:${anomalia.id}`,
-          })
-          .select('id')
-          .single();
-        if (errIns || !nova) throw new Error(`tarefa: ${errIns?.message ?? 'sem id'}`);
-        taskId = nova.id as string;
-        action = 'created';
-        await supabaseAdmin
-          .from('anomalias_detectadas')
-          .update({ tarefa_id: taskId })
-          .eq('id', anomalia.id);
-      }
-
-      // Histórico da revisão: a tarefa guarda o evento da anomalia.
-      const { error: errEvento } = await supabaseAdmin.from('tarefa_eventos').insert({
-        tarefa_id: taskId,
-        tipo: `anomalia.${body.evento}`,
-        versao: 0,
-        autor_id: null,
-        dados: {
-          anomalia_id: anomalia.id,
-          evento: body.evento,
-          severidade: anomalia.severidade,
-          status_anomalia: anomalia.status,
-          ator_id: atorId || null,
-        },
-      });
-      if (errEvento) {
-        log.warn('[sincronizar-anomalia-bitrix24] historian da tarefa falhou', {
-          error_message: mensagemErro(errEvento.message),
+        await bitrixCall(domain, bitrixToken, 'tasks.task.update', {
+          taskId,
+          fields: {
+            TITLE: titulo,
+            DESCRIPTION: description,
+            PRIORITY: priority,
+            STATUS: status,
+            TAGS: tags,
+          },
         });
+      } else {
+        const res = (await bitrixCall(domain, bitrixToken, 'tasks.task.add', {
+          fields: {
+            TITLE: titulo,
+            DESCRIPTION: description,
+            PRIORITY: priority,
+            TAGS: tags,
+          },
+        })) as { result?: { task?: { id?: string | number } } };
+        const newId = res.result?.task?.id;
+        if (!newId) throw new Error('Bitrix não retornou task id');
+        taskId = String(newId);
+        action = 'created';
+
+        await supabaseAdmin
+          .from('anomalias_detectadas')
+          .update({ bitrix_task_id: taskId })
+          .eq('id', anomalia.id);
+
+        // Aplica STATUS depois (não aceito em add)
+        if (status !== 2) {
+          await bitrixCall(domain, bitrixToken, 'tasks.task.update', {
+            taskId,
+            fields: { STATUS: status },
+          }).catch(() => undefined);
+        }
       }
 
-      return new Response(JSON.stringify({ success: true, taskId, action, sistema: 'finance' }), {
+      // Comentário no histórico (formato posicional: [taskId, fields])
+      await bitrixCall(domain, bitrixToken, 'task.commentitem.add', [
+        taskId,
+        { POST_MESSAGE: eventoLabel(body.evento) },
+      ]).catch(() => undefined);
+
+      const taskUrl = `https://${domain}/company/personal/user/0/tasks/task/view/${taskId}/`;
+
+      return new Response(JSON.stringify({ success: true, taskId, taskUrl, action }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -218,7 +224,9 @@ Deno.serve(
         error_message: mensagemErro(msg),
       });
       await segundoPlano(log.flush());
-      return problem(req, 'INTERNAL', 'Erro ao registrar a tarefa da anomalia');
+      // Detalhe do erro (inclui error_description do Bitrix24) fica só no
+      // log — ao cliente vai mensagem genérica, sem internals de terceiros.
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

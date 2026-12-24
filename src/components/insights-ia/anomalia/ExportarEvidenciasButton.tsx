@@ -106,7 +106,7 @@ function buildResumoMarkdown(p: Props): string {
     );
   linhas.push(`- **Descrição:** ${anomalia.descricao}`);
   if (anomalia.observacoes) linhas.push(`- **Observações:** ${anomalia.observacoes}`);
-  if (anomalia.tarefa_id) linhas.push(`- **Tarefa:** ${anomalia.tarefa_id}`);
+  if (anomalia.bitrix_task_id) linhas.push(`- **Bitrix24 task:** #${anomalia.bitrix_task_id}`);
   linhas.push(
     `- **Exportado em:** ${new Date().toLocaleString('pt-BR')} por ${typeof window !== 'undefined' ? window.location.host : 'sistema'}`
   );
@@ -186,7 +186,7 @@ function buildResumoJson(p: Props) {
       centroCustoId: (anomalia as { centro_custo_id?: string | null }).centro_custo_id,
       descricao: anomalia.descricao,
       observacoes: anomalia.observacoes,
-      tarefaId: anomalia.tarefa_id,
+      bitrixTaskId: anomalia.bitrix_task_id,
     },
     detectoresXAI: buildDetectores(anomalia),
     entidadeRelacionada: entidade,

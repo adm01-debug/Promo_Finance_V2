@@ -20,6 +20,7 @@ export interface ConfiguracoesAsaas {
   alert_email_address?: string;
   alert_whatsapp_number?: string;
   failure_threshold?: number;
+  bitrix_trigger_stage?: string;
 }
 
 /**

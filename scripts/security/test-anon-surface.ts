@@ -88,6 +88,8 @@ const TABLES: TableProbe[] = [
   // Cofres de credenciais / estado interno — privilégio revogado para anon.
   { table: 'api_keys', read: 'denied' },
   { table: 'bling_tokens', read: 'denied' },
+  { table: 'bitrix_oauth_tokens', read: 'denied' },
+  { table: 'bitrix24_tokens', read: 'denied' },
   { table: 'integration_secrets', read: 'denied' },
   { table: 'portal_cliente_tokens', read: 'denied' },
   { table: 'empresas_certificados', read: 'denied' },

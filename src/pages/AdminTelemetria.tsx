@@ -9,7 +9,6 @@ import { TelemetriaStatsCards } from '@/components/admin/telemetry/TelemetriaSta
 import { TelemetriaFilters } from '@/components/admin/telemetry/TelemetriaFilters';
 import { TelemetriaTopOffenders } from '@/components/admin/telemetry/TelemetriaTopOffenders';
 import { PerformanceMetrics } from '@/components/admin/telemetry/PerformanceMetrics';
-import { FunilTarefasPanel } from '@/components/admin/telemetry/FunilTarefasPanel';
 import { PerformanceAlertsPanel } from '@/components/admin/telemetry/PerformanceAlertsPanel';
 import { SlowQueryAlertsPanel } from '@/components/admin/telemetry/SlowQueryAlertsPanel';
 import { BaselineQueriesPanel } from '@/components/admin/telemetry/BaselineQueriesPanel';
@@ -317,9 +316,6 @@ export default function AdminTelemetriaPage() {
 
       {/* Performance Metrics */}
       <PerformanceMetrics />
-
-      {/* Funil das tarefas-núcleo (N-157) */}
-      <FunilTarefasPanel />
 
       {/* Alertas de Regressão */}
       <PerformanceAlertsPanel />

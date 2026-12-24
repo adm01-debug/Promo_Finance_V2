@@ -27,13 +27,14 @@ export const ROTULO_TIPO: Record<(typeof TIPOS_ALERTA)[number], string> = {
 };
 
 /** `channel` é texto livre no banco; estes são os canais que a tabela modela com `notify_*`. */
-export const CANAIS = ['whatsapp', 'email', 'slack', 'sms', 'n8n'] as const;
+export const CANAIS = ['whatsapp', 'email', 'slack', 'sms', 'bitrix24', 'n8n'] as const;
 
 export const ROTULO_CANAL: Record<(typeof CANAIS)[number], string> = {
   whatsapp: 'WhatsApp',
   email: 'E-mail',
   slack: 'Slack',
   sms: 'SMS',
+  bitrix24: 'Bitrix24',
   n8n: 'Webhook N8N',
 };
 
@@ -54,6 +55,8 @@ export interface RegraAlertaForm {
   slack_channels: string;
   notify_sms: boolean;
   sms_numbers: string;
+  notify_bitrix24_task: boolean;
+  bitrix24_user_ids: string;
   notify_n8n_webhook: boolean;
   n8n_webhook_url: string;
   conditions: string;
@@ -75,6 +78,8 @@ export const FORM_VAZIO: RegraAlertaForm = {
   slack_channels: '',
   notify_sms: false,
   sms_numbers: '',
+  notify_bitrix24_task: false,
+  bitrix24_user_ids: '',
   notify_n8n_webhook: false,
   n8n_webhook_url: '',
   conditions: '',
@@ -101,6 +106,8 @@ export function formDaRegra(r: RegraAlerta): RegraAlertaForm {
     slack_channels: juntar(r.slack_channels),
     notify_sms: r.notify_sms ?? false,
     sms_numbers: juntar(r.sms_numbers),
+    notify_bitrix24_task: r.notify_bitrix24_task ?? false,
+    bitrix24_user_ids: juntar(r.bitrix24_user_ids),
     notify_n8n_webhook: r.notify_n8n_webhook ?? false,
     n8n_webhook_url: r.n8n_webhook_url ?? '',
     conditions: r.conditions == null ? '' : JSON.stringify(r.conditions, null, 2),
@@ -137,6 +144,7 @@ const esquema = z.object({
   email_addresses: z.array(email),
   slack_channels: z.array(z.string().max(80)),
   sms_numbers: z.array(telefone),
+  bitrix24_user_ids: z.array(z.number().int().positive('ID do Bitrix24 inválido')),
   n8n_webhook_url: z
     .string()
     .trim()
@@ -155,6 +163,7 @@ const OBRIGATORIO_COM_FLAG: ReadonlyArray<
   ['notify_email', 'email_addresses', 'Informe ao menos um e-mail'],
   ['notify_slack', 'slack_channels', 'Informe ao menos um canal do Slack'],
   ['notify_sms', 'sms_numbers', 'Informe ao menos um número de SMS'],
+  ['notify_bitrix24_task', 'bitrix24_user_ids', 'Informe ao menos um usuário do Bitrix24'],
   ['notify_n8n_webhook', 'n8n_webhook_url', 'Informe a URL do webhook'],
 ];
 
@@ -187,6 +196,7 @@ export function validarRegra(f: RegraAlertaForm): ResultadoValidacao {
     email_addresses: listaDeTexto(f.email_addresses),
     slack_channels: listaDeTexto(f.slack_channels),
     sms_numbers: listaDeTexto(f.sms_numbers).map(soDigitos),
+    bitrix24_user_ids: listaDeTexto(f.bitrix24_user_ids).map(Number),
     n8n_webhook_url: f.n8n_webhook_url,
   });
   const erros: ErrosRegra = {};
@@ -222,6 +232,8 @@ export function validarRegra(f: RegraAlertaForm): ResultadoValidacao {
       slack_channels: vazioParaNulo(d.slack_channels),
       notify_sms: f.notify_sms,
       sms_numbers: vazioParaNulo(d.sms_numbers),
+      notify_bitrix24_task: f.notify_bitrix24_task,
+      bitrix24_user_ids: vazioParaNulo(d.bitrix24_user_ids),
       notify_n8n_webhook: f.notify_n8n_webhook,
       n8n_webhook_url: d.n8n_webhook_url.trim() || null,
       conditions: cond.valor,

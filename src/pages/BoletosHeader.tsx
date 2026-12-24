@@ -36,6 +36,8 @@ interface BoletosHeaderProps {
       asaas_id: string | null;
       banco: string | null;
       banco_nome: string | null;
+      bitrix_id: string | null;
+      bitrix_status: string | null;
       cedente_cnpj: string | null;
       cedente_nome: string | null;
       codigo_barras: string | null;
