@@ -1,19 +1,27 @@
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
-import { useState } from 'react';
 import { User, Building2, Mail, Phone, MapPin, FileText, CreditCard } from 'lucide-react';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-import { SeloCnpj } from '@/components/shared/SeloCnpj';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
+import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
+import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
+import { SeloCnpj } from '@/components/shared/SeloCnpj';
 import { maskCnpjCpf, maskPhone } from '@/lib/masks';
-import { toast } from 'sonner';
 
-/** Campos do cliente que a consulta de CNPJ pode preencher. */
+interface Props {
+  form: UseFormReturn<FieldValues>;
+}
+
+/** Campos do cadastro que a consulta de CNPJ pode preencher. */
 const CAMPOS_DO_CNPJ = [
   'razao_social',
   'nome_fantasia',
@@ -23,9 +31,6 @@ const CAMPOS_DO_CNPJ = [
   'ramo_atividade',
 ];
 
-interface Props {
-  form: UseFormReturn<FieldValues>;
-}
 export function ClienteFormFields({ form }: Props) {
   const [consulta, setConsulta] = useState<CnpjaLookupResult | null>(null);
 
@@ -40,9 +45,10 @@ export function ClienteFormFields({ form }: Props) {
       toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`);
     }
     if (mantidos.length > 0) {
-      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.');
+      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.');
     }
   };
+
   return (
     <>
       {/* Razão Social e Nome Fantasia */}

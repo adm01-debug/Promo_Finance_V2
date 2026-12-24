@@ -1,22 +1,27 @@
 import { Building2, User, FileText } from 'lucide-react';
-import { useState } from 'react';
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { SeloCnpj } from '@/components/shared/SeloCnpj';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
+import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
+import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
+import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
+import { SeloCnpj } from '@/components/shared/SeloCnpj';
 import { maskCnpjCpf } from '@/lib/masks';
-import { toast } from 'sonner';
-
-/** Campos do fornecedor que a consulta de CNPJ pode preencher. */
-const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado'];
 
 interface FornecedorDadosBasicosProps {
   form: UseFormReturn<FieldValues>;
 }
+
+/** Campos do cadastro que a consulta de CNPJ pode preencher. */
+const CAMPOS_DO_CNPJ = ['razao_social', 'nome_fantasia', 'endereco', 'cidade', 'estado'];
+
 export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
   const [consulta, setConsulta] = useState<CnpjaLookupResult | null>(null);
 
@@ -31,9 +36,10 @@ export function FornecedorDadosBasicos({ form }: FornecedorDadosBasicosProps) {
       toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`);
     }
     if (mantidos.length > 0) {
-      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.');
+      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.');
     }
   };
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
