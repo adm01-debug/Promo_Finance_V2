@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
+  "sha": "584aa70184239009a67aee7649d2b9a626eec6dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 04:35 UTC",
+  "generated_at": "2026-12-24 05:18 UTC",
   "files_total": 5317,
   "code_files": 4786,
-  "code_lines": 682842
+  "code_lines": 682946
  },
  "version": "1.3.2",
- "facts_hash": "4e922e4a114cdf84",
+ "facts_hash": "b4cac9b4509835f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -86697,7 +86697,7 @@
   {
    "module": "supabase/functions",
    "files": 414,
-   "lines": 78747,
+   "lines": 78851,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -89038,6 +89038,9 @@
    "performance_alerts": {
     "update": [
      "supabase/functions/notify-performance-alert/index.ts"
+    ],
+    "select": [
+     "supabase/functions/notify-performance-alert/index.ts"
     ]
    },
    "permissions": {
@@ -91291,7 +91294,9 @@
     "id"
    ],
    "performance_alerts": [
-    "id"
+    "alert_key",
+    "id",
+    "source"
    ],
    "pg_stat_statements_baseline": [
     "captured_at",
@@ -107254,6 +107259,10 @@
    {
     "file": "supabase/functions/n8n-dispatch/index.ts",
     "text": "Depois da validação do secret — request sem o x-n8n-secret recebe 401 e não o 503 que vazaria a config do kill-switch."
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.ts",
+    "text": "Falha na consulta não pode calar alerta: na dúvida, avisa."
    },
    {
     "file": "supabase/functions/notify-saved-filter/index.ts",
@@ -125267,6 +125276,11 @@
     "file": "supabase/functions/notify-performance-alert/index.ts",
     "name": "RESEND_TIMEOUT_MS",
     "value": "10000"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.ts",
+    "name": "JANELA_REAVISO_MS",
+    "value": "24"
    },
    {
     "file": "supabase/functions/notify-saved-filter/index.ts",
@@ -146425,6 +146439,10 @@
    {
     "file": "supabase/functions/monitor-health/index.ts",
     "line": "const COOLDOWN_ALERTA_MS = 2 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.ts",
+    "line": "const JANELA_REAVISO_MS = 24 * 60 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/sefaz-dfe-dispatcher/index.ts",
@@ -178363,6 +178381,14 @@
     "name": "notify-performance-alert: falha ao gravar a trilha não derruba a resposta"
    },
    {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: mesmo alerta já avisado na janela não gera novo aviso"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: alerta ainda não avisado na janela segue avisando"
+   },
+   {
     "file": "supabase/functions/observabilidade-banco/index.test.ts",
     "name": "sem papel admin: 403 e nenhum acesso ao repositório"
    },
@@ -201676,6 +201702,10 @@
    },
    {
     "file": "supabase/functions/monitor-health/index.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.ts",
     "limit": "1"
    },
    {
@@ -313922,7 +313952,7 @@
   },
   "supabase/functions/notify-performance-alert/index.test.ts": {
    "path": "supabase/functions/notify-performance-alert/index.test.ts",
-   "lines": 222,
+   "lines": 280,
    "is_test": true,
    "errors": [
     ", {\n    method,\n    headers: {\n      "
@@ -313935,7 +313965,9 @@
     "notify-performance-alert: warning interno notifica canais configurados e grava telemetria",
     "notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora",
     "notify-performance-alert: sem canal configurado registra entrega nula, sem I/O",
-    "notify-performance-alert: falha ao gravar a trilha não derruba a resposta"
+    "notify-performance-alert: falha ao gravar a trilha não derruba a resposta",
+    "notify-performance-alert: mesmo alerta já avisado na janela não gera novo aviso",
+    "notify-performance-alert: alerta ainda não avisado na janela segue avisando"
    ],
    "side_effects": [
     "notify",
@@ -313945,7 +313977,7 @@
   },
   "supabase/functions/notify-performance-alert/index.ts": {
    "path": "supabase/functions/notify-performance-alert/index.ts",
-   "lines": 239,
+   "lines": 285,
    "exports": [
     "interface HandlerDeps",
     "function createHandler"
@@ -313954,11 +313986,17 @@
     {
      "table": "performance_alerts",
      "op": "update"
+    },
+    {
+     "table": "performance_alerts",
+     "op": "select"
     }
    ],
    "table_cols": {
     "performance_alerts": [
-     "id"
+     "alert_key",
+     "id",
+     "source"
     ]
    },
    "external_urls": [
@@ -313972,11 +314010,24 @@
     {
      "name": "RESEND_TIMEOUT_MS",
      "value": "10000"
+    },
+    {
+     "name": "JANELA_REAVISO_MS",
+     "value": "24"
     }
    ],
+   "rule_comments": [
+    "Falha na consulta não pode calar alerta: na dúvida, avisa."
+   ],
    "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
+   "temporal": [
+    "const JANELA_REAVISO_MS = 24 * 60 * 60 * 1000;"
+   ],
    "side_effects": [
     "notify"
+   ],
+   "pagination": [
+    "1"
    ],
    "uses_service_role": true
   },
@@ -325359,10 +325410,20 @@
   }
  },
  "git": {
-  "sha": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
+  "sha": "584aa70184239009a67aee7649d2b9a626eec6dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "584aa70",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)",
+    "files": [
+     "supabase/functions/notify-performance-alert/index.test.ts",
+     "supabase/functions/notify-performance-alert/index.ts"
+    ]
+   },
    {
     "sha": "65d91b6",
     "date": "2026-12-23",
@@ -325723,16 +325784,6 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "be90455",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: regera grafo do Graphify (graphifyy 0.9.115) (#1274)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -325763,6 +325814,14 @@
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "supabase/functions/notify-performance-alert/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-performance-alert/index.ts",
+    1
    ],
    [
     "src/components/clientes/ClienteFormFields.tsx",
@@ -325806,14 +325865,6 @@
    ],
    [
     "src/lib/tributario/empresa-candidata.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000300_fis_credito_icms_cadastro_empresa.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
     1
    ]
   ]

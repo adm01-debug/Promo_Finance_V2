@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65d91b6bfe` · branch `main` · 2026-12-24 04:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `584aa70184` · branch `main` · 2026-12-24 05:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5377,7 +5377,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MVA_MAXIMA` | `3` | `src/lib/tributario/icms/overlay-mva.ts` |
 | `INTERNA_MAX` | `0.4` | `src/lib/tributario/icms/overlay.ts` |
 | `INTERNA_MIN` | `0.01` | `src/lib/tributario/icms/overlay.ts` |
-| … +218 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5589,6 +5589,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `idle_timeout: 20,` | `supabase/functions/mcp-query/index.ts` |
 | `.gte('created_at', new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString());` | `supabase/functions/monitor-health/index.ts` |
 | `const COOLDOWN_ALERTA_MS = 2 * 60 * 60 * 1000;` | `supabase/functions/monitor-health/index.ts` |
+| `const JANELA_REAVISO_MS = 24 * 60 * 60 * 1000;` | `supabase/functions/notify-performance-alert/index.ts` |
 | `const IDEMPOTENCY_WINDOW_MS = 5 * 60 * 1000; // pula CNPJ consultado nos últimos 5min` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `export const BASE_INTERVAL_MS = 15 * 60 * 1000;` | `supabase/functions/sefaz-dfe-dispatcher/policy.ts` |
 | `export const MAX_BACKOFF_MS = 4 * 60 * 60 * 1000;` | `supabase/functions/sefaz-dfe-dispatcher/policy.ts` |
@@ -5682,8 +5683,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +9 linhas — lista completa em `context.json` | |
+| … +10 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5826,6 +5826,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `supabase/functions/gerar-sped-ecf/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
 | 1 | `supabase/functions/monitor-health/index.ts` |
+| 1 | `supabase/functions/notify-performance-alert/index.ts` |
 | 1 | `supabase/functions/observabilidade-banco/index.ts` |
 | 500 | `supabase/functions/portal-cliente/index.ts` |
 | 1000 | `supabase/functions/processar-solicitacao-lgpd/index.ts` |
@@ -6232,7 +6233,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7642 testes em 795 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7644 testes em 795 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6489,6 +6490,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/__tests__/erro-de-consulta.test.tsx` | 10 | erro de consulta não vira lista vazia (E-118) · Alertas · Financeiro (uma das três consultas falhando já bloqueia os KPIs) · Empresas … |
 | `src/pages/tributario/OnboardingTributario.retomada.test.tsx` | 10 | passoComApoio · recua para o passo que tem dado de apoio · OnboardingTributario - retomada do rascunho (N-121) · rascunho no passo 2 com cnpjData salvo retoma direto no passo 2 … |
 | `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido devolve 422 com os campos e não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
+| `supabase/functions/notify-performance-alert/index.test.ts` | 10 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `supabase/functions/sso-callback/build-profile-sync-delta.test.ts` | 10 | idempotência: incoming idêntico ao current → changes/updates vazios · idempotência: espaços extras nas pontas (incoming) são ignorados · idempotência: espaços extras no current também são ignorados · idempotência: incoming vazio/whitespace-only nunca sobrescreve … |
 | `supabase/functions/webhook-retry-worker/index.test.ts` | 10 | webhook-retry-worker: 405 fora de POST (E-166) · webhook-retry-worker: sem credencial interna é 401 e não desenfileira · webhook-retry-worker: limit fora do contrato é 422 · webhook-retry-worker: reenvia o Asaas com o token e marca sucesso … |
 | `scripts/security/test-migration-ddl-silenciado.test.mjs` | 9 | migration nova com EXCEPTION ... THEN NULL em volta de CREATE INDEX reprova · migration nova com DDL dentro de DO $$ IF EXISTS (...) THEN reprova · DDL nu com IF NOT EXISTS aprova · DO $$ que só suspende trigger (caso legítimo de 20261117232000) aprova … |
@@ -6535,7 +6537,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/anomalias-review-queue/__tests__/useReviewQueue.idempotency.test.tsx` | 8 | useReviewQueue — idempotência e concorrência · #1 [idempotência] dois handleAcao paralelos para o mesmo id disparam a mutation UMA vez · #2 [retry] erro transitório  · #3 [retry esgotado] 3 falhas transitórias → toast.error + fila e stats intactos … |
 | `src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx` | 8 | agruparPorFingerprint · soma ocorrências, mantém a maior severidade e o último registro · usa nome + mensagem quando não há fingerprint · RuntimeErrorsPanel … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
-| `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | … +495 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -7160,4 +7161,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +871 linhas — lista completa em `context.json` | |
+| … +872 linhas — lista completa em `context.json` | |

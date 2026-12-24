@@ -3409,7 +3409,7 @@
    "nome": "notify-performance-alert",
    "entrada": "supabase/functions/notify-performance-alert/index.ts",
    "arquivos": 2,
-   "linhas": 263,
+   "linhas": 309,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

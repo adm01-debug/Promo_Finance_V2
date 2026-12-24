@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65d91b6bfefaab49314d453b9ac8c41d43b4a877` (2026-12-24T02:32:44Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `584aa70184239009a67aee7649d2b9a626eec6dd` (2026-12-24T04:39:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5283 |
 | arquivos_codigo | 3425 |
-| linhas_codigo | 585416 |
+| linhas_codigo | 585520 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -692,6 +692,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `584aa70` fix: alerta de performance repetido não avisa de novo em 24 h (#1303)
 - 2026-12-24 `65d91b6` feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)
 - 2026-12-24 `3a0836c` docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)
 - 2026-12-23 `84f43bb` feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)
@@ -706,7 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `f186901` feat(cp14): portal publico do cliente final por link com token (#1310)
 - 2026-12-23 `d3a1ef3` feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)
 - 2026-12-23 `299dc83` fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)
-- 2026-12-23 `f19760d` fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

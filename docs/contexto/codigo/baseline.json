@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
+  "commit": "584aa70184239009a67aee7649d2b9a626eec6dd",
   "branch": "main",
-  "data_commit": "2026-12-24T02:32:44Z",
+  "data_commit": "2026-12-24T04:39:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "584aa70",
+    "data": "2026-12-24",
+    "assunto": "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)"
+   },
    {
     "sha": "65d91b6",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "1ad9dbd",
     "data": "2026-12-22",
     "assunto": "feat(ux): polling pausado fora de foco (N-195) (#1289)"
-   },
-   {
-    "sha": "c2c6efc",
-    "data": "2026-12-22",
-    "assunto": "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)"
    }
   ],
-  "arquivos_mudados_7d": 190,
+  "arquivos_mudados_7d": 191,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5283,
   "arquivos_codigo": 3425,
-  "linhas_codigo": 585416,
+  "linhas_codigo": 585520,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 414,
-   "linhas": 78333
+   "linhas": 78437
   },
   "supabase/tests": {
    "arquivos": 2,

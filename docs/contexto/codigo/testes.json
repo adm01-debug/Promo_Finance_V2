@@ -8901,11 +8901,11 @@
   {
    "arquivo": "supabase/functions/notify-performance-alert/index.test.ts",
    "tipo": "unit",
-   "linhas": 221,
+   "linhas": 279,
    "testa": [
     "supabase/functions/notify-performance-alert/index.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/observabilidade-banco/index.test.ts",
