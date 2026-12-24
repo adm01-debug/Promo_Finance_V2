@@ -160,5 +160,8 @@ Deno.test('CnpjaLookupSchema: aceita somenteCache junto de cnpj e force', () => 
 
 Deno.test('CnpjaLookupSchema: continua estrito para campos desconhecidos', () => {
   assertEquals(CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', extra: 1 }).success, false);
-  assertEquals(CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', somenteCache: 'true' }).success, false);
+  assertEquals(
+    CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', somenteCache: 'true' }).success,
+    false
+  );
 });
