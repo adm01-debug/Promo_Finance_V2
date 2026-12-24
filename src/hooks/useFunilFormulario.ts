@@ -33,7 +33,7 @@ export function useFunilFormulario(tarefa: TarefaFunil, { aberto, editando, conc
         iniciarTarefa(tarefa);
         concluidaRef.current = false;
       }
-    } else if (!aberto && estavaAberto.current && !concluidaRef.current) {
+    } else if (!aberto && estavaAberto.current && !concluidaRef.current && !editandoRef.current) {
       // `editando` sai da lista de dependencias para que o fechamento leia o
       // valor atual: o formulario pode receber a conta e virar edicao no meio.
       abandonarTarefa(tarefa);
