@@ -212,9 +212,13 @@ describe('confirmação antes de excluir via Supabase (E-117)', () => {
   it('AdminTelemetria: não oferece mais apagar telemetria antiga', async () => {
     const { default: AdminTelemetriaPage } = await import('@/pages/AdminTelemetria');
     render(<AdminTelemetriaPage />, { wrapper });
+<<<<<<< HEAD
     expect(
       await screen.findByRole('heading', { name: 'Telemetria de Queries' })
     ).toBeInTheDocument();
+=======
+    expect(await screen.findByRole('heading', { name: 'Telemetria de Queries' })).toBeInTheDocument();
+>>>>>>> c3a87b402a (fix(fin15/fin16): tira apagamento de log e exclusão em massa do acesso comum)
     expect(screen.queryByRole('button', { name: /Limpar \+7d/ })).not.toBeInTheDocument();
     expect(deletes).toEqual([]);
   });

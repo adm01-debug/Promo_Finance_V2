@@ -149,12 +149,17 @@ describe('useBulkActions', () => {
     expect(result.current.isExecuting).toBe(false);
   });
 
+<<<<<<< HEAD
   it('acao default em conta a pagar arquiva (soft delete) em vez de apagar (FIN-16)', async () => {
+=======
+  it('nao oferece acao de exclusao em massa nem chama delete (FIN-16)', async () => {
+>>>>>>> c3a87b402a (fix(fin15/fin16): tira apagamento de log e exclusão em massa do acesso comum)
     const { result } = renderHook(() => useBulkActions({ ...props, tableName: 'contas_pagar' }));
 
     act(() => result.current.select('a'));
     act(() => result.current.select('b'));
 
+<<<<<<< HEAD
     const del = result.current.defaultActions.find((a) => a.id === 'delete');
     expect(del).toBeDefined();
     expect(del?.label).toBe('Arquivar');
@@ -214,6 +219,10 @@ describe('useBulkActions', () => {
     // Sem `deleted_at` para arquivar e sem delete em massa: a tabela nao ganha
     // acao destrutiva, em vez de apagar dado de verdade.
     expect(result.current.defaultActions.find((a) => a.id === 'delete')).toBeUndefined();
+=======
+    expect(result.current.defaultActions.find((a) => a.id === 'delete')).toBeUndefined();
+    expect(result.current.defaultActions.map((a) => a.id)).not.toContain('delete');
+>>>>>>> c3a87b402a (fix(fin15/fin16): tira apagamento de log e exclusão em massa do acesso comum)
     expect(mockFrom).not.toHaveBeenCalled();
   });
 

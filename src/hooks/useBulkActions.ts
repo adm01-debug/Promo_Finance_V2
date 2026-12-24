@@ -6,7 +6,7 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { notify } from '@/lib/notify';
-import { Trash2, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 // Valid table names that can be used with Supabase
@@ -281,6 +281,7 @@ export function useBulkActions<T extends { id: string }>({
     // passar `tableName` para ligar apagamento em lote de dado de negocio.
     // Acoes em massa existentes (pagar/receber/cancelar/conciliar/marcar como
     // concluido) sao mudanca de status e continuam.
+<<<<<<< HEAD
     // Tabela fora de TABELAS_DE_NEGOCIO nao tem `deleted_at` para arquivar e
     // nao pode apagar em massa (FIN-16): fica sem acao destrutiva, mas mantem
     // as acoes de status.
@@ -335,6 +336,9 @@ export function useBulkActions<T extends { id: string }>({
             } satisfies BulkAction<T>,
           ]
         : []),
+=======
+    return [
+>>>>>>> c3a87b402a (fix(fin15/fin16): tira apagamento de log e exclusão em massa do acesso comum)
       {
         id: 'mark-done',
         label: tableName === 'alertas' ? 'Marcar como Lido' : 'Marcar como Concluído',
