@@ -28,4 +28,6 @@ src/integrations/supabase/types.ts
 supabase/functions/_shared/promo-tarefas/
 supabase/functions/eventos-inbox/
 supabase/functions/eventos-despachante/
+supabase/functions/tarefas-inbox/
+supabase/functions/tarefas-api/
 supabase/promo-tarefas/
