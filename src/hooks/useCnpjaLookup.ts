@@ -42,21 +42,33 @@ export interface CnpjaLookupResult {
   cachedAt?: string;
 }
 
-/** Entrada da consulta: só o documento, ou com `force` para ignorar o cache. */
-export type CnpjaLookupInput = string | { cnpj: string; force?: boolean };
+/** Entrada da consulta: o documento puro, ou com opções de cache/reconsulta. */
+export type CnpjaLookupInput =
+  | string
+  | {
+      cnpj: string;
+      /** Ignora o cache e chama o provedor (reconsulta manual). */
+      force?: boolean;
+      /** Responde só do cache: não chama o provedor nem consome rate limit. */
+      somenteCache?: boolean;
+    };
 
 export function useCnpjaLookup() {
   return useMutation<CnpjaLookupResult, Error, CnpjaLookupInput>({
     mutationFn: async (entrada: CnpjaLookupInput) => {
       const cnpj = typeof entrada === 'string' ? entrada : entrada.cnpj;
       const force = typeof entrada === 'string' ? false : !!entrada.force;
+      const somenteCache = typeof entrada === 'string' ? false : !!entrada.somenteCache;
       const cleaned = (cnpj || '').replace(/\D/g, '');
       if (cleaned.length !== 14) {
         throw new Error('CNPJ deve conter 14 dígitos');
       }
-      const { data, error } = await supabase.functions.invoke('cnpja-lookup', {
-        body: force ? { cnpj: cleaned, force: true } : { cnpj: cleaned },
-      });
+
+      const corpo: { cnpj: string; force?: boolean; somenteCache?: boolean } = { cnpj: cleaned };
+      if (force) corpo.force = true;
+      if (somenteCache) corpo.somenteCache = true;
+
+      const { data, error } = await supabase.functions.invoke('cnpja-lookup', { body: corpo });
 
       if (error) {
         // Tentar extrair detalhe (rate limit etc.) do contexto da resposta
