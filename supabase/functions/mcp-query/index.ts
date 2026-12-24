@@ -247,6 +247,29 @@ const ADMIN_ROTAS_PROIBIDAS: Array<{ method: string; pattern: RegExp; motivo: st
     pattern: /^auth\/v1\/admin\/generate_link$/i,
     motivo: 'link de login nao e permitido',
   },
+<<<<<<< HEAD
+=======
+  {
+    method: 'DELETE',
+    pattern: /^storage\/v1\/bucket\//i,
+    motivo: 'exclusao de bucket nao e permitida',
+  },
+  {
+    method: 'POST',
+    pattern: /^storage\/v1\/bucket\/[a-z0-9._-]+\/empty$/i,
+    motivo: 'esvaziar bucket nao e permitido',
+  },
+  {
+    method: 'POST',
+    pattern: /^storage\/v1\/object\/remove$/i,
+    motivo: 'remocao de objeto nao e permitida',
+  },
+  {
+    method: 'DELETE',
+    pattern: /^storage\/v1\/object\//i,
+    motivo: 'remocao de objeto nao e permitida',
+  },
+>>>>>>> origin/main
 ];
 
 function medirBytes(texto: string): number {
