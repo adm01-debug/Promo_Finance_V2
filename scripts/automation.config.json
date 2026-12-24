@@ -223,9 +223,16 @@
     {
       "id": "promo-tarefas-vendor-hash",
       "kind": "legacy",
-      "files": ["scripts/check-promo-tarefas.mjs"],
-      "manual": ["node", "scripts/check-promo-tarefas.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "DEC-01/RB-009: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
@@ -2551,18 +2558,69 @@
     {
       "id": "gate-branch-podaveis",
       "kind": "helper",
-      "files": ["scripts/ci/branch-podaveis.mjs", "scripts/ci/branch-podaveis.unit.mjs"],
-      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
-      "triggers": ["manual", "nightly"],
-      "callers": [".github/workflows/branch-hygiene-audit.yml"]
+      "files": [
+        "scripts/ci/branch-podaveis.mjs",
+        "scripts/ci/branch-podaveis.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/branch-podaveis.unit.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "nightly"
+      ],
+      "callers": [
+        ".github/workflows/branch-hygiene-audit.yml"
+      ]
     },
     {
       "id": "workflow-branch-hygiene",
       "kind": "legacy",
-      "files": [".github/workflows/branch-hygiene-audit.yml"],
-      "manual": ["node", "--test", "scripts/ci/branch-podaveis.unit.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        ".github/workflows/branch-hygiene-audit.yml"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/branch-podaveis.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Auditoria semanal de branches: so workflow_dispatch/schedule, sem runner interno do automation.mjs."
+    },
+    {
+      "id": "legacy-colisao-migration-gate",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-colisao-migration.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-colisao-migration.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/colisao-migration.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-colisao-migration-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-colisao-migration.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/check-colisao-migration.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/colisao-migration.yml. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
