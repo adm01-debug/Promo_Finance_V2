@@ -98,7 +98,7 @@ Secrets em produção **não** vivem em arquivos `.env` — ficam no vault do Lo
 
 | Secret | Escopo | Cadência | Como rotacionar |
 |---|---|---|---|
-| `OPENROUTER_API_KEY` | Gateway de IA (17 Edge Functions de IA) | 90 dias ou incidente | Dashboard OpenRouter -> Keys -> Create Key -> `supabase secrets set OPENROUTER_API_KEY=...` -> confirmar a funcao de IA respondendo -> so entao revogar a chave antiga |
+| `DEEPSEEK_API_KEY` | Gateway de IA (17 Edge Functions de IA) | 90 dias ou incidente | platform.deepseek.com -> API keys -> `supabase secrets set DEEPSEEK_API_KEY=...` -> confirmar a funcao de IA respondendo -> so entao revogar a chave antiga |
 | `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Injetados automaticamente | Não rotacionar manualmente | Gerenciados pela conexão Cloud |
 | `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_ROLE_KEY` | Proxy CRM externo | 180 dias | Gerar nova service_role no projeto externo → `update_secret` no vault |
 | `RESEND_API_KEY` | Envio de email transacional/relatórios | 180 dias | Dashboard Resend → API Keys → Create → revogar antiga → `update_secret` |
@@ -106,6 +106,7 @@ Secrets em produção **não** vivem em arquivos `.env` — ficam no vault do Lo
 | `ASAAS_WEBHOOK_TOKEN` | HMAC do webhook Asaas | 90 dias ou incidente | Gerar UUID v4 → configurar no painel Asaas → `update_secret` no mesmo turno |
 | `BLING_WEBHOOK_SECRET` | HMAC do webhook Bling | 90 dias ou incidente | Idem Asaas, no painel Bling |
 | `BITRIX24_WEBHOOK_TOKEN` | HMAC do webhook Bitrix24 | 90 dias ou incidente | Idem, no painel Bitrix24 |
+| `ZAPP_MENSAGENS_SECRET` | Autentica o recado da máquina (`x-cron-secret`) na porta única de mensagens do Zapp Web V2 | 180 dias ou incidente | Gerar novo valor no Zapp (`EXTERNAL_SEND_SECRET`) → `update_secret` aqui e lá no mesmo turno → confirmar um recado de teste → revogar o antigo |
 
 **Procedimento padrão de rotação**:
 1. Gerar novo valor no provedor externo (mantém o antigo ativo).

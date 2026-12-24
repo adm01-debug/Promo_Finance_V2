@@ -5,8 +5,8 @@ import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem, erros } from '../_shared/http-errors.ts';
-import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 
 const WhatsappAnalyzerBodySchema = z.object({
   record: z.object({
@@ -98,11 +98,12 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
       // Provedor único de IA do repositório (`_shared/ia.ts`). Antes daqui a
       // chamada ia para api.openai.com com o identificador de modelo do
       // OpenRouter ('openai/gpt-4o-mini') e a chave OPENAI_API_KEY, que não
-      // existe entre os secrets do projeto: toda análise de resposta de
+      // está entre os secrets usados pelas edges: toda análise de resposta de
       // cobrança morria em 401.
       const iaApiKey = deps.env('DEEPSEEK_API_KEY');
       if (!iaApiKey) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
 
+      // Call AI Gateway (OpenAI)
       const prompt = `Analise a seguinte mensagem de cobrança enviada via WhatsApp para um cliente inadimplente e forneça um JSON com:
     1. sentimento: (positivo, neutro, negativo, agressivo)
     2. resumo: Um resumo curto (máx 100 caracteres) da intenção da mensagem.
