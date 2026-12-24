@@ -2422,7 +2422,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 52
+    "ocorrencias": 53
    },
    {
     "papel": "alert",
@@ -2442,7 +2442,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 17
+    "ocorrencias": 18
    },
    {
     "papel": "visualizador",

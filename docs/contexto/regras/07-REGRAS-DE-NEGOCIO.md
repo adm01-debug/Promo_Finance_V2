@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fdcf390ac` · branch `main` · 2026-12-24 14:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `815e77dc96` · branch `main` · 2026-12-24 15:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5815,7 +5815,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `supabase/functions/executar-fechamento-tributario/index.ts` |
 | 1 | `supabase/functions/executar-regua-cobranca/index.ts` |
 | 100 | `supabase/functions/executar-relatorios/index.ts` |
-| 1 | `supabase/functions/external-data/index.ts` |
 | 1 | `supabase/functions/gerar-acoes-recomendadas/index.ts` |
 | 10 | `supabase/functions/gerar-acoes-recomendadas/index.ts` |
 | 5 | `supabase/functions/gerar-acoes-recomendadas/index.ts` |
@@ -6233,7 +6232,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7644 testes em 795 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7646 testes em 795 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
