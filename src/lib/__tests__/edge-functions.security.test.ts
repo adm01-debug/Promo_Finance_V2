@@ -103,9 +103,9 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // promo-tarefas/assinatura.ts, chamada pelo handler); o segredo vem de
   // PROMO_TAREFAS_WEBHOOK_SECRETS via lerSegredos, que falha fechado.
   'tarefas-api':
-    /criarHandler(?:Api|Recebedor)\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+    /criarHandler\w*\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
   'tarefas-inbox':
-    /criarHandler(?:Api|Recebedor)\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+    /criarHandler\w*\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
   // index.ts:15-19 — despachante (cópia vendor do kit) construído com o segredo
   // de cron; a comparação do `x-cron-secret` em tempo constante (`iguais()`)
   // acontece em promo-tarefas/eventos.ts ANTES de qualquer leitura da fila.
