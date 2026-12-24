@@ -219,3 +219,61 @@ Deno.test('notify-performance-alert: falha ao gravar a trilha não derruba a res
   assertEquals(payload.ok, true);
   assertEquals(calls.telemetry, 1);
 });
+
+Deno.test(
+  'notify-performance-alert: mesmo alerta já avisado na janela não gera novo aviso',
+  async () => {
+    const { deps, calls } = makeDeps({
+      env: {
+        RESEND_API_KEY: 'resend-key',
+        ALERTS_EMAIL_TO: 'ops@empresa.com',
+      },
+      readJsonResult: {
+        alert: {
+          id: 'alert-2',
+          severity: 'critical',
+          source: 'pg_stat_statements',
+          alert_key: '123',
+        },
+      },
+    });
+    const consultas: unknown[] = [];
+    const res = await createHandler({
+      ...deps,
+      jaAvisadoRecentemente: (alerta) => {
+        consultas.push(alerta);
+        return Promise.resolve(true);
+      },
+    })(req());
+    const payload = await res.json();
+    assertEquals(res.status, 200);
+    assertEquals(payload, { ok: true, skipped: 'ja_avisado_24h' });
+    assertEquals(consultas, [
+      { alertId: 'alert-2', source: 'pg_stat_statements', alertKey: '123', severity: 'critical' },
+    ]);
+    assertEquals(calls.fetch, 0);
+    assertEquals(calls.telemetry, 0);
+  }
+);
+
+Deno.test(
+  'notify-performance-alert: alerta ainda não avisado na janela segue avisando',
+  async () => {
+    const { deps, calls } = makeDeps({
+      env: {
+        RESEND_API_KEY: 'resend-key',
+        ALERTS_EMAIL_TO: 'ops@empresa.com',
+      },
+      readJsonResult: {
+        alert: { id: 'alert-3', severity: 'warning', source: 'pg_stat_statements', alert_key: '9' },
+      },
+    });
+    const res = await createHandler({
+      ...deps,
+      jaAvisadoRecentemente: () => Promise.resolve(false),
+    })(req());
+    assertEquals(res.status, 200);
+    assertEquals(calls.fetch, 1);
+    assertEquals(calls.telemetry, 1);
+  }
+);
