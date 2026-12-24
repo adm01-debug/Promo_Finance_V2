@@ -147,8 +147,14 @@ Deno.serve(
 
       // Cliente admin para cache e rate limit
       const admin = createClient(supabaseUrl, serviceRoleKey);
-      // 1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).
+
+      // `somenteCache`: o cadastro já aberto quer só a situação já conhecida —
+      // não gasta rate limit nem chama o provedor.
+      const somenteCache = validation.data.somenteCache === true;
+      // `force`: reconsulta manual — pula o cache, mas o rate limit segue valendo.
       const forcarReconsulta = validation.data.force === true;
+
+      // 1) Cache persistente (pulado quando `force`)
       let cached: { data: unknown; fetched_at: string } | null = null;
       if (!forcarReconsulta) {
         cached = await lerCache(admin, cnpj);
@@ -174,7 +180,11 @@ Deno.serve(
         );
       }
 
+<<<<<<< HEAD
       if (validation.data.somenteCache === true) {
+=======
+      if (somenteCache) {
+>>>>>>> origin/main
         // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
         logger.info('cache_miss_somente_cache', {
           duration_ms: Date.now() - t0,

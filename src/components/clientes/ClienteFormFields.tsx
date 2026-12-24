@@ -1,11 +1,12 @@
 import { type FieldValues, type UseFormReturn } from 'react-hook-form';
-import { useState } from 'react';
 import { User, Building2, Mail, Phone, MapPin, FileText, CreditCard } from 'lucide-react';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { useState } from 'react';
+import { toast } from 'sonner';
 import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
 import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
 import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
@@ -14,8 +15,8 @@ import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';
 import type { CnpjaLookupResult } from '@/hooks/useCnpjaLookup';
 import { maskCnpjCpf, maskPhone } from '@/lib/masks';
-import { toast } from 'sonner';
 
+<<<<<<< HEAD
 interface SeloCnpjProps {
   cnpj: string;
   consulta: CnpjaLookupResult | null;
@@ -54,6 +55,13 @@ function SeloCnpj({ cnpj, consulta, onResultado }: SeloCnpjProps) {
 }
 
 /** Campos do cliente que a consulta de CNPJ pode preencher. */
+=======
+interface Props {
+  form: UseFormReturn<FieldValues>;
+}
+
+/** Campos do cadastro que a consulta de CNPJ pode preencher. */
+>>>>>>> origin/main
 const CAMPOS_DO_CNPJ = [
   'razao_social',
   'nome_fantasia',
@@ -63,9 +71,43 @@ const CAMPOS_DO_CNPJ = [
   'ramo_atividade',
 ];
 
-interface Props {
-  form: UseFormReturn<FieldValues>;
+interface SeloCnpjProps {
+  cnpj: string;
+  consulta: CnpjaLookupResult | null;
+  onResultado: (resultado: CnpjaLookupResult) => void;
 }
+
+/**
+ * Selo de situação cadastral + busca de CNPJ do cadastro.
+ * A situação aparece já na abertura do formulário (lida do cache) e passa a
+ * refletir a consulta manual assim que ela responde.
+ */
+function SeloCnpj({ cnpj, consulta, onResultado }: SeloCnpjProps) {
+  const conhecida = useSituacaoCadastral(cnpj);
+  const situacao = consulta?.data.situacaoCadastral ?? conhecida.data?.situacao ?? null;
+  const consultadoEm = consulta?.cachedAt ?? conhecida.data?.consultadoEm ?? null;
+  const origem = consulta ? (consulta.cached ? 'cache' : null) : 'cache';
+  const estilo = descreverSituacao(situacao);
+
+  return (
+    <div className="mt-2 space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} />
+        {situacao && (
+          <SituacaoCadastralBadge situacao={situacao} consultadoEm={consultadoEm} origem={origem} />
+        )}
+        {consulta && <BotaoBuscarCnpj cnpj={cnpj} onResultado={onResultado} forcarReconsulta />}
+      </div>
+      {estilo.grupo === 'encerrada' && (
+        <p className="text-sm text-destructive">
+          Situação “{estilo.rotulo}” na Receita: não faturar nem emitir nota para este documento sem
+          confirmar antes a regularização.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function ClienteFormFields({ form }: Props) {
   const [consulta, setConsulta] = useState<CnpjaLookupResult | null>(null);
 
@@ -80,9 +122,10 @@ export function ClienteFormFields({ form }: Props) {
       toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`);
     }
     if (mantidos.length > 0) {
-      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.');
+      toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.');
     }
   };
+
   return (
     <>
       {/* Razão Social e Nome Fantasia */}
@@ -148,12 +191,20 @@ export function ClienteFormFields({ form }: Props) {
                   />
                 </div>
               </FormControl>
+<<<<<<< HEAD
               <SeloCnpj
                 cnpj={String(field.value ?? '')}
                 consulta={consulta}
                 onResultado={aplicarConsulta}
               />
+=======
+>>>>>>> origin/main
               <FormMessage />
+              <SeloCnpj
+                cnpj={String(field.value ?? '')}
+                consulta={consulta}
+                onResultado={aplicarConsulta}
+              />
             </FormItem>
           )}
         />
