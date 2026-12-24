@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84f43bbc78fdcdbf16d97386caa68c5d1b640f64",
+  "commit": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
   "branch": "main",
-  "data_commit": "2026-12-23T23:30:24Z",
+  "data_commit": "2026-12-24T02:32:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "65d91b6",
+    "data": "2026-12-24",
+    "assunto": "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)"
+   },
+   {
+    "sha": "3a0836c",
+    "data": "2026-12-24",
+    "assunto": "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)"
+   },
    {
     "sha": "84f43bb",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "c2c6efc",
     "data": "2026-12-22",
     "assunto": "feat(downloads): central de downloads com bandeja de jobs no header (N-198) (#1291)"
-   },
-   {
-    "sha": "e045a0d",
-    "data": "2026-12-22",
-    "assunto": "feat(copilot): conversa sobrevive a navegacao e sabe a empresa em foco (N-199) (#1285)"
-   },
-   {
-    "sha": "080f4cb",
-    "data": "2026-12-22",
-    "assunto": "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)"
    }
   ],
-  "arquivos_mudados_7d": 186,
+  "arquivos_mudados_7d": 190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 154
+    "mudancas": 153
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 149
+    "mudancas": 147
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 113
+    "mudancas": 112
    },
    {
     "pasta": "src/components/contas-receber",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Cobrancas.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/copilot-global/index.ts",
     "mudancas": 6
    }
   ],
@@ -326,16 +326,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5281,
-  "arquivos_codigo": 3424,
-  "linhas_codigo": 585283,
+  "arquivos_total": 5283,
+  "arquivos_codigo": 3425,
+  "linhas_codigo": 585416,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
   "componentes": 1107,
-  "hooks": 351,
+  "hooks": 352,
   "edge_functions": 124,
   "tabelas": 365,
   "migrations": 1259,
@@ -343,7 +343,7 @@
   "testes": 1025,
   "workflows": 22,
   "scripts": 137,
-  "docs_md": 263
+  "docs_md": 264
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1285,
-   "linhas": 209350
+   "linhas": 209408
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 484,
-   "linhas": 69316
+   "arquivos": 485,
+   "linhas": 69363
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 414,
-   "linhas": 78305
+   "linhas": 78333
   },
   "supabase/tests": {
    "arquivos": 2,

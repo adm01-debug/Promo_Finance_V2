@@ -3591,6 +3591,7 @@
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
+    "useSituacaoCadastral",
     "useSmartBack",
     "useSoundFeedback",
     "useSpring",
@@ -3643,6 +3644,7 @@
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
+    "useSituacaoCadastral",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
@@ -3696,7 +3698,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -7183,6 +7185,7 @@
     "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
+    "useSituacaoCadastral",
     "useSmartBack",
     "useSoundFeedback",
     "useSpring",
@@ -7237,6 +7240,7 @@
     "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
+    "useSituacaoCadastral",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
@@ -7293,7 +7297,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,

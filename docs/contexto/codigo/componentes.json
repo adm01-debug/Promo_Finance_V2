@@ -3446,9 +3446,11 @@
     "ClienteFormFields"
    ],
    "export_default": null,
-   "linhas": 336,
+   "linhas": 365,
    "dominio": "components/clientes",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSituacaoCadastral"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8348,9 +8350,11 @@
     "FornecedorDadosBasicos"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 175,
    "dominio": "components/fornecedores",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSituacaoCadastral"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

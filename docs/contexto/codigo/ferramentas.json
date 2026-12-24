@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3277)",
+   "TypeScript (3278)",
    "SQL (1360)",
-   "Markdown (263)",
+   "Markdown (264)",
    "JSON (104)",
    "JavaScript (104)",
    "Python (46)",
@@ -1388,11 +1388,11 @@
    "arquivos_md": 5
   },
   {
-   "pasta": "docs/adr",
-   "arquivos_md": 3
+   "pasta": "docs/migracao",
+   "arquivos_md": 4
   },
   {
-   "pasta": "docs/migracao",
+   "pasta": "docs/adr",
    "arquivos_md": 3
   },
   {

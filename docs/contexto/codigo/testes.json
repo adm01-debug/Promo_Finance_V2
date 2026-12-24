@@ -10570,6 +10570,7 @@
    "src/hooks/useSefazObservability.ts",
    "src/hooks/useSiglaEmpresa.ts",
    "src/hooks/useSincronizarAnomaliaBitrix.ts",
+   "src/hooks/useSituacaoCadastral.ts",
    "src/hooks/useSLOMetrics.ts",
    "src/hooks/useSlowQueryAlerts.ts",
    "src/hooks/useSmartBack.ts",

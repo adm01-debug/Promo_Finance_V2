@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84f43bbc78fdcdbf16d97386caa68c5d1b640f64",
+  "sha": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 02:11 UTC",
-  "files_total": 5315,
-  "code_files": 4785,
-  "code_lines": 682708
+  "generated_at": "2026-12-24 04:35 UTC",
+  "files_total": 5317,
+  "code_files": 4786,
+  "code_lines": 682842
  },
  "version": "1.3.2",
- "facts_hash": "e3e39b140cb6a6b2",
+ "facts_hash": "4e922e4a114cdf84",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,7 +362,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1775,
+   ".ts": 1776,
    ".tsx": 1501,
    ".sql": 1360,
    ".mjs": 86,
@@ -75214,7 +75214,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "/cobrancas",
@@ -75847,7 +75847,7 @@
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "/integracoes",
@@ -84012,6 +84012,10 @@
     "file": "src/hooks/useSincronizarAnomaliaBitrix.ts"
    },
    {
+    "name": "useSituacaoCadastral",
+    "file": "src/hooks/useSituacaoCadastral.ts"
+   },
+   {
     "name": "useSlowQueryAlerts",
     "file": "src/hooks/useSlowQueryAlerts.ts"
    },
@@ -85411,7 +85415,7 @@
   {
    "module": "src/components",
    "files": 1285,
-   "lines": 210635,
+   "lines": 210693,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -85709,8 +85713,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 484,
-   "lines": 69800,
+   "files": 485,
+   "lines": 69848,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -86693,7 +86697,7 @@
   {
    "module": "supabase/functions",
    "files": 414,
-   "lines": 78719,
+   "lines": 78747,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -92753,7 +92757,8 @@
     "src/hooks/useCategorizacaoIA.ts"
    ],
    "cnpja-lookup": [
-    "src/hooks/useCnpjaLookup.ts"
+    "src/hooks/useCnpjaLookup.ts",
+    "src/hooks/useSituacaoCadastral.ts"
    ],
    "comparar-benchmark-setorial": [
     "src/hooks/useBenchmarkSetorial.ts"
@@ -103928,6 +103933,10 @@
    },
    {
     "file": "src/hooks/useCnpjaLookup.ts",
+    "text": "* Responde só do cache: não chama o provedor nem consome rate limit. */"
+   },
+   {
+    "file": "src/hooks/useCnpjaLookup.ts",
     "text": "Tentar extrair detalhe (rate limit etc.) do contexto da resposta"
    },
    {
@@ -106808,7 +106817,11 @@
    },
    {
     "file": "supabase/functions/cnpja-lookup/index.ts",
-    "text": "1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo)."
+    "text": "não gasta rate limit nem chama o provedor."
+   },
+   {
+    "file": "supabase/functions/cnpja-lookup/index.ts",
+    "text": "`force`: reconsulta manual — pula o cache, mas o rate limit segue valendo."
    },
    {
     "file": "supabase/functions/cnpja-lookup/index.ts",
@@ -143005,7 +143018,7 @@
     "file": "src/components/clientes/ClienteFormFields.tsx",
     "name": "aplicarConsulta",
     "params": "resultado: CnpjaLookupResult",
-    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para trocar o valor.'); }"
    },
    {
     "file": "src/components/cobranca/CustomerDeepScore.tsx",
@@ -143281,7 +143294,7 @@
     "file": "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
     "name": "aplicarConsulta",
     "params": "resultado: CnpjaLookupResult",
-    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+    "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para trocar o valor.'); }"
    },
    {
     "file": "src/components/nfe/DANFEGenerator.tsx",
@@ -179987,6 +180000,10 @@
    },
    {
     "file": "src/hooks/useSessions.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useSituacaoCadastral.ts",
     "call": "invoke("
    },
    {
@@ -240024,7 +240041,7 @@
   },
   "src/components/clientes/ClienteFormFields.tsx": {
    "path": "src/components/clientes/ClienteFormFields.tsx",
-   "lines": 337,
+   "lines": 366,
    "exports": [
     "function ClienteFormFields"
    ],
@@ -240035,7 +240052,7 @@
     {
      "name": "aplicarConsulta",
      "params": "resultado: CnpjaLookupResult",
-     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para trocar o valor.'); }"
     }
    ]
   },
@@ -249860,7 +249877,7 @@
   },
   "src/components/fornecedores/form/FornecedorDadosBasicos.tsx": {
    "path": "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-   "lines": 147,
+   "lines": 176,
    "exports": [
     "function FornecedorDadosBasicos"
    ],
@@ -249868,7 +249885,7 @@
     {
      "name": "aplicarConsulta",
      "params": "resultado: CnpjaLookupResult",
-     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para confirmar a troca.'); }"
+     "body": "setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use \"Atualizar\" para trocar o valor.'); }"
     }
    ]
   },
@@ -262484,7 +262501,7 @@
   },
   "src/hooks/useCnpjaLookup.ts": {
    "path": "src/hooks/useCnpjaLookup.ts",
-   "lines": 101,
+   "lines": 113,
    "exports": [
     "interface CnpjaCnae",
     "interface CnpjaEndereco",
@@ -262501,6 +262518,7 @@
     "CNPJá não retornou dados"
    ],
    "rule_comments": [
+    "* Responde só do cache: não chama o provedor nem consome rate limit. */",
     "Tentar extrair detalhe (rate limit etc.) do contexto da resposta"
    ],
    "hooks": [
@@ -271705,6 +271723,23 @@
    ],
    "hooks": [
     "useSincronizarAnomaliaBitrix"
+   ]
+  },
+  "src/hooks/useSituacaoCadastral.ts": {
+   "path": "src/hooks/useSituacaoCadastral.ts",
+   "lines": 36,
+   "exports": [
+    "interface SituacaoCadastralConhecida",
+    "function useSituacaoCadastral"
+   ],
+   "invokes": [
+    "cnpja-lookup"
+   ],
+   "hooks": [
+    "useSituacaoCadastral"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useSlowQueryAlerts.ts": {
@@ -307849,7 +307884,7 @@
   },
   "supabase/functions/cnpja-lookup/index.ts": {
    "path": "supabase/functions/cnpja-lookup/index.ts",
-   "lines": 327,
+   "lines": 355,
    "tables": [
     {
      "table": "cnpja_cache",
@@ -307897,7 +307932,8 @@
    "rule_comments": [
     "P3: cache persistente em cnpja_cache + rate limit por usuário.",
     "Cliente admin para cache e rate limit",
-    "1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).",
+    "não gasta rate limit nem chama o provedor.",
+    "`force`: reconsulta manual — pula o cache, mas o rate limit segue valendo.",
     "2) Rate limit antes de chamada externa"
    ],
    "doc": "Edge Function: cnpja-lookup Consulta dados cadastrais e tributários de CNPJ via API CNPJá Plus. P3: cache persistente em cnpja_cache + rate limit por usuário.",
@@ -325323,10 +325359,32 @@
   }
  },
  "git": {
-  "sha": "84f43bbc78fdcdbf16d97386caa68c5d1b640f64",
+  "sha": "65d91b6bfefaab49314d453b9ac8c41d43b4a877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "65d91b6",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)",
+    "files": [
+     "src/components/clientes/ClienteFormFields.tsx",
+     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
+     "src/hooks/useCnpjaLookup.ts",
+     "src/hooks/useSituacaoCadastral.ts",
+     "supabase/functions/cnpja-lookup/index.ts"
+    ]
+   },
+   {
+    "sha": "3a0836c",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)",
+    "files": [
+     "docs/migracao/BITRIX24-MAPA-DEPENDENCIAS.md"
+    ]
+   },
    {
     "sha": "84f43bb",
     "date": "2026-12-23",
@@ -325675,45 +325733,19 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "f29e9e4",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(fin15-16): regra mais segura vence — arquivar so tabela de negocio, nunca apagar em massa (#1271)",
-    "files": [
-     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-     "src/components/security/RateLimitDashboard.tsx",
-     "src/hooks/__tests__/useBulkActions.test.ts",
-     "src/hooks/useBulkActions.ts",
-     "src/hooks/useRateLimitLogs.ts",
-     "src/pages/AdminTelemetria.tsx"
-    ]
-   },
-   {
-    "sha": "0aa35b5",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "infra: adota migration do promo-tarefas no Finance (RB-024) (#1259)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "supabase/migrations/20261221115000_promo_tarefas_modelo.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    3
-   ],
    [
     "src/App.tsx",
     3
    ],
    [
     "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
@@ -325725,16 +325757,36 @@
     2
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
-   ],
-   [
     "supabase/functions/copilot-global/index.ts",
     2
    ],
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "src/components/clientes/ClienteFormFields.tsx",
+    1
+   ],
+   [
+    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCnpjaLookup.ts",
+    1
+   ],
+   [
+    "src/hooks/useSituacaoCadastral.ts",
+    1
+   ],
+   [
+    "supabase/functions/cnpja-lookup/index.ts",
+    1
+   ],
+   [
+    "docs/migracao/BITRIX24-MAPA-DEPENDENCIAS.md",
+    1
    ],
    [
     "src/components/empresas/EmpresaForm.tsx",
@@ -325762,26 +325814,6 @@
    ],
    [
     "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
-    1
-   ],
-   [
-    "docs/AUDITORIA_TECNICA_20261223.md",
-    1
-   ],
-   [
-    "src/components/compras/PedidoCompraDetailDialog.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    1
-   ],
-   [
-    "src/lib/arquitetura/orfaos-conhecidos.json",
     1
    ]
   ]

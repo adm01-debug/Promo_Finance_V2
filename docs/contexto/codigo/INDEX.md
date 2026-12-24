@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84f43bbc78fdcdbf16d97386caa68c5d1b640f64` (2026-12-23T23:30:24Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65d91b6bfefaab49314d453b9ac8c41d43b4a877` (2026-12-24T02:32:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3277), SQL (1360), Markdown (263), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3278), SQL (1360), Markdown (264), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,16 +34,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5281 |
-| arquivos_codigo | 3424 |
-| linhas_codigo | 585283 |
+| arquivos_total | 5283 |
+| arquivos_codigo | 3425 |
+| linhas_codigo | 585416 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 144 |
 | componentes | 1107 |
-| hooks | 351 |
+| hooks | 352 |
 | edge_functions | 124 |
 | tabelas | 365 |
 | migrations | 1259 |
@@ -51,12 +51,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1025 |
 | workflows | 22 |
 | scripts | 137 |
-| docs_md | 263 |
+| docs_md | 264 |
 
 ## Onde ficam as coisas
 - telas: src/pages (133)
 - componentes: src/components (875), src/pages (224), src/hooks (3)
-- hooks: src/hooks (311), src/components (28), src/pages (6)
+- hooks: src/hooks (312), src/components (28), src/pages (6)
 - servicos_logica: src/lib (344), scripts/graphify (7), src/integrations (3)
 - testes: co-localizado (__tests__) (700), outro (157), co-localizado (*.test) (109)
 - edge_functions: supabase/functions
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/bitrix | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/bling | 0 | 0 | 14 | 44 | 2 | 22 |
 | components/boletos | 0 | 0 | 5 | 7 | 0 | 8 |
-| components/clientes | 0 | 0 | 7 | 39 | 3 | 19 |
+| components/clientes | 0 | 0 | 7 | 40 | 3 | 19 |
 | components/cobranca | 0 | 0 | 25 | 54 | 3 | 28 |
 | components/compliance | 0 | 0 | 17 | 9 | 1 | 8 |
 | components/conciliacao | 0 | 0 | 33 | 49 | 3 | 33 |
@@ -93,7 +93,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/empresas | 0 | 0 | 9 | 25 | 0 | 14 |
 | components/expert | 0 | 0 | 7 | 13 | 2 | 13 |
 | components/fluxo-caixa | 0 | 0 | 11 | 0 | 1 | 2 |
-| components/fornecedores | 0 | 0 | 9 | 36 | 2 | 18 |
+| components/fornecedores | 0 | 0 | 9 | 37 | 2 | 18 |
 | components/insights-ia | 0 | 0 | 15 | 14 | 3 | 11 |
 | components/integracoes | 0 | 0 | 10 | 3 | 5 | 8 |
 | components/layout | 0 | 0 | 30 | 39 | 0 | 14 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 79 | 67 | 13 | 50 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 5 |
-| hooks | 0 | 0 | 296 | 591 | 65 | 231 |
+| hooks | 0 | 0 | 297 | 592 | 65 | 231 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 95 | 17 | 4 | 13 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 137 | 0 | 0 | 14 |
-| pages | 11 | 65 | 111 | 459 | 55 | 208 |
+| pages | 11 | 65 | 111 | 460 | 55 | 208 |
 | pages/admin | 0 | 17 | 26 | 164 | 18 | 84 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 123 | 21 | 72 |
-| routes | 0 | 0 | 17 | 619 | 76 | 251 |
+| routes | 0 | 0 | 17 | 620 | 76 | 251 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -319,7 +319,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `calculo-iva` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `categorizar-despesa` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `ci-security-gate-log` (verify_jwt=false) — tabelas: ci_security_gate_events; chamada por 0 arquivo(s) do front
-- `cnpja-lookup` (verify_jwt=false) — tabelas: cnpja_cache; chamada por 1 arquivo(s) do front
+- `cnpja-lookup` (verify_jwt=false) — tabelas: cnpja_cache; chamada por 2 arquivo(s) do front
 - `comparar-benchmark-setorial` — tabelas: benchmarks_setoriais, empresas, faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
 - `compare-schemas` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `conciliacao-ia` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -688,10 +688,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/migracao (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/migracao (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `65d91b6` feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)
+- 2026-12-24 `3a0836c` docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)
 - 2026-12-23 `84f43bb` feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)
 - 2026-12-23 `1874020` fix(fin12): centros_custo arquivavel em vez de apagado (#1319)
 - 2026-12-23 `fd0b81c` docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)
@@ -705,8 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `d3a1ef3` feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)
 - 2026-12-23 `299dc83` fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)
 - 2026-12-23 `f19760d` fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)
-- 2026-12-22 `e5ae243` fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)
-- 2026-12-22 `9ffce89` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

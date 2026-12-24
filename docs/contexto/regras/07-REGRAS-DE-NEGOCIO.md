@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84f43bbc78` · branch `main` · 2026-12-24 02:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65d91b6bfe` · branch `main` · 2026-12-24 04:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3042,7 +3042,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/clientes/ClienteFormFields.tsx`
   ```
-  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.'); }
   ```
 - **scoreDisponivel(valor: number | null | undefined)** — `src/components/cobranca/CustomerDeepScore.tsx`
   ```
@@ -3226,7 +3226,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/fornecedores/form/FornecedorDadosBasicos.tsx`
   ```
-  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.'); }
   ```
 - **generatePDF()** — `src/components/nfe/DANFEGenerator.tsx`
   ```
@@ -6693,6 +6693,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_push` | `src/hooks/useSavedFilterSubscriptions.ts` |
 | `invoke(` | `src/hooks/useSecurityAlerts.ts` |
 | `invoke(` | `src/hooks/useSessions.ts` |
+| `invoke(` | `src/hooks/useSituacaoCadastral.ts` |
 | `invoke(` | `src/hooks/useSolicitacoesLGPD.ts` |
 | `invoke(` | `src/hooks/useSpedContabil.ts` |
 | `asaas` | `src/hooks/useVerificacaoIntegracoes.ts` |
@@ -6853,8 +6854,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
-| `asaas` | `supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql` |
-| … +63 linhas — lista completa em `context.json` | |
+| … +64 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7099,6 +7099,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Mínimo que o banco aceita em `video_validacao_ref`. */ | `src/hooks/useChavesPixFornecedor.ts` |
 | * Mensagem de negócio para cada `ERRCODE`/mensagem que as duas funções levantam. | `src/hooks/useChavesPixFornecedor.ts` |
 | * Catálogo de CNAEs (somente leitura). | `src/hooks/useCnaes.ts` |
+| * Responde só do cache: não chama o provedor nem consome rate limit. */ | `src/hooks/useCnpjaLookup.ts` |
 | Tentar extrair detalhe (rate limit etc.) do contexto da resposta | `src/hooks/useCnpjaLookup.ts` |
 | Filtrar as que foram pagas após o vencimento | `src/hooks/useCobrancas.ts` |
 | o ranking são feitos pelo motor puro `compararConformidade`, mantendo a regra | `src/hooks/useComparativoConformidade.ts` |
@@ -7159,5 +7160,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| … +869 linhas — lista completa em `context.json` | |
+| … +871 linhas — lista completa em `context.json` | |

@@ -947,7 +947,7 @@
    "nome": "cnpja-lookup",
    "entrada": "supabase/functions/cnpja-lookup/index.ts",
    "arquivos": 1,
-   "linhas": 326,
+   "linhas": 354,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -979,7 +979,8 @@
     "validation.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useCnpjaLookup.ts"
+    "src/hooks/useCnpjaLookup.ts",
+    "src/hooks/useSituacaoCadastral.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
