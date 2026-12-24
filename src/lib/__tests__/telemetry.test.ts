@@ -439,3 +439,105 @@ describe('flush no beforeunload (keepalive)', () => {
     expect(() => window.dispatchEvent(new Event('beforeunload'))).not.toThrow();
   });
 });
+
+describe('eventos de navegação (N-151/N-152)', () => {
+  it('envia nav_page_view com rótulo, permanência arredondada e tipo de navegação', async () => {
+    const mod = await carregar();
+    mod.initTelemetry();
+    mod.reportNavEvent('nav_page_view', {
+      from: '/contas-pagar',
+      routeLabel: 'Contas a Pagar',
+      duracaoMs: 1234.6,
+      navType: 'PUSH',
+    });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(from).toHaveBeenCalledWith('frontend_performance_logs');
+    const rows = insert.mock.calls[0][0] as Record<string, unknown>[];
+    expect(rows[0]).toMatchObject({
+      user_id: 'user-1',
+      metric_name: 'nav_page_view',
+      value: 1235,
+      rating: 'Contas a Pagar',
+      navigation_type: 'PUSH',
+    });
+    expect(rows[0].url).toBe(`${window.location.origin}/contas-pagar`);
+  });
+
+  it('envia nav_back com método do Voltar e origem (in_app x rota-pai)', async () => {
+    const mod = await carregar();
+    mod.initTelemetry();
+    mod.reportNavEvent('nav_back', { from: '/clientes', method: 'swipe', inApp: true });
+    mod.reportNavEvent('nav_back', { from: '/clientes', method: 'button', inApp: false });
+    await vi.advanceTimersByTimeAsync(2000);
+    const rows = insert.mock.calls[0][0] as Record<string, unknown>[];
+    expect(rows[0]).toMatchObject({
+      metric_name: 'nav_back',
+      value: 0,
+      rating: 'swipe',
+      navigation_type: 'in_app',
+    });
+    expect(rows[1]).toMatchObject({ rating: 'button', navigation_type: 'parent' });
+  });
+
+  it('redige rota sensível e normaliza UUID no path para :id (N-154)', async () => {
+    const mod = await carregar();
+    mod.initTelemetry();
+    mod.reportNavEvent('nav_page_view', { from: '/convite/token-secreto', duracaoMs: 10 });
+    mod.reportNavEvent('nav_page_view', {
+      from: '/admin/insights-ia/anomalia/123e4567-e89b-12d3-a456-426614174000',
+      duracaoMs: 10,
+    });
+    await vi.advanceTimersByTimeAsync(2000);
+    const rows = insert.mock.calls[0][0] as { url: string }[];
+    expect(rows[0].url).toBe(`${window.location.origin}/convite/[redacted]`);
+    expect(rows[1].url).toBe(`${window.location.origin}/admin/insights-ia/anomalia/:id`);
+  });
+
+  it('descarta os eventos de navegação quando ninguém está autenticado', async () => {
+    getUser.mockResolvedValue({ data: { user: null } } as never);
+    const mod = await carregar();
+    mod.initTelemetry();
+    mod.reportNavEvent('nav_page_view', { from: '/contas-pagar', duracaoMs: 5 });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(insert).not.toHaveBeenCalled();
+    // a fila foi esvaziada: um novo intervalo sem eventos não chama o auth
+    getUser.mockClear();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(getUser).not.toHaveBeenCalled();
+  });
+
+  it('limita a fila de eventos de navegação a 50, descartando o mais antigo', async () => {
+    const mod = await carregar();
+    mod.initTelemetry();
+    for (let i = 0; i < 55; i++) {
+      mod.reportNavEvent('nav_page_view', { from: `/rota-${i}`, duracaoMs: i });
+    }
+    await vi.advanceTimersByTimeAsync(2000);
+    const rows = insert.mock.calls[0][0] as { value: number }[];
+    expect(rows).toHaveLength(50);
+    expect(rows[0].value).toBe(5);
+  });
+
+  it('envia eventos de navegação no keepalive do beforeunload', async () => {
+    const mod = await carregar();
+    mod.initTelemetry();
+    const handler = onAuthStateChange.mock.calls[0]?.[0] as (e: string, s: unknown) => void;
+    handler('SIGNED_IN', { access_token: 'tok-nav', user: { id: 'user-9' } });
+    mod.reportNavEvent('nav_back', { from: '/contas-pagar', method: 'button', inApp: true });
+    window.dispatchEvent(new Event('beforeunload'));
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const [url, init] = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe('https://proj.supabase.co/rest/v1/frontend_performance_logs');
+    expect(init.keepalive).toBe(true);
+    const body = JSON.parse(init.body as string) as Record<string, unknown>[];
+    expect(body[0]).toMatchObject({
+      metric_name: 'nav_back',
+      rating: 'button',
+      navigation_type: 'in_app',
+      user_id: 'user-9',
+    });
+  });
+});

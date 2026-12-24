@@ -16,7 +16,6 @@ import {
   Key,
   Beaker,
   RotateCcw,
-  Workflow,
 } from 'lucide-react';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,9 +24,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
-import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
-import { BitrixConexaoCard } from '@/components/integracoes/BitrixConexaoStatus';
-import { BitrixEstagiosPanel } from '@/components/integracoes/BitrixEstagiosPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { ENDPOINTS_API } from '@/components/api/endpoints-api';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
@@ -39,7 +35,6 @@ const INTEGRACOES_TABS = [
   'open-finance',
   'whatsapp',
   'api-docs',
-  'bitrix',
   'credentials',
   'simulation',
   'reprocessar',
@@ -74,14 +69,6 @@ export default function Integracoes() {
       status: 'ativo',
       icon: CreditCard,
       category: 'Fintech',
-    },
-    {
-      name: 'Bitrix24 CRM',
-      href: '/bitrix24',
-      desc: 'Sincronização de contatos e negócios',
-      status: 'configurando',
-      icon: Link2,
-      category: 'CRM',
     },
     {
       name: 'WhatsApp IA',
@@ -252,9 +239,6 @@ export default function Integracoes() {
             <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
               <Code2 className="h-4 w-4" /> API & Webhooks
             </TabsTrigger>
-            <TabsTrigger value="bitrix" className="gap-2 rounded-lg">
-              <Workflow className="h-4 w-4" /> Bitrix24
-            </TabsTrigger>
             <TabsTrigger value="credentials" className="gap-2 rounded-lg">
               <Key className="h-4 w-4" /> Credenciais
             </TabsTrigger>
@@ -276,12 +260,6 @@ export default function Integracoes() {
 
           <TabsContent value="api-docs" className="space-y-6">
             <DocumentacaoAPI />
-          </TabsContent>
-
-          <TabsContent value="bitrix" className="space-y-6">
-            <BitrixConexaoCard />
-            <BitrixEstagiosPanel />
-            <BitrixWebhookPanel />
           </TabsContent>
 
           <TabsContent value="credentials">
