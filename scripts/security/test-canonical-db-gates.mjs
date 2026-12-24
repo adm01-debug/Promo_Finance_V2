@@ -138,12 +138,7 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   // 20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql: a motor de
   // duplicidade grava o bloqueio via service_role, que ja ignora RLS — `true`
   // aqui e a forma explicita, nao uma policy aberta a usuario final.
-  allowPolicy(
-    'bloqueios_duplicidade',
-    'bloqueios_duplicidade_service_all',
-    'ALL',
-    'service_role'
-  ),
+  allowPolicy('bloqueios_duplicidade', 'bloqueios_duplicidade_service_all', 'ALL', 'service_role'),
   allowPolicy(
     'bitrix_oauth_tokens',
     'bitrix_oauth_tokens_service_role_only',
@@ -235,6 +230,9 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
     'ALL',
     'service_role'
   ),
+  // promo-tarefas 0.17.1 (20261222100000_promo_tarefas.sql): espelho dos feriados
+  // do DP V3; data e nome do feriado não são dado de ninguém.
+  allowPolicy('tarefa_feriados', 'tarefa_feriados_ler', 'SELECT', 'authenticated'),
 ]);
 
 // Policies que ainda repetem a subconsulta de pertencimento inline em vez de
@@ -307,33 +305,98 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('clientes', 'clientes_tenant_update', 'UPDATE', 'authenticated'),
   allowPolicy('conciliacoes', 'conciliacoes_owner_all', 'ALL', 'authenticated'),
   allowPolicy('configuracoes_duplicidade', 'Empresa-based access', 'ALL', 'authenticated'),
-  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'conformidade_snapshots',
+    'conformidade_snapshots_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'conformidade_snapshots',
+    'conformidade_snapshots_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('elisao_creditos_auditoria', 'creditos_auditoria_insert', 'INSERT', 'authenticated'),
   allowPolicy('elisao_regras_creditos', 'elisao_regras_creditos_admin', 'ALL', 'authenticated'),
-  allowPolicy('email_verifications', 'Users can insert own verifications', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'email_verifications',
+    'Users can insert own verifications',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('empresas', 'Owner manage empresas', 'ALL', 'authenticated'),
   allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_admin_all', 'ALL', 'authenticated'),
-  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'entregas_obrigacoes',
+    'entregas_obrigacoes_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'entregas_obrigacoes',
+    'entregas_obrigacoes_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('execucoes_cobranca', 'execucoes_cobranca_empresa_all', 'ALL', 'authenticated'),
-  allowPolicy('fechamentos_tributarios', 'fechamentos_tributarios_all_admin', 'ALL', 'authenticated'),
+  allowPolicy(
+    'fechamentos_tributarios',
+    'fechamentos_tributarios_all_admin',
+    'ALL',
+    'authenticated'
+  ),
   allowPolicy('historico_analises_preditivas', 'hap_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('mfa_sessions', 'Users can manage own MFA sessions', 'ALL', 'authenticated'),
-  allowPolicy('new_device_alerts', 'Users can insert their device alerts', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'new_device_alerts',
+    'Users can insert their device alerts',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('notas_fiscais_ocr', 'notas_fiscais_ocr_all_admin', 'ALL', 'authenticated'),
   allowPolicy('organizacoes', 'organizacoes_insert_proprio', 'INSERT', 'authenticated'),
-  allowPolicy('pagamentos_recorrentes', 'Usuários podem criar pagamentos recorrentes', 'INSERT', 'authenticated'),
-  allowPolicy('password_reset_requests', 'Users can request own password reset', 'INSERT', 'authenticated'),
-  allowPolicy('password_reset_tokens', 'Authenticated can insert own reset tokens', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'pagamentos_recorrentes',
+    'Usuários podem criar pagamentos recorrentes',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'password_reset_requests',
+    'Users can request own password reset',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'password_reset_tokens',
+    'Authenticated can insert own reset tokens',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('profiles', 'Users can update own profile', 'UPDATE', 'authenticated'),
   allowPolicy('regimes_simulados', 'regimes_simulados_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('runtime_error_logs', 'Authenticated can insert error logs', 'INSERT', 'authenticated'),
+  allowPolicy(
+    'runtime_error_logs',
+    'Authenticated can insert error logs',
+    'INSERT',
+    'authenticated'
+  ),
   allowPolicy('saved_filters', 'saved_filters_owner_all', 'ALL', 'authenticated'),
   allowPolicy('solicitacoes_lgpd', 'solicitacoes_lgpd_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('sped_contabil_arquivos', 'sped_arquivos_insert', 'INSERT', 'authenticated'),
-  allowPolicy('split_payment_transacoes', 'split_payment_empresa_insert', 'INSERT', 'authenticated'),
-  allowPolicy('split_payment_transacoes', 'split_payment_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'split_payment_transacoes',
+    'split_payment_empresa_insert',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'split_payment_transacoes',
+    'split_payment_empresa_update',
+    'UPDATE',
+    'authenticated'
+  ),
   allowPolicy('ufs', 'admin_all', 'ALL', 'authenticated'),
   allowPolicy('user_active_filters', 'user_active_filters_owner', 'ALL', 'authenticated'),
   allowPolicy('user_devices', 'Users can insert their devices', 'INSERT', 'authenticated'),
@@ -341,9 +404,24 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('user_passkeys', 'Users can delete own passkeys', 'DELETE', 'authenticated'),
   allowPolicy('user_passkeys', 'Users can insert own passkeys', 'INSERT', 'authenticated'),
   allowPolicy('user_passkeys', 'Users can update own passkeys', 'UPDATE', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Authenticated can create challenges', 'INSERT', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Users can insert their challenges', 'INSERT', 'authenticated'),
-  allowPolicy('webauthn_challenges', 'Users can update their challenges', 'UPDATE', 'authenticated'),
+  allowPolicy(
+    'webauthn_challenges',
+    'Authenticated can create challenges',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'webauthn_challenges',
+    'Users can insert their challenges',
+    'INSERT',
+    'authenticated'
+  ),
+  allowPolicy(
+    'webauthn_challenges',
+    'Users can update their challenges',
+    'UPDATE',
+    'authenticated'
+  ),
 ]);
 
 // Vazio de proposito: o ultimo grant anonimo de escrita era frontend_error_logs:INSERT,
@@ -475,6 +553,76 @@ export function pendingPrMigrations(env = process.env, runGit = defaultRunGit) {
 
 function defaultRunGit(args) {
   return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+}
+
+/**
+ * Tabelas criadas por migrations ADICIONADAS pelo próprio PR.
+ *
+ * Mesmo deadlock estrutural de `pendingPrMigrations`, agora para policies: uma
+ * policy literal-true nova só passa a existir no canônico DEPOIS do merge, mas
+ * o gate compara a allowlist com o banco ao vivo e acusava "ausentes" — nenhum
+ * PR conseguia adicionar policy literal-true. Tabelas nessa condição são
+ * "pendentes esperadas", não "ausentes".
+ */
+export function pendingPrTables(env = process.env, runGit = defaultRunGit) {
+  const baseRef = env.GITHUB_BASE_REF;
+  if (!baseRef) return new Set();
+
+  try {
+    const arquivosDoPr = () =>
+      runGit([
+        'diff',
+        '--name-only',
+        '--diff-filter=A',
+        `origin/${baseRef}...HEAD`,
+        '--',
+        'supabase/migrations/',
+      ]);
+    let bruto;
+    try {
+      bruto = arquivosDoPr();
+    } catch {
+      // Checkout raso (`fetch-depth` 1, como no workflow do linter) nao tem
+      // `origin/<base>`: o diff estoura, `pendingPrTables` voltaria vazio e o
+      // gate acusaria "ausentes" a policy literal-true de toda tabela nova do
+      // PR (regressao do #1043, de novo na #1321). Buscamos a base e repetimos.
+      // `--depth 1` nao basta: a base buscada nao teria ancestral comum com o
+      // HEAD e o diff `A...B` responderia "no merge base". `--depth` fixo
+      // tambem falha quando a main andou muito. Busca completa quando o clone
+      // e raso e busca rasa normal quando ele ja e completo (`--unshallow`
+      // recusa em repositorio nao raso).
+      const profundidade =
+        runGit(['rev-parse', '--is-shallow-repository']).trim() === 'true'
+          ? ['--unshallow']
+          : ['--depth', '1'];
+      runGit([
+        'fetch',
+        '--quiet',
+        ...profundidade,
+        'origin',
+        `+refs/heads/${baseRef}:refs/remotes/origin/${baseRef}`,
+      ]);
+      bruto = arquivosDoPr();
+    }
+    const arquivos = bruto
+      .split('\n')
+      .map((linha) => linha.trim())
+      .filter(Boolean);
+
+    const tabelas = new Set();
+    for (const arquivo of arquivos) {
+      const conteudo = runGit(['show', `HEAD:${arquivo}`]);
+      for (const achado of conteudo.matchAll(
+        /create\s+table\s+(?:if\s+not\s+exists\s+)?public\."?([a-z_][a-z0-9_]*)"?/gi
+      )) {
+        tabelas.add(achado[1].toLowerCase());
+      }
+    }
+    return tabelas;
+  } catch {
+    // Sem git utilizável, comportamento estrito: nada é perdoado.
+    return new Set();
+  }
 }
 
 export function evaluateRequiredMigrations(
@@ -612,7 +760,45 @@ export function hasTrueDisjunction(value) {
   return /\bor\s*\(*\s*true\b/.test(texto) || /\btrue\s*\)*\s*or\b/.test(texto);
 }
 
-export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TRUE_POLICIES) {
+export function evaluateLiteralTruePolicies(
+  rows,
+  allowlist = ALLOWED_LITERAL_TRUE_POLICIES,
+  pendingTables = new Set()
+) {
+  const expectedKeys = new Set(allowlist.map(policyKey));
+  const actualKeys = new Set(rows.map(policyKey));
+  const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
+  const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
+  const esperadas = missing.filter((row) => pendingTables.has(String(row.tableName)));
+  const ausentes = missing.filter((row) => !pendingTables.has(String(row.tableName)));
+
+  if (unexpected.length > 0 || ausentes.length > 0) {
+    const parts = [];
+    if (unexpected.length > 0) {
+      parts.push(
+        `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(', ')}`
+      );
+    }
+    if (ausentes.length > 0) {
+      parts.push(
+        `ausentes: ${ausentes.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`
+      );
+    }
+    throw new Error(`Policies literal-true fora do baseline: ${parts.join(' | ')}.`);
+  }
+
+  if (esperadas.length > 0) {
+    console.warn(
+      `[canonical-db-gates] Policies literal-true de tabelas introduzidas por este PR e ainda não aplicadas ao canônico (esperado): ${esperadas
+        .map((row) => `${row.tableName}.${row.policyName}`)
+        .join(', ')}.`
+    );
+  }
+
+  return { checked: allowlist.length, pendingFromPr: esperadas.length };
+}
+
+export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
   const expectedKeys = new Set(allowlist.map(policyKey));
   const actualKeys = new Set(rows.map(policyKey));
   const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
@@ -630,29 +816,9 @@ export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TR
         `ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`
       );
     }
-    throw new Error(`Policies literal-true fora do baseline: ${parts.join(' | ')}.`);
-  }
-
-  return { checked: allowlist.length };
-}
-
-export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
-  const expectedKeys = new Set(allowlist.map(policyKey));
-  const actualKeys = new Set(rows.map(policyKey));
-  const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
-  const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
-
-  if (unexpected.length > 0 || missing.length > 0) {
-    const parts = [];
-    if (unexpected.length > 0) {
-      parts.push(
-        `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(', ')}`
-      );
-    }
-    if (missing.length > 0) {
-      parts.push(`ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`);
-    }
-    throw new Error(`Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(' | ')}.`);
+    throw new Error(
+      `Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(' | ')}.`
+    );
   }
 
   return { checked: allowlist.length };
@@ -675,9 +841,6 @@ export function evaluateWriteWithoutRolePolicies(
     const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
     if (comPapel.length === 0) continue;
     for (const frouxa of policies) {
-      // RESTRICTIVE so restringe: uma irmã `false` (ex.: _sem_delete) bloqueia a
-      // ação em vez de anular a permissiva, então não é frouxa para este gate.
-      if (isRestrictive(frouxa)) continue;
       if (isTruthyFlag(frouxa.temPapel ?? frouxa.tem_papel) || allowedKeys.has(policyKey(frouxa))) {
         continue;
       }
@@ -698,10 +861,6 @@ export function evaluateWriteWithoutRolePolicies(
 
 function nomePolicy(row) {
   return String(row.policyName ?? row.policyname);
-}
-
-function isRestrictive(row) {
-  return String(row.permissive ?? '').trim().toUpperCase() === 'RESTRICTIVE';
 }
 
 function isTruthyFlag(value) {
@@ -1004,7 +1163,6 @@ export async function runCanonicalDbGates({
         tablename,
         policyname,
         cmd,
-        permissive,
         pg_catalog.array_to_string(roles, ',') AS roles_csv,
         (
           COALESCE(qual, '') ILIKE '%has_role%'
@@ -1047,6 +1205,35 @@ export async function runCanonicalDbGates({
     `,
   });
 
+  // `pendingPrTables` depende de `origin/<base>`, ref que não existe no
+  // checkout raso do CI (fetch-depth 1) — sem ele o gate acusava "ausentes" a
+  // policy de toda tabela que o PR cria e nenhum PR conseguia adicionar policy
+  // literal-true. A existência da tabela no canônico é prova direta e não
+  // depende de git.
+  const publicTableRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: 'public-tables',
+    sql: `
+      /* public-tables */
+      SELECT c.relname AS tablename
+      FROM pg_catalog.pg_class AS c
+      JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relkind IN ('r', 'p')
+      ORDER BY tablename;
+    `,
+  });
+
+  const tabelasNoCanonico = new Set(publicTableRows.map((row) => String(row.tablename)));
+  const tabelasPendentes = new Set([
+    ...pendingPrTables(env),
+    ...ALLOWED_LITERAL_TRUE_POLICIES.map((entry) => String(entry.tableName)).filter(
+      (tableName) => !tabelasNoCanonico.has(tableName)
+    ),
+  ]);
+
   const summary = {
     projectRef,
     migrations: evaluateRequiredMigrations(
@@ -1062,7 +1249,9 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
-      }))
+      })),
+      ALLOWED_LITERAL_TRUE_POLICIES,
+      tabelasPendentes
     ),
     nullEmpresaPolicies: evaluateNullEmpresaPolicies(
       nullEmpresaPolicyRows.map((row) => ({
@@ -1078,7 +1267,6 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
-        permissive: row.permissive,
         temPapel: row.tem_papel,
       }))
     ),
