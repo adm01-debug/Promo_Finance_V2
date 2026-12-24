@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fin12): centros_custo arquivavel em vez de apagado (#1319)",
    "docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)",
    "chore: baseline de contagem de funções vai de 352 para 350 (#1334)",
    "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)",
-   "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)",
-   "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)"
+   "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

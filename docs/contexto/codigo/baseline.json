@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd0b81cee35234621ca7f68750581cf96ec9f0ad",
+  "commit": "18740207d2332c84d547e8414de8c23c6c4cfbfe",
   "branch": "main",
-  "data_commit": "2026-12-23T21:03:45Z",
+  "data_commit": "2026-12-23T22:49:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1874020",
+    "data": "2026-12-23",
+    "assunto": "fix(fin12): centros_custo arquivavel em vez de apagado (#1319)"
+   },
    {
     "sha": "fd0b81c",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "9f0a5d6",
     "data": "2026-12-22",
     "assunto": "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)"
-   },
-   {
-    "sha": "001a941",
-    "data": "2026-12-21",
-    "assunto": "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)"
    }
   ],
-  "arquivos_mudados_7d": 184,
+  "arquivos_mudados_7d": 181,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5278,
+  "arquivos_total": 5279,
   "arquivos_codigo": 3423,
   "linhas_codigo": 585155,
   "rotas": 136,
@@ -338,7 +338,7 @@
   "hooks": 351,
   "edge_functions": 124,
   "tabelas": 365,
-  "migrations": 1257,
+  "migrations": 1258,
   "cron_jobs": 42,
   "testes": 1024,
   "workflows": 22,

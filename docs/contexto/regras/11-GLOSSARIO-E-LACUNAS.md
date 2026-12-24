@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd0b81cee3` · branch `main` · 2026-12-23 21:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18740207d2` · branch `main` · 2026-12-23 23:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -73,7 +73,7 @@
 | `catalogos_fiscais_cargas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `catalogos_tributarios_health_history` | Série diária das invariantes violadas nos catálogos tributários (UF, NCM, CNAE, Simples, ISS, ST). Alimentada por check_catalogos_tributarios_invariants(). | 13 colunas | migration |
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `centros_custo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `centros_custo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `ci_security_gate_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `clientes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |

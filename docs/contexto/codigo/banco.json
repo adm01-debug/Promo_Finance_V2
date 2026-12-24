@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1257,
+ "migrations": 1258,
  "seeds": [],
  "avisos": [
   "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -14776,6 +14776,13 @@
      "default": "NOW()",
      "ref": null
     },
+    "deleted_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "descricao": {
      "tipo": "text",
      "nn": false,
@@ -14869,7 +14876,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_centros_custo_ativos",
+     "colunas": "id",
+     "unico": false
+    }
+   ],
    "fks": [
     "empresa_id->empresas",
     "parent_id->centros_custo",
@@ -14894,7 +14907,8 @@
    },
    "drift": {
     "so_na_migration": [
-     "bitrix_deal_id"
+     "bitrix_deal_id",
+     "deleted_at"
     ],
     "so_no_types": []
    },
