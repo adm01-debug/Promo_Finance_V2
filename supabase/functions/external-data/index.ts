@@ -136,24 +136,21 @@ const PAPEIS_CADASTRO_EXTERNO = new Set([
 
 /** FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
  * membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
- * listagem exige papel com acesso comercial/operacional no vínculo ativo. */
-async function temPapelDeCadastro(
-  client: SupabaseClient,
-  papeisDosVinculos: ReadonlyArray<{ empresa_id: string; ativo: boolean }>
-): Promise<boolean> {
-  const vinculosAtivos = papeisDosVinculos.filter((v) => v.ativo);
-  if (vinculosAtivos.length === 0) return false;
+ * listagem exige papel com acesso comercial/operacional no vínculo ativo.
+ * A coluna é `user_empresas.role` (a `papel` foi aposentada em
+ * 20261214001000_aposenta_rotulos_app_role.sql). As leituras abaixo saem com a
+ * sessão do usuário, então o RLS já devolve só os vínculos dele. */
+async function temPapelDeCadastro(client: SupabaseClient): Promise<boolean> {
+  const papeis = new Set<string>();
 
-  // Papel por empresa (coluna real da tabela: `user_empresas.role`).
-  const { data: empresas, error: erroEmpresas } = await client
+  const { data: vinculos, error: erroVinculos } = await client
     .from('user_empresas')
     .select('role')
     .eq('ativo', true);
-  const papeis = new Set<string>();
-  if (!erroEmpresas) {
-    for (const linha of (empresas ?? []) as Array<{ role: string | null }>) {
-      if (linha.role) papeis.add(linha.role);
-    }  }
+  if (erroVinculos) return false;
+  for (const linha of (vinculos ?? []) as Array<{ role: string | null }>) {
+    if (linha.role) papeis.add(linha.role);
+  }
 
   // Papel global (`user_roles`), usado por admin/master.
   const { data: roles, error: erroRoles } = await client.from('user_roles').select('role');
@@ -215,7 +212,8 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
       // membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
       // listagem exige papel com acesso comercial/operacional.
-      if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {        return problem(
+      if (!(await temPapelDeCadastro(localSupabase))) {
+        return problem(
           req,
           'FORBIDDEN',
           'Papel sem permissão para consultar o cadastro externo de clientes e fornecedores.'
@@ -302,6 +300,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // FIN-01: `*` trazia a linha inteira da empresa externa (e-mails, telefones,
       // campos internos). Só vai para o navegador a lista mínima usada pela UI.
       const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade${isCliente ? ',observacoes,vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
+
       // Measure external query time
       const queryStart = performance.now();
 
