@@ -117,7 +117,7 @@
     },
     {
       "id": "gate-migrations",
-      "kind": "tool",
+      "kind": "legacy",
       "files": [
         "scripts/check-migrations.mjs"
       ],
