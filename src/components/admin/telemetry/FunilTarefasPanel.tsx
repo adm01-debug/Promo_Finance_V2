@@ -3,10 +3,6 @@ import { useFunilTarefas7d } from '@/hooks/useViews';
 import { Filter, ListChecks } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-<<<<<<< HEAD
-import { formatarDuracao } from './formatar-duracao';
-=======
->>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
 
 const ROTULO_TAREFA: Record<string, string> = {
   conta_pagar_nova: 'Lançar conta a pagar',
@@ -15,8 +11,6 @@ const ROTULO_TAREFA: Record<string, string> = {
   aprovacao: 'Aprovar pagamento',
 };
 
-<<<<<<< HEAD
-=======
 function formatarDuracao(ms: number | null): string {
   if (ms === null) return '—';
   if (ms >= 60000) return `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`;
@@ -24,7 +18,6 @@ function formatarDuracao(ms: number | null): string {
   return `${Math.round(ms)}ms`;
 }
 
->>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
 /**
  * N-157: funil das tarefas-núcleo nos últimos 7 dias — quantas começaram,
  * quantas terminaram, taxa de conclusão e p50/p75 do tempo até concluir.
