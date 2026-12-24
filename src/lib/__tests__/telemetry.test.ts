@@ -494,7 +494,7 @@ describe('eventos de navegação (N-151/N-152)', () => {
   });
 
   it('descarta os eventos de navegação quando ninguém está autenticado', async () => {
-    getUser.mockResolvedValue({ data: { user: null } });
+    getUser.mockResolvedValue({ data: { user: null } } as never);
     const mod = await carregar();
     mod.initTelemetry();
     mod.reportNavEvent('nav_page_view', { from: '/contas-pagar', duracaoMs: 5 });
