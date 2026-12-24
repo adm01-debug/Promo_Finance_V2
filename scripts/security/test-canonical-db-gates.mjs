@@ -838,6 +838,9 @@ export function evaluateWriteWithoutRolePolicies(
     const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
     if (comPapel.length === 0) continue;
     for (const frouxa of policies) {
+      // RESTRICTIVE so restringe: uma irmã `false` (ex.: _sem_delete) bloqueia a
+      // ação em vez de anular a permissiva, então não é frouxa para este gate.
+      if (isRestrictive(frouxa)) continue;
       if (isTruthyFlag(frouxa.temPapel ?? frouxa.tem_papel) || allowedKeys.has(policyKey(frouxa))) {
         continue;
       }
