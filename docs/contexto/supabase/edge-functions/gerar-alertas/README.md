@@ -4,7 +4,7 @@
 |---|---|
 | nome | gerar-alertas |
 | status | ACTIVE |
-| versão | 177 |
+| versão | 178 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-alertas/index.ts |
 | import_map |  |

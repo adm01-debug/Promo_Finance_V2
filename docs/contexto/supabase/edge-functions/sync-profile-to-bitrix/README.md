@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-profile-to-bitrix |
 | status | ACTIVE |
-| versão | 179 |
+| versão | 180 |
 | verify_jwt | sim |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sync-profile-to-bitrix/index.ts |
 | import_map |  |
