@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `584aa70184239009a67aee7649d2b9a626eec6dd` (2026-12-24T04:39:19Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b632fe890f560cbc455d834abc7c8f23b9ab50f3` (2026-12-24T05:38:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3278), SQL (1360), Markdown (264), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3278), SQL (1361), Markdown (264), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5283 |
+| arquivos_total | 5284 |
 | arquivos_codigo | 3425 |
 | linhas_codigo | 585520 |
 | rotas | 136 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 124 |
 | tabelas | 365 |
-| migrations | 1259 |
+| migrations | 1260 |
 | cron_jobs | 42 |
 | testes | 1025 |
 | workflows | 22 |
@@ -505,7 +505,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (25)
-- docs/qa/05-PROGRESSO.md (16)
+- docs/qa/05-PROGRESSO.md (15)
 - env.manifest.json (15)
 - scripts/integrity/baseline/expected-policies.json (15)
 - .github/workflows/ci.yml (13)
@@ -692,6 +692,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `b632fe8` fix: auditoria tributária grava a ação no tipo real da coluna (#1304)
 - 2026-12-24 `584aa70` fix: alerta de performance repetido não avisa de novo em 24 h (#1303)
 - 2026-12-24 `65d91b6` feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)
 - 2026-12-24 `3a0836c` docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)
@@ -706,7 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `69e0b5a` chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)
 - 2026-12-23 `f186901` feat(cp14): portal publico do cliente final por link com token (#1310)
 - 2026-12-23 `d3a1ef3` feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)
-- 2026-12-23 `299dc83` fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

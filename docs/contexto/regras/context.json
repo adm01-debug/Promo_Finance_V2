@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "584aa70184239009a67aee7649d2b9a626eec6dd",
+  "sha": "b632fe890f560cbc455d834abc7c8f23b9ab50f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 05:18 UTC",
-  "files_total": 5317,
-  "code_files": 4786,
-  "code_lines": 682946
+  "generated_at": "2026-12-24 07:53 UTC",
+  "files_total": 5318,
+  "code_files": 4787,
+  "code_lines": 682990
  },
  "version": "1.3.2",
- "facts_hash": "b4cac9b4509835f5",
+ "facts_hash": "fab0d47940d15059",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1776,
    ".tsx": 1501,
-   ".sql": 1360,
+   ".sql": 1361,
    ".mjs": 86,
    ".py": 46,
    ".js": 16,
@@ -45539,10 +45539,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209170000_fix_audit_tributario_cast.sql",
+    "src": "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.auditoria_tributaria (empresa_id, user_id, user_email, acao, entidade_tipo, entidade_id, payload_anterior, payload_novo, criado_em) VALUES ( COALESCE(NEW.empresa_id, OLD.empresa_id), auth.uid(), (auth.jwt() ->> 'email'), lower(TG_OP)::public.acao_auditoria_tributaria, TG_TABLE_NAME, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, now() ); RETURN COALESCE(NEW, OLD); END;",
+    "body": "DECLARE v_acao public.auditoria_tributaria.acao%TYPE := lower(TG_OP); BEGIN INSERT INTO public.auditoria_tributaria (empresa_id, user_id, user_email, acao, entidade_tipo, entidade_id, payload_anterior, payload_novo, criado_em) VALUES ( COALESCE(NEW.empresa_id, OLD.empresa_id), auth.uid(), (auth.jwt() ->> 'email'), v_acao, TG_TABLE_NAME, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, now() ); RETURN COALESCE(NEW, OLD); END;",
     "raises": [],
     "tables": [
      "auditoria_tributaria"
@@ -60540,6 +60540,7 @@
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
+   "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -86987,8 +86988,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1259,
-   "lines": 105563,
+   "files": 1260,
+   "lines": 105607,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -192974,10 +192975,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209170000_fix_audit_tributario_cast.sql",
+    "src": "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.auditoria_tributaria (empresa_id, user_id, user_email, acao, entidade_tipo, entidade_id, payload_anterior, payload_novo, criado_em) VALUES ( COALESCE(NEW.empresa_id, OLD.empresa_id), auth.uid(), (auth.jwt() ->> 'email'), lower(TG_OP)::public.acao_auditoria_tributaria, TG_TABLE_NAME, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, now() ); RETURN COALESCE(NEW, OLD); END;",
+    "body": "DECLARE v_acao public.auditoria_tributaria.acao%TYPE := lower(TG_OP); BEGIN INSERT INTO public.auditoria_tributaria (empresa_id, user_id, user_email, acao, entidade_tipo, entidade_id, payload_anterior, payload_novo, criado_em) VALUES ( COALESCE(NEW.empresa_id, OLD.empresa_id), auth.uid(), (auth.jwt() ->> 'email'), v_acao, TG_TABLE_NAME, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, now() ); RETURN COALESCE(NEW, OLD); END;",
     "raises": [],
     "tables": [
      "auditoria_tributaria"
@@ -325155,6 +325156,10 @@
    "path": "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
    "lines": 18
   },
+  "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql": {
+   "path": "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
+   "lines": 44
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -325410,10 +325415,19 @@
   }
  },
  "git": {
-  "sha": "584aa70184239009a67aee7649d2b9a626eec6dd",
+  "sha": "b632fe890f560cbc455d834abc7c8f23b9ab50f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b632fe8",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix: auditoria tributária grava a ação no tipo real da coluna (#1304)",
+    "files": [
+     "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql"
+    ]
+   },
    {
     "sha": "584aa70",
     "date": "2026-12-24",
@@ -325775,15 +325789,6 @@
      "src/components/cobranca/AcordoParcelamentoDialog.tsx",
      "src/components/cobranca/__tests__/AcordoParcelamentoDialog.revisao.test.tsx"
     ]
-   },
-   {
-    "sha": "001a941",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(ci): ignora GHSA-wp8c-jm64-5g84 do parse5 via jsdom (devDependency) (#1276)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -325804,16 +325809,16 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "supabase/functions/copilot-global/index.ts",
     2
    ],
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
+    1
    ],
    [
     "supabase/functions/notify-performance-alert/index.test.ts",

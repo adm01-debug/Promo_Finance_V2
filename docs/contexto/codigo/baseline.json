@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "584aa70184239009a67aee7649d2b9a626eec6dd",
+  "commit": "b632fe890f560cbc455d834abc7c8f23b9ab50f3",
   "branch": "main",
-  "data_commit": "2026-12-24T04:39:19Z",
+  "data_commit": "2026-12-24T05:38:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b632fe8",
+    "data": "2026-12-24",
+    "assunto": "fix: auditoria tributária grava a ação no tipo real da coluna (#1304)"
+   },
    {
     "sha": "584aa70",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "a2976d8",
     "data": "2026-12-22",
     "assunto": "feat(ux): recentes e favoritos por empresa (N-196) (#1287)"
-   },
-   {
-    "sha": "1ad9dbd",
-    "data": "2026-12-22",
-    "assunto": "feat(ux): polling pausado fora de foco (N-195) (#1289)"
    }
   ],
-  "arquivos_mudados_7d": 191,
+  "arquivos_mudados_7d": 180,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "env.manifest.json",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5283,
+  "arquivos_total": 5284,
   "arquivos_codigo": 3425,
   "linhas_codigo": 585520,
   "rotas": 136,
@@ -338,7 +338,7 @@
   "hooks": 352,
   "edge_functions": 124,
   "tabelas": 365,
-  "migrations": 1259,
+  "migrations": 1260,
   "cron_jobs": 42,
   "testes": 1025,
   "workflows": 22,
