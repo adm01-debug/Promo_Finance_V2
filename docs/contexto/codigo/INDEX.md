@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d770b99a1a682ff82a3647ce6e6e3e890c474bd7` (2026-12-24T11:27:11Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90c6209bf693c35bd68ede089eebfd8cf2c9b284` (2026-12-24T12:45:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3280), SQL (1363), Markdown (264), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3280), SQL (1363), Markdown (268), JSON (104), JavaScript (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5288 |
+| arquivos_total | 5292 |
 | arquivos_codigo | 3427 |
 | linhas_codigo | 585868 |
 | rotas | 136 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1027 |
 | workflows | 22 |
 | scripts | 137 |
-| docs_md | 264 |
+| docs_md | 268 |
 
 ## Onde ficam as coisas
 - telas: src/pages (133)
@@ -688,10 +688,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/migracao (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-design (4), docs/migracao (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `90c6209` chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)
 - 2026-12-24 `d770b99` feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)
 - 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
 - 2026-12-24 `df1e127` fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)
@@ -706,7 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `2d52951` feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)
 - 2026-12-23 `83ef226` fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)
 - 2026-12-23 `d108d78` fix: glossário tributário mostra erro em vez de "nenhum termo" quando a consulta falha (#1323)
-- 2026-12-23 `5391976` fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

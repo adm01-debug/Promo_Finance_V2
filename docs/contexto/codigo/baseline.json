@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d770b99a1a682ff82a3647ce6e6e3e890c474bd7",
+  "commit": "90c6209bf693c35bd68ede089eebfd8cf2c9b284",
   "branch": "main",
-  "data_commit": "2026-12-24T11:27:11Z",
+  "data_commit": "2026-12-24T12:45:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "90c6209",
+    "data": "2026-12-24",
+    "assunto": "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)"
+   },
    {
     "sha": "d770b99",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "d8668fb",
     "data": "2026-12-22",
     "assunto": "chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)"
-   },
-   {
-    "sha": "5a244b2",
-    "data": "2026-12-22",
-    "assunto": "feat(ia): as funções de ia do finance passam da openrouter para o deepseek (#1270)"
    }
   ],
-  "arquivos_mudados_7d": 188,
+  "arquivos_mudados_7d": 192,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5288,
+  "arquivos_total": 5292,
   "arquivos_codigo": 3427,
   "linhas_codigo": 585868,
   "rotas": 136,
@@ -343,7 +343,7 @@
   "testes": 1027,
   "workflows": 22,
   "scripts": 137,
-  "docs_md": 264
+  "docs_md": 268
  },
  "por_pasta": {
   "docs/auditoria": {
