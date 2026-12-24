@@ -116,6 +116,23 @@
       ]
     },
     {
+      "id": "gate-migrations",
+      "kind": "tool",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "prepush",
+        "PR"
+      ],
+      "reason": "Gate de migration: reprova arquivo fora do ledger, data invalida ou colisao de timestamp entre PRs. Vinha da PR #1321 e chegou aqui junto do kit."
+    },
+    {
       "id": "hook-original-d2bc4bbf14ea",
       "kind": "legacy",
       "files": [
