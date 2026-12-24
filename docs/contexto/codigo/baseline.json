@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b632fe890f560cbc455d834abc7c8f23b9ab50f3",
+  "commit": "df1e127acd7aaee0d1104a5b2b8d17921eed5d1e",
   "branch": "main",
-  "data_commit": "2026-12-24T05:38:45Z",
+  "data_commit": "2026-12-24T07:27:02Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "df1e127",
+    "data": "2026-12-24",
+    "assunto": "fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)"
+   },
    {
     "sha": "b632fe8",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f01c55c",
     "data": "2026-12-22",
     "assunto": "feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)"
-   },
-   {
-    "sha": "a2976d8",
-    "data": "2026-12-22",
-    "assunto": "feat(ux): recentes e favoritos por empresa (N-196) (#1287)"
    }
   ],
-  "arquivos_mudados_7d": 180,
+  "arquivos_mudados_7d": 184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -202,16 +202,16 @@
     "mudancas": 25
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "env.manifest.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 15
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/Cobrancas.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/copilot-global/index.ts",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5284,
-  "arquivos_codigo": 3425,
-  "linhas_codigo": 585520,
+  "arquivos_total": 5286,
+  "arquivos_codigo": 3426,
+  "linhas_codigo": 585621,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,9 +338,9 @@
   "hooks": 352,
   "edge_functions": 124,
   "tabelas": 365,
-  "migrations": 1260,
+  "migrations": 1261,
   "cron_jobs": 42,
-  "testes": 1025,
+  "testes": 1026,
   "workflows": 22,
   "scripts": 137,
   "docs_md": 264
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 414,
-   "linhas": 78437
+   "arquivos": 415,
+   "linhas": 78538
   },
   "supabase/tests": {
    "arquivos": 2,

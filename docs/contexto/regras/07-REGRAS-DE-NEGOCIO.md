@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b632fe890f` · branch `main` · 2026-12-24 07:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df1e127acd` · branch `main` · 2026-12-24 09:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5377,7 +5377,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MVA_MAXIMA` | `3` | `src/lib/tributario/icms/overlay-mva.ts` |
 | `INTERNA_MAX` | `0.4` | `src/lib/tributario/icms/overlay.ts` |
 | `INTERNA_MIN` | `0.01` | `src/lib/tributario/icms/overlay.ts` |
-| … +219 linhas — lista completa em `context.json` | | |
+| … +221 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

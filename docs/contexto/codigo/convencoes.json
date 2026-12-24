@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (700)",
-   "outro (157)",
+   "outro (158)",
    "co-localizado (*.test) (109)"
   ],
   "edge_functions": "supabase/functions",
@@ -45,7 +45,7 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (81%)"
  },
- "barrels_index": 45,
+ "barrels_index": 46,
  "extensao_componentes": [
   ".tsx (1107)"
  ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)",
    "fix: auditoria tributária grava a ação no tipo real da coluna (#1304)",
    "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)",
    "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)",
-   "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)",
-   "feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)"
+   "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

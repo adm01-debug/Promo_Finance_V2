@@ -3289,7 +3289,7 @@
    "nome": "n8n-dispatch",
    "entrada": "supabase/functions/n8n-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 208,
+   "linhas": 264,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3301,6 +3301,7 @@
    ],
    "rpcs": [],
    "env": [
+    "N8N_ALLOWED_HOSTS",
     "N8N_DISPATCH_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3322,7 +3323,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "nfe-upload-certificado",

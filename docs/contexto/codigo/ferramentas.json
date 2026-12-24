@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3278)",
-   "SQL (1361)",
+   "TypeScript (3279)",
+   "SQL (1362)",
    "Markdown (264)",
    "JSON (104)",
    "JavaScript (104)",
@@ -1537,6 +1537,7 @@
    "INTEGRACOES_DESATIVADAS",
    "MAPBOX_ACCESS_TOKEN",
    "MFA_ADMIN_ENFORCED",
+   "N8N_ALLOWED_HOSTS",
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "NFE_CERT_MASTER_KEY_PREV",
@@ -1940,6 +1941,10 @@
     "arquivos": 1
    },
    {
+    "host": "automacoes.local",
+    "arquivos": 1
+   },
+   {
     "host": "banco.bradesco",
     "arquivos": 1
    },
@@ -2077,6 +2082,14 @@
    },
    {
     "host": "maintenance.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "n8n.promobrindes.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "n8n.promobrindes.com.br.evil.com",
     "arquivos": 1
    },
    {

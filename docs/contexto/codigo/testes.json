@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1025,
+ "total": 1026,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 919
+  "unit": 920
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 157
+   "arquivos": 158
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8890,6 +8890,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/n8n-dispatch/allowlist_test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/n8n-dispatch/index.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/nfe-vinculo-proxy/index_test.ts",
    "tipo": "unit",
    "linhas": 140,
@@ -10267,6 +10276,7 @@
   "supabase/functions/monitor-health/index.ts": 1,
   "supabase/functions/n8n-callback/create-task.ts": 1,
   "supabase/functions/n8n-callback/index.ts": 1,
+  "supabase/functions/n8n-dispatch/index.ts": 1,
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
   "supabase/functions/notify-performance-alert/index.ts": 1,
   "supabase/functions/observabilidade-banco/index.ts": 1,
@@ -10645,7 +10655,6 @@
    "insights-relatorio",
    "log-sped-bitrix24",
    "monitorar-erros-frontend",
-   "n8n-dispatch",
    "nfe-upload-certificado",
    "notify-saved-filter",
    "overlay-rejeicoes-auditoria",
