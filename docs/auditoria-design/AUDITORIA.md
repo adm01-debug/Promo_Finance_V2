@@ -3924,5 +3924,7 @@ Defeitos de função ou de dado, vistos no caminho. Nenhum virou etapa.
 - **"Saldo Projetado" negativo em verde** no painel por empresa: o código manda vermelho (`src/components/dashboard-empresa/EmpresaKpis.tsx:79`) e a imagem mostrou verde. Causa não confirmada.
 - **Anexos A e B de estados e itens marcados "varredura".** Conferidos por amostra, não um a um.
 - **Rota nova `/portal/:token`.** Entrou na `main` no commit `f186901` (`src/pages/PortalClientePublico.tsx:1`) depois das medições; não foi renderizada nem conta nas 135 rotas.
+- **Tela de Compras.** Foi desligada na `main` depois das medições (PR #1299, commit `2d52951`): hoje mostra só um aviso e saiu do menu. Os achados de `/compras` deste documento descrevem a versão antiga e não têm etapa no plano.
+- **Linhas citadas.** Todo `arquivo:linha` deste documento vale para o commit `f186901`.
 
 <!-- prettier-ignore-end -->
