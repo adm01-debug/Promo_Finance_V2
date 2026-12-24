@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "815e77dc96ddd33dfa3acdfc9f6390b30b18f18d",
+  "commit": "d3a86e345e63b6c4fa33089873257340256b64ca",
   "branch": "main",
-  "data_commit": "2026-12-24T14:30:50Z",
+  "data_commit": "2026-12-24T15:28:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d3a86e3",
+    "data": "2026-12-24",
+    "assunto": "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)"
+   },
    {
     "sha": "815e77d",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "e5ae243",
     "data": "2026-12-22",
     "assunto": "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)"
-   },
-   {
-    "sha": "9ffce89",
-    "data": "2026-12-22",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)"
    }
   ],
-  "arquivos_mudados_7d": 195,
+  "arquivos_mudados_7d": 204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 200
+    "mudancas": 206
    },
    {
     "pasta": "src/components/admin",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
@@ -238,16 +238,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/ci/kpi.json",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5292,
   "arquivos_codigo": 3427,
-  "linhas_codigo": 585962,
+  "linhas_codigo": 586037,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 416,
-   "linhas": 78879
+   "linhas": 78954
   },
   "supabase/tests": {
    "arquivos": 2,

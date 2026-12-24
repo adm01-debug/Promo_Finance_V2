@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `815e77dc96` · branch `main` · 2026-12-24 15:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3a86e345e` · branch `main` · 2026-12-24 16:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4600,6 +4600,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
   ```
+- **calcularDigitoVerificadorChave(chave: string)** — `supabase/functions/_shared/sefaz/parser.ts`
+  ```
+  const pesos = [2, 3, 4, 5, 6, 7, 8, 9]; let soma = 0; for (let i = chave.length - 1, peso = 0; i >= 0; i--, peso++) { soma += Number(chave[i]) * pesos[peso % 8]; } const resto = soma % 11; return resto < 2 ? '0' : String(11 - resto);
+  ```
 - **converterValor(bruto: unknown)** — `supabase/functions/_shared/venda/regras.ts`
   ```
   if (bruto === null || bruto === undefined || bruto === '') return null; const n = typeof bruto === 'number' ? bruto : Number(String(bruto).replace(',', '.')); if (!Number.isFinite(n) || n < 0) return null; return Math.round(n * 100) / 100;
@@ -6232,7 +6236,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7646 testes em 795 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7650 testes em 795 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

@@ -9035,11 +9035,11 @@
   {
    "arquivo": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
    "tipo": "unit",
-   "linhas": 34,
+   "linhas": 80,
    "testa": [
     "supabase/functions/_shared/sefaz/parser.ts"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/sefaz-dfe-puxar/__tests__/puller_test.ts",

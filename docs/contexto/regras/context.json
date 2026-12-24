@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "815e77dc96ddd33dfa3acdfc9f6390b30b18f18d",
+  "sha": "d3a86e345e63b6c4fa33089873257340256b64ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 15:35 UTC",
+  "generated_at": "2026-12-24 16:31 UTC",
   "files_total": 5326,
   "code_files": 4791,
-  "code_lines": 683677
+  "code_lines": 683752
  },
  "version": "1.3.2",
- "facts_hash": "e1df0502c6091ee7",
+ "facts_hash": "22d6950d20333ff8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -86838,7 +86838,7 @@
   {
    "module": "supabase/functions",
    "files": 416,
-   "lines": 79295,
+   "lines": 79370,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -145561,6 +145561,12 @@
     "body": "if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;"
    },
    {
+    "file": "supabase/functions/_shared/sefaz/parser.ts",
+    "name": "calcularDigitoVerificadorChave",
+    "params": "chave: string",
+    "body": "const pesos = [2, 3, 4, 5, 6, 7, 8, 9]; let soma = 0; for (let i = chave.length - 1, peso = 0; i >= 0; i--, peso++) { soma += Number(chave[i]) * pesos[peso % 8]; } const resto = soma % 11; return resto < 2 ? '0' : String(11 - resto);"
+   },
+   {
     "file": "supabase/functions/_shared/venda/regras.ts",
     "name": "converterValor",
     "params": "bruto: unknown",
@@ -178783,6 +178789,22 @@
    {
     "file": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
     "name": "parseDoc devolve null para XML sem schema conhecido"
+   },
+   {
+    "file": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
+    "name": "chaveAcessoValida aceita chave real publicada e recusa DV errado"
+   },
+   {
+    "file": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
+    "name": "parseDoc recusa procNFe com chave de DV invalido"
+   },
+   {
+    "file": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
+    "name": "parseDoc recusa resNFe com chave de DV invalido"
+   },
+   {
+    "file": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
+    "name": "parseDoc aceita as fixtures com o DV corrigido"
    },
    {
     "file": "supabase/functions/sefaz-dfe-puxar/__tests__/puller_test.ts",
@@ -305693,12 +305715,14 @@
   },
   "supabase/functions/_shared/sefaz/parser.ts": {
    "path": "supabase/functions/_shared/sefaz/parser.ts",
-   "lines": 140,
+   "lines": 165,
    "exports": [
     "type SchemaTipo",
     "interface ParsedNFe",
     "interface ParsedEvento",
     "type ParsedDoc",
+    "function calcularDigitoVerificadorChave",
+    "function chaveAcessoValida",
     "function detectSchema",
     "function parseDoc"
    ],
@@ -305711,7 +305735,14 @@
    "rule_comments": [
     "* Extrai apenas os campos que o banco precisa para popular `nfe_recebidas`"
    ],
-   "doc": "Parser de documentos DFe (procNFe, resNFe, procEventoNFe, resEvento). Extrai apenas os campos que o banco precisa para popular `nfe_recebidas` e `nfe_eventos`. Nunca lança em campos ausentes — devolve `null` e deixa a decisão de descartar/aceitar para o puxador."
+   "doc": "Parser de documentos DFe (procNFe, resNFe, procEventoNFe, resEvento). Extrai apenas os campos que o banco precisa para popular `nfe_recebidas` e `nfe_eventos`. Nunca lança em campos ausentes — devolve `null` e deixa a decisão de descartar/aceitar para o puxador.",
+   "calc_fns": [
+    {
+     "name": "calcularDigitoVerificadorChave",
+     "params": "chave: string",
+     "body": "const pesos = [2, 3, 4, 5, 6, 7, 8, 9]; let soma = 0; for (let i = chave.length - 1, peso = 0; i >= 0; i--, peso++) { soma += Number(chave[i]) * pesos[peso % 8]; } const resto = soma % 11; return resto < 2 ? '0' : String(11 - resto);"
+    }
+   ]
   },
   "supabase/functions/_shared/sefaz/pfx.ts": {
    "path": "supabase/functions/_shared/sefaz/pfx.ts",
@@ -313338,7 +313369,7 @@
   },
   "supabase/functions/guardar-xml-nfe-autorizada/index.ts": {
    "path": "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-   "lines": 339,
+   "lines": 343,
    "exports": [
     "interface CorpoRequisicao",
     "interface Dependencias",
@@ -316497,12 +316528,16 @@
   },
   "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts": {
    "path": "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
-   "lines": 35,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "detectSchema identifica procNFe, resNFe e procEventoNFe",
     "parseDoc extrai chave de 44 dígitos de procNFe",
-    "parseDoc devolve null para XML sem schema conhecido"
+    "parseDoc devolve null para XML sem schema conhecido",
+    "chaveAcessoValida aceita chave real publicada e recusa DV errado",
+    "parseDoc recusa procNFe com chave de DV invalido",
+    "parseDoc recusa resNFe com chave de DV invalido",
+    "parseDoc aceita as fixtures com o DV corrigido"
    ]
   },
   "supabase/functions/sefaz-dfe-puxar/__tests__/puller_test.ts": {
@@ -325789,10 +325824,27 @@
   }
  },
  "git": {
-  "sha": "815e77dc96ddd33dfa3acdfc9f6390b30b18f18d",
+  "sha": "d3a86e345e63b6c4fa33089873257340256b64ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d3a86e3",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)",
+    "files": [
+     "supabase/functions/_shared/sefaz/__fixtures__/procEventoNFe-ciencia.xml",
+     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-duplicada.xml",
+     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ibscbs-2026.xml",
+     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ok.xml",
+     "supabase/functions/_shared/sefaz/__fixtures__/resNFe-resumo.xml",
+     "supabase/functions/_shared/sefaz/parser.ts",
+     "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
+     "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
+     "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts"
+    ]
+   },
    {
     "sha": "815e77d",
     "date": "2026-12-24",
@@ -326133,18 +326185,6 @@
      ".github/workflows/graphify-diario.yml",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "f01c55c",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(ux): favorito guarda a visao, nao so a rota (N-197) (#1290)",
-    "files": [
-     "src/components/layout/sidebar/RecentAndFavorites.tsx",
-     "src/components/providers/NavigationTracker.tsx",
-     "src/hooks/__tests__/useRecentItems.visao.test.tsx",
-     "src/hooks/useRecentItems.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -326173,6 +326213,42 @@
     2
    ],
    [
+    "supabase/functions/_shared/sefaz/__fixtures__/procEventoNFe-ciencia.xml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sefaz/__fixtures__/procNFe-duplicada.xml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ibscbs-2026.xml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ok.xml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sefaz/__fixtures__/resNFe-resumo.xml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sefaz/parser.ts",
+    1
+   ],
+   [
+    "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
+    1
+   ],
+   [
     ".impeccable/hook.cache.json",
     1
    ],
@@ -326190,42 +326266,6 @@
    ],
    [
     "docs/auditoria-design/PADRAO-ALVO.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
-    1
-   ],
-   [
-    "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/mcp-query/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/mcp-query/index_test.ts",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "supabase/functions/n8n-dispatch/allowlist_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/n8n-dispatch/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
     1
    ]
   ]
