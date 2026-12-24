@@ -40,9 +40,11 @@
     },
     "edge/eventos-despachante": {
       "destino": "supabase/functions/eventos-despachante",
-      "hash": "b6798a3ec802282bbdd6a3292cca382ee577b7a7764c61f551128aa9d76137b4",
+      "hash": "aaeaa8f985c6a2cc7ffeb809e36b0f9a329bff10bfe0f6905986c85ddfde7886",
       "arquivos": {
-        "index.ts": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
+        "index.ts": "3b18a45dfbdcf43aafcb6a0ab22804362fde7cf08b7dcc5dde9c7cf5bb69ad85",
+        "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d",
+        "segredo-cron_test.ts": "952fcce8fee95a417ec3bdc958d2147548bdd85ed54854cbd603d3903eefe011"
       }
     },
     "sql": {
