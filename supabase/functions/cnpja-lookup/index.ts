@@ -147,9 +147,15 @@ Deno.serve(
 
       // Cliente admin para cache e rate limit
       const admin = createClient(supabaseUrl, serviceRoleKey);
+<<<<<<< HEAD
 
       // `somenteCache`: o cadastro já aberto quer só a situação já conhecida —
       // não gasta rate limit nem chama o provedor.
+=======
+      // 1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).
+      // FIS-35: `somenteCache` — o cadastro já aberto só quer a situação
+      // já conhecida: não gasta rate limit nem chama o provedor.
+>>>>>>> d53a14733 (feat(fis35): absorve #1279 — selo de situacao cadastral lido do cache)
       const somenteCache = validation.data.somenteCache === true;
       // `force`: reconsulta manual — pula o cache, mas o rate limit segue valendo.
       const forcarReconsulta = validation.data.force === true;
@@ -181,7 +187,11 @@ Deno.serve(
       }
 
       if (somenteCache) {
+<<<<<<< HEAD
         // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
+=======
+        // Sem cache: o cadastro fica sem selo em vez de consumir cota do provedor.
+>>>>>>> d53a14733 (feat(fis35): absorve #1279 — selo de situacao cadastral lido do cache)
         logger.info('cache_miss_somente_cache', {
           duration_ms: Date.now() - t0,
           status_code: 200,
