@@ -8,7 +8,7 @@ function cenario(
     empresaAtiva?: boolean;
     env?: Record<string, string>;
     /** Vínculos do usuário (padrão: admin ativo na empresa-1). */
-    vinculos?: Array<{ empresa_id: string; ativo: boolean; papel?: string }>;
+    vinculos?: Array<{ empresa_id: string; ativo: boolean; role?: string }>;
   } = {}
 ) {
   const externos: string[] = [];
@@ -70,7 +70,7 @@ Deno.test('external-data: usuário sem papel de cadastro é 403 e não abre o ba
 
 Deno.test('external-data: papel do vínculo é suficiente mesmo sem user_roles (FIN-01)', async () => {
   const { handler } = cenario({
-    vinculos: [{ empresa_id: 'empresa-1', ativo: true, papel: 'financeiro' }],
+    vinculos: [{ empresa_id: 'empresa-1', ativo: true, role: 'financeiro' }],
   });
   const r = await invoke(handler, { method: 'GET', path, headers: autenticado });
   assertEquals(r.status, 200);
