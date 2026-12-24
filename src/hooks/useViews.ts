@@ -198,11 +198,57 @@ export function useFrontendPerformance24h() {
   });
 }
 
+<<<<<<< HEAD
 export interface FunilTarefa7d {
+=======
+// Hook para vw_navegacao_7d (N-151: uso de cada rota e do Voltar nos
+// últimos 7 dias; agregado no banco para não truncar a leitura crua em 1.000
+// linhas). RLS: a view herda a policy de admin da tabela base.
+export interface NavegacaoRota7d {
+  url: string;
+  visitas: number;
+  permanencia_media_ms: number;
+}
+
+export interface NavegacaoVoltar7d {
+  origem: string;
+  metodo: string;
+  voltas: number;
+}
+
+export function useNavegacao7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('vw_navegacao_7d' as never).select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoRota7d[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
+export function useNavegacaoVoltar7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-voltar-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('vw_navegacao_voltar_7d' as never).select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoVoltar7d[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
+export interface FunilTarefaResumo {
+>>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
   tarefa: string;
   iniciadas: number;
   concluidas: number;
   abandonadas: number;
+<<<<<<< HEAD
   p50Ms: number | null;
   p75Ms: number | null;
   /** Concluidas / (iniciadas + abandonadas), em %. 0 sem eventos. */
@@ -263,19 +309,90 @@ export function resumirFunil(eventos: EventoFunilCru[]): FunilTarefa7d[] {
 }
 
 // N-157: funil das tarefas-nucleo (lancar conta, conciliar, aprovar) em 7 dias.
+=======
+  taxaConclusao: number;
+  p50Ms: number | null;
+  p75Ms: number | null;
+}
+
+/** Percentil por interpolação linear sobre lista já ordenada. */
+export function percentil(ordenados: number[], p: number): number | null {
+  if (ordenados.length === 0) return null;
+  if (ordenados.length === 1) return ordenados[0];
+  const pos = (ordenados.length - 1) * p;
+  const base = Math.floor(pos);
+  const resto = pos - base;
+  const proximo = ordenados[Math.min(base + 1, ordenados.length - 1)];
+  return Math.round(ordenados[base] + resto * (proximo - ordenados[base]));
+}
+
+/**
+ * Agrega os eventos brutos do funil (N-157) em p50/p75 do tempo até concluir e
+ * taxa de conclusão por tarefa. Pura para poder ser testada sem banco.
+ */
+export function resumirFunil(
+  linhas: { rating: string | null; navigation_type: string | null; value: number | null }[]
+): FunilTarefaResumo[] {
+  const porTarefa = new Map<
+    string,
+    { iniciadas: number; concluidas: number[]; abandonadas: number }
+  >();
+  for (const linha of linhas) {
+    const tarefa = linha.rating;
+    if (!tarefa) continue;
+    const atual = porTarefa.get(tarefa) ?? { iniciadas: 0, concluidas: [], abandonadas: 0 };
+    if (linha.navigation_type === 'iniciar') atual.iniciadas += 1;
+    else if (linha.navigation_type === 'concluir') atual.concluidas.push(Number(linha.value ?? 0));
+    else if (linha.navigation_type === 'abandonar') atual.abandonadas += 1;
+    porTarefa.set(tarefa, atual);
+  }
+
+  return [...porTarefa.entries()]
+    .map(([tarefa, v]) => {
+      const tempos = [...v.concluidas].sort((a, b) => a - b);
+      const encerradas = v.concluidas.length + v.abandonadas;
+      return {
+        tarefa,
+        iniciadas: v.iniciadas,
+        concluidas: v.concluidas.length,
+        abandonadas: v.abandonadas,
+        taxaConclusao: encerradas > 0 ? (v.concluidas.length / encerradas) * 100 : 0,
+        p50Ms: percentil(tempos, 0.5),
+        p75Ms: percentil(tempos, 0.75),
+      };
+    })
+    .sort((a, b) => b.iniciadas - a.iniciadas);
+}
+
+/** Funil das tarefas-núcleo nos últimos 7 dias (N-157). */
+>>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
 export function useFunilTarefas7d() {
   return useQuery({
     queryKey: ['views', 'funil-tarefas-7d'],
     queryFn: async () => {
       const desde = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data, error } = await supabase
+<<<<<<< HEAD
         .from('frontend_performance_logs' as never)
+=======
+        .from('frontend_performance_logs')
+>>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
         .select('rating, navigation_type, value')
         .eq('metric_name', 'task_funnel')
         .gte('created_at', desde)
         .limit(5000);
       if (error) throw error;
+<<<<<<< HEAD
       return resumirFunil((data ?? []) as unknown as EventoFunilCru[]);
+=======
+      return resumirFunil(
+        (data ?? []) as {
+          rating: string | null;
+          navigation_type: string | null;
+          value: number | null;
+        }[]
+      );
+>>>>>>> origin/claude/feat-recupera-funil-offline-261224-2350
     },
     staleTime: STALE_TIMES.dashboard,
     refetchInterval: 60000,
