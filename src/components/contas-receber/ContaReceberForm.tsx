@@ -190,10 +190,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
     }
   }, [conta, open, form]);
 
-  // N-157: abrir a criação é o início da tarefa "lançar conta a receber"; o
-  // fechamento sem gravar (requestClose) é abandono.
-  useFunilFormulario('conta_receber_nova', { aberto: open, editando: isEditing });
-
   const createMutation = useMutation({
     mutationFn: async (data: ContaReceberFormData) => {
       if (!user?.id) throw new Error('Usuário não autenticado');
