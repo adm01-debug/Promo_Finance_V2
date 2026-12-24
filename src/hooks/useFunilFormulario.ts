@@ -24,18 +24,22 @@ interface Opcoes {
 export function useFunilFormulario(tarefa: TarefaFunil, { aberto, editando, concluida }: Opcoes) {
   const estavaAberto = useRef(false);
   const concluidaRef = useRef(false);
+  const editandoRef = useRef(editando);
+  editandoRef.current = editando;
 
   useEffect(() => {
-    if (editando) return;
     if (aberto && !estavaAberto.current) {
-      iniciarTarefa(tarefa);
-      concluidaRef.current = false;
-    }
-    if (!aberto && estavaAberto.current && !concluidaRef.current) {
+      if (!editandoRef.current) {
+        iniciarTarefa(tarefa);
+        concluidaRef.current = false;
+      }
+    } else if (!aberto && estavaAberto.current && !concluidaRef.current) {
+      // `editando` sai da lista de dependencias para que o fechamento leia o
+      // valor atual: o formulario pode receber a conta e virar edicao no meio.
       abandonarTarefa(tarefa);
     }
     estavaAberto.current = aberto;
-  }, [aberto, editando, tarefa]);
+  }, [aberto, tarefa]);
 
   useEffect(() => {
     if (!concluida || editando || concluidaRef.current) return;

@@ -34,7 +34,8 @@ import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
-import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
+import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -132,10 +133,9 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     }
   }, [conta, open, form]);
 
-  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar".
-  useEffect(() => {
-    if (open && !isEditing) iniciarTarefa('conta_pagar_nova');
-  }, [open, isEditing]);
+  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar"; o
+  // fechamento sem gravar (requestClose) é abandono.
+  useFunilFormulario('conta_pagar_nova', { aberto: open, editando: isEditing });
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {
