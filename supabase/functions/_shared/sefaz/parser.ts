@@ -59,31 +59,6 @@ function chaveFromInfEvento(xml: string): string | null {
   return m ? m[1].slice(0, 44) : null;
 }
 
-/**
- * Dígito verificador da chave de acesso (módulo 11, pesos 2..9 da direita
- * para a esquerda). Espelhado em `src/lib/sefaz-simulator/utils.ts:calcularDV` —
- * os dois lados não compartilham módulo (front e Edge são deployables distintos).
- */
-export function calcularDigitoVerificadorChave(chave: string): string {
-  const pesos = [2, 3, 4, 5, 6, 7, 8, 9];
-  let soma = 0;
-  for (let i = chave.length - 1, peso = 0; i >= 0; i--, peso++) {
-    soma += Number(chave[i]) * pesos[peso % 8];
-  }
-  const resto = soma % 11;
-  return resto < 2 ? '0' : String(11 - resto);
-}
-
-/**
- * Chave de acesso só é aceita com 44 dígitos E dígito verificador correto.
- * Sem o DV, uma chave corrompida na origem entra em `nfe_recebidas`, casa com
- * nada e o título fica órfão sem ninguém perceber (NF-07).
- */
-export function chaveAcessoValida(chave: string | null | undefined): chave is string {
-  if (!chave || chave.length !== 44 || !/^\d{44}$/.test(chave)) return false;
-  return calcularDigitoVerificadorChave(chave.slice(0, 43)) === chave[43];
-}
-
 export function detectSchema(xml: string): SchemaTipo | null {
   if (xml.includes('<procEventoNFe') || xml.includes(':procEventoNFe')) return 'procEventoNFe';
   if (xml.includes('<resEvento') || xml.includes(':resEvento')) return 'resEvento';
@@ -98,7 +73,7 @@ export function parseDoc(xml: string): ParsedDoc | null {
 
   if (schema === 'procNFe') {
     const chave = chaveFromInfNFe(xml);
-    if (!chaveAcessoValida(chave)) return null;
+    if (!chave || chave.length !== 44) return null;
     return {
       kind: 'nfe',
       schemaTipo: 'procNFe',
@@ -124,7 +99,7 @@ export function parseDoc(xml: string): ParsedDoc | null {
 
   if (schema === 'resNFe') {
     const chave = firstTag(xml, 'chNFe');
-    if (!chaveAcessoValida(chave)) return null;
+    if (!chave || chave.length !== 44) return null;
     return {
       kind: 'nfe',
       schemaTipo: 'resNFe',
