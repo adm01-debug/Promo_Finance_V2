@@ -202,7 +202,7 @@ jobs:
       - name: Implantar todas as functions com index.ts
         if: ${{ inputs.deploy_all }}
         env:
-          STOP_ON_FAIL: "1"
+          STOP_ON_FAIL: '1'
         run: |
           set -euo pipefail
           bash scripts/migrate-functions.sh
