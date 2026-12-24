@@ -569,14 +569,15 @@ export function pendingPrTables(env = process.env, runGit = defaultRunGit) {
   if (!baseRef) return new Set();
 
   try {
-    const arquivosDoPr = () => runGit([
-      'diff',
-      '--name-only',
-      '--diff-filter=A',
-      `origin/${baseRef}...HEAD`,
-      '--',
-      'supabase/migrations/',
-    ]);
+    const arquivosDoPr = () =>
+      runGit([
+        'diff',
+        '--name-only',
+        '--diff-filter=A',
+        `origin/${baseRef}...HEAD`,
+        '--',
+        'supabase/migrations/',
+      ]);
     let bruto;
     try {
       bruto = arquivosDoPr();
@@ -585,13 +586,19 @@ export function pendingPrTables(env = process.env, runGit = defaultRunGit) {
       // `origin/<base>`: o diff estoura, `pendingPrTables` voltaria vazio e o
       // gate acusaria "ausentes" a policy literal-true de toda tabela nova do
       // PR (regressao do #1043, de novo na #1321). Buscamos a base e repetimos.
-      // Profundidade 200 e nao 1: com `--depth 1` a base buscada nao tem
-      // ancestral comum com o HEAD e o diff `A...B` responde "no merge base".
+      // `--depth 1` nao basta: a base buscada nao teria ancestral comum com o
+      // HEAD e o diff `A...B` responderia "no merge base". `--depth` fixo
+      // tambem falha quando a main andou muito. Busca completa quando o clone
+      // e raso e busca rasa normal quando ele ja e completo (`--unshallow`
+      // recusa em repositorio nao raso).
+      const profundidade =
+        runGit(['rev-parse', '--is-shallow-repository']).trim() === 'true'
+          ? ['--unshallow']
+          : ['--depth', '1'];
       runGit([
         'fetch',
         '--quiet',
-        '--depth',
-        '200',
+        ...profundidade,
         'origin',
         `+refs/heads/${baseRef}:refs/remotes/origin/${baseRef}`,
       ]);
