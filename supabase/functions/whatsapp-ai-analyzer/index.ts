@@ -1,11 +1,11 @@
-import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
-import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 
 const WhatsappAnalyzerBodySchema = z.object({
   record: z.object({
@@ -14,24 +14,8 @@ const WhatsappAnalyzerBodySchema = z.object({
   }),
 });
 
-/**
- * Vínculo do usuário com a empresa do registro. Injetado para o teste exercitar
- * o caminho de usuário sem montar o Supabase de serviço.
- */
-type VerificarVinculo = typeof import('../_shared/auth-guard.ts').exigirVinculoEmpresa;
-type Autorizar = (
-  req: Request
-) => Promise<Awaited<ReturnType<typeof import('../_shared/auth-guard.ts').exigirInternaOuUsuario>>>;
-
-export interface DepsAnalise extends DepsServico {
-  /** Autenticação da chamada; injetada para o teste exercitar os dois caminhos. */
-  autorizar: Autorizar;
-  verificarVinculo: VerificarVinculo;
-  fetch: typeof fetch;
-}
-
-export function createHandler(deps: DepsAnalise = depsPadrao()) {
-  return async (req: Request): Promise<Response> => {
+serve(
+  withEdgeObservability('whatsapp-ai-analyzer', async (req) => {
     const corsHeaders = corsHeadersPara(req);
 
     if (req.method === 'OPTIONS') {
@@ -44,10 +28,13 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
       // (docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md, etapa 048).
       // `exigirChamadaInterna` aceita a service_role key, então webhooks de
       // banco continuam funcionando sem header novo.
-      const guard = await deps.autorizar(req);
+      const guard = await exigirInternaOuUsuario(req, 'whatsapp-ai-analyzer');
       if (!guard.ok) return guard.resposta;
 
-      const supabaseClient = deps.supabase();
+      const supabaseClient = createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+      );
 
       // STEP 36: só a chamada de usuário é limitada; a interna roda por evento.
       if (guard.dados.origem === 'usuario') {
@@ -68,32 +55,6 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
       if (!validation.success) return validation.response;
       const { id, mensagem } = validation.data.record;
 
-      // SEG-02: o UPDATE roda com service_role, que ignora RLS. Sem conferir a
-      // empresa do registro, qualquer usuário logado sobrescrevia a análise de
-      // outro tenant. Usuário só alcança registro de empresa vinculada a ele;
-      // chamada interna (service_role/cron) mantém o comportamento anterior.
-      const filtroEmpresas: string[] = [];
-      const usuarioId = guard.dados.userId;
-      if (guard.dados.origem === 'usuario' && usuarioId) {
-        const { data: registro, error: erroRegistro } = await supabaseClient
-          .from('historico_cobranca_whatsapp')
-          .select('id, empresa_id')
-          .eq('id', id)
-          .maybeSingle();
-        if (erroRegistro) throw erroRegistro;
-        if (!registro) {
-          return problem(req, 'NOT_FOUND', 'Registro de cobrança não encontrado.');
-        }
-        // empresa_id nulo é registro sem tenant declarado: ninguém reivindica.
-        const empresaDoRegistro = registro.empresa_id as string | null;
-        if (!empresaDoRegistro) {
-          return problem(req, 'FORBIDDEN', 'Registro sem empresa vinculada.');
-        }
-        const vinculo = await deps.verificarVinculo(usuarioId, empresaDoRegistro, req);
-        if (!vinculo.ok) return vinculo.resposta;
-        filtroEmpresas.push(...vinculo.dados.empresaIds);
-      }
-
       // Call AI Gateway (OpenAI)
       const prompt = `Analise a seguinte mensagem de cobrança enviada via WhatsApp para um cliente inadimplente e forneça um JSON com:
     1. sentimento: (positivo, neutro, negativo, agressivo)
@@ -105,10 +66,10 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
     Retorne APENAS o JSON no formato:
     {"sentimento": "...", "resumo": "...", "proxima_acao": "..."}`;
 
-      const aiResponse = await deps.fetch('https://api.openai.com/v1/chat/completions', {
+      const aiResponse = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${deps.env('OPENAI_API_KEY')}`,
+          Authorization: `Bearer ${Deno.env.get('OPENAI_API_KEY')}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -130,7 +91,7 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
       const insights = JSON.parse(content.replace(/```json|```/g, ''));
 
       // Update the record in Supabase
-      let updateQuery = supabaseClient
+      const { error: updateError } = await supabaseClient
         .from('historico_cobranca_whatsapp')
         .update({
           ia_sentimento: insights.sentimento,
@@ -138,45 +99,15 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
           ia_proxima_acao: insights.proxima_acao,
         })
         .eq('id', id);
-      // Cinto e suspensórios: se a empresa do registro mudasse entre o SELECT e
-      // o UPDATE, nenhuma linha é atingida em vez de gravar em outro tenant.
-      if (filtroEmpresas.length > 0) updateQuery = updateQuery.in('empresa_id', filtroEmpresas);
 
-      const { data: atualizados, error: updateError } = await updateQuery.select('id');
       if (updateError) throw updateError;
-      if (!atualizados || atualizados.length === 0) {
-        return problem(req, 'CONFLICT', 'Registro de cobrança alterado durante a análise.');
-      }
 
       return new Response(JSON.stringify({ success: true, insights }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 200,
       });
     } catch (error) {
-      return problem(req, 'INTERNAL', (error as Error).message);
+      return problem(req, 'INTERNAL', error.message);
     }
-  };
-}
-
-function depsPadrao(): DepsAnalise {
-  return {
-    supabase: () =>
-      createClient(
-        Deno.env.get('SUPABASE_URL') ?? '',
-        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-      ) as unknown as SupabaseClient,
-    env: depsServicoPadrao.env,
-    autorizar: (req) => exigirInternaOuUsuario(req, 'whatsapp-ai-analyzer'),
-    verificarVinculo: async (userId, empresaId, req) => {
-      const { exigirVinculoEmpresa } = await import('../_shared/auth-guard.ts');
-      return exigirVinculoEmpresa(userId, empresaId, req);
-    },
-    fetch: (...args) => fetch(...args),
-  };
-}
-
-export const handler = createHandler();
-
-if (import.meta.main) {
-  Deno.serve(withEdgeObservability('whatsapp-ai-analyzer', handler));
-}
+  })
+);

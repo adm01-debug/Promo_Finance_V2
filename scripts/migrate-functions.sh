@@ -10,7 +10,7 @@
 #   SUPABASE_PROJECT_REF=<ref do projeto destino>
 #
 # Env opcionais:
-#   REQUIRED_SECRETS="DEEPSEEK_API_KEY,RESEND_API_KEY,..."   # aborta se faltar;
+#   REQUIRED_SECRETS="OPENROUTER_API_KEY,RESEND_API_KEY,..."   # aborta se faltar;
 #                                                           # ausente, cai nos
 #                                                           # `supabase_vault` required=true do env.manifest.json
 #   FUNCTIONS_DIR=supabase/functions                        # default

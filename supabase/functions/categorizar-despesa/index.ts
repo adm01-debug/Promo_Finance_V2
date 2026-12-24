@@ -14,7 +14,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('categorizar-despesa');
 
 // E-157: lista vazia é falha de schema (422 com `fields`), não checagem manual
@@ -78,9 +77,9 @@ export const handler = async (req: Request): Promise<Response> => {
     }
     const { despesas } = validation.data;
 
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) {
-      throw new Error('DEEPSEEK_API_KEY não configurada');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY não configurada');
     }
 
     // Preparar prompt para categorização
@@ -120,21 +119,24 @@ ${despesasTexto}
 
 Responda APENAS com o array JSON, sem texto adicional.`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...IA_PADRAO,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        temperature: 0.3,
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+          temperature: 0.3,
+        }),
+      }
+    );
 
     if (!aiResp.ok) {
       const errorText = aiText;

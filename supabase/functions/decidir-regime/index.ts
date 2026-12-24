@@ -15,7 +15,6 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -303,8 +302,8 @@ Deno.serve(
       // AI Justification logic kept...
       let justificativaIA = null;
       try {
-        const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-        if (DEEPSEEK_API_KEY) {
+        const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        if (OPENROUTER_API_KEY) {
           const prompt = `Analise os cenários tributários abaixo e forneça uma recomendação executiva curta (máx 3 frases) em português:
         ${JSON.stringify(resultado.cenarios)}
         
@@ -312,15 +311,15 @@ Deno.serve(
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
           const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
-            IA_CHAT_URL,
+            'https://openrouter.ai/api/v1/chat/completions',
             {
               method: 'POST',
               headers: {
-                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                ...IA_PADRAO,
+                model: 'google/gemini-3-flash-preview',
                 messages: [
                   { role: 'system', content: 'Você é um consultor tributário sênior.' },
                   { role: 'user', content: prompt },

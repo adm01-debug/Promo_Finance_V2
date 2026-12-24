@@ -14,7 +14,6 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('analise-preditiva');
 
 serve(
@@ -26,10 +25,10 @@ serve(
         return new Response(null, { headers: corsHeaders });
       }
 
-      const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
       // Segredo ausente é falha do servidor (503 nomeando o segredo), antes de
       // qualquer leitura de dados ou custo de IA.
-      if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
+      if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
       try {
         // `verify_jwt = true` prova apenas que existe *algum* JWT válido — não diz
@@ -266,24 +265,27 @@ IMPORTANTE:
 
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            ...IA_PADRAO,
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
-              },
-              { role: 'user', content: prompt },
-            ],
-          }),
-        });
+        const { response: aiResp, text: aiText } = await fetchComTimeout(
+          'https://openrouter.ai/api/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-3-flash-preview',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
+                },
+                { role: 'user', content: prompt },
+              ],
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

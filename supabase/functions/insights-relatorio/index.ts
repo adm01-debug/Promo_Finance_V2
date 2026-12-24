@@ -10,7 +10,6 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('insights-relatorio');
 
 const InsightsRelatorioBodySchema = z.object({
@@ -48,8 +47,8 @@ export const handler = async (req: Request): Promise<Response> => {
     const validation = await validateContract(InsightsRelatorioBodySchema, rawBody, req);
     if (!validation.success) return validation.response;
     const { dados, contexto } = validation.data;
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+    if (!OPENROUTER_API_KEY) return erros.segredoAusente(req, 'OPENROUTER_API_KEY');
 
     const prompt = `Você é um CFO especialista em análise financeira para empresas de eventos. Analise os dados abaixo e forneça insights acionáveis em português brasileiro.
 
@@ -77,24 +76,27 @@ Responda EXCLUSIVAMENTE com um JSON válido no seguinte formato (sem markdown, s
 
 Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com números e percentuais.`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout(IA_CHAT_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...IA_PADRAO,
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      }
+    );
 
     if (!aiResp.ok) {
       if (aiResp.status === 429) {

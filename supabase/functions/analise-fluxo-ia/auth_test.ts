@@ -19,7 +19,7 @@ const CHAVES_AMBIENTE = [
   'SUPABASE_URL',
   'SUPABASE_ANON_KEY',
   'SUPABASE_SERVICE_ROLE_KEY',
-  'DEEPSEEK_API_KEY',
+  'OPENROUTER_API_KEY',
 ] as const;
 
 function requisicao(nome: string, authorization?: string): Request {
@@ -50,7 +50,7 @@ Deno.test({
     Deno.env.set('SUPABASE_URL', 'https://auth-test.supabase.co');
     Deno.env.set('SUPABASE_ANON_KEY', 'anon-test-key');
     Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'service-role-test-key');
-    Deno.env.set('DEEPSEEK_API_KEY', 'deepseek-test-key');
+    Deno.env.set('OPENROUTER_API_KEY', 'openrouter-test-key');
 
     try {
       for (const funcao of FUNCOES) {

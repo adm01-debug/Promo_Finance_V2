@@ -11,7 +11,6 @@ import { problem } from '../_shared/http-errors.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { withTimeout } from '../_shared/resilience.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
 // fetch resolve, antes de o stream começar a fluir (não corta a resposta).
@@ -133,19 +132,19 @@ Deno.serve(
         }
       }
 
-      const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-      if (!DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY ausente');
+      const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+      if (!OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY ausente');
 
       const aiResp = await withTimeout(
         (signal) =>
-          fetch(IA_CHAT_URL, {
+          fetch('https://openrouter.ai/api/v1/chat/completions', {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+              Authorization: `Bearer ${OPENROUTER_API_KEY}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              ...IA_PADRAO,
+              model: 'google/gemini-3-flash-preview',
               stream: true,
               messages: [{ role: 'system', content: SYSTEM_PROMPT + contextoSistema }, ...messages],
             }),
