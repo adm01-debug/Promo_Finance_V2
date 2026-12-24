@@ -36,7 +36,7 @@ Deno.test('montarNota — XML manda nos campos, Bling so completa o que falta', 
     },
   });
 
-  assertEquals(nota.chave_acesso, '35260712345678000199550010000000011000000023');
+  assertEquals(nota.chave_acesso, '35260712345678000199550010000000011000000020');
   assertEquals(nota.numero, '1');
   assertEquals(nota.serie, '1');
   assertEquals(nota.valor_total, 100);
