@@ -164,9 +164,7 @@ async function temPapelDeCadastro(
     }
   }
 
-  return [...papeis].some((papel) =>
-    PAPEIS_CADASTRO_EXTERNO.has(papel.trim().toLowerCase())
-  );
+  return [...papeis].some((papel) => PAPEIS_CADASTRO_EXTERNO.has(papel.trim().toLowerCase()));
 }
 
 async function processar(req: Request, deps: DepsExternalData): Promise<Response> {
