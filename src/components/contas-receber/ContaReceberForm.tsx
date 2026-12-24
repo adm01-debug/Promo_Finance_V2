@@ -35,7 +35,6 @@ import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
-import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -190,10 +189,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       setShowClienteSelect(false);
     }
   }, [conta, open, form]);
-
-  // N-157: abrir a criação é o início da tarefa "lançar conta a receber"; o
-  // fechamento sem gravar (requestClose) é abandono.
-  useFunilFormulario('conta_receber_nova', { aberto: open, editando: isEditing });
 
   const createMutation = useMutation({
     mutationFn: async (data: ContaReceberFormData) => {
