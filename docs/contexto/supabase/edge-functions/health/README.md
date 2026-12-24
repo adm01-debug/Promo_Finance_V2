@@ -4,7 +4,7 @@
 |---|---|
 | nome | health |
 | status | ACTIVE |
-| versão | 171 |
+| versão | 173 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/health/index.ts |
 | import_map |  |

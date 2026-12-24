@@ -915,7 +915,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 22291,
+   "linhas": 22294,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8637,12 +8637,13 @@
     "AVISO_REGIME_AUSENTE",
     "CandidatasDoFormulario",
     "EmpresaCadastrada",
+    "creditoIcmsValido",
     "empresasParaCandidatas",
     "rbt12Valido",
     "regimeTributarioValido"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8657,7 +8658,7 @@
     "components/contas-pagar",
     "components/contas-receber"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -10561,7 +10562,7 @@
     "components/empresa",
     "lib/tributario"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

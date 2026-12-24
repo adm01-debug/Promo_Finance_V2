@@ -4,7 +4,7 @@
 |---|---|
 | nome | scim-server |
 | status | ACTIVE |
-| versão | 170 |
+| versão | 172 |
 | verify_jwt | não |
 | entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/scim-server/index.ts |
 | import_map |  |

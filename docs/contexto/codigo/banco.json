@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1258,
+ "migrations": 1259,
  "seeds": [],
  "avisos": [
   "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -21784,6 +21784,13 @@
      "default": "now()",
      "ref": null
     },
+    "credito_icms": {
+     "tipo": "numeric(15,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "custom_fields": {
      "tipo": "jsonb",
      "nn": false,
@@ -21955,6 +21962,7 @@
     "codigo_fpas": "string | null",
     "cor_hex": "string | null",
     "created_at": "string",
+    "credito_icms": "number | null",
     "email": "string | null",
     "endereco": "string | null",
     "estado": "string | null",

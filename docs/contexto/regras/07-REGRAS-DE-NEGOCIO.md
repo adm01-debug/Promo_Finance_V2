@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18740207d2` · branch `main` · 2026-12-23 23:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84f43bbc78` · branch `main` · 2026-12-24 02:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -442,6 +442,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `empresas` | `(tabela)` | constraint empresas_aliquota_terceiros_range CHECK (((aliquota_terceiros IS NULL) OR ((aliquota_terceiros >= (0)::numeric) AND (aliquota_terceiros <= 0.08)))) NOT VALID |
 | `empresas` | `(tabela)` | constraint empresas_cnae_principal_formato CHECK (((cnae_principal IS NULL) OR ((length(regexp_replace(cnae_principal, '\D'::text, ''::text, 'g'::text)) >= 2) AND (length(regexp_replace(cnae_principal, '\D'::text, ''::text, 'g'::text)) <= 7)))) NOT VALID |
 | `empresas` | `(tabela)` | constraint empresas_regime_tributario_check CHECK (((regime_tributario IS NULL) OR (regime_tributario = ANY (ARRAY['mei'::text, 'simples_nacional'::text, 'lucro_presumido'::text, 'lucro_real'::text, 'arbitrado'::text])))) NOT VALID |
+| `empresas` | `(tabela)` | constraint empresas_credito_icms_nao_negativo CHECK (credito_icms IS NULL OR credito_icms >= 0) |
 | `contas_bancarias` | `id` | PK; default gen_random_uuid() |
 | `contas_bancarias` | `saldo_inicial` | default 0 |
 | `contas_bancarias` | `ativo` | default true |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
-| `feedback_conciliacao_ia` | `created_at` | default now() |
-| … +2769 linhas — lista completa em `context.json` | | |
+| … +2770 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2779,6 +2779,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 |---|---|---|
 | `aliquota_rat` | `valueAsNumber: true` | `src/components/empresas/EmpresaForm.tsx` |
 | `aliquota_terceiros` | `valueAsNumber: true` | `src/components/empresas/EmpresaForm.tsx` |
+| `credito_icms` | `valueAsNumber: true` | `src/components/empresas/EmpresaForm.tsx` |
 
 ### F.3 Restrições em inputs HTML (required/min/max/pattern)
 
@@ -2851,6 +2852,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `cnae_principal` | max, disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
 | `aliquota_rat` | type=number, step=0.1, min=0, max=6, disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
 | `aliquota_terceiros` | type=number, step=0.1, min=0, max=8, disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
+| `credito_icms` | type=number, step=0.01, min=0, disabled=isLoading | `src/components/empresas/EmpresaForm.tsx` |
 | `cidade` | disabled=isLoading | `src/components/empresas/EmpresaFormCidade.tsx` |
 | `cep` | max, disabled=isLoading | `src/components/empresas/EmpresaFormCidade.tsx` |
 | `file-upload` | disabled=uploading | `src/components/financeiro/AnexoList.tsx` |
@@ -6230,7 +6232,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7633 testes em 794 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7642 testes em 795 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6319,6 +6321,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx` | 19 | BaselineQueriesPanel · mostra estado vazio sem baselines · valida o rótulo antes de capturar · captura com o rótulo aparado … |
 | `src/lib/financeiro/__tests__/conciliacao-extrato.test.ts` | 19 | titulosCompativeis · aceita diferença de até R$ 0,05 e 5 dias · ehMesmoPagador · reconhece o cliente escrito na descrição do crédito … |
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
+| `src/lib/tributario/__tests__/empresa-candidata.test.ts` | 19 | regimeTributarioValido · aceita os três regimes do union · rejeita nulo, vazio e texto fora do union · rbt12Valido … |
 | `supabase/functions/bitrix24-sync/index.test.ts` | 19 | 066: não lê mais BITRIX24_ACCESS_TOKEN do env · 066: getValidToken recebe e filtra a empresa · 066: token renovado guarda a empresa · 066: sem token da empresa falha com mensagem explícita … |
 | `src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx` | 18 | KPIComparativo · Cálculo de variação · exibe variação positiva · exibe variação negativa … |
 | `src/components/ui/__tests__/card.test.tsx` | 18 | Card · renders children · has default classes · applies custom className … |
@@ -6377,7 +6380,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/contabil/__tests__/termos-livro.test.ts` | 14 | formatarDataIso · converte ISO para dd/MM/yyyy · não altera entrada inválida · dataPorExtenso … |
 | `src/lib/sso/__tests__/sandbox-bulk-runner.test.ts` | 14 | runBulk — classification · classifica seria_jit para usuário novo elegível · classifica usuario_existente quando user_exists=true · classifica sem_email quando email vazio … |
 | `src/lib/tributario/__tests__/alertas-conformidade.test.ts` | 14 | avaliarAlertasConformidade — regras isoladas · não emite alertas para série vazia · não emite alertas quando o score está saudável e estável · emite score_baixo abaixo do mínimo e escala para crítica … |
-| `src/lib/tributario/__tests__/empresa-candidata.test.ts` | 14 | regimeTributarioValido · aceita os três regimes do union · rejeita nulo, vazio e texto fora do union · rbt12Valido … |
 | `src/lib/tributario/__tests__/icms-nao-cumulativo.test.ts` | 14 | apurarIcmsNaoCumulativo · compensa o crédito das aquisições contra o débito das saídas · nunca devolve ICMS negativo: excedente vira saldo credor · não credita compras de empresa exclusivamente prestadora de serviços … |
 | `src/lib/tributario/__tests__/imunidade-exportacao.test.ts` | 14 | Lucro Presumido — imunidade das exportações · zera PIS/COFINS quando toda a receita é exportada · mantém IRPJ e CSLL integralmente devidos sobre a receita exportada · reduz PIS/COFINS proporcionalmente à fatia exportada … |
 | `src/lib/tributario/__tests__/pf-vinculada.test.ts` | 14 | Tributação PF vinculada — Lei 15.270/2025 · isenta IRPF até R$ 5.000/mês · aplica redutor linear entre R$ 5.000 e R$ 7.350 · não aplica IRPFM para renda total de R$ 480k … |
@@ -6534,7 +6536,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx` | 8 | agruparPorFingerprint · soma ocorrências, mantém a maior severidade e o último registro · usa nome + mensagem quando não há fingerprint · RuntimeErrorsPanel … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
-| … +494 linhas — lista completa em `context.json` | | |
+| … +495 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

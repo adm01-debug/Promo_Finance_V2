@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18740207d2` · branch `main` · 2026-12-23 23:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84f43bbc78` · branch `main` · 2026-12-24 02:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -109,7 +109,7 @@
 | `elisao_simulacoes_regime` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `elisao_tarefas_acionaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `email_verifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
+| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `empresas_certificados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `entregas_obrigacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `espelho_cargos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |

@@ -7887,7 +7887,7 @@
     "EmpresaForm"
    ],
    "export_default": null,
-   "linhas": 462,
+   "linhas": 487,
    "dominio": "components/empresas",
    "hooks_locais": [
     "useAtualizarEmpresa",

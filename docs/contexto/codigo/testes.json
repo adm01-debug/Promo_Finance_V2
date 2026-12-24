@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1024,
+ "total": 1025,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 918
+  "unit": 919
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 699
+   "arquivos": 700
   },
   {
    "padrao": "outro",
@@ -6339,6 +6339,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/tributario/__tests__/credito-icms-fim-a-fim.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/lib/tributario/empresa-candidata.ts",
+    "src/lib/tributario/recomendar-empresa.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/tributario/__tests__/darf-consolidacao.test.ts",
    "tipo": "unit",
    "linhas": 261,
@@ -6393,11 +6403,11 @@
   {
    "arquivo": "src/lib/tributario/__tests__/empresa-candidata.test.ts",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 152,
    "testa": [
     "src/lib/tributario/empresa-candidata.ts"
    ],
-   "casos": 11
+   "casos": 15
   },
   {
    "arquivo": "src/lib/tributario/__tests__/fator-r.test.ts",
@@ -10036,7 +10046,7 @@
   "src/lib/tributario/elisao/regras-creditos-schema.ts": 2,
   "src/lib/tributario/elisao/regras-creditos.ts": 1,
   "src/lib/tributario/elisao/types.ts": 5,
-  "src/lib/tributario/empresa-candidata.ts": 1,
+  "src/lib/tributario/empresa-candidata.ts": 2,
   "src/lib/tributario/fator-r.ts": 3,
   "src/lib/tributario/folha/fpas-terceiros.ts": 1,
   "src/lib/tributario/folha/index.ts": 1,
@@ -10078,7 +10088,7 @@
   "src/lib/tributario/projecao-reforma.ts": 6,
   "src/lib/tributario/rbt12-por-empresa.ts": 1,
   "src/lib/tributario/rbt12.ts": 3,
-  "src/lib/tributario/recomendar-empresa.ts": 2,
+  "src/lib/tributario/recomendar-empresa.ts": 3,
   "src/lib/tributario/relatorio-pdf.ts": 1,
   "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts": 1,
   "src/lib/tributario/relatorio-pdf/charts.ts": 1,

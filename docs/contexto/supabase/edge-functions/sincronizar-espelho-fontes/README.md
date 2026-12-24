@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-espelho-fontes |
 | status | ACTIVE |
-| versão | 7 |
+| versão | 9 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sincronizar-espelho-fontes/index.ts |
 | import_map |  |

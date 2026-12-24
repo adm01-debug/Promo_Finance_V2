@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 02:22 UTC
+
+- **edge functions** alterado (123): `aceitar-convite`, `analise-fluxo-ia`, `analise-preditiva`, `analyze-document`, `api-keys-manage`, `asaas-proxy`, `asaas-webhook`, `benchmarking-setorial`, `bitrix24-sync`, `bitrix24-webhook`, `bling-proxy`, `bling-webhook`, `calcular-health-score-operacional`, `calcular-slo-metrics-diario`, `calculo-iva`, `categorizar-despesa`, `ci-security-gate-log`, `cnpja-lookup`, `comparar-benchmark-setorial`, `compare-schemas`, `conciliacao-ia`, `conciliacao-proxy`, `consulta-tributaria`, `contabilizar-evento`, `convidar-contador`, `convidar-usuario`, `copilot-global`, `copilot-tributario`, `credito-analise`, `credito-solicitacao`, `decidir-regime`, `detectar-anomalias-financeiras`, `digest-silenciamentos-erro`, `enviar-alerta-email`, `enviar-bitrix24-tributario`, `enviar-convite-organizacao`, `enviar-digest-conformidade`, `enviar-relatorios-tributarios-agendados`, `enviar-sms-cobranca`, `eventos-despachante` … (+83)
+
 ## 2026-12-23 19:42 UTC
 
 - **constraints** alterado (6): `public.anomalias_detectadas.anomalias_detectadas_user_id_fkey`, `public.aprovacao_assinaturas.aprovacao_assinaturas_user_id_fkey`, `public.clientes.clientes_user_id_fkey`, `public.contas_pagar.contas_pagar_user_id_fkey`, `public.contas_receber.contas_receber_user_id_fkey`, `public.fornecedores.fornecedores_user_id_fkey`

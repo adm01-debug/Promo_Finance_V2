@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18740207d2332c84d547e8414de8c23c6c4cfbfe",
+  "commit": "84f43bbc78fdcdbf16d97386caa68c5d1b640f64",
   "branch": "main",
-  "data_commit": "2026-12-23T22:49:47Z",
+  "data_commit": "2026-12-23T23:30:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "84f43bb",
+    "data": "2026-12-23",
+    "assunto": "feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)"
+   },
    {
     "sha": "1874020",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "080f4cb",
     "data": "2026-12-22",
     "assunto": "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)"
-   },
-   {
-    "sha": "9f0a5d6",
-    "data": "2026-12-22",
-    "assunto": "feat(cobranca): acordo de parcelamento passa por leitura final antes de gravar (N-145) (#1286)"
    }
   ],
-  "arquivos_mudados_7d": 181,
+  "arquivos_mudados_7d": 186,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 252
+    "mudancas": 255
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -218,15 +218,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5279,
-  "arquivos_codigo": 3423,
-  "linhas_codigo": 585155,
+  "arquivos_total": 5281,
+  "arquivos_codigo": 3424,
+  "linhas_codigo": 585283,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,9 +338,9 @@
   "hooks": 351,
   "edge_functions": 124,
   "tabelas": 365,
-  "migrations": 1258,
+  "migrations": 1259,
   "cron_jobs": 42,
-  "testes": 1024,
+  "testes": 1025,
   "workflows": 22,
   "scripts": 137,
   "docs_md": 263
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1285,
-   "linhas": 209319
+   "linhas": 209350
   },
   "src/config": {
    "arquivos": 3,
@@ -736,11 +736,11 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22427
+   "linhas": 22430
   },
   "src/lib": {
-   "arquivos": 619,
-   "linhas": 85050
+   "arquivos": 620,
+   "linhas": 85144
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -786,7 +786,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22291
+   "linhas": 22294
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
