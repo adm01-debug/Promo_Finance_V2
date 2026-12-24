@@ -24,19 +24,24 @@ interface Opcoes {
 export function useFunilFormulario(tarefa: TarefaFunil, { aberto, editando, concluida }: Opcoes) {
   const estavaAberto = useRef(false);
   const concluidaRef = useRef(false);
+  // `editando` sai da lista de dependencias do efeito de ciclo de vida para
+  // que o fechamento leia o valor atual (o formulario pode receber a conta e
+  // virar edicao no meio), mas a decisao de abandonar e a do momento em que a
+  // criacao foi aberta: abrir como criacao e fechar e abandono, mesmo que a
+  // conta chegue antes do fechamento.
+  const iniciouCriacaoRef = useRef(false);
   const editandoRef = useRef(editando);
   editandoRef.current = editando;
 
   useEffect(() => {
     if (aberto && !estavaAberto.current) {
-      if (!editandoRef.current) {
+      iniciouCriacaoRef.current = !editandoRef.current;
+      if (iniciouCriacaoRef.current) {
         iniciarTarefa(tarefa);
         concluidaRef.current = false;
       }
-    } else if (!aberto && estavaAberto.current && !concluidaRef.current && !editandoRef.current) {
-      // `editando` sai da lista de dependencias para que o fechamento leia o
-      // valor atual: o formulario pode receber a conta e virar edicao no meio.
-      abandonarTarefa(tarefa);
+    } else if (!aberto && estavaAberto.current && !concluidaRef.current) {
+      if (iniciouCriacaoRef.current) abandonarTarefa(tarefa);
     }
     estavaAberto.current = aberto;
   }, [aberto, tarefa]);
