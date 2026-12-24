@@ -11,8 +11,12 @@ interface Opcoes {
   aberto: boolean;
   /** Edicao de registro existente nao entra no funil de criacao. */
   editando: boolean;
-  /** Chamar quando a gravacao der certo — fecha a tentativa e conta o tempo. */
-  concluida: boolean;
+  /**
+   * Chamar quando a gravacao der certo — fecha a tentativa e conta o tempo.
+   * Opcional: quem ja chama `concluirTarefa` no `onSuccess` (os formularios de
+   * conta, que gravaram por mutacao) nao precisa informar.
+   */
+  concluida?: boolean;
 }
 
 /**
