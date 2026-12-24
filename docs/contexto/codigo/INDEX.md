@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3a86e345e63b6c4fa33089873257340256b64ca` (2026-12-24T15:28:48Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `96067a2983e20425180ab27c3ce934c5805ffdcf` (2026-12-24T17:19:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -692,6 +692,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `96067a2` fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)
 - 2026-12-24 `d3a86e3` fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)
 - 2026-12-24 `815e77d` fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)
 - 2026-12-24 `6fdcf39` fix: plano de design sem a tela de Compras, desligada na main (#1360)
@@ -706,7 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `84f43bb` feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)
 - 2026-12-23 `1874020` fix(fin12): centros_custo arquivavel em vez de apagado (#1319)
 - 2026-12-23 `fd0b81c` docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)
-- 2026-12-23 `54a6eda` chore: baseline de contagem de funções vai de 352 para 350 (#1334)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

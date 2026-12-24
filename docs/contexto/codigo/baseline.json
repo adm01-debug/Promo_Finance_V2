@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3a86e345e63b6c4fa33089873257340256b64ca",
+  "commit": "96067a2983e20425180ab27c3ce934c5805ffdcf",
   "branch": "main",
-  "data_commit": "2026-12-24T15:28:48Z",
+  "data_commit": "2026-12-24T17:19:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "96067a2",
+    "data": "2026-12-24",
+    "assunto": "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)"
+   },
    {
     "sha": "d3a86e3",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f19760d",
     "data": "2026-12-23",
     "assunto": "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)"
-   },
-   {
-    "sha": "e5ae243",
-    "data": "2026-12-22",
-    "assunto": "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)"
    }
   ],
-  "arquivos_mudados_7d": 204,
+  "arquivos_mudados_7d": 206,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 206
+    "mudancas": 207
    },
    {
     "pasta": "src/components/admin",

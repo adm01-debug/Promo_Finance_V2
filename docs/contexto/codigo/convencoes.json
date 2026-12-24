@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)",
    "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)",
    "fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)",
    "fix: plano de design sem a tela de Compras, desligada na main (#1360)",
-   "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)",
-   "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)"
+   "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "d3a86e345e63b6c4fa33089873257340256b64ca",
+  "sha": "96067a2983e20425180ab27c3ce934c5805ffdcf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 16:31 UTC",
-  "files_total": 5326,
+  "generated_at": "2026-12-24 18:56 UTC",
+  "files_total": 5325,
   "code_files": 4791,
   "code_lines": 683752
  },
@@ -325824,10 +325824,21 @@
   }
  },
  "git": {
-  "sha": "d3a86e345e63b6c4fa33089873257340256b64ca",
+  "sha": "96067a2983e20425180ab27c3ce934c5805ffdcf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "96067a2",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "supabase/functions/_shared/contract-coverage_test.ts",
+     "supabase/functions/validar-token-contador/index.ts"
+    ]
+   },
    {
     "sha": "d3a86e3",
     "date": "2026-12-24",
@@ -326175,22 +326186,16 @@
      "supabase/functions/whatsapp-ia-proativo/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index_test.ts"
     ]
-   },
-   {
-    "sha": "2b7dfb2",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1282)",
-    "files": [
-     ".github/workflows/graphify-diario.yml",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     3
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    2
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
@@ -326211,6 +326216,14 @@
    [
     "src/pages/Relatorios.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/contract-coverage_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/validar-token-contador/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/sefaz/__fixtures__/procEventoNFe-ciencia.xml",
@@ -326249,23 +326262,11 @@
     1
    ],
    [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
     "supabase/functions/external-data/index.test.ts",
     1
    ],
    [
     "supabase/functions/external-data/index.ts",
-    1
-   ],
-   [
-    "docs/auditoria-design/BRIEFING.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PADRAO-ALVO.md",
     1
    ]
   ]
