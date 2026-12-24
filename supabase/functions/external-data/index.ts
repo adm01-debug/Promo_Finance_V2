@@ -136,22 +136,6 @@ const PAPEIS_CADASTRO_EXTERNO = new Set([
 
 /** FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
  * membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
-<<<<<<< HEAD
- * listagem exige papel com acesso comercial/operacional no vínculo ativo.
- * A coluna é `user_empresas.role` (a `papel` foi aposentada em
- * 20261214001000_aposenta_rotulos_app_role.sql). As leituras abaixo saem com a
- * sessão do usuário, então o RLS já devolve só os vínculos dele. */
-async function temPapelDeCadastro(client: SupabaseClient): Promise<boolean> {
-  const papeis = new Set<string>();
-
-  const { data: vinculos, error: erroVinculos } = await client
-    .from('user_empresas')
-    .select('role')
-    .eq('ativo', true);
-  if (erroVinculos) return false;
-  for (const linha of (vinculos ?? []) as Array<{ role: string | null }>) {
-    if (linha.role) papeis.add(linha.role);
-=======
  * listagem exige papel com acesso comercial/operacional no vínculo ativo. */
 async function temPapelDeCadastro(
   client: SupabaseClient,
@@ -169,9 +153,7 @@ async function temPapelDeCadastro(
   if (!erroEmpresas) {
     for (const linha of (empresas ?? []) as Array<{ role: string | null }>) {
       if (linha.role) papeis.add(linha.role);
-    }
->>>>>>> origin/main
-  }
+    }  }
 
   // Papel global (`user_roles`), usado por admin/master.
   const { data: roles, error: erroRoles } = await client.from('user_roles').select('role');
@@ -233,12 +215,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
       // membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
       // listagem exige papel com acesso comercial/operacional.
-<<<<<<< HEAD
-      if (!(await temPapelDeCadastro(localSupabase))) {
-=======
-      if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {
->>>>>>> origin/main
-        return problem(
+      if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {        return problem(
           req,
           'FORBIDDEN',
           'Papel sem permissão para consultar o cadastro externo de clientes e fornecedores.'
@@ -255,16 +232,12 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         .trim()
         .slice(0, 100);
       const page = parseInt(url.searchParams.get('page') || '1');
-<<<<<<< HEAD
       // Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50
       // truncava a lista de clientes/fornecedores sem avisar.
       const limit = Math.min(
         Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1),
         200
       );
-=======
-      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 50);
->>>>>>> origin/main
       const offset = (page - 1) * limit;
 
       if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {
@@ -328,12 +301,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
 
       // FIN-01: `*` trazia a linha inteira da empresa externa (e-mails, telefones,
       // campos internos). Só vai para o navegador a lista mínima usada pela UI.
-<<<<<<< HEAD
       const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade${isCliente ? ',observacoes,vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
-=======
-      const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade,observacoes${isCliente ? ',vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
->>>>>>> origin/main
-
       // Measure external query time
       const queryStart = performance.now();
 

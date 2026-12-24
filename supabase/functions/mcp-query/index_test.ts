@@ -489,41 +489,6 @@ Deno.test('handler limita body e resposta do proxy admin', async () => {
   assertEquals(respostaResposta.status, 502);
 });
 
-<<<<<<< HEAD
-Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker', async () => {
-  const chamadas: Array<{ url: string; method: string; body?: string }> = [];
-  const handler = createHandler({
-    secret: 'segredo-correto',
-    serviceKey: 'srv',
-    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
-    allowWrite: 'true',
-    projetoRef: 'dev-local',
-    supabaseUrl: 'https://supabase.local',
-    fetchImpl: async (input, init) => {
-      chamadas.push({
-        url: String(input),
-        method: init?.method ?? 'GET',
-        body: typeof init?.body === 'string' ? init.body : undefined,
-      });
-      return new Response('{"ok":true}', {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      });
-    },
-  });
-
-  const respostaEsvaziarBucket = await handler(
-    makeRequest({
-      admin: { path: 'storage/v1/bucket/arquivos/empty', method: 'POST' },
-    })
-  );
-  const respostaDeletePrefixos = await handler(
-    makeRequest({
-      admin: {
-        path: 'storage/v1/object/arquivos',
-        method: 'DELETE',
-        body: { prefixes: ['empresa-1/', 'empresa-2/tmp/'] },
-=======
 Deno.test(
   'handler aceita rotas admin allowlisted de leitura e recusa as destrutivas (FIN-02)',
   async () => {
@@ -542,9 +507,7 @@ Deno.test(
         return new Response('{"ok":true}', {
           status: 200,
           headers: { 'content-type': 'application/json' },
-        });
->>>>>>> origin/main
-      },
+        });      },
     });
 
     const respostaEsvaziarBucket = await handler(
@@ -562,18 +525,6 @@ Deno.test(
       })
     );
 
-<<<<<<< HEAD
-Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<bucket>', async () => {
-  const handler = createHandler({
-    secret: 'segredo-correto',
-    serviceKey: 'srv',
-    // Testes das regras anteriores rodam com escrita liberada (projeto de dev).
-    allowWrite: 'true',
-    projetoRef: 'dev-local',
-    supabaseUrl: 'https://supabase.local',
-    fetchImpl: async () => new Response('{}'),
-  });
-=======
     // FIN-02: esvaziar bucket e apagar objetos nunca sao liberados, mesmo com
     // MCP_ALLOW_WRITE=true - as rotas ficam permanentemente bloqueadas.
     assertEquals(respostaEsvaziarBucket.status, 403);
@@ -581,8 +532,6 @@ Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<buck
     assertEquals(chamadas.length, 0);
   }
 );
->>>>>>> origin/main
-
 Deno.test(
   'DELETE storage/v1/object/<bucket> responde 403 antes de validar contrato (FIN-02)',
   async () => {

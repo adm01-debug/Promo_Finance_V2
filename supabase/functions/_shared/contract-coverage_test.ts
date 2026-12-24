@@ -215,14 +215,8 @@ const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'sync-catalogo-cclasstrib/index.ts': 4,
   'sync-catalogo-ncm-nbs/index.ts': 2,
   'sync-fundamentacao-legal/index.ts': 2,
-<<<<<<< HEAD
-  'sync-profile-to-bitrix/index.ts': 6,
-  'validar-token-contador/index.ts': 9,
-=======
   'sync-profile-to-bitrix/index.ts': 7,
-  'validar-token-contador/index.ts': 8,
->>>>>>> origin/main
-  'whatsapp-ia-proativo/index.ts': 17,
+  'validar-token-contador/index.ts': 8,  'whatsapp-ia-proativo/index.ts': 17,
 };
 
 Deno.test('o regex de corpo `{ error }` pega as formas conhecidas e ignora as inocentes', () => {
