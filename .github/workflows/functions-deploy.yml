@@ -121,6 +121,8 @@ on:
           - sync-catalogo-ncm-nbs
           - sync-fundamentacao-legal
           - sync-profile-to-bitrix
+          - tarefas-api
+          - tarefas-inbox
           - upload-anexo
           - validar-token-contador
           - validate-ip-geo
@@ -199,7 +201,7 @@ jobs:
       - name: Implantar todas as functions com index.ts
         if: ${{ inputs.deploy_all }}
         env:
-          STOP_ON_FAIL: "1"
+          STOP_ON_FAIL: '1'
         run: |
           set -euo pipefail
           bash scripts/migrate-functions.sh
