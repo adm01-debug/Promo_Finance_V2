@@ -82477,9 +82477,13 @@
             {
               "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -88312,7 +88316,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 228,
+          "code_total_files": 229,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -90650,9 +90654,13 @@
             {
               "file": "supabase/migrations/20261219160000_auditoria_guardada_para_sempre.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"

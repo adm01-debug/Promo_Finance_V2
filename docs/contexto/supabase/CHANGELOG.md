@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 12:55 UTC
+
+- **functions** alterado (3): `public.cleanup_log_tables()`, `public.has_role(_user_id uuid, _role app_role)`, `public.purge_old_rows(p_table regclass, p_column text, p_days integer, p_where text, p_batch integer, p_max_batches integer)`
+
 ## 2026-12-24 09:37 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
