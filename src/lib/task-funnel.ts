@@ -78,7 +78,9 @@ function novoSessionId(): string {
   try {
     return crypto.randomUUID();
   } catch {
-    return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    // Só identifica a sessão de telemetria; não é segredo, então o fallback
+    // pode ser previsível (CodeQL: insecure randomness).
+    return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; // lgtm[js/insecure-randomness]
   }
 }
 
