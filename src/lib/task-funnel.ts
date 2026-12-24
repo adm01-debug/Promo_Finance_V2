@@ -78,9 +78,10 @@ function novoSessionId(): string {
   try {
     return crypto.randomUUID();
   } catch {
-    // Só identifica a sessão de telemetria; não é segredo, então o fallback
-    // pode ser previsível (CodeQL: insecure randomness).
-    return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; // lgtm[js/insecure-randomness]
+    // Fallback para contexto sem `crypto.randomUUID`: usa o CSPRNG do próprio
+    // `crypto` (seguro) em vez de `Math.random`, que o CodeQL sinaliza.
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return `s-${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
   }
 }
 
