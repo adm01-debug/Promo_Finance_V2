@@ -863,6 +863,10 @@ function nomePolicy(row) {
   return String(row.policyName ?? row.policyname);
 }
 
+function isRestrictive(row) {
+  return String(row.permissive ?? '').trim().toUpperCase() === 'RESTRICTIVE';
+}
+
 function isTruthyFlag(value) {
   if (typeof value === 'boolean') return value;
   const texto = String(value ?? '')
@@ -1051,9 +1055,8 @@ export async function runCanonicalDbGates({
         tablename,
         policyname,
         cmd,
+        permissive,
         pg_catalog.array_to_string(roles, ',') AS roles_csv,
-        qual,
-        with_check
       FROM pg_catalog.pg_policies
       WHERE schemaname = 'public'
         AND (${EXPECTED_FIXED_POLICIES.map(
@@ -1267,6 +1270,7 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
+        permissive: row.permissive,
         temPapel: row.tem_papel,
       }))
     ),
