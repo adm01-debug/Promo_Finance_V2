@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1026,
+ "total": 1027,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 920
+  "unit": 921
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 158
+   "arquivos": 159
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8834,9 +8834,18 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "supabase/functions/mcp-query/index.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/mcp-query/index_test.ts",
    "tipo": "unit",
-   "linhas": 509,
+   "linhas": 531,
    "testa": [
     "supabase/functions/mcp-query/index.ts"
    ],
@@ -10269,7 +10278,7 @@
   "supabase/functions/guardar-xml-nfe-autorizada/index.ts": 1,
   "supabase/functions/health/realtime-probe.ts": 1,
   "supabase/functions/insights-relatorio/index.ts": 1,
-  "supabase/functions/mcp-query/index.ts": 1,
+  "supabase/functions/mcp-query/index.ts": 2,
   "supabase/functions/mcp-query/sql-policy.ts": 1,
   "supabase/functions/mfa-sessoes/index.ts": 1,
   "supabase/functions/mfa-sessoes/schema.ts": 1,

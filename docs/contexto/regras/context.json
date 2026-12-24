@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "df1e127acd7aaee0d1104a5b2b8d17921eed5d1e",
+  "sha": "d40d8859cbae462854db67ebef32e1693975eff3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 09:36 UTC",
-  "files_total": 5320,
-  "code_files": 4789,
-  "code_lines": 683107
+  "generated_at": "2026-12-24 11:15 UTC",
+  "files_total": 5321,
+  "code_files": 4790,
+  "code_lines": 683355
  },
  "version": "1.3.2",
- "facts_hash": "41e2e9fd78317472",
+ "facts_hash": "e432b9dad02af8d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,7 +362,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1777,
+   ".ts": 1778,
    ".tsx": 1501,
    ".sql": 1362,
    ".mjs": 86,
@@ -78322,7 +78322,9 @@
     "tables": [
      "edge_function_logs"
     ],
-    "env": [],
+    "env": [
+     "SUPABASE_URL"
+    ],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -86707,8 +86709,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 415,
-   "lines": 78953,
+   "files": 416,
+   "lines": 79201,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -92294,6 +92296,7 @@
     "supabase/functions/health/index.ts",
     "supabase/functions/insights-relatorio/index.ts",
     "supabase/functions/log-sped-bitrix24/index.ts",
+    "supabase/functions/mcp-query/index.ts",
     "supabase/functions/monitorar-erros-frontend/index.ts",
     "supabase/functions/n8n-callback/index.ts",
     "supabase/functions/n8n-dispatch/index.ts",
@@ -107211,8 +107214,28 @@
     "text": "Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite."
    },
    {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "* SOMENTE LEITURA POR PADRÃO (FIN-02): com o secret vazado, qualquer cliente"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "roda em SOMENTE LEITURA. Escrita exige `MCP_ALLOW_WRITE=true` no ambiente,"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "link de login fica somente leitura até o dono revisar o desenho; o modo de"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "FIN-02: sem MCP_ALLOW_WRITE=true o gateway é somente leitura."
+   },
+   {
     "file": "supabase/functions/mcp-query/index_test.ts",
     "text": "FROM (SELECT * FROM public.empresas) AS __mcp_limited LIMIT 100'"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index_test.ts",
+    "text": "Bloqueado na rota proibida, antes de qualquer validacao de contrato."
    },
    {
     "file": "supabase/functions/mcp-query/sql-policy.ts",
@@ -125255,6 +125278,11 @@
     "file": "supabase/functions/mcp-query/index.ts",
     "name": "ADMIN_TIMEOUT_MS",
     "value": "5000"
+   },
+   {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "name": "REF_PRODUCAO_FINANCE",
+    "value": "'bwwbeynolnnzppeuhgkcd'"
    },
    {
     "file": "supabase/functions/monitor-health/index.ts",
@@ -313322,14 +313350,22 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/mcp-query/fin02_somente_leitura_test.ts": {
+   "path": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+   "lines": 86
+  },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 554,
+   "lines": 694,
    "exports": [
     "type SqlClient",
     "interface RuntimeDeps",
+    "function escritaBloqueadaPorAmbiente",
     "function createHandler",
     "const handler"
+   ],
+   "env": [
+    "SUPABASE_URL"
    ],
    "errors": [
     "payload deve conter apenas strings",
@@ -313376,7 +313412,17 @@
     {
      "name": "ADMIN_TIMEOUT_MS",
      "value": "5000"
+    },
+    {
+     "name": "REF_PRODUCAO_FINANCE",
+     "value": "'bwwbeynolnnzppeuhgkcd'"
     }
+   ],
+   "rule_comments": [
+    "* SOMENTE LEITURA POR PADRÃO (FIN-02): com o secret vazado, qualquer cliente",
+    "roda em SOMENTE LEITURA. Escrita exige `MCP_ALLOW_WRITE=true` no ambiente,",
+    "link de login fica somente leitura até o dono revisar o desenho; o modo de",
+    "FIN-02: sem MCP_ALLOW_WRITE=true o gateway é somente leitura."
    ],
    "calc_fns": [
     {
@@ -313418,9 +313464,10 @@
   },
   "supabase/functions/mcp-query/index_test.ts": {
    "path": "supabase/functions/mcp-query/index_test.ts",
-   "lines": 510,
+   "lines": 532,
    "rule_comments": [
-    "FROM (SELECT * FROM public.empresas) AS __mcp_limited LIMIT 100'"
+    "FROM (SELECT * FROM public.empresas) AS __mcp_limited LIMIT 100'",
+    "Bloqueado na rota proibida, antes de qualquer validacao de contrato."
    ]
   },
   "supabase/functions/mcp-query/sql-policy.ts": {
@@ -325472,10 +325519,22 @@
   }
  },
  "git": {
-  "sha": "df1e127acd7aaee0d1104a5b2b8d17921eed5d1e",
+  "sha": "d40d8859cbae462854db67ebef32e1693975eff3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d40d885",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)",
+    "files": [
+     "env.manifest.json",
+     "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/mcp-query/index_test.ts"
+    ]
+   },
    {
     "sha": "df1e127",
     "date": "2026-12-24",
@@ -325839,26 +325898,16 @@
      "src/components/layout/MainLayout.tsx",
      "supabase/functions/copilot-global/index.ts"
     ]
-   },
-   {
-    "sha": "080f4cb",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(ux): pagina offline servida pelo service worker (N-194) (#1288)",
-    "files": [
-     "public/sw.js",
-     "src/lib/__tests__/swOfflineFallback.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/App.tsx",
+    "env.manifest.json",
     3
    ],
    [
-    "env.manifest.json",
-    2
+    "src/App.tsx",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -325879,6 +325928,18 @@
    [
     "src/hooks/useRecentItems.ts",
     2
+   ],
+   [
+    "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/mcp-query/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/mcp-query/index_test.ts",
+    1
    ],
    [
     "deno.lock",
@@ -325918,18 +325979,6 @@
    ],
    [
     "src/hooks/useCnpjaLookup.ts",
-    1
-   ],
-   [
-    "src/hooks/useSituacaoCadastral.ts",
-    1
-   ],
-   [
-    "supabase/functions/cnpja-lookup/index.ts",
-    1
-   ],
-   [
-    "docs/migracao/BITRIX24-MAPA-DEPENDENCIAS.md",
     1
    ]
   ]

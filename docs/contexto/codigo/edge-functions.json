@@ -3095,7 +3095,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 2,
-   "linhas": 604,
+   "linhas": 744,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3103,7 +3103,9 @@
    ],
    "tabelas": [],
    "rpcs": [],
-   "env": [],
+   "env": [
+    "SUPABASE_URL"
+   ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
@@ -3119,7 +3121,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "mfa-sessoes",

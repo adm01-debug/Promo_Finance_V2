@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df1e127acd` · branch `main` · 2026-12-24 09:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d40d8859cb` · branch `main` · 2026-12-24 11:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5377,7 +5377,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MVA_MAXIMA` | `3` | `src/lib/tributario/icms/overlay-mva.ts` |
 | `INTERNA_MAX` | `0.4` | `src/lib/tributario/icms/overlay.ts` |
 | `INTERNA_MIN` | `0.01` | `src/lib/tributario/icms/overlay.ts` |
-| … +221 linhas — lista completa em `context.json` | | |
+| … +222 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7161,4 +7161,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +872 linhas — lista completa em `context.json` | |
+| … +877 linhas — lista completa em `context.json` | |
