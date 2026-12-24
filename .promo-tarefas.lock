@@ -1,11 +1,20 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
+<<<<<<< HEAD
   "versao": "0.20.2",
   "commit": "e42b30ec68157318f6bb28ac67d0a010b515bf6b",
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
       "hash": "eaaf64c12d82b4a043940a6211190f33c612053252bf3db0f5c32fe08c0700f2",
+=======
+  "versao": "0.19.31",
+  "commit": "2b46ee7bb1f58c18d5433deb017e2fc26da260a7",
+  "pastas": {
+    "edge/_shared/promo-tarefas": {
+      "destino": "supabase/functions/_shared/promo-tarefas",
+      "hash": "0c9b4b71f2a3fe5b2e434dafacb98fa5d1065f58a111c7a6e4116964f23e4af1",
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
       "arquivos": {
         "api.ts": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
@@ -15,9 +24,15 @@
         "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
         "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
+<<<<<<< HEAD
         "contrato.test.ts": "3c572f32bafe1642231f755cb1d37448fc1cdaa67f8c2a1a83e550855a880222",
         "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
         "contratos.gerado.ts": "c15896a0d841678837c0ba824ebb08e82de8fc8f6daf3c16a487f73cc1b15732",
+=======
+        "contrato.test.ts": "67b56c8d32aa7653d92f0b6e80259eaf9d014f3df8090bef2a049d8d0f2b4a4d",
+        "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
+        "contratos.gerado.ts": "6f82a1bcd6da97d70885d816391e12d956186244e709a30f763a19faaeacea39",
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
         "despachante-cron.test.ts": "8378ee55af43f21ff3bb9ac916294ec80285aee2c443fc2c6bb77340403d60f8",
         "despachante-segredo-destino.test.ts": "3c46b068ba3ad076a6796f868671815fbcfe6510078d255f95bfdc0bb0494f3a",
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
@@ -29,6 +44,7 @@
         "inbox.ts": "f9522dac7a88e2b1c4a4814a511f131e557d1b42d7a501b6468cc1f4b2c1250a",
         "recebedor.dialeto.test.ts": "76585ee5ace22ebd41ad83440b4d8c2c4279902b34ec7b45dd42742e1b0b0868",
         "registrador.test.ts": "dd9cedc3b48292f0b9bcc3e0bc61fc5195d908c22bc9bb53ceb65f345da26de7"
+<<<<<<< HEAD
       }
     },
     "edge/tarefas-inbox": {
@@ -43,14 +59,22 @@
       "hash": "5663fc0ab56cc38ac28e299f3fd35326fbb983a08218fb87a19bb004ed1a9aa3",
       "arquivos": {
         "index.ts": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
+=======
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
       }
     },
     "edge/eventos-despachante": {
       "destino": "supabase/functions/eventos-despachante",
+<<<<<<< HEAD
       "hash": "cd83b7940c9904894e3c243fa2d0390590a6b1108b2abeea1bc01d46469d90b7",
       "arquivos": {
         "index.ts": "75e8ffe1b5627ca43c9a3ad70b0803e54ee6d0041d40e56bc12d1759b30a1f64",
         "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d"
+=======
+      "hash": "b6798a3ec802282bbdd6a3292cca382ee577b7a7764c61f551128aa9d76137b4",
+      "arquivos": {
+        "index.ts": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
       }
     },
     "edge/eventos-inbox": {
@@ -62,11 +86,19 @@
     },
     "sql": {
       "destino": "supabase/promo-tarefas",
+<<<<<<< HEAD
       "hash": "1e48264ab0986c51278039126ef6828fca295f9bee9f025ccfbf234e0f539928",
       "arquivos": {
         "modelo_chaves_mestras.sql": "570d3b0b5b7eb859dd02c9f1ffbba5b45fc5461227b6da109231db16f451e988",
         "promo_acessos_modelo.sql": "889e91463074b08d80ae76ecd72644e047400e56b2521b81f44930daf6efd2d8",
         "promo_eventos_modelo.sql": "61da18e2c336c796dbd0b06bad6b7dd99506bb5f67bf909c9ed93378bbb4b05b",
+=======
+      "hash": "8260bebef88ef4f598b9a02ddb2ba06bb4eae2659b7babda56d4e997c1b836ab",
+      "arquivos": {
+        "modelo_chaves_mestras.sql": "570d3b0b5b7eb859dd02c9f1ffbba5b45fc5461227b6da109231db16f451e988",
+        "promo_acessos_modelo.sql": "889e91463074b08d80ae76ecd72644e047400e56b2521b81f44930daf6efd2d8",
+        "promo_eventos_modelo.sql": "b8f19a24cb77be95898c3c676f932ad2386f007443712d516f615a4eeac4d4cb",
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
         "promo_tarefas_modelo.sql": "5118bc5a52710d5496db4bad104a3789aa55af7d32895e1ac06a4cf829c8b8e1"
       }
     }

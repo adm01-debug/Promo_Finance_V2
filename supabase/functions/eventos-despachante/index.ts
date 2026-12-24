@@ -2,8 +2,12 @@
 // Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`.
 // Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco
 // (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há cópia para
+<<<<<<< HEAD
 // ficar fora de sincronia. PROMO_EVENTOS_CRON_SECRET, se existir, também vale; sem env var,
 // cai em `integration_secrets.promo_eventos_cron`, a fonte que o cron já usava.
+=======
+// ficar fora de sincronia. PROMO_EVENTOS_CRON_SECRET, se existir, também vale.
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
 // Segredos de destino: um por destino (nome em evento_destinos.segredo_env), na env var
 // ou no Vault com o mesmo nome em minúsculas (eventos_segredo_destino).
 // O segredo do destino pode guardar várias chaves com nome ({"ativa":"...","proxima":"..."});
@@ -11,7 +15,6 @@
 // Deploy com verify_jwt = false (a autenticação é o x-cron-secret).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
-import { CHAVE_SEGREDO_CRON, resolverSegredoCron } from './segredo-cron.ts';
 
 // Só nomes com o prefixo do kit podem ser lidos como segredo de destino.
 const daEnv = (nome: string) => (nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined);
@@ -23,6 +26,7 @@ if (import.meta.main) {
     auth: { persistSession: false },
   });
 
+<<<<<<< HEAD
   // O cron 68 envia o valor de `integration_secrets.promo_eventos_cron` — o banco é a
   // fonte que ele já usa; a env, quando setada pelo Vault, tem precedência.
   const lerSegredoDoBanco = async () => {
@@ -37,6 +41,10 @@ if (import.meta.main) {
 
   Deno.serve(criarHandlerDespachante({
     segredoCron: await resolverSegredoCron(Deno.env.get('PROMO_EVENTOS_CRON_SECRET'), lerSegredoDoBanco),
+=======
+  Deno.serve(criarHandlerDespachante({
+    segredoCron: Deno.env.get('PROMO_EVENTOS_CRON_SECRET'),
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
     validarCron: async (token) => {
       const { data, error } = await supabase.rpc('eventos_cron_valido', { p_token: token });
       return !error && data === true;

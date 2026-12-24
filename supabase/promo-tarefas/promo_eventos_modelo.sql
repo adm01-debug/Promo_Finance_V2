@@ -383,6 +383,7 @@ grant execute on function public.eventos_finalizar(uuid, text, boolean, text) to
 -- processa o evento AQUI, na mesma transacao, em vez de deixar a inbox cheia de
 -- `processado_em` nulo. Default nulo = `tarefas_processar_evento`, que ja e nula
 -- nos sistemas que so recebem (o kit devolve `repetido`, sem tratador).
+<<<<<<< HEAD
 --
 -- Assinatura unica (0.20.1): ate a 0.19.29 a funcao tinha 6 argumentos. O
 -- `create or replace` abaixo, com 7, NAO troca a antiga: cria uma segunda. Quem
@@ -391,6 +392,8 @@ grant execute on function public.eventos_finalizar(uuid, text, boolean, text) to
 -- atalho do teste de rota) ou em chamada ambigua. A antiga sai aqui; chamada
 -- com 6 argumentos continua valendo pelo padrao de `p_processar`.
 drop function if exists public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb);
+=======
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
 create or replace function public.eventos_receber(
   p_evento_id uuid,
   p_tipo text,
@@ -865,6 +868,7 @@ select 'inbox_com_erro', null, count(*), min(x.primeiro_em)
  where x.resolvido_em is null;
 revoke all on public.evento_fila_motivos from public, anon, authenticated;
 grant select on public.evento_fila_motivos to service_role;
+<<<<<<< HEAD
 
 -- -----------------------------------------------------------------------------
 -- 4.3 Teste de rota (0.20.0). Destino cadastrado, senha gravada e cron ativo nao
@@ -993,6 +997,8 @@ select i.origem,
  group by i.origem;
 revoke all on public.evento_rota_entrada from public, anon, authenticated;
 grant select on public.evento_rota_entrada to service_role;
+=======
+>>>>>>> a25157900 (feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco)
 
 -- -----------------------------------------------------------------------------
 -- 5. GRANT + RLS + policy: só service_role (edges e gatilhos). O app não lê nem
