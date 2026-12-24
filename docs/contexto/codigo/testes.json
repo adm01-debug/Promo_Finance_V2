@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1027,
+ "total": 1028,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 921
+  "unit": 922
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 700
+   "arquivos": 701
   },
   {
    "padrao": "outro",
@@ -8048,7 +8048,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 140,
    "testa": [],
    "casos": 2
   },
@@ -9069,6 +9069,15 @@
     "supabase/functions/sefaz-dfe-puxar/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts",
+   "tipo": "unit",
+   "linhas": 152,
+   "testa": [
+    "supabase/functions/sefaz-manifestar/index.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/sefaz-manifestar/__tests__/payload_test.ts",
@@ -10300,7 +10309,7 @@
   "supabase/functions/scim-server/index.ts": 1,
   "supabase/functions/sefaz-dfe-dispatcher/policy.ts": 1,
   "supabase/functions/sefaz-dfe-puxar/index.ts": 3,
-  "supabase/functions/sefaz-manifestar/index.ts": 1,
+  "supabase/functions/sefaz-manifestar/index.ts": 2,
   "supabase/functions/send-push-notification/index.ts": 1,
   "supabase/functions/send-push-notification/webpush.ts": 1,
   "supabase/functions/sso-callback/claims.ts": 1,

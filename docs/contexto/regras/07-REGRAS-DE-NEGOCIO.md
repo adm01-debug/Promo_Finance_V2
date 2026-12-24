@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `924b5d231d` · branch `main` · 2026-12-24 21:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aaaaceac88` · branch `main` · 2026-12-24 22:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6802,6 +6802,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify` | `supabase/functions/notify-saved-filter/index.ts` |
 | `invoke(` | `supabase/functions/processar-fila-cobrancas/index.ts` |
 | `invoke(` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
+| `asaas` | `supabase/functions/sefaz-manifestar/index.ts` |
 | `fcm.` | `supabase/functions/send-push-notification/webpush_test.ts` |
 | `asaas` | `supabase/functions/webhook-retry-worker/index.ts` |
 | `asaas` | `supabase/functions/webhook-simulator/index.ts` |
@@ -6857,8 +6858,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| `asaas` | `supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql` |
-| … +65 linhas — lista completa em `context.json` | |
+| … +66 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

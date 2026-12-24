@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
+  "sha": "aaaaceac883d55db38e0f6dc3e252167661403e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 21:02 UTC",
-  "files_total": 5326,
-  "code_files": 4792,
-  "code_lines": 684012
+  "generated_at": "2026-12-24 22:54 UTC",
+  "files_total": 5327,
+  "code_files": 4793,
+  "code_lines": 684172
  },
  "version": "1.3.2",
- "facts_hash": "3eec580baca9f745",
+ "facts_hash": "ab569a9bcbd99851",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,7 +362,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1778,
+   ".ts": 1779,
    ".tsx": 1501,
    ".sql": 1364,
    ".mjs": 86,
@@ -79284,7 +79284,9 @@
      "nfe_nao_encontrada",
      "tipo_invalido: ${args.tipo}"
     ],
-    "side_effects": [],
+    "side_effects": [
+     "asaas"
+    ],
     "webhook_events": [],
     "idempotency": true
    },
@@ -86934,8 +86936,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 416,
-   "lines": 79370,
+   "files": 417,
+   "lines": 79530,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -180808,6 +180810,10 @@
     "call": "invoke("
    },
    {
+    "file": "supabase/functions/sefaz-manifestar/index.ts",
+    "call": "asaas"
+   },
+   {
     "file": "supabase/functions/send-push-notification/webpush_test.ts",
     "call": "fcm."
    },
@@ -211689,6 +211695,7 @@
    "supabase/functions/relatorio-diario-anomalias/index.ts",
    "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
    "supabase/functions/sefaz-dfe-dispatcher/index.ts",
+   "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts",
    "supabase/functions/send-push-notification/index.test.ts",
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
@@ -303263,7 +303270,7 @@
   },
   "supabase/functions/_shared/create-handler-gate_test.ts": {
    "path": "supabase/functions/_shared/create-handler-gate_test.ts",
-   "lines": 142,
+   "lines": 141,
    "doc": "E-160: gate do padrão `createHandler(deps)` + `Deno.serve` protegido. Toda função precisa (a) exportar `createHandler` ou `handler`, para o teste exercitar o handler real em memória, e (b) só chamar `Deno.serve` dentro de `if (import.meta.main)`, para que importar o módulo num teste não suba um serv …",
    "side_effects": [
     "notify"
@@ -316837,12 +316844,13 @@
   },
   "supabase/functions/sefaz-manifestar/index.ts": {
    "path": "supabase/functions/sefaz-manifestar/index.ts",
-   "lines": 321,
+   "lines": 329,
    "exports": [
     "type SefazFetch",
     "interface ManifestarArgs",
     "interface ManifestarResult",
-    "function executeManifestacao"
+    "function executeManifestacao",
+    "const handler"
    ],
    "tables": [
     {
@@ -316934,9 +316942,28 @@
      "kind": "compara"
     }
    ],
+   "side_effects": [
+    "asaas"
+   ],
    "pagination": [
     "1"
    ]
+  },
+  "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts": {
+   "path": "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts",
+   "lines": 153,
+   "is_test": true,
+   "errors": [
+    "Not found"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'35260714200166000187550010000012341123456789'"
+    }
+   ],
+   "doc": "Testes de isolamento de tenant — Edge Function `sefaz-manifestar` (SEG-23). A guarda existe (index.ts: vinculo em `user_empresas` antes de assinar com o certificado da empresa). O que faltava era prova de que ela barra a empresa de terceiro: os testes anteriores só exercitavam `executeManifestacao` …",
+   "uses_service_role": true
   },
   "supabase/functions/sefaz-manifestar/__tests__/payload_test.ts": {
    "path": "supabase/functions/sefaz-manifestar/__tests__/payload_test.ts",
@@ -326075,10 +326102,22 @@
   }
  },
  "git": {
-  "sha": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
+  "sha": "aaaaceac883d55db38e0f6dc3e252167661403e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "aaaacea",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)",
+    "files": [
+     "deno.lock",
+     "supabase/functions/_shared/create-handler-gate_test.ts",
+     "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts",
+     "supabase/functions/sefaz-manifestar/index.ts"
+    ]
+   },
    {
     "sha": "924b5d2",
     "date": "2026-12-24",
@@ -326399,18 +326438,13 @@
     "files": [
      "src/pages/Relatorios.tsx"
     ]
-   },
-   {
-    "sha": "d8668fb",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "deno.lock",
+    2
+   ],
    [
     ".impeccable/hook.cache.json",
     2
@@ -326428,16 +326462,24 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
     "src/pages/Relatorios.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/create-handler-gate_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/sefaz-manifestar/__tests__/isolamento_empresas_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/sefaz-manifestar/index.ts",
+    1
    ],
    [
     "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
@@ -326477,18 +326519,6 @@
    ],
    [
     "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-data/index.test.ts",
     1
    ]
   ]

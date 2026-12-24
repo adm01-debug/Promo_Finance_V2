@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "924b5d231d33d2f2b9cd734c81e30f5a6182ce88",
+  "commit": "aaaaceac883d55db38e0f6dc3e252167661403e4",
   "branch": "main",
-  "data_commit": "2026-12-24T18:45:03Z",
+  "data_commit": "2026-12-24T20:35:26Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "aaaacea",
+    "data": "2026-12-24",
+    "assunto": "test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)"
+   },
    {
     "sha": "924b5d2",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "d3a1ef3",
     "data": "2026-12-23",
     "assunto": "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)"
-   },
-   {
-    "sha": "299dc83",
-    "data": "2026-12-23",
-    "assunto": "fix(ci): Gates #26 e #29 destravam o build de todas as PRs (#1305)"
    }
   ],
-  "arquivos_mudados_7d": 207,
+  "arquivos_mudados_7d": 209,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 207
+    "mudancas": 208
    },
    {
     "pasta": "src/components/admin",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,7 +246,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "bun.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "deno.lock",
     "mudancas": 7
    },
    {
@@ -262,16 +270,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "deno.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5293,
-  "arquivos_codigo": 3427,
-  "linhas_codigo": 586037,
+  "arquivos_total": 5294,
+  "arquivos_codigo": 3428,
+  "linhas_codigo": 586196,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 366,
   "migrations": 1263,
   "cron_jobs": 42,
-  "testes": 1027,
+  "testes": 1028,
   "workflows": 22,
   "scripts": 137,
   "docs_md": 268
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 416,
-   "linhas": 78954
+   "arquivos": 417,
+   "linhas": 79113
   },
   "supabase/tests": {
    "arquivos": 2,
