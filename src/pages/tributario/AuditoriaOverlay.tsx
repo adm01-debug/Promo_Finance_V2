@@ -34,7 +34,6 @@ import {
 import { AlertTriangle, CheckCircle2, RefreshCw, ShieldAlert, Upload, Undo2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCatalogosFiscais } from '@/hooks/useCatalogosFiscais';
-import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import {
   useOverlayRejeicoesAuditoria,
   useRegistrarRejeicoesOverlay,
@@ -67,9 +66,8 @@ export default function AuditoriaOverlay() {
   const [situacao, setSituacao] = useState<FiltrosAuditoriaOverlay['situacao']>('abertas');
   const [busca, setBusca] = useState('');
 
-  const { currentEmpresaId: empresaId } = useEmpresaScope();
   const catalogos = useCatalogosFiscais();
-  const registros = useOverlayRejeicoesAuditoria({ catalogo, situacao, busca, empresaId });
+  const registros = useOverlayRejeicoesAuditoria({ catalogo, situacao, busca });
   const registrar = useRegistrarRejeicoesOverlay();
   const resolver = useResolverRejeicaoOverlay();
 
@@ -96,13 +94,8 @@ export default function AuditoriaOverlay() {
 
   async function handleRegistrar() {
     if (!catalogos.data || detectadas.length === 0) return;
-    if (!empresaId) {
-      toast.error('Selecione uma empresa para registrar a auditoria.');
-      return;
-    }
     try {
       const r = await registrar.mutateAsync({
-        empresaId,
         referencia: catalogos.data.referencia,
         rejeicoes: detectadas,
       });
@@ -163,7 +156,7 @@ export default function AuditoriaOverlay() {
               <Button
                 size="sm"
                 onClick={handleRegistrar}
-                disabled={detectadas.length === 0 || !empresaId || registrar.isPending}
+                disabled={detectadas.length === 0 || registrar.isPending}
               >
                 <Upload className="mr-2 h-4 w-4" />
                 Registrar na auditoria

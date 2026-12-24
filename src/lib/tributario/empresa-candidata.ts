@@ -29,11 +29,6 @@ export interface EmpresaCadastrada {
    * preenchem com `rbt12PorEmpresaMap[id] ?? empresa.rbt12 ?? null`.
    */
   rbt12?: number | null;
-  /**
-   * Saldo credor de ICMS declarado no cadastro da empresa
-   * (`public.empresas.credito_icms`). NULL = nunca informado.
-   */
-  credito_icms?: number | null;
 }
 
 export interface CandidatasDoFormulario {
@@ -56,23 +51,12 @@ export function regimeTributarioValido(valor: string | null | undefined): Regime
  * Duas colunas citadas pela auditoria de 2026-12 não existem em
  * `public.empresas` (conferido no pooler de produção em 2026-12-13):
  * `rbt12` — vem de `regimes_simulados.rbt12` (`useRbt12PorEmpresa`) — e
- * `credito_icms`, cadastrado no formulário da empresa desde 2026-12-17 e
- * repassado por `creditoIcmsValido`. Sem `rbt12` cadastrado a sugestão
+ * `credito_icms`, que não tem fonte nenhuma. Sem `rbt12` cadastrado a sugestão
  * ignora o limite de R$ 4,8M do Simples; sem `credito_icms` o critério de
  * crédito acumulado (`recomendar-empresa.ts:89`) fica inerte.
  */
 export function rbt12Valido(valor: number | null | undefined): number | undefined {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor <= 0) return undefined;
-  return valor;
-}
-
-/**
- * Crédito de ICMS declarado: 0 é um valor legítimo (informado e zerado), ao
- * contrário de `rbt12Valido`. Só ausência/NaN viram `undefined`, para o motor
- * distinguir "sem crédito" de "nunca informado".
- */
-export function creditoIcmsValido(valor: number | null | undefined): number | undefined {
-  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0) return undefined;
   return valor;
 }
 
@@ -89,7 +73,6 @@ export function empresasParaCandidatas(
       cnpj: empresa.cnpj ?? '',
       regime: regime ?? 'lucro_real',
       rbt12: rbt12Valido(empresa.rbt12),
-      creditoIcms: creditoIcmsValido(empresa.credito_icms),
       ativa: empresa.ativo ?? true,
     };
   });

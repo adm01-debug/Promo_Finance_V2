@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   AVISO_REGIME_AUSENTE,
-  creditoIcmsValido,
   empresasParaCandidatas,
   rbt12Valido,
   regimeTributarioValido,
@@ -38,24 +37,6 @@ describe('rbt12Valido', () => {
     expect(rbt12Valido(-500)).toBeUndefined();
     expect(rbt12Valido(Number.POSITIVE_INFINITY)).toBeUndefined();
     expect(rbt12Valido(Number.NaN)).toBeUndefined();
-  });
-});
-
-describe('creditoIcmsValido', () => {
-  it('preserva zero: informado e zerado ? diferente de nunca informado', () => {
-    expect(creditoIcmsValido(0)).toBe(0);
-  });
-
-  it('repassa saldo credor positivo', () => {
-    expect(creditoIcmsValido(48_500.75)).toBe(48_500.75);
-  });
-
-  it('rejeita nulo, negativo, infinito e NaN', () => {
-    expect(creditoIcmsValido(null)).toBeUndefined();
-    expect(creditoIcmsValido(undefined)).toBeUndefined();
-    expect(creditoIcmsValido(-1)).toBeUndefined();
-    expect(creditoIcmsValido(Number.POSITIVE_INFINITY)).toBeUndefined();
-    expect(creditoIcmsValido(Number.NaN)).toBeUndefined();
   });
 });
 
@@ -128,25 +109,5 @@ describe('empresasParaCandidatas', () => {
 
   it('lista vazia devolve candidatas vazias e nenhum aviso', () => {
     expect(empresasParaCandidatas([])).toEqual({ candidatas: [], avisos: {} });
-  });
-
-  it('repassa o crédito de ICMS cadastrado para o motor de recomendação', () => {
-    const { candidatas } = empresasParaCandidatas([
-      {
-        id: 'e-cred',
-        razao_social: 'Promo Brindes LTDA',
-        regime_tributario: 'lucro_presumido',
-        credito_icms: 32_000,
-      },
-      {
-        id: 'e-semcred',
-        razao_social: 'Outra LTDA',
-        regime_tributario: 'lucro_presumido',
-        credito_icms: null,
-      },
-    ]);
-
-    expect(candidatas[0].creditoIcms).toBe(32_000);
-    expect(candidatas[1].creditoIcms).toBeUndefined();
   });
 });

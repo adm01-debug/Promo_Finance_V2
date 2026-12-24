@@ -95,8 +95,6 @@ describe('heatmap tributario — ano parcial', () => {
     // Revisao da PR #403 (Codex P2): a funcao deixou de emitir celula para mes
     // sem lancamento, mas o painel usava `c?.valor ?? 0` e o tooltip dizia
     // "Valor: R$ 0" -- indistinguivel de um mes lancado com zero.
-    // O texto do tooltip passou a falar de apuracao quando a fonte virou
-    // `apuracoes_tributarias` (item FIS-09); a regra continua a mesma.
     mockInvoke.mockResolvedValue({
       data: {
         ...heatmapVazio,
@@ -122,7 +120,7 @@ describe('heatmap tributario — ano parcial', () => {
     expect(icmsJan.getAttribute('title')).toMatch(/Valor: /);
     // fevereiro nao foi lancado: nao pode receber valor monetario nenhum
     const icmsFev = screen.getByTitle(/^ICMS Fev\//);
-    expect(icmsFev.getAttribute('title')).toMatch(/Sem apuração tributária/);
+    expect(icmsFev.getAttribute('title')).toMatch(/Sem lançamento de faturamento/);
     expect(icmsFev.getAttribute('title')).not.toMatch(/Valor: /);
   });
 });
