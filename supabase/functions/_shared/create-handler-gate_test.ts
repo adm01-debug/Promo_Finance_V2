@@ -82,6 +82,8 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'sso-test-login',
   'sso-validate-config',
   'sync-profile-to-bitrix',
+  'tarefas-api',
+  'tarefas-inbox',
   'validate-ip-geo',
   'verificar-conformidade-fiscal',
   'webhook-replay',
