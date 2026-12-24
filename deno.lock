@@ -89,6 +89,7 @@
     "npm:mapbox-gl@^3.36.1": "3.36.1",
     "npm:msw@^3.0.7": "3.0.7_typescript@5.9.3_vite@8.3.8__@types+node@20.19.43__esbuild@0.28.2_@types+node@20.19.43_esbuild@0.28.2",
     "npm:next-themes@~0.4.6": "0.4.6_react@19.3.1_react-dom@19.3.1__react@19.3.1",
+    "npm:node-forge@1.3.1": "1.3.1",
     "npm:ogl@^1.0.11": "1.0.11",
     "npm:pdf-lib@1.17.1": "1.17.1",
     "npm:postcss@^8.5.31": "8.5.33",
@@ -4987,6 +4988,9 @@
         "semver@6.3.2"
       ]
     },
+    "node-forge@1.3.1": {
+      "integrity": "sha512-dPEtOeMvF9VMcYV/1Wb8CPoVAXtp6MKMlcbAt4ddqmGqUJ6fQZFXkNZNkNlfevtNkGtaSoXf/vNNNSvgrdXwtA=="
+    },
     "node-releases@2.0.67": {
       "integrity": "sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg=="
     },
@@ -6686,14 +6690,20 @@
   },
   "redirects": {
     "https://deno.land/x/std@0.208.0/assert/mod.ts": "https://deno.land/std@0.208.0/assert/mod.ts",
+    "https://esm.sh/@supabase/node-fetch@%5E2.6.14?target=denonext": "https://esm.sh/@supabase/node-fetch@2.6.15?target=denonext",
     "https://esm.sh/@supabase/node-fetch@^2.6.14?target=denonext": "https://esm.sh/@supabase/node-fetch@2.6.15?target=denonext",
     "https://esm.sh/@types/ws@~8.18.1/index.d.mts": "https://esm.sh/@types/ws@8.18.1/index.d.mts",
+    "https://esm.sh/bufferutil@%5E4.0.1?target=denonext": "https://esm.sh/bufferutil@4.1.0?target=denonext",
     "https://esm.sh/bufferutil@^4.0.1?target=denonext": "https://esm.sh/bufferutil@4.1.0?target=denonext",
+    "https://esm.sh/node-gyp-build@%5E4.3.0?target=denonext": "https://esm.sh/node-gyp-build@4.8.4?target=denonext",
     "https://esm.sh/node-gyp-build@^4.3.0?target=denonext": "https://esm.sh/node-gyp-build@4.8.4?target=denonext",
     "https://esm.sh/tr46@~0.0.3?target=denonext": "https://esm.sh/tr46@0.0.3?target=denonext",
     "https://esm.sh/utf-8-validate@%3E=5.0.2?target=denonext": "https://esm.sh/utf-8-validate@6.0.6?target=denonext",
+    "https://esm.sh/webidl-conversions@%5E3.0.0?target=denonext": "https://esm.sh/webidl-conversions@3.0.1?target=denonext",
     "https://esm.sh/webidl-conversions@^3.0.0?target=denonext": "https://esm.sh/webidl-conversions@3.0.1?target=denonext",
+    "https://esm.sh/whatwg-url@%5E5.0.0?target=denonext": "https://esm.sh/whatwg-url@5.0.0?target=denonext",
     "https://esm.sh/whatwg-url@^5.0.0?target=denonext": "https://esm.sh/whatwg-url@5.0.0?target=denonext",
+    "https://esm.sh/ws@%5E8.18.0?target=denonext": "https://esm.sh/ws@8.21.3?target=denonext",
     "https://esm.sh/ws@^8.18.0?target=denonext": "https://esm.sh/ws@8.21.3?target=denonext"
   },
   "remote": {
