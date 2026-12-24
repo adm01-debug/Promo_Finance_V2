@@ -6,6 +6,7 @@ import type { z } from 'zod';
 import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 import {
   useFornecedores,
   useCentrosCusto,
@@ -128,6 +129,13 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       setShowFornecedorSelect(false);
     }
   }, [conta, open, form]);
+
+  // N-157: funil de criacao (abriu -> salvou | abandonou).
+  useFunilFormulario('conta_pagar_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: createMutation.isSuccess,
+  });
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {
