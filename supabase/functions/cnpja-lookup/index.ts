@@ -180,7 +180,11 @@ Deno.serve(
         );
       }
 
+<<<<<<< HEAD
       if (somenteCache) {
+=======
+      if (validation.data.somenteCache === true) {
+>>>>>>> 1f490d4fd (feat(fis35): selo de situacao cadastral na abertura do cadastro, lido do cache)
         // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
         logger.info('cache_miss_somente_cache', {
           duration_ms: Date.now() - t0,
