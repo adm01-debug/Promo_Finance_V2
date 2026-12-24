@@ -22,6 +22,8 @@ const DIR = join(process.cwd(), 'supabase/functions');
 // DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
   /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
+// Edge que importa o provedor de `_shared/ia.ts` chama IA mesmo sem citar a URL.
+const PROVIDER_COMPARTILHADO = /_shared\/ia["']/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
