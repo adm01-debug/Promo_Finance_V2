@@ -5,7 +5,6 @@ useDefault = true
 
 [[allowlists]]
 description = "SHA hashes em workflow files nao sao segredos"
-condition = "AND"
 # SHA pins de GitHub Actions (40 hex) e checksums SHA256 de binarios (64 hex)
 # acionam regras de alta entropia, mas nao sao credenciais operacionais.
 paths = [
@@ -20,7 +19,6 @@ regexes = [
 [[allowlists]]
 description = "public/sw.js — promo-brindes-api-v2 eh identificador de cache de Service Worker, nao credencial (generic-api-key false positive confirmado)"
 targetRules = ["generic-api-key"]
-condition = "AND"
 paths = [
   '''public/sw\.js''',
 ]
@@ -31,7 +29,6 @@ regexes = [
 [[allowlists]]
 description = "Literais fictícios de teste em scripts/ (tokens falsos que acendiam generic-api-key, sem valor real)"
 targetRules = ["generic-api-key"]
-condition = "AND"
 paths = [
 '''scripts/mcp-phd-suite\.unit\.mjs''',
 '''scripts/test_migrate_cron_jobs\.py''',
@@ -48,11 +45,30 @@ regexes = [
 [[allowlists]]
 description = "Nomes de chave do vault lidos em cron migrations (SELECT valor FROM integration_secrets WHERE chave = '...') casam generic-api-key por entropia, mas sao identificadores publicos, nao o segredo"
 targetRules = ["generic-api-key"]
-condition = "AND"
 paths = [
   '''supabase/migrations/''',
 ]
 regexes = [
   '''p13_resumo_executivo_semanal''',
   '''p13_gerar_acoes_recomendadas''',
+]
+
+[[allowlists]]
+description = "Kit promo-tarefas vendorizado: literal ficticio de teste e hashes SHA-256 do .promo-tarefas.lock nao sao credenciais (generic-api-key false positive)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''supabase/functions/_shared/promo-tarefas/''',
+]
+regexes = [
+  '''segredo-do-cron-com-mais-de-32-caracteres''',
+]
+
+[[allowlists]]
+description = "Arquivo de trava do vendor-sync do kit: so versao, commit e hashes SHA-256 dos arquivos, nenhuma credencial"
+targetRules = ["generic-api-key"]
+paths = [
+  '''promo-tarefas''',
+]
+regexes = [
+  '''^[0-9a-f]{64}$''',
 ]
