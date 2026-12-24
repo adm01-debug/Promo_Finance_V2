@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90c6209bf693c35bd68ede089eebfd8cf2c9b284",
+  "commit": "6fdcf390acf961cb67bb39b9fa97b5ce03bd83e5",
   "branch": "main",
-  "data_commit": "2026-12-24T12:45:44Z",
+  "data_commit": "2026-12-24T13:27:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6fdcf39",
+    "data": "2026-12-24",
+    "assunto": "fix: plano de design sem a tela de Compras, desligada na main (#1360)"
+   },
    {
     "sha": "90c6209",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "e0ed891",
     "data": "2026-12-22",
     "assunto": "fix(fin20): religa botoes Gerar e Visualizar dos modelos de relatorio (#1280)"
-   },
-   {
-    "sha": "d8668fb",
-    "data": "2026-12-22",
-    "assunto": "chore(db): sincroniza types.ts com o schema de producao (resgate da branch drift) (#1281)"
    }
   ],
   "arquivos_mudados_7d": 192,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "pasta": "src/components/conciliacao",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "env.manifest.json",
     "mudancas": 17
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 15
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 14
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 377
+    "commits": 378
    },
    {
     "autor": "Copilot",
@@ -313,7 +313,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 3
    },
    {
     "autor": "Claude",

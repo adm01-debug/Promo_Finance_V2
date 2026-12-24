@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90c6209bf693c35bd68ede089eebfd8cf2c9b284` (2026-12-24T12:45:44Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6fdcf390acf961cb67bb39b9fa97b5ce03bd83e5` (2026-12-24T13:27:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -504,10 +504,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (24)
+- scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (17)
-- scripts/integrity/baseline/expected-policies.json (15)
 - docs/qa/05-PROGRESSO.md (14)
+- scripts/integrity/baseline/expected-policies.json (14)
 - .github/workflows/ci.yml (13)
 - src/integrations/supabase/types.ts (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (11)
@@ -692,6 +692,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `6fdcf39` fix: plano de design sem a tela de Compras, desligada na main (#1360)
 - 2026-12-24 `90c6209` chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)
 - 2026-12-24 `d770b99` feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)
 - 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
@@ -706,7 +707,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `54a6eda` chore: baseline de contagem de funções vai de 352 para 350 (#1334)
 - 2026-12-23 `2d52951` feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)
 - 2026-12-23 `83ef226` fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)
-- 2026-12-23 `d108d78` fix: glossário tributário mostra erro em vez de "nenhum termo" quando a consulta falha (#1323)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
