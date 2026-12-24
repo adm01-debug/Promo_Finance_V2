@@ -5,15 +5,11 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/comp
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-<<<<<<< HEAD
-import { SeloCnpj } from '@/components/shared/SeloCnpj';
-=======
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
 import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
 import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
->>>>>>> origin/main
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';

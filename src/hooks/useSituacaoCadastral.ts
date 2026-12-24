@@ -26,10 +26,7 @@ export function useSituacaoCadastral(cnpj: string | null | undefined) {
       const { data, error } = await supabase.functions.invoke('cnpja-lookup', {
         body: { cnpj: digitos, somenteCache: true },
       });
-<<<<<<< HEAD
       // Sem cache a edge responde `{ data: null, sem_cache: true }`: nada a mostrar.
-=======
->>>>>>> origin/main
       if (error || !data?.data) return null;
       const situacao = (data.data as CnpjaData).situacaoCadastral;
       if (!situacao) return null;
