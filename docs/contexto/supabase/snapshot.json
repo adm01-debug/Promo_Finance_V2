@@ -95513,11 +95513,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261221115000_promo_tarefas_modelo.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "74:promo-tarefas-varrer-atrasos"
           ],

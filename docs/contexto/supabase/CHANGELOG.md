@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 00:13 UTC
+
+- **functions** alterado (1): `public.tarefas_varrer_atrasos(p_agora timestamp with time zone)`
+
 ## 2026-12-24 21:06 UTC
 
 - **functions** alterado (6): `public.empresa_acessivel(_empresa_id uuid)`, `public.is_user_locked(_email text)`, `public.processar_fila_cobrancas(p_limite integer)`, `public.r2top5_limpa_tentativas(p_email text)`, `public.r2top5_registra_tentativa_falha(p_email text, p_ip_address inet, p_user_agent text)`, `public.saldo_aberto_titulo(p_conta_pagar_id uuid, p_conta_receber_id uuid)`

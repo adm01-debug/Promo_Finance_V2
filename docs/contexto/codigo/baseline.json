@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aaaaceac883d55db38e0f6dc3e252167661403e4",
+  "commit": "e1a65f2d4698138fa5412373ee2c0e67cab2903b",
   "branch": "main",
-  "data_commit": "2026-12-24T20:35:26Z",
+  "data_commit": "2026-12-24T22:16:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1a65f2",
+    "data": "2026-12-24",
+    "assunto": "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)"
+   },
    {
     "sha": "aaaacea",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f186901",
     "data": "2026-12-23",
     "assunto": "feat(cp14): portal publico do cliente final por link com token (#1310)"
-   },
-   {
-    "sha": "d3a1ef3",
-    "data": "2026-12-23",
-    "assunto": "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)"
    }
   ],
-  "arquivos_mudados_7d": 209,
+  "arquivos_mudados_7d": 247,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 208
+    "mudancas": 232
    },
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/components/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -214,6 +214,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 11
    },
@@ -222,15 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/config.toml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
     "mudancas": 9
    },
    {
@@ -242,16 +242,12 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 7
    },
    {
     "arquivo": "deno.lock",
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "docs/ci/kpi.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
@@ -274,11 +274,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+    "arquivo": "bun.lock",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Cobrancas.tsx",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5294,
-  "arquivos_codigo": 3428,
-  "linhas_codigo": 586196,
+  "arquivos_total": 5314,
+  "arquivos_codigo": 3445,
+  "linhas_codigo": 590919,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,13 +336,13 @@
   "modulos": 144,
   "componentes": 1107,
   "hooks": 352,
-  "edge_functions": 124,
+  "edge_functions": 126,
   "tabelas": 366,
-  "migrations": 1263,
+  "migrations": 1264,
   "cron_jobs": 42,
-  "testes": 1028,
+  "testes": 1037,
   "workflows": 22,
-  "scripts": 137,
+  "scripts": 138,
   "docs_md": 268
  },
  "por_pasta": {
@@ -566,9 +566,13 @@
    "arquivos": 1,
    "linhas": 916
   },
+  "scripts/check-migrations.mjs": {
+   "arquivos": 1,
+   "linhas": 195
+  },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 183
+   "linhas": 176
   },
   "scripts/ci": {
    "arquivos": 32,
@@ -740,7 +744,7 @@
   },
   "src/lib": {
    "arquivos": 620,
-   "linhas": 85144
+   "linhas": 85152
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -763,8 +767,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 417,
-   "linhas": 79113
+   "arquivos": 433,
+   "linhas": 83640
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -853,6 +857,10 @@
    "linhas": 843
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 839
+  },
+  {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "linhas": 829
   },
@@ -879,19 +887,15 @@
   {
    "arquivo": "supabase/functions/credito-analise/index.ts",
    "linhas": 686
-  },
-  {
-   "arquivo": "supabase/functions/gerar-alertas-tributarios/index.ts",
-   "linhas": 655
   }
  ],
  "qualidade": {
-  "any": 416,
-  "console_log": 254,
+  "any": 412,
+  "console_log": 256,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
-  "arquivos_acima_500_linhas": 39
+  "arquivos_acima_500_linhas": 40
  },
  "todos": [
   {
@@ -1159,6 +1163,8 @@
    "whatsapp_conversas"
   ],
   "rpcs_sem_definicao": [
+   "eventos_cron_valido",
+   "eventos_segredo_destino",
    "get_cron_run_history",
    "pg_try_advisory_lock"
   ],

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1028,
+ "total": 1037,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 922
+  "unit": 931
  },
  "onde_ficam": [
   {
@@ -19,11 +19,11 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 159
+   "arquivos": 158
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 109
+   "arquivos": 119
   },
   {
    "padrao": "e2e/",
@@ -4801,7 +4801,7 @@
   {
    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
    "tipo": "unit",
-   "linhas": 244,
+   "linhas": 252,
    "testa": [],
    "casos": 6
   },
@@ -8048,7 +8048,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 142,
    "testa": [],
    "casos": 2
   },
@@ -8169,6 +8169,106 @@
     "supabase/functions/_shared/previsao-carga.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "unit",
+   "linhas": 232,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 1188,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 75
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "unit",
+   "linhas": 367,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "unit",
+   "linhas": 199,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit_test.ts",
@@ -8613,15 +8713,6 @@
     "supabase/functions/enviar-sms-cobranca/mensagem.ts"
    ],
    "casos": 6
-  },
-  {
-   "arquivo": "supabase/functions/eventos-despachante/segredo-cron_test.ts",
-   "tipo": "unit",
-   "linhas": 28,
-   "testa": [
-    "supabase/functions/eventos-despachante/segredo-cron.ts"
-   ],
-   "casos": 4
   },
   {
    "arquivo": "supabase/functions/executar-analise-preditiva/index.test.ts",
@@ -10221,8 +10312,17 @@
   "supabase/functions/_shared/obrigacoes/catalogo.ts": 1,
   "supabase/functions/_shared/obrigacoes/conformidade.ts": 1,
   "supabase/functions/_shared/previsao-carga.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 6,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 7,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/rate-limit-auth.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
   "supabase/functions/_shared/resilience.ts": 2,
@@ -10271,7 +10371,6 @@
   "supabase/functions/enviar-alerta-email/html.ts": 2,
   "supabase/functions/enviar-alerta-email/index.ts": 1,
   "supabase/functions/enviar-sms-cobranca/mensagem.ts": 1,
-  "supabase/functions/eventos-despachante/segredo-cron.ts": 1,
   "supabase/functions/executar-analise-preditiva/index.ts": 1,
   "supabase/functions/executar-analise-preditiva/payload.ts": 1,
   "supabase/functions/executar-regua-cobranca/domain.ts": 3,
@@ -10656,6 +10755,7 @@
    "enviar-convite-organizacao",
    "enviar-digest-conformidade",
    "enviar-relatorios-tributarios-agendados",
+   "eventos-despachante",
    "eventos-inbox",
    "executar-fechamento-tributario",
    "executar-relatorios",
@@ -10685,6 +10785,8 @@
    "sso-initiate",
    "sso-validate-config",
    "sync-profile-to-bitrix",
+   "tarefas-api",
+   "tarefas-inbox",
    "validate-ip-geo",
    "verificar-conformidade-fiscal",
    "webhook-replay"

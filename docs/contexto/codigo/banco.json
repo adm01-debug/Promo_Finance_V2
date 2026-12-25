@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1263,
+ "migrations": 1264,
  "seeds": [],
  "avisos": [
   "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -56582,6 +56582,11 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_cron_valido",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_destino_ativar",
    "definida": true,
    "usada_em": 1
@@ -56634,6 +56639,11 @@
   {
    "nome": "eventos_reservar_lote",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_segredo_destino",
+   "definida": false,
    "usada_em": 1
   },
   {

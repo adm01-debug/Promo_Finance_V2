@@ -22,8 +22,8 @@
   ],
   "testes": [
    "co-localizado (__tests__) (701)",
-   "outro (159)",
-   "co-localizado (*.test) (109)"
+   "outro (158)",
+   "co-localizado (*.test) (119)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)",
    "test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)",
    "fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)",
    "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)",
-   "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)",
-   "fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)"
+   "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
