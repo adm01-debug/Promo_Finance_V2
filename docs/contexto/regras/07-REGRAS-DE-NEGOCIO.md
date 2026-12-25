@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `333d5f8c2a` · branch `main` · 2026-12-25 12:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5c21e11cb` · branch `main` · 2026-12-25 13:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5696,7 +5696,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +28 linhas — lista completa em `context.json` | |
+| … +29 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

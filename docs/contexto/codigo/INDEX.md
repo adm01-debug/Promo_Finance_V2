@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `333d5f8c2aa93425ae7b74420932d4c98ac420dd` (2026-12-25T12:07:17Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5c21e11cb826536c8b9b0be7484069ea8c0aaf8` (2026-12-25T13:01:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3298), SQL (1370), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (30)
+- linguagens: TypeScript (3298), SQL (1371), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5324 |
+| arquivos_total | 5325 |
 | arquivos_codigo | 3448 |
 | linhas_codigo | 592051 |
 | rotas | 136 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 126 |
 | tabelas | 366 |
-| migrations | 1267 |
+| migrations | 1268 |
 | cron_jobs | 42 |
 | testes | 1039 |
 | workflows | 24 |
@@ -696,6 +696,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `c5c21e1` fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)
+- 2026-12-25 `660d9fa` chore: para de versionar o cache local do impeccable (#1345)
 - 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
 - 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
 - 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
@@ -709,8 +711,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
 - 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
 - 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
-- 2026-12-24 `e1a65f2` feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)
-- 2026-12-24 `aaaacea` test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "333d5f8c2aa93425ae7b74420932d4c98ac420dd",
+  "sha": "c5c21e11cb826536c8b9b0be7484069ea8c0aaf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 12:20 UTC",
-  "files_total": 5357,
-  "code_files": 4819,
-  "code_lines": 695279
+  "generated_at": "2026-12-25 13:22 UTC",
+  "files_total": 5358,
+  "code_files": 4820,
+  "code_lines": 695383
  },
  "version": "1.3.2",
- "facts_hash": "4dee4854cb9f0af9",
+ "facts_hash": "0916b796d5b5b5c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1795,
    ".tsx": 1502,
-   ".sql": 1370,
+   ".sql": 1371,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -46705,13 +46705,17 @@
    "cleanup_old_cron_logs": {
     "args": "",
     "returns": "integer",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT 0",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lote integer := 5000; v_dias integer := 7; v_total bigint := 0; v_apagadas integer := 0; v_inicio timestamptz := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_old_cron_logs')) THEN RETURN 0; END IF; LOOP DELETE FROM cron.job_run_details WHERE runid IN ( SELECT runid FROM cron.job_run_details WHERE start_time < now() - make_interval(days => v_dias) ORDER BY start_time LIMIT v_lote ); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; EXIT WHEN v_apagadas < v_lote; END LOOP; INSERT INTO public.cron_job_logs (job_name, status, started_at, finished_at, duration_ms, result, success) VALUES ( 'cleanup_old_cron_logs', CASE WHEN v_total > …",
     "raises": [],
-    "tables": []
+    "tables": [
+     "clock_timestamp",
+     "cron",
+     "cron_job_logs"
+    ]
    },
    "clear_login_attempts": {
     "args": "p_email text",
@@ -61720,6 +61724,7 @@
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
    "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
+   "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -73214,6 +73219,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql"
    },
    {
     "kind": "revoke",
@@ -89516,8 +89529,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1267,
-   "lines": 106326,
+   "files": 1268,
+   "lines": 106430,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -149942,6 +149955,10 @@
     "line": "WHERE la.created_at > now() - interval '1 minute'"
    },
    {
+    "file": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    "line": "-- (`start_time <= now() - interval '7 days'` em scripts/inventario/banco.sql:147)."
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -197528,13 +197545,17 @@
    "cleanup_old_cron_logs": {
     "args": "",
     "returns": "integer",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT 0",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lote integer := 5000; v_dias integer := 7; v_total bigint := 0; v_apagadas integer := 0; v_inicio timestamptz := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_old_cron_logs')) THEN RETURN 0; END IF; LOOP DELETE FROM cron.job_run_details WHERE runid IN ( SELECT runid FROM cron.job_run_details WHERE start_time < now() - make_interval(days => v_dias) ORDER BY start_time LIMIT v_lote ); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; EXIT WHEN v_apagadas < v_lote; END LOOP; INSERT INTO public.cron_job_logs (job_name, status, started_at, finished_at, duration_ms, result, success) VALUES ( 'cleanup_old_cron_logs', CASE WHEN v_total > …",
     "raises": [],
-    "tables": []
+    "tables": [
+     "clock_timestamp",
+     "cron",
+     "cron_job_logs"
+    ]
    },
    "clear_login_attempts": {
     "args": "p_email text",
@@ -215889,6 +215910,7 @@
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+   "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -215942,6 +215964,7 @@
    "claim_frontend_error_alerts",
    "claim_silenciamentos_digest",
    "cleanup_log_tables",
+   "cleanup_old_cron_logs",
    "cleanup_pgss_baseline",
    "cleanup_rpc_observability_metrics",
    "clear_login_attempts",
@@ -227461,6 +227484,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql"
    },
    {
     "kind": "revoke",
@@ -331547,6 +331578,14 @@
    "path": "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
    "lines": 82
   },
+  "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql": {
+   "path": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+   "lines": 104,
+   "temporal": [
+    "-- (`start_time <= now() - interval '7 days'` em scripts/inventario/banco.sql:147)."
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql": {
    "path": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "lines": 22
@@ -331824,10 +331863,28 @@
   }
  },
  "git": {
-  "sha": "333d5f8c2aa93425ae7b74420932d4c98ac420dd",
+  "sha": "c5c21e11cb826536c8b9b0be7484069ea8c0aaf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c5c21e1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)",
+    "files": [
+     "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql"
+    ]
+   },
+   {
+    "sha": "660d9fa",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore: para de versionar o cache local do impeccable (#1345)",
+    "files": [
+     ".gitignore"
+    ]
+   },
    {
     "sha": "333d5f8",
     "date": "2026-12-25",
@@ -332179,30 +332236,6 @@
     "files": [
      "docs/migracao/BITRIX24-MAPA-DEPENDENCIAS.md"
     ]
-   },
-   {
-    "sha": "84f43bb",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)",
-    "files": [
-     "src/components/empresas/EmpresaForm.tsx",
-     "src/components/empresas/empresa-form-model.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/tributario/__tests__/credito-icms-fim-a-fim.test.ts",
-     "src/lib/tributario/__tests__/empresa-candidata.test.ts",
-     "src/lib/tributario/empresa-candidata.ts",
-     "supabase/migrations/20261224000300_fis_credito_icms_cadastro_empresa.sql"
-    ]
-   },
-   {
-    "sha": "1874020",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(fin12): centros_custo arquivavel em vez de apagado (#1319)",
-    "files": [
-     "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -332237,6 +332270,14 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     2
+   ],
+   [
+    "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    1
+   ],
+   [
+    ".gitignore",
+    1
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
@@ -332276,14 +332317,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    1
-   ],
-   [
-    "AGENTS.md",
     1
    ]
   ]
