@@ -26,6 +26,10 @@ export function useSituacaoCadastral(cnpj: string | null | undefined) {
       const { data, error } = await supabase.functions.invoke('cnpja-lookup', {
         body: { cnpj: digitos, somenteCache: true },
       });
+<<<<<<< HEAD
+=======
+      // Sem cache a edge responde `{ data: null, sem_cache: true }`: nada a mostrar.
+>>>>>>> 5f4c22392 (feat(fis35): absorve #1279 — selo de situacao cadastral lido do cache)
       if (error || !data?.data) return null;
       const situacao = (data.data as CnpjaData).situacaoCadastral;
       if (!situacao) return null;

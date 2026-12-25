@@ -54,7 +54,6 @@ regexes = [
 ]
 
 [[allowlists]]
-<<<<<<< HEAD
 description = "Kit promo-tarefas vendorizado: literal ficticio de teste e hashes SHA-256 do .promo-tarefas.lock nao sao credenciais (generic-api-key false positive)"
 targetRules = ["generic-api-key"]
 paths = [
@@ -72,14 +71,4 @@ paths = [
 ]
 regexes = [
   '''^[0-9a-f]{64}$''',
-=======
-description = "Arquivo .promo-tarefas.lock lista apenas hashes SHA-256 dos arquivos gerados pelo vendor-sync; os hashes hex de 64 chars acionam generic-api-key por entropia, mas nao sao credenciais"
-targetRules = ["generic-api-key"]
-condition = "AND"
-paths = [
-  '''(^|/)\.promo-tarefas\.lock$''',
-]
-regexes = [
-  '''(?i)^[0-9a-f]{64}$''',
->>>>>>> 2683992d0 (chore(ci): absorve #1276, #1277 e #1278 e resgata tipos defasados)
 ]
