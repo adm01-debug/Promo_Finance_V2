@@ -27,10 +27,22 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
+// Largura opcional no desktop. Sem `size` nada muda (segue `sm:max-w-2xl`).
+// É o contrato de hospedeiro do módulo promo-tarefas, que passa `size` ao DialogContent.
+const dialogSizeClass = {
+  sm: 'sm:max-w-sm',
+  default: 'sm:max-w-lg',
+  lg: 'sm:max-w-2xl',
+  xl: 'sm:max-w-4xl',
+  full: 'sm:max-w-[95vw]',
+} as const;
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+    size?: keyof typeof dialogSizeClass;
+  }
+>(({ className, children, size, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -44,6 +56,7 @@ const DialogContent = React.forwardRef<
         'inset-x-0 bottom-0 max-h-[90vh] overflow-y-auto rounded-t-[2.5rem] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]',
         // Tablet+: centered modal
         'sm:inset-auto sm:left-[50%] sm:top-[50%] sm:max-w-2xl sm:translate-x-[-50%] sm:translate-y-[-50%] sm:rounded-[2.5rem] sm:p-10',
+        size ? dialogSizeClass[size] : undefined,
         // Animations
         'data-[state=open]:animate-in data-[state=closed]:animate-out',
         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',

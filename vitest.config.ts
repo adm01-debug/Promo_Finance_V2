@@ -46,7 +46,10 @@ export default defineConfig({
       VITE_SUPABASE_PROJECT_ID: 'test-project-fixture',
     },
     include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'],
-    exclude: ['node_modules', 'dist', 'e2e'],
+    // src/vendor/promo-tarefas é cópia literal do kit (pino em .promo-tarefas.lock,
+    // conferido por scripts/check-promo-tarefas.mjs): os testes de lá são do repo
+    // de origem e dependem de mocks que só existem nele.
+    exclude: ['node_modules', 'dist', 'e2e', 'src/vendor/**'],
     coverage: {
       provider: 'v8',
       // 'html' gera uma página por arquivo (1100+ arquivos) — lento e pesado
