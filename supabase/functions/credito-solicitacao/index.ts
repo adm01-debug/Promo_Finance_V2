@@ -17,6 +17,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { validateVersionedContract } from '../_shared/versioned-contract.ts';
 import { contratoSolicitacao } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
 import { avaliarAlertas, filtroCnpjCliente, normalizarCnpj } from '../_shared/credito/regras.ts';
@@ -111,7 +112,7 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
     }
 
     // v1 (padrão, descontinuada) e v2; o resto da função só enxerga a v2.
-    const validation = contratoSolicitacao.parse(req, parsed);
+    const validation = validateVersionedContract(req, parsed, contratoSolicitacao);
     if (!validation.success) return recusar(req, 'invalid_payload', validation.response);
     const versao = validation.headers;
     const { correlation_key, payload } = validation.data;

@@ -16,6 +16,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { validateVersionedContract } from '../_shared/versioned-contract.ts';
 import { contratoN8n, type schema } from './schema.ts';
 import { montarTaskRow } from './create-task.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
@@ -159,7 +160,7 @@ export function createHandler(deps: HandlerDeps) {
 
     // E-179: sem `event_id` (v1), a chave de idempotência é o hash do corpo bruto.
     const hashDoCorpo = await sha256(rawBytes);
-    const parsed = contratoN8n(hashDoCorpo).parse(req, raw ?? {});
+    const parsed = validateVersionedContract(req, raw ?? {}, contratoN8n(hashDoCorpo));
     if (!parsed.success) {
       log.warn('payload_invalido', { status_code: parsed.response.status });
       return parsed.response;

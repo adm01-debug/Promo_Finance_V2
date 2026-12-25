@@ -3,7 +3,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 const FUNCTIONS_ROOT = new URL('../', import.meta.url);
 const BODY_PATTERN = /req\.(json|text)\s*\(/;
 const VALIDATION_PATTERN =
-  /validatePayload|validateContract|validateVersionedContract|\.safeParse\s*\(|\bcontrato\w+(\([^)]*\))?\.parse\(req,/;
+  /validatePayload|validateContract|validateVersionedContract|\.safeParse\s*\(/;
 /**
  * Recorta o statement executado quando o schema falha.
  *
@@ -345,7 +345,7 @@ const ORDEM_WEBHOOKS: Record<string, string[]> = {
     'authorizeHmacOrSharedSecret(',
     'deps.rateLimit(',
     'JSON.parse(',
-    'contratoN8n(',
+    'validateVersionedContract(',
     'deps.processar(',
   ],
 };

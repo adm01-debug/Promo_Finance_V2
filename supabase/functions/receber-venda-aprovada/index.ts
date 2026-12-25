@@ -22,6 +22,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { validateVersionedContract } from '../_shared/versioned-contract.ts';
 import { contratoVenda } from '../_shared/venda/schemas.ts';
 import {
   chaveIdempotencia,
@@ -110,7 +111,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   }
 
   // v1 (padrão, descontinuada) e v2; o resto da função só enxerga a v2.
-  const validation = contratoVenda.parse(req, parsed);
+  const validation = validateVersionedContract(req, parsed, contratoVenda);
   if (!validation.success) return validation.response;
   const versao = validation.headers;
 
