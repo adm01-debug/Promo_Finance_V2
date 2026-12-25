@@ -98,6 +98,7 @@ function AppRoutes() {
           <Suspense fallback={<PageLoading />}>
             {/* Guarda de não-salvos acima das rotas: vale para todas as
               páginas, com ou sem MainLayout. */}
+<<<<<<< HEAD
             <UnsavedGuardProvider>
               <Routes>
                 {/* Rotas sem shell: mesma transição de página do app (N-030). */}
@@ -108,6 +109,18 @@ function AppRoutes() {
                   <Route path="/contador/:token" element={<ContadorReadonly />} />
                   <Route path="/portal/:token" element={<PortalClientePublico />} />
                   {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
+=======
+          <UnsavedGuardProvider>
+            <Routes>
+              {/* Rotas sem shell: mesma transição de página do app (N-030). */}
+              <Route element={<LayoutPublico />}>
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/auth/corporate" element={<CorporateOnboarding />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/contador/:token" element={<ContadorReadonly />} />
+                <Route path="/portal/:token" element={<PortalClientePublico />} />
+                {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
+>>>>>>> 9540ce9d0 (feat(seg): absorve as PRs #1242, #1220, #1201, #1165, #1249 e #1236)
                   o `health` anônimo devolve o status agregado e o status por dependência
                   (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}
                   <Route path="/status" element={<StatusPage />} />

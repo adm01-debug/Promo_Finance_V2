@@ -31,11 +31,37 @@
         "registrador.test.ts": "dd9cedc3b48292f0b9bcc3e0bc61fc5195d908c22bc9bb53ceb65f345da26de7"
       }
     },
+<<<<<<< HEAD
+=======
+    "edge/eventos-inbox": {
+      "destino": "supabase/functions/eventos-inbox",
+      "hash": "f9527f92597996cc755c58a57514306519c80f86c169fca854c30ae450ef84ab",
+      "arquivos": {
+        "index.ts": "f37d6f4b408d501f3e46e4bf813b868d06501e33a861cfd126dd453f80b8daf6"
+      }
+    },
+    "edge/eventos-despachante": {
+      "destino": "supabase/functions/eventos-despachante",
+      "hash": "7106215aef32bcc5978f29e3f63b578672ddfe0ec7e81b0fa67a6970f3d26d68",
+      "arquivos": {
+        "index.ts": "3ed256cb15beba96927fec10378bab92b386eef60dc01a40ba5fab7bb834a674",
+        "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d",
+        "segredo-cron_test.ts": "952fcce8fee95a417ec3bdc958d2147548bdd85ed54854cbd603d3903eefe011"
+      }
+    },
+    "edge/tarefas-api": {
+      "destino": "supabase/functions/tarefas-api",
+      "hash": "b633698dc08333e94f458113d64eebf7f59d3500de090553d565537d479fefb3",
+      "arquivos": {
+        "index.ts": "5dd316b4d4b025f02d53dfc82ccfd7debedf281f8fbda06f79cb15bd0f2c2eed"
+      }
+    },
+>>>>>>> 9540ce9d0 (feat(seg): absorve as PRs #1242, #1220, #1201, #1165, #1249 e #1236)
     "edge/tarefas-inbox": {
       "destino": "supabase/functions/tarefas-inbox",
-      "hash": "9995edf5aeecc931b3c31714d80b372ebf957c967f28727b09d85919b1d3dc39",
+      "hash": "5d933e1014de2ebe5fb8d2619b435c15579d478a40e744c383a6f79256c53338",
       "arquivos": {
-        "index.ts": "8bc01d0fcf6d359c038739f7ef579373aacdaca3ea64f6c1e8ea4a7139339468"
+        "index.ts": "ec15a3f8f8b9236cc2effed57b2540a08744437fdd00a636babddc6c12813eb6"
       }
     },
     "edge/tarefas-api": {
