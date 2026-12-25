@@ -120,10 +120,7 @@ function AppRoutes() {
                 </Route>
 
                 {/* Casca unica autenticada: MainLayout monta uma vez e so
-                  o conteudo do <Outlet> troca entre rotas.
-                  Cada grupo tem a propria barreira (E010 do plano de 200
-                  etapas): erro numa tela nao derruba a sidebar das outras.
-                  O ErrorBoundary global em `App()` fica como ultima barreira. */}
+                  o conteudo do <Outlet> troca entre rotas. */}
                 <Route element={<LayoutProtegido />}>
                   {analiseRoutes()}
 
