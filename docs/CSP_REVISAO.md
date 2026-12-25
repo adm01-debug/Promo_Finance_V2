@@ -1,7 +1,7 @@
 # Revisão CSP — Content Security Policy
 
 > Fonte: `vercel.json` → header `Content-Security-Policy` servido em todas as
-> rotas de https://app.promo-finance.com. Estado: **modo enforce** (não é
+> rotas de https://finance.gift.app.br. Estado: **modo enforce** (não é
 > report-only — violações são bloqueadas pelo navegador).
 
 ## Diretivas atuais e avaliação
@@ -38,7 +38,7 @@
 ## Verificação rápida
 
 ```bash
-curl -sI https://app.promo-finance.com | grep -i content-security-policy
+curl -sI https://finance.gift.app.br | grep -i content-security-policy
 ```
 
 Header secundários já presentes no mesmo bloco: `X-Frame-Options`,

@@ -4,26 +4,25 @@
 
 | O que | Valor |
 |---|---|
-| Projeto | `promo-finance-v2-pro` (ID `prj_mKdwc5rgZyxq4cOdCV0uBD5QN7NR` — `mcp__Vercel__get_project`) |
+| Projeto | `promo-finance-v2` (ID `prj_mKdwc5rgZyxq4cOdCV0uBD5QN7NR` — `mcp__Vercel__get_project`) |
 | Team | `promo-brindes-2027` (ID `team_MhzzrRgj5WOTw9VgJ1lmV9HD` — `mcp__Vercel__list_teams`; a equipe `juca1` foi desativada em 09/12/2026) |
 | Framework / Node | Vite · Node `24.x` |
 | Build/install (vercel.json) | `npm run build` → `dist/`; `installCommand: bun install --frozen-lockfile` |
 | Região | `gru1` |
-| Domínio do projeto | `promo-finance-v2-pro.vercel.app` (`mcp__Vercel__get_project`, 09/12/2026) |
-| Alias adicionais (não custom domain) | `promo-finance-v2-pro-promo-brindes-2027.vercel.app`, `promo-finance-v2-pro-git-main-promo-brindes-2027.vercel.app` |
+| Domínio de produção | `finance.gift.app.br` — custom domain verificado (`mcp__Vercel__list_project_domains`, 23/12/2026) |
+| Alias adicionais (não custom domain) | `promo-finance-v2-pro.vercel.app`, `promo-finance-v2-promo-brindes-2027.vercel.app`, `promo-finance-v2-git-main-promo-brindes-2027.vercel.app` — atrás do SSO Protection |
 | Preview URL pattern | `https://promo-finance-v2-{hash}-promo-brindes-2027.vercel.app` |
 | SSO Protection | `enabled: true` (`deploymentType: all_except_custom_domains`) |
 | MCP Vercel | ferramentas `mcp__Vercel__*` — escrita = ação de produção |
 
-## ⚠ Divergência encontrada — `app.promo-finance.com`
+## ⚠ Divergência resolvida — `app.promo-finance.com` não existe
 
-`CLAUDE.md` e `docs/agentes/sistema.md` citam `https://app.promo-finance.com` como "URL prod", mas
-**esse domínio não aparece em `mcp__Vercel__list_project_domains` do projeto `promo-finance-v2`** —
-só o alias `.vercel.app` está verificado como domínio do projeto. Não verificado nesta sessão:
-painel do Vercel (pode haver domínio customizado cadastrado por outra conta/token, ou o domínio
-pode estar com DNS externo sem completar a verificação). **NÃO VERIFICADO — motivo: a API usada
-nesta sessão só lista 1 domínio para o projeto.** Não corrigido aqui (fora do escopo desta tarefa);
-ver "Próximos passos".
+`app.promo-finance.com` nunca foi domínio deste projeto e **não deve ser usado**. Em 23/12/2026
+`mcp__Vercel__list_project_domains` do projeto `promo-finance-v2` devolve só dois domínios
+verificados: `finance.gift.app.br` (custom domain, criado em 16/12/2026) e
+`promo-finance-v2-pro.vercel.app`. A URL de produção para incidente, smoke e monitor externo é
+`https://finance.gift.app.br` — os `.vercel.app` estão atrás do SSO Protection
+(`all_except_custom_domains`) e não servem para checagem externa.
 
 ## Deploy, env vars e pendências
 
@@ -54,7 +53,7 @@ disparar esse workflow manualmente para ela ir ao ar.
   `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `PROD_DB_URL`) no Vercel; `VITE_*` vai pro
   bundle e é público — nunca segredo com prefixo `VITE_`.
 
-### Pendências (dependem de ação no dashboard, não verificadas nesta sessão)
+### Pendências (dependem de ação no dashboard)
 
-1. Confirmar no painel do Vercel se `app.promo-finance.com` está de fato associado ao projeto
-   `promo-finance-v2` (ver divergência acima) — a API usada aqui não o lista.
+1. ~~Confirmar se `app.promo-finance.com` está associado ao projeto~~ — resolvido em 23/12/2026:
+   o domínio não existe; o de produção é `finance.gift.app.br` (ver seção acima).
