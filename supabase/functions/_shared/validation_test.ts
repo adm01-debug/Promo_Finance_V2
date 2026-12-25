@@ -3,6 +3,7 @@ import {
   AsaasWebhookSchema,
   AsaasWebhookV2Schema,
   Bitrix24WebhookSchema,
+  CnpjaLookupSchema,
   Bitrix24WebhookV2Schema,
   createErrorResponse,
   parseJsonBody,
@@ -139,4 +140,28 @@ Deno.test('E-169: obrigatórios seguem obrigatórios mesmo com .strip()', () => 
   assertEquals(AsaasWebhookV2Schema.safeParse({ event: 'X' }).success, false);
   assertEquals(Bitrix24WebhookSchema.safeParse({ event: 'X', extra: 1 }).success, false);
   assertEquals(WhatsappWebhookSchema.safeParse({ event: 'message' }).success, false);
+});
+
+/**
+ * O front (useSituacaoCadastral/useCnpjaLookup) manda `somenteCache: true` e o
+ * handler cnpja-lookup le `validation.data.somenteCache`. O schema terminava em
+ * `.strict()`, entao o campo era rejeitado como desconhecido e a situacao
+ * cadastral nunca carregava. Este teste trava o contrato: os tres campos que o
+ * handler consome precisam passar.
+ */
+Deno.test('CnpjaLookupSchema: aceita somenteCache junto de cnpj e force', () => {
+  const soCache = CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', somenteCache: true });
+  assertEquals(soCache.success, true);
+  assertEquals(soCache.success && soCache.data.somenteCache, true);
+
+  assertEquals(CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', force: true }).success, true);
+  assertEquals(CnpjaLookupSchema.safeParse({ cnpj: '12345678000199' }).success, true);
+});
+
+Deno.test('CnpjaLookupSchema: continua estrito para campos desconhecidos', () => {
+  assertEquals(CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', extra: 1 }).success, false);
+  assertEquals(
+    CnpjaLookupSchema.safeParse({ cnpj: '12345678000199', somenteCache: 'true' }).success,
+    false
+  );
 });
