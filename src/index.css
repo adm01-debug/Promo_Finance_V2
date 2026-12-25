@@ -605,3 +605,39 @@
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
+
+/* ============ Hospedeiro do módulo promo-tarefas (RB-024) ============
+   O módulo de tarefas (src/vendor/promo-tarefas, cópia do kit) usa estes
+   tokens e classes do sistema que o hospeda. Sem eles o texto de prazo
+   vencido/hoje perde a cor, o quadro fica sem margem e os chips do
+   "nova tarefa" ficam sem forma. Só luminosidade de TEXTO sobre o card:
+   os preenchimentos (--warning, --destructive, --primary) não mudam. */
+:root,
+.dark {
+  --warning-text: 38 91% 64%;
+  --destructive-text: 353 90% 70%;
+  --primary-text: 252 100% 78%;
+  --layout-gutter: 2.25rem;
+  --shadow-lg: 0 12px 20px -4px hsl(0 0% 0% / 0.6), 0 4px 8px -4px hsl(0 0% 0% / 0.5);
+}
+
+.light {
+  --warning-text: 38 92% 30%;
+  --destructive-text: 0 75% 40%;
+  --primary-text: 250 70% 45%;
+  --shadow-lg: 0 10px 15px -3px hsl(225 21% 11% / 0.08), 0 4px 6px -4px hsl(225 21% 11% / 0.05);
+}
+
+@layer components {
+  .chip-btn,
+  .chip-active {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors;
+  }
+  .chip-btn {
+    @apply border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground;
+  }
+  .chip-active {
+    @apply border-primary/40 bg-primary/10;
+    color: hsl(var(--primary-text));
+  }
+}
