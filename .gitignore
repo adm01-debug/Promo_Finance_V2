@@ -1,6 +1,9 @@
 # Claude Code: worktrees isolados de agentes em background
 .claude/worktrees/
 
+# impeccable: cache local do hook de design (caminhos absolutos da maquina)
+.impeccable/
+
 # Logs
 logs
 *.log
