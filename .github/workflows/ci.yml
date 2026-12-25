@@ -545,7 +545,15 @@ jobs:
         # temporal for criada sem política em public.retencao_politicas (TTL ou
         # isenção justificada), ou se uma política existente apontar para uma
         # coluna temporal inexistente.
+        #
+        # Este passo olha PRODUÇÃO e por isso NÃO é bloqueante aqui: a migration
+        # que cria a política só entra em produção pelo dono (regra 8), então um
+        # PR que SÓ adiciona a política nunca fica verde neste passo. Mesmo
+        # tratamento do "FK nova nasce com índice" e do "Runtime RPC privilege
+        # matrix" abaixo. O gate bloqueante roda contra o replay, no job
+        # "Replay das migrations do zero", onde o estado é o do PR.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -553,7 +561,7 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
             -f scripts/integrity/14_retencao.sql 2>&1 | tee retencao.tsv
           if grep -qP '\tfail\t' retencao.tsv; then
-            echo "::error::Gate #35 reprovado — tabela de log sem política de retenção."
+            echo "::warning::Gate #35 reprovado em produção — tabela de log sem política de retenção (esperado enquanto a migration do PR não for aplicada)."
             grep -P '\tfail\t' retencao.tsv
             exit 1
           fi
