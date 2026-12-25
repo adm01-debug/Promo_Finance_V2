@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1037,
+ "total": 1038,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 931
+  "unit": 932
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 158
+   "arquivos": 159
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -369,6 +369,15 @@
    "linhas": 172,
    "testa": [],
    "casos": 11
+  },
+  {
+   "arquivo": "scripts/ci/check-colisao-migration.unit.mjs",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "scripts/ci/check-colisao-migration.mjs"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/check-colunas-select.unit.mjs",
@@ -9524,6 +9533,7 @@
   "scripts/ci/audit-env.ts": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/check-chave-invalidada.mjs": 1,
+  "scripts/ci/check-colisao-migration.mjs": 1,
   "scripts/ci/check-colunas-select.mjs": 1,
   "scripts/ci/check-papel-vocabulario.mjs": 1,
   "scripts/ci/check-vercel-headers.mjs": 1,

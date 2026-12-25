@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `479ab2a069` · branch `main` · 2026-12-25 05:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c42dd8c80b` · branch `main` · 2026-12-25 06:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5885,6 +5885,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | argumento inválido: ${chave} | `scripts/ci/branch-podaveis.mjs` |
 | falta --${obrigatorio} | `scripts/ci/branch-podaveis.mjs` |
 | fonte ausente: ${p} | `scripts/ci/check-chave-invalidada.unit.mjs` |
+| URL inesperada: ${url} | `scripts/ci/check-colisao-migration.unit.mjs` |
 | github-settings-baseline.json sem branch_protection_main.required_status_checks (lista de nomes) | `scripts/ci/fila-merge.mjs` |
 | rede caiu | `scripts/ci/fila-merge.unit.mjs` |
 | contexts ilegiveis ou vazios: restauracao abortada para nao apagar os checks obrigatorios | `scripts/ci/github-settings-guard.mjs` |
@@ -6160,8 +6161,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-|  className= | `src/components/configuracoes/RegraDuplicidadeDialog.tsx` |
-| … +1033 linhas — lista completa em `context.json` | |
+| … +1034 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

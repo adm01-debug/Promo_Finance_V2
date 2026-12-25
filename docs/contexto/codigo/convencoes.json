@@ -22,15 +22,15 @@
   ],
   "testes": [
    "co-localizado (__tests__) (701)",
-   "outro (158)",
+   "outro (159)",
    "co-localizado (*.test) (119)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/integrity (23)",
-   "scripts/security (21)",
-   "scripts/ci (20)"
+   "scripts/ci (21)",
+   "scripts/security (21)"
   ],
   "docs": [
    "docs (63)",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)",
    "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)",
    "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)",
    "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)",
-   "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)",
-   "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)"
+   "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

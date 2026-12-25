@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 138,
+ "total": 139,
  "scripts": [
   {
    "arquivo": "scripts/a11y/contrast.mjs",
@@ -235,6 +235,22 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-colisao-migration.mjs",
+   "descricao": "* Gate: a migration que a PR adiciona nao pode colidir com outra migration.",
+   "linhas": 244,
+   "env": [
+    "BASE",
+    "GITHUB_REPOSITORY",
+    "GITHUB_TOKEN",
+    "PR_NUMBER"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "colisao-migration.yml"
    ],
    "orfao": false
   },

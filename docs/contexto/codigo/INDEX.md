@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `479ab2a069258755f6f02d69f809e6c3f42676b3` (2026-12-25T02:34:58-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42dd8c80be95a8249bbc8b41ca1c25382b08e7a` (2026-12-25T06:17:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1370), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3297), SQL (1370), Markdown (268), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5317 |
-| arquivos_codigo | 3445 |
-| linhas_codigo | 590950 |
+| arquivos_total | 5320 |
+| arquivos_codigo | 3447 |
+| linhas_codigo | 591380 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 366 |
 | migrations | 1267 |
 | cron_jobs | 42 |
-| testes | 1037 |
-| workflows | 22 |
-| scripts | 138 |
+| testes | 1038 |
+| workflows | 23 |
+| scripts | 139 |
 | docs_md | 268 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (875), src/pages (224), src/hooks (3)
 - hooks: src/hooks (312), src/components (28), src/pages (6)
 - servicos_logica: src/lib (344), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (701), outro (158), co-localizado (*.test) (119)
+- testes: co-localizado (__tests__) (701), outro (159), co-localizado (*.test) (119)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/integrity (23), scripts/security (21), scripts/ci (20)
+- scripts: scripts/integrity (23), scripts/ci (21), scripts/security (21)
 - docs: docs (63), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
@@ -514,13 +514,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (11)
 - src/integrations/supabase/types.ts (11)
 - supabase/config.toml (10)
+- docs/ci/README.md (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
 - .env.example (8)
-- docs/ci/README.md (8)
 - package.json (8)
+- scripts/automation.config.json (8)
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
-- docs/ci/kpi.json (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -529,6 +529,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 56 7 * * 1)
 - `ci.yml` — CI Pipeline (pull_request, push, workflow_dispatch)
 - `codeql.yml` — CodeQL Analysis (pull_request, push, schedule; cron 17 3 * * 1)
+- `colisao-migration.yml` — Colisao de migration (pull_request, workflow_dispatch)
 - `contexto.yml` — Contexto para agentes de IA (10 min) (pull_request, push, schedule, workflow_dispatch; cron 7 * * * *)
 - `deno-tests.yml` — Deno Edge Function Tests (pull_request, push, workflow_dispatch)
 - `dependency-review.yml` — Dependency Review (pull_request)
@@ -694,6 +695,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `c42dd8c` infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)
 - 2026-12-25 `479ab2a` fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)
 - 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
 - 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
@@ -708,7 +710,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `90c6209` chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)
 - 2026-12-24 `d770b99` feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)
 - 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
-- 2026-12-24 `df1e127` fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

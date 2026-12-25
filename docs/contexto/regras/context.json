@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "479ab2a069258755f6f02d69f809e6c3f42676b3",
+  "sha": "c42dd8c80be95a8249bbc8b41ca1c25382b08e7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 05:53 UTC",
-  "files_total": 5350,
-  "code_files": 4816,
-  "code_lines": 694175
+  "generated_at": "2026-12-25 06:56 UTC",
+  "files_total": 5353,
+  "code_files": 4818,
+  "code_lines": 694607
  },
  "version": "1.3.2",
- "facts_hash": "18945c473dd595a7",
+ "facts_hash": "f257c10434fa0bc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -230,6 +230,14 @@
     ]
    },
    {
+    "file": ".github/workflows/colisao-migration.yml",
+    "name": "Colisao de migration",
+    "triggers": [
+     "pull_request",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/contexto.yml",
     "name": "Contexto para agentes de IA (10 min)",
     "triggers": [
@@ -365,7 +373,7 @@
    ".ts": 1795,
    ".tsx": 1501,
    ".sql": 1370,
-   ".mjs": 87,
+   ".mjs": 89,
    ".py": 46,
    ".js": 16,
    ".cjs": 2
@@ -87621,8 +87629,8 @@
   },
   {
    "module": "scripts",
-   "files": 181,
-   "lines": 55803,
+   "files": 183,
+   "lines": 56235,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -87705,6 +87713,7 @@
     "audit-env.ts: Var, Leitura, Estado, Buscar, get, post",
     "branch-podaveis.mjs: DIAS_MINIMOS, SEMPRE_FORA, motivoNomeInseguro, nomeVisivel, selecionarPodaveis, relatorio",
     "check-chave-invalidada.mjs: EXCECOES, analisar, orfas",
+    "check-colisao-migration.mjs: timestampDe, migrationsDe, maiorTimestamp, avaliar, buscarOutrasPRs",
     "check-colunas-select.mjs: EXCECOES, tiraEmbeds, normalizaColuna, catalogoDoTypes, paresDoArquivo",
     "check-colunas-select.unit.mjs: Database",
     "check-papel-vocabulario.mjs: APOSENTADOS, relatorio",
@@ -87726,8 +87735,7 @@
     "register-deployment.mjs: resolverDestino, registrar",
     "secrets-scope.mjs: nomesDeSecretsParaEscopo, decidirReescrita, extrairNomesDeSecrets",
     "smoke-functions.mjs: smokeFunction, runSmokeSuite",
-    "unchanged-from-log.mjs: stripAnsi, extractUnchangedSlugs",
-    "verify-remote.mjs: extrairNomesRemotos, runVerifyRemote"
+    "unchanged-from-log.mjs: stripAnsi, extractUnchangedSlugs"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -87828,6 +87836,8 @@
     "scripts/ci/check-chave-invalidada.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-claude-md-integrity.unit.mjs",
+    "scripts/ci/check-colisao-migration.mjs",
+    "scripts/ci/check-colisao-migration.unit.mjs",
     "scripts/ci/check-colunas-select.mjs",
     "scripts/ci/check-colunas-select.unit.mjs",
     "scripts/ci/check-lockfile-privado.mjs",
@@ -87857,9 +87867,7 @@
     "scripts/db/replay-bootstrap.sql",
     "scripts/db/test-vw-fluxo-caixa.sql",
     "scripts/db/extension-fixtures/pg_net--0.1.sql",
-    "scripts/edge-deploy/deployment-record.mjs",
-    "scripts/edge-deploy/deployment-record.unit.mjs",
-    "scripts/edge-deploy/health-check.mjs"
+    "scripts/edge-deploy/deployment-record.mjs"
    ]
   },
   {
@@ -100077,6 +100085,10 @@
    {
     "file": "scripts/ci/check-chave-invalidada.unit.mjs",
     "msg": "fonte ausente: ${p}"
+   },
+   {
+    "file": "scripts/ci/check-colisao-migration.unit.mjs",
+    "msg": "URL inesperada: ${url}"
    },
    {
     "file": "scripts/ci/fila-merge.mjs",
@@ -237193,6 +237205,42 @@
     "r.escrever('docs/agentes/sistema.md', DOC(1).slice(0, Math.ceil(DOC(1).length * 0.8)));"
    ]
   },
+  "scripts/ci/check-colisao-migration.mjs": {
+   "path": "scripts/ci/check-colisao-migration.mjs",
+   "lines": 245,
+   "exports": [
+    "function timestampDe",
+    "function migrationsDe",
+    "function maiorTimestamp",
+    "function avaliar",
+    "function buscarOutrasPRs"
+   ],
+   "env": [
+    "BASE",
+    "GITHUB_REPOSITORY",
+    "GITHUB_TOKEN",
+    "PR_NUMBER"
+   ],
+   "params": [
+    {
+     "name": "DIR",
+     "value": "'supabase/migrations'"
+    }
+   ],
+   "rule_comments": [
+    "* Gate: a migration que a PR adiciona nao pode colidir com outra migration.",
+    "fork, rate limit, token sem escopo) ela vira AVISO e nao derruba o build —"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/check-colisao-migration.unit.mjs": {
+   "path": "scripts/ci/check-colisao-migration.unit.mjs",
+   "lines": 187,
+   "errors": [
+    "URL inesperada: ${url}"
+   ],
+   "doc": "Testes do gate de colisao de timestamp de migration. node --test scripts/ci/check-colisao-migration.unit.mjs"
+  },
   "scripts/ci/check-colunas-select.mjs": {
    "path": "scripts/ci/check-colunas-select.mjs",
    "lines": 230,
@@ -331737,10 +331785,23 @@
   }
  },
  "git": {
-  "sha": "479ab2a069258755f6f02d69f809e6c3f42676b3",
+  "sha": "c42dd8c80be95a8249bbc8b41ca1c25382b08e7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c42dd8c",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)",
+    "files": [
+     ".github/workflows/colisao-migration.yml",
+     "docs/ci/README.md",
+     "scripts/automation.config.json",
+     "scripts/ci/check-colisao-migration.mjs",
+     "scripts/ci/check-colisao-migration.unit.mjs"
+    ]
+   },
    {
     "sha": "479ab2a",
     "date": "2026-12-25",
@@ -332100,21 +332161,16 @@
      "supabase/functions/portal-cliente/index.ts",
      "supabase/functions/portal-cliente/schema.ts"
     ]
-   },
-   {
-    "sha": "d3a1ef3",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): recupera botao Imprimir da branch export-botoes (#990) (#1301)",
-    "files": [
-     "src/pages/Relatorios.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     ".github/workflows/functions-deploy.yml",
@@ -332149,6 +332205,22 @@
     2
    ],
    [
+    ".github/workflows/colisao-migration.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "scripts/ci/check-colisao-migration.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-colisao-migration.unit.mjs",
+    1
+   ],
+   [
     ".github/workflows/ci.yml",
     1
    ],
@@ -332170,26 +332242,6 @@
    ],
    [
     "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
-    1
-   ],
-   [
-    "src/hooks/useContasReceberLogic.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
-    1
-   ],
-   [
-    "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
-    1
-   ],
-   [
-    ".gitleaks.toml",
-    1
-   ],
-   [
-    ".prettierignore",
     1
    ]
   ]

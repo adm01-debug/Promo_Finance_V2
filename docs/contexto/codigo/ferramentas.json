@@ -6,11 +6,11 @@
    "TypeScript (3297)",
    "SQL (1370)",
    "Markdown (268)",
-   "JavaScript (105)",
+   "JavaScript (107)",
    "JSON (104)",
    "Python (46)",
    "Shell (30)",
-   "YAML (28)"
+   "YAML (29)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -400,6 +400,33 @@
     "github/codeql-action/analyze",
     "github/codeql-action/autobuild",
     "github/codeql-action/init"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/colisao-migration.yml",
+   "nome": "Colisao de migration",
+   "gatilhos": [
+    "pull_request",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "colisao"
+   ],
+   "permissoes": [
+    "contents: read",
+    "pull-requests: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/check-colisao-migration.mjs",
+    "scripts/ci/check-colisao-migration.unit.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {
