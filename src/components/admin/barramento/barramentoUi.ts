@@ -19,4 +19,6 @@ export const CLASSE_BADGE: Record<StatusEntrega, string> = {
   entregue: '',
   enviando: 'bg-blue-500/20 text-blue-600 border-blue-500/30',
   pendente: 'bg-yellow-500/20 text-yellow-600 border-yellow-500/30',
+  // Falhou e espera a próxima tentativa (estado do kit de eventos 0.20.7).
+  erro: 'bg-orange-500/20 text-orange-600 border-orange-500/30',
 };

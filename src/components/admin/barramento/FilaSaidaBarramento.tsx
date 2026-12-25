@@ -99,7 +99,7 @@ export function FilaSaidaBarramento({
                       {e.ultimo_erro ?? '—'}
                     </td>
                     <td className="py-2">
-                      {e.status === 'morto' && (
+                      {(e.status === 'morto' || e.status === 'erro') && (
                         <Button
                           size="sm"
                           variant="outline"
