@@ -13,7 +13,6 @@ vi.mock('@/components/integracoes/OpenFinancePanel', () => ({ OpenFinancePanel: 
 vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({
   WhatsAppConfigPanel: () => null,
 }));
-vi.mock('@/components/api/DocumentacaoAPI', () => ({ DocumentacaoAPI: () => null }));
 vi.mock('@/components/admin/WebhookSimulator', () => ({ WebhookSimulator: () => null }));
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: () => ({ user: { id: 'u1' }, hasRole: () => true }),

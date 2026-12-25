@@ -95,7 +95,7 @@ export default function Integracoes() {
    * ("Ativas: 4", "Em Configuração: 2", "Endpoints API: 54",
    * "Requisições/24h: 12.4k") sem nenhuma fonte — nem batiam com a lista de
    * conectores logo abaixo (3 ativos, 1 em configuração). Agora as contagens
-   * derivam da lista, os endpoints vêm de DocumentacaoAPI, e o tráfego por
+   * derivam da lista, os endpoints v.m de ENDPOINTS_API, e o tr.fego por
    * integração aparece como não instrumentado em vez de ser inventado.
    */
   const conectoresAtivos = integrations.filter((int) => int.status === 'ativo').length;

@@ -10,8 +10,7 @@ import { KeyboardShortcutsProvider } from '@/components/layout/KeyboardShortcuts
 import { DataPrefetcher } from '@/components/providers/DataPrefetcher';
 import { NavigationTracker } from '@/components/providers/NavigationTracker';
 import { RouteAnnouncer } from '@/components/accessibility/RouteAnnouncer';
-import { ErrorBoundary } from '@/components/error/ErrorBoundary';
-import { PageLoading } from '@/components/ui/loading-skeleton';
+import { ErrorBoundary } from '@/components/error/ErrorBoundary';import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { JobsProvider } from '@/contexts/JobsContext';
@@ -121,23 +120,28 @@ function AppRoutes() {
                 </Route>
 
                 {/* Casca unica autenticada: MainLayout monta uma vez e so
-                  o conteudo do <Outlet> troca entre rotas. */}
+                  o conteudo do <Outlet> troca entre rotas.
+                  Cada grupo tem a propria barreira (E010 do plano de 200
+                  etapas): erro numa tela nao derruba a sidebar das outras.
+                  O ErrorBoundary global em `App()` fica como ultima barreira. */}
                 <Route element={<LayoutProtegido />}>
-                  {analiseRoutes()}
+                  <Route element={<BarreiraDeRotas />}>
+                    {analiseRoutes()}
 
-                  {contabilRoutes()}
+                    {contabilRoutes()}
 
-                  {financeiroRoutes()}
+                    {financeiroRoutes()}
 
-                  {geralRoutes()}
+                    {geralRoutes()}
 
-                  {fiscalRoutes()}
+                    {fiscalRoutes()}
 
-                  {adminRoutes()}
+                    {adminRoutes()}
 
-                  {reformaTributariaRoutes()}
+                    {reformaTributariaRoutes()}
 
-                  {tributarioRoutes()}
+                    {tributarioRoutes()}
+                  </Route>
                 </Route>
 
                 <Route element={<LayoutPublico />}>
