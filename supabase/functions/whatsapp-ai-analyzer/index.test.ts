@@ -28,7 +28,7 @@ function cenario(opts: CenarioOpts = {}) {
   const vinculos: Array<[string, string | null | undefined]> = [];
   const handler = createHandler({
     supabase: () => banco.client,
-    env: fakeEnv({ OPENAI_API_KEY: 'sk-teste' }).get,
+    env: fakeEnv({ DEEPSEEK_API_KEY: 'sk-teste' }).get,
     autorizar: async (req) =>
       req.headers.get('authorization') === 'Bearer interno'
         ? { ok: true, dados: { origem: 'interna', userId: null } }
