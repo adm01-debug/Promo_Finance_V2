@@ -73,6 +73,10 @@ Deno.serve(
           { name: 'Pedido Alterado', type: 'pedido.alterado' },
           { name: 'Estoque Alterado', type: 'estoque.alterado' },
         ],
+<<<<<<< HEAD
+=======
+
+>>>>>>> ae5beec1a1 (feat(bitrix24): aposenta webhooks do Bitrix24 e preserva o registro do evento)
       };
 
       const fuzzingScenarios = [

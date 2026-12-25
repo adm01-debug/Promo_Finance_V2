@@ -273,26 +273,6 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           </Badge>
         )}
 
-<<<<<<< HEAD
-        <Button
-          variant="outline"
-          onClick={() => {
-            if (window.syncBitrixBoleto) window.syncBitrixBoleto(boleto.id);
-          }}
-          className="gap-2"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Registrar no Registro Operacional
-        </Button>
-=======
-        {boleto.bitrix_id && (
-          <Badge variant="secondary" className="gap-1 flex items-center px-3">
-            <Share2 className="h-3 w-3" />
-            Bitrix24 (legado): {boleto.bitrix_status || 'Sincronizado'}
-          </Badge>
-        )}
->>>>>>> f7c0b5e88e (feat(bitrix24): substitui o Bitrix24 por registro operacional nativo)
-
         <Button
           variant="outline"
           onClick={() => {
