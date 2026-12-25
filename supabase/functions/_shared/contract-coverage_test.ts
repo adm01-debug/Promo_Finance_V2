@@ -3,7 +3,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 const FUNCTIONS_ROOT = new URL('../', import.meta.url);
 const BODY_PATTERN = /req\.(json|text)\s*\(/;
 const VALIDATION_PATTERN =
-  /validatePayload|validateContract|validateVersionedContract|\.safeParse\s*\(/;
+  /validatePayload|validateContract|validateVersionedContract|\.safeParse\s*\(|\bcontrato\w+(\([^)]*\))?\.parse\(req,/;
 /**
  * Recorta o statement executado quando o schema falha.
  *
@@ -179,10 +179,10 @@ function corposComError(fonte: string): number {
 const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'aceitar-convite/index.ts': 12,
   'api-keys-manage/index.ts': 1,
-  'bling-proxy/index.ts': 15,
+  'bling-proxy/index.ts': 14,
   'ci-security-gate-log/index.ts': 4,
   'comparar-benchmark-setorial/index.ts': 3,
-  'consulta-tributaria/index.ts': 12,
+  'consulta-tributaria/index.ts': 8,
   'convidar-contador/index.ts': 5,
   'convidar-usuario/index.ts': 1,
   'digest-silenciamentos-erro/index.ts': 2,
@@ -200,24 +200,24 @@ const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'mcp-query/index.ts': 29,
   'monitor-health/index.ts': 1,
   'monitorar-erros-frontend/index.ts': 2,
-  'n8n-callback/index.ts': 7,
-  'notify-performance-alert/index.ts': 2,
+  'n8n-callback/index.ts': 6,
+  'notify-performance-alert/index.ts': 1,
   'open-finance/index.ts': 1,
   'overlay-rejeicoes-auditoria/index.ts': 7,
   'prever-carga-tributaria/index.ts': 3,
   'reprocessar-creditos-ibscbs/index.ts': 1,
   'sefaz-dfe-dispatcher/index.ts': 1,
   'sso-callback/index.ts': 6,
-  'sso-generate-metadata/index.ts': 2,
-  'sso-initiate/index.ts': 6,
+  'sso-generate-metadata/index.ts': 1,
+  'sso-initiate/index.ts': 5,
   'sso-logout/index.ts': 4,
   'sync-aliquota-referencia/index.ts': 2,
   'sync-catalogo-cclasstrib/index.ts': 4,
   'sync-catalogo-ncm-nbs/index.ts': 2,
   'sync-fundamentacao-legal/index.ts': 2,
   'sync-profile-to-bitrix/index.ts': 7,
-  'validar-token-contador/index.ts': 8,
-  'whatsapp-ia-proativo/index.ts': 17,
+  'validar-token-contador/index.ts': 7,
+  'whatsapp-ia-proativo/index.ts': 12,
 };
 
 Deno.test('o regex de corpo `{ error }` pega as formas conhecidas e ignora as inocentes', () => {
@@ -345,7 +345,7 @@ const ORDEM_WEBHOOKS: Record<string, string[]> = {
     'authorizeHmacOrSharedSecret(',
     'deps.rateLimit(',
     'JSON.parse(',
-    'validatePayload(',
+    'contratoN8n(',
     'deps.processar(',
   ],
 };

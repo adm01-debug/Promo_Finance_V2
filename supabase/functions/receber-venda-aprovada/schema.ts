@@ -6,3 +6,4 @@
  * (E-163).
  */
 export { VendaAprovadaSchema as RequestSchema } from '../_shared/venda/schemas.ts';
+export { VendaAprovadaV2Schema as RequestSchemaV2 } from '../_shared/venda/schemas.ts';

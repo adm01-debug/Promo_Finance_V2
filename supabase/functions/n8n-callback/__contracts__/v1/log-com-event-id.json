@@ -1,0 +1,25 @@
+{
+  "descricao": "v1 que já manda event_id: idêntica à v2.",
+  "headers": {
+    "x-n8n-secret": "n8n-compat"
+  },
+  "v1": {
+    "action": "log",
+    "event_id": "exec-42",
+    "payload": {
+      "action": "sync_concluida",
+      "table_name": "pedidos",
+      "record_id": "PED-1001"
+    }
+  },
+  "v2": {
+    "action": "log",
+    "event_id": "exec-42",
+    "payload": {
+      "action": "sync_concluida",
+      "table_name": "pedidos",
+      "record_id": "PED-1001"
+    }
+  },
+  "efeitos": ["POST rpc/webhook_claim"]
+}

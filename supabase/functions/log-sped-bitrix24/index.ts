@@ -3,7 +3,6 @@
 // informando se foi BLOQUEADA ou GERADA e a quantidade de erros/avisos retornados.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
@@ -11,6 +10,7 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { integracaoDesativada } from '../_shared/resilience.ts';
 import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
+import { RequestSchema } from './schema.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { mascararCnpj, semQuebraDeLinha } from '../_shared/bitrix-ip.ts';
@@ -96,30 +96,12 @@ Deno.serve(
       if (!__json.success) return __json.response;
       const body = __json.data as ReqBody;
       const __contract = validatePayload(
-        z
-          .object({
-            empresaId: z.string().trim().min(1),
-            empresaNome: z.string().trim().min(1),
-            tipo: z.enum(['ECF', 'ECD']),
-            anoCalendario: z.union([z.string().trim().min(1), z.number()]),
-            status: z.enum(['gerado', 'bloqueado', 'transmitido']),
-          })
-          .passthrough(),
+        RequestSchema,
         (typeof body === 'object' ? body : {}) as unknown,
         'log-sped-bitrix24',
         req
       );
       if (!__contract.success) return __contract.response;
-
-      if (
-        !body.empresaId ||
-        !body.empresaNome ||
-        !body.tipo ||
-        !body.anoCalendario ||
-        !body.status
-      ) {
-        return problem(req, 'VALIDATION_ERROR', 'Campos obrigatórios ausentes');
-      }
 
       const statusLabel =
         body.status === 'bloqueado'

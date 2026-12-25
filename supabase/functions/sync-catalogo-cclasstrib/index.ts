@@ -7,6 +7,8 @@
 //
 // Fonte: https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora/dados-abertos
 // (host confirmado no `application-offline.yml` do repositorio oficial
+import { RequestSchema } from './schema.ts';
+
 // ReceitaFederal/calculadora-rtc-regime-regular; `/versao` respondeu
 // ambiente=apr, versaoDb=V0073 em 2026-11-24).
 //
@@ -19,7 +21,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { validatePayload } from '../_shared/validation.ts';
-import { z } from '../_shared/zod.ts';
 import {
   MIN_CLASSIFICACOES_API,
   VIGENCIA_BASE_CATALOGO,
@@ -87,10 +88,7 @@ export const handler = async (req: Request) => {
     // `validatePayload` (AGENTS.md) em vez de `safeParse` solto: o helper marca o
     // desvio de contrato no log da funcao e devolve os campos para a resposta.
     const params = validatePayload(
-      z.object({
-        data: z.string().trim().optional(),
-        forcar: z.string().optional(),
-      }),
+      RequestSchema,
       {
         data: url.searchParams.get('data') ?? undefined,
         forcar: url.searchParams.get('forcar') ?? undefined,

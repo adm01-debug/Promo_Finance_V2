@@ -7,6 +7,8 @@
 //  - resolver:  marca/desmarca uma rejeição como corrigida na origem.
 //
 // Autenticação: JWT validado em código (verify_jwt = false é o padrão do
+import { RequestSchema } from './schema.ts';
+
 // deploy). Escrita exige papel admin ou manager, checado no servidor.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
@@ -18,40 +20,6 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('overlay-rejeicoes-auditoria');
-
-const RejeicaoSchema = z.object({
-  catalogo: z.enum([
-    'icms',
-    'iss',
-    'ncm',
-    'monofasico',
-    'mva_st',
-    'interestaduais',
-    'faixas_simples',
-  ]),
-  identificador: z.string().min(1).max(120),
-  descricao: z.string().max(300).nullable().optional(),
-  campo: z.string().min(1).max(80),
-  motivo: z.string().min(1).max(80),
-  valorRecebido: z.string().max(300).nullable().optional(),
-  severidade: z.enum(['critico', 'atencao']).default('critico'),
-});
-
-const BodySchema = z.discriminatedUnion('acao', [
-  z.object({
-    acao: z.literal('registrar'),
-    // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa.
-    empresaId: z.string().uuid(),
-    referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    rejeicoes: z.array(RejeicaoSchema).max(1000),
-  }),
-  z.object({
-    acao: z.literal('resolver'),
-    id: z.string().uuid(),
-    resolvido: z.boolean(),
-    observacao: z.string().max(500).nullable().optional(),
-  }),
-]);
 
 function json(payload: unknown, status = 200, headers: Record<string, string> = corsHeaders) {
   return new Response(JSON.stringify(payload), {
@@ -91,9 +59,9 @@ Deno.serve(
       if (!isAdmin && !isManager) return res({ error: 'forbidden' }, 403);
 
       // 3) Validação de entrada.
-      let body: z.infer<typeof BodySchema>;
+      let body: z.infer<typeof RequestSchema>;
       try {
-        const parsed = BodySchema.safeParse(await req.json());
+        const parsed = RequestSchema.safeParse(await req.json());
         if (!parsed.success) {
           return res(
             {

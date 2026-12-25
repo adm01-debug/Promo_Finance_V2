@@ -76,7 +76,7 @@ async function processar(req: Request, deps: DepsDispatcher): Promise<Response> 
         req,
         'VALIDATION_ERROR',
         'tipo inválido',
-        undefined,
+        [{ path: 'tipo', message: `Use ${ALERT_TYPES.join(', ')}`, code: 'invalid_enum_value' }],
         { allowed: ALERT_TYPES },
         undefined,
         headers

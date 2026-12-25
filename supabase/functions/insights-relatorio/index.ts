@@ -2,7 +2,6 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
-import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -11,13 +10,9 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('insights-relatorio');
-
-const InsightsRelatorioBodySchema = z.object({
-  dados: z.unknown(),
-  contexto: z.string().max(500).optional(),
-});
-
 export const handler = async (req: Request): Promise<Response> => {
   const corsHeaders = corsHeadersPara(req);
   if (req.method === 'OPTIONS') {
@@ -45,7 +40,7 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const rawBody = await req.json().catch(() => ({}));
-    const validation = await validateContract(InsightsRelatorioBodySchema, rawBody, req);
+    const validation = await validateContract(RequestSchema, rawBody, req);
     if (!validation.success) return validation.response;
     const { dados, contexto } = validation.data;
     const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');

@@ -14,6 +14,9 @@ export type ContractVersion = (typeof SUPPORTED_CONTRACT_VERSIONS)[number];
  */
 export const DEPRECACAO_V1_PADRAO = '2026-11-25T00:00:00Z';
 
+/** Mesma coisa para n8n-callback, receber-venda-aprovada e credito-solicitacao. */
+export const DEPRECACAO_V1_CALLBACKS = '2026-12-25T00:00:00Z';
+
 interface VersionedContractOptions<V1, V2> {
   v1: ZodSchema<V1>;
   v2: ZodSchema<V2>;

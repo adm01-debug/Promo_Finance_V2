@@ -1,5 +1,10 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { CalculoIvaSchema, validatePayload, createErrorResponse } from '../_shared/validation.ts';
+import {
+  CalculoIvaSchema,
+  validatePayload,
+  createErrorResponse,
+  parseJsonBody,
+} from '../_shared/validation.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
@@ -26,7 +31,9 @@ serve(
       const guard = await exigirUsuario(req);
       if (!guard.ok) return guard.resposta;
 
-      const rawBody = await req.json();
+      const corpo = await parseJsonBody(req, 'calculo-iva');
+      if (!corpo.success) return corpo.response;
+      const rawBody = corpo.data;
       const validation = validatePayload(CalculoIvaSchema, rawBody, 'calculo-iva');
       if (!validation.success) {
         return validation.response;

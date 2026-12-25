@@ -32,6 +32,7 @@ import { corsHeaders as CORS, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 export type SqlClient = {
   unsafe(query: string): Promise<unknown[]>;
@@ -105,23 +106,6 @@ const ADMIN_ALLOWLIST: Array<{ method: string; pattern: RegExp }> = [
   { method: 'PUT', pattern: /^storage\/v1\/object\/[a-z0-9._-]+\/.+$/i },
   { method: 'DELETE', pattern: /^storage\/v1\/object\/[a-z0-9._-]+\/.+$/i },
 ];
-
-const RequestSchema = z
-  .object({
-    sql: z.string().optional(),
-    sql_b64: z.string().optional(),
-    stmts_b64: z.string().optional(),
-    limit: z.number().int().optional(),
-    allow_all_rows: z.boolean().optional(),
-    admin: z
-      .object({
-        path: z.string(),
-        method: z.string().optional(),
-        body: z.unknown().optional(),
-      })
-      .optional(),
-  })
-  .strict();
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

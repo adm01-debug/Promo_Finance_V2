@@ -5,24 +5,15 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import forge from 'npm:node-forge@1.3.1';
-import { z } from 'npm:zod@3.23.8';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { exigirVinculoEmpresa, mfaAdminInsuficiente } from '../_shared/auth-guard.ts';
 import { createLogger } from '../_shared/observability.ts';
+import { RequestSchema } from './schema.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
-
-const BodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  pfx_base64: z.string().min(100),
-  password: z.string().min(1).max(256),
-  ambiente: z.enum(['homologacao', 'producao']).default('homologacao'),
-  uf: z.string().length(2),
-});
-
 const logger = createLogger('nfe-upload-certificado');
 function log(...args: unknown[]) {
   logger.info(args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' '));
@@ -95,7 +86,7 @@ Deno.serve(
       const __json = await parseJsonBody(req, 'nfe-upload-certificado');
       if (!__json.success) return __json.response;
       const rawBody = __json.data;
-      const parsed = BodySchema.safeParse(rawBody);
+      const parsed = RequestSchema.safeParse(rawBody);
       if (!parsed.success) {
         return createValidationErrorResponse(parsed.error, corsHeaders);
       }
@@ -113,7 +104,9 @@ Deno.serve(
       try {
         pfxBytes = Uint8Array.from(atob(pfx_base64), (c) => c.charCodeAt(0));
       } catch {
-        return problem(req, 'VALIDATION_ERROR', 'pfx_base64_invalid');
+        return problem(req, 'VALIDATION_ERROR', 'pfx_base64_invalid', [
+          { path: 'pfx_base64', message: 'Base64 inválido', code: 'custom' },
+        ]);
       }
 
       // Parseia com node-forge
@@ -159,13 +152,25 @@ Deno.serve(
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         log('parse_error', msg);
-        return problem(req, 'VALIDATION_ERROR', 'pfx_parse_failed');
+        return problem(req, 'VALIDATION_ERROR', 'pfx_parse_failed', [
+          {
+            path: 'pfx_base64',
+            message: 'Certificado ilegível ou senha incorreta',
+            code: 'custom',
+          },
+        ]);
       }
 
       if (new Date(validoAte!) < new Date()) {
-        return problem(req, 'VALIDATION_ERROR', 'cert_expired', undefined, {
-          valido_ate: validoAte,
-        });
+        return problem(
+          req,
+          'VALIDATION_ERROR',
+          'cert_expired',
+          [{ path: 'pfx_base64', message: 'Certificado vencido', code: 'custom' }],
+          {
+            valido_ate: validoAte,
+          }
+        );
       }
 
       // Upload do .pfx no bucket privado

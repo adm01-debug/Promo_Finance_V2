@@ -5,6 +5,8 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 // --- Tipos e Cronograma (Sincronizado com lib/tributario/projecao-reforma.ts) ---
 interface AliquotaTransicao {
   ano: number;
@@ -118,19 +120,8 @@ Deno.serve(
       const __json = await parseJsonBody(req, 'projecao-reforma');
       if (!__json.success) return __json.response;
       const raw = __json.data;
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-      const Schema = z
-        .object({
-          faturamentoAnual: z.number().nonnegative(),
-          percentualServicos: z.number().min(0).max(100),
-          pisCofinsAtual: z.number().optional(),
-          icmsAtual: z.number().optional(),
-          issAtual: z.number().optional(),
-          setor: z.string().optional(),
-        })
-        .passthrough();
-      const parsed = validatePayload(Schema, raw, 'projecao-reforma');
+      const parsed = validatePayload(RequestSchema, raw, 'projecao-reforma');
       if (!parsed.success) return parsed.response;
       const {
         faturamentoAnual,
