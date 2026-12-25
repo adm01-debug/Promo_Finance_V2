@@ -13,7 +13,7 @@ Pedido do dono em 25/12/2026: executar o prompt de auditoria em todos os projeto
 
 **Como foi feito**
 
-- Código lido no commit `479ab2a` da `main`. A `main` andou durante a auditoria para `c42dd8c` (PR #1331, 03h17 BRT); o que essa PR muda está registrado em R2.
+- Código lido no commit `479ab2a` da `main`. A `main` andou durante a auditoria para `c42dd8c` (PR #1331, 03h17 BRT); o que essa PR muda está registrado em R2. Depois da leitura entrou também a PR #1332 (04h17 BRT), que corrige endereço e nome do projeto Vercel nos documentos; os trechos resolvidos por ela estão marcados.
 - Quatro frentes de leitura em paralelo (Edge Functions e segurança; `src/` arquitetura, login e desempenho; regras de negócio, tipos e validação; CI, testes, documentação e operação). Os achados de maior gravidade foram reabertos um a um no arquivo e na linha (marca **[c]**).
 - Banco de produção `bwwbeyolnnzppeuhgkcd` consultado ao vivo, só com `SELECT`, entre 02h56 e 03h35 BRT (marca **[vivo]**). GitHub (proteção de branch, environments, secrets por nome, alertas, checks), Vercel (publicações) e Sentry também lidos ao vivo.
 - **Nada foi alterado**: nenhuma escrita em banco, repositório, CI ou Vercel além deste arquivo. Nenhum build, teste ou exploração foi executado; achado de código é leitura estática, e isso está dito onde importa. Única exceção: a função de arredondamento foi copiada e executada isoladamente, fora do repositório, para medir a taxa de erro (dimensão 11).
@@ -201,14 +201,14 @@ Os fluxos centrais passam por RPC transacional e duas falhas sérias de 23/12 fo
 Há muita documentação e ela se contradiz em pontos que decidem ação.
 
 - ✅ 170 arquivos em `docs/`; 5 runbooks (`docs/runbooks/`); OpenAPI 3.0.3 com 20 caminhos (`docs/api/openapi.yaml`); diagrama ER (`docs/DIAGRAMA_ER.md`); guias para agentes (`docs/agentes/`); 8 ADRs.
-- ❌ **P1** **[vivo]** O projeto na Vercel chama-se `promo-finance-v2`; `AGENTS.md:21` e `docs/agentes/vercel-deploy.md:7,12` dizem `promo-finance-v2-pro` (PR #1332 aberta). Visibilidade: "privado" em `.hermes.md:8` e `docs/runbooks/BACKUP_DR.md:8`; o repositório é público **[vivo]**. `docs/agentes/github-ci.md:17,30,65-67` fala em 8 checks obrigatórios (são 12) e diz que não existe `settings-guard` (existe: `.github/workflows/settings-guard.yml`). `docs/runbooks/INCIDENTES.md:24` diz que o desligamento de integrações é plano; ele existe.
+- ❌ **P1** **[vivo]** O projeto na Vercel chama-se `promo-finance-v2`; `AGENTS.md:21` e `docs/agentes/vercel-deploy.md:7,12` diziam `promo-finance-v2-pro` (corrigido pela PR #1332, mesclada em 25/12 às 04h17). Visibilidade: "privado" em `.hermes.md:8` e `docs/runbooks/BACKUP_DR.md:8`; o repositório é público **[vivo]**. `docs/agentes/github-ci.md:17,30,65-67` fala em 8 checks obrigatórios (são 12) e diz que não existe `settings-guard` (existe: `.github/workflows/settings-guard.yml`). `docs/runbooks/INCIDENTES.md:24` diz que o desligamento de integrações é plano; ele existe.
 - ❌ **P2** `README.md:7` diz React 18 (é 19); `:49` manda rodar `db:migrate`, contra o `AGENTS.md:44`; `:51` cita `@ts-nocheck` (0 ocorrências). `AGENTS.md:19` diz 114 funções; são 126.
 - ❌ **P2** 19 arquivos `.md` na raiz, vários deles relatórios históricos (`PENDENCIAS.md` de 30/10, `PLANO_100.md` sobre a auditoria de 24/09); `tsconfig.tsbuildinfo` versionado.
 - ❌ **P2** `docs/TESTING.md:33` promete 80% de cobertura (real: 66/58/59/65); OpenAPI cobre 20 de 126 funções e não é validado no CI.
 
 **Gaps para 10/10:** um fato, um lugar; números gerados por script; onboarding que funciona seguindo o texto.
 
-**Ações:** (a) mesclar a #1332 e corrigir README e `AGENTS.md`; (b) gerar contagens (funções, workflows, checks) por script com verificação no CI, como já é feito em `docs/ci/README.md`; (c) mover os relatórios históricos da raiz para `docs/archive/`.
+**Ações:** (a) corrigir o README, a contagem de funções do `AGENTS.md` e a visibilidade do repositório em `.hermes.md` e `BACKUP_DR.md` (a #1332 já corrigiu a parte da Vercel); (b) gerar contagens (funções, workflows, checks) por script com verificação no CI, como já é feito em `docs/ci/README.md`; (c) mover os relatórios históricos da raiz para `docs/archive/`.
 
 ### 8. Infraestrutura / DevOps — **5,0/10** (peso 1 · 23/12: 5,5)
 
@@ -580,7 +580,7 @@ Sobre comparar as duas rodadas: a de 23/12 usou 20 auditores e 5 verificadores; 
 
 | Onda | Prazo | Itens | Nota esperada |
 |---|---|---|---|
-| 🔴 **Quick Wins** (impacto alto, esforço baixo) | 1 a 3 dias | Top 10 nº 1, 2, 3, 6, 7; renomear a migration duplicada; mesclar #1332 (documentos) e #1333 (aviso); limite e tipos nos 3 buckets; confirmação nas baixas em lote; corrigir `useBudget`; desligar a segunda conta Vercel | 5,7 → ~6,4 |
+| 🔴 **Quick Wins** (impacto alto, esforço baixo) | 1 a 3 dias | Top 10 nº 1, 2, 3, 6, 7; renomear a migration duplicada; mesclar #1333 (aviso); limite e tipos nos 3 buckets; confirmação nas baixas em lote; corrigir `useBudget`; desligar a segunda conta Vercel | 5,7 → ~6,4 |
 | 🟠 **Sprint 1** (impacto alto, esforço médio) | 1 a 2 semanas | Top 10 nº 4, 5, 8, 9, 10; validar `id_token` no SSO; schema por ação nos dois proxies; `normalizarCnpj()` único; projeto do Finance no Sentry com release; monitor externo; ruleset de aprovação para workflows e migrations | ~6,4 → ~7,3 |
 | 🟡 **Sprint 2** (impacto médio, esforço médio ou alto) | 2 a 4 semanas | Staging e previews fora da produção; `empresa_id` obrigatório com FK; `CHECK` nos status; RPC por caso de uso nos 40 blocos sem transação; agregações no servidor; papel `admin` por empresa; primeiro ensaio de restauração; `noUncheckedIndexedAccess` no núcleo financeiro; lint nas funções | ~7,3 → ~8,2 |
 | 🟢 **Backlog** | conforme capacidade | Biblioteca única de dinheiro em centavos; faixas e alíquotas só no banco; máquina de estados para boleto, NF-e e cobrança; rastreamento distribuído e SLO com meta; feature flags; teste de carga; teste de invasão; CSP sem `unsafe-inline`; quebrar componentes de 70 props; arquivar relatórios da raiz | rumo a 9+ |
