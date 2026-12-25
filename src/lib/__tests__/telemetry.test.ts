@@ -494,11 +494,7 @@ describe('eventos de navegação (N-151/N-152)', () => {
   });
 
   it('descarta os eventos de navegação quando ninguém está autenticado', async () => {
-<<<<<<< HEAD
-    getUser.mockResolvedValue({ data: { user: null } } as never);
-=======
     getUser.mockResolvedValue({ data: { user: null } });
->>>>>>> 9a3c51761 (feat(telemetria): KPIs de navegacao por rota e Voltar (N-151/N-152))
     const mod = await carregar();
     mod.initTelemetry();
     mod.reportNavEvent('nav_page_view', { from: '/contas-pagar', duracaoMs: 5 });
