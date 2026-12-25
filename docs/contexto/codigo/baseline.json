@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47c53fa251559d924708126e6b0dfe0f6e53639f",
+  "commit": "28f647748bb6c4f48aafd2f089606e3973768b5b",
   "branch": "main",
-  "data_commit": "2026-12-25T15:37:27Z",
+  "data_commit": "2026-12-25T18:09:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "28f6477",
+    "data": "2026-12-25",
+    "assunto": "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)"
+   },
+   {
+    "sha": "8e1c232",
+    "data": "2026-12-25",
+    "assunto": "fix(ci): regenera baselines do Gate #26 a partir da producao (#1375)"
+   },
    {
     "sha": "47c53fa",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "815e77d",
     "data": "2026-12-24",
     "assunto": "fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)"
-   },
-   {
-    "sha": "6fdcf39",
-    "data": "2026-12-24",
-    "assunto": "fix: plano de design sem a tela de Compras, desligada na main (#1360)"
-   },
-   {
-    "sha": "90c6209",
-    "data": "2026-12-24",
-    "assunto": "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)"
    }
   ],
-  "arquivos_mudados_7d": 254,
+  "arquivos_mudados_7d": 252,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 58
+    "mudancas": 56
    },
    {
     "pasta": "src/components/conciliacao",
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 11
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5326,
+  "arquivos_total": 5328,
   "arquivos_codigo": 3448,
   "linhas_codigo": 592076,
   "rotas": 136,
@@ -333,10 +333,10 @@
   "componentes": 1107,
   "hooks": 352,
   "edge_functions": 126,
-  "tabelas": 366,
-  "migrations": 1269,
+  "tabelas": 367,
+  "migrations": 1270,
   "cron_jobs": 42,
-  "testes": 1039,
+  "testes": 1040,
   "workflows": 24,
   "scripts": 139,
   "docs_md": 269

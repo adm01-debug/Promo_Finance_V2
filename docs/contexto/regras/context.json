@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47c53fa251559d924708126e6b0dfe0f6e53639f",
+  "sha": "28f647748bb6c4f48aafd2f089606e3973768b5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 17:00 UTC",
-  "files_total": 5359,
-  "code_files": 4821,
-  "code_lines": 695966
+  "generated_at": "2026-12-25 19:10 UTC",
+  "files_total": 5361,
+  "code_files": 4823,
+  "code_lines": 696089
  },
  "version": "1.3.2",
- "facts_hash": "f2cd94bb35addb69",
+ "facts_hash": "c797c7dd925d7189",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1795,
    ".tsx": 1502,
-   ".sql": 1372,
+   ".sql": 1374,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -33455,6 +33455,56 @@
     "comment": "Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui.",
     "origin": "migration"
    },
+   "registros_arquivados": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     },
+     {
+      "name": "tabela",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     },
+     {
+      "name": "registro_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     },
+     {
+      "name": "arquivado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+    "comment": "Cópia permanente das linhas removidas de acoes_recomendadas e creditos_tributarios.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -42553,6 +42603,16 @@
     "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
    },
    {
+    "name": "registros_arquivados_select_admin",
+    "table": "registros_arquivados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', '')::uuid)",
+    "check": "",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -45660,6 +45720,24 @@
     "condition": "NEW.status::text = 'pago' AND OLD.status::text IS DISTINCT FROM 'pago'",
     "each": "row",
     "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_arquivar_removida",
+    "when": "AFTER DELETE",
+    "table": "acoes_recomendadas",
+    "function": "arquivar_linha_removida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "name": "trg_arquivar_removida",
+    "when": "AFTER DELETE",
+    "table": "creditos_tributarios",
+    "function": "arquivar_linha_removida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -51948,6 +52026,19 @@
     "tables": [
      "audit_logs",
      "audit_logs_arquivo"
+    ]
+   },
+   "arquivar_linha_removida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.registros_arquivados (tabela, registro_id, dados, arquivado_por) VALUES (TG_TABLE_NAME, OLD.id, to_jsonb(OLD), auth.uid()); RETURN OLD; END;",
+    "raises": [],
+    "tables": [
+     "registros_arquivados"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -59630,6 +59721,14 @@
     "src": "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql"
    },
    {
+    "name": "idx_registros_arquivados_origem",
+    "table": "registros_arquivados",
+    "columns": "tabela, registro_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -61731,11 +61830,13 @@
    "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
@@ -62066,6 +62167,7 @@
    "tarefa_robo_execucoes": "enabled",
    "tarefa_robo_passos": "enabled",
    "audit_logs_arquivo": "enabled",
+   "registros_arquivados": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_delegacao": "enabled",
@@ -73236,6 +73338,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_linha_removida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -76474,6 +76600,7 @@
    "column:empresas.credito_icms": "Saldo de cr?dito de ICMS acumulado declarado pelo operador, em reais. NULL = nunca informado; 0 = informado e zerado. Lido por src/lib/tributario/recomendar-empresa.ts (crit?rio de cr?dito acumulado).",
    "table:audit_logs_arquivo": "Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui.",
    "column:centros_custo.deleted_at": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o vínculo com lançamentos.",
+   "table:registros_arquivados": "Cópia permanente das linhas removidas de acoes_recomendadas e creditos_tributarios.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -89539,8 +89666,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1269,
-   "lines": 106988,
+   "files": 1270,
+   "lines": 107061,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -89662,8 +89789,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 23,
-   "lines": 5569,
+   "files": 24,
+   "lines": 5619,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -89678,6 +89805,7 @@
     "supabase/tests/test_harness.js",
     "supabase/tests/test_harness_v2.js",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "supabase/tests/sql/arquivar_linha_removida.test.sql",
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
@@ -95939,6 +96067,7 @@
    "pagamentos_nao_realizados",
    "password_reset_tokens",
    "protocolos_st",
+   "registros_arquivados",
    "regras_tarefa",
    "retencao_politicas",
    "slo_metrics_diarias",
@@ -125869,6 +125998,31 @@
     "table": "audit_logs_arquivo",
     "column": "(tabela)",
     "rule": "LIKE public.audit_logs INCLUDING DEFAULTS"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "tabela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "registro_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "dados",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "arquivado_em",
+    "rule": "default now()"
    },
    {
     "table": "chave_mestra_registro",
@@ -193427,6 +193581,16 @@
     "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
    },
    {
+    "name": "registros_arquivados_select_admin",
+    "table": "registros_arquivados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', '')::uuid)",
+    "check": "",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -196534,6 +196698,24 @@
     "condition": "NEW.status::text = 'pago' AND OLD.status::text IS DISTINCT FROM 'pago'",
     "each": "row",
     "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
+   },
+   {
+    "name": "trg_arquivar_removida",
+    "when": "AFTER DELETE",
+    "table": "acoes_recomendadas",
+    "function": "arquivar_linha_removida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "name": "trg_arquivar_removida",
+    "when": "AFTER DELETE",
+    "table": "creditos_tributarios",
+    "function": "arquivar_linha_removida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -202822,6 +203004,19 @@
     "tables": [
      "audit_logs",
      "audit_logs_arquivo"
+    ]
+   },
+   "arquivar_linha_removida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.registros_arquivados (tabela, registro_id, dados, arquivado_por) VALUES (TG_TABLE_NAME, OLD.id, to_jsonb(OLD), auth.uid()); RETURN OLD; END;",
+    "raises": [],
+    "tables": [
+     "registros_arquivados"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -214072,6 +214267,15 @@
      "authenticated: public.empresa_acessivel(empresa_id)"
     ]
    },
+   "registros_arquivados": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', ''): …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "regras_conciliacao": {
     "rls": "enabled",
     "SELECT": [
@@ -215954,11 +216158,13 @@
    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+   "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -215983,6 +216189,7 @@
    "aprovador_na_alcada",
    "arquivar_audit_logs",
    "arquivar_competencia_financeira",
+   "arquivar_linha_removida",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
    "audit_trigger_generic",
@@ -227540,6 +227747,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_linha_removida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -231968,6 +232199,7 @@
     "criado_em"
    ],
    "audit_logs_arquivo": [],
+   "registros_arquivados": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -234185,7 +234417,7 @@
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "307/329 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "307/330 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -331652,6 +331884,11 @@
     "asaas"
    ]
   },
+  "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql": {
+   "path": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+   "lines": 73,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -331758,6 +331995,12 @@
    "temporal": [
     "SELECT sol_pendente, u1, conta_alta, u1, 'pendente', now() - interval '1 hour' FROM _fx;"
    ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/arquivar_linha_removida.test.sql": {
+   "path": "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "lines": 50,
+   "is_test": true,
    "uses_service_role": true
   },
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql": {
@@ -331925,10 +332168,31 @@
   }
  },
  "git": {
-  "sha": "47c53fa251559d924708126e6b0dfe0f6e53639f",
+  "sha": "28f647748bb6c4f48aafd2f089606e3973768b5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "28f6477",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)",
+    "files": [
+     "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+     "supabase/tests/sql/arquivar_linha_removida.test.sql"
+    ]
+   },
+   {
+    "sha": "8e1c232",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ci): regenera baselines do Gate #26 a partir da producao (#1375)",
+    "files": [
+     "scripts/integrity/baseline/expected-crons.json",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "47c53fa",
     "date": "2026-12-25",
@@ -332277,25 +332541,6 @@
      "supabase/functions/n8n-dispatch/index.ts",
      "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
     ]
-   },
-   {
-    "sha": "b632fe8",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix: auditoria tributária grava a ação no tipo real da coluna (#1304)",
-    "files": [
-     "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql"
-    ]
-   },
-   {
-    "sha": "584aa70",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)",
-    "files": [
-     "supabase/functions/notify-performance-alert/index.test.ts",
-     "supabase/functions/notify-performance-alert/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -332332,6 +332577,26 @@
     2
    ],
    [
+    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+    1
+   ],
+   [
+    "scripts/integrity/baseline/expected-crons.json",
+    1
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    1
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    1
+   ],
+   [
     "supabase/functions/calcular-slo-metrics-diario/index.ts",
     1
    ],
@@ -332357,26 +332622,6 @@
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
-    1
-   ],
-   [
-    "scripts/security/test-canonical-db-gates.test.mjs",
-    1
-   ],
-   [
-    ".github/workflows/aviso-ci-vermelha.yml",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
     1
    ]
   ]

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1269,
+ "migrations": 1270,
  "seeds": [],
  "avisos": [
   "231 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -321,6 +321,7 @@
   "aprovar_solicitacao_pagamento",
   "arquivar_audit_logs",
   "arquivar_competencia_financeira",
+  "arquivar_linha_removida",
   "audit_log_venceu_janela",
   "audit_trigger_function",
   "audit_trigger_generic",
@@ -686,6 +687,13 @@
   "webhook_replay"
  ],
  "triggers": [
+  {
+   "nome": "trg_arquivar_removida",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "acoes_recomendadas",
+   "funcao": "arquivar_linha_removida"
+  },
   {
    "nome": "set_updated_at_d9c737e24ed42de7266f",
    "quando": "before",
@@ -1420,6 +1428,13 @@
    "evento": "update",
    "tabela": "convites_contador",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trg_arquivar_removida",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "creditos_tributarios",
+   "funcao": "arquivar_linha_removida"
   },
   {
    "nome": "update_creditos_tributarios_updated_at",
@@ -4263,7 +4278,9 @@
     "copilot-global",
     "gerar-acoes-recomendadas"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_arquivar_removida"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -19270,6 +19287,7 @@
    "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [
+    "trg_arquivar_removida",
     "update_creditos_tributarios_updated_at"
    ],
    "sem_rls": false,
@@ -42348,6 +42366,75 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "registros_arquivados": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "registro_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "registros_arquivados_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_registros_arquivados_origem",
+     "colunas": "tabela, registro_id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "regras_conciliacao": {
    "colunas": {
