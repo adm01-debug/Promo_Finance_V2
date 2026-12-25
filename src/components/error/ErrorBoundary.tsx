@@ -11,6 +11,12 @@ interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /**
+   * Quando muda, a barreira limpa o erro e volta a renderizar os filhos. Usado
+   * pelas barreiras por area de rota: um erro numa tela nao prende o usuario
+   * nela, a navegacao para outra rota recupera a tela.
+   */
+  resetKey?: string;
 }
 
 interface State {
@@ -30,6 +36,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
   public static getDerivedStateFromError(error: Error): Partial<State> {
     return { hasError: true, error, errorInfo: null };
+  }
+
+  public componentDidUpdate(prevProps: Props) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null, errorInfo: null });
+    }
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {

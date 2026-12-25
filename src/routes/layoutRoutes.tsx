@@ -4,9 +4,10 @@
 // desmontava e remontava Sidebar, Header, tours e os canais realtime. Aqui o
 // layout monta uma vez e o <Outlet> troca so o conteudo.
 import { Suspense, createContext, useContext } from 'react';
-import { Outlet, useOutlet } from 'react-router-dom';
+import { Outlet, useLocation, useOutlet } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { EmpresaGuard } from '@/components/auth/EmpresaGuard';
+import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
@@ -33,7 +34,15 @@ export function LayoutProtegido() {
     <ProtectedRoute>
       <MainLayout>
         <Suspense fallback={<PageSkeleton />}>
-          <EmpresaGuardDasRotasFilhas />
+          {/* E010 do plano de 200 etapas: barreira por conteudo de rota. Sem
+              ela um erro em qualquer tela subia ate o ErrorBoundary global de
+              App.tsx e desmontava Sidebar, Header e todos os canais realtime.
+              Aqui o MainLayout continua montado e so a area de conteudo cai;
+              o global segue como ultima barreira. `resetKey` pela rota faz a
+              barreira se limpar ao navegar para outra tela. */}
+          <ErrorBoundary resetKey={useLocation().pathname}>
+            <EmpresaGuardDasRotasFilhas />
+          </ErrorBoundary>
         </Suspense>
       </MainLayout>
     </ProtectedRoute>
