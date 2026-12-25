@@ -1263,6 +1263,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224000500 | [fin14_folha_faturamento_restrito_a_financeiro](migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql) | 1 |
 | 20261224000600 | [fin14_sem_delete_folha_faturamento](migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql) | 1 |
 | 20261224000700 | [fin13_auditoria_arquivada_em_vez_de_apagada](migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql) | 19 |
+| 20261224000800 | [fin12_centros_custo_arquivavel](migrations/20261224000800_fin12_centros_custo_arquivavel.sql) | 0 |
+| 20261224000990 | [promo_tarefas_quadros_financeiro](migrations/20261224000990_promo_tarefas_quadros_financeiro.sql) | 0 |
+| 20261224001100 | [fix_audit_tributario_tipo_da_coluna](migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql) | 0 |
 | 20261224002000 | [seg_fecha_rpcs_expostas](migrations/20261224002000_seg_fecha_rpcs_expostas.sql) | 0 |
 | 20261224002100 | [fin_remove_overload_baixa_sem_lock](migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql) | 0 |
 | 20261224002200 | [fin_remove_cascade_auth_users](migrations/20261224002200_fin_remove_cascade_auth_users.sql) | 0 |
+| 20261225010000 | [g35_isencao_audit_logs_arquivo](migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql) | 0 |

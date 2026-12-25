@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)",
    "feat: abre issue automatica quando uma verificacao reprova na main (#1333)",
    "test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)",
    "fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)",
-   "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)",
-   "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)"
+   "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -189,6 +189,7 @@ Uso e tamanho em `stats.md`.
 | public.categorias | idx_categorias_empresa | btree | empresa_id | não | sim |  |
 | public.categorias | idx_categorias_plano_conta_id_fk | btree | plano_conta_id | não | sim |  |
 | public.centros_custo | centros_custo_pkey | btree | id | sim | sim |  |
+| public.centros_custo | idx_centros_custo_ativos | btree | id | não | sim | `(deleted_at IS NULL)` |
 | public.centros_custo | idx_centros_custo_empresa_id | btree | empresa_id | não | sim |  |
 | public.centros_custo | idx_centros_custo_parent_id_fk | btree | parent_id | não | sim |  |
 | public.centros_custo | idx_centros_custo_user_id_fk | btree | user_id | não | sim |  |

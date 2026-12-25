@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 12:27 UTC
+
+- **colunas** adicionado (1): `public.centros_custo.deleted_at`
+- **edge functions** adicionado (2): `tarefas-api`, `tarefas-inbox`
+- **edge functions** alterado (41): `analise-fluxo-ia`, `analise-preditiva`, `analyze-document`, `benchmarking-setorial`, `calcular-health-score-operacional`, `categorizar-despesa`, `cnpja-lookup`, `conciliacao-ia`, `convidar-contador`, `copilot-global`, `copilot-tributario`, `decidir-regime`, `enviar-bitrix24-tributario`, `enviar-relatorios-tributarios-agendados`, `eventos-inbox`, `executar-analise-preditiva`, `expert-agent`, `exportar-sped-contribuicoes`, `external-data`, `gerar-acoes-recomendadas`, `gerar-heatmap-tributario`, `gerar-pdf-tributario`, `gerar-resumo-executivo-semanal`, `gerar-sped-ecd`, `gerar-sped-ecf`, `guardar-xml-nfe-autorizada`, `insights-relatorio`, `log-sped-bitrix24`, `mcp-query`, `n8n-dispatch`, `notify-performance-alert`, `overlay-rejeicoes-auditoria`, `processar-nf-ocr`, `processar-solicitacao-lgpd`, `relatorio-diario-anomalias`, `sefaz-dfe-puxar`, `sefaz-manifestar`, `sincronizar-anomalia-bitrix24`, `validar-token-contador`, `whatsapp-ai-analyzer` … (+1)
+- **functions** alterado (1): `public.fn_audit_tributario()`
+- **indexes** adicionado (1): `public.idx_centros_custo_ativos`
+- **migrations** adicionado (4): `20261224000800_fin12_centros_custo_arquivavel`, `20261224000990_promo_tarefas_quadros_financeiro`, `20261224001100_fix_audit_tributario_tipo_da_coluna`, `20261225010000_g35_isencao_audit_logs_arquivo`
+
 ## 2026-12-25 07:24 UTC
 
 - **functions** adicionado (2): `private.outbox_alimenta_tarefas()`, `private.tarefas_contexto_pagamento(p_ids jsonb, p_dados jsonb)`

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46aef2b78d8003d2a544e77da32554a1ed27b3cc` (2026-12-25T11:50:13Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `333d5f8c2aa93425ae7b74420932d4c98ac420dd` (2026-12-25T12:07:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5324 |
 | arquivos_codigo | 3448 |
-| linhas_codigo | 591448 |
+| linhas_codigo | 592051 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -507,7 +507,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - env.manifest.json (20)
-- scripts/integrity/baseline/schema-counts.json (20)
+- scripts/integrity/baseline/schema-counts.json (19)
 - .github/workflows/ci.yml (13)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - scripts/integrity/baseline/expected-policies.json (11)
@@ -696,6 +696,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
 - 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
 - 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
 - 2026-12-25 `191e6a4` fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)
@@ -710,7 +711,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
 - 2026-12-24 `e1a65f2` feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)
 - 2026-12-24 `aaaacea` test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)
-- 2026-12-24 `924b5d2` fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

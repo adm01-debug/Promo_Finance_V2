@@ -1277,7 +1277,7 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
    "descricao": null,
-   "linhas": 1213,
+   "linhas": 1408,
    "env": [],
    "npm_scripts": [],
    "workflows": [

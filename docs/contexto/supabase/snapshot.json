@@ -327,9 +327,9 @@
         "name": "analise-fluxo-ia",
         "slug": "analise-fluxo-ia",
         "status": "ACTIVE",
-        "updated_at": 1797444628069,
+        "updated_at": 1798200883337,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -339,9 +339,9 @@
         "name": "analise-preditiva",
         "slug": "analise-preditiva",
         "status": "ACTIVE",
-        "updated_at": 1797444629534,
+        "updated_at": 1798200884822,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -351,9 +351,9 @@
         "name": "analyze-document",
         "slug": "analyze-document",
         "status": "ACTIVE",
-        "updated_at": 1797444630940,
+        "updated_at": 1798200886302,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1789232363492,
@@ -399,9 +399,9 @@
         "name": "benchmarking-setorial",
         "slug": "benchmarking-setorial",
         "status": "ACTIVE",
-        "updated_at": 1797444636697,
+        "updated_at": 1798200887728,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -459,9 +459,9 @@
         "name": "calcular-health-score-operacional",
         "slug": "calcular-health-score-operacional",
         "status": "ACTIVE",
-        "updated_at": 1797444644751,
+        "updated_at": 1798200889234,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -495,9 +495,9 @@
         "name": "categorizar-despesa",
         "slug": "categorizar-despesa",
         "status": "ACTIVE",
-        "updated_at": 1797444647776,
+        "updated_at": 1798200890818,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -519,9 +519,9 @@
         "name": "cnpja-lookup",
         "slug": "cnpja-lookup",
         "status": "ACTIVE",
-        "updated_at": 1797444649248,
+        "updated_at": 1798200892560,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1785349017739,
@@ -555,9 +555,9 @@
         "name": "conciliacao-ia",
         "slug": "conciliacao-ia",
         "status": "ACTIVE",
-        "updated_at": 1797444650651,
+        "updated_at": 1798200894240,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -603,9 +603,9 @@
         "name": "convidar-contador",
         "slug": "convidar-contador",
         "status": "ACTIVE",
-        "updated_at": 1797449022698,
+        "updated_at": 1798200895963,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1789217313886,
@@ -627,9 +627,9 @@
         "name": "copilot-global",
         "slug": "copilot-global",
         "status": "ACTIVE",
-        "updated_at": 1797444655613,
+        "updated_at": 1798200897486,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -639,9 +639,9 @@
         "name": "copilot-tributario",
         "slug": "copilot-tributario",
         "status": "ACTIVE",
-        "updated_at": 1797444657040,
+        "updated_at": 1798200899357,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1796096211970,
@@ -675,9 +675,9 @@
         "name": "decidir-regime",
         "slug": "decidir-regime",
         "status": "ACTIVE",
-        "updated_at": 1797444661781,
+        "updated_at": 1798200900804,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -723,9 +723,9 @@
         "name": "enviar-bitrix24-tributario",
         "slug": "enviar-bitrix24-tributario",
         "status": "ACTIVE",
-        "updated_at": 1797444664812,
+        "updated_at": 1798200902430,
         "verify_jwt": false,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -753,15 +753,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "enviar-relatorios-tributarios-agendados",
         "slug": "enviar-relatorios-tributarios-agendados",
         "status": "ACTIVE",
-        "updated_at": 1797212200263,
+        "updated_at": 1798200904697,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1797027259162,
@@ -795,9 +795,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1796953250576,
+        "updated_at": 1798200907839,
         "verify_jwt": false,
-        "version": 10
+        "version": 11
       },
       {
         "created_at": 1787655368587,
@@ -807,9 +807,9 @@
         "name": "executar-analise-preditiva",
         "slug": "executar-analise-preditiva",
         "status": "ACTIVE",
-        "updated_at": 1797444667889,
+        "updated_at": 1798200909149,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -855,9 +855,9 @@
         "name": "expert-agent",
         "slug": "expert-agent",
         "status": "ACTIVE",
-        "updated_at": 1797444672464,
+        "updated_at": 1798200910632,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655421259,
@@ -867,9 +867,9 @@
         "name": "exportar-sped-contribuicoes",
         "slug": "exportar-sped-contribuicoes",
         "status": "ACTIVE",
-        "updated_at": 1797444673875,
+        "updated_at": 1798200912644,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1785267975129,
@@ -879,9 +879,9 @@
         "name": "external-data",
         "slug": "external-data",
         "status": "ACTIVE",
-        "updated_at": 1797444675076,
+        "updated_at": 1798200914367,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -891,9 +891,9 @@
         "name": "gerar-acoes-recomendadas",
         "slug": "gerar-acoes-recomendadas",
         "status": "ACTIVE",
-        "updated_at": 1797444676488,
+        "updated_at": 1798200915964,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -951,9 +951,9 @@
         "name": "gerar-heatmap-tributario",
         "slug": "gerar-heatmap-tributario",
         "status": "ACTIVE",
-        "updated_at": 1796105467620,
+        "updated_at": 1798200917347,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -969,15 +969,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-pdf-tributario/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-pdf-tributario/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "gerar-pdf-tributario",
         "slug": "gerar-pdf-tributario",
         "status": "ACTIVE",
-        "updated_at": 1797212262730,
+        "updated_at": 1798200920215,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -999,9 +999,9 @@
         "name": "gerar-resumo-executivo-semanal",
         "slug": "gerar-resumo-executivo-semanal",
         "status": "ACTIVE",
-        "updated_at": 1797444683615,
+        "updated_at": 1798200921647,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1035,9 +1035,9 @@
         "name": "gerar-sped-ecd",
         "slug": "gerar-sped-ecd",
         "status": "ACTIVE",
-        "updated_at": 1797444685021,
+        "updated_at": 1798200923849,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1047,9 +1047,9 @@
         "name": "gerar-sped-ecf",
         "slug": "gerar-sped-ecf",
         "status": "ACTIVE",
-        "updated_at": 1797444686531,
+        "updated_at": 1798200925299,
         "verify_jwt": true,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -1083,9 +1083,9 @@
         "name": "guardar-xml-nfe-autorizada",
         "slug": "guardar-xml-nfe-autorizada",
         "status": "ACTIVE",
-        "updated_at": 1796105495192,
+        "updated_at": 1798200926760,
         "verify_jwt": false,
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1787655368587,
@@ -1107,9 +1107,9 @@
         "name": "insights-relatorio",
         "slug": "insights-relatorio",
         "status": "ACTIVE",
-        "updated_at": 1797444687977,
+        "updated_at": 1798200928251,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1119,9 +1119,9 @@
         "name": "log-sped-bitrix24",
         "slug": "log-sped-bitrix24",
         "status": "ACTIVE",
-        "updated_at": 1797444689414,
+        "updated_at": 1798200929654,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1131,9 +1131,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1796105504744,
+        "updated_at": 1798200931126,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1796815515081,
@@ -1191,9 +1191,9 @@
         "name": "n8n-dispatch",
         "slug": "n8n-dispatch",
         "status": "ACTIVE",
-        "updated_at": 1797444695439,
+        "updated_at": 1798200932656,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1227,9 +1227,9 @@
         "name": "notify-performance-alert",
         "slug": "notify-performance-alert",
         "status": "ACTIVE",
-        "updated_at": 1797444700066,
+        "updated_at": 1798200934020,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1275,9 +1275,9 @@
         "name": "overlay-rejeicoes-auditoria",
         "slug": "overlay-rejeicoes-auditoria",
         "status": "ACTIVE",
-        "updated_at": 1796105531592,
+        "updated_at": 1798200935575,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1785348804189,
@@ -1311,9 +1311,9 @@
         "name": "processar-nf-ocr",
         "slug": "processar-nf-ocr",
         "status": "ACTIVE",
-        "updated_at": 1797444705896,
+        "updated_at": 1798200937171,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655426108,
@@ -1323,9 +1323,9 @@
         "name": "processar-solicitacao-lgpd",
         "slug": "processar-solicitacao-lgpd",
         "status": "ACTIVE",
-        "updated_at": 1797444707475,
+        "updated_at": 1798200938781,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1359,9 +1359,9 @@
         "name": "relatorio-diario-anomalias",
         "slug": "relatorio-diario-anomalias",
         "status": "ACTIVE",
-        "updated_at": 1797444711251,
+        "updated_at": 1798200940210,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1795611059706,
@@ -1401,15 +1401,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sefaz-dfe-puxar/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sefaz-dfe-puxar/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sefaz-dfe-puxar",
         "slug": "sefaz-dfe-puxar",
         "status": "ACTIVE",
-        "updated_at": 1797212356905,
+        "updated_at": 1798200941639,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1419,9 +1419,9 @@
         "name": "sefaz-manifestar",
         "slug": "sefaz-manifestar",
         "status": "ACTIVE",
-        "updated_at": 1797444712856,
+        "updated_at": 1798200943436,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -1485,15 +1485,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-anomalia-bitrix24",
         "slug": "sincronizar-anomalia-bitrix24",
         "status": "ACTIVE",
-        "updated_at": 1797212393541,
+        "updated_at": 1798200944934,
         "verify_jwt": true,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1797027257665,
@@ -1640,6 +1640,30 @@
         "version": 180
       },
       {
+        "created_at": 1798200946203,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/tarefas-api/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "tarefas-api",
+        "slug": "tarefas-api",
+        "status": "ACTIVE",
+        "updated_at": 1798200946203,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
+        "created_at": 1798200947704,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/tarefas-inbox/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "tarefas-inbox",
+        "slug": "tarefas-inbox",
+        "status": "ACTIVE",
+        "updated_at": 1798200947704,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
         "created_at": 1791907976432,
         "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/upload-anexo/index.ts",
         "import_map": null,
@@ -1659,9 +1683,9 @@
         "name": "validar-token-contador",
         "slug": "validar-token-contador",
         "status": "ACTIVE",
-        "updated_at": 1797449025538,
+        "updated_at": 1798200949156,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1755,9 +1779,9 @@
         "name": "whatsapp-ai-analyzer",
         "slug": "whatsapp-ai-analyzer",
         "status": "ACTIVE",
-        "updated_at": 1797444741918,
+        "updated_at": 1798200950608,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1767,9 +1791,9 @@
         "name": "whatsapp-ia-proativo",
         "slug": "whatsapp-ia-proativo",
         "status": "ACTIVE",
-        "updated_at": 1797444743627,
+        "updated_at": 1798200952075,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -14165,6 +14189,19 @@
         "schema": "public",
         "table": "centros_custo",
         "type": "text"
+      },
+      {
+        "comment": "Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o vínculo com lançamentos.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_at",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "centros_custo",
+        "type": "timestamp with time zone"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.ci_security_gate_events. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -85626,7 +85663,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "19c8652cf776801f",
+        "definition_sha": "278a968684076e03",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -104638,6 +104675,20 @@
         "method": "btree",
         "name": "centros_custo_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "centros_custo"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE INDEX idx_centros_custo_ativos ON public.centros_custo USING btree (id) WHERE (deleted_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_centros_custo_ativos",
+        "predicate": "(deleted_at IS NULL)",
         "schema": "public",
         "table": "centros_custo"
       },
@@ -123672,6 +123723,21 @@
         "version": "20261224000700"
       },
       {
+        "name": "fin12_centros_custo_arquivavel",
+        "statements": null,
+        "version": "20261224000800"
+      },
+      {
+        "name": "promo_tarefas_quadros_financeiro",
+        "statements": null,
+        "version": "20261224000990"
+      },
+      {
+        "name": "fix_audit_tributario_tipo_da_coluna",
+        "statements": null,
+        "version": "20261224001100"
+      },
+      {
         "name": "seg_fecha_rpcs_expostas",
         "statements": null,
         "version": "20261224002000"
@@ -123685,6 +123751,11 @@
         "name": "fin_remove_cascade_auth_users",
         "statements": null,
         "version": "20261224002200"
+      },
+      {
+        "name": "g35_isencao_audit_logs_arquivo",
+        "statements": null,
+        "version": "20261225010000"
       }
     ],
     "policies": [

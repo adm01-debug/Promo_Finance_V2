@@ -33,6 +33,7 @@
 | 12 | `parent_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna parent_id em public.centros_custo. Papel funcional indicado pelo identificador: parent_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (parent_id) REFERENCES centros_custo(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 13 | `updated_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna updated_at em public.centros_custo. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 14 | `tipo` | `text` | sim |  |  | Dicionário estrutural da coluna tipo em public.centros_custo. Papel funcional indicado pelo identificador: tipo; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 15 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o vínculo com lançamentos. |
 
 
 ## Constraints
@@ -61,6 +62,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | centros_custo_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX centros_custo_pkey ON public.centros_custo USING btree (id)` |
+| idx_centros_custo_ativos | btree | id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_centros_custo_ativos ON public.centros_custo USING btree (id) WHERE (deleted_at IS NULL)` |
 | idx_centros_custo_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_centros_custo_empresa_id ON public.centros_custo USING btree (empresa_id)` |
 | idx_centros_custo_parent_id_fk | btree | parent_id | não | sim |  | `CREATE INDEX idx_centros_custo_parent_id_fk ON public.centros_custo USING btree (parent_id)` |
 | idx_centros_custo_user_id_fk | btree | user_id | não | sim |  | `CREATE INDEX idx_centros_custo_user_id_fk ON public.centros_custo USING btree (user_id)` |

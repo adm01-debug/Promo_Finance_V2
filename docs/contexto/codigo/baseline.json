@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
+  "commit": "333d5f8c2aa93425ae7b74420932d4c98ac420dd",
   "branch": "main",
-  "data_commit": "2026-12-25T11:50:13Z",
+  "data_commit": "2026-12-25T12:07:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "333d5f8",
+    "data": "2026-12-25",
+    "assunto": "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)"
+   },
    {
     "sha": "46aef2b",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "b632fe8",
     "data": "2026-12-24",
     "assunto": "fix: auditoria tributária grava a ação no tipo real da coluna (#1304)"
-   },
-   {
-    "sha": "584aa70",
-    "data": "2026-12-24",
-    "assunto": "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)"
    }
   ],
   "arquivos_mudados_7d": 251,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -282,7 +282,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/security/test-canonical-db-gates.test.mjs",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 6
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 5324,
   "arquivos_codigo": 3448,
-  "linhas_codigo": 591448,
+  "linhas_codigo": 592051,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "scripts/security": {
    "arquivos": 20,
-   "linhas": 6322
+   "linhas": 6925
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -801,6 +801,10 @@
    "linhas": 1518
   },
   {
+   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+   "linhas": 1408
+  },
+  {
    "arquivo": "supabase/functions/sso-callback/index.ts",
    "linhas": 1251
   },
@@ -811,10 +815,6 @@
   {
    "arquivo": "supabase/functions/scim-server/index.ts",
    "linhas": 1219
-  },
-  {
-   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 1213
   },
   {
    "arquivo": "scripts/automation.mjs",

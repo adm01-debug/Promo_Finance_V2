@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
+  "sha": "333d5f8c2aa93425ae7b74420932d4c98ac420dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 11:53 UTC",
+  "generated_at": "2026-12-25 12:20 UTC",
   "files_total": 5357,
   "code_files": 4819,
-  "code_lines": 694676
+  "code_lines": 695279
  },
  "version": "1.3.2",
- "facts_hash": "723f9c9af1c5e7ea",
+ "facts_hash": "4dee4854cb9f0af9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -87633,7 +87633,7 @@
   {
    "module": "scripts",
    "files": 183,
-   "lines": 56235,
+   "lines": 56838,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -152027,6 +152027,18 @@
    },
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "evaluateLiteralTruePolicies tolera policy literal-true de tabela criada pelo próprio PR"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "pendingPrTables lê o create table das migrations adicionadas pelo PR"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "pendingPrTables é vazio fora de um PR"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
     "name": "evaluateInlineTenantPolicies reprova subconsulta inline a user_empresas fora da allowlist"
    },
    {
@@ -152099,14 +152111,6 @@
    },
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
-    "name": "evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa"
-   },
-   {
-    "file": "scripts/security/test-canonical-db-gates.test.mjs",
-    "name": "evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma"
-   },
-   {
-    "file": "scripts/security/test-canonical-db-gates.test.mjs",
     "name": "evaluateNullEmpresaPolicies exige baseline exato"
    },
    {
@@ -152140,6 +152144,10 @@
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
     "name": "runCanonicalDbGates reprova cada consulta adulterada do snapshot"
+   },
+   {
+    "file": "scripts/security/test-canonical-db-gates.test.mjs",
+    "name": "gate live tolera policy literal-true de tabela que ainda não existe no canônico"
    },
    {
     "file": "scripts/security/test-canonical-db-gates.test.mjs",
@@ -239899,7 +239907,7 @@
   },
   "scripts/security/test-canonical-db-gates.mjs": {
    "path": "scripts/security/test-canonical-db-gates.mjs",
-   "lines": 1214,
+   "lines": 1409,
    "exports": [
     "const EXPECTED_PROJECT_REF",
     "const REQUIRED_MIGRATIONS",
@@ -239915,6 +239923,7 @@
     "function dialetosInlinePertenenca",
     "function normalizeRolesCsv",
     "function pendingPrMigrations",
+    "function pendingPrTables",
     "function evaluateRequiredMigrations",
     "function evaluateFunctionPrivileges",
     "function evaluateFixedPolicies",
@@ -239972,7 +239981,7 @@
   },
   "scripts/security/test-canonical-db-gates.test.mjs": {
    "path": "scripts/security/test-canonical-db-gates.test.mjs",
-   "lines": 784,
+   "lines": 1192,
    "is_test": true,
    "env": [
     "PATH"
@@ -239980,7 +239989,8 @@
    "errors": [
     "Query não mockada: ${query}",
     "fatal: bad revision",
-    "fetch failed"
+    "fetch failed",
+    "git inesperado: ${args.join("
    ],
    "rule_comments": [
     "Fixture sintética: a versão NÃO pode constar em REQUIRED_MIGRATIONS —"
@@ -239994,6 +240004,9 @@
     "evaluateFunctionPrivileges rejeita fail-open por PUBLIC e ausência de função",
     "evaluateFixedPolicies detecta policy corrigida quebrada",
     "evaluateLiteralTruePolicies exige allowlist exata sem extras nem ausências",
+    "evaluateLiteralTruePolicies tolera policy literal-true de tabela criada pelo próprio PR",
+    "pendingPrTables lê o create table das migrations adicionadas pelo PR",
+    "pendingPrTables é vazio fora de um PR",
     "evaluateInlineTenantPolicies reprova subconsulta inline a user_empresas fora da allowlist",
     "evaluateInlineTenantPolicies reprova leitura de profiles.empresa_id e nomeia o dialeto",
     "evaluateInlineTenantPolicies aprova empresa_acessivel e empresa_membro_ativo",
@@ -240012,8 +240025,6 @@
     "evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã com papel",
     "evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel",
     "evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova quando ela sai dela",
-    "evaluateWriteWithoutRolePolicies nao trata irm? RESTRICTIVE como frouxa",
-    "evaluateWriteWithoutRolePolicies continua reprovando a frouxa PERMISSIVE irma",
     "evaluateNullEmpresaPolicies exige baseline exato",
     "evaluateAnonWriteGrants reprova extra e ausência isoladamente",
     "evaluatePerformanceAlertConstraint exige exatamente uma linha com os três valores",
@@ -240023,6 +240034,7 @@
     "queryReadOnlyCatalog falha fechado em resposta malformada e só consulta o endpoint read-only",
     "evaluateNullEmpresaPolicies reprova o escape empresa_id IS NULL e aprova user_id IS NULL",
     "runCanonicalDbGates reprova cada consulta adulterada do snapshot",
+    "gate live tolera policy literal-true de tabela que ainda não existe no canônico",
     "execução direta roda o gate mesmo quando o script é chamado por symlink"
    ],
    "side_effects": [
@@ -331812,10 +331824,20 @@
   }
  },
  "git": {
-  "sha": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
+  "sha": "333d5f8c2aa93425ae7b74420932d4c98ac420dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "333d5f8",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)",
+    "files": [
+     "scripts/security/test-canonical-db-gates.mjs",
+     "scripts/security/test-canonical-db-gates.test.mjs"
+    ]
+   },
    {
     "sha": "46aef2b",
     "date": "2026-12-25",
@@ -332181,15 +332203,6 @@
     "files": [
      "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql"
     ]
-   },
-   {
-    "sha": "fd0b81c",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)",
-    "files": [
-     "docs/AUDITORIA_TECNICA_20261223.md"
-    ]
    }
   ],
   "hot_files": [
@@ -332199,10 +332212,6 @@
    ],
    [
     "docs/ci/README.md",
-    2
-   ],
-   [
-    "docs/AUDITORIA_TECNICA_20261223.md",
     2
    ],
    [
@@ -332230,6 +332239,14 @@
     2
    ],
    [
+    "scripts/security/test-canonical-db-gates.mjs",
+    1
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.test.mjs",
+    1
+   ],
+   [
     ".github/workflows/aviso-ci-vermelha.yml",
     1
    ],
@@ -332250,6 +332267,10 @@
     1
    ],
    [
+    "docs/AUDITORIA_TECNICA_20261223.md",
+    1
+   ],
+   [
     "supabase/functions/convidar-contador/index.ts",
     1
    ],
@@ -332263,14 +332284,6 @@
    ],
    [
     "AGENTS.md",
-    1
-   ],
-   [
-    "docs/CSP_REVISAO.md",
-    1
-   ],
-   [
-    "docs/DEPLOYMENT.md",
     1
    ]
   ]
