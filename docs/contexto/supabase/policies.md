@@ -92,6 +92,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.asaas_transfers | asaas_transfers_empresa_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.asaas_transfers | asaas_transfers_tenant_rw | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
 | public.audit_logs | Admins can view audit logs | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.audit_logs_arquivo | audit_logs_arquivo_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.auditoria_financeira | auditoria_financeira_empresa_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.auditoria_financeira | auditoria_user_insert | INSERT | PERMISSIVE | authenticated |  | `((( SELECT auth.uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))` |
 | public.auditoria_tributaria | auditoria_trib_select_tenant | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |  |

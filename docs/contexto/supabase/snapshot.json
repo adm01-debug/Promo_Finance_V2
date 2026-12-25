@@ -9227,6 +9227,175 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "action",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "table_name",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "record_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "old_data",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "new_data",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "details",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ip_address",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_email",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.auditoria_financeira. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -20587,6 +20756,19 @@
         "schema": "public",
         "table": "empresas",
         "type": "text"
+      },
+      {
+        "comment": "Saldo de cr?dito de ICMS acumulado declarado pelo operador, em reais. NULL = nunca informado; 0 = informado e zerado. Lido por src/lib/tributario/recomendar-empresa.ts (crit?rio de cr?dito acumulado).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "credito_icms",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "empresas",
+        "type": "numeric(15,2)"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.empresas_certificados. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -65631,6 +65813,23 @@
       },
       {
         "columns": [
+          "credito_icms"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (credito_icms IS NULL OR credito_icms >= 0::numeric)",
+        "name": "empresas_credito_icms_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "empresas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -81331,6 +81530,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_nao_financeiro_dias integer, p_financeiro_anos integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.cleanup_log_tables"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "FIN-13: move audit_logs antigos para audit_logs_arquivo. Substitui o DELETE retencional.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "0a7b165ff1b9c703",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_audit_logs",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tabela text, p_id uuid",
         "callers": {
           "code": [
@@ -81372,6 +81608,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_created_at timestamp with time zone, p_table_name text, p_nao_financeiro_dias integer, p_financeiro_anos integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.arquivar_audit_logs"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "6a314b370ef59a73",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "audit_log_venceu_janela",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -82491,12 +82764,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Limpeza diaria de lixo tecnico (cron daily-log-retention): aplica public.retencao_politicas via public.purge_old_rows(), exceto nas tabelas de v_protegidas. Auditoria, historico financeiro/fiscal, evento de negocio e registro de integracao nunca sao apagados (regra do dono, 12/2026).",
+        "comment": "Limpeza diaria de lixo tecnico (cron daily-log-retention): aplica public.retencao_politicas via public.purge_old_rows(). Desde o FIN-13 audit_logs nao e apagado: e arquivado em public.audit_logs_arquivo (5 anos financeiro, 180 dias o resto).",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "abc5aab4e95149b0",
+        "definition_sha": "3d9f9d70f6da0e17",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -97998,6 +98271,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "audit_logs_arquivo"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "audit_logs_arquivo"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "auditoria_financeira"
         },
         {
@@ -103289,6 +103574,34 @@
         "predicate": null,
         "schema": "public",
         "table": "audit_logs"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_audit_logs_arquivo_created ON public.audit_logs_arquivo USING btree (created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_audit_logs_arquivo_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_logs_arquivo"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_audit_logs_arquivo_id ON public.audit_logs_arquivo USING btree (id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_audit_logs_arquivo_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_logs_arquivo"
       },
       {
         "columns": [
@@ -115173,6 +115486,12 @@
     ],
     "lints": [
       {
+        "code": "no_primary_key",
+        "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
+        "object": "public.audit_logs_arquivo",
+        "severity": "MÉDIA"
+      },
+      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.evento_destinos",
@@ -115398,6 +115717,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.asaas_audit_trail.asaas_audit_tenant_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.audit_logs_arquivo.audit_logs_arquivo_select_admin",
         "severity": "BAIXA"
       },
       {
@@ -123249,6 +123574,12 @@
         "version": "20261224000200"
       },
       {
+        "name": "fis_credito_icms_cadastro_empresa",
+        "statements": 4,
+        "statements_sha": "811f46572bdaf5ed",
+        "version": "20261224000300"
+      },
+      {
         "name": "fin14_folha_faturamento_restrito_a_financeiro",
         "statements": 1,
         "statements_sha": "3451897ff46de780",
@@ -123259,6 +123590,12 @@
         "statements": 1,
         "statements_sha": "32f6b9887c45c7ab",
         "version": "20261224000600"
+      },
+      {
+        "name": "fin13_auditoria_arquivada_em_vez_de_apagada",
+        "statements": 19,
+        "statements_sha": "770b6d48a96567ea",
+        "version": "20261224000700"
       },
       {
         "name": "seg_fecha_rpcs_expostas",
@@ -124319,6 +124656,18 @@
         "schema": "public",
         "table": "audit_logs",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "audit_logs_arquivo_select_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "audit_logs_arquivo",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -132326,6 +132675,21 @@
         "replica_identity": "default",
         "rls_enabled": true,
         "rls_forced": true,
+        "schema": "public"
+      },
+      {
+        "comment": "Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "audit_logs_arquivo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
         "schema": "public"
       },
       {

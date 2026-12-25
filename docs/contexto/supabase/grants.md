@@ -79,6 +79,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.asaas_transfers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | authenticated | INSERT, SELECT |
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.audit_logs_arquivo | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.audit_logs_arquivo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auditoria_financeira | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auditoria_financeira | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auditoria_tributaria | authenticated | DELETE, INSERT, SELECT, UPDATE |

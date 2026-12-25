@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 01:53 UTC
+
+- **colunas** adicionado (14): `public.audit_logs_arquivo.action`, `public.audit_logs_arquivo.arquivado_em`, `public.audit_logs_arquivo.created_at`, `public.audit_logs_arquivo.details`, `public.audit_logs_arquivo.id`, `public.audit_logs_arquivo.ip_address`, `public.audit_logs_arquivo.new_data`, `public.audit_logs_arquivo.old_data`, `public.audit_logs_arquivo.record_id`, `public.audit_logs_arquivo.table_name`, `public.audit_logs_arquivo.user_agent`, `public.audit_logs_arquivo.user_email`, `public.audit_logs_arquivo.user_id`, `public.empresas.credito_icms`
+- **constraints** adicionado (1): `public.empresas.empresas_credito_icms_nao_negativo`
+- **functions** adicionado (2): `public.arquivar_audit_logs(p_nao_financeiro_dias integer, p_financeiro_anos integer)`, `public.audit_log_venceu_janela(p_created_at timestamp with time zone, p_table_name text, p_nao_financeiro_dias integer, p_financeiro_anos integer)`
+- **functions** alterado (1): `public.cleanup_log_tables()`
+- **grants** adicionado (2): `public.audit_logs_arquivo:authenticated`, `public.audit_logs_arquivo:service_role`
+- **indexes** adicionado (2): `public.idx_audit_logs_arquivo_created`, `public.uq_audit_logs_arquivo_id`
+- **lints** adicionado (2): `no_primary_key:public.audit_logs_arquivo`, `policy_auth_fn_not_wrapped:public.audit_logs_arquivo.audit_logs_arquivo_select_admin`
+- **migrations** adicionado (2): `20261224000300_fis_credito_icms_cadastro_empresa`, `20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada`
+- **policies (RLS)** adicionado (1): `public.audit_logs_arquivo.audit_logs_arquivo_select_admin`
+- **tabelas** adicionado (1): `public.audit_logs_arquivo`
+
 ## 2026-12-25 00:56 UTC
 
 - **functions** alterado (2): `public.registrar_pagamento_titulo(p_conta_pagar_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone)`, `public.registrar_recebimento_titulo(p_conta_receber_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone, p_ref_origem text)`

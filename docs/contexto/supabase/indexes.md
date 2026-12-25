@@ -119,6 +119,8 @@ Uso e tamanho em `stats.md`.
 | public.audit_logs | idx_audit_logs_created_at | btree | created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_table | btree | table_name, created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_user_id | btree | user_id, created_at | não | sim |  |
+| public.audit_logs_arquivo | idx_audit_logs_arquivo_created | btree | created_at | não | sim |  |
+| public.audit_logs_arquivo | uq_audit_logs_arquivo_id | btree | id | sim | sim |  |
 | public.auditoria_financeira | auditoria_financeira_pkey | btree | id | sim | sim |  |
 | public.auditoria_financeira | idx_auditoria_financeira_empresa_id | btree | empresa_id | não | sim |  |
 | public.auditoria_tributaria | auditoria_tributaria_pkey | btree | id | sim | sim |  |

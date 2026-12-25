@@ -1259,8 +1259,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261222110000 | [coleta_autorizada_e_duplicidade_tipo_array](migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql) | 2 |
 | 20261224000100 | [fin12_soft_delete_tabelas_de_negocio](migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql) | 12 |
 | 20261224000200 | [fin23_organizacao_desativa_em_vez_de_cascatear](migrations/20261224000200_fin23_organizacao_desativa_em_vez_de_cascatear.sql) | 9 |
+| 20261224000300 | [fis_credito_icms_cadastro_empresa](migrations/20261224000300_fis_credito_icms_cadastro_empresa.sql) | 4 |
 | 20261224000500 | [fin14_folha_faturamento_restrito_a_financeiro](migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql) | 1 |
 | 20261224000600 | [fin14_sem_delete_folha_faturamento](migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql) | 1 |
+| 20261224000700 | [fin13_auditoria_arquivada_em_vez_de_apagada](migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql) | 19 |
 | 20261224002000 | [seg_fecha_rpcs_expostas](migrations/20261224002000_seg_fecha_rpcs_expostas.sql) | 0 |
 | 20261224002100 | [fin_remove_overload_baixa_sem_lock](migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql) | 0 |
 | 20261224002200 | [fin_remove_cascade_auth_users](migrations/20261224002200_fin_remove_cascade_auth_users.sql) | 0 |

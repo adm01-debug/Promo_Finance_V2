@@ -44,6 +44,7 @@
 | 23 | `is_padrao` | `boolean` | não | `false` |  | Dicionário estrutural da coluna is_padrao em public.empresas. Papel funcional indicado pelo identificador: is_padrao; o catálogo não especifica significado adicional. Tipo: boolean. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: false. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 24 | `regime_tributario` | `text` | sim |  |  | Dicionário estrutural da coluna regime_tributario em public.empresas. Papel funcional indicado pelo identificador: regime_tributario; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (regime_tributario IS NULL OR (regime_tributario = ANY (ARRAY['mei'::text, 'simples_nacional'::text, 'lucro_presumido'::text, 'lucro_real'::text, 'arbitrado'::text]))). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 25 | `inscricao_municipal` | `text` | sim |  |  | Dicionário estrutural da coluna inscricao_municipal em public.empresas. Papel funcional indicado pelo identificador: inscricao_municipal; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 26 | `credito_icms` | `numeric(15,2)` | sim |  |  | Saldo de cr?dito de ICMS acumulado declarado pelo operador, em reais. NULL = nunca informado; 0 = informado e zerado. Lido por src/lib/tributario/recomendar-empresa.ts (crit?rio de cr?dito acumulado). |
 
 
 ## Constraints
@@ -53,6 +54,7 @@
 | empresas_aliquota_rat_range | CHECK | `CHECK (aliquota_rat IS NULL OR aliquota_rat >= 0::numeric AND aliquota_rat <= 0.06)` |  |  | sim |
 | empresas_aliquota_terceiros_range | CHECK | `CHECK (aliquota_terceiros IS NULL OR aliquota_terceiros >= 0::numeric AND aliquota_terceiros <= 0.08)` |  |  | sim |
 | empresas_cnae_principal_formato | CHECK | `CHECK (cnae_principal IS NULL OR length(regexp_replace(cnae_principal, '\D'::text, ''::text, 'g'::text)) >= 2 AND length(regexp_replace(cnae_principal, '\D'::text, ''::text, 'g'::text)) <= 7)` |  |  | sim |
+| empresas_credito_icms_nao_negativo | CHECK | `CHECK (credito_icms IS NULL OR credito_icms >= 0::numeric)` |  |  | sim |
 | empresas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | empresas_regime_tributario_check | CHECK | `CHECK (regime_tributario IS NULL OR (regime_tributario = ANY (ARRAY['mei'::text, 'simples_nacional'::text, 'lucro_presumido'::text, 'lucro_real'::text, 'arbitrado'::text])))` |  |  | sim |
 
