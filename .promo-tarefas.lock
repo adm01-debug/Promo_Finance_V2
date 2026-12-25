@@ -5,12 +5,17 @@
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
+<<<<<<< ours
       "hash": "eaaf64c12d82b4a043940a6211190f33c612053252bf3db0f5c32fe08c0700f2",
+=======
+      "hash": "102158c94f7933ddbcac52d06d9aeb371e76f956dd7b6bf56c3bfff475155ae7",
+>>>>>>> theirs
       "arquivos": {
         "api.ts": "60edcf34dee299e17a14acacc8612a6bc2e4f68586ec76f93e45b78513376576",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
         "assinatura.ts": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2",
         "banco.ts": "48b02f930ae17c045f7ffb61827479d75969634cae2c4f9a01bcfede1dbf361c",
+<<<<<<< ours
         "bancoSupabase.ts": "2fc59cb3bac3298bd811e05e8cada5df14e4451b0e63d61ac6475931f16477a0",
         "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
@@ -23,6 +28,18 @@
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
         "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
         "eventos.ts": "f1707ddee3f48386f4eb30717591b4fdbab5db6a60327bbb8ce4aa7ba6d170b8",
+=======
+        "bancoSupabase.ts": "8aaa2187cd58f3917ab6c4134851c699c7bff5e2ad26287c474fc1116421a686",
+        "chaveNegocio.test.ts": "d7fb4c481a0b736f21a9baf229d94d96e4f816b64b2b2857c172bceec20ff3d8",
+        "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
+        "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
+        "contrato.test.ts": "95ed388095585acb9bbb5c76ed83aaa8c5efe63086fd867205b5ca6e85cf1e6a",
+        "contrato.ts": "f52d0dfd9690a2d84f14df96e36586a0cd40723f55901d7d1c46abb66b54609f",
+        "contratos.gerado.ts": "988edc6806021142f4f215fbc8f23251e1369dd09d8259403ec27ac19e89f3bb",
+        "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
+        "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
+        "eventos.ts": "b9f76fcd546c6a596816818e8450faeeea981094cfb228ecb52bd25c1fd512f5",
+>>>>>>> theirs
         "horasUteis.test.ts": "894400c89602e31f29e708faf4d883d783e773b7a4588d168b595544546298d0",
         "horasUteis.ts": "4cb79050c5a8d0f88942cf801432e53375bbda79b8d1d343749bd5cd23d994a5",
         "http.ts": "2e8cc4abb3aac7050d1d8d56ec8b68b66b72ba4f71e17c9c2f8ad808900fe766",
@@ -31,6 +48,7 @@
         "registrador.test.ts": "dd9cedc3b48292f0b9bcc3e0bc61fc5195d908c22bc9bb53ceb65f345da26de7"
       }
     },
+<<<<<<< ours
     "edge/tarefas-inbox": {
       "destino": "supabase/functions/tarefas-inbox",
       "hash": "9995edf5aeecc931b3c31714d80b372ebf957c967f28727b09d85919b1d3dc39",
@@ -43,10 +61,18 @@
       "hash": "5663fc0ab56cc38ac28e299f3fd35326fbb983a08218fb87a19bb004ed1a9aa3",
       "arquivos": {
         "index.ts": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
+=======
+    "edge/eventos-inbox": {
+      "destino": "supabase/functions/eventos-inbox",
+      "hash": "f9527f92597996cc755c58a57514306519c80f86c169fca854c30ae450ef84ab",
+      "arquivos": {
+        "index.ts": "f37d6f4b408d501f3e46e4bf813b868d06501e33a861cfd126dd453f80b8daf6"
+>>>>>>> theirs
       }
     },
     "edge/eventos-despachante": {
       "destino": "supabase/functions/eventos-despachante",
+<<<<<<< ours
       "hash": "cd83b7940c9904894e3c243fa2d0390590a6b1108b2abeea1bc01d46469d90b7",
       "arquivos": {
         "index.ts": "75e8ffe1b5627ca43c9a3ad70b0803e54ee6d0041d40e56bc12d1759b30a1f64",
@@ -58,6 +84,27 @@
       "hash": "b9a21ed2dae32ba893c7e640ea69079d709cf148c92fa6210c77f519630d3059",
       "arquivos": {
         "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+=======
+      "hash": "7106215aef32bcc5978f29e3f63b578672ddfe0ec7e81b0fa67a6970f3d26d68",
+      "arquivos": {
+        "index.ts": "3ed256cb15beba96927fec10378bab92b386eef60dc01a40ba5fab7bb834a674",
+        "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d",
+        "segredo-cron_test.ts": "952fcce8fee95a417ec3bdc958d2147548bdd85ed54854cbd603d3903eefe011"
+>>>>>>> theirs
+      }
+    },
+    "edge/tarefas-api": {
+      "destino": "supabase/functions/tarefas-api",
+      "hash": "b633698dc08333e94f458113d64eebf7f59d3500de090553d565537d479fefb3",
+      "arquivos": {
+        "index.ts": "5dd316b4d4b025f02d53dfc82ccfd7debedf281f8fbda06f79cb15bd0f2c2eed"
+      }
+    },
+    "edge/tarefas-inbox": {
+      "destino": "supabase/functions/tarefas-inbox",
+      "hash": "5d933e1014de2ebe5fb8d2619b435c15579d478a40e744c383a6f79256c53338",
+      "arquivos": {
+        "index.ts": "ec15a3f8f8b9236cc2effed57b2540a08744437fdd00a636babddc6c12813eb6"
       }
     },
     "sql": {

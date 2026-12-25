@@ -15,9 +15,15 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
+<<<<<<< ours
 Deno.test('o registro tem os 64 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
   assertEquals(tipos.length, 64);   // kit.rota.teste v1 (teste de rota, 0.20.0) + 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1, ligacao.registrada v1, conversa.aberta v1
+=======
+Deno.test('o registro tem os 53 contratos da espinha e dos acrescimos', () => {
+  const tipos = tiposRegistrados();
+  assertEquals(tipos.length, 53);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
+>>>>>>> theirs
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -784,7 +790,11 @@ Deno.test('cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou no
 // --- 0.19.9: frete final (politica de frete ao cliente) ---
 Deno.test('frete_final.apurado: Loggi avisa o Champions do estimado x real por pedido, em numero', () => {
   assertEquals(registroDo('frete_final.apurado', 1)!.dono, 'Loggi_Flow_V2');
+<<<<<<< ours
   assertEquals(registroDo('frete_final.apurado', 1)!.destinos, ['Promo_Champions_V2.1', 'Promo_Finance_V2']);
+=======
+  assertEquals(registroDo('frete_final.apurado', 1)!.destinos, ['Promo_Champions_V2.1']);
+>>>>>>> theirs
   const frete = {
     ids: { champions_pedido_id: UUID_A },
     dados: { frete_estimado: 180, frete_real: 152.4, diferenca: -27.6, apurado_em: AGORA },
@@ -803,6 +813,7 @@ Deno.test('frete_final.apurado: Loggi avisa o Champions do estimado x real por p
   assertEquals(idSolto.ok, false);
 });
 
+<<<<<<< ours
 // --- 0.19.17: frete final leva a transportadora e o frete que a empresa assumiu ---
 Deno.test('frete_final.apurado: transportadora e frete assumido sao opcionais, em numero nao negativo', () => {
   const frete = {
@@ -830,6 +841,8 @@ Deno.test('frete_final.apurado: transportadora e frete assumido sao opcionais, e
   }
 });
 
+=======
+>>>>>>> theirs
 // --- 0.19.11: frete e prazo no orcamento, inicio do prazo, data de despacho e excecao comercial ---
 Deno.test('orcamento.enviado: frete e prazo sao opcionais, em numero, e nao aceitam campo solto', () => {
   const orcamento = {
@@ -989,6 +1002,7 @@ Deno.test('cliente.respondeu: Zapp avisa Champions e Gifts para parar a cadencia
   const idSolto = validarContrato('cliente.respondeu', 1, { ...resposta, ids: { ...resposta.ids, telefone: 'x' } });
   assertEquals(idSolto.ok, false);
 });
+<<<<<<< ours
 
 // --- 0.19.13: coleta autorizada e recebimento conferido ---
 Deno.test('compra.coleta_autorizada: Supply avisa Loggi e Finance que a compra esta liberada para coleta', () => {
@@ -1186,3 +1200,5 @@ Deno.test('contato.criado e contato.atualizado: passa com e sem empresa; sem o i
   assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: CONTATO_MINIMO }).ok, false, 'sem campos_alterados');
   assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: { ...CONTATO_MINIMO, campos_alterados: [] } }).ok, false);
 });
+=======
+>>>>>>> theirs

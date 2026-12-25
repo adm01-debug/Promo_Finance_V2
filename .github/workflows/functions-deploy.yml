@@ -17,7 +17,6 @@ on:
           - asaas-proxy
           - asaas-webhook
           - benchmarking-setorial
-          - bitrix24-sync
           - bitrix24-webhook
           - bling-proxy
           - bling-webhook
@@ -97,6 +96,7 @@ on:
           - processar-solicitacao-lgpd
           - projecao-reforma
           - receber-venda-aprovada
+          - registro-operacional
           - relatorio-diario-anomalias
           - reprocessar-creditos-ibscbs
           - scim-server
@@ -109,6 +109,7 @@ on:
           - simular-real
           - simular-simples
           - sincronizar-anomalia-bitrix24
+          - sincronizar-elisao-tarefa
           - sincronizar-espelho-fontes
           - sso-callback
           - sso-generate-metadata
