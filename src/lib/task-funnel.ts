@@ -75,6 +75,7 @@ function urlComSessao(sessionId: string): string {
 }
 
 function novoSessionId(): string {
+<<<<<<< HEAD
   // Identificador de correlacao da aba, nao segredo: nunca sai do escopo da
   // agregacao do funil. Sem randomUUID (navegador antigo), cai no getRandomValues.
   const c = typeof crypto !== 'undefined' ? crypto : undefined;
@@ -85,6 +86,13 @@ function novoSessionId(): string {
     return `s-${Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')}`;
   }
   return `s-${Date.now().toString(36)}`;
+=======
+  try {
+    return crypto.randomUUID();
+  } catch {
+    return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+>>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
 }
 
 function enviar(tarefa: TarefaFunil, fase: FaseFunil, duracaoMs: number, sessionId: string): void {

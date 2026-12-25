@@ -35,6 +35,7 @@ import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
+import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -83,6 +84,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   // já remove sentinela + marcadores em sequência antes de confirmar.
   const requestClose = (next: boolean) => {
     if (!next) {
+      // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
+      if (!isEditing) abandonarTarefa('conta_pagar_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -130,12 +133,19 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     }
   }, [conta, open, form]);
 
+<<<<<<< HEAD
   // N-157: funil de criacao (abriu -> salvou | abandonou).
   useFunilFormulario('conta_pagar_nova', {
     aberto: open,
     editando: isEditing,
     concluida: createMutation.isSuccess,
   });
+=======
+  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar".
+  useEffect(() => {
+    if (open && !isEditing) iniciarTarefa('conta_pagar_nova');
+  }, [open, isEditing]);
+>>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {
@@ -210,6 +220,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
+          concluirTarefa('conta_pagar_nova');
           rascunho.limpar();
           form.reset();
           onOpenChange(false);
