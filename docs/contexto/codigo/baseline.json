@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1a65f2d4698138fa5412373ee2c0e67cab2903b",
+  "commit": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
   "branch": "main",
-  "data_commit": "2026-12-24T22:16:28Z",
+  "data_commit": "2026-12-25T00:29:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d16dc1f",
+    "data": "2026-12-25",
+    "assunto": "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)"
+   },
+   {
+    "sha": "8c51f19",
+    "data": "2026-12-24",
+    "assunto": "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)"
+   },
    {
     "sha": "e1a65f2",
     "data": "2026-12-24",
@@ -121,19 +131,9 @@
     "sha": "5391976",
     "data": "2026-12-23",
     "assunto": "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)"
-   },
-   {
-    "sha": "69e0b5a",
-    "data": "2026-12-23",
-    "assunto": "chore(docs): registra auditoria de branches obsoletas com prova de absorcao (#1312)"
-   },
-   {
-    "sha": "f186901",
-    "data": "2026-12-23",
-    "assunto": "feat(cp14): portal publico do cliente final por link com token (#1310)"
    }
   ],
-  "arquivos_mudados_7d": 247,
+  "arquivos_mudados_7d": 252,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/components/layout",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5314,
+  "arquivos_total": 5315,
   "arquivos_codigo": 3445,
-  "linhas_codigo": 590919,
+  "linhas_codigo": 590950,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,7 +338,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 366,
-  "migrations": 1264,
+  "migrations": 1265,
   "cron_jobs": 42,
   "testes": 1037,
   "workflows": 22,
@@ -720,7 +720,7 @@
   },
   "src/components": {
    "arquivos": 1285,
-   "linhas": 209408
+   "linhas": 209435
   },
   "src/config": {
    "arquivos": 3,
@@ -732,7 +732,7 @@
   },
   "src/hooks": {
    "arquivos": 485,
-   "linhas": 69363
+   "linhas": 69367
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -895,7 +895,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
-  "arquivos_acima_500_linhas": 40
+  "arquivos_acima_500_linhas": 41
  },
  "todos": [
   {
@@ -1166,7 +1166,9 @@
    "eventos_cron_valido",
    "eventos_segredo_destino",
    "get_cron_run_history",
-   "pg_try_advisory_lock"
+   "pg_try_advisory_lock",
+   "registrar_pagamento_titulo",
+   "registrar_recebimento_titulo"
   ],
   "componentes_orfaos": [
    "src/components/compras/ConferenciaRecebimento.tsx",

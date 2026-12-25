@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1a65f2d4698138fa5412373ee2c0e67cab2903b` (2026-12-24T22:16:28Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d16dc1f82580fa475b8fd5f03eec46732abb5341` (2026-12-25T00:29:27Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1367), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3297), SQL (1368), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5314 |
+| arquivos_total | 5315 |
 | arquivos_codigo | 3445 |
-| linhas_codigo | 590919 |
+| linhas_codigo | 590950 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 126 |
 | tabelas | 366 |
-| migrations | 1264 |
+| migrations | 1265 |
 | cron_jobs | 42 |
 | testes | 1037 |
 | workflows | 22 |
@@ -494,7 +494,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
 - tabelas_com_drift_migration_vs_types: 153 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
-- rpcs_sem_definicao: 4 — ex.: eventos_cron_valido, eventos_segredo_destino, get_cron_run_history
+- rpcs_sem_definicao: 6 — ex.: eventos_cron_valido, eventos_segredo_destino, get_cron_run_history
 - componentes_orfaos: 26 — ex.: src/components/compras/ConferenciaRecebimento.tsx, src/components/compras/PedidoCompraForm.tsx, src/components/contabilidade/sped-ecd-atoms.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
@@ -694,6 +694,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
+- 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
 - 2026-12-24 `e1a65f2` feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)
 - 2026-12-24 `aaaacea` test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)
 - 2026-12-24 `924b5d2` fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)
@@ -707,8 +709,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `df1e127` fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)
 - 2026-12-24 `b632fe8` fix: auditoria tributária grava a ação no tipo real da coluna (#1304)
 - 2026-12-24 `584aa70` fix: alerta de performance repetido não avisa de novo em 24 h (#1303)
-- 2026-12-24 `65d91b6` feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)
-- 2026-12-24 `3a0836c` docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

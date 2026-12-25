@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1a65f2d46` · branch `main` · 2026-12-24 23:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d16dc1f825` · branch `main` · 2026-12-25 00:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -708,8 +708,6 @@
 - `registrar_evento_pagar`
 - `registrar_evento_receber`
 - `registrar_pagamento_nao_realizado`
-- `registrar_pagamento_titulo`
-- `registrar_recebimento_titulo`
 - `registrar_tentativa_sso`
 - `reprocess_dlq`
 - `reprocessar_creditos_nfe`

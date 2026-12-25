@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e1a65f2d4698138fa5412373ee2c0e67cab2903b",
+  "sha": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-24 23:59 UTC",
-  "files_total": 5347,
-  "code_files": 4813,
-  "code_lines": 694010
+  "generated_at": "2026-12-25 00:53 UTC",
+  "files_total": 5348,
+  "code_files": 4814,
+  "code_lines": 694071
  },
  "version": "1.3.2",
- "facts_hash": "cc6ae8cdf2c24278",
+ "facts_hash": "223ec25fc961d939",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1795,
    ".tsx": 1501,
-   ".sql": 1367,
+   ".sql": 1368,
    ".mjs": 87,
    ".py": 46,
    ".js": 16,
@@ -49773,57 +49773,6 @@
      "v_acordo"
     ]
    },
-   "registrar_pagamento_titulo": {
-    "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date DEFAULT NULL, p_conta_bancaria_id uuid DEFAULT NULL, p_observacoes text DEFAULT NULL, p_expected_updated_at timestamptz DEFAULT NULL",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_versao timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; SELECT cp.empresa_id, cp.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'conta_pagar_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.em …",
-    "raises": [
-     "not_authenticated",
-     "valor_invalido",
-     "conta_pagar_not_found",
-     "forbidden_empresa_access",
-     "forbidden_conta_bancaria",
-     "conflito_versao"
-    ],
-    "tables": [
-     "contas_bancarias",
-     "contas_pagar",
-     "movimentacoes",
-     "p_expected_updated_at",
-     "user_empresas",
-     "v_empresa",
-     "v_versao"
-    ]
-   },
-   "registrar_recebimento_titulo": {
-    "args": "p_conta_receber_id uuid, p_valor numeric, p_data date DEFAULT NULL, p_conta_bancaria_id uuid DEFAULT NULL, p_observacoes text DEFAULT NULL, p_expected_updated_at timestamptz DEFAULT NULL, p_ref_origem …",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; IF p_ref_origem IS NOT NULL AND EXISTS ( SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = p_ref_origem AND m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ) THEN RETURN false; END IF; SELECT cr.empresa_id, cr.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_receber cr WHERE cr.id = p_conta_receber …",
-    "raises": [
-     "not_authenticated",
-     "valor_invalido",
-     "conta_receber_not_found",
-     "forbidden_empresa_access",
-     "forbidden_conta_bancaria",
-     "conflito_versao"
-    ],
-    "tables": [
-     "contas_bancarias",
-     "contas_receber",
-     "movimentacoes",
-     "p_expected_updated_at",
-     "user_empresas",
-     "v_empresa"
-    ]
-   },
    "confirmar_conciliacao": {
     "args": "p_conciliacao_id uuid, p_user_id uuid, p_transacao_id uuid DEFAULT NULL::uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
@@ -52412,6 +52361,28 @@
     ]
    },
    "purge_old_rows": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_pagamento_titulo": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_recebimento_titulo": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -61734,6 +61705,7 @@
    "supabase/migrations/20261224000990_promo_tarefas_quadros_financeiro.sql",
    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
+   "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -87959,7 +87931,7 @@
   {
    "module": "src/components",
    "files": 1285,
-   "lines": 210693,
+   "lines": 210720,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -88258,7 +88230,7 @@
   {
    "module": "src/hooks",
    "files": 485,
-   "lines": 69848,
+   "lines": 69852,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -89531,8 +89503,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1264,
-   "lines": 106192,
+   "files": 1265,
+   "lines": 106222,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -200597,57 +200569,6 @@
      "v_acordo"
     ]
    },
-   "registrar_pagamento_titulo": {
-    "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date DEFAULT NULL, p_conta_bancaria_id uuid DEFAULT NULL, p_observacoes text DEFAULT NULL, p_expected_updated_at timestamptz DEFAULT NULL",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_versao timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; SELECT cp.empresa_id, cp.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'conta_pagar_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.em …",
-    "raises": [
-     "not_authenticated",
-     "valor_invalido",
-     "conta_pagar_not_found",
-     "forbidden_empresa_access",
-     "forbidden_conta_bancaria",
-     "conflito_versao"
-    ],
-    "tables": [
-     "contas_bancarias",
-     "contas_pagar",
-     "movimentacoes",
-     "p_expected_updated_at",
-     "user_empresas",
-     "v_empresa",
-     "v_versao"
-    ]
-   },
-   "registrar_recebimento_titulo": {
-    "args": "p_conta_receber_id uuid, p_valor numeric, p_data date DEFAULT NULL, p_conta_bancaria_id uuid DEFAULT NULL, p_observacoes text DEFAULT NULL, p_expected_updated_at timestamptz DEFAULT NULL, p_ref_origem …",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; IF p_ref_origem IS NOT NULL AND EXISTS ( SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = p_ref_origem AND m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ) THEN RETURN false; END IF; SELECT cr.empresa_id, cr.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_receber cr WHERE cr.id = p_conta_receber …",
-    "raises": [
-     "not_authenticated",
-     "valor_invalido",
-     "conta_receber_not_found",
-     "forbidden_empresa_access",
-     "forbidden_conta_bancaria",
-     "conflito_versao"
-    ],
-    "tables": [
-     "contas_bancarias",
-     "contas_receber",
-     "movimentacoes",
-     "p_expected_updated_at",
-     "user_empresas",
-     "v_empresa"
-    ]
-   },
    "confirmar_conciliacao": {
     "args": "p_conciliacao_id uuid, p_user_id uuid, p_transacao_id uuid DEFAULT NULL::uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
@@ -203236,6 +203157,28 @@
     ]
    },
    "purge_old_rows": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_pagamento_titulo": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_recebimento_titulo": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -216140,8 +216083,6 @@
    "registrar_evento_pagar",
    "registrar_evento_receber",
    "registrar_pagamento_nao_realizado",
-   "registrar_pagamento_titulo",
-   "registrar_recebimento_titulo",
    "registrar_tentativa_sso",
    "reprocess_dlq",
    "reprocessar_creditos_nfe",
@@ -251524,7 +251465,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 494,
+   "lines": 503,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -251586,7 +251527,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
-   "lines": 32,
+   "lines": 34,
    "exports": [
     "interface ContaPagar",
     "interface RegistrarPagamentoDialogProps",
@@ -252412,7 +252353,7 @@
   },
   "src/components/contas-receber/RegistrarRecebimentoDialog.tsx": {
    "path": "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
-   "lines": 357,
+   "lines": 373,
    "exports": [
     "function RegistrarRecebimentoDialog"
    ],
@@ -269241,7 +269182,7 @@
   },
   "src/hooks/useContasReceberLogic.ts": {
    "path": "src/hooks/useContasReceberLogic.ts",
-   "lines": 489,
+   "lines": 493,
    "exports": [
     "function useContasReceberLogic"
    ],
@@ -331509,6 +331450,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql": {
+   "path": "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
+   "lines": 30
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -331782,10 +331727,32 @@
   }
  },
  "git": {
-  "sha": "e1a65f2d4698138fa5412373ee2c0e67cab2903b",
+  "sha": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d16dc1f",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)",
+    "files": [
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
+     "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
+     "src/hooks/useContasReceberLogic.ts",
+     "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql"
+    ]
+   },
+   {
+    "sha": "8c51f19",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)",
+    "files": [
+     "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md"
+    ]
+   },
    {
     "sha": "e1a65f2",
     "date": "2026-12-24",
@@ -332136,31 +332103,6 @@
      "scripts/security/test-canonical-db-gates.mjs",
      "scripts/security/test-canonical-db-gates.test.mjs"
     ]
-   },
-   {
-    "sha": "e5ae243",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios,seguranca): rota /inteligencia no modelo 11, check --kit do promo-tarefas e FIN-14 (#1292)",
-    "files": [
-     "scripts/check-promo-tarefas.mjs",
-     "src/lib/arquitetura/__tests__/edge-functions-imports.test.ts",
-     "src/pages/Relatorios.catalogo.ts",
-     "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql"
-    ]
-   },
-   {
-    "sha": "9ffce89",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1273)",
-    "files": [
-     "docs/resgate-bd-docker/3932d39e9101.sql",
-     "docs/resgate-bd-docker/570434b55ba0.sql",
-     "docs/resgate-bd-docker/616441fa905d.sql",
-     "docs/resgate-bd-docker/README.md",
-     "docs/resgate-bd-docker/ae4e40a22144.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -332170,10 +332112,6 @@
    ],
    [
     ".github/workflows/functions-deploy.yml",
-    2
-   ],
-   [
-    "scripts/check-promo-tarefas.mjs",
     2
    ],
    [
@@ -332209,6 +332147,30 @@
     2
    ],
    [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    1
+   ],
+   [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
+    1
+   ],
+   [
+    "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useContasReceberLogic.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
+    1
+   ],
+   [
+    "docs/auditoria/orfaos-e-pendencias-2026-12-14/README.md",
+    1
+   ],
+   [
     ".gitleaks.toml",
     1
    ],
@@ -332222,26 +332184,6 @@
    ],
    [
     "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/check-migrations.mjs",
-    1
-   ],
-   [
-    "src/lib/__tests__/edge-functions.security.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     1
    ]
   ]

@@ -3714,7 +3714,7 @@
    "hooks_exportados": [
     "useContasReceberLogic"
    ],
-   "linhas": 488,
+   "linhas": 492,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber"

@@ -6460,7 +6460,7 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 502,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",
@@ -6843,7 +6843,7 @@
     "RegistrarRecebimentoDialog"
    ],
    "export_default": null,
-   "linhas": 356,
+   "linhas": 372,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useContasBancarias"

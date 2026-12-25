@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 00:56 UTC
+
+- **functions** alterado (2): `public.registrar_pagamento_titulo(p_conta_pagar_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone)`, `public.registrar_recebimento_titulo(p_conta_receber_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone, p_ref_origem text)`
+
 ## 2026-12-25 00:13 UTC
 
 - **functions** alterado (1): `public.tarefas_varrer_atrasos(p_agora timestamp with time zone)`

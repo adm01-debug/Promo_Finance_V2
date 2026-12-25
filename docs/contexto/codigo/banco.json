@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1264,
+ "migrations": 1265,
  "seeds": [],
  "avisos": [
   "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -552,8 +552,6 @@
   "registrar_evento_receber",
   "registrar_nfe_com_creditos",
   "registrar_pagamento_nao_realizado",
-  "registrar_pagamento_titulo",
-  "registrar_recebimento_titulo",
   "registrar_tentativa_sso",
   "reprocess_dlq",
   "reprocessar_creditos_nfe",
@@ -56913,12 +56911,12 @@
   },
   {
    "nome": "registrar_pagamento_titulo",
-   "definida": true,
+   "definida": false,
    "usada_em": 2
   },
   {
    "nome": "registrar_recebimento_titulo",
-   "definida": true,
+   "definida": false,
    "usada_em": 3
   },
   {
