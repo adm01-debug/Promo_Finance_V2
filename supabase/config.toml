@@ -136,15 +136,19 @@ verify_jwt = false
 [functions.cnpja-lookup]
 verify_jwt = false
 
+<<<<<<< HEAD
 # verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao para authenticated.
 [functions.portal-cliente]
 verify_jwt = false
 
 # verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
+=======
+>>>>>>> 5f0e2a87c (fix(config): devolve o comentario de justificativa ao validar-token-contador)
 # verify_jwt=false: link publico do cliente final (CP-14) - o cliente nao tem conta no sistema; a credencial e o token opaco de portal_cliente_tokens, conferido no banco com service_role porque as policies da tabela sao financeiro/admin
 [functions.portal-cliente]
 verify_jwt = false
 
+# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
 [functions.validar-token-contador]
 verify_jwt = false
 
