@@ -28,7 +28,6 @@ import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPane
 import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
 import { BitrixConexaoCard } from '@/components/integracoes/BitrixConexaoStatus';
 import { BitrixEstagiosPanel } from '@/components/integracoes/BitrixEstagiosPanel';
-import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { ENDPOINTS_API } from '@/components/api/endpoints-api';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
