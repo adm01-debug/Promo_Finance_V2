@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `50e81bdfffa01cf3075c1b9266ed0eeffbe50d06` (2026-12-25T08:30:31Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `191e6a476e483c116fdb395aa2f288b3b8c3a731` (2026-12-25T09:31:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5322 |
 | arquivos_codigo | 3447 |
-| linhas_codigo | 591380 |
+| linhas_codigo | 591389 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -477,7 +477,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, i18next, react-query, zod
 - hosts mais citados: api.resend.com, test.supabase.co, www.portalfiscal.inf.br, app.promo-finance.com, exemplo.com, api.supabase.com, x.supabase.co, bwwbeyolnnzppeuhgkcd.supabase.co, api.asaas.com, app.test, app.zappweb.app.br, exemplo.test, x.test, idp.acme, hello-v3.vercel.app
 - webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, calcular-slo-metrics-diario, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, enviar-sms-cobranca, eventos-despachante, eventos-inbox, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, portal-cliente, prever-carga-tributaria, receber-venda-aprovada, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sincronizar-espelho-fontes, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, tarefas-api, tarefas-inbox, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
-- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, DEEPSEEK_API_KEY, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_MENSAGENS_SECRET, ZENVIA_TOKEN
+- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, DEEPSEEK_API_KEY, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_MENSAGENS_SECRET, ZENVIA_TOKEN
 
 ## Permissões / papéis
 - papéis no código: admin (53), alert (45), status (28), user (25), system (19), financeiro (18), visualizador (11), list (8), presentation (8), assistant (6), dialog (6), AMBOS (5), ORIGEM (5), progressbar (5), group (4), img (4), operacional (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), coordenador_financeiro (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
@@ -507,20 +507,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (22)
-- env.manifest.json (19)
+- env.manifest.json (20)
 - .github/workflows/ci.yml (13)
 - scripts/integrity/baseline/expected-policies.json (13)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - src/integrations/supabase/types.ts (11)
 - supabase/config.toml (10)
+- .env.example (9)
 - docs/ci/README.md (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
-- .env.example (8)
-- package.json (8)
 - scripts/automation.config.json (8)
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
 - docs/ci/kpi.json (7)
+- docs/qa/05-PROGRESSO.md (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -695,6 +695,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `191e6a4` fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)
 - 2026-12-25 `50e81bd` chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)
 - 2026-12-25 `4ac62cb` fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)
 - 2026-12-25 `d317614` chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)
@@ -709,7 +710,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `924b5d2` fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)
 - 2026-12-24 `96067a2` fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)
 - 2026-12-24 `d3a86e3` fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)
-- 2026-12-24 `815e77d` fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

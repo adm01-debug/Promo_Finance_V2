@@ -14596,6 +14596,7 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/handler-deps.ts",
    "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/ia.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/whatsapp-ia-proativo/index.ts": [

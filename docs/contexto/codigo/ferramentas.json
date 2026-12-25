@@ -1495,7 +1495,6 @@
    "MAPBOX_ACCESS_TOKEN",
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
-   "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
    "PROMO_EVENTOS_CRON_SECRET",
@@ -1936,10 +1935,6 @@
     "arquivos": 1
    },
    {
-    "host": "api.openai.com",
-    "arquivos": 1
-   },
-   {
     "host": "api.promobrindes.com",
     "arquivos": 1
    },
@@ -2341,7 +2336,6 @@
    "EDGE_SENTRY_DSN",
    "MAPBOX_ACCESS_TOKEN",
    "N8N_DISPATCH_SECRET",
-   "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",

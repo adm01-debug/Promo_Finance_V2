@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50e81bdfffa01cf3075c1b9266ed0eeffbe50d06",
+  "commit": "191e6a476e483c116fdb395aa2f288b3b8c3a731",
   "branch": "main",
-  "data_commit": "2026-12-25T08:30:31Z",
+  "data_commit": "2026-12-25T09:31:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "191e6a4",
+    "data": "2026-12-25",
+    "assunto": "fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)"
+   },
    {
     "sha": "50e81bd",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "3a0836c",
     "data": "2026-12-24",
     "assunto": "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)"
-   },
-   {
-    "sha": "84f43bb",
-    "data": "2026-12-23",
-    "assunto": "feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)"
    }
   ],
-  "arquivos_mudados_7d": 251,
+  "arquivos_mudados_7d": 253,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -226,20 +226,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".env.example",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 8
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -262,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/query-keys.ts",
     "mudancas": 7
    },
@@ -272,10 +272,6 @@
    {
     "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 6
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 5322,
   "arquivos_codigo": 3447,
-  "linhas_codigo": 591380,
+  "linhas_codigo": 591389,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 433,
-   "linhas": 83640
+   "linhas": 83649
   },
   "supabase/tests": {
    "arquivos": 2,

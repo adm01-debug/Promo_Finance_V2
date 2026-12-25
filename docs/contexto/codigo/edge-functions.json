@@ -5282,7 +5282,7 @@
    "nome": "whatsapp-ai-analyzer",
    "entrada": "supabase/functions/whatsapp-ai-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5297,9 +5297,7 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "api.openai.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "auth-guard.ts",
     "contract-validator.ts",
@@ -5307,6 +5305,7 @@
     "edge-observability.ts",
     "handler-deps.ts",
     "http-errors.ts",
+    "ia.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
