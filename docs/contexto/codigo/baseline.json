@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28f647748bb6c4f48aafd2f089606e3973768b5b",
+  "commit": "28a863cabb1d3f3e56662c7c882135e2bb9f4aaf",
   "branch": "main",
-  "data_commit": "2026-12-25T18:09:15Z",
+  "data_commit": "2026-12-25T19:44:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "28a863c",
+    "data": "2026-12-25",
+    "assunto": "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)"
+   },
+   {
+    "sha": "a480cfc",
+    "data": "2026-12-25",
+    "assunto": "feat(sentry): impede que dado de pessoa e financeiro saiam para o Sentry (#1377)"
+   },
    {
     "sha": "28f6477",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "96067a2",
     "data": "2026-12-24",
     "assunto": "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)"
-   },
-   {
-    "sha": "d3a86e3",
-    "data": "2026-12-24",
-    "assunto": "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)"
-   },
-   {
-    "sha": "815e77d",
-    "data": "2026-12-24",
-    "assunto": "fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)"
    }
   ],
-  "arquivos_mudados_7d": 252,
+  "arquivos_mudados_7d": 259,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 132
+    "mudancas": 135
    },
    {
     "pasta": "src/components/tributario",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "deno.lock",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/ci/kpi.json",
     "mudancas": 7
    },
    {
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/ci/kpi.json",
     "mudancas": 6
    },
    {
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5328,
-  "arquivos_codigo": 3448,
-  "linhas_codigo": 592076,
+  "arquivos_total": 5333,
+  "arquivos_codigo": 3453,
+  "linhas_codigo": 592641,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
-  "componentes": 1107,
+  "componentes": 1108,
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 367,
   "migrations": 1270,
   "cron_jobs": 42,
-  "testes": 1040,
+  "testes": 1043,
   "workflows": 24,
   "scripts": 139,
   "docs_md": 269
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1285,
-   "linhas": 209435
+   "arquivos": 1287,
+   "linhas": 209456
   },
   "src/config": {
    "arquivos": 3,
@@ -739,8 +739,8 @@
    "linhas": 22430
   },
   "src/lib": {
-   "arquivos": 620,
-   "linhas": 85152
+   "arquivos": 623,
+   "linhas": 85696
   },
   "src/main.tsx": {
    "arquivos": 1,

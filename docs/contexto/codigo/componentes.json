@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1107,
+ "total": 1108,
  "orfaos": 26,
  "nomes_duplicados": {
   "Accordion": [
@@ -3446,11 +3446,9 @@
     "ClienteFormFields"
    ],
    "export_default": null,
-   "linhas": 365,
+   "linhas": 323,
    "dominio": "components/clientes",
-   "hooks_locais": [
-    "useSituacaoCadastral"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8350,11 +8348,9 @@
     "FornecedorDadosBasicos"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 133,
    "dominio": "components/fornecedores",
-   "hooks_locais": [
-    "useSituacaoCadastral"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11334,7 +11330,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -11469,6 +11465,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/shared/SeloCnpj.tsx",
+   "exports": [
+    "SeloCnpj"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components/shared",
+   "hooks_locais": [
+    "useSituacaoCadastral"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/shared/SituacaoCadastralBadge.tsx",
    "exports": [
     "SituacaoCadastralBadge"
@@ -11479,7 +11491,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {

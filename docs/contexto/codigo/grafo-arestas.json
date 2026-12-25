@@ -1976,16 +1976,13 @@
    "src/lib/utils.ts"
   ],
   "src/components/clientes/ClienteFormFields.tsx": [
-   "src/components/shared/BotaoBuscarCnpj.tsx",
-   "src/components/shared/SituacaoCadastralBadge.tsx",
-   "src/components/shared/situacao-cadastral.utils.ts",
+   "src/components/shared/SeloCnpj.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useCnpjaLookup.ts",
-   "src/hooks/useSituacaoCadastral.ts",
    "src/lib/cadastro/mapear-cnpj-cadastro.ts",
    "src/lib/cadastro/preencher-campos.ts",
    "src/lib/masks.ts"
@@ -5022,14 +5019,11 @@
    "src/lib/masks.ts"
   ],
   "src/components/fornecedores/form/FornecedorDadosBasicos.tsx": [
-   "src/components/shared/BotaoBuscarCnpj.tsx",
-   "src/components/shared/SituacaoCadastralBadge.tsx",
-   "src/components/shared/situacao-cadastral.utils.ts",
+   "src/components/shared/SeloCnpj.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useCnpjaLookup.ts",
-   "src/hooks/useSituacaoCadastral.ts",
    "src/lib/cadastro/mapear-cnpj-cadastro.ts",
    "src/lib/cadastro/preencher-campos.ts",
    "src/lib/masks.ts"
@@ -6737,6 +6731,13 @@
    "src/hooks/useSavedFilterSubscriptions.ts",
    "src/hooks/useSavedFilters.ts",
    "src/hooks/useWebPushSubscription.ts"
+  ],
+  "src/components/shared/SeloCnpj.tsx": [
+   "src/components/shared/BotaoBuscarCnpj.tsx",
+   "src/components/shared/SituacaoCadastralBadge.tsx",
+   "src/components/shared/situacao-cadastral.utils.ts",
+   "src/hooks/useCnpjaLookup.ts",
+   "src/hooks/useSituacaoCadastral.ts"
   ],
   "src/components/shared/SituacaoCadastralBadge.tsx": [
    "src/components/shared/situacao-cadastral.utils.ts",
@@ -9469,6 +9470,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/error-tracking.ts": [
+   "src/lib/sentryPrivacidade.ts"
   ],
   "src/lib/export-contabil.ts": [
    "src/lib/export-contabil/index.ts"

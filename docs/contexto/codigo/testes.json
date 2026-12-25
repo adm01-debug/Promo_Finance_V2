@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1040,
+ "total": 1043,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 933
+  "unit": 936
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 702
+   "arquivos": 705
   },
   {
    "padrao": "outro",
@@ -2686,6 +2686,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/shared/__tests__/SeloCnpj.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/components/shared/SeloCnpj.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
    "tipo": "unit",
    "linhas": 44,
@@ -4847,11 +4857,11 @@
   {
    "arquivo": "src/lib/__tests__/error-tracking.test.ts",
    "tipo": "unit",
-   "linhas": 380,
+   "linhas": 422,
    "testa": [
     "src/lib/error-tracking.ts"
    ],
-   "casos": 30
+   "casos": 32
   },
   {
    "arquivo": "src/lib/__tests__/eslint-icon-button-needs-label.test.ts",
@@ -5431,6 +5441,24 @@
     "src/lib/seguranca-dispositivos.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/sentryItens.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/lib/error-tracking.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/sentryPrivacidade.test.ts",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "src/lib/sentryPrivacidade.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/lib/__tests__/sharedFiltersExport.test.ts",
@@ -9788,6 +9816,7 @@
   "src/components/security/IpWhitelistPanel.tsx": 1,
   "src/components/shared/BotaoBuscarCnpj.tsx": 1,
   "src/components/shared/RascunhoBanner.tsx": 1,
+  "src/components/shared/SeloCnpj.tsx": 1,
   "src/components/shared/SituacaoCadastralBadge.tsx": 1,
   "src/components/shared/StandardFilterSection.tsx": 1,
   "src/components/shared/StandardTableCard.tsx": 1,
@@ -9835,7 +9864,7 @@
   "src/components/ui/query-boundary.tsx": 1,
   "src/components/ui/table.tsx": 1,
   "src/components/ui/tabs.tsx": 6,
-  "src/components/ui/tooltip.tsx": 19,
+  "src/components/ui/tooltip.tsx": 20,
   "src/components/usuarios/ConviteUsuarioDialog.tsx": 1,
   "src/config/env.ts": 2,
   "src/config/reforma-tributaria.ts": 7,
@@ -10061,7 +10090,7 @@
   "src/lib/duplicidade/bloqueios.ts": 1,
   "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 4,
-  "src/lib/error-tracking.ts": 2,
+  "src/lib/error-tracking.ts": 3,
   "src/lib/export-utils.ts": 2,
   "src/lib/filterHydrationTelemetry.ts": 1,
   "src/lib/financeiro/conciliacao-extrato.ts": 1,
@@ -10126,6 +10155,7 @@
   "src/lib/seguranca/exportacao-auditada.ts": 1,
   "src/lib/seguranca/registrar-evento-exportacao.ts": 1,
   "src/lib/seguranca/tokens-conta.ts": 1,
+  "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sharedFiltersExport.ts": 1,
   "src/lib/sped-generator.ts": 2,
   "src/lib/sso-error-messages.ts": 1,

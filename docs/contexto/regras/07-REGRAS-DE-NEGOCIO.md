@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28f647748b` · branch `main` · 2026-12-25 19:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28a863cabb` · branch `main` · 2026-12-25 20:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3047,7 +3047,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/clientes/ClienteFormFields.tsx`
   ```
-  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.'); }
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
   ```
 - **scoreDisponivel(valor: number | null | undefined)** — `src/components/cobranca/CustomerDeepScore.tsx`
   ```
@@ -3231,7 +3231,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **aplicarConsulta(resultado: CnpjaLookupResult)** — `src/components/fornecedores/form/FornecedorDadosBasicos.tsx`
   ```
-  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para trocar o valor.'); }
+  setConsulta(resultado); const { preenchidos, mantidos } = preencherCamposVazios( form, mapearCnpjParaCadastro(resultado.data), CAMPOS_DO_CNPJ ); if (preenchidos.length > 0) { toast.success(`Cadastro preenchido com os dados da Receita (${preenchidos.length} campo(s))`); } if (mantidos.length > 0) { toast.info('Campos já preenchidos foram mantidos. Use "Atualizar" para confirmar a troca.'); }
   ```
 - **generatePDF()** — `src/components/nfe/DANFEGenerator.tsx`
   ```
@@ -3716,6 +3716,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **gerarFingerprint(dados: DadosNavegador)** — `src/lib/seguranca-dispositivos.ts`
   ```
   const base = `${dados.userAgent}|${dados.resolucao}|${dados.timezone}|${dados.idioma}|${dados.plataforma}`; let hash = 0; for (let i = 0; i < base.length; i++) { hash = (hash << 5) - hash + base.charCodeAt(i); hash = hash & hash; } return Math.abs(hash).toString(36);
+  ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === 'string') return limparTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = '[oculto]'; …
   ```
 - **classificarValidacao(msg: string)** — `src/lib/sped-validacoes-categorias.ts`
   ```
@@ -4976,8 +4980,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `diferenca: totalCreditosCbs - totalCbs * 0.5,` | `src/lib/conciliacao-tributaria.ts` |
 | `if (totalCreditosCbs > 0 && Math.abs(totalCreditosCbs - totalCbs * 0.5) > 100) {` | `src/lib/conciliacao-tributaria.ts` |
 | `valorEsperado: totalCbs * 0.5,` | `src/lib/conciliacao-tributaria.ts` |
-| `// Amostragem conservadora: captura 100% dos erros (não são muitos eventos` | `src/lib/error-tracking.ts` |
-| `// num SPA interno), mas só 10% das transações de performance para não` | `src/lib/error-tracking.ts` |
 | `/** Remove o checkpoint manualmente (ex.: ao concluir 100% com sucesso). */` | `src/lib/import-checkpoint.ts` |
 | `if (parsed.total && total && Math.abs(parsed.total - total) > Math.max(5, total * 0.05)) {` | `src/lib/import-checkpoint.ts` |
 | `* evita que uma query rara com +500% passe à frente de uma quente com +80%.` | `src/lib/observabilidade-banco.ts` |
@@ -5082,7 +5084,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irpjBase = lucroReal * 0.15;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisCredito = baseCreditos * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisDebito = baseNormalPisCofins * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| … +201 linhas — lista completa em `context.json` | |
+| `if (baseCreditos < receitaLiquida * 0.3)` | `src/lib/tributario/calculadora/lucro-real.ts` |
+| `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
+| … +199 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5243,6 +5247,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TEXTO_VERSAO_NOVA` | `'Uma versão nova do sistema foi publicada.'` | `src/lib/preload-error-reload.ts` |
 | `SCROLL_MEMORY_MAX_ENTRIES` | `30` | `src/lib/scrollMemory.ts` |
 | `MAX_EVENTOS` | `1000` | `src/lib/sefaz-event-logger.ts` |
+| `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_EVENTOS_POR_JANELA` | `20` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_REPETICAO_POR_ABA` | `2` | `src/lib/sentryPrivacidade.ts` |
+| `JANELA_DO_TETO_MS` | `60` | `src/lib/sentryPrivacidade.ts` |
+| `MAXIMO_DE_ASSINATURAS` | `500` | `src/lib/sentryPrivacidade.ts` |
 | `SHARED_FILTERS_BUNDLE_VERSION` | `1` | `src/lib/sharedFiltersExport.ts` |
 | `BUCKET_FINANCEIRO` | `'financeiro'` | `src/lib/storage-path.ts` |
 | `MAX_BREADCRUMBS` | `20` | `src/lib/telemetry.ts` |
@@ -5385,12 +5394,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `RAT_AJUSTADO_MINIMO` | `0.005` | `src/lib/tributario/folha/tabelas.ts` |
 | `RAT_AJUSTADO_MAXIMO` | `0.06` | `src/lib/tributario/folha/tabelas.ts` |
 | `ALIQUOTA_FGTS` | `0.08` | `src/lib/tributario/folha/tabelas.ts` |
-| `ALIQUOTA_CPP` | `0.2` | `src/lib/tributario/folha/tabelas.ts` |
-| `FPAS_PADRAO` | `'515'` | `src/lib/tributario/folha/tabelas.ts` |
-| `MVA_MAXIMA` | `3` | `src/lib/tributario/icms/overlay-mva.ts` |
-| `INTERNA_MAX` | `0.4` | `src/lib/tributario/icms/overlay.ts` |
-| `INTERNA_MIN` | `0.01` | `src/lib/tributario/icms/overlay.ts` |
-| … +229 linhas — lista completa em `context.json` | | |
+| … +234 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5547,6 +5551,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);` | `src/lib/sefaz-rejection-monitor.ts` |
 | `const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000);` | `src/lib/sefaz-rejection-monitor.ts` |
 | `new Date().getTime() - a.dataDetectado.getTime() < 5 * 60 * 1000` | `src/lib/sefaz-rejection-monitor.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `export const JANELA_RENOVACAO_MS = 5 * 60 * 1000;` | `src/lib/bitrix/conexao.ts` |
 | `export const TTL_PADRAO_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/offline/fiscal-cache.ts` |
 | `(Date.now() - new Date(dados.dataEmissao).getTime()) / (1000 * 60 * 60 * 24)` | `src/lib/sefaz-simulator/validacao.ts` |
@@ -5695,8 +5700,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +31 linhas — lista completa em `context.json` | |
+| … +32 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6245,7 +6249,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7841 testes em 806 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7876 testes em 809 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6266,8 +6270,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/compras/__tests__/conferencia-recebimento.test.ts` | 41 | conferirRecebimento — DD-136 · constantes da decisão do dono · tudo igual: aprovado e paga o total da nota · quantidade ±3% … |
 | `src/lib/tributario/produtos/__tests__/cclasstrib-padrao.test.ts` | 41 | normalizarNcm · aceita NCM com mascara e devolve so digitos · recusa NCM incompleto, vazio ou ausente · normalizarCodigo … |
 | `scripts/security/test-canonical-db-gates.test.mjs` | 40 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
+| `src/lib/__tests__/error-tracking.test.ts` | 40 | redactPath · mascara o token de /convite/ e /contador/, em qualquer caixa · remove query string e fragmento por completo · decodifica URL-encoding antes de mascarar … |
 | `src/lib/tributario/obrigacoes/__tests__/preferencias-digest.test.ts` | 38 | normalizarPreferencia · aplica todos os defaults numa linha vazia · trata ativo ausente e nulo como ativo, e só true como ativo explícito · aceita as frequências e severidades do domínio e descarta o resto … |
-| `src/lib/__tests__/error-tracking.test.ts` | 37 | redactPath · mascara o token de /convite/ e /contador/, em qualquer caixa · remove query string e fragmento por completo · decodifica URL-encoding antes de mascarar … |
 | `src/lib/contabilidade/__tests__/simulacao-regimes.test.ts` | 36 | montarDadosSimulacao · distribui vendas e serviços conforme o percentual informado · trava o percentual de vendas no intervalo 0..100 · só envia alíquota CBS livre quando o cenário é livre … |
 | `src/components/ui/__tests__/file-upload.test.tsx` | 35 | FileUpload — área de soltar · mostra o texto padrão, o limite de tamanho e os formatos aceitos · aceita texto de placeholder próprio · o clique na área abre o seletor de arquivos … |
 | `src/lib/__tests__/webauthn-regras.test.ts` | 35 | challenge WebAuthn: expiração e uso único · expira em minutos (5) a partir da emissão · aceita desafio do tipo e do dono corretos dentro da validade · recusa desafio vencido (inclusive no instante exato do vencimento) … |
@@ -6330,6 +6334,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/layout/sidebar/SidebarNavGroups.test.tsx` | 21 | SidebarNavGroups - destaque do item ativo (N-051) · aplica fundo e barra à esquerda no item da rota ativa · item inativo do mesmo grupo não recebe o destaque · rótulos do menu × ROUTE_META (N-082) … |
 | `src/hooks/__tests__/useAprovacoes.test.tsx` | 21 | useComentariosAprovacao (contrato real user_id/comentario) · busca comentarios com select simples (sem embed profiles — FK inexistente) · propaga erro do supabase · useConfiguracaoAprovacao (alcada com varias faixas ativas) … |
 | `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 21 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
+| `src/lib/__tests__/sentryPrivacidade.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
 | `src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx` | 20 | RegrasAlertaPanel · lista as regras da empresa ativa filtrando por empresa_id · mostra estado vazio · mostra erro de carga com botão de nova tentativa … |
 | `src/hooks/__tests__/useChavesPixFornecedor.test.tsx` | 20 | somenteDigitos · tira pontuação do CNPJ — é o formato que o banco compara · chaveVigente · ignora as revogadas e devolve a que vale … |
@@ -6548,8 +6553,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/test/scenarios/__tests__/invariants.spec.ts` | 9 | invariants · estado vazio passa em todos · detecta duplicidade de transacao_externa_id · detecta violação de conservação de saldo … |
 | `supabase/functions/_shared/nfe/__tests__/itens_test.ts` | 9 | extrairItens — le os campos obrigatorios de prod · extrairItens — percentual do XML vira fracao (11.30 -> 0.113) · extrairItens — valores absolutos e grupo IS do item · extrairItens — totais sao a soma dos itens, nao o IBSCBSTot … |
 | `supabase/functions/bling-proxy/index.test.ts` | 9 | 063: callback não apaga tokens de outras empresas · 063: callback grava com empresa_id via upsert por empresa_id · 063: callback valida a resposta do Bling antes de escrever · 063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens … |
-| `supabase/functions/scim-server/index.test.ts` | 9 | scim-server: discovery é público · scim-server: sem token, token inválido e token expirado são 401 · scim-server: ${nome} → 400 invalidValue · scim-server: corpo que não é JSON é 400 invalidSyntax … |
-| … +506 linhas — lista completa em `context.json` | | |
+| … +509 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7173,4 +7177,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +890 linhas — lista completa em `context.json` | |
+| … +897 linhas — lista completa em `context.json` | |

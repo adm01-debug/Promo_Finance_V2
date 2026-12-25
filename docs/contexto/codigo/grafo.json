@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2430,
+ "nos": 2432,
  "arestas": 10648,
  "hubs": [
   {
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",

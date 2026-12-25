@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3298)",
+   "TypeScript (3303)",
    "SQL (1374)",
    "Markdown (269)",
    "JavaScript (107)",
@@ -1809,6 +1809,10 @@
     "arquivos": 4
    },
    {
+    "host": "app.local",
+    "arquivos": 3
+   },
+   {
     "host": "hello-v3.vercel.app",
     "arquivos": 3
    },
@@ -1830,10 +1834,6 @@
    },
    {
     "host": "api.vercel.com",
-    "arquivos": 2
-   },
-   {
-    "host": "app.local",
     "arquivos": 2
    },
    {
@@ -2205,6 +2205,10 @@
     "arquivos": 1
    },
    {
+    "host": "p.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "precedencia.invalido",
     "arquivos": 1
    },
@@ -2329,7 +2333,15 @@
     "arquivos": 1
    },
    {
+    "host": "www.promogifts.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "www.santander.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "x.co",
     "arquivos": 1
    },
    {

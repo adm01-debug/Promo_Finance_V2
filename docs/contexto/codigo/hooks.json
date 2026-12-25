@@ -3126,11 +3126,12 @@
    ],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteFormFields.tsx",
     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
     "src/components/shared/BotaoBuscarCnpj.tsx",
+    "src/components/shared/SeloCnpj.tsx",
     "src/hooks/useSituacaoCadastral.ts",
     "src/lib/cadastro/mapear-cnpj-cadastro.ts",
     "src/pages/tributario/OnboardingTributario.helpers.ts",
@@ -8087,10 +8088,9 @@
    ],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/clientes/ClienteFormFields.tsx",
-    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx"
+    "src/components/shared/SeloCnpj.tsx"
    ],
    "coberto_por_testes": 1
   },

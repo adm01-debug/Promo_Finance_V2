@@ -6,7 +6,7 @@
    "src/pages (133)"
   ],
   "componentes": [
-   "src/components (875)",
+   "src/components (876)",
    "src/pages (224)",
    "src/hooks (3)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (344)",
+   "src/lib (345)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (702)",
+   "co-localizado (__tests__) (705)",
    "outro (159)",
    "co-localizado (*.test) (119)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1107)"
+  ".tsx (1108)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)",
+   "feat(sentry): impede que dado de pessoa e financeiro saiam para o Sentry (#1377)",
    "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)",
    "fix(ci): regenera baselines do Gate #26 a partir da producao (#1375)",
-   "chore(db): pausa rotinas de expurgo (#1376)",
-   "fix(cnpja): declara somenteCache no CnpjaLookupSchema (FIS-35 quebrada em producao) (#1356)",
-   "fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)"
+   "chore(db): pausa rotinas de expurgo (#1376)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
