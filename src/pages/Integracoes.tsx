@@ -37,7 +37,6 @@ import { Link } from 'react-router-dom';
 const INTEGRACOES_TABS = [
   'open-finance',
   'whatsapp',
-  'api-docs',
   'bitrix',
   'credentials',
   'simulation',
@@ -248,9 +247,6 @@ export default function Integracoes() {
             <TabsTrigger value="whatsapp" className="gap-2 rounded-lg">
               <Phone className="h-4 w-4" /> WhatsApp Config
             </TabsTrigger>
-            <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
-              <Code2 className="h-4 w-4" /> API & Webhooks
-            </TabsTrigger>
             <TabsTrigger value="bitrix" className="gap-2 rounded-lg">
               <Workflow className="h-4 w-4" /> Bitrix24
             </TabsTrigger>
@@ -271,10 +267,6 @@ export default function Integracoes() {
 
           <TabsContent value="whatsapp" className="space-y-6">
             <WhatsAppConfigPanel />
-          </TabsContent>
-
-          <TabsContent value="api-docs" className="space-y-6">
-            <DocumentacaoAPI />
           </TabsContent>
 
           <TabsContent value="bitrix" className="space-y-6">
