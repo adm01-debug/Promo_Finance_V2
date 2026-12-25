@@ -62,7 +62,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_outbox_alimenta_tarefas | AFTER | INSERT | ROW | enabled | private.outbox_alimenta_tarefas |
 
 
 ## Grants

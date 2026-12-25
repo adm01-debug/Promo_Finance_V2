@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 07:24 UTC
+
+- **functions** adicionado (2): `private.outbox_alimenta_tarefas()`, `private.tarefas_contexto_pagamento(p_ids jsonb, p_dados jsonb)`
+- **functions** alterado (3): `public.cleanup_log_tables()`, `public.gate_35_tabelas_sem_retencao()`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`
+- **triggers** adicionado (1): `public.outbox.trg_outbox_alimenta_tarefas`
+
 ## 2026-12-25 01:53 UTC
 
 - **colunas** adicionado (14): `public.audit_logs_arquivo.action`, `public.audit_logs_arquivo.arquivado_em`, `public.audit_logs_arquivo.created_at`, `public.audit_logs_arquivo.details`, `public.audit_logs_arquivo.id`, `public.audit_logs_arquivo.ip_address`, `public.audit_logs_arquivo.new_data`, `public.audit_logs_arquivo.old_data`, `public.audit_logs_arquivo.record_id`, `public.audit_logs_arquivo.table_name`, `public.audit_logs_arquivo.user_agent`, `public.audit_logs_arquivo.user_email`, `public.audit_logs_arquivo.user_id`, `public.empresas.credito_icms`

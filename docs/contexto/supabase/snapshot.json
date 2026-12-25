@@ -80970,6 +80970,38 @@
         "volatility": "immutable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.outbox.trg_outbox_alimenta_tarefas"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e37a1935bd660c66",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "outbox_alimenta_tarefas",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_conta_pagar_id uuid, p_valor numeric",
         "callers": {
           "code": [
@@ -81247,6 +81279,38 @@
         "returns": "uuid",
         "schema": "private",
         "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "private.outbox_alimenta_tarefas"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6438993192e0df18",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_contexto_pagamento",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "private",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -82754,9 +82818,13 @@
             {
               "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -86565,9 +86633,13 @@
             {
               "file": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_db_gate_findings"
@@ -94887,7 +94959,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "private.outbox_alimenta_tarefas"
+          ],
           "triggers": [],
           "views": []
         },
@@ -138327,6 +138401,17 @@
         "status": "enabled",
         "table": "organizacoes",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_outbox_alimenta_tarefas AFTER INSERT ON outbox FOR EACH ROW WHEN (new.origem = 'finance'::text AND (new.tipo = ANY (ARRAY['conta_pagar.criada'::text, 'conta_pagar.liberada'::text, 'pagamento.efetuado'::text]))) EXECUTE FUNCTION private.outbox_alimenta_tarefas()",
+        "events": "INSERT",
+        "function": "private.outbox_alimenta_tarefas",
+        "level": "ROW",
+        "name": "trg_outbox_alimenta_tarefas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "outbox",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_overlay_rejeicoes_updated_at BEFORE UPDATE ON overlay_rejeicoes_auditoria FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
