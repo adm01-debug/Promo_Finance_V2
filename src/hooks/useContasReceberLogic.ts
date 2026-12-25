@@ -368,6 +368,10 @@ export function useContasReceberLogic() {
           p_valor: conta?.valor || 0,
           p_data: todayISOLocal(),
           p_observacoes: 'Baixa em massa',
+          // Mesmo lock otimista da baixa em massa de pagar: a versao vista na
+          // selecao vai no parametro e o banco recusa com conflito_versao se o
+          // titulo mudou. Sem ele a chamada caia na sobrecarga antiga, sem lock.
+          p_expected_updated_at: conta?.updated_at ?? undefined,
         });
         if (error) throw error;
       },
