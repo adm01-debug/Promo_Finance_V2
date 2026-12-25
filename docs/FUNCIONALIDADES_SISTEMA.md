@@ -52,7 +52,7 @@
 - **Apresentação** — páginas (`src/pages/`), componentes (`src/components/`), design system (HSL tokens, Outfit + Plus Jakarta Sans).
 - **Domínio** — hooks (`src/hooks/`), validators (`src/lib/brazilian-validators.ts`), motores (`src/lib/tributario/`).
 - **Dados** — Supabase client + 273 tabelas + views otimizadas (`vw_*` com `security_invoker`).
-- **Backend** — 114 Edge Functions Deno (RBAC, observabilidade, AI gateway).
+- **Backend** — 124 Edge Functions Deno (RBAC, observabilidade, AI gateway).
 
 **Multi-tenant:** segregação por `empresa_id` em todas as tabelas operacionais. **RBAC 4 papéis:** `admin`, `financeiro`, `operacional`, `visualizador`.
 
@@ -340,7 +340,7 @@
                │ Supabase JS client
 ┌──────────────▼─────────────────────────────────────────────┐
 │   Lovable Cloud · 273 tabelas · RLS · vw_* otimizadas      │
-│         114 Edge Functions Deno · 6 Cron Jobs P13          │
+│         124 Edge Functions Deno · 6 Cron Jobs P13          │
 │   AI Gateway (Lovable AI) · Resend · Open Finance · CNPJa  │
 └────────────────────────────────────────────────────────────┘
 ```
