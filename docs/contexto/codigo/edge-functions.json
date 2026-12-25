@@ -824,7 +824,7 @@
    "nome": "calcular-slo-metrics-diario",
    "entrada": "supabase/functions/calcular-slo-metrics-diario/index.ts",
    "arquivos": 1,
-   "linhas": 181,
+   "linhas": 176,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

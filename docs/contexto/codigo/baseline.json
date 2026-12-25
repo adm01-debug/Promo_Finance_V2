@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0cec697f01c830295b5ce1859b9c4c9cd9dfe8ec",
+  "commit": "47c53fa251559d924708126e6b0dfe0f6e53639f",
   "branch": "main",
-  "data_commit": "2026-12-25T13:48:55Z",
+  "data_commit": "2026-12-25T15:37:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "47c53fa",
+    "data": "2026-12-25",
+    "assunto": "chore(db): pausa rotinas de expurgo (#1376)"
+   },
    {
     "sha": "0cec697",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "90c6209",
     "data": "2026-12-24",
     "assunto": "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)"
-   },
-   {
-    "sha": "d770b99",
-    "data": "2026-12-24",
-    "assunto": "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)"
    }
   ],
-  "arquivos_mudados_7d": 255,
+  "arquivos_mudados_7d": 254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -148,11 +148,11 @@
     "mudancas": 163
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 154
+    "pasta": "src/components/contabilidade",
+    "mudancas": 153
    },
    {
-    "pasta": "src/components/contabilidade",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 153
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5325,
+  "arquivos_total": 5326,
   "arquivos_codigo": 3448,
-  "linhas_codigo": 592081,
+  "linhas_codigo": 592076,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 366,
-  "migrations": 1268,
+  "migrations": 1269,
   "cron_jobs": 42,
   "testes": 1039,
   "workflows": 24,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 433,
-   "linhas": 83679
+   "linhas": 83674
   },
   "supabase/tests": {
    "arquivos": 2,

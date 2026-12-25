@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cec697f01` · branch `main` · 2026-12-25 15:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47c53fa251` · branch `main` · 2026-12-25 17:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -945,7 +945,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invocar_regua_cobranca` | Secret regua_cron_secret ausente ou inválido no Vault | `supabase/migrations/20260822115000_agendar_regua_cobranca.sql` |
 | `backfill_empresa_id` | backfill_empresa_id: acesso restrito a administradores | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `capture_pg_stat_statements_baseline` | access denied: admin role required | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `capture_slow_queries` | access denied: admin role required | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `definir_empresa_padrao` | Apenas administradores podem definir a empresa padrão | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `definir_empresa_padrao` | Empresa inexistente | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `definir_empresa_padrao` | Empresa inativa não pode ser a padrão | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
@@ -1222,14 +1221,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `saldo_aberto_titulo` | permission denied: titulo fora das empresas do usuario | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
 | `r2top5_limpa_tentativas` | permission denied: can only clear own login attempts | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
 | `r2top5_registra_tentativa_falha` | r2top5_registra_tentativa_falha: limite de requisicoes | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
+| `capture_slow_queries` | access denied: admin role required | `supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql` |
+| `snapshot_table_bloat` | access denied: admin role required | `supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
-| `eventos_republicar_sem_destino` | limite_invalido | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
-| … +49 linhas — lista completa em `context.json` | | |
+| … +50 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5585,7 +5585,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),` | `supabase/functions/_shared/webhook-auth_test.ts` |
 | `if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {` | `supabase/functions/bitrix24-sync/index.ts` |
 | `if (expiresAt.getTime() - now.getTime() < 30 * 60 * 1000) {` | `supabase/functions/bling-proxy/index.ts` |
-| `const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | `const expiresAt = new Date(fetchedAt.getTime() + CACHE_TTL_DAYS * 24 * 60 * 60 * 1000);` | `supabase/functions/cnpja-lookup/index.ts` |
 | `const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);` | `supabase/functions/convidar-contador/index.ts` |
@@ -5696,7 +5695,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +29 linhas — lista completa em `context.json` | |
+| `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +31 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6161,7 +6161,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1034 linhas — lista completa em `context.json` | |
+| … +1035 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6867,7 +6867,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +67 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

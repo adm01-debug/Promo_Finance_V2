@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0cec697f01c830295b5ce1859b9c4c9cd9dfe8ec",
+  "sha": "47c53fa251559d924708126e6b0dfe0f6e53639f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 15:15 UTC",
-  "files_total": 5358,
-  "code_files": 4820,
-  "code_lines": 695413
+  "generated_at": "2026-12-25 17:00 UTC",
+  "files_total": 5359,
+  "code_files": 4821,
+  "code_lines": 695966
  },
  "version": "1.3.2",
- "facts_hash": "1cdd81327e0ab0ed",
+ "facts_hash": "f2cd94bb35addb69",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1795,
    ".tsx": 1502,
-   ".sql": 1371,
+   ".sql": 1372,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -45757,7 +45757,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_arquivados bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_re …",
@@ -46694,13 +46694,15 @@
    "cleanup_old_login_attempts": {
     "args": "",
     "returns": "integer",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT 0",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_deleted integer; BEGIN DELETE FROM login_attempts WHERE last_attempt_at < now() - interval '7 days'; GET DIAGNOSTICS v_deleted = ROW_COUNT; RETURN v_deleted; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "login_attempts"
+    ]
    },
    "cleanup_old_cron_logs": {
     "args": "",
@@ -46951,10 +46953,10 @@
     "args": "threshold_ms numeric DEFAULT 500",
     "returns": "TABLE(captured integer, deleted_old integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_captured INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; IF NOT pg_try_advisory_xact_lock(hashtext('capture_slow_queries')) THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_stat_statements') INTO v_has_pgss; IF NOT v_has_pgss THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; DELETE FROM public.slow_query_alerts WHERE captured_at < now() - INTERVAL '30 days'; GET DIAGNOSTICS v_deleted = ROW_COUNT; WITH slow AS ( SELECT s.queryid, LEFT(regexp_replace(s. …",
+    "body": "DECLARE v_captured INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; IF NOT pg_try_advisory_xact_lock(hashtext('capture_slow_queries')) THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_stat_statements') INTO v_has_pgss; IF NOT v_has_pgss THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; v_deleted := 0; WITH slow AS ( SELECT s.queryid, LEFT(regexp_replace(s.query, '\\s+', ' ', 'g'), 2000) AS query_normalized, s.calls, ROUND(s.mean_exec_time::numeric, 3) AS mean_exe …",
     "raises": [
      "access denied: admin role required"
     ],
@@ -47149,11 +47151,13 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184508_86499a5b-e277-4fe2-a955-d67ed759500a.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inserted INTEGER := 0; v_updated INTEGER := 0; v_deleted INTEGER := 0; v_alertas INTEGER := 0; v_start TIMESTAMPTZ := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('snapshot_table_bloat')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; WITH ins AS ( INSERT INTO public.bloat_snapshots ( snapshot_date, table_name, live_rows, dead_rows, dead_ratio_pct, total_size_bytes, total_size_pretty, last_autovacuum, last_vacuum, autovacuum_count ) SELECT CURRENT_DATE, v.table_name::text, v.live_rows, v.dead_rows, v.dead_ratio_pct, v.total_size_bytes, v.total_size_pretty, v.last_autovacuum, v.last_vacuum, v.autovacuum_count FROM public.v_table …",
-    "raises": [],
+    "raises": [
+     "access denied: admin role required"
+    ],
     "tables": [
      "SET",
      "bloat_snapshots",
@@ -47184,7 +47188,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184854_6ab8025d-5b75-4c98-a13d-0a62322795d2.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start TIMESTAMPTZ := clock_timestamp(); v_alerts_qt INTEGER := 0; v_alerts_pgss INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('detect_query_regressions')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; WITH recent AS ( SELECT COALESCE(rpc_name, table_name, operation) AS alert_key, operation, table_name, rpc_name, percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms)::numeric AS p95_ms, COUNT(*) AS n FROM public.query_telemetry WHERE created_at > now() - INTERVAL '15 minutes' AND operation NOT IN ('slow_query_capture','perf_alert','bloat_monitor') AND duration_ms IS NOT NULL GROUP BY 1, …",
@@ -48582,10 +48586,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260831153000_corrigir_12_erros_lint_funcoes.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_linhas integer; BEGIN INSERT INTO public.index_usage_snapshots ( snapshot_date, schema_name, table_name, index_name, idx_scan, size_bytes, is_unique, is_primary ) SELECT current_date, s.schemaname, s.relname, s.indexrelname, s.idx_scan, pg_relation_size(s.indexrelid), i.indisunique, i.indisprimary FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' ON CONFLICT (snapshot_date, schema_name, index_name) DO UPDATE SET idx_scan = EXCLUDED.idx_scan, size_bytes = EXCLUDED.size_bytes; GET DIAGNOSTICS v_linhas = ROW_COUNT; DELETE FROM public.index_usage_snapshots WHERE snapshot_date < current_date - interval '180 days'; RETURN v_linhas; E …",
+    "body": "DECLARE v_linhas integer; BEGIN INSERT INTO public.index_usage_snapshots ( snapshot_date, schema_name, table_name, index_name, idx_scan, size_bytes, is_unique, is_primary ) SELECT current_date, s.schemaname, s.relname, s.indexrelname, s.idx_scan, pg_relation_size(s.indexrelid), i.indisunique, i.indisprimary FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' ON CONFLICT (snapshot_date, schema_name, index_name) DO UPDATE SET idx_scan = EXCLUDED.idx_scan, size_bytes = EXCLUDED.size_bytes; GET DIAGNOSTICS v_linhas = ROW_COUNT; RETURN v_linhas; END",
     "raises": [],
     "tables": [
      "SET",
@@ -61726,6 +61730,7 @@
    "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
    "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
+   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -74679,11 +74684,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "function": "capture_slow_queries",
-    "msg": "access denied: admin role required",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "function": "definir_empresa_padrao",
     "msg": "Apenas administradores podem definir a empresa padrão",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
@@ -76062,6 +76062,16 @@
     "function": "r2top5_registra_tentativa_falha",
     "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "capture_slow_queries",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
+   },
+   {
+    "function": "snapshot_table_bloat",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
    },
    {
     "function": "acesso_pode",
@@ -89239,7 +89249,7 @@
   {
    "module": "supabase/functions",
    "files": 433,
-   "lines": 84112,
+   "lines": 84107,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -89529,8 +89539,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1268,
-   "lines": 106430,
+   "files": 1269,
+   "lines": 106988,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -105336,6 +105346,10 @@
    {
     "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
     "msg": ",\n--    { p_alert_id })) é ambígua: "
+   },
+   {
+    "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "msg": ",\n    "
    }
   ],
   "role_checks": [
@@ -149452,10 +149466,6 @@
    },
    {
     "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
-    "line": "const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);"
-   },
-   {
-    "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
     "line": "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    },
    {
@@ -149965,6 +149975,18 @@
    {
     "file": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
     "line": "-- (`start_time <= now() - interval '7 days'` em scripts/inventario/banco.sql:147)."
+   },
+   {
+    "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "line": "-- capture_index_usage_snapshot: DELETE FROM public.index_usage_snapshots WHERE snapshot_date < current_date - interval '180 days';"
+   },
+   {
+    "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "line": "-- cleanup_old_login_attempts: DELETE FROM blocked_ips WHERE is_permanent = false AND expires_at < now() - interval '1 day';"
+   },
+   {
+    "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "line": "WHERE last_attempt_at < now() - interval '7 days';"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -184877,6 +184899,10 @@
    {
     "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -196605,7 +196631,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; v_arquivados bigint; v_protegidas CONSTANT text[] := ARRAY[ 'audit_logs', 'audit_logs_default', 'security_audit_logs', 'user_action_audit', 'auditoria_financeira', 'asaas_audit_trail', 'tax_audit_trail', 'elisao_creditos_auditoria', 'overlay_rejeicoes_auditoria', 'auth_logs', 'sso_login_attempts', 'scim_operations_log', 'ci_security_gate_events', 'integrity_alerts', 'historico_cobranca', 'historico_cobranca_whatsapp', 'historico_cobrancas_boletos', 'historico_conciliacao_ia', 'historico_analises_preditivas', 'historico_score_saude', 'logs_baixa_automatica', 'logs_conciliacao_re …",
@@ -197542,13 +197568,15 @@
    "cleanup_old_login_attempts": {
     "args": "",
     "returns": "integer",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT 0",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_deleted integer; BEGIN DELETE FROM login_attempts WHERE last_attempt_at < now() - interval '7 days'; GET DIAGNOSTICS v_deleted = ROW_COUNT; RETURN v_deleted; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "login_attempts"
+    ]
    },
    "cleanup_old_cron_logs": {
     "args": "",
@@ -197799,10 +197827,10 @@
     "args": "threshold_ms numeric DEFAULT 500",
     "returns": "TABLE(captured integer, deleted_old integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_captured INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; IF NOT pg_try_advisory_xact_lock(hashtext('capture_slow_queries')) THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_stat_statements') INTO v_has_pgss; IF NOT v_has_pgss THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; DELETE FROM public.slow_query_alerts WHERE captured_at < now() - INTERVAL '30 days'; GET DIAGNOSTICS v_deleted = ROW_COUNT; WITH slow AS ( SELECT s.queryid, LEFT(regexp_replace(s. …",
+    "body": "DECLARE v_captured INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; IF NOT pg_try_advisory_xact_lock(hashtext('capture_slow_queries')) THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_stat_statements') INTO v_has_pgss; IF NOT v_has_pgss THEN RETURN QUERY SELECT 0, 0; RETURN; END IF; v_deleted := 0; WITH slow AS ( SELECT s.queryid, LEFT(regexp_replace(s.query, '\\s+', ' ', 'g'), 2000) AS query_normalized, s.calls, ROUND(s.mean_exec_time::numeric, 3) AS mean_exe …",
     "raises": [
      "access denied: admin role required"
     ],
@@ -197997,11 +198025,13 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184508_86499a5b-e277-4fe2-a955-d67ed759500a.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inserted INTEGER := 0; v_updated INTEGER := 0; v_deleted INTEGER := 0; v_alertas INTEGER := 0; v_start TIMESTAMPTZ := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('snapshot_table_bloat')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; WITH ins AS ( INSERT INTO public.bloat_snapshots ( snapshot_date, table_name, live_rows, dead_rows, dead_ratio_pct, total_size_bytes, total_size_pretty, last_autovacuum, last_vacuum, autovacuum_count ) SELECT CURRENT_DATE, v.table_name::text, v.live_rows, v.dead_rows, v.dead_ratio_pct, v.total_size_bytes, v.total_size_pretty, v.last_autovacuum, v.last_vacuum, v.autovacuum_count FROM public.v_table …",
-    "raises": [],
+    "raises": [
+     "access denied: admin role required"
+    ],
     "tables": [
      "SET",
      "bloat_snapshots",
@@ -198032,7 +198062,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184854_6ab8025d-5b75-4c98-a13d-0a62322795d2.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start TIMESTAMPTZ := clock_timestamp(); v_alerts_qt INTEGER := 0; v_alerts_pgss INTEGER := 0; v_deleted INTEGER := 0; v_has_pgss BOOLEAN; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('detect_query_regressions')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; WITH recent AS ( SELECT COALESCE(rpc_name, table_name, operation) AS alert_key, operation, table_name, rpc_name, percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms)::numeric AS p95_ms, COUNT(*) AS n FROM public.query_telemetry WHERE created_at > now() - INTERVAL '15 minutes' AND operation NOT IN ('slow_query_capture','perf_alert','bloat_monitor') AND duration_ms IS NOT NULL GROUP BY 1, …",
@@ -199430,10 +199460,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260831153000_corrigir_12_erros_lint_funcoes.sql",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_linhas integer; BEGIN INSERT INTO public.index_usage_snapshots ( snapshot_date, schema_name, table_name, index_name, idx_scan, size_bytes, is_unique, is_primary ) SELECT current_date, s.schemaname, s.relname, s.indexrelname, s.idx_scan, pg_relation_size(s.indexrelid), i.indisunique, i.indisprimary FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' ON CONFLICT (snapshot_date, schema_name, index_name) DO UPDATE SET idx_scan = EXCLUDED.idx_scan, size_bytes = EXCLUDED.size_bytes; GET DIAGNOSTICS v_linhas = ROW_COUNT; DELETE FROM public.index_usage_snapshots WHERE snapshot_date < current_date - interval '180 days'; RETURN v_linhas; E …",
+    "body": "DECLARE v_linhas integer; BEGIN INSERT INTO public.index_usage_snapshots ( snapshot_date, schema_name, table_name, index_name, idx_scan, size_bytes, is_unique, is_primary ) SELECT current_date, s.schemaname, s.relname, s.indexrelname, s.idx_scan, pg_relation_size(s.indexrelid), i.indisunique, i.indisprimary FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid WHERE s.schemaname = 'public' ON CONFLICT (snapshot_date, schema_name, index_name) DO UPDATE SET idx_scan = EXCLUDED.idx_scan, size_bytes = EXCLUDED.size_bytes; GET DIAGNOSTICS v_linhas = ROW_COUNT; RETURN v_linhas; END",
     "raises": [],
     "tables": [
      "SET",
@@ -203650,11 +203680,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "function": "capture_slow_queries",
-    "msg": "access denied: admin role required",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "function": "definir_empresa_padrao",
     "msg": "Apenas administradores podem definir a empresa padrão",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
@@ -205033,6 +205058,16 @@
     "function": "r2top5_registra_tentativa_falha",
     "msg": "r2top5_registra_tentativa_falha: limite de requisicoes",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
+   },
+   {
+    "function": "capture_slow_queries",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
+   },
+   {
+    "function": "snapshot_table_bloat",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
    },
    {
     "function": "acesso_pode",
@@ -215973,6 +216008,7 @@
    "claim_silenciamentos_digest",
    "cleanup_log_tables",
    "cleanup_old_cron_logs",
+   "cleanup_old_login_attempts",
    "cleanup_pgss_baseline",
    "cleanup_rpc_observability_metrics",
    "clear_login_attempts",
@@ -314088,7 +314124,7 @@
   },
   "supabase/functions/calcular-slo-metrics-diario/index.ts": {
    "path": "supabase/functions/calcular-slo-metrics-diario/index.ts",
-   "lines": 182,
+   "lines": 177,
    "exports": [
     "interface MetricasSLO",
     "function montarUpsertSLO",
@@ -314115,7 +314151,6 @@
    ],
    "doc": "Edge: calcular-slo-metrics-diario Agrega métricas das últimas 24h e persiste snapshot em slo_metrics_diarias.",
    "temporal": [
-    "const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);",
     "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
    ],
    "uses_service_role": true
@@ -331602,6 +331637,21 @@
    "path": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "lines": 22
   },
+  "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql": {
+   "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "lines": 558,
+   "errors": [
+    ",\n    "
+   ],
+   "temporal": [
+    "-- capture_index_usage_snapshot: DELETE FROM public.index_usage_snapshots WHERE snapshot_date < current_date - interval '180 days';",
+    "-- cleanup_old_login_attempts: DELETE FROM blocked_ips WHERE is_permanent = false AND expires_at < now() - interval '1 day';",
+    "WHERE last_attempt_at < now() - interval '7 days';"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -331875,10 +331925,20 @@
   }
  },
  "git": {
-  "sha": "0cec697f01c830295b5ce1859b9c4c9cd9dfe8ec",
+  "sha": "47c53fa251559d924708126e6b0dfe0f6e53639f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "47c53fa",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(db): pausa rotinas de expurgo (#1376)",
+    "files": [
+     "supabase/functions/calcular-slo-metrics-diario/index.ts",
+     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
+    ]
+   },
    {
     "sha": "0cec697",
     "date": "2026-12-25",
@@ -332236,19 +332296,6 @@
      "supabase/functions/notify-performance-alert/index.test.ts",
      "supabase/functions/notify-performance-alert/index.ts"
     ]
-   },
-   {
-    "sha": "65d91b6",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)",
-    "files": [
-     "src/components/clientes/ClienteFormFields.tsx",
-     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-     "src/hooks/useCnpjaLookup.ts",
-     "src/hooks/useSituacaoCadastral.ts",
-     "supabase/functions/cnpja-lookup/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -332283,6 +332330,14 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     2
+   ],
+   [
+    "supabase/functions/calcular-slo-metrics-diario/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    1
    ],
    [
     "supabase/functions/_shared/validation.ts",
@@ -332322,14 +332377,6 @@
    ],
    [
     "supabase/functions/whatsapp-ai-analyzer/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-ai-analyzer/index.ts",
-    1
-   ],
-   [
-    "docs/AUDITORIA_TECNICA_20261223.md",
     1
    ]
   ]

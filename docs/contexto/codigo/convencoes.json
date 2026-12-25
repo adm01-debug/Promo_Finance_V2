@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): pausa rotinas de expurgo (#1376)",
    "fix(cnpja): declara somenteCache no CnpjaLookupSchema (FIS-35 quebrada em producao) (#1356)",
    "fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)",
    "chore: para de versionar o cache local do impeccable (#1345)",
-   "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)",
-   "feat: abre issue automatica quando uma verificacao reprova na main (#1333)"
+   "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

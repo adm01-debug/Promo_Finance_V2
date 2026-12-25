@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cec697f01` · branch `main` · 2026-12-25 15:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47c53fa251` · branch `main` · 2026-12-25 17:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -528,6 +528,7 @@
 - `claim_silenciamentos_digest`
 - `cleanup_log_tables`
 - `cleanup_old_cron_logs`
+- `cleanup_old_login_attempts`
 - `cleanup_pgss_baseline`
 - `cleanup_rpc_observability_metrics`
 - `clear_login_attempts`
