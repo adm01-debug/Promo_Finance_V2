@@ -98,6 +98,14 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // não o nome do helper.
   'eventos-inbox':
     /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+  // tarefas-api/index.ts:16 e tarefas-inbox/index.ts:18 — handlers do kit
+  // promo-tarefas autenticados pela assinatura HMAC (a comparação vive em
+  // promo-tarefas/assinatura.ts, chamada pelo handler); o segredo vem de
+  // PROMO_TAREFAS_WEBHOOK_SECRETS via lerSegredos, que falha fechado.
+  'tarefas-api':
+    /criarHandler\w*\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+  'tarefas-inbox':
+    /criarHandler\w*\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
   // index.ts:15-19 — despachante (cópia vendor do kit) construído com o segredo
   // de cron; a comparação do `x-cron-secret` em tempo constante (`iguais()`)
   // acontece em promo-tarefas/eventos.ts ANTES de qualquer leitura da fila.
@@ -156,13 +164,6 @@ const PENDENTES_AUDITORIA_ORIGEM: Record<string, string> = {
   'sso-initiate': 'Início de SSO, anterior ao login; auditar se o service_role é necessário.',
   'validate-ip-geo': 'Chamada antes da sessão existir (allowlist de IP/país no login).',
   'whatsapp-ia-proativo': 'Consome IA paga com service_role e nenhuma prova de origem.',
-  // Kit promo-tarefas (dono: sistema de tarefas). A prova de origem e a
-  // assinatura HMAC, conferida dentro de `_shared/promo-tarefas/http.ts`
-  // (`conferirAssinaturaCompativel`) e chamada por `criarHandlerApi` /
-  // `criarHandlerInbox` antes de qualquer escrita. O gate le o `index.ts`,
-  // por isso nao ve a chamada que vive no handler compartilhado.
-  'tarefas-api': 'Assinatura HMAC conferida em _shared/promo-tarefas/http.ts antes da escrita.',
-  'tarefas-inbox': 'Assinatura HMAC conferida em _shared/promo-tarefas/http.ts antes da escrita.',
 };
 
 function listarFuncoes(): string[] {

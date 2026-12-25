@@ -175,13 +175,14 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       return res({ error: 'Falha ao registrar convite' }, 500);
     }
 
-    // Envia e-mail via Resend (gateway connector)
+    // Envia e-mail direto pelo Resend (mesmo padrão das demais edges: api.resend.com).
+    // O gateway connector-gateway.lovable.dev exigia LOVABLE_API_KEY, que não existe
+    // neste projeto — o convite era gravado mas o e-mail nunca saía.
     const RESEND_API_KEY = deps.env('RESEND_API_KEY');
-    const LOVABLE_API_KEY = deps.env('LOVABLE_API_KEY');
-    const link = `${origin ?? 'https://app.lovable.app'}/contador/${signedJwt}`;
+    const link = `${origin ?? deps.env('APP_URL') ?? 'https://promofinance.app'}/contador/${signedJwt}`;
 
     let emailSent = false;
-    if (RESEND_API_KEY && LOVABLE_API_KEY) {
+    if (RESEND_API_KEY) {
       try {
         const html = `
         <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a">
@@ -194,14 +195,13 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           <p style="color:#64748b;font-size:12px">Se você não esperava este e-mail, ignore-o.</p>
         </div>`;
 
-        const resp = await fetch('https://connector-gateway.lovable.dev/resend/emails', {
+        const resp = await fetch('https://api.resend.com/emails', {
           method: 'POST',
-          // Etapa 183: gateway do Resend mudo prendia a edge ate o limite.
+          // Etapa 183: gateway mudo prendia a edge ate o limite.
           signal: AbortSignal.timeout(15_000),
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'X-Connection-Api-Key': RESEND_API_KEY,
+            Authorization: `Bearer ${RESEND_API_KEY}`,
           },
           body: JSON.stringify({
             from: deps.env('RESEND_FROM') ?? 'PromoFinance <onboarding@resend.dev>',

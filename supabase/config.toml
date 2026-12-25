@@ -486,6 +486,10 @@ verify_jwt = true
 [functions.eventos-despachante]
 verify_jwt = false
 
+# verify_jwt=false: API do sistema dono das tarefas (kit do promo-tarefas); a autenticação é o segredo de webhook (PROMO_TAREFAS_WEBHOOK_SECRETS) conferido no handler.
+
+# verify_jwt=false: inbox de eventos do sistema de tarefas (kit do promo-tarefas); a autenticação é o segredo de webhook (PROMO_TAREFAS_WEBHOOK_SECRETS) conferido no handler.
+
 # verify_jwt=false: recebedor de eventos de outros sistemas (kit do promo-tarefas, RB-004/RB-009); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
 [functions.eventos-inbox]
 verify_jwt = false

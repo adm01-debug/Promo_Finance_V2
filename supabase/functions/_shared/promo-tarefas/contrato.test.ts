@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 53 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 64 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 53);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
+  assertEquals(tipos.length, 64);   // kit.rota.teste v1 (teste de rota, 0.20.0) + 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1, ligacao.registrada v1, conversa.aberta v1
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -784,7 +784,7 @@ Deno.test('cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou no
 // --- 0.19.9: frete final (politica de frete ao cliente) ---
 Deno.test('frete_final.apurado: Loggi avisa o Champions do estimado x real por pedido, em numero', () => {
   assertEquals(registroDo('frete_final.apurado', 1)!.dono, 'Loggi_Flow_V2');
-  assertEquals(registroDo('frete_final.apurado', 1)!.destinos, ['Promo_Champions_V2.1']);
+  assertEquals(registroDo('frete_final.apurado', 1)!.destinos, ['Promo_Champions_V2.1', 'Promo_Finance_V2']);
   const frete = {
     ids: { champions_pedido_id: UUID_A },
     dados: { frete_estimado: 180, frete_real: 152.4, diferenca: -27.6, apurado_em: AGORA },
@@ -801,6 +801,33 @@ Deno.test('frete_final.apurado: Loggi avisa o Champions do estimado x real por p
   assertEquals(texto.ok, false);
   const idSolto = validarContrato('frete_final.apurado', 1, { ...frete, ids: { ...frete.ids, endereco: 'x' } });
   assertEquals(idSolto.ok, false);
+});
+
+// --- 0.19.17: frete final leva a transportadora e o frete que a empresa assumiu ---
+Deno.test('frete_final.apurado: transportadora e frete assumido sao opcionais, em numero nao negativo', () => {
+  const frete = {
+    ids: { champions_pedido_id: UUID_A, singu_transportadora_id: UUID_B },
+    dados: {
+      frete_estimado: 180, frete_real: 212.4, diferenca: 32.4, apurado_em: AGORA,
+      frete_cobrado: 150, frete_assumido_previsto: 30, frete_assumido_final: 62.4,
+    },
+  };
+  const r = validarContrato('frete_final.apurado', 1, frete);
+  assertEquals(r.ok, true, erro(r));
+  const zerado = validarContrato('frete_final.apurado', 1, { ...frete, dados: { ...frete.dados, frete_assumido_final: 0 } });
+  assertEquals(zerado.ok, true, erro(zerado));
+  const corridaUrbana = validarContrato('frete_final.apurado', 1, { ...frete, ids: { champions_pedido_id: UUID_A } });
+  assertEquals(corridaUrbana.ok, true, erro(corridaUrbana));
+  for (const campo of ['frete_cobrado', 'frete_assumido_previsto', 'frete_assumido_final']) {
+    const negativo = validarContrato('frete_final.apurado', 1, { ...frete, dados: { ...frete.dados, [campo]: -0.01 } });
+    assertEquals(negativo.ok, false, campo);
+    const texto = validarContrato('frete_final.apurado', 1, { ...frete, dados: { ...frete.dados, [campo]: 'R$ 30,00' } });
+    assertEquals(texto.ok, false, campo);
+  }
+  for (const id of ['', 42]) {
+    const idRuim = validarContrato('frete_final.apurado', 1, { ...frete, ids: { ...frete.ids, singu_transportadora_id: id } });
+    assertEquals(idRuim.ok, false, String(id));
+  }
 });
 
 // --- 0.19.11: frete e prazo no orcamento, inicio do prazo, data de despacho e excecao comercial ---
@@ -961,4 +988,201 @@ Deno.test('cliente.respondeu: Zapp avisa Champions e Gifts para parar a cadencia
   assertEquals(semHora.ok, false);
   const idSolto = validarContrato('cliente.respondeu', 1, { ...resposta, ids: { ...resposta.ids, telefone: 'x' } });
   assertEquals(idSolto.ok, false);
+});
+
+// --- 0.19.13: coleta autorizada e recebimento conferido ---
+Deno.test('compra.coleta_autorizada: Supply avisa Loggi e Finance que a compra esta liberada para coleta', () => {
+  const reg = registroDo('compra.coleta_autorizada', 1)!;
+  assertEquals(reg.dono, 'Promo_Supply_V2');
+  assertEquals(reg.destinos, ['Loggi_Flow_V2', 'Promo_Finance_V2']);
+  assertEquals(reg.chave_negocio, 'compra:{supply_pedido_compra_id}:coleta_autorizada');
+  assertEquals(reg.evento_matriz, 18);
+  const coleta = {
+    ids: { supply_pedido_compra_id: UUID_A },
+    dados: { autorizada_em: AGORA },
+  };
+  const minimo = validarContrato('compra.coleta_autorizada', 1, coleta);
+  assertEquals(minimo.ok, true, erro(minimo));
+  const completo = validarContrato('compra.coleta_autorizada', 1, {
+    ids: { ...coleta.ids, champions_pedido_id: UUID_B, singu_fornecedor_id: UUID_A },
+    dados: { autorizada_em: AGORA, volumes: 3, peso_kg: 12.5, tipo_coleta: 'externa', disponivel_a_partir_de: '2026-12-16' },
+  });
+  assertEquals(completo.ok, true, erro(completo));
+  const semCompra = validarContrato('compra.coleta_autorizada', 1, { ...coleta, ids: { champions_pedido_id: UUID_B } });
+  assertEquals(semCompra.ok, false);
+  const semHora = validarContrato('compra.coleta_autorizada', 1, { ...coleta, dados: { volumes: 1 } });
+  assertEquals(semHora.ok, false);
+  for (
+    const ruim of [
+      { volumes: 0 }, { volumes: 1.5 }, { peso_kg: -1 }, { tipo_coleta: 'motoboy' }, { disponivel_a_partir_de: '2026-02-30' },
+      { observacao: 'ligar antes' }, { valor_total: 100 }, { contato_nome: 'x' },
+    ]
+  ) {
+    const r = validarContrato('compra.coleta_autorizada', 1, { ...coleta, dados: { ...coleta.dados, ...ruim } });
+    assertEquals(r.ok, false, JSON.stringify(ruim));
+  }
+  const idSolto = validarContrato('compra.coleta_autorizada', 1, { ...coleta, ids: { ...coleta.ids, loggi_coleta_id: UUID_B } });
+  assertEquals(idSolto.ok, false);
+});
+
+Deno.test('recebimento.conferido: Estoki avisa Finance e Supply que o recebimento da compra foi conferido', () => {
+  const reg = registroDo('recebimento.conferido', 1)!;
+  assertEquals(reg.dono, 'Estoki_V2');
+  assertEquals(reg.destinos, ['Promo_Finance_V2', 'Promo_Supply_V2']);
+  assertEquals(reg.chave_negocio, 'recebimento:{estoki_recebimento_id}:conferido');
+  assertEquals(reg.evento_matriz, 21);
+  const recebimento = {
+    ids: { supply_pedido_compra_id: UUID_A, estoki_recebimento_id: UUID_B },
+    dados: { conferido_em: AGORA, com_divergencia: false },
+  };
+  const minimo = validarContrato('recebimento.conferido', 1, recebimento);
+  assertEquals(minimo.ok, true, erro(minimo));
+  const completo = validarContrato('recebimento.conferido', 1, {
+    ids: { ...recebimento.ids, champions_pedido_id: UUID_A },
+    dados: { conferido_em: AGORA, com_divergencia: true, volumes_recebidos: 0, quantidade_recebida: 499.5 },
+  });
+  assertEquals(completo.ok, true, erro(completo));
+  const semRecebimento = validarContrato('recebimento.conferido', 1, { ...recebimento, ids: { supply_pedido_compra_id: UUID_A } });
+  assertEquals(semRecebimento.ok, false);
+  const semCompra = validarContrato('recebimento.conferido', 1, { ...recebimento, ids: { estoki_recebimento_id: UUID_B } });
+  assertEquals(semCompra.ok, false);
+  const semDivergencia = validarContrato('recebimento.conferido', 1, { ...recebimento, dados: { conferido_em: AGORA } });
+  assertEquals(semDivergencia.ok, false);
+  for (
+    const ruim of [
+      { com_divergencia: 'nao' }, { volumes_recebidos: -1 }, { volumes_recebidos: 2.5 }, { quantidade_recebida: -1 },
+      { observacao: 'caixa amassada' }, { valor_total: 100 }, { conferente_nome: 'x' },
+    ]
+  ) {
+    const r = validarContrato('recebimento.conferido', 1, { ...recebimento, dados: { ...recebimento.dados, ...ruim } });
+    assertEquals(r.ok, false, JSON.stringify(ruim));
+  }
+});
+
+// --- 0.19.18: ocorrencia de fornecedor encerrada ---
+Deno.test('ocorrencia.resolvida: Supply avisa Finance e Estoki para tirar a retencao do saldo', () => {
+  const reg = registroDo('ocorrencia.resolvida', 1)!;
+  assertEquals(reg.dono, 'Promo_Supply_V2');
+  assertEquals(reg.destinos, ['Promo_Finance_V2', 'Estoki_V2']);
+  assertEquals(reg.chave_negocio, 'ocorrencia:{ocorrencia_id}:resolvida');
+  const base = {
+    ids: { supply_pedido_compra_id: UUID_A },
+    dados: { ocorrencia_id: UUID_B, resolvida_em: AGORA, desfecho: 'reposicao' },
+  };
+  const minimo = validarContrato('ocorrencia.resolvida', 1, base);
+  assertEquals(minimo.ok, true, erro(minimo));
+  const completo = validarContrato('ocorrencia.resolvida', 1, {
+    ids: { ...base.ids, champions_item_id: UUID_B, champions_pedido_id: UUID_A, singu_fornecedor_id: UUID_B },
+    dados: { ...base.dados, desfecho: 'abatimento', valor_abatimento: 120.5 },
+  });
+  assertEquals(completo.ok, true, erro(completo));
+  assertEquals(validarContrato('ocorrencia.resolvida', 1, { ...base, ids: {} }).ok, false);
+  for (const falta of ['ocorrencia_id', 'resolvida_em', 'desfecho']) {
+    const dados: Record<string, unknown> = { ...base.dados };
+    delete dados[falta];
+    assertEquals(validarContrato('ocorrencia.resolvida', 1, { ...base, dados }).ok, false, falta);
+  }
+  for (const ruim of [{ desfecho: 'outro' }, { valor_abatimento: -1 }, { resolucao: 'fornecedor aceitou' }, { contato_nome: 'x' }]) {
+    const r = validarContrato('ocorrencia.resolvida', 1, { ...base, dados: { ...base.dados, ...ruim } });
+    assertEquals(r.ok, false, JSON.stringify(ruim));
+  }
+});
+
+// --- 0.19.19: cadastro do Singu (empresa, contato e responsavel) ---
+const DESTINOS_CADASTRO = ['Promo_Champions_V2.1', 'Promo_Gifts_V4', 'Zapp_Web_V2', 'Promo_Finance_V2', 'Loggi_Flow_V2'];
+// O que fn_evento_empresa_dados manda para uma empresa so com o que o banco garante (o resto sai no jsonb_strip_nulls).
+const EMPRESA_MINIMA = { nome_crm: 'Empresa Exemplo', versao_registro: 0 };
+const EMPRESA_COMPLETA = {
+  ...EMPRESA_MINIMA,
+  cnpj: '00000000000191', cnpj_base: '00000000', razao_social: 'Empresa Exemplo Ltda', nome_fantasia: 'Exemplo',
+  status: 'ativo', ramo_atividade: 'Comercio', grupo_economico: 'Grupo Exemplo', grupo_economico_id: UUID_B,
+  is_matriz: true, matriz_id: UUID_B, e_cliente: true, e_fornecedor: false, e_transportadora: false,
+  website: 'https://exemplo.invalid', inscricao_estadual: 'ISENTO', inscricao_municipal: '0001',
+  natureza_juridica: '2062', porte_rf: 'DEMAIS', situacao_rf: 'ATIVA', regime_tributario: 'simples',
+  responsavel_id: UUID_A, criada_em: '2026-12-11T12:00:00.123456+00:00', atualizada_em: AGORA, versao_registro: 3,
+};
+const CONTATO_MINIMO = { responsavel_id: UUID_A, versao_registro: 0 };
+const CONTATO_COMPLETO = {
+  ...CONTATO_MINIMO,
+  nome_completo: 'Fulano de Tal', primeiro_nome: 'Fulano', ultimo_nome: 'de Tal', apelido: 'Fu', nome_tratamento: 'Sr.',
+  cargo: 'Comprador', departamento: 'Compras', email: 'fulano@exemplo.invalid', telefone: '+5500000000000',
+  whatsapp: '+5500000000000', linkedin: 'fulano-exemplo', instagram: 'fulano.exemplo',
+  criado_em: '2026-12-11T12:00:00.123456+00:00', atualizado_em: AGORA, versao_registro: 2,
+};
+
+Deno.test('cadastro do Singu: os 5 tipos tem dono, destinos e chave como o gatilho monta', () => {
+  const chaves: Record<string, string> = {
+    'empresa.criada': 'empresa:{singu_empresa_id}:criada',
+    'empresa.atualizada': 'empresa:{singu_empresa_id}:atualizada:{versao}:{epoch}',
+    'responsavel.alterado': 'empresa:{singu_empresa_id}:responsavel:{versao}:{epoch}',
+    'contato.criado': 'contato:{singu_contato_id}:criado',
+    'contato.atualizado': 'contato:{singu_contato_id}:atualizado:{versao}:{epoch}',
+  };
+  for (const [tipo, chave] of Object.entries(chaves)) {
+    const reg = registroDo(tipo, 1)!;
+    assertEquals(reg.dono, 'Singu_V2', tipo);
+    assertEquals(reg.destinos, DESTINOS_CADASTRO, tipo);
+    assertEquals(reg.evento_matriz, 3, tipo);
+    assertEquals(reg.chave_negocio, chave, tipo);
+  }
+});
+
+Deno.test('empresa.criada e empresa.atualizada: passa o recorte do produtor, minimo e completo', () => {
+  const ids = { singu_empresa_id: UUID_A };
+  for (const dados of [EMPRESA_MINIMA, EMPRESA_COMPLETA]) {
+    const criada = validarContrato('empresa.criada', 1, { ids, dados });
+    assertEquals(criada.ok, true, erro(criada));
+    const atualizada = validarContrato('empresa.atualizada', 1, { ids, dados: { ...dados, campos_alterados: ['nome_crm'] } });
+    assertEquals(atualizada.ok, true, erro(atualizada));
+  }
+  // exclusao e empresa.atualizada com deleted_at na lista e removida_em preenchido
+  const removida = validarContrato('empresa.atualizada', 1, {
+    ids, dados: { ...EMPRESA_MINIMA, removida_em: AGORA, campos_alterados: ['deleted_at'] },
+  });
+  assertEquals(removida.ok, true, erro(removida));
+  assertEquals(validarContrato('empresa.criada', 1, { ids: {}, dados: EMPRESA_MINIMA }).ok, false);
+  assertEquals(validarContrato('empresa.criada', 1, { ids: { ...ids, cnpj: '00000000000191' }, dados: EMPRESA_MINIMA }).ok, false);
+  assertEquals(validarContrato('empresa.criada', 1, { ids, dados: { versao_registro: 0 } }).ok, false);
+  assertEquals(validarContrato('empresa.atualizada', 1, { ids, dados: EMPRESA_MINIMA }).ok, false, 'sem campos_alterados');
+  for (const ruim of [{ status: 'prospect' }, { responsavel_id: 'nao-e-uuid' }, { e_cliente: 'sim' }, { campos_alterados: [] }]) {
+    const r = validarContrato('empresa.atualizada', 1, { ids, dados: { ...EMPRESA_MINIMA, campos_alterados: ['status'], ...ruim } });
+    assertEquals(r.ok, false, JSON.stringify(ruim));
+  }
+});
+
+Deno.test('responsavel.alterado: ganha, troca e perde responsavel passam; sem alterado_em reprova', () => {
+  const ids = { singu_empresa_id: UUID_A };
+  const base = { nome_crm: 'Empresa Exemplo', alterado_em: AGORA };
+  const casos = [
+    { ...base, responsavel_id: UUID_B, responsavel_nome: 'Vendedor Exemplo' },
+    { ...base, cnpj: '00000000000191', razao_social: 'Empresa Exemplo Ltda', responsavel_anterior_id: UUID_A, responsavel_anterior_nome: 'Outro Exemplo', responsavel_id: UUID_B, responsavel_nome: 'Vendedor Exemplo' },
+    { ...base, responsavel_anterior_id: UUID_A },   // ficou sem responsavel: o id novo nao vem
+  ];
+  for (const dados of casos) {
+    const r = validarContrato('responsavel.alterado', 1, { ids, dados });
+    assertEquals(r.ok, true, erro(r));
+  }
+  assertEquals(validarContrato('responsavel.alterado', 1, { ids, dados: { nome_crm: 'Empresa Exemplo' } }).ok, false);
+  assertEquals(validarContrato('responsavel.alterado', 1, { ids: {}, dados: base }).ok, false);
+  assertEquals(validarContrato('responsavel.alterado', 1, { ids, dados: { ...base, responsavel_id: 'x' } }).ok, false);
+});
+
+Deno.test('contato.criado e contato.atualizado: passa com e sem empresa; sem o id do contato reprova', () => {
+  const ids = { singu_contato_id: UUID_A, singu_empresa_id: UUID_B };
+  for (const dados of [CONTATO_MINIMO, CONTATO_COMPLETO]) {
+    const criado = validarContrato('contato.criado', 1, { ids, dados });
+    assertEquals(criado.ok, true, erro(criado));
+    const atualizado = validarContrato('contato.atualizado', 1, { ids, dados: { ...dados, campos_alterados: ['email', 'phone'] } });
+    assertEquals(atualizado.ok, true, erro(atualizado));
+  }
+  const semEmpresa = validarContrato('contato.criado', 1, { ids: { singu_contato_id: UUID_A }, dados: CONTATO_MINIMO });
+  assertEquals(semEmpresa.ok, true, erro(semEmpresa));
+  const removido = validarContrato('contato.atualizado', 1, {
+    ids, dados: { ...CONTATO_MINIMO, removido_em: AGORA, campos_alterados: ['deleted_at'] },
+  });
+  assertEquals(removido.ok, true, erro(removido));
+  assertEquals(validarContrato('contato.criado', 1, { ids: { singu_empresa_id: UUID_B }, dados: CONTATO_MINIMO }).ok, false);
+  assertEquals(validarContrato('contato.criado', 1, { ids, dados: { versao_registro: 0 } }).ok, false);
+  assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: CONTATO_MINIMO }).ok, false, 'sem campos_alterados');
+  assertEquals(validarContrato('contato.atualizado', 1, { ids, dados: { ...CONTATO_MINIMO, campos_alterados: [] } }).ok, false);
 });

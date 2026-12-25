@@ -168,13 +168,13 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sso-logout', 'json', 'jwt', false],
   ['sso-test-login', 'json', 'jwt', true],
   ['sso-validate-config', 'json', 'jwt', true],
-  ['tarefas-api', 'text', 'hmac', false], // RB-024: sistema dono das tarefas; HMAC x-timestamp + corpo
-  ['tarefas-inbox', 'text', 'hmac', false], // RB-024: recebe os eventos da malha e abre/conclui tarefas
   ['sync-aliquota-referencia', 'none', 'secret', false],
   ['sync-catalogo-cclasstrib', 'none', 'secret', false],
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
   ['sync-fundamentacao-legal', 'none', 'secret', false],
   ['sync-profile-to-bitrix', 'text', 'jwt', true],
+  ['tarefas-api', 'json', 'secret', false], // API do sistema dono das tarefas; HMAC pelo segredo do kit
+  ['tarefas-inbox', 'text', 'hmac', false], // recebedor do dono das tarefas; HMAC sobre x-timestamp + corpo
   ['upload-anexo', 'form', 'jwt', true],
   ['validar-token-contador', 'json', 'jwt', false],
   ['validate-ip-geo', 'json', 'public', false],

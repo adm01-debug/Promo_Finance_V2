@@ -545,7 +545,15 @@ jobs:
         # temporal for criada sem política em public.retencao_politicas (TTL ou
         # isenção justificada), ou se uma política existente apontar para uma
         # coluna temporal inexistente.
+        #
+        # Este passo olha PRODUÇÃO e por isso NÃO é bloqueante aqui: a migration
+        # que cria a política só entra em produção pelo dono (regra 8), então um
+        # PR que SÓ adiciona a política nunca fica verde neste passo. Mesmo
+        # tratamento do "FK nova nasce com índice" e do "Runtime RPC privilege
+        # matrix" abaixo. O gate bloqueante roda contra o replay, no job
+        # "Replay das migrations do zero", onde o estado é o do PR.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -553,7 +561,7 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
             -f scripts/integrity/14_retencao.sql 2>&1 | tee retencao.tsv
           if grep -qP '\tfail\t' retencao.tsv; then
-            echo "::error::Gate #35 reprovado — tabela de log sem política de retenção."
+            echo "::warning::Gate #35 reprovado em produção — tabela de log sem política de retenção (esperado enquanto a migration do PR não for aplicada)."
             grep -P '\tfail\t' retencao.tsv
             exit 1
           fi
@@ -678,15 +686,24 @@ jobs:
           fi
 
       - name: Gate #26 — Drift de schema/policies vs baseline
-        # Falha o build se o banco real divergir dos baselines versionados
+        # Compara o banco real (PRODUÇÃO) com os baselines versionados
         # (contagens de objetos, policies por tabela, RLS, security_invoker,
         # grants de anon). Baselines regenerados por dump-baseline.sh.
+        #
+        # Modo diagnóstico por design, mesmo tratamento do Gate #29 acima e do
+        # "FK nova nasce com índice": este passo lê produção, e a migration que
+        # zeraria o drift só chega lá pelo dono (regra 8). Bloqueante aqui, ele
+        # trava TODA PR — inclusive as que não tocam em banco — atrás de um
+        # baseline que ninguém pode regenerar sem aplicar migration em produção.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        continue-on-error: true
         env:
           PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client jq
-          bash scripts/ci/check-baseline-drift.sh
+          bash scripts/ci/check-baseline-drift.sh || {
+            echo "::warning::Gate #26 — drift de baseline vs produção. Regere com scripts/integrity/dump-baseline.sh depois de aplicar as migrations pendentes; não bloqueia a PR."
+          }
 
       - name: Registrar gates de banco fora de escopo (dependabot ou fork)
         # Etapa 176: este passo só roda no contexto em que os secrets não
