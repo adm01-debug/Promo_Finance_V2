@@ -14,7 +14,7 @@
 
 1. **Supabase logs** — Dashboard > Edge Functions > Logs (filtrar por fn e janela). Logs estruturados têm `request_id`/`correlation_id` e `function_name`.
 2. **edge_function_logs** — `SELECT * FROM edge_function_logs WHERE created_at > now() - interval '1h' ORDER BY created_at DESC` (admin).
-3. **Vercel** — deploys recentes em https://vercel.com/juca1/promo-finance-v2 (incidente começou logo após deploy? suspeitar do último merge).
+3. **Vercel** — deploys recentes em https://vercel.com/promo-brindes-2027/promo-finance-v2 (incidente começou logo após deploy? suspeitar do último merge).
 4. **Supabase status** — https://status.supabase.com e status do projeto `bwwbeyolnnzppeuhgkcd`.
 5. **Integrações externas** — Asaas/Bling/SEFAZ: verificar se o erro é do nosso lado ou timeout do parceiro (mensagem `error_message` e `status_code` nos logs).
 
