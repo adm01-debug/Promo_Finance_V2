@@ -3,6 +3,7 @@
 // Sentry só é inicializado se VITE_SENTRY_DSN estiver configurada (ver initSentry
 // em src/main.tsx); sem DSN, cai no fallback de console sem quebrar nada.
 import * as Sentry from '@sentry/react';
+import { criarTetoPorSessao, mascararTexto, mascararValor } from './sentryPrivacidade';
 
 interface ErrorContext {
   userId?: string;
@@ -56,7 +57,8 @@ const sentryTracker: ErrorTracker = {
   captureException: (error, context) => {
     if (sentryInitialized) {
       Sentry.captureException(error, {
-        user: context?.userId ? { id: context.userId, email: context.email } : undefined,
+        // Só o id: e-mail é dado de pessoa e não sai do sistema.
+        user: context?.userId ? { id: context.userId } : undefined,
         extra: context?.extra,
         tags: context?.tags,
       });
@@ -73,7 +75,7 @@ const sentryTracker: ErrorTracker = {
   },
   setUser: (user) => {
     if (sentryInitialized) {
-      Sentry.setUser(user);
+      Sentry.setUser(user ? { id: user.id } : null);
     }
     consoleTracker.setUser(user);
   },
@@ -127,8 +129,8 @@ export function reportErrorToTracker(error: Error, componentStack?: string) {
  * errorTracker continua caindo no fallback de console, sem quebrar a app.
  */
 // Redige tokens embutidos em path antes de qualquer saída (Sentry e
-// telemetria persistida) — /convite/:token e /contador/:token são
-// credenciais utilizáveis, não parâmetros de navegação. Decodifica
+// telemetria persistida) — /convite/:token, /contador/:token e
+// /portal/:token são credenciais utilizáveis, não parâmetros de navegação. Decodifica
 // URL-encoding (%2Fconvite%2F<token> em ?redirect=) e remove query/hash
 // por completo: GETs carregam busca digitada, CPF/CNPJ e e-mail, e o SDK
 // grava request.url cru mesmo com urlQueryParams:false.
@@ -142,7 +144,7 @@ export function redactPath(url: string): string {
   return u
     .split('#')[0]
     .split('?')[0]
-    .replace(/(\/(?:convite|contador)\/)[^/\s]+/gi, '$1[redacted]');
+    .replace(/(\/(?:convite|contador|portal)\/)[^/\s]+/gi, '$1[redacted]');
 }
 
 // Campos de span do Sentry v11 que carregam URL crua (attributes semânticos):
@@ -187,7 +189,38 @@ function redactText(text: string): string {
       tok.startsWith('/') || /^(?:https?|wss?|ftp):\/\//i.test(tok) ? redactPath(tok) : tok
     )
     .join('')
-    .replace(/(\/(?:convite|contador)\/)[^/\s]+/gi, '$1[redacted]');
+    .replace(/(\/(?:convite|contador|portal)\/)[^/\s]+/gi, '$1[redacted]');
+}
+
+// Texto livre: tokens de rota e query (redactText) + e-mail, CPF/CNPJ,
+// telefone, valores e chaves do Postgres (mascararTexto).
+function limparTexto(texto: string): string {
+  // A query sai depois da máscara: cortada antes, um valor com espaço deixaria
+  // meio telefone para trás, sem o formato que a máscara reconhece.
+  return redactText(mascararTexto(texto)).replace(
+    /((?:https?:\/\/|\/)[^\s?#"'<>]*)[?#][^\s"'<>)]*/g,
+    '$1'
+  );
+}
+
+function limparTrilha(b: Sentry.Breadcrumb): Sentry.Breadcrumb {
+  if (b.data) {
+    if (typeof b.data.url === 'string') b.data.url = redactPath(b.data.url);
+    if (b.category === 'navigation') {
+      if (typeof b.data.from === 'string') b.data.from = redactPath(b.data.from);
+      if (typeof b.data.to === 'string') b.data.to = redactPath(b.data.to);
+    }
+    b.data = mascararValor(b.data) as typeof b.data;
+  }
+  if (typeof b.message === 'string') {
+    // Trilha de clique descreve o elemento com aria-label/title/alt, que na
+    // tela financeira costumam levar nome de cliente ou fornecedor.
+    if (b.category?.startsWith('ui.')) {
+      b.message = b.message.replace(/\[(?:aria-label|title|alt|name)="[\s\S]*?"\]/g, '');
+    }
+    b.message = limparTexto(b.message);
+  }
+  return b;
 }
 
 export function initSentry(dsn: string | undefined, environment: string) {
@@ -198,32 +231,46 @@ export function initSentry(dsn: string | undefined, environment: string) {
   }
   if (sentryInitialized) return;
 
+  const cabeNoTetoDaSessao = criarTetoPorSessao();
+
   Sentry.init({
     dsn,
     environment,
-    // Amostragem conservadora: captura 100% dos erros (não são muitos eventos
-    // num SPA interno), mas só 10% das transações de performance para não
-    // gerar volume/custo desnecessário no plano do Sentry.
-    tracesSampleRate: 0.1,
-    // Forma de função: acrescenta o tracing às integrações PADRÃO do SDK
-    // (GlobalHandlers, Breadcrumbs, Dedupe, LinkedErrors etc.) em vez de
-    // substituí-las — passar um array literal aqui desliga a autocaptura
-    // padrão de erros não tratados (window.onerror/unhandledrejection).
-    integrations: (defaultIntegrations) => [
-      ...defaultIntegrations,
-      Sentry.browserTracingIntegration(),
-    ],
-    // Nunca deixa a autocaptura padrão do SDK coletar query string de URL —
-    // pode carregar CPF/CNPJ ou termo de busca digitado pelo usuário (ex.
-    // busca de clientes/fornecedores). Aplica-se a spans de tracing,
-    // breadcrumbs de fetch/XHR e request data uniformemente.
+    // Decisão do dono (25/12/2026): Sentry online e nenhuma informação de pessoa
+    // sai do sistema. Sistema financeiro: medição de desempenho desligada (spans
+    // levam o caminho de cada chamada) e sem gravação de tela.
+    tracesSampleRate: 0,
+    replaysSessionSampleRate: 0,
+    replaysOnErrorSampleRate: 0,
+    // GUARD: a partir do SDK 11 a coleta vem LIGADA por padrão (IP, cookies,
+    // cabeçalhos, corpo e query string). Cada categoria é desligada às claras.
     dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: { allow: ['user-agent'] },
+      httpBodies: [],
       urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      stackFrameVariables: false,
+    },
+    // Erro que nasce em extensão do navegador não é defeito nosso.
+    denyUrls: [/^chrome-extension:\/\//, /^moz-extension:\/\//, /^safari(-web)?-extension:\/\//],
+    // O que foi escrito no console pode trazer dado financeiro: essa trilha não sai.
+    beforeBreadcrumb(breadcrumb) {
+      return breadcrumb.category === 'console' ? null : limparTrilha(breadcrumb);
     },
     beforeSend(event) {
       // Nunca deixa vazar payload de request/response completo (pode conter
       // dado financeiro) — só stack trace e mensagem.
-      if (event.request) delete event.request.data;
+      if (event.request) {
+        delete event.request.data;
+        delete event.request.cookies;
+        delete event.request.query_string;
+      }
       if (event.request?.url) event.request.url = redactPath(event.request.url);
       // Referer cru carrega a URL da página anterior — um reload saindo de
       // /convite/:token vazaria o token neste header.
@@ -239,40 +286,41 @@ export function initSentry(dsn: string | undefined, environment: string) {
       if (typeof event.transaction === 'string') {
         event.transaction = redactPath(event.transaction);
       }
-      for (const b of event.breadcrumbs ?? []) {
-        if (b.category === 'navigation' && b.data) {
-          if (typeof b.data.from === 'string') b.data.from = redactPath(b.data.from);
-          if (typeof b.data.to === 'string') b.data.to = redactPath(b.data.to);
-        }
-        // Breadcrumbs de fetch/XHR carregam data.url CRUA — urlQueryParams
-        // não os cobre (GETs PostgREST embutem busca/CPF/e-mail no path+query).
-        if (b.data && typeof b.data.url === 'string') {
-          b.data.url = redactPath(b.data.url);
-        }
-        // Breadcrumbs de console carregam message + data.arguments crus —
-        // qualquer console.error com location.pathname vaza o token.
-        if (typeof b.message === 'string') b.message = redactText(b.message);
-        if (b.data && Array.isArray(b.data.arguments)) {
-          b.data.arguments = b.data.arguments.map((a) =>
-            typeof a === 'string' ? redactText(a) : a
-          );
-        }
+      if (event.breadcrumbs) {
+        event.breadcrumbs = event.breadcrumbs
+          .filter((b) => b.category !== 'console')
+          .map(limparTrilha);
       }
       // Mensagem do evento e valores das exceptions também são texto livre.
-      if (typeof event.message === 'string') event.message = redactText(event.message);
-      if (event.logentry?.message) event.logentry.message = redactText(event.logentry.message);
+      if (typeof event.message === 'string') event.message = limparTexto(event.message);
+      if (event.logentry) {
+        if (event.logentry.message) event.logentry.message = limparTexto(event.logentry.message);
+        delete event.logentry.params;
+      }
       for (const ex of event.exception?.values ?? []) {
-        if (typeof ex.value === 'string') ex.value = redactText(ex.value);
+        if (typeof ex.value === 'string') ex.value = limparTexto(ex.value);
+        if (ex.mechanism?.data) {
+          ex.mechanism.data = mascararValor(ex.mechanism.data) as typeof ex.mechanism.data;
+        }
       }
       // contexts.trace.data replica os attributes do root span (url.full etc.).
       redactSpanData(event.contexts?.trace?.data as Record<string, unknown> | undefined);
+      if (event.contexts) event.contexts = mascararValor(event.contexts) as typeof event.contexts;
+      if (event.tags) event.tags = mascararValor(event.tags) as typeof event.tags;
+      if (event.user) event.user = event.user.id === undefined ? {} : { id: event.user.id };
       // `extra` é preenchido por call-sites (reportEdgeError, withErrorTracking
       // etc.) que podem incluir corpo de resposta HTTP ou argumentos de função
       // com dado de negócio (valores, CPF/CNPJ). Sem forma de sanitizar o
       // conteúdo genericamente aqui, a opção segura é não enviar `extra`
       // nenhum ao Sentry — só stack trace, mensagem e tags estruturadas.
       if (event.extra) delete event.extra;
-      return event;
+      // Teto por aba: a cota de erros é uma só para todos os sistemas.
+      const primeiro = event.exception?.values?.[0];
+      const assinatura = `${primeiro?.type ?? ''}|${primeiro?.value ?? event.message ?? ''}`.slice(
+        0,
+        300
+      );
+      return cabeNoTetoDaSessao(assinatura) ? event : null;
     },
     // Transactions NÃO passam por beforeSend. No @sentry/react v11 o
     // traceLifecycle default é 'stream': spans são enviados em stream e
