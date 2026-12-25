@@ -330,7 +330,11 @@ export default function Alertas() {
               </TabsTrigger>
             </TabsList>
             <div className="flex items-center gap-2 px-1">
-              <Checkbox checked={isAllSelected} onChange={selectAll} />
+              <Checkbox
+                aria-label="Selecionar todos"
+                checked={isAllSelected}
+                onChange={selectAll}
+              />
               <span className="text-xs text-muted-foreground">Selecionar todos</span>
             </div>
           </div>

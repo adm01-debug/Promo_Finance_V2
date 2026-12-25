@@ -1,5 +1,5 @@
 // Service Worker for Push Notifications and Offline Cache
-const CACHE_NAME = 'promo-brindes-v4';
+const CACHE_NAME = 'promo-brindes-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -69,6 +69,8 @@ self.addEventListener('fetch', (event) => {
     return; // bypass SW entirely
   }
 
+  // O endereço destas páginas contém a chave de acesso: nada delas vai para o cache.
+  if (/^\/(portal|contador|convite)(\/|$)/i.test(url.pathname)) return;
 
   // Static assets - cache first, network fallback
   if (isStaticAsset(url)) {

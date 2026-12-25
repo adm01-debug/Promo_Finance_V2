@@ -156,7 +156,7 @@ export function AuditoriaLancamentosPanel({ empresaId, ano }: Props) {
             />
           </div>
           <Select value={operacao} onValueChange={(v) => setOperacao(v as typeof operacao)}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger aria-label="Operação" className="w-[180px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -167,7 +167,7 @@ export function AuditoriaLancamentosPanel({ empresaId, ano }: Props) {
             </SelectContent>
           </Select>
           <Select value={tabela} onValueChange={(v) => setTabela(v as typeof tabela)}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger aria-label="Tabela" className="w-[180px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

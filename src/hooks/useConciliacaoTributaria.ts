@@ -12,6 +12,7 @@ import {
   type CreditoParaConciliacao,
   type OperacaoParaConciliacao,
 } from '@/lib/conciliacao-tributaria';
+import { parseDateOnly } from '@/lib/formatters';
 
 export interface DiferencaConciliacao {
   id: string;
@@ -135,7 +136,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       // Filtrar NFs do período
       const nfsDoPerido =
         notasFiscais?.filter((nf) => {
-          const dataNf = new Date(nf.data_emissao ?? '');
+          const dataNf = parseDateOnly(nf.data_emissao ?? '');
           return dataNf.getFullYear() === ano && dataNf.getMonth() + 1 === mes;
         }) || [];
 

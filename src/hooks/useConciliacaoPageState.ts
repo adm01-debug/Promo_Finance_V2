@@ -237,13 +237,14 @@ export function useTransacoesBancariasSelecionadas(selectedBanco: string) {
 export function useDadosConciliacaoDaEmpresa() {
   const { currentEmpresaId } = useEmpresaScope();
   const escopo = [currentEmpresaId ?? undefined, { enabled: !!currentEmpresaId }] as const;
-  const { data: contasBancarias } = useContasBancarias(...escopo);
-  const { data: pagar } = useContasPagar(...escopo);
-  const { data: receber } = useContasReceber(...escopo);
+  const contasBancariasQuery = useContasBancarias(...escopo);
+  const pagarQuery = useContasPagar(...escopo);
+  const receberQuery = useContasReceber(...escopo);
   return {
     currentEmpresaId,
-    contasBancarias,
-    contasPagar: pagar?.rows ?? [],
-    contasReceber: receber?.rows ?? [],
+    contasBancarias: contasBancariasQuery.data,
+    contasPagar: pagarQuery.data?.rows ?? [],
+    contasReceber: receberQuery.data?.rows ?? [],
+    consultasBase: [contasBancariasQuery, pagarQuery, receberQuery],
   };
 }

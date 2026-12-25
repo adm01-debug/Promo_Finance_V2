@@ -125,7 +125,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
           <div className="grid gap-8 md:grid-cols-12 items-end">
             <div className="md:col-span-3 space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+                <Label className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                   Ano-Calendário
                 </Label>
                 {s.rascunhoRestaurado && (
@@ -138,6 +138,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
                 )}
               </div>
               <Input
+                aria-label="Ano"
                 type="number"
                 min={2010}
                 max={new Date().getFullYear()}

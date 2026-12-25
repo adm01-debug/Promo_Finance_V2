@@ -39,7 +39,10 @@ export function TablePagination({
           value={pageSize.toString()}
           onValueChange={(value) => onPageSizeChange(Number(value))}
         >
-          <SelectTrigger className="h-10 w-[80px] rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10">
+          <SelectTrigger
+            aria-label="Itens por página"
+            className="h-10 w-[80px] rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -90,8 +93,8 @@ export function TablePagination({
         <div className="flex items-center gap-1 px-4 bg-muted/50 dark:bg-card/5 h-10 rounded-xl border border-border dark:border-white/10">
           <span className="text-xs sm:text-sm whitespace-nowrap font-black">
             <span className="text-primary">{currentPage}</span>
-            <span className="text-muted-foreground/40 mx-1">/</span>
-            <span className="text-muted-foreground/60">{totalPages || 1}</span>
+            <span className="text-muted-foreground/80 mx-1">/</span>
+            <span className="text-muted-foreground/80">{totalPages || 1}</span>
           </span>
         </div>
 

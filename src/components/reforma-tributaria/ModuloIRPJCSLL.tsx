@@ -164,7 +164,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
             value={String(anoSelecionado)}
             onValueChange={(v) => setAnoSelecionado(Number(v))}
           >
-            <SelectTrigger className="w-[100px]">
+            <SelectTrigger aria-label="Ano" className="w-[100px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -196,7 +196,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                       setNovaApuracao((p) => ({ ...p, tipo: v }))
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Tipo de Apuração">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -212,7 +212,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                       value={String(novaApuracao.ano)}
                       onValueChange={(v) => setNovaApuracao((p) => ({ ...p, ano: Number(v) }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Ano">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -233,7 +233,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                           setNovaApuracao((p) => ({ ...p, trimestre: Number(v) }))
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger aria-label="Trimestre">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

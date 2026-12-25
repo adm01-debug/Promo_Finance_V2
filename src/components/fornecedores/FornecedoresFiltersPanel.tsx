@@ -55,7 +55,7 @@ export function FornecedoresFiltersPanel({
         badge="Filtros"
       >
         <Select value={statusFilter} onValueChange={onStatusChange}>
-          <SelectTrigger className="w-[130px] h-9">
+          <SelectTrigger aria-label="Status" className="w-[130px] h-9">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -66,7 +66,7 @@ export function FornecedoresFiltersPanel({
         </Select>
 
         <Select value={estadoFilter} onValueChange={onEstadoChange}>
-          <SelectTrigger className="w-[130px] h-9">
+          <SelectTrigger aria-label="Estado" className="w-[130px] h-9">
             <SelectValue placeholder="Estado" />
           </SelectTrigger>
           <SelectContent>

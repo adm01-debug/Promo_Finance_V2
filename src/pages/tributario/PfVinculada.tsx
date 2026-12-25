@@ -349,6 +349,7 @@ export default function PfVinculada() {
             </DialogDescription>
           </DialogHeader>
           <Input
+            aria-label="Valor"
             type="number"
             min={0}
             step={1000}

@@ -3,6 +3,7 @@
 // (supabase/functions/sefaz-manifestar/index.ts:143).
 import { useCertificadosDigitais } from './useCertificadosDigitais';
 import { useUserEmpresas } from './useUserEmpresas';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface CertificadoAtivoStatus {
   /** Há certificado ativo e dentro da validade em alguma empresa do usuário. */
@@ -16,7 +17,7 @@ export function useCertificadoAtivo(): CertificadoAtivoStatus {
   const empresaIds = (vinculos.data ?? []).map((vinculo) => vinculo.empresa_id);
   const certificados = useCertificadosDigitais(empresaIds);
 
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = todayISOLocal();
   const temCertificadoAtivo = (certificados.data ?? []).some(
     (cert) => cert.ativo && cert.valido_ate >= hoje
   );
