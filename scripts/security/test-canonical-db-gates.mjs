@@ -1056,7 +1056,9 @@ export async function runCanonicalDbGates({
         policyname,
         cmd,
         permissive,
-        pg_catalog.array_to_string(roles, ',') AS roles_csv
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        qual,
+        with_check
       FROM pg_catalog.pg_policies
       WHERE schemaname = 'public'
         AND (${EXPECTED_FIXED_POLICIES.map(
