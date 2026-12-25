@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c42dd8c80be95a8249bbc8b41ca1c25382b08e7a",
+  "commit": "4ac62cbc2687d31d5a9a1af1f6c53930d636c35e",
   "branch": "main",
-  "data_commit": "2026-12-25T06:17:51Z",
+  "data_commit": "2026-12-25T08:06:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4ac62cb",
+    "data": "2026-12-25",
+    "assunto": "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)"
+   },
+   {
+    "sha": "d317614",
+    "data": "2026-12-25",
+    "assunto": "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)"
+   },
+   {
+    "sha": "4a59d9a",
+    "data": "2026-12-25",
+    "assunto": "fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)"
+   },
    {
     "sha": "c42dd8c",
     "data": "2026-12-25",
@@ -116,24 +131,9 @@
     "sha": "1874020",
     "data": "2026-12-23",
     "assunto": "fix(fin12): centros_custo arquivavel em vez de apagado (#1319)"
-   },
-   {
-    "sha": "fd0b81c",
-    "data": "2026-12-23",
-    "assunto": "docs: registra auditoria tecnica das 20 dimensoes (nota 5.9/10) (#1327)"
-   },
-   {
-    "sha": "54a6eda",
-    "data": "2026-12-23",
-    "assunto": "chore: baseline de contagem de funções vai de 352 para 350 (#1334)"
-   },
-   {
-    "sha": "2d52951",
-    "data": "2026-12-23",
-    "assunto": "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)"
    }
   ],
-  "arquivos_mudados_7d": 241,
+  "arquivos_mudados_7d": 255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -184,42 +184,38 @@
     "mudancas": 59
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 52
-   },
-   {
     "pasta": "src/components/conciliacao",
     "mudancas": 52
    },
    {
     "pasta": "src/components/nfe",
     "mudancas": 51
+   },
+   {
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 50
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": ".env.example",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 380
+    "commits": 381
    },
    {
     "autor": "Copilot",
@@ -318,15 +318,11 @@
    {
     "autor": "validacao",
     "commits": 2
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5320,
+  "arquivos_total": 5322,
   "arquivos_codigo": 3447,
   "linhas_codigo": 591380,
   "rotas": 136,
@@ -343,7 +339,7 @@
   "testes": 1038,
   "workflows": 23,
   "scripts": 139,
-  "docs_md": 268
+  "docs_md": 269
  },
  "por_pasta": {
   "docs/auditoria": {

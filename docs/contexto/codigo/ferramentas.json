@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3297)",
    "SQL (1370)",
-   "Markdown (268)",
+   "Markdown (269)",
    "JavaScript (107)",
    "JSON (104)",
    "Python (46)",
@@ -1459,6 +1459,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/resgate-bd-docker",
    "arquivos_md": 1
   },
@@ -1729,7 +1733,7 @@
   "hosts_externos": [
    {
     "host": "api.resend.com",
-    "arquivos": 15
+    "arquivos": 16
    },
    {
     "host": "test.supabase.co",
@@ -1960,10 +1964,6 @@
     "arquivos": 1
    },
    {
-    "host": "app.lovable.app",
-    "arquivos": 1
-   },
-   {
     "host": "app.png",
     "arquivos": 1
    },
@@ -1997,10 +1997,6 @@
    },
    {
     "host": "ci.local",
-    "arquivos": 1
-   },
-   {
-    "host": "connector-gateway.lovable.dev",
     "arquivos": 1
    },
    {
@@ -2225,6 +2221,10 @@
    },
    {
     "host": "promo-finance-v2.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "promofinance.app",
     "arquivos": 1
    },
    {

@@ -1259,8 +1259,8 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "app.lovable.app",
-    "connector-gateway.lovable.dev"
+    "api.resend.com",
+    "promofinance.app"
    ],
    "usa_shared": [
     "assinatura.ts",

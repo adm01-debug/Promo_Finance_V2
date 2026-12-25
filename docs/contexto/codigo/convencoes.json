@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)",
+   "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)",
+   "fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)",
    "infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)",
-   "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)",
-   "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)",
-   "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)",
-   "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)"
+   "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

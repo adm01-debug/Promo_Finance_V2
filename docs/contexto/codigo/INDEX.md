@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42dd8c80be95a8249bbc8b41ca1c25382b08e7a` (2026-12-25T06:17:51Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ac62cbc2687d31d5a9a1af1f6c53930d636c35e` (2026-12-25T08:06:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1370), Markdown (268), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (29)
+- linguagens: TypeScript (3297), SQL (1370), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5320 |
+| arquivos_total | 5322 |
 | arquivos_codigo | 3447 |
 | linhas_codigo | 591380 |
 | rotas | 136 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1038 |
 | workflows | 23 |
 | scripts | 139 |
-| docs_md | 268 |
+| docs_md | 269 |
 
 ## Onde ficam as coisas
 - telas: src/pages (133)
@@ -506,17 +506,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (23)
-- env.manifest.json (18)
-- .github/workflows/ci.yml (14)
-- scripts/integrity/baseline/expected-policies.json (14)
+- scripts/integrity/baseline/schema-counts.json (22)
+- env.manifest.json (19)
+- .github/workflows/ci.yml (13)
+- scripts/integrity/baseline/expected-policies.json (13)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
-- docs/qa/05-PROGRESSO.md (11)
 - src/integrations/supabase/types.ts (11)
 - supabase/config.toml (10)
 - docs/ci/README.md (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
 - .env.example (8)
+- docs/qa/05-PROGRESSO.md (8)
 - package.json (8)
 - scripts/automation.config.json (8)
 - src/pages/AdminTelemetria.tsx (8)
@@ -691,10 +691,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (134 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-design (4), docs/migracao (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
+- subpastas de docs/: docs/archive (16), docs/auditoria (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-design (4), docs/migracao (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/api (1), docs/auditoria-20260912 (1), docs/contratos (1), docs/evidencias (1), docs/ops (1), docs/plano-execucao-2026-12-25 (1), docs/resgate-bd-docker (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `4ac62cb` fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)
+- 2026-12-25 `d317614` chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)
+- 2026-12-25 `4a59d9a` fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)
 - 2026-12-25 `c42dd8c` infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)
 - 2026-12-25 `479ab2a` fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)
 - 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
@@ -707,9 +710,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `d3a86e3` fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)
 - 2026-12-24 `815e77d` fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)
 - 2026-12-24 `6fdcf39` fix: plano de design sem a tela de Compras, desligada na main (#1360)
-- 2026-12-24 `90c6209` chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)
-- 2026-12-24 `d770b99` feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)
-- 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
