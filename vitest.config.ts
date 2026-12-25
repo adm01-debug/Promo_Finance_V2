@@ -64,6 +64,8 @@ export default defineConfig({
         '**/index.ts',
         'src/main.tsx',
         'src/vite-env.d.ts',
+        // Cópia do kit: os testes dela não rodam aqui (ver `exclude` acima).
+        'src/vendor/**',
       ],
       // Trava de não-regressão calibrada à cobertura REAL medida em 2026-09-13:
       // 71,76% linhas / 70,58% statements / 63,57% funções / 64,70% branches.
