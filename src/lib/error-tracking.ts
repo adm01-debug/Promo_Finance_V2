@@ -3,7 +3,13 @@
 // Sentry só é inicializado se VITE_SENTRY_DSN estiver configurada (ver initSentry
 // em src/main.tsx); sem DSN, cai no fallback de console sem quebrar nada.
 import * as Sentry from '@sentry/react';
-import { criarTetoPorSessao, mascararTexto, mascararValor } from './sentryPrivacidade';
+import {
+  criarTetoPorSessao,
+  limparSpan,
+  limparTexto as mascararELimpar,
+  mascararTexto,
+  mascararValor,
+} from './sentryPrivacidade';
 
 interface ErrorContext {
   userId?: string;
@@ -192,15 +198,10 @@ function redactText(text: string): string {
     .replace(/(\/(?:convite|contador|portal)\/)[^/\s]+/gi, '$1[redacted]');
 }
 
-// Texto livre: tokens de rota e query (redactText) + e-mail, CPF/CNPJ,
-// telefone, valores e chaves do Postgres (mascararTexto).
+// Texto livre: máscara e corte de query (sentryPrivacidade) e, por fim, o
+// corte por caminho já existente (redactText).
 function limparTexto(texto: string): string {
-  // A query sai depois da máscara: cortada antes, um valor com espaço deixaria
-  // meio telefone para trás, sem o formato que a máscara reconhece.
-  return redactText(mascararTexto(texto)).replace(
-    /((?:https?:\/\/|\/)[^\s?#"'<>]*)[?#][^\s"'<>)]*/g,
-    '$1'
-  );
+  return mascararTexto(redactText(mascararELimpar(texto)));
 }
 
 function limparTrilha(b: Sentry.Breadcrumb): Sentry.Breadcrumb {
@@ -212,14 +213,7 @@ function limparTrilha(b: Sentry.Breadcrumb): Sentry.Breadcrumb {
     }
     b.data = mascararValor(b.data) as typeof b.data;
   }
-  if (typeof b.message === 'string') {
-    // Trilha de clique descreve o elemento com aria-label/title/alt, que na
-    // tela financeira costumam levar nome de cliente ou fornecedor.
-    if (b.category?.startsWith('ui.')) {
-      b.message = b.message.replace(/\[(?:aria-label|title|alt|name)="[\s\S]*?"\]/g, '');
-    }
-    b.message = limparTexto(b.message);
-  }
+  if (typeof b.message === 'string') b.message = limparTexto(b.message);
   return b;
 }
 
@@ -271,20 +265,15 @@ export function initSentry(dsn: string | undefined, environment: string) {
         delete event.request.cookies;
         delete event.request.query_string;
       }
-      if (event.request?.url) event.request.url = redactPath(event.request.url);
-      // Referer cru carrega a URL da página anterior — um reload saindo de
-      // /convite/:token vazaria o token neste header.
-      const headers = event.request?.headers;
-      if (headers) {
-        for (const k of Object.keys(headers)) {
-          if (k.toLowerCase() === 'referer' && typeof headers[k] === 'string') {
-            headers[k] = redactPath(headers[k]);
-          }
-        }
+      if (event.request?.url) event.request.url = limparTexto(redactPath(event.request.url));
+      // Referer cru carrega a URL da página anterior (com código de convite ou
+      // busca digitada): não sai de forma nenhuma.
+      for (const k of Object.keys(event.request?.headers ?? {})) {
+        if (/^referr?er$/i.test(k)) delete event.request!.headers![k];
       }
       // Rota da transação no evento de erro também carrega o path cru.
       if (typeof event.transaction === 'string') {
-        event.transaction = redactPath(event.transaction);
+        event.transaction = limparTexto(redactPath(event.transaction));
       }
       if (event.breadcrumbs) {
         event.breadcrumbs = event.breadcrumbs
@@ -334,18 +323,20 @@ export function initSentry(dsn: string | undefined, environment: string) {
         span.name = redactPath(span.name);
       }
       redactSpanData(span.attributes as Record<string, unknown> | undefined);
-      return span;
+      return limparSpan(span);
     },
     beforeSendTransaction(event) {
       if (typeof event.transaction === 'string') {
-        event.transaction = redactPath(event.transaction);
+        event.transaction = limparTexto(redactPath(event.transaction));
       }
-      if (event.request?.url) event.request.url = redactPath(event.request.url);
+      if (event.request?.url) event.request.url = limparTexto(redactPath(event.request.url));
       for (const span of event.spans ?? []) {
         if (typeof span.description === 'string') {
           span.description = redactPath(span.description);
         }
         redactSpanData(span.data as Record<string, unknown> | undefined);
+        if (typeof span.description === 'string') span.description = limparTexto(span.description);
+        if (span.data) span.data = mascararValor(span.data) as typeof span.data;
       }
       return event;
     },
