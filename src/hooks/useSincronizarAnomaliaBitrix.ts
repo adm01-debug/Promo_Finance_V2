@@ -5,6 +5,12 @@ import { logger } from '@/lib/logger';
 import { useLogAudit } from './useAuditLog';
 
 export type EventoBitrix = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
+<<<<<<< HEAD
+=======
+
+/** Nome antigo mantido: `AnomaliasList` importa `EventoAnomalia`. */
+export type EventoAnomalia = EventoBitrix;
+>>>>>>> 51dbf0352 (feat(bitrix24): revisão de anomalia e tarefa de elisão no Registro Operacional nativo)
 
 interface SyncResponse {
   success?: boolean;
