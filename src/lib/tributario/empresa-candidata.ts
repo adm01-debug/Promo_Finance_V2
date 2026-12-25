@@ -34,7 +34,7 @@ export interface EmpresaCadastrada {
    * (`public.empresas.credito_icms`). NULL = nunca informado.
    */
   credito_icms?: number | null;
-<<<<<<< ours
+<<<<<<< HEAD
 =======
   /**
    * Margem média histórica em pontos percentuais, derivada de
@@ -42,7 +42,7 @@ export interface EmpresaCadastrada {
    * Não existe coluna em `empresas`: é calculada, não cadastrada.
    */
   margem_media?: number | null;
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
 }
 
 export interface CandidatasDoFormulario {
@@ -80,7 +80,7 @@ export function rbt12Valido(valor: number | null | undefined): number | undefine
  * contrário de `rbt12Valido`. Só ausência/NaN viram `undefined`, para o motor
  * distinguir "sem crédito" de "nunca informado".
  */
-<<<<<<< ours
+<<<<<<< HEAD
 =======
 /**
  * Margem média declarada: aceita negativa e zero, que são resultados reais.
@@ -91,7 +91,7 @@ export function margemMediaValida(valor: number | null | undefined): number | un
   return valor;
 }
 
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
 export function creditoIcmsValido(valor: number | null | undefined): number | undefined {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0) return undefined;
   return valor;
@@ -111,10 +111,10 @@ export function empresasParaCandidatas(
       regime: regime ?? 'lucro_real',
       rbt12: rbt12Valido(empresa.rbt12),
       creditoIcms: creditoIcmsValido(empresa.credito_icms),
-<<<<<<< ours
+<<<<<<< HEAD
 =======
       margemMedia: margemMediaValida(empresa.margem_media),
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
       ativa: empresa.ativo ?? true,
     };
   });

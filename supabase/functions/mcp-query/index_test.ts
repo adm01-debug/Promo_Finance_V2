@@ -489,7 +489,7 @@ Deno.test('handler limita body e resposta do proxy admin', async () => {
   assertEquals(respostaResposta.status, 502);
 });
 
-<<<<<<< ours
+<<<<<<< HEAD
 Deno.test(
   'handler aceita rotas admin allowlisted de leitura e recusa as destrutivas (FIN-02)',
   async () => {
@@ -543,7 +543,7 @@ Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker',
         path: 'storage/v1/object/arquivos',
         method: 'DELETE',
         body: { prefixes: ['empresa-1/', 'empresa-2/tmp/'] },
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
       },
     });
 
@@ -562,7 +562,7 @@ Deno.test('handler aceita rotas admin allowlisted realmente usadas pelo worker',
       })
     );
 
-<<<<<<< ours
+<<<<<<< HEAD
     // FIN-02: esvaziar bucket e apagar objetos nunca sao liberados, mesmo com
     // MCP_ALLOW_WRITE=true - as rotas ficam permanentemente bloqueadas.
     assertEquals(respostaEsvaziarBucket.status, 403);
@@ -581,7 +581,7 @@ Deno.test('handler exige contrato explícito para DELETE storage/v1/object/<buck
     supabaseUrl: 'https://supabase.local',
     fetchImpl: async () => new Response('{}'),
   });
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
 
 Deno.test(
   'DELETE storage/v1/object/<bucket> responde 403 antes de validar contrato (FIN-02)',

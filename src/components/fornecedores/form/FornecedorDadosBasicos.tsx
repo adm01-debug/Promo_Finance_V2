@@ -3,15 +3,11 @@ import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-<<<<<<< ours
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
 import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
 import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
-=======
-import { SeloCnpj } from '@/components/shared/SeloCnpj';
->>>>>>> theirs
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';

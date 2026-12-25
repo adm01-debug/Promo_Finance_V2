@@ -215,13 +215,8 @@ const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'sync-catalogo-cclasstrib/index.ts': 4,
   'sync-catalogo-ncm-nbs/index.ts': 2,
   'sync-fundamentacao-legal/index.ts': 2,
-<<<<<<< ours
   'sync-profile-to-bitrix/index.ts': 7,
   'validar-token-contador/index.ts': 8,
-=======
-  'sync-profile-to-bitrix/index.ts': 6,
-  'validar-token-contador/index.ts': 9,
->>>>>>> theirs
   'whatsapp-ia-proativo/index.ts': 17,
 };
 

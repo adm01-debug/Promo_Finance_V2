@@ -136,7 +136,7 @@ const PAPEIS_CADASTRO_EXTERNO = new Set([
 
 /** FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
  * membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
-<<<<<<< ours
+<<<<<<< HEAD
  * listagem exige papel com acesso comercial/operacional no vínculo ativo. */
 async function temPapelDeCadastro(
   client: SupabaseClient,
@@ -170,7 +170,7 @@ async function temPapelDeCadastro(client: SupabaseClient): Promise<boolean> {
   if (erroVinculos) return false;
   for (const linha of (vinculos ?? []) as Array<{ role: string | null }>) {
     if (linha.role) papeis.add(linha.role);
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
   }
 
   // Papel global (`user_roles`), usado por admin/master.
@@ -233,11 +233,11 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
       // FIN-01: a chave de serviço do cadastro externo ignora RLS, e antes qualquer
       // membro ativo podia paginar a base inteira de clientes/fornecedores. Agora a
       // listagem exige papel com acesso comercial/operacional.
-<<<<<<< ours
+<<<<<<< HEAD
       if (!(await temPapelDeCadastro(localSupabase, vinculosAtivos))) {
 =======
       if (!(await temPapelDeCadastro(localSupabase))) {
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
         return problem(
           req,
           'FORBIDDEN',
@@ -255,7 +255,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         .trim()
         .slice(0, 100);
       const page = parseInt(url.searchParams.get('page') || '1');
-<<<<<<< ours
+<<<<<<< HEAD
       const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 50);
 =======
       // Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50
@@ -264,7 +264,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1),
         200
       );
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
       const offset = (page - 1) * limit;
 
       if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {
@@ -328,11 +328,11 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
 
       // FIN-01: `*` trazia a linha inteira da empresa externa (e-mails, telefones,
       // campos internos). Só vai para o navegador a lista mínima usada pela UI.
-<<<<<<< ours
+<<<<<<< HEAD
       const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade,observacoes${isCliente ? ',vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
 =======
       const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade${isCliente ? ',observacoes,vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
 
       // Measure external query time
       const queryStart = performance.now();

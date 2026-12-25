@@ -147,7 +147,7 @@ Deno.serve(
 
       // Cliente admin para cache e rate limit
       const admin = createClient(supabaseUrl, serviceRoleKey);
-<<<<<<< ours
+<<<<<<< HEAD
 
       // `somenteCache`: o cadastro já aberto quer só a situação já conhecida —
       // não gasta rate limit nem chama o provedor.
@@ -155,7 +155,7 @@ Deno.serve(
       // 1) Cache persistente — `force` é reconsulta manual: pula o cache (o rate limit segue valendo).
       // FIS-35: `somenteCache` — o cadastro já aberto só quer a situação
       // já conhecida: não gasta rate limit nem chama o provedor.
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
       const somenteCache = validation.data.somenteCache === true;
       // `force`: reconsulta manual — pula o cache, mas o rate limit segue valendo.
       const forcarReconsulta = validation.data.force === true;
@@ -187,11 +187,11 @@ Deno.serve(
       }
 
       if (somenteCache) {
-<<<<<<< ours
+<<<<<<< HEAD
         // Sem cache: o cadastro fica sem badge em vez de consumir cota do provedor.
 =======
         // Sem cache: o cadastro fica sem selo em vez de consumir cota do provedor.
->>>>>>> theirs
+>>>>>>> origin/claude/feat-bitrix-absorve-1268-resgate-240108-1930
         logger.info('cache_miss_somente_cache', {
           duration_ms: Date.now() - t0,
           status_code: 200,
