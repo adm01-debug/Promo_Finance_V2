@@ -81637,9 +81637,13 @@
             {
               "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"
@@ -88702,7 +88706,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 229,
+          "code_total_files": 230,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -90149,9 +90153,13 @@
             {
               "file": "supabase/migrations/20260723123522_d6b8d22c-f32c-4adb-b70d-34c526113dc6.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [
             "14:monitor-table-bloat-daily"
           ],
@@ -91052,9 +91060,13 @@
             {
               "file": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"
