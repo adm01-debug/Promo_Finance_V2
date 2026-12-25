@@ -77,6 +77,7 @@ Decisões e insumos que só o dono pode dar. Os executores são agentes de IA: n
 - Opções: (A) cadastrar agora o que a etapa E003 mostrar que falta — sem contrato novo; destrava boleto/PIX, Bling, e-mails, IA e a conferência do deploy. (B) deixar sem credencial — custo zero, e essas integrações continuam paradas.
 - Recomendação: (A) para o que a empresa usa hoje; o que não usa mais (a auditoria cita o Bitrix24) sai da lista de obrigatórios em vez de ganhar credencial.
 - Etapas bloqueadas: E038–E039, E056, E184
+- Esperam junto, por dependerem dessas: E044–E045, E124, E149–E150, E176–E178, E182
 - Se não houver resposta: a E003 só lista os nomes que faltam; nada é cadastrado e as etapas bloqueadas esperam.
 
 **D05 — Por onde a empresa vai emitir NF-e com IBS/CBS (o grupo é obrigatório desde 03/08/2026)**
@@ -93,6 +94,7 @@ Decisões e insumos que só o dono pode dar. Os executores são agentes de IA: n
 - Opções: Para cada rotina (relatório diário de anomalias, despacho de alertas, relatórios agendados, resumo financeiro diário, análise preditiva, token de mapa): (A) ligar — roda todo dia, envia e-mail e pode consumir IA; (B) apagar a função. Para a fila manual de cobrança, que hoje nada alimenta: (A) aposentar — a régua automática já envia e registra direto; (B) passar a alimentar e agendar a fila.
 - Recomendação: ligar o relatório de anomalias, o despacho de alertas e os relatórios agendados (são avisos que hoje não saem); resumo diário e análise preditiva só depois do teto de IA (D25); apagar o token de mapa se nenhuma tela usar mapa; aposentar a fila manual de cobrança.
 - Etapas bloqueadas: E041–E042, E044, E182
+- Esperam junto, por dependerem dessas: E045
 - Se não houver resposta: nenhuma rotina é agendada, nenhuma função é apagada e a fila manual fica como está.
 
 **D04 — Certificado digital A1 de cada empresa**
@@ -101,6 +103,7 @@ Decisões e insumos que só o dono pode dar. Os executores são agentes de IA: n
 - Opções: (A) cadastrar o .pfx e a senha na tela Certificados Digitais — as notas de fornecedor passam a entrar sozinhas no contas a pagar. (B) não cadastrar — a captação segue parada desde julho e o alerta de hora em hora continua.
 - Recomendação: (A).
 - Etapas bloqueadas: E050
+- Esperam junto, por dependerem dessas: E176–E178
 - Se não houver resposta: a captação continua parada; a E050 fica bloqueada.
 
 **D26 — Ambiente de ensaio (staging) antes de produção**
@@ -117,6 +120,7 @@ Decisões e insumos que só o dono pode dar. Os executores são agentes de IA: n
 - Opções: (A) baseline novo a partir do banco real de produção — o histórico antigo de migrations é arquivado. (B) corrigir objeto a objeto mantendo as 1.267 migrations.
 - Recomendação: (A), depois da medição da E066; resolve de uma vez a pendência das migrations 001–003 (D29).
 - Etapas bloqueadas: E068
+- Esperam junto, por dependerem dessas: E189
 - Se não houver resposta: a E066 mede e a E067 liga o alarme de diferença; a reconciliação (E068) espera.
 
 **D08 — Cobrança por WhatsApp: quem envia a mensagem**
@@ -348,6 +352,7 @@ Como este repositório funciona (necessário para cumprir os checklists):
 - **Deploy do front:** merge na `main` publica na Vercel (time `promo-brindes-2027`). "Deploy confirmado" = id do deploy de produção com estado pronto.
 - **Deploy de Edge Function:** só pelo workflow `functions-deploy.yml` (manual, environment `Production-Ops`, com aprovação do dono). Mergear a PR não publica a função.
 - **Banco de produção:** projeto Supabase `bwwbeyolnnzppeuhgkcd`. DDL só com aprovação: arquivo em `supabase/migrations/` com timestamp estritamente maior que o último + aplicação registrada no ledger. Nunca `supabase_apply_migration` fora do fluxo do `AGENTS.md`. `CREATE INDEX` sem `CONCURRENTLY`; views com `security_invoker = true`; isolamento por `empresa_acessivel(empresa_id)`.
+- **Etapa bloqueada não para o resto:** só espera quem depende dela. As verificações de onda e as etapas E191–E200 rodam quando cada etapa anterior estiver `✅ concluída`, `⛔ bloqueada — motivo` ou `↩️ revertida`, e registram as bloqueadas.
 - **Etapas de banco de uma mesma onda não rodam em paralelo:** o gate de colisão de migration (#1331) reprova timestamp fora de ordem.
 - **Comandos de verificação local:** `bun run test:run` · `bun run type-check` · `bun run lint:strict` · `bun run test:e2e`.
 - **Marcas usadas nas etapas:** `🔄` = o arquivo mudou ou há PR aberta depois da auditoria; revalide antes. `⚠️ confirmar na execução` = fato que o planejador não confirmou; confirmar é item do checklist.
@@ -361,7 +366,7 @@ Como este repositório funciona (necessário para cumprir os checklists):
 | Onda 1 | Nenhuma tela ou documento promete o que o sistema não faz | E006–E016 (11) | E001, E004 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E016 fecha a onda |
 | Onda 2 | O imposto calculado e mostrado bate com a regra oficial | E017–E033 (17) | E001, E005 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E033 fecha a onda |
 | Onda 3 | As rotinas, integrações e deploys que deveriam rodar passam a rodar e a avisar quando falham | E034–E057 (24) | E001, E003–E005 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E057 fecha a onda |
-| Onda 4 | O que foi construído e ficou solto é ligado ou sai do código | E058–E065 (8) | E001, E004–E005, E034, E041 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E065 fecha a onda |
+| Onda 4 | O que foi construído e ficou solto é ligado ou sai do código | E058–E065 (8) | E001, E004–E005, E034 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E065 fecha a onda |
 | Onda 5 | O banco do repositório volta a ser o de produção e o CI passa a barrar o que hoje escapa | E066–E094 (29) | E001–E002, E005, E036 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E094 fecha a onda |
 | Onda 6 | Cada empresa só vê e altera o que é dela, e o acesso de produção fica protegido | E095–E125 (31) | E002, E005, E039, E043, E083 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E125 fecha a onda |
 | Onda 7 | Títulos, caixa, cobrança e contabilidade fecham sem duplicar, sem sumir e com rastro | E126–E160 (35) | E005, E031, E034, E038, E043, E053 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E160 fecha a onda |
@@ -566,7 +571,6 @@ graph LR
   E001 -.-> E058
   E001 -.-> E059
   E001 -.-> E060
-  E041 -.-> E060
   E001 -.-> E061
   E004 -.-> E063
   E034 -.-> E063
@@ -582,7 +586,6 @@ graph LR
   E004(["E004 · Preparação"])
   E005(["E005 · Preparação"])
   E034(["E034 · Onda 3"])
-  E041(["E041 · Onda 3"])
 ```
 
 **Onda 5**
@@ -723,11 +726,10 @@ graph LR
   E107 --> E108
   E043 -.-> E111
   E101 --> E114
-  E104 --> E116
+  E101 --> E116
   E115 --> E116
   E002 -.-> E117
   E101 --> E118
-  E116 --> E119
   E118 --> E119
   E119 --> E120
   E083 -.-> E122
@@ -823,13 +825,13 @@ graph LR
   E132 --> E135
   E135 --> E136
   E131 --> E137
-  E136 --> E138
+  E135 --> E138
   E034 -.-> E139
   E138 --> E139
   E139 --> E140
   E138 --> E141
   E141 --> E142
-  E141 --> E143
+  E138 --> E143
   E143 --> E144
   E144 --> E145
   E144 --> E147
@@ -841,7 +843,7 @@ graph LR
   E129 --> E154
   E153 --> E154
   E031 -.-> E157
-  E152 --> E158
+  E147 --> E158
   E158 --> E159
   E126 --> E160
   E127 --> E160
@@ -986,11 +988,8 @@ graph LR
   E190["E190 · Verificação da Onda 9 em produção"]
   E044 -.-> E182
   E014 -.-> E183
-  E182 --> E183
   E038 -.-> E184
-  E068 -.-> E186
   E185 --> E186
-  E186 --> E188
   E187 --> E188
   E068 -.-> E189
   E188 --> E189
@@ -2584,7 +2583,7 @@ graph LR
 ### E060 — Confirmação de envio na régua de cobrança e remoção do hook de etapa duplicado
 
 - **Rastreio:** COB-07 (auditoria 14/12)
-- **Onda / ordem:** Onda 4 · depois de E001, E041 · paralelizável com E058, E059, E061
+- **Onda / ordem:** Onda 4 · depois de E001 · paralelizável com E058, E059, E061
 - **Objetivo de negócio:** a equipe passa a registrar o que foi de fato enviado ao cliente.
 - **Tipo:** código-front · **Risco:** R1 · **Esforço:** M · **Aprovação humana:** não
 - **Decisão pendente:** nenhuma
@@ -3972,7 +3971,7 @@ graph LR
 ### E116 — Operações sensíveis exigem segundo fator também no banco
 
 - **Rastreio:** SEG-34 (auditoria 14/12)
-- **Onda / ordem:** Onda 6 · depois de E104, E115 · paralelizável com E114, E117, E118
+- **Onda / ordem:** Onda 6 · depois de E101, E115 · paralelizável com E114, E117, E118
 - **Objetivo de negócio:** aprovar pagamento exige o segundo fator mesmo por fora da tela.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** D19 (Segundo fator (MFA) obrigatório para admin e aprovador) — etapa bloqueada até a resposta
@@ -4045,7 +4044,7 @@ graph LR
 ### E119 — Isolamento forçado nas tabelas financeiras
 
 - **Rastreio:** SEG-36 (auditoria 14/12)
-- **Onda / ordem:** Onda 6 · depois de E116, E118 · paralelizável com E117, E121, E122
+- **Onda / ordem:** Onda 6 · depois de E118 · paralelizável com E117, E121, E122
 - **Objetivo de negócio:** nem as funções que rodam como dono enxergam dado financeiro de outra empresa.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -4533,7 +4532,7 @@ graph LR
 ### E138 — Tabela de indexadores oficiais do Banco Central
 
 - **Rastreio:** CP-15 (auditoria 14/12)
-- **Onda / ordem:** Onda 7 · depois de E136 · paralelizável com E133, E134, E137
+- **Onda / ordem:** Onda 7 · depois de E135 · paralelizável com E133, E134, E137
 - **Objetivo de negócio:** o sistema passa a ter onde guardar SELIC, IPCA e PTAX oficiais.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -4558,7 +4557,7 @@ graph LR
 ### E139 — Sincronização diária de SELIC, IPCA e PTAX com o Banco Central
 
 - **Rastreio:** CP-15 (auditoria 14/12)
-- **Onda / ordem:** Onda 7 · depois de E034, E138 · paralelizável com E137, E141, E142
+- **Onda / ordem:** Onda 7 · depois de E034, E138 · paralelizável com E136, E137, E141
 - **Objetivo de negócio:** os indexadores oficiais chegam todo dia, sem ninguém digitar.
 - **Tipo:** edge-function · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -4665,7 +4664,7 @@ graph LR
 ### E143 — Lançamento contábil automático único por origem
 
 - **Rastreio:** CT-02 (auditoria 14/12)
-- **Onda / ordem:** Onda 7 · depois de E141 · paralelizável com E140, E142, E146
+- **Onda / ordem:** Onda 7 · depois de E138 · paralelizável com E140, E142, E146
 - **Objetivo de negócio:** uma reexecução simultânea não duplica lançamento nem infla o resultado.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -5049,7 +5048,7 @@ graph LR
 ### E158 — Estado de integração indisponível guardado no banco
 
 - **Rastreio:** INT-14 (auditoria 14/12)
-- **Onda / ordem:** Onda 7 · depois de E152 · paralelizável com E155, E156, E157
+- **Onda / ordem:** Onda 7 · depois de E147 · paralelizável com E155, E156, E157
 - **Objetivo de negócio:** quando um parceiro cai, o sistema sabe qual integração está fora e avisa direito.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -5679,7 +5678,7 @@ graph LR
 ### E183 — Desativar a emissão de chaves de API que nenhum endpoint valida
 
 - **Rastreio:** INT-17 (auditoria 14/12)
-- **Onda / ordem:** Onda 9 · depois de E014, E182 · paralelizável com E184, E185, E186
+- **Onda / ordem:** Onda 9 · depois de E014 · paralelizável com E184, E185, E186
 - **Objetivo de negócio:** o sistema para de emitir chaves que não servem para nada.
 - **Tipo:** edge-function · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** D11 (API pública para parceiros) — etapa bloqueada até a resposta
@@ -5755,7 +5754,7 @@ graph LR
 ### E186 — Remover das quatro tabelas tributárias as colunas do desenho que o código não usa
 
 - **Rastreio:** FIS-17 (auditoria 14/12)
-- **Onda / ordem:** Onda 9 · depois de E068, E185 · paralelizável com E182, E183, E187
+- **Onda / ordem:** Onda 9 · depois de E185 · paralelizável com E182, E183, E187
 - **Objetivo de negócio:** cada tabela fica com um desenho só.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** nenhuma
@@ -5804,7 +5803,7 @@ graph LR
 ### E188 — Executar o destino aprovado das tabelas soltas de log e alinhar o repositório
 
 - **Rastreio:** BD-17 (auditoria 14/12)
-- **Onda / ordem:** Onda 9 · depois de E186–E187 · paralelizável com E182, E183
+- **Onda / ordem:** Onda 9 · depois de E187 · paralelizável com E182, E183, E185
 - **Objetivo de negócio:** a retenção de log por período volta a funcionar e o banco não carrega tabelas mortas.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** D29 (Sobras no banco: tabelas soltas de log e as migrations 001–003) — etapa bloqueada até a resposta
@@ -5830,7 +5829,7 @@ graph LR
 ### E189 — Migrations 001–003 tratadas conforme a decisão
 
 - **Rastreio:** BD-18 (auditoria 14/12)
-- **Onda / ordem:** Onda 9 · depois de E068, E188 · paralelizável com E182, E183
+- **Onda / ordem:** Onda 9 · depois de E068, E188 · paralelizável com E182, E183, E185
 - **Objetivo de negócio:** a ordem de aplicação das migrations deixa de ser ambígua.
 - **Tipo:** banco-DDL · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim (registrada antes de aplicar/mergear)
 - **Decisão pendente:** D29 (Sobras no banco: tabelas soltas de log e as migrations 001–003) — etapa bloqueada até a resposta
