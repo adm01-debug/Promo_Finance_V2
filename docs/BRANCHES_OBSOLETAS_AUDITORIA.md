@@ -38,7 +38,7 @@ Estas branches não precisam de resgate próprio: o conteúdo já está na branc
 | --- | --- | --- |
 | Tarefas / kit 0.17.1 | `copilot/feat-adota-promo-tarefas-0171-*` e `copilot/fix-toctou-check-migrations-*` | As 3 migrations (`promo_tarefas`, `indices_fk`, `quadros_financeiro`) estão na #1268 com timestamps `2026122220*` e **conteúdo idêntico** (só o comentário de referência muda). Os 3 quadros do Financeiro (`tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`) **nunca chegaram à main** em 5 PRs fechadas (#1020, #1031, #1166, #1262) — a #1268 é a única portadora. |
 | Kit 0.19.30 (vendor) | `claude/feat-kit-promo-tarefas-01930-vendor` | Subconjunto da PR #1294 (aberta), que traz os mesmos 31 arquivos. |
-| Telemetria de navegação / funil | `claude/feat-telemetria-navegacao-funil-221222-2230` | `task-funnel.ts`, `useFunilFormulario.ts` e `20261224001200_vw_navegacao_7d.sql` são **ausentes da main** e estão inteiros na #1268. |
+| Telemetria de navegação / funil | `claude/feat-telemetria-navegacao-funil-221222-2230` | `task-funnel.ts`, `useFunilFormulario.ts` e `20261226211000_vw_navegacao_7d.sql` são **ausentes da main** e estão inteiros na #1268. |
 
 ## Superadas por decisão de negócio
 
