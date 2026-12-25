@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5c21e11cb826536c8b9b0be7484069ea8c0aaf8` (2026-12-25T13:01:14Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cec697f01c830295b5ce1859b9c4c9cd9dfe8ec` (2026-12-25T13:48:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5325 |
 | arquivos_codigo | 3448 |
-| linhas_codigo | 592051 |
+| linhas_codigo | 592081 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -696,6 +696,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `0cec697` fix(cnpja): declara somenteCache no CnpjaLookupSchema (FIS-35 quebrada em producao) (#1356)
 - 2026-12-25 `c5c21e1` fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)
 - 2026-12-25 `660d9fa` chore: para de versionar o cache local do impeccable (#1345)
 - 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
@@ -710,7 +711,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `479ab2a` fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)
 - 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
 - 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
-- 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

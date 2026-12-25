@@ -8424,12 +8424,12 @@
   {
    "arquivo": "supabase/functions/_shared/validation_test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 167,
    "testa": [
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/_shared/venda/regras_test.ts",

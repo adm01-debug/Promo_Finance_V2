@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5c21e11cb` · branch `main` · 2026-12-25 13:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cec697f01` · branch `main` · 2026-12-25 15:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2248,7 +2248,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **CnpjaLookupSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { cnpj: z.string().min(14), /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */ force: z.boolean().optional(), }
+  { cnpj: z.string().min(14), /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */ force: z.boolean().optional(), /** * Só responde do cache: não chama o provedor nem consome rate limit. * Usado para exibir a situação cadastral já conhecida ao abrir o cadastro. */ somenteCache: z.boolean().optional(), }
   ```
 - **EnviarAlertaEmailSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -7173,4 +7173,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +888 linhas — lista completa em `context.json` | |
+| … +890 linhas — lista completa em `context.json` | |

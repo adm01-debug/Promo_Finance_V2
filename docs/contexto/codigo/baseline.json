@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5c21e11cb826536c8b9b0be7484069ea8c0aaf8",
+  "commit": "0cec697f01c830295b5ce1859b9c4c9cd9dfe8ec",
   "branch": "main",
-  "data_commit": "2026-12-25T13:01:14Z",
+  "data_commit": "2026-12-25T13:48:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0cec697",
+    "data": "2026-12-25",
+    "assunto": "fix(cnpja): declara somenteCache no CnpjaLookupSchema (FIS-35 quebrada em producao) (#1356)"
+   },
    {
     "sha": "c5c21e1",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d770b99",
     "data": "2026-12-24",
     "assunto": "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)"
-   },
-   {
-    "sha": "d40d885",
-    "data": "2026-12-24",
-    "assunto": "fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 232
+    "mudancas": 234
    },
    {
     "pasta": "src/components/admin",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 5325,
   "arquivos_codigo": 3448,
-  "linhas_codigo": 592051,
+  "linhas_codigo": 592081,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 433,
-   "linhas": 83649
+   "linhas": 83679
   },
   "supabase/tests": {
    "arquivos": 2,
