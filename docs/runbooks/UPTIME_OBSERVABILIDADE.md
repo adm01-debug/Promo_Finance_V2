@@ -10,7 +10,7 @@ próprio app — um monitor externo precisa apontar para endpoints públicos.
 
 | Alvo                                                           | Método | Esperado                | O que prova                                            |
 | -------------------------------------------------------------- | ------ | ----------------------- | ------------------------------------------------------ |
-| `https://app.promo-finance.com/`                               | GET    | 200 + `<div id="root">` | Frontend (Vercel) no ar                                |
+| `https://finance.gift.app.br/`                                  | GET    | 200 + `<div id="root">` | Frontend (Vercel) no ar                                |
 | `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/health` | GET    | 200 + `{"status":"ok"}` | Edge runtime Supabase no ar                            |
 | `https://bwwbeyolnnzppeuhgkcd.supabase.co/rest/v1/`            | GET    | 200/401                 | PostgREST de pé (sem key deve 401 rápido, não timeout) |
 
@@ -25,7 +25,7 @@ próprio app — um monitor externo precisa apontar para endpoints públicos.
 
 ## Onde olhar quando alertar
 
-1. **Frontend caiu (app.promo-finance.com fora):** Vercel → Deployments; rollback
+1. **Frontend caiu (finance.gift.app.br fora):** Vercel → Deployments; rollback
    = "Redeploy" do deploy anterior (imutável).
 2. **Edge runtime fora:** Supabase Dashboard → Edge Functions → Logs;
    `edge_function_logs` no Postgres para o último `request_id` recebido.
