@@ -10,7 +10,7 @@
    "JSON (104)",
    "Python (46)",
    "Shell (30)",
-   "YAML (29)"
+   "YAML (30)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -246,6 +246,28 @@
    "actions": [
     "actions/checkout",
     "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/aviso-ci-vermelha.yml",
+   "nome": "Aviso de CI vermelha na main",
+   "gatilhos": [
+    "deployment_status",
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "avisar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/github-script"
    ]
   },
   {

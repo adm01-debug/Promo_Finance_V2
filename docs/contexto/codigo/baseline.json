@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
+  "commit": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
   "branch": "main",
-  "data_commit": "2026-12-25T08:32:08-03:00",
+  "data_commit": "2026-12-25T11:50:13Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "46aef2b",
+    "data": "2026-12-25",
+    "assunto": "feat: abre issue automatica quando uma verificacao reprova na main (#1333)"
+   },
    {
     "sha": "fa22e94",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "584aa70",
     "data": "2026-12-24",
     "assunto": "fix: alerta de performance repetido não avisa de novo em 24 h (#1303)"
-   },
-   {
-    "sha": "65d91b6",
-    "data": "2026-12-24",
-    "assunto": "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)"
    }
   ],
-  "arquivos_mudados_7d": 250,
+  "arquivos_mudados_7d": 251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -192,17 +192,17 @@
     "mudancas": 51
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 48
+    "pasta": "src/components/cobranca",
+    "mudancas": 47
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 21
+    "arquivo": "env.manifest.json",
+    "mudancas": 20
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 20
    },
    {
@@ -210,16 +210,20 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 12
    },
    {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/config.toml",
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5323,
+  "arquivos_total": 5324,
   "arquivos_codigo": 3448,
   "linhas_codigo": 591448,
   "rotas": 136,
@@ -337,7 +337,7 @@
   "migrations": 1267,
   "cron_jobs": 42,
   "testes": 1039,
-  "workflows": 23,
+  "workflows": 24,
   "scripts": 139,
   "docs_md": 269
  },

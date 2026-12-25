@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
+  "sha": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 11:34 UTC",
-  "files_total": 5356,
+  "generated_at": "2026-12-25 11:53 UTC",
+  "files_total": 5357,
   "code_files": 4819,
   "code_lines": 694676
  },
  "version": "1.3.2",
- "facts_hash": "86b95179f7c441e1",
+ "facts_hash": "723f9c9af1c5e7ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,6 +202,11 @@
      "push",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/aviso-ci-vermelha.yml",
+    "name": "Aviso de CI vermelha na main",
+    "triggers": []
    },
    {
     "file": ".github/workflows/branch-hygiene-audit.yml",
@@ -331807,10 +331812,20 @@
   }
  },
  "git": {
-  "sha": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
+  "sha": "46aef2b78d8003d2a544e77da32554a1ed27b3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "46aef2b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat: abre issue automatica quando uma verificacao reprova na main (#1333)",
+    "files": [
+     ".github/workflows/aviso-ci-vermelha.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "fa22e94",
     "date": "2026-12-25",
@@ -332175,21 +332190,16 @@
     "files": [
      "docs/AUDITORIA_TECNICA_20261223.md"
     ]
-   },
-   {
-    "sha": "54a6eda",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore: baseline de contagem de funções vai de 352 para 350 (#1334)",
-    "files": [
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     5
+   ],
+   [
+    "docs/ci/README.md",
+    2
    ],
    [
     "docs/AUDITORIA_TECNICA_20261223.md",
@@ -332218,6 +332228,10 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     2
+   ],
+   [
+    ".github/workflows/aviso-ci-vermelha.yml",
+    1
    ],
    [
     "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
@@ -332257,14 +332271,6 @@
    ],
    [
     "docs/DEPLOYMENT.md",
-    1
-   ],
-   [
-    "docs/FUNCIONALIDADES_SISTEMA.md",
-    1
-   ],
-   [
-    "docs/GETTING-STARTED.md",
     1
    ]
   ]
