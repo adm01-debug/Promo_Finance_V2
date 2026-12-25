@@ -3,11 +3,15 @@ import { type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { FieldLabel } from '@/components/ui/info-tooltip';
 import { FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+<<<<<<< HEAD
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { BotaoBuscarCnpj } from '@/components/shared/BotaoBuscarCnpj';
 import { SituacaoCadastralBadge } from '@/components/shared/SituacaoCadastralBadge';
 import { descreverSituacao } from '@/components/shared/situacao-cadastral.utils';
+=======
+import { SeloCnpj } from '@/components/shared/SeloCnpj';
+>>>>>>> 19aa5fe99 (feat(fis35): absorve #1279 — selo de situacao cadastral lido do cache)
 import { mapearCnpjParaCadastro } from '@/lib/cadastro/mapear-cnpj-cadastro';
 import { preencherCamposVazios } from '@/lib/cadastro/preencher-campos';
 import { useSituacaoCadastral } from '@/hooks/useSituacaoCadastral';

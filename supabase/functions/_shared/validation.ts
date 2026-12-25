@@ -244,7 +244,11 @@ export const CnpjaLookupSchema = z
     /** Reconsulta manual: ignora o cache e chama o provedor (o rate limit continua valendo). */
     force: z.boolean().optional(),
     /**
+<<<<<<< HEAD
      * Só responde do cache: não chama o provedor nem consome rate limit.
+=======
+     * FIS-35 — só responde do cache: não chama o provedor nem consome rate limit.
+>>>>>>> 19aa5fe99 (feat(fis35): absorve #1279 — selo de situacao cadastral lido do cache)
      * Usado para exibir a situação cadastral já conhecida ao abrir o cadastro.
      */
     somenteCache: z.boolean().optional(),
