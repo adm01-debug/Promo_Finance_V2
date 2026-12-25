@@ -1,6 +1,8 @@
 -- ============================================================
 -- pgTAP: evento de tipo sem tratamento no Finance não desaparece
--- (migration 20261215120000_evento_inbox_tipo_nao_tratado.sql)
+-- (migration 20261215120000_evento_inbox_tipo_nao_tratado.sql; desde a
+--  20261225180000 a regra vive em public.eventos_tratador_do_sistema, chamado
+--  pelo roteador do kit 0.20.7)
 -- ------------------------------------------------------------
 -- Antes: `private.processar_evento_recebido` saía com RETURN false quando o
 -- tipo não era `pagamento.solicitado` nem gatilho de parcela. A edge
@@ -74,8 +76,8 @@ SELECT ok(
 
 SELECT is(
   (SELECT e.tentativas FROM public.evento_inbox_erros e, _fx f WHERE e.evento_id = f.ev_novo),
-  1,
-  'primeira passada conta uma tentativa'
+  2,
+  'o recebimento do kit tenta duas vezes (gatilho da inbox + eventos_receber) e soma na mesma linha'
 );
 
 -- ------------------------------------------------------------
@@ -90,8 +92,8 @@ SELECT is(
 
 SELECT is(
   (SELECT e.tentativas FROM public.evento_inbox_erros e, _fx f WHERE e.evento_id = f.ev_novo),
-  2,
-  'a segunda passada soma tentativa em vez de criar outra linha'
+  3,
+  'reprocessar soma tentativa em vez de criar outra linha'
 );
 
 SELECT ok(
