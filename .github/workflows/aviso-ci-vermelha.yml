@@ -1,0 +1,241 @@
+# docs:
+#   gatilho: fim de qualquer run dos workflows que rodam na main (workflow_run) e deployment_status com state failure/error/success
+#   prova: toda reprovação na main vira issue aberta no GitHub, com link do run, commit, autor e job que falhou
+#   falha: o job fica vermelho e a reprovação original continua sem aviso (a issue não é aberta)
+#   avisa: issue com a label `ci-vermelha` — uma por workflow, reaproveitada por comentário e fechada sozinha quando volta a passar
+# nao-e-bug:
+#   - sem-issue-em-pr: run de pull_request ou de branch que não é a default nunca abre issue, por desenho
+#   - sem-issue-nova: segunda falha do mesmo workflow vira comentário na issue aberta, não issue nova
+#   - sem-comentario-repetido: rerun do mesmo commit não comenta de novo (dedupe pelo sha no marcador HTML)
+#   - deploy-fora-da-main: deployment_status cujo commit não é da main é ignorado (compare contra a default branch)
+#   - lista-de-nomes: workflow novo ou renomeado só vira aviso depois de entrar na lista `workflows:` deste arquivo
+name: Aviso de CI vermelha na main
+
+# Por que existe: a main fica vermelha e ninguém fica sabendo. Não há canal de notificação de CI
+# configurado e o e-mail do sistema (Resend) está quebrado — então o aviso mora onde o dono já
+# olha: a aba Issues do próprio repositório. Sem secret novo, sem serviço externo.
+#
+# Regras do aviso:
+#   1. só branch default (main) e nunca run de pull_request;
+#   2. conclusão failure / timed_out abre o aviso; success fecha. 'cancelled' NÃO conta:
+#      a main acumula ~78 runs cancelados/dia (Auto Update PR Branches), que não são falha.
+#   3. título estável por workflow ("CI vermelha na main: <nome>") => a issue aberta é reaproveitada
+#      com um comentário, nunca duplicada;
+#   4. um comentário por commit (marcador HTML com o sha) => rerun não vira ruído.
+#
+# `workflows:` lista os workflows que rodam na main por conta própria (push/schedule). Workflow só
+# de workflow_dispatch fica de fora: ali o dono está olhando o resultado na hora.
+
+# workflow_run é perigoso quando o workflow faz checkout do código do run que o disparou e
+# executa esse código com o token privilegiado. Aqui não há checkout nem execução: só leitura
+# pela API e escrita de issue, com todo texto de terceiro cercado em crase antes de entrar no corpo.
+on: # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows:
+      - 'CI Pipeline'
+      - 'Deno Edge Function Tests'
+      - 'Supabase Linter (RLS/GRANT gate)'
+      - 'Workflow Linter (actionlint + zizmor)'
+      - 'CodeQL Analysis'
+      - 'Automação local'
+      - 'Contexto para agentes de IA (10 min)'
+      - 'Inventário do estado real (semanal)'
+      - 'Estado real (CI e edge functions)'
+      - 'Graphify — mapas privados'
+      - 'Grafo do Graphify (diario)'
+      - 'Schema drift (types + migrations)'
+      - 'Settings Guard'
+      - 'Branch Hygiene Audit'
+      - 'Vigilância de versões RFB (upstream watch)'
+      - 'Auto Update PR Branches'
+    types: [completed]
+  deployment_status:
+
+# Serializa por alvo: duas runs do mesmo workflow terminando juntas não podem abrir duas issues.
+concurrency:
+  group: aviso-ci-vermelha-${{ github.event.workflow_run.name || github.event.deployment.environment || 'geral' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  LABEL_NOME: ci-vermelha
+
+jobs:
+  avisar:
+    name: Abrir ou fechar o aviso de main vermelha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Porteiro barato: branch default e nunca PR. O script repete a checagem.
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.head_branch == github.event.repository.default_branch
+        && github.event.workflow_run.event != 'pull_request'
+        && github.event.workflow_run.event != 'pull_request_target')
+      || (github.event_name == 'deployment_status'
+        && contains(fromJSON('["failure","error","success"]'), github.event.deployment_status.state))
+    permissions:
+      contents: read # comparar o commit do deployment com a main
+      actions: read # ler quais jobs do run falharam
+      issues: write # abrir, comentar, fechar a issue e criar a label na primeira execução
+    steps:
+      - name: Abrir, comentar ou fechar a issue do aviso
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const label = process.env.LABEL_NOME;
+            const { owner, repo } = context.repo;
+            const padrao = context.payload.repository.default_branch;
+            const VERMELHO = ['failure', 'timed_out'];
+
+            // Texto vindo de commit/autor é dado de terceiro: entra cercado e cortado, para não
+            // virar @menção nem markdown dentro da issue.
+            const cercado = (txt, n = 200) => {
+              const t = String(txt ?? '').replace(/\r/g, '').split('\n')[0].trim().slice(0, n);
+              return t.length ? '`' + t.replace(/`/g, "'") + '`' : '`(sem texto)`';
+            };
+
+            let alvo = null;
+
+            if (context.eventName === 'workflow_run') {
+              const run = context.payload.workflow_run;
+              if (run.head_branch !== padrao) return core.info(`run em ${run.head_branch} — ignorado`);
+              if (String(run.event).startsWith('pull_request')) return core.info('run de PR — ignorado');
+              if (run.conclusion !== 'success' && !VERMELHO.includes(run.conclusion)) {
+                return core.info(`conclusão ${run.conclusion} — nada a fazer`);
+              }
+
+              let jobs = [];
+              try {
+                jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                  owner, repo, run_id: run.id, filter: 'latest', per_page: 100,
+                });
+              } catch (e) {
+                core.warning(`não consegui ler os jobs do run: ${e.message}`);
+              }
+              const quebrados = jobs.filter((j) => VERMELHO.includes(j.conclusion));
+              const commit = run.head_commit || {};
+
+              alvo = {
+                titulo: `CI vermelha na main: ${run.name}`,
+                passou: run.conclusion === 'success',
+                sha: run.head_sha,
+                link: run.html_url,
+                linhas: [
+                  `- Verificação: ${cercado(run.name, 120)}`,
+                  `- Conclusão: ${cercado(run.conclusion, 20)}`,
+                  `- Run: ${run.html_url}`,
+                  `- Commit: [\`${String(run.head_sha).slice(0, 7)}\`](${context.payload.repository.html_url}/commit/${run.head_sha}) — ${cercado(commit.message)}`,
+                  `- Autor: ${cercado(commit.author && commit.author.name, 80)} (disparado por ${cercado(run.triggering_actor && run.triggering_actor.login, 60)})`,
+                  // Em run verde não há job quebrado: a linha some em vez de dizer "não identificado".
+                  ...(quebrados.length
+                    ? [`- Job que falhou: ${quebrados.map((j) => `${cercado(j.name, 80)} → ${j.html_url}`).join(', ')}`]
+                    : run.conclusion === 'success'
+                      ? []
+                      : ['- Job que falhou: não identificado (a API do Actions não devolveu os jobs)']),
+                ],
+              };
+            }
+
+            if (context.eventName === 'deployment_status') {
+              const estado = context.payload.deployment_status;
+              const dep = context.payload.deployment;
+              if (!['failure', 'error', 'success'].includes(estado.state)) {
+                return core.info(`state ${estado.state} — nada a fazer`);
+              }
+
+              // O deployment precisa ser da main: ou o ref é a própria branch, ou o commit já está
+              // contido nela (a Vercel costuma mandar o sha no lugar do nome da branch).
+              let daMain = dep.ref === padrao;
+              if (!daMain) {
+                try {
+                  const cmp = await github.rest.repos.compareCommitsWithBasehead({
+                    owner, repo, basehead: `${padrao}...${dep.sha}`,
+                  });
+                  daMain = ['identical', 'behind'].includes(cmp.data.status);
+                } catch (e) {
+                  core.warning(`não consegui comparar ${dep.sha} com ${padrao}: ${e.message}`);
+                }
+              }
+              if (!daMain) return core.info(`deployment de ${dep.ref} não é da ${padrao} — ignorado`);
+
+              alvo = {
+                titulo: `CI vermelha na main: deploy ${dep.environment}`,
+                passou: estado.state === 'success',
+                sha: dep.sha,
+                link: estado.target_url || estado.log_url || context.payload.repository.html_url,
+                linhas: [
+                  `- Verificação: deploy em ${cercado(dep.environment, 60)}`,
+                  `- Estado: ${cercado(estado.state, 20)}`,
+                  `- Deploy: ${estado.target_url || estado.log_url || '(sem link)'}`,
+                  `- Commit: [\`${String(dep.sha).slice(0, 7)}\`](${context.payload.repository.html_url}/commit/${dep.sha})`,
+                  `- Autor: ${cercado(dep.creator && dep.creator.login, 60)}`,
+                  `- Motivo informado: ${cercado(estado.description, 200)}`,
+                ],
+              };
+            }
+
+            if (!alvo) return core.info('evento sem alvo — nada a fazer');
+
+            // Label própria, criada na primeira execução (nada é feito à mão no GitHub).
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: label });
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              await github.rest.issues.createLabel({
+                owner, repo, name: label, color: 'b60205',
+                description: 'Verificação reprovada na main — aberta e fechada pelo workflow aviso-ci-vermelha',
+              });
+              core.info(`label ${label} criada`);
+            }
+
+            // Título estável => a issue aberta do mesmo workflow é a que vale.
+            const abertas = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: label, per_page: 100,
+            });
+            const issue = abertas.find((i) => i.title === alvo.titulo && !i.pull_request);
+
+            if (alvo.passou) {
+              if (!issue) return core.info('voltou a passar e não havia aviso aberto — nada a fazer');
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: issue.number,
+                body: `Voltou a passar na \`${padrao}\`.\n\n${alvo.linhas.join('\n')}\n\nFechando o aviso.`,
+              });
+              await github.rest.issues.update({
+                owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
+              });
+              return core.info(`issue #${issue.number} fechada`);
+            }
+
+            const marcador = `<!-- aviso-ci-vermelha sha:${alvo.sha} -->`;
+            const rodape = [
+              '',
+              marcador,
+              `Esta issue fecha sozinha quando a mesma verificação voltar a passar na \`${padrao}\`.`,
+              'Falha nova do mesmo item vira comentário aqui — nunca uma issue duplicada.',
+            ].join('\n');
+
+            if (!issue) {
+              const nova = await github.rest.issues.create({
+                owner, repo, title: alvo.titulo, labels: [label],
+                body: [`Uma verificação reprovou na \`${padrao}\` e o commit aparece com bolinha vermelha.`, '', ...alvo.linhas, rodape].join('\n'),
+              });
+              return core.info(`issue #${nova.data.number} aberta`);
+            }
+
+            // Um comentário por commit: rerun do mesmo sha não repete o aviso. O marcador do
+            // primeiro aviso mora no corpo da issue, não num comentário — por isso olha os dois.
+            const comentarios = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: issue.number, per_page: 100,
+            });
+            if (String(issue.body ?? '').includes(marcador)
+              || comentarios.some((c) => String(c.body).includes(marcador))) {
+              return core.info(`commit ${alvo.sha} já comentado na issue #${issue.number} — sem duplicar`);
+            }
+
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: issue.number,
+              body: [`Reprovou de novo na \`${padrao}\`.`, '', ...alvo.linhas, '', marcador].join('\n'),
+            });
+            core.info(`comentário adicionado na issue #${issue.number}`);

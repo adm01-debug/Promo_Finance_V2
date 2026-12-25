@@ -4,7 +4,7 @@
 
 Cada etapa é uma PR pequena. Os achados estão em [AUDITORIA.md](./AUDITORIA.md) e as medidas citadas em "Mudança", em [PADRAO-ALVO.md](./PADRAO-ALVO.md). Nenhuma etapa muda regra de negócio, dado ou permissão.
 
-**TOTAL: 150 etapas** · Correção 60 · Ajuste 61 · Padronização 29 · Backlog além das 150: 22
+**TOTAL: 150 etapas** · Correção 60 · Ajuste 61 · Padronização 29 · Backlog além das 150: 21
 
 ## Índice por onda
 
@@ -14,13 +14,13 @@ Cada etapa é uma PR pequena. Os achados estão em [AUDITORIA.md](./AUDITORIA.md
 | 2 Fundação | [E025](#onda-2) a E039 | 15 | 5 |
 | 3 Fontes e proporções globais | [E040](#onda-3) a E051 | 12 | 7 |
 | 4 Componentes base | [E052](#onda-4) a E069 | 18 | 10 |
-| 5 Telas das tarefas frequentes | [E070](#onda-5) a E091 | 22 | 16 |
-| 6 Demais telas | [E092](#onda-6) a E108 | 17 | 0 |
+| 5 Telas das tarefas frequentes | [E070](#onda-5) a E090 | 21 | 15 |
+| 6 Demais telas | [E091](#onda-6) a E108 | 18 | 0 |
 | 7 Estados e retorno | [E109](#onda-7) a E120 | 12 | 7 |
 | 8 Navegação e acessibilidade | [E121](#onda-8) a E134 | 14 | 4 |
 | 9 Responsivo, textos e formatos | [E135](#onda-9) a E145 | 11 | 4 |
 | 10 Blindagem | [E146](#onda-10) a E150 | 5 | 3 |
-| **Total** | | **150** | **69** |
+| **Total** | | **150** | **68** |
 
 ## As 15 primeiras, se só der para fazer 15
 
@@ -48,7 +48,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 
 - **Ordem:** a numeração já respeita as dependências. Etapas sem dependência entre si podem ir em qualquer ordem.
 - **Uma etapa, uma PR.** Antes de abrir: `bun run type-check`, `bun run lint:strict` e testes do que mudou; depois, conferir em 375, 1366 e 1920 px, nos dois temas.
-- **Linhas de evidência** valem para o commit `f186901`. Se o arquivo mudou, procure pelo trecho descrito em "Mudança".
+- **Linhas de evidência** valem para o commit `90c6209`. Se o arquivo mudou, procure pelo trecho descrito em "Mudança".
 - **Contagens de "hoje"** foram obtidas rodando o próprio comando do aceite nesse commit. Podem diferir das contagens da auditoria, que usa recortes próprios.
 - **Metas de tela** seguem o orçamento de altura do PADRAO-ALVO (1º registro até y=360 e 8 linhas de 48 px a 1366×768). Telas com abas, filas em cartão ou bloco fixo antes da lista têm meta própria, escrita na etapa.
 - **Conflito:** outras frentes mexem em Contas a Pagar, Contas a Receber, Clientes, Fornecedores, menu lateral e telemetria. Conferir as PRs abertas antes de começar uma etapa nesses arquivos.
@@ -575,7 +575,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/dashboard/SecondaryKPICards.tsx:64`, `src/components/dashboard/HeroKPICards.tsx:145`, `src/pages/Orcamentos.tsx:147`
 - Mudança: conforme PADRAO-ALVO C2: `emerald`/`green`→`success`, `amber`/`orange`→`warning`, `rose`/`red`→`destructive`, `blue`→`info`, `violet`→`primary`, `slate`/`zinc`→`muted`
 - Arquivos: `rg -l "(bg|text|border|from|via|to|ring)-(slate|gray|zinc|red|rose|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|pink)-[0-9]" src --glob "*.tsx"`
-- Aceite: `rg -n "(bg|text|border|from|via|to|ring)-(slate|gray|zinc|red|rose|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|pink)-[0-9]" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 412 linhas)
+- Aceite: `rg -n "(bg|text|border|from|via|to|ring)-(slate|gray|zinc|red|rose|orange|amber|yellow|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|pink)-[0-9]" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 406 linhas)
 - Impacto: M · Esforço: G · Risco: B
 - Depende de: E026
 - Status: [ ]
@@ -589,7 +589,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/layout/Header.tsx:130`, `src/components/layout/ResponsiveSidebar.tsx:66`, `src/components/layout/PageHeader.tsx:94`, `src/components/ui/card.tsx:50`
 - Mudança: de `text-muted-foreground/NN`, `text-foreground/NN` e `text-primary/NN` → o token inteiro
 - Arquivos: `rg -l "text-(muted-foreground|foreground|primary)/[0-9]+" src --glob "*.tsx"`
-- Aceite: `rg -n "text-(muted-foreground|foreground|primary)/[0-9]+" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 447 linhas)
+- Aceite: `rg -n "text-(muted-foreground|foreground|primary)/[0-9]+" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 439 linhas)
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E026
 - Status: [ ]
@@ -635,7 +635,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/ui/badge.variants.ts:4`, `src/components/layout/sidebar/MobileBottomNav.tsx:78`, `src/components/shared/StandardFilterSection.tsx:51`
 - Mudança: de `text-[10px]` → `text-xs`
 - Arquivos: `rg -l "text-\[10px\]" src --glob "*.tsx" --glob "*.ts"`
-- Aceite: `rg -n "text-\[10px\]" src --glob "*.ts*" --glob "!**/__tests__/**"` retorna 0 (hoje: 1122 linhas)
+- Aceite: `rg -n "text-\[10px\]" src --glob "*.ts*" --glob "!**/__tests__/**"` retorna 0 (hoje: 1110 linhas)
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E025
 - Status: [ ]
@@ -660,7 +660,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Tipo: Padronização
 - Problema: 84 telas montam o próprio título, de 16 a 96 px.
 - Usuário percebe: O título está sempre no mesmo lugar e do mesmo tamanho.
-- Evidência: `src/pages/Demonstrativos.tsx:153`, `src/pages/Compras.tsx:134`, `src/pages/Relatorios.tsx:239`, `src/pages/Aprovacoes.tsx:40`
+- Evidência: `src/pages/Demonstrativos.tsx:153`, `src/pages/SimuladorAntecipacao.tsx:42`, `src/pages/Relatorios.tsx:239`, `src/pages/Aprovacoes.tsx:40`
 - Mudança: de `text-2xl` a `text-8xl`, `md:` e `lg:` no h1 → `text-display`
 - Arquivos: `rg -l "<h1" src/pages src/components --glob "*.tsx"`
 - Aceite: `rg -nU "<h1[^>]*text-(2|3|4|5|6|7|8|9)xl" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 79 linhas)
@@ -719,7 +719,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/demonstrativos/DREStatement.tsx:65`, `src/components/reforma-tributaria/ComparativoRegimesPanel.tsx:50`
 - Mudança: h2 e h3 soltos de `text-xl` a `text-5xl` → `text-lg font-semibold`
 - Arquivos: `rg -lU "<h[23][^>]*text-(xl|[2-9]xl)" src --glob "*.tsx"`
-- Aceite: `rg -nU "<h[23][^>]*text-(xl|[2-9]xl)" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 54 linhas)
+- Aceite: `rg -nU "<h[23][^>]*text-(xl|[2-9]xl)" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 55 linhas)
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -747,7 +747,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/ui/badge.variants.ts:4`, `src/components/dashboard/SecondaryKPICards.tsx:78`, `src/components/aprovacoes/AprovacoesPendentes.tsx:213`
 - Mudança: remover `uppercase tracking-widest`, `tracking-wider` e `tracking-[…]`; fica só no título de grupo do menu
 - Arquivos: `rg -l "uppercase" src --glob "*.tsx" --glob "*.ts"`
-- Aceite: `rg -n "\buppercase\b" src --glob "*.ts*" --glob "!**/__tests__/**" --glob "!**/sidebar/**"` retorna 0 (hoje: 811 linhas)
+- Aceite: `rg -n "\buppercase\b" src --glob "*.ts*" --glob "!**/__tests__/**" --glob "!**/sidebar/**"` retorna 0 (hoje: 799 linhas)
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E041, E042
 - Status: [ ]
@@ -793,7 +793,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/ui/button.variants.ts:23`, `src/components/ui/button.variants.ts:26` (`h-7` 110 usos, `h-8` 82)
 - Mudança: criar `xs` 32; manter `sm` 36, `default` 40, `lg` 44; `xl` e `icon-lg` viram `lg`; canto único `rounded-md`; `h-7`/`h-8` nos usos → `size="xs"` ou `icon-sm`
 - Arquivos: `src/components/ui/button.variants.ts` e `rg -lU "<Button[^>]*\bh-[0-9]+" src --glob "*.tsx"`
-- Aceite: `rg -nU "<Button\b[^>]*className=\"[^\"]*\bh-(6|7|8|9|10|11|12)\b" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 1156 linhas)
+- Aceite: `rg -nU "<Button\b[^>]*className=\"[^\"]*\bh-(6|7|8|9|10|11|12)\b" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 1153 linhas)
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E030
 - Status: [ ]
@@ -849,7 +849,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/ui/input.tsx:216`, `src/components/ui/search-input.tsx:34`, `src/components/conciliacao/ConciliacaoToolbar.tsx:66`, `src/components/asaas/tabs/CobrancasTab.tsx:95`
 - Mudança: de `Search` + `Input` com `pl-10` → `SearchInput` de `ui/input.tsx` (40 px, ícone 16, limpar, `aria-label`); remover `ui/search-input.tsx`
 - Arquivos: os 60 arquivos com ícone `Search` sobreposto a `Input`
-- Aceite: `rg -nU "<Search\b[^>]*absolute" src --glob "*.tsx" --glob "!**/__tests__/**" --glob "!**/ui/**"` retorna 0 (hoje: 66 linhas)
+- Aceite: `rg -nU "<Search\b[^>]*absolute" src --glob "*.tsx" --glob "!**/__tests__/**" --glob "!**/ui/**"` retorna 0 (hoje: 65 linhas)
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E054
 - Status: [ ]
@@ -874,10 +874,10 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Tipo: Padronização
 - Problema: Pago, pendente e vencido são redefinidos em cada tela; "parcial" e "cancelado" já têm ícones diferentes.
 - Usuário percebe: A mesma situação tem a mesma cor e o mesmo ícone em todo lugar.
-- Evidência: `src/components/contas-pagar/ContasPagarTableRow.helpers.ts:15`, `src/components/contas-receber/row/rowConfig.ts:17`, `src/components/contas-receber/ContaReceberDetailDrawer.tsx:50`, `src/pages/Boletos.helpers.ts:16`, `src/pages/Compras.tsx:87`
+- Evidência: `src/components/contas-pagar/ContasPagarTableRow.helpers.ts:15`, `src/components/contas-receber/row/rowConfig.ts:17`, `src/components/contas-receber/ContaReceberDetailDrawer.tsx:50`, `src/pages/Boletos.helpers.ts:16`
 - Mudança: criar `src/lib/status-financeiro.ts` com o mapa do PADRAO-ALVO B4 e trocar os mapas locais
-- Arquivos: os 5 arquivos da evidência e os `getStatusBadge` locais
-- Aceite: `rg -n "getStatusBadge|getStatusColor" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 38 linhas)
+- Arquivos: os 4 arquivos da evidência e os `getStatusBadge` locais
+- Aceite: `rg -n "getStatusBadge|getStatusColor" src --glob "*.tsx" --glob "!**/__tests__/**"` retorna 0 (hoje: 36 linhas)
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E057
 - Status: [ ]
@@ -1026,11 +1026,11 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
-- Problema: Dez listas não paginam: Aprovações chega a 130.517 px de altura com centenas de itens.
+- Problema: Nove listas não paginam: Aprovações chega a 130.517 px de altura com centenas de itens.
 - Usuário percebe: Listas grandes abrem rápido e têm páginas numeradas.
-- Evidência: `src/components/ui/table-pagination.tsx:34`, `src/components/bling/BlingShared.tsx:5`, `src/pages/Compras.tsx:225`, `src/pages/Usuarios.tsx:268`, `src/components/aprovacoes/AprovacoesPendentes.tsx:177`
-- Mudança: `TablePagination` com 48 px de altura (hoje cerca de 88) e 25 por página nas 10 listas; `PaginationControls` migra
-- Arquivos: `src/components/ui/table-pagination.tsx`, os 5 usos de `PaginationControls` e as telas de usuários, compras, contratos, categorias, centro de custos, NF-e recebidas, notas fiscais, boletos e aprovações
+- Evidência: `src/components/ui/table-pagination.tsx:34`, `src/components/bling/BlingShared.tsx:5`, `src/pages/Usuarios.tsx:268`, `src/components/aprovacoes/AprovacoesPendentes.tsx:177`
+- Mudança: `TablePagination` com 48 px de altura (hoje cerca de 88) e 25 por página nas 9 listas; `PaginationControls` migra
+- Arquivos: `src/components/ui/table-pagination.tsx`, os 5 usos de `PaginationControls` e as telas de usuários, contratos, categorias, centro de custos, NF-e recebidas, notas fiscais, boletos e aprovações
 - Aceite: Com 300 registros, nenhuma dessas telas passa de 4.000 px a 1366
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
@@ -1250,21 +1250,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E016, E054
 - Status: [ ]
 
-### E085 — Mostrar os pedidos ao abrir Compras
-
-- Onda: 5 Telas das tarefas frequentes
-- Tipo: Ajuste
-- Problema: Título de 60 px e filtros empurram a tabela para y=625: 1 pedido visível.
-- Usuário percebe: A pessoa vê a situação dos pedidos sem rolar.
-- Evidência: `src/pages/Compras.tsx:134`, `src/pages/Compras.tsx:147`, `src/pages/Compras.tsx:211`, `src/pages/Compras.tsx:225`
-- Mudança: cabeçalho padrão; Novo Pedido e Filtros em uma linha; `<table>` crua → `Table`; valor à direita
-- Arquivos: `src/pages/Compras.tsx`
-- Aceite: A 1366×768 há 8 ou mais pedidos visíveis e nenhum botão quebra em duas linhas
-- Impacto: A · Esforço: M · Risco: B
-- Depende de: E043, E060, E066
-- Status: [ ]
-
-### E086 — Organizar o topo de Relatórios
+### E085 — Organizar o topo de Relatórios
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1278,7 +1264,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E007, E043, E066
 - Status: [ ]
 
-### E087 — Fazer o DRE começar na primeira dobra
+### E086 — Fazer o DRE começar na primeira dobra
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1292,7 +1278,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E006, E043, E060
 - Status: [ ]
 
-### E088 — Compactar a lista de Usuários
+### E087 — Compactar a lista de Usuários
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1306,7 +1292,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E060, E069
 - Status: [ ]
 
-### E089 — Trazer a trilha de auditoria para a primeira dobra
+### E088 — Trazer a trilha de auditoria para a primeira dobra
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1320,7 +1306,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E043, E060
 - Status: [ ]
 
-### E090 — Dar o destaque certo em Integrações
+### E089 — Dar o destaque certo em Integrações
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1334,7 +1320,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E043, E059
 - Status: [ ]
 
-### E091 — Ocupar bem a tela de leitura de comprovante
+### E090 — Ocupar bem a tela de leitura de comprovante
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
@@ -1352,7 +1338,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 
 ## Onda 6 — Demais telas
 
-### E092 — Organizar a abertura da Contabilidade
+### E091 — Organizar a abertura da Contabilidade
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1366,7 +1352,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E003, E043
 - Status: [ ]
 
-### E093 — Alinhar os cartões de Configurações
+### E092 — Alinhar os cartões de Configurações
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1380,7 +1366,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E005, E043
 - Status: [ ]
 
-### E094 — Limpar o cabeçalho do BI
+### E093 — Limpar o cabeçalho do BI
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1394,7 +1380,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E043, E066
 - Status: [ ]
 
-### E095 — Unir os indicadores do painel por empresa
+### E094 — Unir os indicadores do painel por empresa
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1408,7 +1394,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E015, E043
 - Status: [ ]
 
-### E096 — Compactar o topo do painel de recebíveis
+### E095 — Compactar o topo do painel de recebíveis
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1422,7 +1408,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E015, E043
 - Status: [ ]
 
-### E097 — Equilibrar os gráficos de Centro de Custos
+### E096 — Equilibrar os gráficos de Centro de Custos
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1436,7 +1422,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Depende de: E009, E043
 - Status: [ ]
 
-### E098 — Hierarquizar as ações de Contas Bancárias
+### E097 — Hierarquizar as ações de Contas Bancárias
 
 - Onda: 6 Demais telas
 - Tipo: Ajuste
@@ -1448,6 +1434,20 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Aceite: A 1366 px as ações cabem em uma linha e há exatamente 1 botão primário
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E009, E043
+- Status: [ ]
+
+### E098 — Fechar o buraco na grade da Tesouraria
+
+- Onda: 6 Demais telas
+- Tipo: Ajuste
+- Problema: Quatro empresas em 3 colunas deixam um cartão sozinho na segunda fileira.
+- Usuário percebe: As quatro empresas aparecem lado a lado.
+- Evidência: `src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx:142`, `src/pages/Tesouraria.tsx:20`
+- Mudança: de `md:grid-cols-3` → `sm:grid-cols-2 xl:grid-cols-4`
+- Arquivos: `src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx`
+- Aceite: A 1366 px com 4 empresas, a grade tem uma fileira de 4 ou duas de 2
+- Impacto: M · Esforço: P · Risco: B
+- Depende de: E043
 - Status: [ ]
 
 ### E099 — Reduzir o cartão de nota em Metas
@@ -1554,7 +1554,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Tipo: Ajuste
 - Problema: Histórico financeiro tem 76% da primeira dobra vazia e o assistente tributário, 63%.
 - Usuário percebe: Telas curtas parecem completas, não quebradas.
-- Evidência: `src/pages/tributario/HistoricoFinanceiro.tsx:25`, `src/pages/tributario/OnboardingTributario.tsx:206`, `src/pages/tributario/OnboardingTributario.tsx:245`
+- Evidência: `src/pages/tributario/HistoricoFinanceiro.tsx:25`, `src/pages/tributario/OnboardingTributario.tsx:208`, `src/pages/tributario/OnboardingTributario.tsx:247`
 - Mudança: conteúdo em `max-w-3xl mx-auto`; sem empresa escolhida, `EmptyState` com o seletor dentro
 - Arquivos: `src/pages/tributario/HistoricoFinanceiro.tsx`, `src/pages/tributario/OnboardingTributario.tsx`
 - Aceite: A 1366 e 1920 px o bloco fica centralizado e, sem empresa, o seletor aparece no centro
@@ -1845,7 +1845,7 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Evidência: `src/components/layout/sidebar/sidebarNavGroupsData.ts:57`, `src/components/layout/sidebar/sidebarFiscalNavGroup.ts:42`, `src/components/layout/sidebar/SidebarNavGroups.tsx:238`, `src/components/layout/sidebar/SidebarNavGroups.tsx:109`
 - Mudança: remover `highlight` dos itens sem contador; contador em `text-xs`; `/dashboard` marca o item Dashboard; item de 13 → 14 px
 - Arquivos: `src/components/layout/sidebar/`
-- Aceite: `rg -n "highlight: true" src/components/layout/sidebar --glob "*.ts"` retorna 0 (hoje: 34 linhas) e em `/dashboard` há 1 item com `aria-current`
+- Aceite: `rg -n "highlight: true" src/components/layout/sidebar --glob "*.ts"` retorna 0 (hoje: 33 linhas) e em `/dashboard` há 1 item com `aria-current`
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -1882,12 +1882,12 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 
 - Onda: 8 Navegação e acessibilidade
 - Tipo: Correção
-- Problema: 12 linhas e cartões só funcionam com o mouse.
-- Usuário percebe: Dá para abrir pedido, título e devedor pelo teclado.
-- Evidência: `src/pages/Compras.tsx:269`, `src/pages/Cobrancas.tsx:303`, `src/pages/Boletos.tsx:141`, `src/components/contas-receber/ContasReceberKanban.tsx:121`, `src/components/clientes/ScoringClientesPanel.tsx:182`, `src/components/simuladores/SimuladorAntecipacao.tsx:277`
+- Problema: 11 linhas e cartões só funcionam com o mouse.
+- Usuário percebe: Dá para abrir boleto, título e devedor pelo teclado.
+- Evidência: `src/pages/Cobrancas.tsx:303`, `src/pages/Boletos.tsx:141`, `src/components/contas-receber/ContasReceberKanban.tsx:121`, `src/components/clientes/ScoringClientesPanel.tsx:182`, `src/components/simuladores/SimuladorAntecipacao.tsx:277`
 - Mudança: aplicar `clickable()`, já usado no `StatCard`: `role`, `tabIndex`, Enter e Espaço
-- Arquivos: os 12 pontos de AUDITORIA.md, item 4.3
-- Aceite: Com Tab e Enter, cada um dos 12 abre o mesmo que o clique
+- Arquivos: os pontos de AUDITORIA.md, item 4.3, menos o de Compras (tela desligada)
+- Aceite: Com Tab e Enter, cada um dos 11 abre o mesmo que o clique
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -1914,8 +1914,8 @@ Já na ordem de execução; as dependências delas estão todas dentro da lista.
 - Usuário percebe: A pessoa abre uma conta, volta e continua de onde parou.
 - Evidência: `src/hooks/useContasPagarLogic.ts:40`, `src/hooks/useContasReceberLogic.ts:33`, `src/hooks/useConciliacaoPageState.ts:100`, `src/pages/Boletos.tsx:37`, `src/pages/Movimentacoes.tsx:153`
 - Mudança: levar busca e filtros para o endereço, como já faz a Conciliação; mudar filtro volta à página 1
-- Arquivos: os 4 arquivos sem filtro no endereço e `src/pages/NotasFiscais.tsx`, `src/pages/Compras.tsx`
-- Aceite: Filtrar por Vencido, abrir outra tela e voltar mantém o filtro nas 6 telas; copiar o endereço reproduz a lista
+- Arquivos: os 4 arquivos sem filtro no endereço e `src/pages/NotasFiscais.tsx`
+- Aceite: Filtrar por Vencido, abrir outra tela e voltar mantém o filtro nas 5 telas; copiar o endereço reproduz a lista
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -2200,7 +2200,6 @@ Achados reais de impacto menor. Só títulos.
 
 - Fazer valer o tamanho do ícone dentro do botão (`src/components/ui/button.variants.ts:4`)
 - Tirar o itálico de textos de apoio
-- Reorganizar a grade de quatro empresas da Tesouraria (`src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx:142`)
 - Trocar as `<table>` cruas restantes pelo componente de tabela
 - Ordenar tabelas pelo teclado e informar a direção (`src/components/ui/data-table.tsx:183`)
 - Remover o ícone duplicado do alerta (`src/components/ui/alert.tsx:43`)

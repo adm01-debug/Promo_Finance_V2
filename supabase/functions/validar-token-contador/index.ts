@@ -86,7 +86,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
     const rawToken = String(payload.sub ?? '');
     const empresaId = String(payload.empresa_id ?? '');
-    if (!rawToken || !empresaId) return res({ error: 'Token malformado' }, 400);
+    if (!rawToken || !empresaId) return problem(req, 'VALIDATION_ERROR', 'Token malformado');
 
     const tokenHash = await sha256Hex(rawToken);
     const admin = deps.supabase();
