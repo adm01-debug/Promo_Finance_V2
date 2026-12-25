@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
+  "commit": "7cf2b30fa88eba798bf880532ee5405850cc677c",
   "branch": "main",
-  "data_commit": "2026-12-25T00:29:27Z",
+  "data_commit": "2026-12-25T01:12:06Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7cf2b30",
+    "data": "2026-12-25",
+    "assunto": "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)"
+   },
    {
     "sha": "d16dc1f",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d108d78",
     "data": "2026-12-23",
     "assunto": "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)"
-   },
-   {
-    "sha": "5391976",
-    "data": "2026-12-23",
-    "assunto": "fix: onboarding tributário mostra carregamento e erro na lista de empresas (#1324)"
    }
   ],
-  "arquivos_mudados_7d": 252,
+  "arquivos_mudados_7d": 253,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5315,
+  "arquivos_total": 5316,
   "arquivos_codigo": 3445,
   "linhas_codigo": 590950,
   "rotas": 136,
@@ -338,7 +338,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 366,
-  "migrations": 1265,
+  "migrations": 1266,
   "cron_jobs": 42,
   "testes": 1037,
   "workflows": 22,

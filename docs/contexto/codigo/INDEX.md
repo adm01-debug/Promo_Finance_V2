@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d16dc1f82580fa475b8fd5f03eec46732abb5341` (2026-12-25T00:29:27Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cf2b30fa88eba798bf880532ee5405850cc677c` (2026-12-25T01:12:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1368), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3297), SQL (1369), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5315 |
+| arquivos_total | 5316 |
 | arquivos_codigo | 3445 |
 | linhas_codigo | 590950 |
 | rotas | 136 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 126 |
 | tabelas | 366 |
-| migrations | 1265 |
+| migrations | 1266 |
 | cron_jobs | 42 |
 | testes | 1037 |
 | workflows | 22 |
@@ -694,6 +694,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
 - 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
 - 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
 - 2026-12-24 `e1a65f2` feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)
@@ -708,7 +709,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
 - 2026-12-24 `df1e127` fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)
 - 2026-12-24 `b632fe8` fix: auditoria tributária grava a ação no tipo real da coluna (#1304)
-- 2026-12-24 `584aa70` fix: alerta de performance repetido não avisa de novo em 24 h (#1303)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

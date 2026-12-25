@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
+  "sha": "7cf2b30fa88eba798bf880532ee5405850cc677c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 00:53 UTC",
-  "files_total": 5348,
-  "code_files": 4814,
-  "code_lines": 694071
+  "generated_at": "2026-12-25 01:26 UTC",
+  "files_total": 5349,
+  "code_files": 4815,
+  "code_lines": 694153
  },
  "version": "1.3.2",
- "facts_hash": "223ec25fc961d939",
+ "facts_hash": "3d35af2cf479dd9f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,7 +364,7 @@
   "languages": {
    ".ts": 1795,
    ".tsx": 1501,
-   ".sql": 1368,
+   ".sql": 1369,
    ".mjs": 87,
    ".py": 46,
    ".js": 16,
@@ -61706,6 +61706,7 @@
    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
+   "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -89503,8 +89504,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1265,
-   "lines": 106222,
+   "files": 1266,
+   "lines": 106304,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -331454,6 +331455,10 @@
    "path": "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
    "lines": 30
   },
+  "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql": {
+   "path": "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
+   "lines": 82
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -331727,10 +331732,19 @@
   }
  },
  "git": {
-  "sha": "d16dc1f82580fa475b8fd5f03eec46732abb5341",
+  "sha": "7cf2b30fa88eba798bf880532ee5405850cc677c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7cf2b30",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)",
+    "files": [
+     "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql"
+    ]
+   },
    {
     "sha": "d16dc1f",
     "date": "2026-12-24",
@@ -332091,18 +332105,6 @@
      "scripts/integrity/02_rls.sql",
      "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql"
     ]
-   },
-   {
-    "sha": "f19760d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de policy aceita irmã RESTRICTIVE e baseline acompanha a FIN-14 (#1306)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "scripts/security/test-canonical-db-gates.mjs",
-     "scripts/security/test-canonical-db-gates.test.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -332143,8 +332145,8 @@
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
-    2
+    "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
+    1
    ],
    [
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
