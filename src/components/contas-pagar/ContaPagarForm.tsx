@@ -36,7 +36,6 @@ import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
-import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
