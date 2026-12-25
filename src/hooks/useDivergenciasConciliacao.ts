@@ -2,17 +2,33 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
+/**
+ * Linha de `divergencias_conciliacao`. O schema real (migration
+ * 20260518171844) usa `resolvida`/`resolvida_por`/`resolvida_em`; nao existe
+ * coluna `status`. A decisao (aceitar/revisar) e a justificativa ficam
+ * gravadas em `auditoria_tributaria` (payload_novo), porque esta tabela nao
+ * tem coluna propria para elas.
+ */
 export interface Divergencia {
   id: string;
-  tipo_divergencia: 'saldo_final' | 'valor_parcial' | 'data_descolada';
-  descricao: string;
-  valor_divergencia: number;
-  status: 'pendente' | 'aceito' | 'corrigido';
-  recomendacao: string;
+  descricao: string | null;
+  valor_divergencia: number | null;
+  resolvida: boolean | null;
+  resolvida_por: string | null;
+  resolvida_em: string | null;
+  recomendacao: string | null;
   created_at: string;
-  conta_bancaria_id: string;
-  transacao_id?: string;
+  conta_bancaria_id: string | null;
+  transacao_id: string | null;
+  empresa_id: string | null;
 }
+
+export type DecisaoDivergencia = 'aceito' | 'corrigido';
+
+const ROTULO_DECISAO: Record<DecisaoDivergencia, string> = {
+  aceito: 'Aceito',
+  corrigido: 'Corrigido',
+};
 
 export function useDivergenciasConciliacao() {
   const queryClient = useQueryClient();
@@ -31,17 +47,58 @@ export function useDivergenciasConciliacao() {
   });
 
   const resolverDivergencia = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: 'aceito' | 'corrigido' }) => {
+    mutationFn: async ({
+      id,
+      decisao,
+      justificativa,
+    }: {
+      id: string;
+      decisao: DecisaoDivergencia;
+      justificativa?: string;
+    }) => {
+      const atual = divergencias.find((d) => d.id === id);
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      const agora = new Date().toISOString();
+
+      // O update e a trilha vao na mesma chamada logica: se o update falhar
+      // nao gravamos auditoria, e vice-versa, para nao registrar decisao que
+      // nao aconteceu.
       const { error } = await supabase
         .from('divergencias_conciliacao')
-        .update({ status })
+        .update({ resolvida: true, resolvida_por: user?.id ?? null, resolvida_em: agora })
         .eq('id', id);
 
       if (error) throw error;
+
+      const { error: erroAuditoria } = await supabase.from('auditoria_tributaria').insert({
+        empresa_id: atual?.empresa_id ?? null,
+        user_id: user?.id ?? null,
+        user_email: user?.email ?? null,
+        acao: 'update',
+        entidade_tipo: 'divergencias_conciliacao',
+        entidade_id: id,
+        payload_anterior: atual ? { resolvida: atual.resolvida ?? false } : null,
+        payload_novo: {
+          resolvida: true,
+          resolvida_em: agora,
+          decisao,
+          justificativa: justificativa?.trim() || null,
+        },
+      });
+
+      if (erroAuditoria) throw erroAuditoria;
+
+      return decisao;
     },
-    onSuccess: () => {
+    onSuccess: (decisao) => {
       queryClient.invalidateQueries({ queryKey: ['divergencias-conciliacao'] });
-      toast.success('Divergência atualizada com sucesso');
+      toast.success(`Divergencia registrada como "${ROTULO_DECISAO[decisao]}"`);
+    },
+    onError: (error: Error) => {
+      toast.error('Nao foi possivel registrar a divergencia: ' + error.message);
     },
   });
 
