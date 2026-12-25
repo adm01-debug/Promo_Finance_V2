@@ -1,4 +1,648 @@
 # Auditoria técnica exaustiva — Promo_Finance_V2
+
+> **Este arquivo guarda duas rodadas do mesmo prompt ("Auditoria técnica exaustiva — rumo ao 10/10").** A mais recente vem primeiro.
+>
+> | Rodada | Commit | Nota geral | Onde está |
+> |---|---|---|---|
+> | **Reauditoria de 25/12/2026** | `479ab2a` (25/12 02h34 BRT) | **5,7 / 10** | logo abaixo |
+> | Auditoria de 23/12/2026 (linha de base) | `69e0b5a` (23/12 12h26 BRT) | 5,9 / 10 | depois da reauditoria, texto original preservado |
+
+# REAUDITORIA DE 25/12/2026
+
+Pedido do dono em 25/12/2026: executar o prompt de auditoria em todos os projetos e gravar o resultado no repositório de cada um. Como este repositório já tinha a rodada de 23/12, esta é a **Opção D do prompt (reauditoria após correções)**: o documento existente foi atualizado em vez de criar outro.
+
+**Como foi feito**
+
+- Código lido no commit `479ab2a` da `main`. A `main` andou durante a auditoria para `c42dd8c` (PR #1331, 03h17 BRT); o que essa PR muda está registrado em R2.
+- Quatro frentes de leitura em paralelo (Edge Functions e segurança; `src/` arquitetura, login e desempenho; regras de negócio, tipos e validação; CI, testes, documentação e operação). Os achados de maior gravidade foram reabertos um a um no arquivo e na linha (marca **[c]**).
+- Banco de produção `bwwbeyolnnzppeuhgkcd` consultado ao vivo, só com `SELECT`, entre 02h56 e 03h35 BRT (marca **[vivo]**). GitHub (proteção de branch, environments, secrets por nome, alertas, checks), Vercel (publicações) e Sentry também lidos ao vivo.
+- **Nada foi alterado**: nenhuma escrita em banco, repositório, CI ou Vercel além deste arquivo. Nenhum build, teste ou exploração foi executado; achado de código é leitura estática, e isso está dito onde importa. Única exceção: a função de arredondamento foi copiada e executada isoladamente, fora do repositório, para medir a taxa de erro (dimensão 11).
+- Segredo: só arquivo e linha, nunca o valor. Nenhum dado pessoal no texto.
+- Abreviações nos caminhos: `sf/` = `supabase/functions/`, `sm/` = `supabase/migrations/`.
+- O prompt cita "22 dimensões" e descreve 20. Foram auditadas as 20 descritas.
+
+## R0. Resumo
+
+**Nota geral ponderada: 5,7 / 10** (23/12: 5,9).
+
+A nota caiu 0,2 sem o sistema ter piorado. Em dois dias, 3 das 10 ações prioritárias de 23/12 foram resolvidas e aplicadas em produção, e uma quarta entrou na `main` durante esta auditoria. A queda vem de defeitos que esta rodada achou e a anterior não tinha: uma função que busca qualquer endereço da internet sem login, uma trava de "produção só leitura" que não reconhece a produção, repetição automática de envio de PIX e cobrança ao provedor, baixa de título que se perde quando o aviso do Asaas falha no meio, cobrança de título excluído, erro de 1 centavo gravado no livro fiscal e três tabelas diferentes de alíquota da Reforma.
+
+**O que foi resolvido desde 23/12** (detalhe em R2): sobrecarga antiga da baixa sem trava removida; exclusão de usuário não apaga mais histórico financeiro; 3 das 5 funções de banco abertas a anônimo foram fechadas; gate que barra migration com número repetido.
+
+**As 5 lacunas mais graves hoje**
+
+1. **Código de qualquer PR roda com a senha do banco de produção.** O job de qualidade roda em toda PR no environment `Production`, que não tem regra de proteção, e os quatro segredos mestres continuam também no nível do repositório. `.github/workflows/ci.yml:3-8,154,438-465` **[c]** + GitHub **[vivo]**.
+2. **49.020 sessões válidas no financeiro, 49.015 de uma conta de teste**, crescendo 3.980 por dia, e nenhum usuário com segundo fator. `auth.sessions`, `auth.mfa_factors` **[vivo]**.
+3. **Dinheiro em trânsito sem garantia de "uma vez só".** Envio ao Asaas e ao Bling é repetido sozinho até 3 vezes em qualquer erro, inclusive tempo esgotado, sem chave de idempotência (`sf/_shared/resilience.ts:30-56`, `sf/asaas-proxy/index.ts:50-86` **[c]**); e a baixa automática do título se perde se falhar depois de gravar o status (`sf/asaas-webhook/index.ts:177-215` **[c]**).
+4. **Correção pronta que não está no ar.** 4 migrations da `main` não foram aplicadas; uma delas conserta um gatilho que hoje impede gravar em 4 tabelas do Tributário e gera 336 erros por semana **[vivo]**.
+5. **O sistema detecta problema e não avisa ninguém.** 2.016 alertas gerados em 7 dias, 0 entregues; o último saiu em 14/12. 12.422 erros de tela em 7 dias, 1.302 deles do site publicado **[vivo]**.
+
+## R1. Inventário do sistema (Fase 0)
+
+| Item | Medição em 25/12/2026 |
+|---|---|
+| Repositório | `adm01-debug/Promo_Finance_V2`, **público** **[vivo]**; branch principal `main`; 136 branches, 16 PRs abertas, 61 commits na `main` em 7 dias **[vivo]** |
+| Commit auditado | `479ab2a` (25/12 02h34 BRT, PR #1365). 27 commits e 111 arquivos desde a rodada de 23/12 |
+| Frontend | Vite 8.3, React 19.3, TypeScript 5 (`strict`), Tailwind 3, shadcn/Radix, TanStack Query 5, react-hook-form 7 + Zod 4, i18next (`package.json`) |
+| Backend | Supabase Cloud: Postgres 17.6, RLS, Auth, Storage, 126 Edge Functions em Deno (Zod 3, `supabase-js` 2.49.4 fixo) |
+| Hospedagem | Vercel, time `promo-brindes-2027`, projeto **`promo-finance-v2`** **[vivo]** (o `AGENTS.md:21` diz `promo-finance-v2-pro`); merge na `main` = produção |
+| Integrações externas | Asaas, Bling, Bitrix24 (em substituição: PRs #1326 e #1370), SEFAZ/NF-e, CNPJá, n8n, WhatsApp, Resend (e-mail), SMS, DeepSeek/OpenAI, Mapbox, Sentry, SSO/SCIM, barramento de eventos entre sistemas (`eventos-inbox`, `eventos-despachante`, `promo-tarefas`) |
+| Ambientes | Desenvolvimento local e produção. **Não há staging** (`.github/workflows/staging-migrate.yml:55-61` pula por falta de segredo) |
+| Tamanho do código | 5.373 arquivos versionados. `src/`: 2.805 arquivos e 448 mil linhas (2.061 arquivos e 350.777 linhas sem testes). Edge Functions: 83,5 mil linhas. SQL: 1.267 migrations, 105 mil linhas |
+| Banco **[vivo]** | 318 tabelas em `public` (318 com RLS), 19 views + 1 view materializada, 650 policies, 352 funções (278 `SECURITY DEFINER`), 216 gatilhos, 953 índices, 334 chaves estrangeiras, 27 enums, 835 MB (377 MB são tabelas de log) |
+| Dados **[vivo]** | 1 empresa, 20 contas a pagar, 20 a receber, 5 usuários (3 com login em 30 dias), 260 de 318 tabelas vazias |
+| Rotas e endpoints | 136 rotas de tela (`src/routes`, `src/App.tsx`); 126 Edge Functions (71 com `verify_jwt = false`); 61 RPCs chamadas pelo front |
+| Automação | 49 rotinas `pg_cron` ativas **[vivo]**; 22 workflows do GitHub Actions (40 jobs). Fluxos do n8n ficam fora deste repositório e não entraram nesta rodada |
+| Testes | 723 arquivos unitários/integração (~5.638 casos), 161 arquivos Deno (1.196 testes), 32 specs E2E, 21 testes SQL |
+| Último deploy em produção **[vivo]** | `dpl_D1bqf28r…`, estado `READY`, commit `c42dd8c`, 25/12/2026 03h17 BRT. O commit auditado `479ab2a` também publicou (`READY`, 02h35). Em 24/12, 4 publicações ficaram `BLOCKED`; entre 23 e 24/12, 2 `CANCELED` |
+
+## R2. O que mudou desde 23/12 — situação das 10 ações prioritárias da rodada anterior
+
+| # | Ação de 23/12 | Estado em 25/12 | Evidência |
+|---|---|---|---|
+| 1 | Fechar as RPCs abertas a anônimo e a qualquer logado | **Parcial** | PR #1328, `sm/20261224002000_seg_fecha_rpcs_expostas.sql`, aplicada. **[vivo]**: `saldo_aberto_titulo` e `processar_fila_cobrancas` não aceitam mais anônimo. `is_user_locked` e `r2top5_registra_tentativa_falha` seguem executáveis por anônimo de propósito (o login chama antes de autenticar), agora com teto de chamadas; o bloqueio de conta por terceiro continua possível (ver dimensão 2) |
+| 2 | Tirar os segredos de produção do escopo de repositório | **Aberto** | **[vivo]**: `PROD_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_PASSWORD` e `SUPABASE_ACCESS_TOKEN` seguem na lista de segredos do repositório; environment `Production` sem regra |
+| 3 | Apagar a sobrecarga antiga de `registrar_pagamento_titulo` / `registrar_recebimento_titulo` | **Resolvido** | PR #1329, `sm/20261224002100_…`, aplicada. **[vivo]**: uma assinatura de cada RPC |
+| 4 | Trocar `ON DELETE CASCADE` por `SET NULL` nas FKs de negócio para `auth.users` | **Resolvido** | PR #1330, `sm/20261224002200_…`, aplicada. **[vivo]**: restam 12 FKs em cascata, todas de tabelas do próprio usuário (preferências, sessões, papéis, vínculos) |
+| 5 | Restabelecer a entrega de alertas | **Aberto, piorou** | **[vivo]**: 2.016 alertas de desempenho em 7 dias, 0 notificados; último notificado em 14/12 (11 dias). `monitorar-erros-frontend` falhou 69 vezes em 7 dias com "Body already consumed" |
+| 6 | Tirar o E2E de produção e limpar as sessões | **Aberto, piorou** | **[vivo]**: 49.020 sessões e 49.020 refresh tokens não revogados (41.624 em 23/12) |
+| 7 | Fechar o drift de Edge Functions e alertar deploy que não chega ao ar | **Parcial** | Produção voltou a publicar (`READY` em `c42dd8c`). A versão publicada de cada função **não pôde ser lida** (ver R8). Deploy de função segue manual; aviso de falha está na PR #1333, aberta |
+| 8 | Gate de migration com timestamp único | **Resolvido na `main`** | PR #1331 mesclada em 25/12 03h17 (depois do commit auditado). Resíduo: a versão `20261224000700` já existe em dois arquivos (`…_fin13_…` e `…_fin17_…`) |
+| 9 | Gate que recusa schema Zod que não valida + fechar o schema do `asaas-proxy` | **Aberto** | `sf/_shared/validation.ts:206-217` |
+| 10 | Ligar no CI os testes de isolamento multi-empresa e os 16 pgTAP órfãos | **Aberto** | 16 de 21 arquivos em `supabase/tests/sql` sem invocador; "Replay das migrations do zero" fora dos 12 checks obrigatórios **[vivo]** |
+
+Outras correções que entraram nos 27 commits: `external-data` passou a exigir papel (#1341); `mcp-query` somente leitura por padrão (#1315); configurações do n8n só para admin (`sm/20261224000700_fin17_n8n_configs_so_admin.sql`); trilha de auditoria arquivada em vez de apagada (#1316); dígito verificador da chave de NF-e (#1339); centros de custo arquiváveis (#1319); alerta repetido não reavisa em 24 h (#1303); três telas do Tributário passaram a mostrar erro em vez de lista vazia (#1322 a #1324).
+
+## R3. As 20 dimensões (Fase 1)
+
+Legenda: ✅ evidência a favor · ❌ lacuna, com gravidade P0 (agir já) a P3 · entre parênteses, a nota de 23/12.
+
+### 1. Arquitetura — **6,0/10** (peso 2 · 23/12: 6,5)
+
+O grafo de dependências é limpo e o módulo tributário é uma biblioteca quase pura e testada. A nota cai por estado de escopo de empresa montado mais de uma vez e por regra fiscal copiada em vários lugares com valores diferentes.
+
+- ✅ 16 inversões de camada e 3 ciclos de import em tempo de execução em 2.061 arquivos de produção.
+- ✅ `src/lib/tributario`: 134 de 137 arquivos sem React nem Supabase; manifesto de módulos com teste de conformidade (`src/lib/arquitetura/modulos.ts`).
+- ✅ Rotas por domínio (`src/routes/*Routes.tsx`); cliente Supabase único com `x-request-id` (`src/integrations/supabase/client.ts:43-53`); variáveis de ambiente centralizadas (`src/config/env.ts`).
+- ❌ **P1** O provedor de escopo de empresa é montado aninhado, com estado próprio em cada nível: `src/components/auth/EmpresaGuard.tsx:78` é usado em `src/components/auth/ProtectedRoute.tsx:152` e em `src/routes/layoutRoutes.tsx:33,55`; estado próprio em `src/contexts/EmpresaScopeContext.tsx:100-107`. Risco: trocar de empresa no cabeçalho e a tela continuar com a anterior. Leitura estática, não reproduzido.
+- ❌ **P1** Alíquotas da Reforma em várias cópias com valores diferentes: CBS 11,3% em `src/config/reforma-tributaria.ts:29` e 8,8% em `sf/calculo-iva/index.ts:9-18` **[c]**; IBS em `src/hooks/useSplitPayment.ts:34-42`, `src/hooks/useRetencoesFonte.ts:79` e `src/hooks/useCreditosTributarios.ts:317`.
+- ❌ **P2** 22% do acesso a dados fica em telas e componentes (256 de 1.157 chamadas `.from/.rpc/invoke`), por exemplo `src/pages/Usuarios.tsx:123,129`.
+- ❌ **P2** O manifesto de arquitetura cobre só o Tributário; o domínio financeiro vive em hooks de ~500 linhas (`src/hooks/useAprovacoes.ts`, 559; `src/hooks/useContasPagarLogic.ts`, 557).
+- ❌ **P2** `docs/ARCHITECTURE.md:5,43-44,103` descreve hospedagem e contagens que não batem com o código.
+- ❌ **P2** O login com Google depende de biblioteca da plataforma geradora (`src/integrations/lovable/index.ts:3`; `src/components/auth/LoginForm.tsx:61,182-221`).
+- ❌ **P3** 8 ADRs espalhados em três pastas (`docs/`, `docs/adr/`, `docs/receitafederal/`).
+
+**Gaps para 10/10:** um único provedor de escopo; uma única fonte para parâmetros fiscais; nenhuma tela falando direto com o banco; manifesto cobrindo o financeiro; ADRs numerados em um lugar só.
+
+**Ações:** (a) manter `EmpresaScopeProvider` só na casca e tirar o guard de `ProtectedRoute`; (b) tabela única de alíquotas com vigência no banco, lida pelo front e pelas funções; (c) regra de lint que proíbe o cliente Supabase em `src/pages/**` e `src/components/**`, com lista de exceções que só encolhe; (d) reescrever `docs/ARCHITECTURE.md` com contagens geradas por script.
+
+### 2. Autenticação — **5,0/10** (peso 3 · 23/12: 4,5)
+
+Sobe meio ponto pelo fechamento parcial das RPCs. Continua a dimensão mais fraca: sessões sem fim, nenhum segundo fator, e proteções de login que dependem de o navegador cooperar.
+
+- ✅ PKCE e renovação automática de token (`src/integrations/supabase/client.ts:10-17`); saída revoga sessões e limpa armazenamento (`src/hooks/AuthProvider.tsx:341-386`); redefinição de senha só com `amr=recovery` (`src/pages/ResetPassword.tsx:31-32,87-97`); desafio TOTP na rota (`src/components/auth/ProtectedRoute.tsx:70-72`).
+- ✅ No servidor há um guard único (`sf/_shared/auth-guard.ts:105-141,292-326`). As 71 funções com `verify_jwt = false` têm controle em código: 23 validam o JWT, 18 exigem `service_role` ou segredo de cron, 9 usam HMAC, 7 segredo comparado em tempo constante, 4 token próprio, 6 chamada interna ou usuário, 4 são abertas por desenho (`health`, `get-vapid-key`, `validate-ip-geo`, `sso-initiate`).
+- ✅ Limite de tentativas que falha fechado nas funções de autenticação (`sf/_shared/rate-limit-auth.ts:57`).
+- ❌ **P0** **[vivo]** 49.020 sessões e refresh tokens válidos; 49.015 são de uma conta de teste E2E; 3.980 novas nas últimas 24 h; a mais antiga é de 25/08.
+- ❌ **P1** **[vivo]** 0 fatores MFA cadastrados. O segundo fator é opcional para todos os papéis, e o gate libera se a leitura do nível falhar (`src/hooks/useNivelGarantia.ts:26-28`).
+- ❌ **P1** Bloqueio de conta e restrição por IP/país são chamados pelo navegador antes do login (`src/pages/Auth.hooks.ts:214-252`; `src/hooks/useAuthValidation.ts:66-70,127-133`). Quem chamar o serviço de autenticação direto pula tudo. **[vivo]**: `is_user_locked` e `r2top5_registra_tentativa_falha` aceitam anônimo, então um terceiro registra falhas para um e-mail conhecido.
+- ❌ **P1** SSO: o `id_token` é só decodificado, sem conferir assinatura, emissor, audiência, `nonce` nem `email_verified` (`sf/sso-callback/index.ts:1058-1068` **[c]**); o usuário é achado pelo e-mail (`:312`) e recebe link mágico (`:1223`). **[vivo]**: há 4 provedores ativos em `public.sso_providers` (conteúdo não inspecionado).
+- ❌ **P1** Quatro funções com `verify_jwt = true` e nenhum guard em código, alcançáveis só com a chave pública: `sso-validate-config`, `sso-generate-metadata`, `get-mapbox-token`, `projecao-reforma`.
+- ❌ **P1** Troca de senha em Meu Perfil aceita 6 caracteres e não pede a senha atual (`src/pages/MeuPerfil.tsx:84-91` **[c]**); a redefinição exige 8 com complexidade (`src/lib/senha-regras.ts:13-38`).
+- ❌ **P2** Sessão em `localStorage` com CSP `script-src 'unsafe-inline'` (`vercel.json:40`); sem expiração por inatividade; erro 401 tratado só em `invokeEdge` (19 usos) contra 94 `functions.invoke` diretos.
+- ❌ **P2** `validate-ip-geo` confia em cabeçalho enviado pelo cliente e libera quando não resolve o IP (`sf/validate-ip-geo/index.ts:41-49,161,176`); limite por IP usa o `x-forwarded-for` inteiro (`sf/asaas-proxy/index.ts:131`, `sf/bling-proxy/index.ts:62`); em `processar-nf-ocr` o limite nunca se aplica (`sf/processar-nf-ocr/index.ts:71-75` **[c]** + RPC só para `service_role` **[vivo]**).
+
+**Gaps para 10/10:** MFA obrigatório para admin e financeiro; bloqueio e limite impostos no servidor; `id_token` validado; sessões com vida curta e revogação; política de senha única; nenhuma função sem guard.
+
+**Ações:** (a) revogar as sessões da conta de teste e tirar o E2E de produção (ver dimensão 17); (b) exigir fator verificado por papel e falhar fechado; (c) mover bloqueio e IP para Auth Hook ou função de login; (d) validar o `id_token` pelo JWKS e exigir `email_verified` e domínio permitido antes de vincular por e-mail; (e) `exigirPapel(['admin'])` em `sso-validate-config` e `exigirUsuario` nas outras três; (f) usar `erroSenhaForte` e reautenticação em Meu Perfil.
+
+### 3. Autorização — **6,0/10** (peso 3 · 23/12: 6,0)
+
+A base no banco é forte e melhorou; as lacunas estão nas Edge Functions que usam a chave de serviço e no papel de administrador, que é global.
+
+- ✅ **[vivo]** RLS em 318 de 318 tabelas; 650 policies; nenhuma para o papel `public`; a única para `anon` é de negação; as 34 `USING (true)` são leitura de catálogo ou `service_role`. Anônimo não tem privilégio de tabela.
+- ✅ **[vivo]** 142 tabelas com `empresa_id`: 134 com policy por empresa; as 8 restantes são por usuário, por admin ou só serviço.
+- ✅ **[vivo]** As 278 funções `SECURITY DEFINER` têm `search_path` fixo; as 19 views usam `security_invoker`; atualização do próprio perfil é barrada em `role` e `empresa_id` (`profile_sensitive_fields_unchanged`); `user_roles` e `role_permissions` só aceitam admin.
+- ✅ 10 dos 12 achados de acesso A-009 a A-020 do `AUDITORIA.md` de 24/09 estão corrigidos (A-012 parcial, A-018 aberto), com a empresa do recurso conferida antes da gravação: `sf/asaas-proxy/index.ts:208-227`, `sf/sefaz-manifestar/index.ts:288-303`, `sf/open-finance/index.ts:171-181`. Alçada e PIX conferidos dentro da RPC (`sm/20261214180100_reservar_pix_checa_parcela_liberada.sql:144-148`).
+- ❌ **P1** O papel `admin` é global: **[vivo]** `user_roles` não tem coluna de empresa. SCIM e SSO gravam papel global a partir de atributo enviado pelo provedor (`sf/scim-server/index.ts:96-127` **[c]**; `sf/sso-callback/index.ts:445-455,552`). **[vivo]**: 0 tokens SCIM hoje; 4 provedores SSO.
+- ❌ **P1** `bling-proxy`: 6 ações fora da checagem de papel (`sf/bling-proxy/index.ts:181,218,476,483,523,587`) e identificador sem validação montado no caminho da URL (`:426-436` **[c]**; schema `.passthrough()` em `sf/_shared/validation.ts:213-217`).
+- ❌ **P1** `nfe-vinculo-proxy` chama as RPCs `nfe_*` com a chave de serviço (`sf/nfe-vinculo-proxy/index.ts:147-150` **[c]**), e elas exigem `empresa_acessivel()`, que depende de `auth.uid()` **[vivo]**. Resultado esperado: as 4 ações sempre negam. **[vivo]**: 0 NF-e vinculadas a conta a pagar. Defeito funcional, não reproduzido.
+- ❌ **P1** 94 de 126 rotas pedem só login e empresa; as telas financeiras não diferenciam papel. No servidor, manifestação na SEFAZ e conciliação aceitam qualquer usuário vinculado, inclusive `visualizador` (`sf/sefaz-manifestar/index.ts:296-303`; `sf/conciliacao-proxy/index.ts:41-46`).
+- ❌ **P2** Papel desativado ou vencido continua valendo em 6 leituras de `user_roles` sem `is_active`/`expires_at`: `sf/asaas-proxy/index.ts:118-124`, `sf/bling-proxy/index.ts:99-105`, `sf/executar-fechamento-tributario/index.ts:70`, `sf/verificar-conformidade-fiscal/index.ts:58-61`, `sf/sso-test-login/index.ts:71-76`, `sf/external-data/index.ts:160`; o front também ignora (`src/hooks/AuthProvider.tsx:114-117`).
+- ❌ **P2** **[vivo]** 5 funções `SECURITY DEFINER` executáveis por anônimo e 114 por qualquer logado; o gate que mede isso só diagnostica (`.github/workflows/ci.yml:630`).
+- ❌ **P2** **[vivo]** Trilha de auditoria parada: `audit_logs` tem 441 linhas, a última de 08/12.
+- ❌ **P2** A matriz de permissões é editável e só é consultada em um lugar (`src/pages/Usuarios.tsx:359`; `src/pages/Seguranca.tsx:117`).
+
+**Gaps para 10/10:** papel por empresa; toda ação sensível com papel conferido no servidor; nenhum provisionamento automático concedendo admin; testes de RLS rodando no CI; trilha de auditoria gravando.
+
+**Ações:** (a) gravar papel em `user_empresas.role` no SCIM/SSO e nunca `admin` em `user_roles` por provisionamento; (b) no `bling-proxy`, mapa ação → papéis com negação por omissão e `id` como inteiro positivo; (c) `nfe-vinculo-proxy` chamar as RPCs com o cliente do usuário; (d) `exigirPapel` em manifestação e conciliação; (e) trocar as 6 leituras por `exigirPapel`; (f) religar o gravador da trilha.
+
+### 4. Banco de Dados — **6,0/10** (peso 2 · 23/12: 6,0)
+
+Estrutura cuidada e bem protegida. O que segura a nota é a distância entre o repositório e a produção e a frouxidão de `empresa_id`.
+
+- ✅ **[vivo]** 0 chaves estrangeiras sem índice; 0 colunas de data/hora sem fuso; nenhuma coluna de valor em ponto flutuante (as 4 colunas `float` são métricas); 355 `CHECK`, 102 `UNIQUE`, 27 enums; 282 de 318 tabelas com comentário.
+- ✅ **[vivo]** Tempo máximo de consulta de 8 s para anônimo e logado, 60 s para serviço; pooler ativo; SSL ligado; senha de conexão em `scram-sha-256`.
+- ✅ Migrations versionadas, replay do zero no CI (`.github/workflows/ci.yml:1119-1209`) e gate de colisão (#1331).
+- ❌ **P1** **[vivo]** 4 migrations da `main` não aplicadas: `20261224000800`, `20261224000990`, `20261224001100`, `20261225010000`. Versão `20261224000700` em dois arquivos.
+- ❌ **P1** **[vivo]** `public.fn_audit_tributario` usa um tipo que não existe (`acao_auditoria_tributaria`); os 4 gatilhos estão ativos em `apuracoes_tributarias`, `regime_decision_cache`, `verificacoes_conformidade` e `relatorios_tributarios_agendados`, então gravar nessas tabelas falha. O conserto é a `20261224001100`, mesclada e não aplicada. Efeito medido: 336 erros em 7 dias em `enviar-relatorios-tributarios-agendados`, 1.158 PDFs acumulados no bucket.
+- ❌ **P2** **[vivo]** `empresa_id` aceita nulo em 83 das 142 tabelas que têm a coluna; 203 de 497 colunas `uuid` terminadas em `_id` não têm chave estrangeira (37 são `empresa_id`).
+- ❌ **P2** **[vivo]** 47 de 83 colunas `status`/`situacao` em texto sem `CHECK`; 67 colunas de valor em `numeric` sem precisão (as demais usam `numeric(15,2)` ou `numeric(14,2)`).
+- ❌ **P2** **[vivo]** 9 índices duplicados; `audit_logs_arquivo` sem chave primária; 377 MB de 835 MB são log (`edge_function_logs` 151 MB, `frontend_error_logs` 77 MB, `frontend_performance_logs` 49 MB).
+- ❌ **P2** Nenhuma migration tem caminho de volta; e há dois caminhos de DDL em produção (`AGENTS.md:44` manda aplicar direto; `.github/workflows/prod-migrate.yml` é o caminho com aprovação).
+- ❌ **P3** **[vivo]** 260 tabelas vazias e 374 índices nunca usados: com a base quase sem dados, não dá para concluir que são mortos.
+
+**Gaps para 10/10:** produção igual ao repositório; `empresa_id NOT NULL` com FK em toda tabela de negócio; status com `CHECK` ou enum; um caminho só de DDL; backup com restauração ensaiada (ver R8).
+
+**Ações:** (a) aplicar as 4 migrations pendentes pelo `prod-migrate` (decisão do dono, DDL em produção); (b) renomear uma das duas `20261224000700`; (c) migration que preenche e torna `empresa_id` obrigatório, tabela a tabela; (d) `CHECK` nas 47 colunas de status; (e) apagar os 9 índices duplicados; (f) escolher um caminho de DDL e apagar o outro do `AGENTS.md`.
+
+### 5. CI/CD — **5,5/10** (peso 1 · 23/12: 6,0)
+
+Pipeline amplo e bem construído, com um defeito de desenho grave: os testes de PR tocam a produção.
+
+- ✅ 22 workflows, 40 jobs. 90 de 90 actions externas fixadas por SHA; `permissions` declaradas em 20 de 22 workflows; nenhum `pull_request_target`.
+- ✅ gitleaks com baseline que só encolhe (`.github/workflows/ci.yml:32-136`); `bun audit` bloqueante com exceções justificadas (`:278-299`); type-check no gate de qualidade; cobertura com piso (`vitest.config.ts:74-79`: 66/58/59/65); teto de 600 KB por chunk (`ci.yml:836-857`); CodeQL, dependency-review, actionlint e zizmor; Dependabot; CODEOWNERS; template de PR.
+- ✅ **[vivo]** Proteção da `main`: 12 checks obrigatórios, `strict`, vale para administradores, conversas resolvidas, sem force-push. No commit auditado, todos os obrigatórios passaram.
+- ✅ **[vivo]** Migration em produção passa pelo environment `Production-Ops`, que exige revisor.
+- ❌ **P0** O job `quality-gate` roda em `pull_request` no environment `Production` (`.github/workflows/ci.yml:3-8,154` **[c]**) e usa `PROD_DB_URL` (`:438,450,465` **[c]**); `supabase-linter.yml:52,147-152,172-176` usa o token de gestão e a senha do banco. **[vivo]**: o environment `Production` não tem regra de proteção, e os quatro segredos mestres também existem no nível do repositório. Uma PR errada, ou induzida por texto malicioso, lê ou altera o financeiro antes de qualquer pessoa ver. Carga medida **[vivo]**: um único gate de privilégio rodou 3.179 vezes contra a produção, a 3,6 s por execução.
+- ❌ **P1** **[vivo]** "Replay das migrations do zero" não é check obrigatório; os gates de privilégio, cobertura de RLS, drift e retenção são `continue-on-error` (`ci.yml:486,556,580,630,662,699`).
+- ❌ **P1** O deploy do front não espera o CI (integração git da Vercel, sem `ignoreCommand`) e ninguém é avisado quando falha. **[vivo]**: 4 publicações `BLOCKED` em 24/12.
+- ❌ **P1** Deploy de Edge Function é manual, função a função (`.github/workflows/functions-deploy.yml`), sem detector de versão publicada.
+- ❌ **P1** E2E crítico, E2E destrutivo e teste de integração rodam contra a produção com usuário real (`ci.yml:903-929,977-986`; `deno-tests.yml:171-181`).
+- ❌ **P2** **[vivo]** 0 aprovações exigidas, nenhum ruleset, 121 alertas de code scanning abertos.
+- ❌ **P2** Versão e changelog sem automação: último release 1.0.0 em 15/01/2025 (`CHANGELOG.md:80`).
+
+**Gaps para 10/10:** nenhum segredo de produção ao alcance de PR; todo gate de segurança bloqueante; deploy condicionado ao CI com aviso; funções publicadas automaticamente; staging.
+
+**Ações:** (a) papel `ci_readonly` só de catálogo para os gates de PR e gates ao vivo só em `push` na `main`, em environment com revisor; (b) apagar os 4 segredos do nível de repositório; (c) tornar o replay obrigatório e rodar os gates 26/28/29/35 contra o banco do replay; (d) `ignoreCommand` ou Deployment Checks na Vercel e mesclar a #1333; (e) publicar as funções alteradas após o merge, com aprovação no environment.
+
+### 6. Data Integrity — **5,5/10** (peso 3 · 23/12: 6,0)
+
+Os fluxos centrais passam por RPC transacional e duas falhas sérias de 23/12 foram fechadas. A nota cai porque a leitura das funções de pagamento achou quatro caminhos em que o dinheiro pode ser enviado duas vezes, ou recebido e não baixado.
+
+- ✅ RPCs transacionais para baixa, recebimento, aprovação, acordo, NF-e com créditos e PIX; o PIX faz reserva, alçada e índice único de idempotência antes do envio (`sf/asaas-proxy/index.ts:758-797`).
+- ✅ **[vivo]** Sobrecarga sem trava removida; trava otimista por `updated_at` em contas a pagar e a receber (`src/lib/optimistic-lock.ts:19-56`); matriz de estados dos títulos em gatilho (`sm/20261211091000_maquinas_estado_titulos.sql:75-82,134-144`).
+- ✅ Webhooks com reserva atômica, recuo e fila de falhas (`sf/_shared/webhook-idempotency.ts:110-137`).
+- ❌ **P1** (P0 se o provedor não deduplicar) Repetição automática de envio não idempotente: `withRetry` repete qualquer exceção até 3 vezes, inclusive tempo esgotado (`sf/_shared/resilience.ts:30-56` **[c]**), e envolve todos os métodos de `asaasFetch` (`sf/asaas-proxy/index.ts:50-86` **[c]**) e `blingFetch` (`sf/bling-proxy/index.ts:1076-1097`). Atinge PIX (`asaas-proxy:806`), cobrança (`:472`), estorno (`:576`) e antecipação (`:1045`). Nenhuma chave de idempotência vai ao provedor.
+- ❌ **P1** Baixa perdida: no aviso do Asaas, a baixa do título fica dentro do `if` que compara o status (`sf/asaas-webhook/index.ts:177-215` **[c]**). Se o status é gravado e a baixa falha, a nova tentativa acha o status já igual e não baixa. O valor gravado é o local, não o pago; a data é UTC; estorno e chargeback não reabrem o título.
+- ❌ **P1** Fila de cobrança sem reserva real: **[vivo]** `processar_fila_cobrancas` não altera o status, então a trava termina quando a RPC retorna e duas execuções enviam a mesma cobrança; os resultados de gravação não são conferidos (`sf/processar-fila-cobrancas/index.ts:143-165`).
+- ❌ **P1** Exclusão lógica não respeitada na leitura: **[vivo]** nenhuma policy cita `deleted_at`; 86 de 98 leituras de lista no front e 48 de 49 nas funções não filtram. A régua de cobrança **cobra título excluído** (`sf/executar-regua-cobranca/index.ts:105-115` **[c]**).
+- ❌ **P1** Emissão de boleto em três passos soltos, sem compensação nem idempotência (`src/hooks/useBoletos.helpers.ts:75-90`; `src/hooks/useBoletos.ts:164-203`; `sf/asaas-proxy/index.ts:407-414`).
+- ❌ **P1** 40 blocos gravam em vários passos sem transação: lançamento contábil e partidas (`src/hooks/useLancamentosContabeis.ts:56-81`; `sf/contabilizar-evento/index.ts:92,181-257`), aceite de sugestão de conciliação (`sf/asaas-proxy/index.ts:1472-1486`), pedido e itens, acordo e parcelas.
+- ❌ **P2** `criar_acordo_parcelamento` não confere se as parcelas somam o total (`sm/20261205180000_rpc_criar_acordo_parcelamento.sql:84-121`); desconto gravado direto pelo componente, sem alçada (`src/components/contas-receber/AplicarDescontoDialog.tsx:47-55`).
+- ❌ **P2** Trava otimista em 2 das 130 tabelas com `updated_at`; três políticas de exclusão convivendo, com 48 `.delete()` físicos, inclusive em lançamento contábil (`src/hooks/useLancamentosContabeis.ts:243`).
+
+**Gaps para 10/10:** toda mutação financeira atômica e idempotente de ponta a ponta, do clique ao provedor; exclusão lógica imposta pelo banco; trilha de alteração em dado crítico.
+
+**Ações:** (a) repetição só em GET; em POST, chave de idempotência e consulta de estado antes de repetir; (b) RPC `baixar_titulo_asaas(payment, evento, valor_pago)` com transições válidas e estorno; (c) RPC da fila que marca `processando` com `FOR UPDATE SKIP LOCKED` e varre itens presos; (d) views `*_ativos` ou policy restritiva `deleted_at IS NULL` nas 8 tabelas, e filtro na régua; (e) um RPC por caso de uso para boleto, lançamento e acordo.
+
+### 7. Documentação — **5,5/10** (peso 1 · 23/12: 6,0)
+
+Há muita documentação e ela se contradiz em pontos que decidem ação.
+
+- ✅ 170 arquivos em `docs/`; 5 runbooks (`docs/runbooks/`); OpenAPI 3.0.3 com 20 caminhos (`docs/api/openapi.yaml`); diagrama ER (`docs/DIAGRAMA_ER.md`); guias para agentes (`docs/agentes/`); 8 ADRs.
+- ❌ **P1** **[vivo]** O projeto na Vercel chama-se `promo-finance-v2`; `AGENTS.md:21` e `docs/agentes/vercel-deploy.md:7,12` dizem `promo-finance-v2-pro` (PR #1332 aberta). Visibilidade: "privado" em `.hermes.md:8` e `docs/runbooks/BACKUP_DR.md:8`; o repositório é público **[vivo]**. `docs/agentes/github-ci.md:17,30,65-67` fala em 8 checks obrigatórios (são 12) e diz que não existe `settings-guard` (existe: `.github/workflows/settings-guard.yml`). `docs/runbooks/INCIDENTES.md:24` diz que o desligamento de integrações é plano; ele existe.
+- ❌ **P2** `README.md:7` diz React 18 (é 19); `:49` manda rodar `db:migrate`, contra o `AGENTS.md:44`; `:51` cita `@ts-nocheck` (0 ocorrências). `AGENTS.md:19` diz 114 funções; são 126.
+- ❌ **P2** 19 arquivos `.md` na raiz, vários deles relatórios históricos (`PENDENCIAS.md` de 30/10, `PLANO_100.md` sobre a auditoria de 24/09); `tsconfig.tsbuildinfo` versionado.
+- ❌ **P2** `docs/TESTING.md:33` promete 80% de cobertura (real: 66/58/59/65); OpenAPI cobre 20 de 126 funções e não é validado no CI.
+
+**Gaps para 10/10:** um fato, um lugar; números gerados por script; onboarding que funciona seguindo o texto.
+
+**Ações:** (a) mesclar a #1332 e corrigir README e `AGENTS.md`; (b) gerar contagens (funções, workflows, checks) por script com verificação no CI, como já é feito em `docs/ci/README.md`; (c) mover os relatórios históricos da raiz para `docs/archive/`.
+
+### 8. Infraestrutura / DevOps — **5,0/10** (peso 1 · 23/12: 5,5)
+
+- ✅ `vercel.json`: HSTS de 2 anos com preload, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP em modo de bloqueio sem `unsafe-eval`; estáticos imutáveis; região `gru1`.
+- ✅ **[vivo]** 7 buckets, todos privados; 4 com limite de tamanho e tipos permitidos. O environment `Production-Ops` exige revisor e branch protegida.
+- ✅ **[vivo]** Produção publicando (`READY` em `c42dd8c`).
+- ❌ **P0** (mesmo fato da dimensão 5) Segredos mestres de produção no nível do repositório **[vivo]**.
+- ❌ **P1** Rotação de credencial vazada sem registro: a tabela de rotações está vazia (`docs/runbooks/ROTACAO_SECRETS.md:108-117`). O histórico git não foi lido (clone raso), ver R8.
+- ❌ **P1** JWT de papel `anon` em 4 migrations, 3 de projeto que não é o oficial: `sm/20260712194415_…sql:18`, `sm/20260726180529_…sql:11`, `sm/20260728183119_…sql:17`, `sm/20260905130000_fix_notify_performance_alert_destino.sql:23`.
+- ❌ **P1** Sem staging. Configuração de Auth não é código: `supabase/config.toml` só tem `project_id` e funções.
+- ❌ **P1** **[vivo]** Repositório público que guarda o schema completo (1.267 migrations), cópia do schema em artefato de CI a cada migração (`.github/workflows/prod-migrate.yml:471-481`) e relatórios com falhas abertas, este inclusive. O dono decidiu em 25/12 manter tudo no repositório; fica registrado como risco aceito.
+- ❌ **P2** CSP com `script-src 'unsafe-inline'` e curingas `*.lovable.app` e `*.lovable.dev`, `img-src https:`, sem `report-to` (`vercel.json:40` **[c]**).
+- ❌ **P2** Plano de recuperação sem ensaio registrado (`docs/runbooks/BACKUP_DR.md:69-71`); certificados A1 e XML sem réplica.
+- ❌ **P2** **[vivo]** 3 buckets sem limite de tamanho nem tipo: `financeiro`, `notas-fiscais-upload`, `relatorios-tributarios`.
+
+**Gaps para 10/10:** staging; segredos só em environment protegido; Auth versionado; restauração ensaiada; CSP sem `unsafe-inline`.
+
+**Ações:** (a) projeto Supabase de staging e previews apontando para ele; (b) versionar `[auth]` ou tornar o `supabase-admin-ops` agendado e bloqueante; (c) hash do script inline e remoção dos curingas na CSP; (d) limite e tipos nos 3 buckets; (e) primeiro ensaio de restauração com data anotada.
+
+### 9. Logging / Monitoring — **5,5/10** (peso 1 · 23/12: 5,5)
+
+O registro é bom; o aviso não funciona.
+
+- ✅ Logger estruturado nas funções com mascaramento de dado sensível (`sf/_shared/observability.ts:10-60`), em 121 de 126; `x-request-id` do navegador ao log (`src/integrations/supabase/client.ts:43-48`, `sf/_shared/edge-observability.ts:191-207`).
+- ✅ **[vivo]** 49 rotinas agendadas, 29.198 execuções em 7 dias, nenhuma falha no agendador.
+- ❌ **P1** **[vivo]** 2.016 alertas de desempenho em 7 dias, 0 notificados; último notificado em 14/12. Na vida do sistema: 8.488 gerados, 54 notificados.
+- ❌ **P1** **[vivo]** 12.422 erros de tela em 7 dias, todos "Maximum call stack size exceeded": 11.120 vindos de `localhost` (testes gravando no banco de produção) e 1.302 do site publicado.
+- ❌ **P1** **[vivo]** Erros repetidos sem dono: `enviar-relatorios-tributarios-agendados` 336 em 7 dias; `external-data` 122 (consulta cancelada por tempo); `calcular-health-score-operacional` falha em toda execução (`ON CONFLICT` sem restrição única).
+- ❌ **P1** Sem monitor externo de disponibilidade: o runbook só sugere (`docs/runbooks/UPTIME_OBSERVABILIDADE.md:20-24`); nenhum monitor no Sentry **[vivo]**.
+- ❌ **P2** **[vivo]** 2.912 alertas de integridade abertos do mesmo tipo (`nfe_sefaz / cursor_stalled`): ruído que esconde alerta real.
+- ❌ **P2** 5 funções sem o wrapper de log (`tarefas-inbox`, `tarefas-api`, `eventos-inbox`, `eventos-despachante`, `enviar-sms-cobranca`); payload inválido registrado com prévia de 500 caracteres (`sf/_shared/validation.ts:37-40`).
+
+**Gaps para 10/10:** todo alerta crítico chega a alguém; alerta do canal quebrado; erro novo em produção com dono em 24 h; monitor externo.
+
+**Ações:** (a) consertar o envio (o "Body already consumed" em `monitorar-erros-frontend`) e criar o alerta "nenhum alerta entregue em 24 h"; (b) impedir que execução local grave em `frontend_error_logs` de produção; (c) abrir correção para os 3 erros repetidos; (d) monitor externo em `/health` a cada 5 min; (e) resolver em lote o `cursor_stalled` enquanto não houver certificado.
+
+### 10. Observabilidade — **5,5/10** (peso 1 · 23/12: 6,0)
+
+- ✅ Código pronto para Sentry no front (`src/lib/error-tracking.ts:193-304`, `src/main.tsx:28`) e nas funções (`sf/_shared/sentry.ts`), com mascaramento; Web Vitals gravados em tabela; indicador diário (`slo_metrics_diarias`); painel SRE interno (`src/routes/adminRoutes.tsx:120`).
+- ❌ **P1** **[vivo]** Nenhum projeto do Sentry recebe eventos do Finance: nas duas organizações acessíveis há um único projeto com eventos (361 em 30 dias), e os releases dele não são commits deste repositório.
+- ❌ **P2** Release e sourcemaps não estão ligados ao deploy real: o build usa `COMMIT_SHA` e a Vercel expõe `VERCEL_GIT_COMMIT_SHA` (`vite.config.ts:47-49,68-69,78`); `environment` é o modo do Vite (`src/main.tsx:28`), então preview entra como produção.
+- ❌ **P2** **[vivo]** O indicador próprio marca latência p95 entre 6,1 s e 10,5 s nos últimos 6 dias e "100% de disponibilidade" em 24/12, dia em que 4 publicações ficaram bloqueadas: ele não mede o que o usuário vê.
+- ❌ **P2** Sem rastreamento distribuído (0 ocorrências de `traceparent`); sem meta de SLO nem orçamento de erro; sem feature flags.
+
+**Gaps para 10/10:** erros, métricas e rastros em ferramenta externa; SLO com meta e alerta ligado a runbook; flags para ligar e desligar sem deploy.
+
+**Ações:** (a) criar o projeto do Finance no Sentry, pôr `VITE_SENTRY_DSN` e `EDGE_SENTRY_DSN` e usar `VERCEL_GIT_COMMIT_SHA` como release; (b) medir disponibilidade de fora, pelo endereço público; (c) definir 3 metas (disponibilidade, p95, taxa de erro) e ligar cada alerta a um runbook.
+
+### 11. Lógica de Negócio — **6,0/10** (peso 1 · 23/12: 6,5)
+
+Há uma biblioteca de regras pura e testada, e a alçada de pagamento está no banco. Esta rodada achou erros concretos de arredondamento e de data, e regra fiscal em três cópias.
+
+- ✅ `src/lib`: 345 arquivos de produção, 6 importam React e 17 o cliente Supabase; 275 arquivos de teste. Tributário com guardas de deriva entre front e função (`src/lib/tributario/__tests__/drift-guard-motor.test.ts`).
+- ✅ Alçada no banco: limite em `private.alcada_limite_analista()` (`sm/20261213100000_trava_pix_fornecedor_alcada.sql:66-74` **[c]**), imposta por RPC e gatilho (`sm/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql:68,189-262`).
+- ❌ **P1** Arredondamento de IBS/CBS erra 1 centavo em cerca de 5% dos valores: `src/lib/reforma-tributaria/arredondamento.ts:21-33` **[c]** arredonda para a casa seguinte antes de desempatar (base 5,01 × 0,9% dá 0,04509 e a função devolve 0,04; o certo é 0,05). Medido com a função copiada e 1 milhão de bases de R$ 0,01 a R$ 10.000,00: 4,95% de erro a 0,9% e a 0,1%, 4,80% a 8,8%. O próprio repositório documenta o defeito em `src/lib/nfe/grupo-ibscbs-item.ts:59-64`, e a NF-e já usa a conta inteira correta (`:65-80`). O helper compartilhado segue em uso por `src/lib/reforma-tributaria/calcular-tributos.ts`, e o valor dele é gravado em `operacoes_tributaveis` (`src/hooks/useOperacoesTributaveis.ts:13,202-241`), então nota e livro divergem.
+- ❌ **P1** Cronograma de IBS/CBS em três cópias diferentes: `sf/calculo-iva/index.ts:9-18` (CBS 8,8% de 2027 em diante), `src/config/reforma-tributaria.ts:29` (11,3%) e `src/lib/reforma-tributaria/cronograma-oficial.ts:86,100` **[c]**. Duas telas mostram CBS diferente para o mesmo ano.
+- ❌ **P1** Vencimento de parcelas em dias 29 a 31: `src/components/contas-receber/ContaReceberForm.tsx:234-235` **[c]** usa `setMonth` (31/01 mais um mês vira 03/03); `src/hooks/useAcordosParcelamento.ts:87` acumula `addMonths`.
+- ❌ **P1** Data de recebimento em UTC: `sf/asaas-webhook/index.ts:206` **[c]** e outras 45 ocorrências nas funções. Pagamento depois das 21h entra no dia seguinte; no último dia do mês muda a competência.
+- ❌ **P1** Orçamentos quebram em dezembro de qualquer ano que não seja 2026: `src/hooks/useBudget.ts:65-69` **[c]** gera o mês 13.
+- ❌ **P1** Alçada: acima de R$ 5.000 o papel é `coordenador_financeiro` (`sm/20261213100000_…:31-32` **[c]**); o manual do ecossistema (processo P23, decisão DD-43) diz que acima de R$ 5.000 só a Diretora Financeira autoriza. A alçada por papel só vale com `fornecedor_id` preenchido, e título sem faixa ativa não exige aprovação (`sm/20261221120000_…:68,231,243-244,259`).
+- ❌ **P2** Juros e multa calculados dentro de componente com taxa fixa (`src/components/contas-receber/CalculadoraJurosMulta.tsx:19-35`); quatro algoritmos de parcelamento; 19 funções locais de arredondamento e nenhuma biblioteca decimal.
+- ❌ **P2** Faixas do Simples fixas em código em três cópias; a tabela `faixas_simples_nacional` tem vigência e não alimenta o motor (`src/lib/tributario/motor/simples.ts:65`).
+- ❌ **P2** Fechamento tributário não trava o período (`sf/executar-fechamento-tributario/index.ts:276-287`); boleto, NF-e e cobrança sem máquina de estados (`src/hooks/useBoletos.ts:284-285`); imposto calculado no navegador e gravado como processado (`src/hooks/useOperacoesTributaveis.ts:211-241`).
+
+**Gaps para 10/10:** uma implementação de dinheiro (centavos inteiros); parâmetros fiscais só no banco, com vigência; cálculo que vale é o do servidor; datas no fuso de Brasília; máquina de estados para toda entidade com ciclo de vida.
+
+**Ações:** (a) mover a conta inteira de `grupo-ibscbs-item.ts` para `arredondamento.ts` e apagar a antiga; (b) tabela única de cronograma lida pelos dois lados; (c) `addMonths(base, i)` sempre a partir da data base, em função pura testada; (d) helper `hojeSaoPaulo()` nas funções; (e) trocar o `useBudget` por `addMonths`; (f) o dono confirmar o papel da alçada acima de R$ 5.000.
+
+### 12. Manutenibilidade — **6,0/10** (peso 1 · 23/12: 6,0)
+
+- ✅ Nenhum arquivo escrito à mão passa de 1.000 linhas (12 passam de 500); 1 `TODO`; Dependabot ligado.
+- ❌ **P2** Fatiamento para caber no limite de linhas: 153 arquivos `.helpers/.types/.parts/Conteudo*`; `src/pages/ContasReceberConteudo.tsx` recebe 76 props; `useContasPagarLogic` devolve 70 membros.
+- ❌ **P2** Duplicação: 25 formatações de moeda com `toLocaleString` fora dos helpers centrais; 19 funções locais de arredondamento; 4 algoritmos de parcelamento.
+- ❌ **P2** 43 arquivos sem importador (8.434 linhas), entre eles `src/lib/sefaz-simulator/*`.
+- ❌ **P2** Acentos corrompidos em texto de tela em 11 arquivos, por exemplo `src/components/auth/MfaChallenge.tsx:25,35,56,62,81` e `src/pages/PortalClientePublico.tsx:56,66,72,116`.
+- ❌ **P2** Edge Functions fora do lint; `supabase-js` 2.49.4 fixo em 109 arquivos contra 2.87 no front; Zod 4 no front e 3 nas funções.
+- ❌ **P2** **[vivo]** 16 PRs abertas e 136 branches; 121 alertas do CodeQL.
+
+**Gaps para 10/10:** componentes por responsabilidade; um formatador; zero arquivo órfão; mesma versão de biblioteca dos dois lados.
+
+**Ações:** (a) quebrar `ContasReceberConteudo` e `useContasPagarLogic` por seção; (b) regra de lint contra formatador local de moeda; (c) apagar os 43 órfãos; (d) corrigir os 11 arquivos com acento perdido; (e) alinhar `supabase-js` e Zod nas funções.
+
+### 13. Operacionalidade — **5,0/10** (peso 1 · 23/12: 5,0)
+
+- ✅ `prod-migrate` com aprovação, simulação por padrão e verificação depois de aplicar; chave para desligar integração em 9 funções de Asaas, Bling, Bitrix24, n8n e Open Finance (`INTEGRACOES_DESATIVADAS`, `sf/_shared/resilience.ts:126-156`); disjuntor, repetição e tempo limite em `sf/_shared/resilience.ts`; volta do front por republicação de uma versão anterior na Vercel (`docs/runbooks/INCIDENTES.md:23`).
+- ❌ **P1** **[vivo]** Mesclado não é publicado: 4 migrations pendentes, uma delas conserto de produção.
+- ❌ **P1** Dois caminhos de DDL (`AGENTS.md:44` e `prod-migrate`); migrations só para a frente; antes de aplicar há só cópia do schema, sem dados (`.github/workflows/prod-migrate.yml:201-206`).
+- ❌ **P1** Deploy de função manual; versão publicada não auditável (R8).
+- ❌ **P2** Volta de versão nunca ensaiada; `docs/postmortems/` não existe; sem feature flags; a chave de desligar não cobre SEFAZ, WhatsApp, e-mail, SMS nem IA; disjuntor em memória por instância (`sf/_shared/resilience.ts:66-118`).
+
+**Gaps para 10/10:** publicar é um passo só e verificável; volta ensaiada em menos de 5 minutos; flags; incidente com relato escrito.
+
+**Ações:** (a) rotina semanal que compara `main` com produção (migrations e funções) e abre aviso quando diverge; (b) ensaiar uma volta de versão e anotar o tempo; (c) estender a chave de desligar às 5 integrações que faltam.
+
+### 14. Performance — **5,5/10** (peso 1 · 23/12: 6,0)
+
+O volume hoje é mínimo (20 títulos), então os problemas de volume são latentes. A latência medida não é.
+
+- ✅ 142 rotas carregadas sob demanda; `manualChunks` (`vite.config.ts:102`); teto de 600 KB por chunk no CI; React Query com cache de 2 minutos (`src/lib/queryClient.ts:97`); paginação no servidor em contas a pagar (`src/hooks/financial/useContasPagar.ts:68,146`); lista virtualizada em 4 arquivos.
+- ❌ **P1** **[vivo]** Latência p95 de 6,1 s a 10,5 s no indicador próprio.
+- ❌ **P1** **[vivo]** Dois contadores dominam o banco: alertas não lidos (404 mil chamadas, 57 ms) e solicitações de aprovação (732 mil, 26 ms), cerca de 42 mil segundos somados.
+- ❌ **P1** Somas feitas no navegador sobre consulta sem limite, que o servidor corta em 1.000 linhas: `src/hooks/useFluxoCaixa.ts:206-211`, `src/components/relatorios/RelatorioDrillDown.tsx:44-54`, `src/hooks/useAlertas.ts:197-211`, `src/hooks/useRelatoriosData.ts:59-78`. Acima disso o total encolhe sem aviso.
+- ❌ **P1** Conciliação mostra só as 500 transações mais recentes, sem filtrar pendentes (`src/lib/conciliacao-page-helpers.ts:132-137`); NF-e recebidas idem (`src/hooks/useNfeRecebidas.ts:59`).
+- ❌ **P2** 24 laços com consulta por item; 260 `select('*')`; `external-data` estoura o tempo de 8 s (122 erros em 7 dias **[vivo]**).
+- ❌ **P2** Sem teste de carga; fontes externas bloqueando a primeira pintura (`index.html:46`).
+
+**Gaps para 10/10:** agregação no servidor; toda lista paginada; p95 abaixo de 1 s; carga testada.
+
+**Ações:** (a) contadores por RPC com índice parcial ou por canal de tempo real, sem consulta a cada poucos segundos; (b) RPC ou view agregada para fluxo de caixa, relatórios e alertas; (c) paginação e filtro por pendente na conciliação; (d) investigar o p95 pela função mais lenta de `edge_function_logs`.
+
+### 15. Qualidade de Código — **6,5/10** (peso 1 · 23/12: 7,0)
+
+- ✅ ESLint com 9 regras próprias em `eslint-rules/` (escrita no banco sem conferir resultado, data sem fuso, injeção em `.or()`); Prettier com gate incremental; Husky; 0 `@ts-ignore` no front; `console.log` vira nada em produção (`src/lib/console-guard.ts:9-26`); erro de mutação vira aviso por padrão (`src/lib/queryClient.ts:56-76`).
+- ❌ **P1** Edge Functions fora do ESLint (`eslint.config.js:26-27`) e com `deno check` em 17 de 126.
+- ❌ **P2** 118 `catch` vazios ou só com comentário e 64 que só registram; erro de consulta vira lista vazia fora das telas listadas na regra `local/query-handles-error` (`eslint.config.js`); um único `ErrorBoundary`, na raiz (`src/App.tsx:157`).
+- ❌ **P2** Baixa em lote sem confirmação: `src/pages/ContasPagar.tsx:66-71`, `src/pages/ContasReceber.tsx:128-133`, `src/components/conciliacao/ConciliacaoBulkActionsBar.tsx:21-26`.
+- ❌ **P2** 512 avisos de lint tolerados (`.github/workflows/ci.yml:395`); sem commitlint; os hooks do Husky não rodam em commit feito pela API.
+- ❌ **P2** **[vivo]** 121 alertas de code scanning abertos.
+
+**Gaps para 10/10:** lint e tipos em todo o código, inclusive funções; zero aviso; zero erro engolido.
+
+**Ações:** (a) `deno lint` e `deno check` em todas as funções com lista de exceções que só encolhe; (b) ampliar `query-handles-error` e pôr `ErrorBoundary` por rota; (c) confirmação nas três baixas em lote; (d) baixar o teto de 512 a cada PR.
+
+### 16. Segurança — **5,5/10** (peso 3 · 23/12: 6,0)
+
+Três correções entraram desde 23/12. A nota cai porque a leitura das funções achou busca de endereço arbitrário sem login e uma trava de produção que não funciona.
+
+- ✅ CORS por lista, sem `*` (`sf/_shared/cors.ts:48-63,105-110`); webhooks com HMAC, comparação em tempo constante, `nonce` e fila de falhas (`sf/_shared/webhook-auth.ts:75-85,190-208,286-295`); envio de arquivo confere o conteúdo real (`sf/upload-anexo/index.ts:98-176`); senha do certificado A1 cifrada (`sf/nfe-upload-certificado/index.ts:184-196`); a varredura não achou segredo fixo no código das funções.
+- ✅ **[vivo]** 0 alertas de secret scanning; 0 de Dependabot; `bun audit` bloqueante com 20 exceções justificadas (`.github/workflows/ci.yml:278-299`).
+- ❌ **P0** Credencial de produção ao alcance de código de PR (dimensão 5).
+- ❌ **P1** Busca de endereço fornecido pelo chamador (SSRF): `sso-validate-config` busca a URL do corpo sem nenhum guard além da chave pública e devolve campos da resposta (`sf/sso-validate-config/index.ts:42,76` **[c]**); também `sf/sync-profile-to-bitrix/index.ts:17,185-186,233`, `sf/send-push-notification/index.ts:76` e as URLs do documento de descoberta em `sf/sso-callback/index.ts:1006,1030,1070`.
+- ❌ **P1** `mcp-query`: a constante que identifica a produção tem 21 caracteres e o `project_id` real tem 20 (`sf/mcp-query/index.ts:197` contra `supabase/config.toml:1` **[c]**). A trava "produção nunca escreve" não reconhece a produção, e o teste repete o mesmo valor (`sf/mcp-query/fin02_somente_leitura_test.ts:33-34`). Hoje a escrita depende só de uma variável de ambiente; a função lê o banco inteiro com um segredo estático, sem limite nem registro do SQL.
+- ❌ **P1** SSO sem validar `id_token` (dimensão 2) e papel global por provisionamento (dimensão 3).
+- ❌ **P2** Modos antigos ligados por padrão: `sf/_shared/webhook-auth.ts:211-214`, `sf/n8n-callback/index.ts:209-211,254-263`, `sf/_shared/contador/assinatura.ts:27-30`.
+- ❌ **P2** Mensagem de erro crua ao cliente em mais de 30 pontos (por exemplo `sf/asaas-proxy/index.ts:1453,1480,1486,1502`); `convidar-contador` usa a origem enviada no corpo para montar o link do convite e põe o nome sem escape no HTML (`sf/convidar-contador/index.ts:21,181,189`).
+- ❌ **P2** Tokens OAuth gravados sem cifra (`sf/bling-proxy/index.ts:857-861`, `sf/sync-profile-to-bitrix/index.ts:85`); tokens de convite e de portal comparados em claro, portanto guardados em claro (`sf/aceitar-convite/index.ts:81`, `sf/portal-cliente/index.ts:186`).
+- ❌ **P2** `webhook-simulator` disponível em produção para admin, com alvo em texto livre (`sf/webhook-simulator/index.ts:22,34,98` **[c]**).
+- ❌ **P2** CSP com `unsafe-inline` (dimensão 8). LGPD: existe `solicitacoes_lgpd`; encarregado, consentimento e descarte não foram verificados. Não há registro de teste de invasão.
+
+**Gaps para 10/10:** nenhuma função sem autenticação e autorização; saída de rede só para destino permitido; segredos rotacionados com registro; teste de invasão feito.
+
+**Ações:** (a) helper `url-segura` (https, lista de hosts, bloqueio de rede interna, sem redirecionamento, tempo limite) nos 4 pontos; (b) derivar o identificador de produção de `SUPABASE_URL` e corrigir o teste; (c) recusar o `webhook-simulator` quando o projeto for o de produção; (d) respostas de erro pelo helper `erros.interno`; (e) datar o desligamento dos três modos antigos; (f) guardar só o hash dos tokens.
+
+### 17. Testes — **6,0/10** (peso 2 · 23/12: 6,0)
+
+- ✅ 723 arquivos e ~5.638 casos unitários; 161 arquivos Deno com 1.196 testes; contratos de webhook versionados (pastas `__contracts__`); piso de cobertura no valor real; 0 `.only` e 10 `.skip`; E2E financeiro determinístico. **[vivo]** suíte verde no commit auditado.
+- ❌ **P1** 16 dos 21 testes SQL não são chamados por ninguém, entre eles alçada, quórum, trava de PIX e pagamento manual; os 5 que rodam leem a produção.
+- ❌ **P1** Nenhum E2E bloqueante exercita dinheiro contra banco real; aprovações, contas a pagar e conciliação estão em quarentena (`.github/workflows/ci.yml:1035-1076`).
+- ❌ **P1** E2E roda na produção com usuário administrador: é a origem das 49 mil sessões e dos 11.120 erros de `localhost` **[vivo]**.
+- ❌ **P2** 58 funções sem teste (`processar-fila-cobrancas`, `credito-analise`, `executar-fechamento-tributario`, `nfe-upload-certificado`, `sso-initiate`, entre outras); cobertura das funções não é medida.
+- ❌ **P2** Sem teste de carga; 2 repetições automáticas nos E2E críticos (`playwright.critical.config.ts:26`).
+- ❌ **P2** Casos sem teste achados nesta rodada: empate de meio centavo no IBS/CBS; parcelas com base nos dias 29 a 31; orçamento em dezembro fora de 2026.
+
+**Gaps para 10/10:** todo teste escrito roda; RLS e travas de dinheiro testadas no CI contra banco descartável; E2E de dinheiro bloqueante; carga nos pontos críticos.
+
+**Ações:** (a) rodar os 21 testes SQL no banco do replay; (b) Supabase local ou staging para E2E e integração; (c) tirar os 3 E2E financeiros da quarentena; (d) escrever os testes dos 3 casos acima junto com a correção.
+
+### 18. Tipagem / Type Safety — **7,0/10** (peso 2 · 23/12: 7,0)
+
+A melhor dimensão do front; as funções puxam para baixo.
+
+- ✅ `strict: true` (`tsconfig.json:24` **[c]**); 0 `any`, `@ts-ignore` ou `@ts-nocheck` em `src/` de produção; `createClient<Database>` (`src/integrations/supabase/client.ts:9`); tipos do banco gerados (22.294 linhas); views financeiras validadas com Zod (`src/hooks/financial/views.schemas.ts`).
+- ❌ **P1** Edge Functions: 145 `: any`, 44 `as any`; verificação de tipos em 17 de 126.
+- ❌ **P2** `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` e `noImplicitReturns` desligados (`tsconfig.json:4,13,14` **[c]**).
+- ❌ **P2** Cliente sem tipo (`supabaseDyn`) em 53 `.from`, 52 deles em tabela que já está tipada; 178 `as unknown as`.
+- ❌ **P2** Tipos do banco não são gate de PR (conferência semanal que sai verde sem segredo: `.github/workflows/schema-drift.yml:48-58`); 18 colunas de produção faltam.
+- ❌ **P2** 143 colunas de status como texto livre contra 1 enum nos tipos; 554 comparações com literal.
+
+**Gaps para 10/10:** funções com o mesmo rigor do front; tipos gerados em toda PR; status como união fechada; respostas validadas em tempo de execução.
+
+**Ações:** (a) `deno check` em todo `index.ts` com lista que só encolhe; (b) ligar `noUncheckedIndexedAccess` começando pelo núcleo financeiro; (c) trocar `supabaseDyn` pelo cliente tipado nas 52 tabelas; (d) gerar os tipos a partir do banco do replay em toda PR.
+
+### 19. Validação — **5,5/10** (peso 2 · 23/12: 5,5)
+
+- ✅ Os 13 formulários com react-hook-form usam `zodResolver`; validadores brasileiros próprios com teste; CNPJ alfanumérico no validador central (`src/lib/brazilian-validators/cnpj.ts:1-26`); boleto com dígitos verificadores módulo 10 e 11 e fator de vencimento (`src/lib/barcode-parser.ts:54-74,165-168`); dígito da chave de NF-e no servidor (#1339); 108 de 126 funções validam o corpo. **[vivo]** 355 `CHECK` no banco.
+- ❌ **P1** Os dois proxies financeiros validam só o envelope: `AsaasProxySchema.data` é `z.record(z.any())` (`sf/_shared/validation.ts:206-211`) e `BlingProxySchema` é `.passthrough()` (`:213-217`). Valor negativo ou em texto passa.
+- ❌ **P1** CNPJ alfanumérico, em vigor desde 07/2026, só no validador central. Oito pontos removem letras e exigem 14 números: `src/components/shared/BotaoBuscarCnpj.tsx:25-26`, `src/hooks/useCnpjaLookup.ts:62-63`, `src/hooks/useSituacaoCadastral.ts:18-22`, `src/lib/formatters.ts:217-219`, `src/components/asaas/NovaCobrancaDialog.tsx:127`, `sf/cnpja-lookup/index.ts:22-28`, `sf/_shared/credito/regras.ts:97-101`, `sf/nfe-upload-certificado/index.ts:34,137`. Chave de NF-e como 44 dígitos em 4 pontos.
+- ❌ **P2** Formulários críticos sem schema: `src/components/nfe/NovaNFeForm.tsx` (556 linhas), `src/components/boletos/NovoBoletoForm.tsx:134-143`, `PerDcompFormDialog.tsx`; 36 telas com `<form>` fora do react-hook-form.
+- ❌ **P2** Importação de XML de NF-e sem limite de tamanho e sem conferir se o destinatário é a empresa (`src/hooks/useImportacaoXMLNFe.ts:176-212`); importação de extrato ignora o identificador da transação (`src/lib/conciliacao/importar-extrato-banco.ts:29-37`).
+- ❌ **P2** 72% dos schemas das funções não são estritos; teto de tamanho de corpo explícito em 3 de 126 funções (busca por `content-length` e `MAX_BODY`); `calculo-iva` aceita faturamento zero ou negativo (`sf/_shared/validation.ts:339`).
+
+**Gaps para 10/10:** schema por ação nos proxies; um validador de CNPJ em todo lugar; todo formulário com schema; transição de estado validada no servidor.
+
+**Ações:** (a) `z.discriminatedUnion('action', …)` com `.strict()` e valor positivo nos dois proxies; (b) `normalizarCnpj()` único no front e em `_shared`; (c) schema em NF-e, boleto e PER/DCOMP; (d) limite de tamanho e conferência de destinatário na importação.
+
+### 20. Operações (processos do time) — **5,0/10** (peso 1 · 23/12: 5,0)
+
+- ✅ Fluxo git escrito e coerente (`AGENTS.md` seção 6; `docs/agentes/fluxo-git.md`); definição de pronto; fila serial de atualização de PRs; indicadores de CI versionados (`docs/ci/kpi.json`); gate de colisão de migration desde 25/12.
+- ❌ **P1** **[vivo]** 0 aprovações exigidas e nenhum ruleset. O agente mescla a própria PR (`AGENTS.md:65`); a exceção para workflows, migrations e segredos (`AGENTS.md:66`) é só texto, nada no GitHub impede.
+- ❌ **P1** Ninguém é dono de "mesclado virou produção" (migrations e funções pendentes).
+- ❌ **P2** **[vivo]** 16 PRs abertas e 136 branches; o mesmo trabalho em mais de uma PR (substituição do Bitrix: #1326 e #1370).
+- ❌ **P2** `settings-guard` roda sem enxergar a proteção de branch quando falta o token (`.github/workflows/settings-guard.yml:54-58`); **[vivo]** o segredo `SETTINGS_GUARD_TOKEN` não existe.
+- ❌ **P2** Backlog da raiz parado (`PENDENCIAS.md` de 30/10; `PLANO_100.md` de 24/09); sem revisão periódica de segurança, rotação agendada ou relato de incidente; 19% de falha do `ci.yml` em 7 dias (`docs/ci/kpi.json`).
+
+**Gaps para 10/10:** mudança em workflow, migration e segurança só entra com aprovação humana imposta pelo GitHub; uma PR por assunto; rotina mensal de dependências e trimestral de segurança.
+
+**Ações:** (a) ruleset exigindo aprovação de code owner em `.github/**`, `supabase/migrations/**` e `scripts/ci|security/**`; (b) criar o `SETTINGS_GUARD_TOKEN`; (c) fechar ou unir as PRs duplicadas; (d) um arquivo vivo de backlog técnico e arquivar os dois da raiz.
+
+## R4. Scorecard consolidado (Fase 2)
+
+```
+╔══════════════════════════════════╦═══════╦═══════╦═══════════════════════════════════════════════════════╗
+║ DIMENSÃO                         ║ 23/12 ║ 25/12 ║ GAP PRINCIPAL PARA 10/10                              ║
+╠══════════════════════════════════╬═══════╬═══════╬═══════════════════════════════════════════════════════╣
+║ 1.  Arquitetura              (×2)║  6,5  ║  6,0  ║ Escopo de empresa aninhado; alíquota em 3 cópias      ║
+║ 2.  Autenticação             (×3)║  4,5  ║  5,0  ║ 49 mil sessões de teste; 0 MFA; SSO sem validar token ║
+║ 3.  Autorização              (×3)║  6,0  ║  6,0  ║ Admin global; papel não conferido em ação sensível    ║
+║ 4.  Banco de Dados           (×2)║  6,0  ║  6,0  ║ 4 migrations pendentes; empresa_id anulável em 83     ║
+║ 5.  CI/CD                    (×1)║  6,0  ║  5,5  ║ PR roda com credencial de produção                    ║
+║ 6.  Data Integrity           (×3)║  6,0  ║  5,5  ║ Repetição de PIX/cobrança; baixa perdida no webhook   ║
+║ 7.  Documentação             (×1)║  6,0  ║  5,5  ║ Documentos operacionais se contradizem                ║
+║ 8.  Infraestrutura / DevOps  (×1)║  5,5  ║  5,0  ║ Sem staging; segredos no nível do repositório         ║
+║ 9.  Logging / Monitoring     (×1)║  5,5  ║  5,5  ║ 0 de 2.016 alertas entregues em 7 dias                ║
+║ 10. Observabilidade          (×1)║  6,0  ║  5,5  ║ Sentry sem eventos do Finance; SLO não mede o usuário ║
+║ 11. Lógica de Negócio        (×1)║  6,5  ║  6,0  ║ Arredondamento IBS/CBS; datas de parcela e de baixa   ║
+║ 12. Manutenibilidade         (×1)║  6,0  ║  6,0  ║ Fatiamento mecânico; funções fora do lint             ║
+║ 13. Operacionalidade         (×1)║  5,0  ║  5,0  ║ Mesclado não é publicado; volta nunca ensaiada        ║
+║ 14. Performance              (×1)║  6,0  ║  5,5  ║ p95 de 6 a 10 s; somas no navegador sem limite        ║
+║ 15. Qualidade de Código      (×1)║  7,0  ║  6,5  ║ 182 erros engolidos; 121 alertas de code scanning     ║
+║ 16. Segurança                (×3)║  6,0  ║  5,5  ║ SSRF sem login; trava de produção do mcp-query        ║
+║ 17. Testes                   (×2)║  6,0  ║  6,0  ║ 16 testes SQL parados; E2E na produção                ║
+║ 18. Tipagem / Type Safety    (×2)║  7,0  ║  7,0  ║ 109 de 126 funções sem verificação de tipos           ║
+║ 19. Validação                (×2)║  5,5  ║  5,5  ║ Proxies financeiros validam só o envelope             ║
+║ 20. Operações (Processos)    (×1)║  5,0  ║  5,0  ║ 0 aprovações exigidas; exceções só no texto           ║
+╠══════════════════════════════════╬═══════╬═══════╬═══════════════════════════════════════════════════════╣
+║ NOTA GERAL PONDERADA             ║  5,9  ║  5,7  ║ 188,0 ÷ 33 = 5,70                                     ║
+╚══════════════════════════════════╩═══════╩═══════╩═══════════════════════════════════════════════════════╝
+```
+
+Conta: peso 3 (Segurança 5,5 + Autenticação 5,0 + Autorização 6,0 + Data Integrity 5,5 = 22,0 → 66,0); peso 2 (Banco 6,0 + Tipagem 7,0 + Validação 5,5 + Testes 6,0 + Arquitetura 6,0 = 30,5 → 61,0); peso 1 (as outras 11 somam 61,0). Total 188,0 sobre 33 = **5,7**.
+
+Sobre comparar as duas rodadas: a de 23/12 usou 20 auditores e 5 verificadores; esta usou 4 frentes e conferência manual dos achados graves. Diferença de meio ponto numa dimensão pode ser do método. As mudanças que não são do método estão em R2.
+
+## R5. Top 10 ações por ROI (impacto ÷ esforço)
+
+| # | Ação | Dimensões | Impacto | Esforço | O que muda no negócio |
+|---|---|---|---|---|---|
+| 1 | **Aplicar as 4 migrations pendentes** e desativar os 2 agendamentos de relatório de demonstração | Banco, Operacionalidade, Logging | Alto | Baixo | 4 tabelas do Tributário voltam a aceitar gravação; somem 336 erros por semana (48 por dia). É DDL em produção: depende do dono |
+| 2 | **Tirar a credencial de produção do alcance de PR** | CI/CD, Segurança, Infra | Alto | Baixo | Hoje qualquer PR, inclusive de um agente enganado por texto malicioso, alcança a senha do banco financeiro. Mexe em CI e segredos: depende do dono |
+| 3 | **Fechar as 4 funções sem guard, a busca de URL sem login e a trava do `mcp-query`** | Segurança, Autenticação | Alto | Baixo | Fecha uma porta que hoje só pede a chave pública do site e conserta a trava que deveria impedir escrita em produção |
+| 4 | **Garantir "uma vez só" no dinheiro**: repetição só em leitura, chave de idempotência, baixa do Asaas por RPC, reserva real na fila de cobrança | Data Integrity | Alto | Médio | Evita PIX e cobrança em dobro e título pago que continua aberto |
+| 5 | **Revogar as 49 mil sessões da conta de teste, tirar o E2E de produção e exigir MFA de admin e financeiro** | Autenticação, Testes, Performance | Alto | Médio | Cada sessão é uma chave válida para o financeiro; o E2E também é a origem de 11 mil erros falsos por semana |
+| 6 | **Religar a entrega de alertas e avisar quando ela parar** (mais a PR #1333 para CI vermelha e deploy bloqueado) | Logging, Observabilidade, CI/CD | Alto | Baixo | O sistema já detecta os problemas; falta chegar a alguém |
+| 7 | **Fazer a exclusão lógica valer**: views ou policy `deleted_at IS NULL` e filtro na régua | Data Integrity, Lógica | Alto | Baixo | Para de cobrar cliente por título excluído e de somar título excluído em painel |
+| 8 | **Corrigir as contas e datas erradas**: arredondamento IBS/CBS, cronograma único, parcelas em dia 29 a 31, data em fuso de Brasília, orçamento em dezembro | Lógica, Arquitetura, Testes | Alto | Médio | Livro fiscal bate com a nota; parcela não pula mês; baixa não cai no mês errado |
+| 9 | **Papel conferido no servidor**: SCIM/SSO sem admin global, mapa de papéis no `bling-proxy`, papel em manifestação e conciliação, `is_active` respeitado, `nfe-vinculo-proxy` consertado | Autorização, Segurança | Alto | Médio | Visualizador deixa de poder baixar e manifestar; o vínculo de NF-e com conta a pagar passa a funcionar |
+| 10 | **Ligar o que já está escrito**: 16 testes SQL, replay como check obrigatório, gates 26/28/29/35 bloqueantes, `deno check` em todas as funções | Testes, CI/CD, Tipagem | Médio | Baixo | As travas de alçada, PIX e isolamento entre empresas passam a ser provadas em toda PR |
+
+## R6. Plano de ação detalhado e roadmap
+
+### R6.1 As 10 ações no formato do prompt
+
+```
+[P0] [Banco · Operacionalidade] — Aplicar as 4 migrations pendentes
+├── Impacto: Alto
+├── Esforço: Baixo
+├── Tipo: Migration (decisão do dono: DDL em produção)
+├── Arquivos afetados: supabase/migrations/20261224000800_*, 20261224000990_*, 20261224001100_*,
+│   20261225010000_*; .github/workflows/prod-migrate.yml
+├── Descrição técnica: rodar prod-migrate em dry_run, conferir o plano, aplicar; antes, renomear uma das
+│   duas 20261224000700; depois, desativar os 2 registros ativos de relatorios_tributarios_agendados
+└── Critério de aceite: schema_migrations com as 4 versões; pg_type com acao_auditoria_tributaria OU
+    fn_audit_tributario sem o cast; 0 erros agendamento_update_falhou em 24 h
+
+[P0] [CI/CD · Segurança] — Credencial de produção fora do alcance de PR
+├── Impacto: Alto
+├── Esforço: Baixo
+├── Tipo: Config (decisão do dono: CI e segredos)
+├── Arquivos afetados: .github/workflows/ci.yml, .github/workflows/supabase-linter.yml,
+│   configurações de environments e segredos do repositório
+├── Descrição técnica: apagar PROD_DB_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_DB_PASSWORD e
+│   SUPABASE_ACCESS_TOKEN do nível de repositório; pôr regra de branch protegida e revisor em Production;
+│   gates ao vivo só em push na main; em PR, os gates leem o banco do replay
+└── Critério de aceite: lista de segredos do repositório sem os 4; job de PR sem environment Production
+
+[P1] [Segurança · Autenticação] — Guards e saída de rede
+├── Impacto: Alto
+├── Esforço: Baixo
+├── Tipo: Código
+├── Arquivos afetados: supabase/functions/sso-validate-config/index.ts, sso-generate-metadata/index.ts,
+│   get-mapbox-token/index.ts, projecao-reforma/index.ts, mcp-query/index.ts (+ teste),
+│   _shared/url-segura.ts (novo), sync-profile-to-bitrix/index.ts, send-push-notification/index.ts
+├── Descrição técnica: exigirPapel(['admin']) em sso-validate-config; exigirUsuario nas outras 3;
+│   helper de URL segura (https, lista de hosts, sem rede interna, redirect: 'error', timeout);
+│   identificador de produção derivado de SUPABASE_URL
+└── Critério de aceite: chamada só com a chave pública devolve 401; teste do mcp-query usa o ref real
+
+[P1] [Data Integrity] — "Uma vez só" no dinheiro
+├── Impacto: Alto
+├── Esforço: Médio
+├── Tipo: Código + Migration
+├── Arquivos afetados: supabase/functions/_shared/resilience.ts, asaas-proxy/index.ts, bling-proxy/index.ts,
+│   asaas-webhook/index.ts, processar-fila-cobrancas/index.ts; nova migration com
+│   baixar_titulo_asaas e processar_fila_cobrancas com UPDATE ... RETURNING
+├── Descrição técnica: withRetry só para método GET ou operação marcada idempotente; em POST, enviar
+│   chave de idempotência e consultar o estado antes de repetir; baixa por RPC transacional com
+│   transições válidas, valor pago e estorno; fila marcando 'processando' com FOR UPDATE SKIP LOCKED
+└── Critério de aceite: teste que simula timeout no POST e prova um único envio; teste que falha a baixa
+    e prova que o reenvio do webhook baixa; duas execuções concorrentes da fila não repetem item
+
+[P1] [Autenticação · Testes] — Sessões, E2E e MFA
+├── Impacto: Alto
+├── Esforço: Médio
+├── Tipo: Config + Código (revogar sessões é escrita em produção: decisão do dono)
+├── Arquivos afetados: .github/workflows/ci.yml, deno-tests.yml, playwright.critical.config.ts,
+│   src/hooks/useNivelGarantia.ts, src/pages/MeuPerfil.tsx
+├── Descrição técnica: revogar as sessões da conta de teste; E2E e integração em Supabase local ou
+│   staging; MFA obrigatório por papel, falhando fechado; senha forte e reautenticação em Meu Perfil
+└── Critério de aceite: auth.sessions abaixo de 100; nenhum workflow de PR com URL de produção;
+    admin sem fator verificado não entra
+
+[P1] [Logging · Observabilidade] — Alertas que chegam
+├── Impacto: Alto
+├── Esforço: Baixo
+├── Tipo: Código + Config
+├── Arquivos afetados: supabase/functions/monitorar-erros-frontend/index.ts,
+│   notify-performance-alert/index.ts, PR #1333
+├── Descrição técnica: corrigir a leitura dupla do corpo na chamada do e-mail; alerta "0 notificações em
+│   24 h com alertas gerados"; mesclar o aviso de CI vermelha e deploy bloqueado
+└── Critério de aceite: performance_alerts.notified_at preenchido nos alertas críticos do dia
+
+[P1] [Data Integrity] — Exclusão lógica valendo
+├── Impacto: Alto
+├── Esforço: Baixo
+├── Tipo: Migration + Código
+├── Arquivos afetados: nova migration (policy restritiva ou views *_ativos nas 8 tabelas);
+│   supabase/functions/executar-regua-cobranca/index.ts, gerar-alertas/index.ts
+├── Descrição técnica: policy AS RESTRICTIVE FOR SELECT USING (deleted_at IS NULL) para authenticated;
+│   .is('deleted_at', null) nas funções que usam a chave de serviço
+└── Critério de aceite: título com deleted_at preenchido não aparece em lista nem entra na régua
+
+[P1] [Lógica de Negócio] — Contas e datas
+├── Impacto: Alto
+├── Esforço: Médio
+├── Tipo: Código + Migration
+├── Arquivos afetados: src/lib/reforma-tributaria/arredondamento.ts, supabase/functions/calculo-iva/index.ts,
+│   projecao-reforma/index.ts, src/config/reforma-tributaria.ts, src/components/contas-receber/
+│   ContaReceberForm.tsx, src/hooks/useAcordosParcelamento.ts, src/hooks/useBudget.ts,
+│   supabase/functions/asaas-webhook/index.ts
+├── Descrição técnica: arredondamento em centavos inteiros; cronograma em tabela com vigência;
+│   addMonths a partir da data base; hojeSaoPaulo() nas funções; addMonths no orçamento
+└── Critério de aceite: 4 testes novos (empate de meio centavo, base em dia 31, dezembro de 2027,
+    pagamento às 22h de Brasília) passando
+
+[P1] [Autorização] — Papel no servidor
+├── Impacto: Alto
+├── Esforço: Médio
+├── Tipo: Código
+├── Arquivos afetados: supabase/functions/scim-server/index.ts, sso-callback/index.ts, bling-proxy/index.ts,
+│   sefaz-manifestar/index.ts, conciliacao-proxy/index.ts, nfe-vinculo-proxy/index.ts,
+│   _shared/validation.ts
+├── Descrição técnica: papel por empresa no provisionamento; mapa ação→papéis com negação por omissão;
+│   id numérico validado; exigirPapel nas ações sensíveis; RPCs nfe_* com o cliente do usuário
+└── Critério de aceite: visualizador recebe 403 em baixa, conciliação e manifestação; vínculo de NF-e
+    grava; teste de SCIM prova que não concede admin
+
+[P2] [Testes · CI/CD · Tipagem] — Ligar o que está escrito
+├── Impacto: Médio
+├── Esforço: Baixo
+├── Tipo: Config (mexe em workflow: decisão do dono)
+├── Arquivos afetados: .github/workflows/ci.yml, scripts/ci/deno-check-functions.sh, proteção da main
+├── Descrição técnica: rodar supabase/tests/sql/*.sql no banco do replay; replay como check obrigatório;
+│   gates 26/28/29/35 contra o replay e bloqueantes; deno check em todo index.ts com lista que só encolhe
+└── Critério de aceite: 21 de 21 testes SQL no log do CI; 13 checks obrigatórios
+```
+
+### R6.2 Roadmap em ondas
+
+| Onda | Prazo | Itens | Nota esperada |
+|---|---|---|---|
+| 🔴 **Quick Wins** (impacto alto, esforço baixo) | 1 a 3 dias | Top 10 nº 1, 2, 3, 6, 7; renomear a migration duplicada; mesclar #1332 (documentos) e #1333 (aviso); limite e tipos nos 3 buckets; confirmação nas baixas em lote; corrigir `useBudget` | 5,7 → ~6,4 |
+| 🟠 **Sprint 1** (impacto alto, esforço médio) | 1 a 2 semanas | Top 10 nº 4, 5, 8, 9, 10; validar `id_token` no SSO; schema por ação nos dois proxies; `normalizarCnpj()` único; projeto do Finance no Sentry com release; monitor externo; ruleset de aprovação para workflows e migrations | ~6,4 → ~7,3 |
+| 🟡 **Sprint 2** (impacto médio, esforço médio ou alto) | 2 a 4 semanas | Staging e previews fora da produção; `empresa_id` obrigatório com FK; `CHECK` nos status; RPC por caso de uso nos 40 blocos sem transação; agregações no servidor; papel `admin` por empresa; primeiro ensaio de restauração; `noUncheckedIndexedAccess` no núcleo financeiro; lint nas funções | ~7,3 → ~8,2 |
+| 🟢 **Backlog** | conforme capacidade | Biblioteca única de dinheiro em centavos; faixas e alíquotas só no banco; máquina de estados para boleto, NF-e e cobrança; rastreamento distribuído e SLO com meta; feature flags; teste de carga; teste de invasão; CSP sem `unsafe-inline`; quebrar componentes de 70 props; arquivar relatórios da raiz | rumo a 9+ |
+
+## R7. Adaptações por stack
+
+**Supabase**
+- RLS em todas as tabelas, lido em `pg_policies` **[vivo]** (dimensão 3).
+- `supabase gen types`: só no workflow semanal `schema-drift.yml`; não é gate de PR (dimensão 18).
+- Edge Functions: tratamento de erro e autenticação nas dimensões 2, 3 e 16; 121 de 126 com wrapper de observabilidade.
+- Pooler: ativo **[vivo]** (conexão `pgbouncer` presente; 37 de 60 conexões em uso no momento da leitura).
+
+**Bitrix24**
+- A integração está sendo substituída por registro nativo (PRs #1326 e #1370 abertas). Enquanto existe: tokens OAuth em `bitrix_oauth_tokens`, com policy restrita **[vivo]**, gravados sem cifra (`sf/sync-profile-to-bitrix/index.ts:85`); as 5 funções do Bitrix24 respeitam a chave de desligar. Limites de taxa, campos `UF_CRM_*` e robôs do portal não foram auditados (ficam no Bitrix).
+
+**n8n**
+- O repositório tem só as duas pontas: `n8n-dispatch` (lista de hosts permitidos, sem redirecionamento, `sf/n8n-dispatch/index.ts:43-77`) e `n8n-callback` (HMAC implementado, segredo estático ainda aceito por padrão, `sf/n8n-callback/index.ts:209-263`). Fluxos, credenciais e nós de espera ficam no n8n e não entraram nesta rodada.
+
+**Monorepo**
+- Não se aplica: repositório único, sem Turborepo. O kit `promo-tarefas` é cópia versionada com hash conferido (`.promo-tarefas.lock`).
+
+## R8. Não auditável e não verificado
+
+| O que | Por que | O que faltaria |
+|---|---|---|
+| Configuração do Supabase Auth (política de senha, senha vazada, expiração de JWT, limites, confirmação de e-mail) | O conector de gestão do Supabase recusou a leitura ("sem permissão"); o conector do projeto só executa SQL | Acesso de leitura à API de gestão do projeto |
+| Backup, PITR e restauração | Mesmo motivo; `docs/runbooks/BACKUP_DR.md:69-71` não tem ensaio registrado | Painel do Supabase ou API de gestão |
+| Versão publicada de cada Edge Function contra a `main` | Mesmo motivo | Lista de funções com hash pela API de gestão |
+| Segredos das funções (`ALLOWED_ORIGINS`, `MCP_ALLOW_WRITE`, `WEBHOOK_AUTH_LEGADO`, `MFA_ADMIN_ENFORCED`, destinos de alerta) | Não há leitura de segredo, por desenho | Lista de nomes configurados |
+| Sentry do Finance | Não achei projeto com eventos deste sistema nas duas organizações acessíveis | Nome do projeto, se existir em outra organização |
+| Variáveis de ambiente na Vercel (DSN, release) | Não li as variáveis para não trazer valor cifrado ao relatório | Lista só de nomes |
+| Histórico git: chave `service_role` de projeto de terceiro citada na auditoria de 24/09 (`AUDITORIA.md`, item A-036) e sua rotação | Clone raso (1 commit) | Clone completo e confirmação de que a chave antiga devolve 401 |
+| Comportamento em execução | Nenhum build, teste ou exploração foi rodado (só a cópia isolada da função de arredondamento): provedor de empresa aninhado, `nfe-vinculo-proxy`, SSRF, caminho do Bling e limite do OCR são leitura estática | Reprodução em staging |
+| Se Asaas e Bling deduplicam POST repetido | Depende do provedor | Documentação ou teste em sandbox |
+| Fluxos do n8n e robôs do Bitrix24 | Ficam fora do repositório | Auditoria própria desses sistemas |
+| LGPD (encarregado, consentimento, descarte) e teste de invasão | Não há registro no repositório | Documento do processo |
+| Tamanho real do pacote e Web Vitals medidos | Build não executado | Rodar o build e ler `frontend_performance_logs` por percentil |
+| Severidade dos 121 alertas de code scanning | Só a contagem foi lida | Leitura alerta a alerta |
+
+## R9. Nota final
+
+## **5,7 / 10**
+
+O Promo Finance V2 tem fundação de sistema maior do que ele é: RLS em 318 de 318 tabelas, 278 funções de banco com caminho de busca fixo, alçada e PIX conferidos dentro do banco, 7 mil testes, 22 workflows e um módulo tributário puro e testado. Nos dois dias desde a rodada anterior, três das dez ações prioritárias foram resolvidas e aplicadas em produção. A nota não sobe porque o que falta não é construção, é fechamento, e esta rodada achou mais pontas soltas no caminho do dinheiro: envio repetido ao provedor, baixa que se perde, cobrança de título excluído, centavo errado no livro fiscal. Somam-se três problemas de operação que já eram conhecidos e pioraram: sessões de teste que não param de crescer, alertas que ninguém recebe há 11 dias e correção mesclada que não chega à produção. O caminho mais curto para 7 não pede código novo em volume: pede aplicar o que está pronto, tirar a produção de dentro do CI e ligar os testes que já existem. Como o sistema ainda opera com 1 empresa e 20 títulos de cada lado, este é o momento barato de fechar essas pontas, antes de o volume real chegar.
+
+## R10. Como reproduzir
+
+Leituras principais desta rodada (todas somente leitura):
+
+- RLS e policies: `pg_class.relrowsecurity`, `pg_policies` filtrado por `schemaname = 'public'`.
+- Funções: `pg_proc.prosecdef`, `proconfig`, `has_function_privilege('anon' | 'authenticated', oid, 'EXECUTE')`.
+- Estrutura: `pg_constraint` (FK, CHECK, UNIQUE, ação de exclusão), `pg_index` (FK sem índice, duplicados), `information_schema.columns` (tipos, nulos).
+- Operação: `supabase_migrations.schema_migrations` comparado com `ls supabase/migrations`; `cron.job` e `cron.job_run_details`; `pg_stat_user_tables`; `pg_stat_statements`.
+- Sessões e MFA: contagem em `auth.sessions`, `auth.refresh_tokens`, `auth.mfa_factors`.
+- Sinais: `edge_function_logs`, `frontend_error_logs`, `performance_alerts`, `integrity_alerts`, `slo_metrics_diarias`, `audit_logs`, agregados por 7 dias.
+- GitHub: proteção da `main`, environments, nomes de segredos, alertas (contagem), checks do commit, comparação `69e0b5a...479ab2a`.
+- Vercel: últimas 12 publicações de produção do projeto `promo-finance-v2`.
+- Código: contagens por `grep`/`find`/scripts de leitura sobre o commit `479ab2a`; itens marcados **[c]** foram abertos no arquivo e na linha citados.
+
+---
+
+# AUDITORIA DE 23/12/2026 — LINHA DE BASE (texto original, sem alteração)
+
 Commit auditado: `69e0b5ae0bcca0fefa362b91f837bb0139f5b617` (2026-12-23 12:26 -03) · banco `bwwbeyolnnzppeuhgkcd` · 20 auditores em paralelo + 5 verificadores adversariais.
 Tudo foi lido ao vivo (código, config, banco de produção, GitHub, Vercel). Nenhuma escrita foi feita.
 
