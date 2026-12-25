@@ -32,10 +32,10 @@ Bancos que NÃO são deste projeto: Supabase self-hosted VPS AtomicaBR; `pgxfvjm
 | Frontend | Vite 8, React 19, TypeScript, Tailwind, shadcn/ui, TanStack Query |
 | Backend  | Supabase Cloud (Postgres + RLS + Auth + Edge Functions Deno)      |
 | Testes   | Vitest + Testing Library, Playwright E2E                          |
-| Deploy   | Vercel (time `promo-brindes-2027`, projeto `promo-finance-v2-pro`) — merge em `main` dispara deploy automático |
-| URL prod | https://app.promo-finance.com                                     |
+| Deploy   | Vercel (time `promo-brindes-2027`, projeto `promo-finance-v2`) — merge em `main` dispara deploy automático |
+| URL prod | https://finance.gift.app.br                                       |
 
-## Edge Functions (114 funções Deno — principais abaixo)
+## Edge Functions (124 funções Deno — principais abaixo)
 
 - **Financeiro:** categorizar-despesa, conciliacao-ia, executar-regua-cobranca, processar-fila-cobrancas
 - **Tributário:** calculo-iva, decidir-regime, executar-fechamento-tributario, gerar-dre-tributaria,

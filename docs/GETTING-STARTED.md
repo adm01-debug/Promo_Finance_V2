@@ -3,7 +3,7 @@
 ## Início Rápido
 
 ### 1. Acesse o App
-https://app.promo-finance.com
+https://finance.gift.app.br
 
 ### 2. Crie sua Conta
 - Email
