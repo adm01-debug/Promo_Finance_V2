@@ -4,7 +4,8 @@ import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { problem, erros } from '../_shared/http-errors.ts';
+import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 
 const WhatsappAnalyzerBodySchema = z.object({
@@ -94,6 +95,14 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
         filtroEmpresas.push(...vinculo.dados.empresaIds);
       }
 
+      // Provedor único de IA do repositório (`_shared/ia.ts`). Antes daqui a
+      // chamada ia para api.openai.com com o identificador de modelo do
+      // OpenRouter ('openai/gpt-4o-mini') e a chave OPENAI_API_KEY, que não
+      // está entre os secrets usados pelas edges: toda análise de resposta de
+      // cobrança morria em 401.
+      const iaApiKey = deps.env('DEEPSEEK_API_KEY');
+      if (!iaApiKey) return erros.segredoAusente(req, 'DEEPSEEK_API_KEY');
+
       // Call AI Gateway (OpenAI)
       const prompt = `Analise a seguinte mensagem de cobrança enviada via WhatsApp para um cliente inadimplente e forneça um JSON com:
     1. sentimento: (positivo, neutro, negativo, agressivo)
@@ -105,14 +114,14 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
     Retorne APENAS o JSON no formato:
     {"sentimento": "...", "resumo": "...", "proxima_acao": "..."}`;
 
-      const aiResponse = await deps.fetch('https://api.openai.com/v1/chat/completions', {
+      const aiResponse = await deps.fetch(IA_CHAT_URL, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${deps.env('OPENAI_API_KEY')}`,
+          Authorization: `Bearer ${iaApiKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'openai/gpt-4o-mini',
+          ...IA_PADRAO,
           messages: [
             {
               role: 'system',
