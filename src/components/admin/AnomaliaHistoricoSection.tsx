@@ -51,12 +51,12 @@ function actionLabel(entry: AnomaliaAuditEntry): string {
 <<<<<<< HEAD
   // Linhas antigas (antes do Registro Operacional) continuam legíveis.
   if (entry.details?.startsWith('BITRIX24_SYNC:')) return 'Sincronização Bitrix24';
-  if (entry.details?.startsWith('REGISTRO_OPERACIONAL:')) return 'Registro Operacional';
 =======
   if (entry.details?.startsWith('TAREFA_REVISAO:')) return 'Tarefa da revisão';
   // Legado: auditoria gravada antes do RB-022 (tarefa vivia no Bitrix24).
   if (entry.details?.startsWith('BITRIX24_SYNC:')) return 'Sincronização legada (Bitrix24)';
->>>>>>> f9be9040e (feat(bitrix24): substitui Bitrix24 por tarefas e registro operacional nativos)
+>>>>>>> f7c0b5e88e (feat(bitrix24): substitui o Bitrix24 por registro operacional nativo)
+  if (entry.details?.startsWith('REGISTRO_OPERACIONAL:')) return 'Registro Operacional';
   return ACTION_LABEL[entry.action] ?? entry.action;
 }
 

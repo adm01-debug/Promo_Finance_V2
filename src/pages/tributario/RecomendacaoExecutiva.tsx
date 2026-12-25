@@ -2,7 +2,7 @@
 // Resumo executivo do regime ótimo + 3 cenários ranqueados
 
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -370,11 +370,6 @@ export default function RecomendacaoExecutiva() {
             )}
             Avisar o time no WhatsApp
           </Button>
-          {enviarBitrix.data?.registroUrl ? (
-            <Button variant="link" size="sm" asChild>
-              <Link to={enviarBitrix.data.registroUrl}>Abrir o registro operacional</Link>
-            </Button>
-          ) : null}
         </CardContent>
       </Card>
 
