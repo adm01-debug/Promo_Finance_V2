@@ -82912,9 +82912,13 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "4:cleanup-cron-logs"
           ],

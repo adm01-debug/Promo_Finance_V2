@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 14:04 UTC
+
+- **functions** alterado (1): `public.cleanup_old_cron_logs()`
+
 ## 2026-12-25 12:27 UTC
 
 - **colunas** adicionado (1): `public.centros_custo.deleted_at`
