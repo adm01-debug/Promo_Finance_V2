@@ -234,12 +234,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         .trim()
         .slice(0, 100);
       const page = parseInt(url.searchParams.get('page') || '1');
-      // Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50
-      // truncava a lista de clientes/fornecedores sem avisar.
-      const limit = Math.min(
-        Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1),
-        200
-      );
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 50);
       const offset = (page - 1) * limit;
 
       if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {

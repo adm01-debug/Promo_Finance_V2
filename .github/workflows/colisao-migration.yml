@@ -1,0 +1,71 @@
+# docs:
+#   gatilho: toda PR (opened, synchronize, reopened) e dispatch
+#   prova: que o timestamp da migration que a PR adiciona nao colide — nem dentro do proprio diff, nem com o maior da main, nem com migration de outra PR aberta
+#   falha: o job fica vermelho com o arquivo, o timestamp e o que colidiu com o que; a PR nao pode ser mergeada sem renomear
+#   avisa: o autor da PR, no proprio check
+# nao-e-bug:
+#   - sem-migration: PR sem migration nova passa sem checar nada
+#   - api-indisponivel: sem token/rede (fork, rate limit) a colisao entre PRs vira aviso e nao derruba o build; as checagens offline continuam valendo
+name: Colisao de migration
+
+# Gate de PR: a migration que a PR adiciona nao pode colidir com outra.
+# Reprova, nesta ordem: (1) timestamp repetido dentro do proprio diff;
+# (2) timestamp menor ou igual ao maior ja presente na `main`; (3) timestamp
+# ja usado por outra PR aberta (consulta a API do GitHub).
+#
+# A checagem (3) depende de rede e token: quando a API nao responde (fork,
+# rate limit) vira AVISO e nao derruba o build; colisao confirmada derruba.
+#
+# Motivo (auditoria de 23/12/2026): #1316 e #1309 nasceram ambas com
+# 20261224000700 e #1293 com 20261224000300, abaixo do maior da `main`
+# (20261224000600) — tudo com CI verde. AGENTS.md secao 4 exige timestamp
+# estritamente crescente; nada checava isso antes do merge.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch: {}
+
+concurrency:
+  group: colisao-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  colisao:
+    name: Timestamp de migration sem colisao
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # fetch-depth completo: o gate precisa do merge-base com `main` para
+          # separar o que a PR adiciona do que ja estava na base.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Testar o gate
+        run: node --test scripts/ci/check-colisao-migration.unit.mjs
+
+      - name: Colisao de timestamp de migration
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          BASE="$(git merge-base origin/main HEAD)"
+          export BASE
+          node scripts/ci/check-colisao-migration.mjs

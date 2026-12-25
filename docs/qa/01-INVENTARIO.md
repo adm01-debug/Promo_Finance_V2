@@ -19,7 +19,7 @@ O campo `<contexto>` do pedido veio vazio. O que segue foi deduzido do código e
 | Front-end | Vite 6 + React 18 + TypeScript + Tailwind + shadcn/ui + TanStack Query | `package.json` |
 | Back-end | Supabase Cloud (Postgres + RLS + Auth + Edge Functions Deno) | `supabase/config.toml` |
 | Projeto Supabase oficial | `bwwbeyolnnzppeuhgkcd` | `AGENTS.md:1` |
-| Hospedagem | Vercel (time `juca1`); merge em `main` = produção | `vercel.json`, `AGENTS.md` |
+| Hospedagem | Vercel (time `promo-brindes-2027`; o relatório original registrou `juca1`, time que nunca existiu); merge em `main` = produção | `vercel.json`, `AGENTS.md` |
 | Gerenciador | bun (`bun.lock`, `.bun-version`) | raiz |
 | Entrada do app | `index.html` → `src/main.tsx` → `src/App.tsx` | — |
 | Ambientes | produção (Vercel `main`) + previews por PR; migrations têm trilhas `staging-migrate.yml` e `prod-migrate.yml` | `.github/workflows/` |
