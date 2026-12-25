@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)",
    "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)",
    "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)",
    "fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)",
-   "infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)",
-   "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)"
+   "infra: gate de CI reprova PR com migration de timestamp colidente ou fora de ordem (#1331)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

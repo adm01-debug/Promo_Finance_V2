@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4ac62cbc2687d31d5a9a1af1f6c53930d636c35e",
+  "sha": "50e81bdfffa01cf3075c1b9266ed0eeffbe50d06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 08:09 UTC",
+  "generated_at": "2026-12-25 09:15 UTC",
   "files_total": 5355,
   "code_files": 4818,
   "code_lines": 694607
@@ -331783,10 +331783,19 @@
   }
  },
  "git": {
-  "sha": "4ac62cbc2687d31d5a9a1af1f6c53930d636c35e",
+  "sha": "50e81bdfffa01cf3075c1b9266ed0eeffbe50d06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "50e81bd",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)",
+    "files": [
+     "docs/AUDITORIA_TECNICA_20261223.md"
+    ]
+   },
    {
     "sha": "4ac62cb",
     "date": "2026-12-25",
@@ -332154,21 +332163,16 @@
      "src/pages/tributario/AuditoriaOverlay.tsx",
      "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
     ]
-   },
-   {
-    "sha": "d108d78",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)",
-    "files": [
-     "src/pages/tributario/GlossarioTributario.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     4
+   ],
+   [
+    "docs/AUDITORIA_TECNICA_20261223.md",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -332240,10 +332244,6 @@
    ],
    [
     "docs/runbooks/HOTFIX.md",
-    1
-   ],
-   [
-    "docs/runbooks/INCIDENTES.md",
     1
    ]
   ]

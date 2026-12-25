@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ac62cbc2687d31d5a9a1af1f6c53930d636c35e` (2026-12-25T08:06:31Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `50e81bdfffa01cf3075c1b9266ed0eeffbe50d06` (2026-12-25T08:30:31Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -516,11 +516,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/ci/README.md (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
 - .env.example (8)
-- docs/qa/05-PROGRESSO.md (8)
 - package.json (8)
 - scripts/automation.config.json (8)
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
+- docs/ci/kpi.json (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -637,7 +637,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_FINANCEIRA_EVIDENCIAS_2026-09-10.md` — Auditoria financeiro-funcional — evidências de 10/09/2026 (156 linhas)
 - `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` — Auditoria exaustiva — Planejado × Executado (Promo Finance V2) (1382 linhas)
 - `docs/AUDITORIA_SINCRONIA_2026-09-17.md` — Auditoria de Sincronia — Local ↔ GitHub ↔ Banco (2026-09-17) (79 linhas)
-- `docs/AUDITORIA_TECNICA_20261223.md` — Auditoria técnica exaustiva — Promo_Finance_V2 (2694 linhas)
+- `docs/AUDITORIA_TECNICA_20261223.md` — Auditoria técnica exaustiva — Promo_Finance_V2 (3339 linhas)
 - `docs/AUDITORIA_TECNICA_EXAUSTIVA_2026-09-02_R2_LIVE.md` — Auditoria Técnica Exaustiva R2 (validação live) — Promo Finance V2 (323 linhas)
 - `docs/AUDITORIA_UX_NAVEGACAO.md` — Auditoria de UX e Navegabilidade — Promo_Finance_V2 (794 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Finance_V2 (178 linhas)
@@ -695,6 +695,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `50e81bd` chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)
 - 2026-12-25 `4ac62cb` fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)
 - 2026-12-25 `d317614` chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)
 - 2026-12-25 `4a59d9a` fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)
@@ -709,7 +710,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `96067a2` fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)
 - 2026-12-24 `d3a86e3` fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)
 - 2026-12-24 `815e77d` fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)
-- 2026-12-24 `6fdcf39` fix: plano de design sem a tela de Compras, desligada na main (#1360)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

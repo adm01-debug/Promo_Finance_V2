@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ac62cbc2687d31d5a9a1af1f6c53930d636c35e",
+  "commit": "50e81bdfffa01cf3075c1b9266ed0eeffbe50d06",
   "branch": "main",
-  "data_commit": "2026-12-25T08:06:31Z",
+  "data_commit": "2026-12-25T08:30:31Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "50e81bd",
+    "data": "2026-12-25",
+    "assunto": "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)"
+   },
    {
     "sha": "4ac62cb",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "84f43bb",
     "data": "2026-12-23",
     "assunto": "feat(tributario): cria empresas.credito_icms e liga o campo no cadastro (#1293)"
-   },
-   {
-    "sha": "1874020",
-    "data": "2026-12-23",
-    "assunto": "fix(fin12): centros_custo arquivavel em vez de apagado (#1319)"
    }
   ],
-  "arquivos_mudados_7d": 255,
+  "arquivos_mudados_7d": 251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -238,10 +238,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 8
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "docs/ci/kpi.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 7
    },
    {
