@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "191e6a476e483c116fdb395aa2f288b3b8c3a731",
+  "sha": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 09:32 UTC",
-  "files_total": 5355,
-  "code_files": 4818,
-  "code_lines": 694616
+  "generated_at": "2026-12-25 11:34 UTC",
+  "files_total": 5356,
+  "code_files": 4819,
+  "code_lines": 694676
  },
  "version": "1.3.2",
- "facts_hash": "221f762266e873e8",
+ "facts_hash": "86b95179f7c441e1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -371,7 +371,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1795,
-   ".tsx": 1501,
+   ".tsx": 1502,
    ".sql": 1370,
    ".mjs": 89,
    ".py": 46,
@@ -88237,8 +88237,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 485,
-   "lines": 69852,
+   "files": 486,
+   "lines": 69912,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -163195,6 +163195,26 @@
    {
     "file": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
     "name": "não explode quando o storage está indisponível"
+   },
+   {
+    "file": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    "name": "useSituacaoCadastral"
+   },
+   {
+    "file": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    "name": "nao consulta enquanto o CNPJ nao tem 14 digitos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    "name": "le so do cache e devolve a situacao conhecida"
+   },
+   {
+    "file": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    "name": "sem cache fica nulo em vez de consultar o provedor"
+   },
+   {
+    "file": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    "name": "erro da funcao vira nulo, sem quebrar a tela"
    },
    {
     "file": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
@@ -280856,6 +280876,18 @@
     "não explode quando o storage está indisponível"
    ]
   },
+  "src/hooks/__tests__/useSituacaoCadastral.test.tsx": {
+   "path": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "useSituacaoCadastral",
+    "nao consulta enquanto o CNPJ nao tem 14 digitos",
+    "le so do cache e devolve a situacao conhecida",
+    "sem cache fica nulo em vez de consultar o provedor",
+    "erro da funcao vira nulo, sem quebrar a tela"
+   ]
+  },
   "src/hooks/__tests__/useSsoDomainResolver.test.tsx": {
    "path": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
    "lines": 81,
@@ -331775,10 +331807,19 @@
   }
  },
  "git": {
-  "sha": "191e6a476e483c116fdb395aa2f288b3b8c3a731",
+  "sha": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "fa22e94",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)",
+    "files": [
+     "src/hooks/__tests__/useSituacaoCadastral.test.tsx"
+    ]
+   },
    {
     "sha": "191e6a4",
     "date": "2026-12-25",
@@ -332143,19 +332184,6 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "2d52951",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(fin): desliga a tela de pedido de compra no Finance (RB-017), absorve #1255 (#1299)",
-    "files": [
-     "src/components/compras/PedidoCompraDetailDialog.tsx",
-     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-     "src/lib/arquitetura/orfaos-conhecidos.json",
-     "src/pages/Compras.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -332190,6 +332218,10 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     2
+   ],
+   [
+    "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+    1
    ],
    [
     ".env.example",
@@ -332233,10 +332265,6 @@
    ],
    [
     "docs/GETTING-STARTED.md",
-    1
-   ],
-   [
-    "docs/agentes/sistema.md",
     1
    ]
   ]

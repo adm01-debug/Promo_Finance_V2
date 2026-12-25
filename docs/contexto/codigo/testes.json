@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1038,
+ "total": 1039,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 932
+  "unit": 933
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 701
+   "arquivos": 702
   },
   {
    "padrao": "outro",
@@ -4282,6 +4282,15 @@
     "src/hooks/usePreferenciasSistema.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSituacaoCadastral.test.tsx",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/hooks/useSituacaoCadastral.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
@@ -9981,6 +9990,7 @@
   "src/hooks/useSessions.ts": 2,
   "src/hooks/useSessoesConciliacao.ts": 1,
   "src/hooks/useSimulacaoRegimes.ts": 1,
+  "src/hooks/useSituacaoCadastral.ts": 1,
   "src/hooks/useSpedEcfHistorico.ts": 1,
   "src/hooks/useSplitPayment.ts": 1,
   "src/hooks/useSsoDomainResolver.ts": 1,
@@ -10707,7 +10717,6 @@
    "src/hooks/useSefazObservability.ts",
    "src/hooks/useSiglaEmpresa.ts",
    "src/hooks/useSincronizarAnomaliaBitrix.ts",
-   "src/hooks/useSituacaoCadastral.ts",
    "src/hooks/useSLOMetrics.ts",
    "src/hooks/useSlowQueryAlerts.ts",
    "src/hooks/useSmartBack.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `191e6a476e483c116fdb395aa2f288b3b8c3a731` (2026-12-25T09:31:31Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa22e942dd37cf67a111f0ec9b959e558bfa4fdf` (2026-12-25T08:32:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1370), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (29)
+- linguagens: TypeScript (3298), SQL (1370), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (29)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5322 |
-| arquivos_codigo | 3447 |
-| linhas_codigo | 591389 |
+| arquivos_total | 5323 |
+| arquivos_codigo | 3448 |
+| linhas_codigo | 591448 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 366 |
 | migrations | 1267 |
 | cron_jobs | 42 |
-| testes | 1038 |
+| testes | 1039 |
 | workflows | 23 |
 | scripts | 139 |
 | docs_md | 269 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (875), src/pages (224), src/hooks (3)
 - hooks: src/hooks (312), src/components (28), src/pages (6)
 - servicos_logica: src/lib (344), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (701), outro (159), co-localizado (*.test) (119)
+- testes: co-localizado (__tests__) (702), outro (159), co-localizado (*.test) (119)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (21), scripts/security (21)
@@ -506,10 +506,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (22)
+- scripts/integrity/baseline/schema-counts.json (21)
 - env.manifest.json (20)
 - .github/workflows/ci.yml (13)
-- scripts/integrity/baseline/expected-policies.json (13)
+- scripts/integrity/baseline/expected-policies.json (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - src/integrations/supabase/types.ts (11)
 - supabase/config.toml (10)
@@ -520,7 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
 - docs/ci/kpi.json (7)
-- docs/qa/05-PROGRESSO.md (7)
+- package.json (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -695,6 +695,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
 - 2026-12-25 `191e6a4` fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)
 - 2026-12-25 `50e81bd` chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)
 - 2026-12-25 `4ac62cb` fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)
@@ -709,7 +710,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `aaaacea` test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)
 - 2026-12-24 `924b5d2` fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)
 - 2026-12-24 `96067a2` fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)
-- 2026-12-24 `d3a86e3` fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

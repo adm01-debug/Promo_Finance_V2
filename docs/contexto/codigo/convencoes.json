@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (701)",
+   "co-localizado (__tests__) (702)",
    "outro (159)",
    "co-localizado (*.test) (119)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)",
    "fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)",
    "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)",
    "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)",
-   "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)",
-   "fix: runbooks e AGENTS.md apontavam para dominio e projeto Vercel inexistentes (#1332)"
+   "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

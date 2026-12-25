@@ -8092,7 +8092,7 @@
     "src/components/clientes/ClienteFormFields.tsx",
     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSLOMetrics.ts",

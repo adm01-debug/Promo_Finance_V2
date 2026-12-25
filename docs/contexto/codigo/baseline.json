@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "191e6a476e483c116fdb395aa2f288b3b8c3a731",
+  "commit": "fa22e942dd37cf67a111f0ec9b959e558bfa4fdf",
   "branch": "main",
-  "data_commit": "2026-12-25T09:31:31Z",
+  "data_commit": "2026-12-25T08:32:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa22e94",
+    "data": "2026-12-25",
+    "assunto": "test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)"
+   },
    {
     "sha": "191e6a4",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "65d91b6",
     "data": "2026-12-24",
     "assunto": "feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota (#1340)"
-   },
-   {
-    "sha": "3a0836c",
-    "data": "2026-12-24",
-    "assunto": "docs(migracao): mapa exaustivo das dependencias do Bitrix24 (#1325)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 250,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -148,11 +148,11 @@
     "mudancas": 163
    },
    {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 153
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 154
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/contabilidade",
     "mudancas": 153
    },
    {
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 50
+    "mudancas": 48
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "env.manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 6
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5322,
-  "arquivos_codigo": 3447,
-  "linhas_codigo": 591389,
+  "arquivos_total": 5323,
+  "arquivos_codigo": 3448,
+  "linhas_codigo": 591448,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 366,
   "migrations": 1267,
   "cron_jobs": 42,
-  "testes": 1038,
+  "testes": 1039,
   "workflows": 23,
   "scripts": 139,
   "docs_md": 269
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 485,
-   "linhas": 69367
+   "arquivos": 486,
+   "linhas": 69426
   },
   "src/i18n.ts": {
    "arquivos": 1,
