@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { useDivergenciasConciliacao } from '@/hooks/useDivergenciasConciliacao';
 import { useConciliacaoAudit } from '@/hooks/useConciliacaoAudit';
 import { AlertTriangle, CheckCircle, ShieldCheck, Loader2 } from 'lucide-react';
@@ -11,6 +12,7 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
   const { divergencias, isLoading, resolverDivergencia } = useDivergenciasConciliacao();
   const { runAudit } = useConciliacaoAudit(empresaId);
   const [isAuditing, setIsAuditing] = useState(false);
+  const [justificativas, setJustificativas] = useState<Record<string, string>>({});
 
   const handleRunAudit = async () => {
     setIsAuditing(true);
@@ -18,9 +20,9 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
     setIsAuditing(false);
   };
 
-  if (isLoading) return <div className="p-8 text-center">Carregando divergências...</div>;
+  if (isLoading) return <div className="p-8 text-center">Carregando divergencias...</div>;
 
-  const pendentes = divergencias.filter((d) => d.status === 'pendente');
+  const pendentes = divergencias.filter((d) => !d.resolvida);
 
   return (
     <div className="space-y-4">
@@ -63,7 +65,7 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-lg">Audit de Divergências</CardTitle>
+          <CardTitle className="text-lg">Audit de Divergencias</CardTitle>
           <Badge
             variant="outline"
             className="font-mono text-[10px] uppercase tracking-widest opacity-60"
@@ -74,7 +76,7 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
         <CardContent className="space-y-4">
           {divergencias.length === 0 ? (
             <div className="p-8 text-center text-muted-foreground">
-              Nenhuma divergência encontrada.
+              Nenhuma divergencia encontrada.
             </div>
           ) : (
             divergencias.map((d) => (
@@ -84,20 +86,20 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Badge variant={d.status === 'pendente' ? 'destructive' : 'default'}>
-                      {d.tipo_divergencia === 'saldo_final'
-                        ? 'Saldo de Extrato'
-                        : d.tipo_divergencia}
+                    <Badge variant={d.resolvida ? 'default' : 'destructive'}>
+                      {d.resolvida ? 'Resolvida' : 'Pendente'}
                     </Badge>
                     <span className="text-sm text-muted-foreground">
                       {formatDate(d.created_at)}
                     </span>
                   </div>
                   <p className="font-medium">{d.descricao}</p>
-                  <p className="text-sm text-muted-foreground">{d.recomendacao}</p>
-                  {d.valor_divergencia !== 0 && (
+                  {d.recomendacao && (
+                    <p className="text-sm text-muted-foreground">{d.recomendacao}</p>
+                  )}
+                  {d.valor_divergencia != null && d.valor_divergencia !== 0 && (
                     <p className="text-sm font-semibold">
-                      Diferença:{' '}
+                      Diferenca:{' '}
                       <span
                         className={d.valor_divergencia > 0 ? 'text-success' : 'text-destructive'}
                       >
@@ -106,28 +108,60 @@ export function DivergenciasConciliacaoPanel({ empresaId }: { empresaId?: string
                     </p>
                   )}
                 </div>
-                {d.status === 'pendente' && (
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => resolverDivergencia.mutate({ id: d.id, status: 'aceito' })}
-                    >
-                      Aceitar
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={() => resolverDivergencia.mutate({ id: d.id, status: 'corrigido' })}
-                    >
-                      Revisar
-                    </Button>
+                {!d.resolvida && (
+                  <div className="flex flex-col gap-2 w-64 shrink-0">
+                    <Input
+                      placeholder="Justificativa (opcional)"
+                      value={justificativas[d.id] ?? ''}
+                      onChange={(e) =>
+                        setJustificativas((prev) => ({ ...prev, [d.id]: e.target.value }))
+                      }
+                      className="h-8 text-xs"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1"
+                        disabled={resolverDivergencia.isPending}
+                        onClick={() =>
+                          resolverDivergencia.mutate({
+                            id: d.id,
+                            decisao: 'aceito',
+                            justificativa: justificativas[d.id],
+                          })
+                        }
+                      >
+                        Aceitar
+                      </Button>
+                      <Button
+                        size="sm"
+                        className="flex-1"
+                        disabled={resolverDivergencia.isPending}
+                        onClick={() =>
+                          resolverDivergencia.mutate({
+                            id: d.id,
+                            decisao: 'corrigido',
+                            justificativa: justificativas[d.id],
+                          })
+                        }
+                      >
+                        Revisar
+                      </Button>
+                    </div>
                   </div>
                 )}
-                {d.status !== 'pendente' && (
-                  <Badge variant="outline" className="gap-1">
-                    <CheckCircle className="h-3 w-3" />{' '}
-                    {d.status === 'aceito' ? 'Aceito' : 'Corrigido'}
-                  </Badge>
+                {d.resolvida && (
+                  <div className="text-right space-y-1">
+                    <Badge variant="outline" className="gap-1">
+                      <CheckCircle className="h-3 w-3" /> Resolvida
+                    </Badge>
+                    {d.resolvida_em && (
+                      <p className="text-xs text-muted-foreground">
+                        em {formatDate(d.resolvida_em)}
+                      </p>
+                    )}
+                  </div>
                 )}
               </div>
             ))
