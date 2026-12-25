@@ -1168,6 +1168,7 @@ export async function runCanonicalDbGates({
         tablename,
         policyname,
         cmd,
+        permissive,
         pg_catalog.array_to_string(roles, ',') AS roles_csv,
         (
           COALESCE(qual, '') ILIKE '%has_role%'
