@@ -75,6 +75,7 @@ function urlComSessao(sessionId: string): string {
 }
 
 function novoSessionId(): string {
+<<<<<<< HEAD
   // Identificador de correlacao da aba, nao segredo: nunca sai do escopo da
   // agregacao do funil. Sem randomUUID (navegador antigo), cai no getRandomValues.
   const c = typeof crypto !== 'undefined' ? crypto : undefined;
@@ -83,6 +84,15 @@ function novoSessionId(): string {
     const b = new Uint8Array(16);
     c.getRandomValues(b);
     return `s-${Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')}`;
+=======
+  try {
+    return crypto.randomUUID();
+  } catch {
+    // Fallback para contexto sem `crypto.randomUUID`: usa o CSPRNG do próprio
+    // `crypto` (seguro) em vez de `Math.random`, que o CodeQL sinaliza.
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return `s-${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+>>>>>>> 16dea4b38 (fix(codeql): fallback do session-id usa crypto.getRandomValues)
   }
   return `s-${Date.now().toString(36)}`;
 }
