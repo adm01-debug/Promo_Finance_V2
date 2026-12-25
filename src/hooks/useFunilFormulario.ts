@@ -11,8 +11,17 @@ interface Opcoes {
   aberto: boolean;
   /** Edicao de registro existente nao entra no funil de criacao. */
   editando: boolean;
+<<<<<<< HEAD
   /** Chamar quando a gravacao der certo — fecha a tentativa e conta o tempo. */
   concluida: boolean;
+=======
+  /**
+   * Chamar quando a gravacao der certo — fecha a tentativa e conta o tempo.
+   * Opcional: quem ja chama `concluirTarefa` no `onSuccess` (os formularios de
+   * conta, que gravaram por mutacao) nao precisa informar.
+   */
+  concluida?: boolean;
+>>>>>>> 9a3c51761 (feat(telemetria): KPIs de navegacao por rota e Voltar (N-151/N-152))
 }
 
 /**
@@ -24,6 +33,7 @@ interface Opcoes {
 export function useFunilFormulario(tarefa: TarefaFunil, { aberto, editando, concluida }: Opcoes) {
   const estavaAberto = useRef(false);
   const concluidaRef = useRef(false);
+<<<<<<< HEAD
 
   useEffect(() => {
     if (editando) return;
@@ -36,6 +46,29 @@ export function useFunilFormulario(tarefa: TarefaFunil, { aberto, editando, conc
     }
     estavaAberto.current = aberto;
   }, [aberto, editando, tarefa]);
+=======
+  // `editando` sai da lista de dependencias do efeito de ciclo de vida para
+  // que o fechamento leia o valor atual (o formulario pode receber a conta e
+  // virar edicao no meio), mas a decisao de abandonar e a do momento em que a
+  // criacao foi aberta: abrir como criacao e fechar e abandono, mesmo que a
+  // conta chegue antes do fechamento.
+  const iniciouCriacaoRef = useRef(false);
+  const editandoRef = useRef(editando);
+  editandoRef.current = editando;
+
+  useEffect(() => {
+    if (aberto && !estavaAberto.current) {
+      iniciouCriacaoRef.current = !editandoRef.current;
+      if (iniciouCriacaoRef.current) {
+        iniciarTarefa(tarefa);
+        concluidaRef.current = false;
+      }
+    } else if (!aberto && estavaAberto.current && !concluidaRef.current) {
+      if (iniciouCriacaoRef.current) abandonarTarefa(tarefa);
+    }
+    estavaAberto.current = aberto;
+  }, [aberto, tarefa]);
+>>>>>>> 9a3c51761 (feat(telemetria): KPIs de navegacao por rota e Voltar (N-151/N-152))
 
   useEffect(() => {
     if (!concluida || editando || concluidaRef.current) return;

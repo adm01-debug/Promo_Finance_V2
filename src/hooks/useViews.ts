@@ -198,7 +198,52 @@ export function useFrontendPerformance24h() {
   });
 }
 
+<<<<<<< HEAD
 export interface FunilTarefa7d {
+=======
+// Hook para vw_navegacao_7d (N-151: uso de cada rota e do Voltar nos
+// últimos 7 dias; agregado no banco para não truncar a leitura crua em 1.000
+// linhas). RLS: a view herda a policy de admin da tabela base.
+export interface NavegacaoRota7d {
+  url: string;
+  visitas: number;
+  permanencia_media_ms: number;
+}
+
+export interface NavegacaoVoltar7d {
+  origem: string;
+  metodo: string;
+  voltas: number;
+}
+
+export function useNavegacao7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('vw_navegacao_7d' as never).select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoRota7d[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
+export function useNavegacaoVoltar7d() {
+  return useQuery({
+    queryKey: ['views', 'navegacao-voltar-7d'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('vw_navegacao_voltar_7d' as never).select('*');
+      if (error) throw error;
+      return (data ?? []) as NavegacaoVoltar7d[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}
+
+export interface FunilTarefaResumo {
+>>>>>>> 9a3c51761 (feat(telemetria): KPIs de navegacao por rota e Voltar (N-151/N-152))
   tarefa: string;
   iniciadas: number;
   concluidas: number;
