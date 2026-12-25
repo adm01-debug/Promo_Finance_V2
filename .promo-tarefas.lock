@@ -33,31 +33,31 @@
     },
     "edge/tarefas-inbox": {
       "destino": "supabase/functions/tarefas-inbox",
-      "hash": "9995edf5aeecc931b3c31714d80b372ebf957c967f28727b09d85919b1d3dc39",
+      "hash": "5d933e1014de2ebe5fb8d2619b435c15579d478a40e744c383a6f79256c53338",
       "arquivos": {
-        "index.ts": "8bc01d0fcf6d359c038739f7ef579373aacdaca3ea64f6c1e8ea4a7139339468"
+        "index.ts": "ec15a3f8f8b9236cc2effed57b2540a08744437fdd00a636babddc6c12813eb6"
       }
     },
     "edge/tarefas-api": {
       "destino": "supabase/functions/tarefas-api",
-      "hash": "5663fc0ab56cc38ac28e299f3fd35326fbb983a08218fb87a19bb004ed1a9aa3",
+      "hash": "b633698dc08333e94f458113d64eebf7f59d3500de090553d565537d479fefb3",
       "arquivos": {
-        "index.ts": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
+        "index.ts": "5dd316b4d4b025f02d53dfc82ccfd7debedf281f8fbda06f79cb15bd0f2c2eed"
       }
     },
     "edge/eventos-despachante": {
       "destino": "supabase/functions/eventos-despachante",
-      "hash": "cd83b7940c9904894e3c243fa2d0390590a6b1108b2abeea1bc01d46469d90b7",
+      "hash": "94f9974044d95d81cd98e82e11ded62eba9ffdf5392f695261c909270757be0e",
       "arquivos": {
-        "index.ts": "75e8ffe1b5627ca43c9a3ad70b0803e54ee6d0041d40e56bc12d1759b30a1f64",
+        "index.ts": "66ef36c0a454bbeefa7b3f91700ece0fd36577053413483d8129005155369c83",
         "segredo-cron.ts": "f213bc08d3c981d74c5db55b80ad0dc3baffca46948082420b94f9a31f01542d"
       }
     },
     "edge/eventos-inbox": {
       "destino": "supabase/functions/eventos-inbox",
-      "hash": "b9a21ed2dae32ba893c7e640ea69079d709cf148c92fa6210c77f519630d3059",
+      "hash": "05436a149b9f0d91a1deed3f9615892572c2931fc91e0e04cce3fd73e8d3b4e8",
       "arquivos": {
-        "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+        "index.ts": "35167722f423e90d5e5ee71251dd20500c2a214ac924c9bd2dd6f0db3f1c4c17"
       }
     },
     "sql": {
