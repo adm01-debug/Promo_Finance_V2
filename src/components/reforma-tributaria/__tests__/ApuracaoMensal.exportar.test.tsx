@@ -88,3 +88,40 @@ describe('ApuracaoMensal - download da apuracao', () => {
     expect(screen.queryByRole('button', { name: /baixar apura/i })).toBeNull();
   });
 });
+
+// E007 do plano de 200 etapas: o hook sempre lanca "Transmissao indisponivel",
+// entao o botao ficava clicavel para falhar sempre. Mesmo padrao do PER/DCOMP:
+// botao desabilitado com o motivo no rotulo e no tooltip.
+describe('ApuracaoMensal - transmissao desabilitada (E007)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockEmpresas.data = [{ id: 'emp-1', nome: 'Empresa' }];
+  });
+
+  it('botao Transmitir fica desabilitado com o motivo', () => {
+    monta([apuracao({ mes: 3, status: 'calculado' })]);
+    render(<ApuracaoMensal />);
+
+    const botao = screen.getByRole('button', { name: /transmiss[aã]o indispon[ií]vel/i });
+    expect(botao).toBeDisabled();
+    expect(botao).toHaveAttribute('title', 'Transmissão indisponível no sistema');
+  });
+
+  it('nao chama transmitirApuracao ao clicar no botao desabilitado', async () => {
+    const transmitir = mutation();
+    mockUseApuracoes.mockReturnValue({
+      apuracoes: [apuracao({ mes: 3, status: 'calculado' })],
+      isLoading: false,
+      criarApuracao: mutation(),
+      calcularApuracao: mutation(),
+      transmitirApuracao: transmitir,
+    });
+    render(<ApuracaoMensal />);
+
+    await userEvent.click(
+      screen.getByRole('button', { name: /transmiss[aã]o indispon[ií]vel/i })
+    );
+
+    expect(transmitir.mutate).not.toHaveBeenCalled();
+  });
+});
