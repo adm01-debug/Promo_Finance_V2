@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmpresaGuard } from './EmpresaGuard';
 import { MfaChallenge } from './MfaChallenge';
 import { useNivelGarantia } from '@/hooks/useNivelGarantia';
+import { EMAIL_SUPORTE } from '@/lib/suporte';
 
 type AppRole = 'admin' | 'financeiro' | 'operacional' | 'visualizador';
 
@@ -78,7 +79,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   ) {
     const requiredLabels = requiredRoles.map((r) => ROLE_LABELS[r]);
     const currentLabel = effectiveRole ? ROLE_LABELS[effectiveRole] : 'Não definido';
-    const adminMailto = `mailto:?subject=${encodeURIComponent(
+    const adminMailto = `mailto:${EMAIL_SUPORTE}?subject=${encodeURIComponent(
       'Solicitação de acesso — perfil ' + requiredLabels.join(' ou ')
     )}&body=${encodeURIComponent(
       `Olá,\n\nGostaria de solicitar acesso ao módulo restrito (perfil necessário: ${requiredLabels.join(
