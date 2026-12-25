@@ -36,6 +36,8 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'enviar-relatorios-tributarios-agendados',
   // RB-009: cópias versionadas do promo-tarefas (DEC-01); não se editam aqui. Saem
   // da lista quando o promo-tarefas exportar o handler com `import.meta.main`.
+  'eventos-despachante',
+  'eventos-inbox',
   'executar-fechamento-tributario',
   'executar-relatorios',
   'exportar-sped-contribuicoes',
