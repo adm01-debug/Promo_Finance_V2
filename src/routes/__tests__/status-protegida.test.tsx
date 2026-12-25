@@ -21,11 +21,12 @@ const auth = vi.hoisted(() => ({
   isRoleLoading: false,
 }));
 
-vi.mock('@/hooks/AuthProvider', () => ({ useAuth: () => auth }));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }));
 vi.mock('@/hooks/useNivelGarantia', () => ({
   useNivelGarantia: () => ({ desafioPendente: false, carregando: false }),
 }));
 
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 
 function DestinoStatus() {
@@ -35,6 +36,7 @@ function DestinoStatus() {
 function renderStatus() {
   return render(
     <MemoryRouter initialEntries={['/status']}>
+      <TooltipProvider>
       <Routes>
         <Route path="/auth" element={<div>tela de login</div>} />
         <Route
@@ -46,6 +48,7 @@ function renderStatus() {
           }
         />
       </Routes>
+      </TooltipProvider>
     </MemoryRouter>
   );
 }
