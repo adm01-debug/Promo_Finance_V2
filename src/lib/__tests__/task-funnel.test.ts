@@ -177,11 +177,7 @@ describe('abandonarTarefa (N-157)', () => {
 
 describe('resiliência do funil (N-157)', () => {
   it('usuário anônimo não chama o banco (RLS exige autenticação)', async () => {
-<<<<<<< HEAD
     getUser.mockResolvedValue({ data: { user: null } } as never);
-=======
-    getUser.mockResolvedValue({ data: { user: null } });
->>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
     const { iniciarTarefa, concluirTarefa } = await carregar();
     iniciarTarefa('aprovacao');
     await flush();

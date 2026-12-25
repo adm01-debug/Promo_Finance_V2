@@ -133,19 +133,12 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     }
   }, [conta, open, form]);
 
-<<<<<<< HEAD
   // N-157: funil de criacao (abriu -> salvou | abandonou).
   useFunilFormulario('conta_pagar_nova', {
     aberto: open,
     editando: isEditing,
     concluida: createMutation.isSuccess,
   });
-=======
-  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar".
-  useEffect(() => {
-    if (open && !isEditing) iniciarTarefa('conta_pagar_nova');
-  }, [open, isEditing]);
->>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {

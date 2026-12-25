@@ -3,10 +3,7 @@ import { useFunilTarefas7d } from '@/hooks/useViews';
 import { Filter, ListChecks } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-<<<<<<< HEAD
 import { formatarDuracao } from './formatar-duracao';
-=======
->>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
 
 const ROTULO_TAREFA: Record<string, string> = {
   conta_pagar_nova: 'Lançar conta a pagar',
@@ -15,16 +12,6 @@ const ROTULO_TAREFA: Record<string, string> = {
   aprovacao: 'Aprovar pagamento',
 };
 
-<<<<<<< HEAD
-=======
-function formatarDuracao(ms: number | null): string {
-  if (ms === null) return '—';
-  if (ms >= 60000) return `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`;
-  if (ms >= 1000) return `${Math.round(ms / 1000)}s`;
-  return `${Math.round(ms)}ms`;
-}
-
->>>>>>> a3c593e95 (feat(telemetria): recupera funil de tarefas-nucleo (N-157) e fila offline (UX-04))
 /**
  * N-157: funil das tarefas-núcleo nos últimos 7 dias — quantas começaram,
  * quantas terminaram, taxa de conclusão e p50/p75 do tempo até concluir.
