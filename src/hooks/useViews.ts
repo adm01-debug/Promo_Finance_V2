@@ -198,7 +198,6 @@ export function useFrontendPerformance24h() {
   });
 }
 
-
 export interface FunilTarefa7d {
   tarefa: string;
   iniciadas: number;
