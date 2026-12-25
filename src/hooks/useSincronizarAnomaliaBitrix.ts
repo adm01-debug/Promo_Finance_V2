@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { useLogAudit } from './useAuditLog';
 
-export type EventoBitrix = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
+export type EventoAnomalia = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
 
 /** Nome antigo mantido: `AnomaliasList` importa `EventoAnomalia`. */
 export type EventoAnomalia = EventoBitrix;
@@ -22,6 +22,7 @@ interface SyncResponse {
   criado?: boolean;
 }
 
+<<<<<<< HEAD
 const SKIPPED_FLAG = 'bitrix24-anomalia-skipped-warned';
 
 const TIPO_LABEL: Record<string, string> = {
@@ -66,11 +67,17 @@ function eventoLabel(e: EventoBitrix): string {
  * Registra a revisão da anomalia no Registro Operacional nativo (substitui a
  * antiga tarefa no Bitrix24). Um registro por anomalia: eventos seguintes
  * atualizam o mesmo fato e acrescentam a linha na timeline.
+=======
+/**
+ * RB-022: a revisão da anomalia abre/atualiza uma Tarefa no módulo de tarefas do
+ * próprio sistema. Hook e edge mantêm o nome `...Bitrix` só para o app e o deploy
+ * não mudarem junto; nenhum dos dois fala mais com o Bitrix24.
+>>>>>>> f9be9040e (feat(bitrix24): substitui Bitrix24 por tarefas e registro operacional nativos)
  */
 export function useSincronizarAnomaliaBitrix() {
   const audit = useLogAudit();
 
-  return useMutation<SyncResponse, Error, { anomaliaId: string; evento: EventoBitrix }>({
+  return useMutation<SyncResponse, Error, { anomaliaId: string; evento: EventoAnomalia }>({
     mutationFn: async ({ anomaliaId, evento }) => {
       const { data: anomalia, error: anomErr } = await supabase
         .from('anomalias_detectadas')
@@ -80,6 +87,7 @@ export function useSincronizarAnomaliaBitrix() {
       if (anomErr) throw anomErr;
       if (!anomalia) throw new Error('Anomalia não encontrada');
 
+<<<<<<< HEAD
       const empresaId = (anomalia as { empresa_id?: string | null }).empresa_id;
       if (!empresaId) {
         const pulado: SyncResponse = {
@@ -152,6 +160,23 @@ export function useSincronizarAnomaliaBitrix() {
             e
           )
         );
+=======
+      if (result.success && result.taskId) {
+        toast.success(
+          result.action === 'created' ? 'Tarefa da revisão criada' : 'Tarefa da revisão atualizada'
+        );
+        audit
+          .mutateAsync({
+            action: 'UPDATE',
+            tableName: 'anomalias_detectadas',
+            recordId: anomaliaId,
+            details: `TAREFA_REVISAO: evento=${evento} task=${result.taskId} action=${result.action ?? ''}`,
+          })
+          .catch((e) =>
+            logger.error('[auditoria] falha ao registrar tarefa da anomalia', anomaliaId, e)
+          );
+      }
+>>>>>>> f9be9040e (feat(bitrix24): substitui Bitrix24 por tarefas e registro operacional nativos)
 
       return {
         ...result,
@@ -162,7 +187,11 @@ export function useSincronizarAnomaliaBitrix() {
     },
     onError: (e) => {
       // Não bloqueia a UX — apenas avisa
+<<<<<<< HEAD
       toast.error(`Falha ao registrar a revisão da anomalia: ${e.message}`);
+=======
+      toast.error(`Falha ao registrar a tarefa da anomalia: ${e.message}`);
+>>>>>>> f9be9040e (feat(bitrix24): substitui Bitrix24 por tarefas e registro operacional nativos)
     },
   });
 }
