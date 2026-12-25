@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 { "tables": 317, "views": 19, "indexes": 951, "functions": 350, "policies": 649 }
+=======
+{ "tables": 317, "views": 19, "indexes": 951, "functions": 352, "policies": 645 }
+>>>>>>> 0897c8652 (feat(bitrix24): substitui Bitrix24 por tarefas e registro operacional nativos)
