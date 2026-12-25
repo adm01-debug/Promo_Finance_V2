@@ -30,6 +30,34 @@ const ROTULO_DECISAO: Record<DecisaoDivergencia, string> = {
   corrigido: 'Corrigido',
 };
 
+
+/**
+ * `auditoria_tributaria.empresa_id` e NOT NULL. A divergencia normalmente ja
+ * traz a empresa; quando nao traz, herda da conta bancaria vinculada.
+ */
+async function resolverEmpresaId(divergencia: Divergencia | null): Promise<string> {
+  if (divergencia?.empresa_id) return divergencia.empresa_id;
+
+  if (divergencia?.conta_bancaria_id) {
+    const { data } = await supabase
+      .from('contas_bancarias')
+      .select('empresa_id')
+      .eq('id', divergencia.conta_bancaria_id)
+      .maybeSingle();
+    if (data?.empresa_id) return data.empresa_id;
+  }
+
+  const { data } = await supabase
+    .from('empresas')
+    .select('id')
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  if (data?.id) return data.id;
+
+  throw new Error('Nenhuma empresa encontrada para registrar a auditoria');
+}
+
 export function useDivergenciasConciliacao() {
   const queryClient = useQueryClient();
 
@@ -73,8 +101,10 @@ export function useDivergenciasConciliacao() {
 
       if (error) throw error;
 
+      const empresaId = await resolverEmpresaId(atual ?? null);
+
       const { error: erroAuditoria } = await supabase.from('auditoria_tributaria').insert({
-        empresa_id: atual?.empresa_id ?? null,
+        empresa_id: empresaId,
         user_id: user?.id ?? null,
         user_email: user?.email ?? null,
         acao: 'update',

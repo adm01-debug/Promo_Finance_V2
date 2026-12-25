@@ -39,6 +39,22 @@ export interface ResumoConciliacao {
   percentualAcuracia: number;
 }
 
+
+/**
+ * `auditoria_tributaria.empresa_id` e NOT NULL: quando a tela nao tem empresa
+ * selecionada, cai para a primeira empresa cadastrada em vez de falhar.
+ */
+async function resolverEmpresaIdAuditoria(empresaId?: string | null): Promise<string | null> {
+  if (empresaId) return empresaId;
+  const { data } = await supabase
+    .from('empresas')
+    .select('id')
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return data?.id ?? null;
+}
+
 export function useConciliacaoTributaria(empresaId?: string, competencia?: string) {
   const [isAnalisando, setIsAnalisando] = useState(false);
   const [divergencias, setDivergencias] = useState<DiferencaConciliacao[]>([]);
@@ -213,8 +229,16 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       data: { user },
     } = await supabase.auth.getUser();
 
+    const empresaAuditoria = await resolverEmpresaIdAuditoria(
+      empresaValida ? empresaId! : null
+    );
+    if (!empresaAuditoria) {
+      toast.error('Nenhuma empresa encontrada para registrar a justificativa');
+      return;
+    }
+
     const { error } = await supabase.from('auditoria_tributaria').insert({
-      empresa_id: empresaValida ? empresaId! : null,
+      empresa_id: empresaAuditoria,
       user_id: user?.id ?? null,
       user_email: user?.email ?? null,
       acao: 'update',
