@@ -113,7 +113,7 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                     disabled={isSyncing || !isOnline || totalPendentes === 0}
                     title={
                       !isOnline
-                        ? 'Aguarde a conex?o voltar para sincronizar'
+                        ? 'Aguarde a conexão voltar para sincronizar'
                         : totalPendentes === 0
                           ? 'Nada pendente para sincronizar'
                           : undefined
