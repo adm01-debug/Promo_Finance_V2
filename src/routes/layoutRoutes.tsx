@@ -33,7 +33,15 @@ export function LayoutProtegido() {
     <ProtectedRoute>
       <MainLayout>
         <Suspense fallback={<PageSkeleton />}>
-          <EmpresaGuardDasRotasFilhas />
+          {/* E010 do plano de 200 etapas: barreira por conteudo de rota. Sem
+              ela um erro em qualquer tela subia ate o ErrorBoundary global de
+              App.tsx e desmontava Sidebar, Header e todos os canais realtime.
+              Aqui o MainLayout continua montado e so a area de conteudo cai;
+              o global segue como ultima barreira. `resetKey` pela rota faz a
+              barreira se limpar ao navegar para outra tela. */}
+          <ErrorBoundary resetKey={useLocation().pathname}>
+            <EmpresaGuardDasRotasFilhas />
+          </ErrorBoundary>
         </Suspense>
       </MainLayout>
     </ProtectedRoute>

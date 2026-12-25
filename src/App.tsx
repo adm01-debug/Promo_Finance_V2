@@ -125,23 +125,21 @@ function AppRoutes() {
                   etapas): erro numa tela nao derruba a sidebar das outras.
                   O ErrorBoundary global em `App()` fica como ultima barreira. */}
                 <Route element={<LayoutProtegido />}>
-                  <Route element={<BarreiraDeRotas />}>
-                    {analiseRoutes()}
+                  {analiseRoutes()}
 
-                    {contabilRoutes()}
+                  {contabilRoutes()}
 
-                    {financeiroRoutes()}
+                  {financeiroRoutes()}
 
-                    {geralRoutes()}
+                  {geralRoutes()}
 
-                    {fiscalRoutes()}
+                  {fiscalRoutes()}
 
-                    {adminRoutes()}
+                  {adminRoutes()}
 
-                    {reformaTributariaRoutes()}
+                  {reformaTributariaRoutes()}
 
-                    {tributarioRoutes()}
-                  </Route>
+                  {tributarioRoutes()}
                 </Route>
 
                 <Route element={<LayoutPublico />}>

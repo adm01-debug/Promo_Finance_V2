@@ -11,6 +11,12 @@ interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /**
+   * Quando muda, a barreira limpa o erro e volta a renderizar os filhos. Usado
+   * pelas barreiras por area de rota: um erro numa tela nao prende o usuario
+   * nela, a navegacao para outra rota recupera a tela.
+   */
+  resetKey?: string;
 }
 
 interface State {
