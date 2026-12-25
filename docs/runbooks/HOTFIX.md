@@ -23,7 +23,7 @@ Bug em produção com impacto real (S1/S2 do runbook INCIDENTES). Para qualquer 
 4. **PR com label de urgência**: abrir para `main`, título começando com `fix:`.
    - CI obrigatório roda igual (unit tests + gates). **Não mergear com check vermelho** — se o check falhar por causa não relacionada e comprovada, documentar no PR.
    - Revisão: pedir no canal do time; em S1 e sem reviewer disponível, merge admin documentado no PR (motivo + quem autorizou).
-5. **Deploy**: merge em `main` dispara deploy Vercel automático (~2-4min). Validar o sintoma original em https://app.promo-finance.com.
+5. **Deploy**: merge em `main` dispara deploy Vercel automático (~2-4min). Validar o sintoma original em https://finance.gift.app.br.
 6. **Edge function**: se o fix é numa fn, rodar o workflow `functions-deploy` para ela após o merge — merge não publica fn sozinho.
 7. **Migration de emergência**: usar workflow `prod-migrate` (approval gate) — nunca `db push` da máquina local.
 8. **Cleanup**: após o merge, volte para o clone principal antes de remover
