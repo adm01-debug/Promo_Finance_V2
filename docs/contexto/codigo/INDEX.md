@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cf2b30fa88eba798bf880532ee5405850cc677c` (2026-12-25T01:12:06Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `479ab2a069258755f6f02d69f809e6c3f42676b3` (2026-12-25T02:34:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3297), SQL (1369), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
+- linguagens: TypeScript (3297), SQL (1370), Markdown (268), JavaScript (105), JSON (104), Python (46), Shell (30), YAML (28)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5316 |
+| arquivos_total | 5317 |
 | arquivos_codigo | 3445 |
 | linhas_codigo | 590950 |
 | rotas | 136 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 126 |
 | tabelas | 366 |
-| migrations | 1266 |
+| migrations | 1267 |
 | cron_jobs | 42 |
 | testes | 1037 |
 | workflows | 22 |
@@ -508,8 +508,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (23)
 - env.manifest.json (18)
+- .github/workflows/ci.yml (14)
 - scripts/integrity/baseline/expected-policies.json (14)
-- .github/workflows/ci.yml (13)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - docs/qa/05-PROGRESSO.md (11)
 - src/integrations/supabase/types.ts (11)
@@ -694,6 +694,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `479ab2a` fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)
 - 2026-12-25 `7cf2b30` fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)
 - 2026-12-25 `d16dc1f` fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)
 - 2026-12-24 `8c51f19` chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)
@@ -708,7 +709,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `d770b99` feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)
 - 2026-12-24 `d40d885` fix(fin02): mcp-query somente leitura por padrao e rotas destrutivas proibidas (#1315)
 - 2026-12-24 `df1e127` fix(fin17): allowlist de destino e configs de n8n so para admin (resgate de trabalho parcial) (#1309)
-- 2026-12-24 `b632fe8` fix: auditoria tributária grava a ação no tipo real da coluna (#1304)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

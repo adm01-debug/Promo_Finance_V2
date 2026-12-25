@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)",
    "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)",
    "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)",
    "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)",
-   "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)",
-   "test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)"
+   "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

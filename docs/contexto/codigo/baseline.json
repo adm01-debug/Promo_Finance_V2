@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7cf2b30fa88eba798bf880532ee5405850cc677c",
+  "commit": "479ab2a069258755f6f02d69f809e6c3f42676b3",
   "branch": "main",
-  "data_commit": "2026-12-25T01:12:06Z",
+  "data_commit": "2026-12-25T02:34:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "479ab2a",
+    "data": "2026-12-25",
+    "assunto": "fix(gate35): isenta audit_logs_arquivo da reten??o e destrava o Gate #35 em toda PR (#1365)"
+   },
    {
     "sha": "7cf2b30",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "83ef226",
     "data": "2026-12-23",
     "assunto": "fix: auditoria de overlays grava e lê por empresa (empresa_id obrigatório) (#1322)"
-   },
-   {
-    "sha": "d108d78",
-    "data": "2026-12-23",
-    "assunto": "fix: glossário tributário mostra erro em vez de \"nenhum termo\" quando a consulta falha (#1323)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 238,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -206,12 +206,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 378
+    "commits": 379
    },
    {
     "autor": "Copilot",
@@ -312,11 +312,11 @@
     "commits": 6
    },
    {
-    "autor": "dependabot[bot]",
-    "commits": 3
+    "autor": "Claude",
+    "commits": 2
    },
    {
-    "autor": "Claude",
+    "autor": "dependabot[bot]",
     "commits": 2
    },
    {
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5316,
+  "arquivos_total": 5317,
   "arquivos_codigo": 3445,
   "linhas_codigo": 590950,
   "rotas": 136,
@@ -338,7 +338,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 366,
-  "migrations": 1266,
+  "migrations": 1267,
   "cron_jobs": 42,
   "testes": 1037,
   "workflows": 22,
