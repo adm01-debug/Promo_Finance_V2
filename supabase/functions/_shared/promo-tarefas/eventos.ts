@@ -147,7 +147,11 @@ export async function despacharLote(opts: {
   for (const e of lote) {
     let ok = false;
     let erro: string | null = null;
+<<<<<<< HEAD
     const chaves = lerChaves(await segredo$(e.segredo_env));
+=======
+    const chaves = lerChaves(opts.segredoDe(e.segredo_env));
+>>>>>>> eecb495d8 (feat(tarefas): absorve de #1166 as edges tarefas-api/tarefas-inbox e os quadros do Financeiro sobre o schema 0.19.28 (RB-024))
     const segredo = chaveNomeada(chaves, e.nome_chave);
     if (Object.keys(chaves).length === 0) {
       erro = `sem_segredo:${e.segredo_env}`;
