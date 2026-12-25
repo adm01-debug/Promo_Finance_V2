@@ -262,10 +262,10 @@ describe('initSentry — beforeSend', () => {
     const saida = opts.beforeSend(evento) as typeof evento;
     const req = saida.request as Record<string, unknown>;
     expect(req.data).toBeUndefined();
-    expect(req.url).toBe('/convite/[redacted]');
-    expect((req.headers as Record<string, unknown>).Referer).toBe('/contador/[redacted]');
+    expect(req.url).toBe('/convite/[codigo]');
+    expect(req.headers).not.toHaveProperty('Referer');
     expect((req.headers as Record<string, unknown>)['User-Agent']).toBe('x');
-    expect(saida.transaction).toBe('/convite/[redacted]');
+    expect(saida.transaction).toBe('/convite/[codigo]');
     expect(saida.extra).toBeUndefined();
   });
 
@@ -288,8 +288,8 @@ describe('initSentry — beforeSend', () => {
     };
     expect(saida.breadcrumbs).toHaveLength(4);
     expect(saida.breadcrumbs[0].data).toEqual({
-      from: '/convite/[redacted]',
-      to: '/contador/[redacted]',
+      from: '/convite/[codigo]',
+      to: '/contador/[codigo]',
     });
     expect(saida.breadcrumbs[1].data!.url).toBe('/rest/v1/clientes');
     expect(saida.breadcrumbs[2].message).toBe('div > button[type="button"]');
@@ -335,9 +335,9 @@ describe('initSentry — beforeSend', () => {
       logentry: { message: string };
       exception: { values: { value: unknown }[] };
     };
-    expect(saida.message).toBe('falha ao abrir /convite/[redacted]');
-    expect(saida.logentry.message).toBe('log de /contador/[redacted]');
-    expect(saida.exception.values[0].value).toBe('erro em /convite/[redacted]');
+    expect(saida.message).toBe('falha ao abrir /convite/[codigo]');
+    expect(saida.logentry.message).toBe('log de /contador/[codigo]');
+    expect(saida.exception.values[0].value).toBe('erro em /convite/[codigo]');
     expect(saida.exception.values[1].value).toBe(7);
   });
 
@@ -356,9 +356,9 @@ describe('initSentry — beforeSend', () => {
       },
     }) as { contexts: { trace: { data: Record<string, unknown> } } };
     const d = saida.contexts.trace.data;
-    expect(d['url.full']).toBe('https://app.local/convite/[redacted]');
-    expect(d['url.path']).toBe('/contador/[redacted]');
-    expect(d['http.request.header.referer']).toEqual(['/convite/[redacted]', 5]);
+    expect(d['url.full']).toBe('https://app.local/convite/[codigo]');
+    expect(d['url.path']).toBe('/contador/[codigo]');
+    expect(d).not.toHaveProperty(['http.request.header.referer']);
     expect(d.outro).toBe('intacto');
   });
 
@@ -375,8 +375,8 @@ describe('initSentry — beforeSendSpan e beforeSendTransaction', () => {
       name: '/convite/tok?a=1',
       attributes: { 'url.full': '/contador/tok', 'url.query': 'a=1' },
     }) as { name: string; attributes: Record<string, unknown> };
-    expect(saida.name).toBe('/convite/[redacted]');
-    expect(saida.attributes['url.full']).toBe('/contador/[redacted]');
+    expect(saida.name).toBe('/convite/[codigo]');
+    expect(saida.attributes['url.full']).toBe('/contador/[codigo]');
   });
 
   it('beforeSendSpan tolera span sem nome e sem attributes', async () => {
@@ -398,10 +398,10 @@ describe('initSentry — beforeSendSpan e beforeSendTransaction', () => {
       request: { url: string };
       spans: { description: unknown; data?: Record<string, unknown> }[];
     };
-    expect(saida.transaction).toBe('/convite/[redacted]');
-    expect(saida.request.url).toBe('/contador/[redacted]');
-    expect(saida.spans[0].description).toBe('/convite/[redacted]');
-    expect(saida.spans[0].data!['url.path']).toBe('/contador/[redacted]');
+    expect(saida.transaction).toBe('/convite/[codigo]');
+    expect(saida.request.url).toBe('/contador/[codigo]');
+    expect(saida.spans[0].description).toBe('/convite/[codigo]');
+    expect(saida.spans[0].data!['url.path']).toBe('/contador/[codigo]');
     expect(saida.spans[1].description).toBe(2);
   });
 
