@@ -128,12 +128,7 @@ export const handler = async (req: Request) => {
 
     if (error) throw error;
 
-    // Retenção 90 dias
-    const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    await sb
-      .from('slo_metrics_diarias' as never)
-      .delete()
-      .lt('data', cutoff);
+    // Guardar tudo: a série diária não é mais expurgada.
 
     return new Response(
       JSON.stringify({
