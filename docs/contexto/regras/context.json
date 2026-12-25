@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "28a863cabb1d3f3e56662c7c882135e2bb9f4aaf",
+  "sha": "29aa521362a548b4ef8cd9ac0ca2722937d96f59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 20:50 UTC",
-  "files_total": 5366,
-  "code_files": 4828,
-  "code_lines": 696659
+  "generated_at": "2026-12-25 23:21 UTC",
+  "files_total": 5365,
+  "code_files": 4827,
+  "code_lines": 696585
  },
  "version": "1.3.2",
- "facts_hash": "537c7a6196ca5489",
+ "facts_hash": "38a98d448ef32583",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1798,
    ".tsx": 1504,
-   ".sql": 1374,
+   ".sql": 1373,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -38853,6 +38853,16 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
+    "name": "Admins e managers gerenciam configs n8n",
+    "table": "n8n_workflow_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+   },
+   {
     "name": "ncms_write_admin",
     "table": "ncms",
     "cmd": "ALL",
@@ -42591,16 +42601,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
-   },
-   {
-    "name": "Somente admin gerencia configs n8n",
-    "table": "n8n_workflow_configs",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
    },
    {
     "name": "registros_arquivados_select_admin",
@@ -46785,17 +46785,13 @@
    "cleanup_old_cron_logs": {
     "args": "",
     "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_lote integer := 5000; v_dias integer := 7; v_total bigint := 0; v_apagadas integer := 0; v_inicio timestamptz := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_old_cron_logs')) THEN RETURN 0; END IF; LOOP DELETE FROM cron.job_run_details WHERE runid IN ( SELECT runid FROM cron.job_run_details WHERE start_time < now() - make_interval(days => v_dias) ORDER BY start_time LIMIT v_lote ); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; EXIT WHEN v_apagadas < v_lote; END LOOP; INSERT INTO public.cron_job_logs (job_name, status, started_at, finished_at, duration_ms, result, success) VALUES ( 'cleanup_old_cron_logs', CASE WHEN v_total > …",
+    "body": "SELECT 0",
     "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "cron",
-     "cron_job_logs"
-    ]
+    "tables": []
    },
    "clear_login_attempts": {
     "args": "p_email text",
@@ -61820,17 +61816,16 @@
    "supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql",
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
-   "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
    "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
    "supabase/migrations/20261224000990_promo_tarefas_quadros_financeiro.sql",
    "supabase/migrations/20261224001100_fix_audit_tributario_tipo_da_coluna.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
    "supabase/migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql",
    "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
-   "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+   "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -73241,14 +73236,6 @@
    },
    {
     "kind": "revoke",
-    "privs": "all",
-    "object": "n8n_workflow_configs",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
-   },
-   {
-    "kind": "revoke",
     "privs": "execute",
     "object": "processar_fila_cobrancas",
     "objkind": "function",
@@ -73330,14 +73317,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "cleanup_old_cron_logs",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "registros_arquivados",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -73358,6 +73337,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
    },
    {
     "kind": "revoke",
@@ -89666,8 +89661,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1270,
-   "lines": 107061,
+   "files": 1269,
+   "lines": 106987,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -150190,10 +150185,6 @@
     "line": "WHERE la.created_at > now() - interval '1 minute'"
    },
    {
-    "file": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
-    "line": "-- (`start_time <= now() - interval '7 days'` em scripts/inventario/banco.sql:147)."
-   },
-   {
     "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "line": "-- capture_index_usage_snapshot: DELETE FROM public.index_usage_snapshots WHERE snapshot_date < current_date - interval '180 days';"
    },
@@ -190026,6 +190017,16 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
+    "name": "Admins e managers gerenciam configs n8n",
+    "table": "n8n_workflow_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+   },
+   {
     "name": "ncms_write_admin",
     "table": "ncms",
     "cmd": "ALL",
@@ -193764,16 +193765,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
-   },
-   {
-    "name": "Somente admin gerencia configs n8n",
-    "table": "n8n_workflow_configs",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
    },
    {
     "name": "registros_arquivados_select_admin",
@@ -197958,17 +197949,13 @@
    "cleanup_old_cron_logs": {
     "args": "",
     "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_lote integer := 5000; v_dias integer := 7; v_total bigint := 0; v_apagadas integer := 0; v_inicio timestamptz := clock_timestamp(); BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_old_cron_logs')) THEN RETURN 0; END IF; LOOP DELETE FROM cron.job_run_details WHERE runid IN ( SELECT runid FROM cron.job_run_details WHERE start_time < now() - make_interval(days => v_dias) ORDER BY start_time LIMIT v_lote ); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; EXIT WHEN v_apagadas < v_lote; END LOOP; INSERT INTO public.cron_job_logs (job_name, status, started_at, finished_at, duration_ms, result, success) VALUES ( 'cleanup_old_cron_logs', CASE WHEN v_total > …",
+    "body": "SELECT 0",
     "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "cron",
-     "cron_job_logs"
-    ]
+    "tables": []
    },
    "clear_login_attempts": {
     "args": "p_email text",
@@ -213659,16 +213646,16 @@
    "n8n_workflow_configs": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
     ],
     "INSERT": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
     ],
     "UPDATE": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
     ],
     "DELETE": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
     ]
    },
    "ncms": {
@@ -216352,8 +216339,8 @@
    "supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql",
    "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql",
    "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
-   "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+   "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -227845,14 +227832,6 @@
    },
    {
     "kind": "revoke",
-    "privs": "all",
-    "object": "n8n_workflow_configs",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql"
-   },
-   {
-    "kind": "revoke",
     "privs": "execute",
     "object": "processar_fila_cobrancas",
     "objkind": "function",
@@ -227934,14 +227913,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "cleanup_old_cron_logs",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "registros_arquivados",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -227962,6 +227933,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_cron_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
    },
    {
     "kind": "revoke",
@@ -332125,10 +332112,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql": {
-   "path": "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
-   "lines": 15
-  },
   "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql": {
    "path": "supabase/migrations/20261224000800_fin12_centros_custo_arquivavel.sql",
    "lines": 18
@@ -332166,14 +332149,6 @@
    "path": "supabase/migrations/20261224002200_fin_remove_cascade_auth_users.sql",
    "lines": 82
   },
-  "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql": {
-   "path": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
-   "lines": 104,
-   "temporal": [
-    "-- (`start_time <= now() - interval '7 days'` em scripts/inventario/banco.sql:147)."
-   ],
-   "uses_service_role": true
-  },
   "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql": {
    "path": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
    "lines": 22
@@ -332196,6 +332171,11 @@
   "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql": {
    "path": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
    "lines": 73,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql": {
+   "path": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
+   "lines": 45,
    "uses_service_role": true
   },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
@@ -332477,10 +332457,21 @@
   }
  },
  "git": {
-  "sha": "28a863cabb1d3f3e56662c7c882135e2bb9f4aaf",
+  "sha": "29aa521362a548b4ef8cd9ac0ca2722937d96f59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "29aa521",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)",
+    "files": [
+     "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
+     "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+     "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
+    ]
+   },
    {
     "sha": "28a863c",
     "date": "2026-12-25",
@@ -332841,21 +332832,16 @@
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "d770b99",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(fin13): trilha de auditoria arquivada em vez de apagada (#1316)",
-    "files": [
-     "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "env.manifest.json",
     3
+   ],
+   [
+    "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
+    2
    ],
    [
     "docs/ci/README.md",
@@ -332880,6 +332866,14 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     2
+   ],
+   [
+    "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
+    1
    ],
    [
     "src/components/clientes/ClienteFormFields.tsx",
@@ -332919,18 +332913,6 @@
    ],
    [
     "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/arquivar_linha_removida.test.sql",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-crons.json",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
     1
    ]
   ]

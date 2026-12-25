@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28a863cabb1d3f3e56662c7c882135e2bb9f4aaf",
+  "commit": "29aa521362a548b4ef8cd9ac0ca2722937d96f59",
   "branch": "main",
-  "data_commit": "2026-12-25T19:44:55Z",
+  "data_commit": "2026-12-25T22:02:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "29aa521",
+    "data": "2026-12-25",
+    "assunto": "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)"
+   },
    {
     "sha": "28a863c",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "924b5d2",
     "data": "2026-12-24",
     "assunto": "fix: fecha RPCs expostas a anon/authenticated e aplica teto sem IP no registro de tentativa de login (#1328)"
-   },
-   {
-    "sha": "96067a2",
-    "data": "2026-12-24",
-    "assunto": "fix(fin21): token malformado do contador sai pelo contrato de erro (#1343)"
    }
   ],
-  "arquivos_mudados_7d": 259,
+  "arquivos_mudados_7d": 260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5333,
+  "arquivos_total": 5332,
   "arquivos_codigo": 3453,
   "linhas_codigo": 592641,
   "rotas": 136,
@@ -334,7 +334,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 367,
-  "migrations": 1270,
+  "migrations": 1269,
   "cron_jobs": 42,
   "testes": 1043,
   "workflows": 24,
