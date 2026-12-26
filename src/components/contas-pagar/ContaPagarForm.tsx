@@ -34,7 +34,7 @@ import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
-import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -45,6 +45,13 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   // em ConflitoVersaoError recarregamos o updated_at para a proxima tentativa.
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
+  // N-157: o hook cuida do ciclo iniciar/concluir/abandonar do funil.
+  const [funilConcluido, setFunilConcluido] = useState(false);
+  useFunilFormulario('conta_pagar_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: funilConcluido,
+  });
 
   const { data: fornecedores = [] } = useFornecedores();
   const { data: centrosCusto = [] } = useCentrosCusto();
@@ -84,7 +91,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const requestClose = (next: boolean) => {
     if (!next) {
       // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_pagar_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -131,11 +137,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       setShowFornecedorSelect(false);
     }
   }, [conta, open, form]);
-
-  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar".
-  useEffect(() => {
-    if (open && !isEditing) iniciarTarefa('conta_pagar_nova');
-  }, [open, isEditing]);
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {
@@ -210,7 +211,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
-          concluirTarefa('conta_pagar_nova');
+          setFunilConcluido(true);
           rascunho.limpar();
           form.reset();
           onOpenChange(false);
