@@ -9,7 +9,7 @@
 // Autenticação: JWT validado em código (verify_jwt = false é o padrão do
 import { RequestSchema } from './schema.ts';
 
-// deploy). Escrita exige papel admin ou manager, checado no servidor.
+// deploy). Escrita exige papel admin ou financeiro, checado no servidor.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
 import { VALIDATION_ERROR_CODE, normalizeValidationFields } from '../_shared/contract-response.ts';
@@ -51,12 +51,12 @@ Deno.serve(
       if (userError || !userData?.user) return res({ error: 'unauthorized' }, 401);
       const userId = userData.user.id;
 
-      // 2) Autorização: escrita restrita a admin/manager (checagem server-side).
-      const [{ data: isAdmin }, { data: isManager }] = await Promise.all([
+      // 2) Autorização: os mesmos papéis da RLS da tabela (admin/financeiro).
+      const [{ data: isAdmin }, { data: isFinanceiro }] = await Promise.all([
         admin.rpc('has_role', { _user_id: userId, _role: 'admin' }),
-        admin.rpc('has_role', { _user_id: userId, _role: 'manager' }),
+        admin.rpc('has_role', { _user_id: userId, _role: 'financeiro' }),
       ]);
-      if (!isAdmin && !isManager) return res({ error: 'forbidden' }, 403);
+      if (!isAdmin && !isFinanceiro) return res({ error: 'forbidden' }, 403);
 
       // 3) Validação de entrada.
       let body: z.infer<typeof RequestSchema>;
@@ -85,7 +85,7 @@ Deno.serve(
       }
 
       if (body.acao === 'resolver') {
-        // Manager só resolve rejeição de empresa a que está vinculado (mesma
+        // Financeiro só resolve rejeição de empresa a que está vinculado (mesma
         // regra da RLS: admin global, demais por empresa_acessivel).
         if (!isAdmin) {
           const { data: alvo, error: alvoError } = await admin
@@ -157,6 +157,9 @@ Deno.serve(
               valor_recebido: r.valorRecebido ?? null,
               descricao: r.descricao ?? null,
               severidade: r.severidade,
+              // Voltou a ocorrer: deixa de estar corrigida.
+              resolvido_em: null,
+              resolvido_por: null,
             })
             .eq('id', atual.id);
           if (!error) atualizados += 1;
