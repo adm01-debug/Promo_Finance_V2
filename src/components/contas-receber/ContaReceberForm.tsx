@@ -34,7 +34,7 @@ import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
-import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -102,6 +102,13 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   // ConflitoVersaoError recarregamos o updated_at para a proxima tentativa.
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
+  // N-157: o hook cuida do ciclo iniciar/concluir/abandonar do funil.
+  const [funilConcluido, setFunilConcluido] = useState(false);
+  useFunilFormulario('conta_receber_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: funilConcluido,
+  });
 
   const { data: clientes = [] } = useClientes();
   const { data: centrosCusto = [] } = useCentrosCusto();
@@ -141,7 +148,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   const requestClose = (next: boolean) => {
     if (!next) {
       // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_receber_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -189,11 +195,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       setShowClienteSelect(false);
     }
   }, [conta, open, form]);
-
-  // N-157: abrir a criação é o início da tarefa "lançar conta a receber".
-  useEffect(() => {
-    if (open && !isEditing) iniciarTarefa('conta_receber_nova');
-  }, [open, isEditing]);
 
   const createMutation = useMutation({
     mutationFn: async (data: ContaReceberFormData) => {
@@ -258,7 +259,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
-      concluirTarefa('conta_receber_nova');
+      setFunilConcluido(true);
       rascunho.limpar();
       form.reset();
       onOpenChange(false);
