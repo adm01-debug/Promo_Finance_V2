@@ -1,6 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { mfaAdminInsuficiente } from '../_shared/auth-guard.ts';
@@ -9,6 +8,8 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { anonimizarTitular, fecharSolicitacao } from './escrita.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('processar-solicitacao-lgpd');
 
 // FIN-22: o dump do titular tem o cadastro inteiro. Link de 10 minutos, na
@@ -49,15 +50,12 @@ serve(
         if (!__json.success) return __json.response;
         const body = __json.data as Payload;
         const __contract = validatePayload(
-          z.object({ solicitacao_id: z.string().uuid() }),
+          RequestSchema,
           (typeof body === 'object' ? body : {}) as unknown,
           'processar-solicitacao-lgpd',
           req
         );
         if (!__contract.success) return __contract.response;
-        if (!body?.solicitacao_id) {
-          return problem(req, 'VALIDATION_ERROR', 'solicitacao_id required');
-        }
 
         const { data: sol, error: solErr } = await adminClient
           .from('solicitacoes_lgpd')

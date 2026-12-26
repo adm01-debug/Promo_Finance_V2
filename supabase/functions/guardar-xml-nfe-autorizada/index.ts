@@ -9,6 +9,8 @@
 //   1. buscar a NF-e no Bling (o proxy ja cuida de refresh do OAuth)
 //   2. subir o XML no bucket privado `nfe-xml` (layout por empresa/chave)
 //   3. extrair itens + grupo tributario
+import { RequestSchema } from './schema.ts';
+
 //   4. gravar nota + itens pela RPC `salvar_nfe_autorizada`
 //
 // A gravacao usa o client do USUARIO, nao o service_role: a RPC valida
@@ -16,7 +18,6 @@
 // `not_authenticated`. O storage usa service_role porque o bucket nao tem
 // policy de escrita para `authenticated`.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from '../_shared/zod.ts';
 import { corsHeadersComSegredoPara, exigirUsuarioComEmpresa } from '../_shared/auth-guard.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -30,13 +31,6 @@ import { uploadNfeXml } from '../_shared/nfe/xml-storage.ts';
 const log = createLogger('guardar-xml-nfe-autorizada');
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-
-const CorpoSchema = z
-  .object({
-    bling_nfe_id: z.number().int().positive(),
-    empresa_id: z.string().uuid().optional().nullable(),
-  })
-  .strict();
 
 export interface CorpoRequisicao {
   bling_nfe_id: number;
@@ -203,7 +197,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
     if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
 
     const _raw = await req.json().catch(() => ({}));
-    const _v = await validateContract(CorpoSchema, _raw, req);
+    const _v = await validateContract(RequestSchema, _raw, req);
     if (!_v.success) return _v.response;
     const corpo = _v.data;
 

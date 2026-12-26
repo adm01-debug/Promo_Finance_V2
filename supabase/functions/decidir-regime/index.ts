@@ -16,6 +16,8 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { RequestSchema } from './schema.ts';
+
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -161,22 +163,8 @@ Deno.serve(
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-      const DecidirBodySchema = z
-        .object({
-          empresaId: z.string().uuid(),
-          anoReferencia: z.number().int().optional().nullable(),
-          mesReferencia: z.number().int().min(1).max(12).optional().nullable(),
-          parametrosOverride: z.record(z.any()).optional().nullable(),
-          regimeAtual: z
-            .enum(['simples_nacional', 'lucro_presumido', 'lucro_real'])
-            .optional()
-            .nullable(),
-          persist: z.boolean().optional(),
-        })
-        .passthrough();
-      const parsed = validatePayload(DecidirBodySchema, raw, 'decidir-regime');
+      const parsed = validatePayload(RequestSchema, raw, 'decidir-regime');
       if (!parsed.success) return parsed.response;
       const {
         empresaId,

@@ -5,6 +5,8 @@
 // - Aplica regras de allowlist (allowed_ips, allowed_countries)
 // - Registra tentativa em auth_logs para rastreabilidade
 //
+import { RequestSchema } from './schema.ts';
+
 // Rota: POST /functions/v1/validate-ip-geo
 // Body: { email?: string } | { session_id: uuid }
 // Resposta: { allowed: boolean, reason?: string, ip: string, country: string|null }
@@ -18,19 +20,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
 // max(254): limite prático de RFC 5321 — evita gravar strings arbitrariamente
 // grandes em auth_logs.metadata.email_informado (endpoint pré-login, sem auth).
-const _IpGeoSchema = z
-  .object({
-    email: z.string().email().max(254).optional(),
-    session_id: z.string().uuid().optional(),
-  })
-  .partial();
 
 interface GeoLookup {
   ip: string;
@@ -101,7 +96,7 @@ Deno.serve(
     let body: { email?: string; session_id?: string } = {};
     try {
       const _raw = await req.json();
-      const _v = await validateContract(_IpGeoSchema, _raw, req);
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       body = _v.data as { email?: string; session_id?: string };
     } catch {

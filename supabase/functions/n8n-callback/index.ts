@@ -5,19 +5,19 @@
 // fallback sem redeploy assim que o N8N enviar só HMAC.
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
 import {
   VALIDATION_ERROR_CODE,
   createValidationErrorResponse,
 } from '../_shared/contract-response.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
-import { schema } from './schema.ts';
+import { validateVersionedContract } from '../_shared/versioned-contract.ts';
+import { contratoN8n, type schema } from './schema.ts';
 import { montarTaskRow } from './create-task.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
 import { problem } from '../_shared/http-errors.ts';
@@ -112,7 +112,9 @@ export interface HandlerDeps {
 export function createHandler(deps: HandlerDeps) {
   return async (req: Request): Promise<Response> => {
     const corsHeaders = corsHeadersPara(req);
-    const res = (a: unknown, b = 200) => json(a, b, corsHeaders);
+    // Ganha os headers de versão do contrato assim que o corpo é validado.
+    let cabecalhos: Record<string, string> = corsHeaders;
+    const res = (a: unknown, b = 200) => json(a, b, cabecalhos);
 
     if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
     if (req.method !== 'POST') return res({ error: 'method_not_allowed' }, 405);
@@ -122,7 +124,11 @@ export function createHandler(deps: HandlerDeps) {
     try {
       rawBytes = await deps.readBytes(req);
     } catch {
-      return res({ error: 'invalid_body' }, 400);
+      return createValidationErrorResponse(
+        [{ path: '$', message: 'Corpo ilegível', code: 'invalid_body' }],
+        corsHeaders,
+        'Corpo ilegível'
+      );
     }
 
     const secret = deps.getEnv('N8N_CALLBACK_SECRET');
@@ -152,14 +158,19 @@ export function createHandler(deps: HandlerDeps) {
       );
     }
 
-    const parsed = validatePayload(schema, raw ?? {}, 'n8n-callback');
-    if (!parsed.success) return withCors(parsed.response);
+    // E-179: sem `event_id` (v1), a chave de idempotência é o hash do corpo bruto.
+    const hashDoCorpo = await sha256(rawBytes);
+    const parsed = validateVersionedContract(req, raw ?? {}, contratoN8n(hashDoCorpo));
+    if (!parsed.success) {
+      log.warn('payload_invalido', { status_code: parsed.response.status });
+      return parsed.response;
+    }
+    cabecalhos = { ...corsHeaders, ...parsed.headers };
     const body: CallbackBody = parsed.data;
 
     try {
-      // E-179: o N8N reentrega em timeout/5xx. Usa `event_id` quando vem;
-      // senão o hash do corpo bruto — o mesmo corpo reentregue colide.
-      const externalId = body.event_id ?? (await sha256(rawBytes));
+      // E-179: o N8N reentrega em timeout/5xx; o mesmo `event_id` colide.
+      const externalId = body.event_id ?? hashDoCorpo;
       const { claim, result, failure } = await deps.processar({
         source: 'n8n',
         externalId,
@@ -357,7 +368,7 @@ function processarComIdempotencia(admin: AdminCallback): ProcessadorCallback {
   };
 }
 
-function defaultDeps(): HandlerDeps {
+export function defaultDeps(): HandlerDeps {
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!

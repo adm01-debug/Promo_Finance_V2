@@ -41,19 +41,18 @@ const BUCKET = 'financeiro';
 
 /**
  * Erro no envelope canônico (E-157). `codigo` segue legível em `reason`;
- * 400 vira 422 (VALIDATION_ERROR) e 413/415 mantêm o status específico.
+ * entrada inválida é 422 (VALIDATION_ERROR) e 413/415 mantêm o status específico.
  */
-function erro(req: Request, status: number, codigo: string, mensagem: string): Response {
+function erro(
+  req: Request,
+  status: number,
+  codigo: string,
+  mensagem: string,
+  campos: unknown = undefined
+): Response {
   const code: CodigoErro =
     status === 405 ? 'METHOD_NOT_ALLOWED' : status >= 500 ? 'INTERNAL' : 'VALIDATION_ERROR';
-  return problem(
-    req,
-    code,
-    mensagem,
-    undefined,
-    { reason: codigo },
-    status === 400 ? undefined : status
-  );
+  return problem(req, code, mensagem, campos, { reason: codigo }, status);
 }
 
 async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response> {
@@ -72,7 +71,10 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
 
     // Corpo que não é multipart/form-data era 500 (exceção do parser).
     const form = await req.formData().catch(() => null);
-    if (!form) return erro(req, 400, 'form_invalido', 'Envie multipart/form-data.');
+    if (!form)
+      return erro(req, 422, 'form_invalido', 'Envie multipart/form-data.', [
+        { path: '$', message: 'Envie multipart/form-data.', code: 'invalid_form' },
+      ]);
 
     // E-167: contrato do multipart em Zod (schema.ts), com os mesmos
     // status/códigos de antes — o front lê `error` para a mensagem.
@@ -85,7 +87,7 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
     });
     if (!validacao.success) {
       const falha = erroDoUpload(validacao.error.issues);
-      return erro(req, falha.status, falha.codigo, falha.mensagem);
+      return erro(req, falha.status, falha.codigo, falha.mensagem, validacao.error);
     }
     const {
       arquivo,

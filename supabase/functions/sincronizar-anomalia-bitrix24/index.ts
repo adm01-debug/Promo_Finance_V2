@@ -2,23 +2,16 @@
 // Cria/atualiza uma Tarefa no Bitrix24 quando uma anomalia é revisada
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { createLogger } from '../_shared/observability.ts';
+import { RequestSchema } from './schema.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
 
 const log = createLogger('sincronizar-anomalia-bitrix24');
-
-const _SyncAnomSchema = z
-  .object({
-    anomaliaId: z.string().uuid(),
-    evento: z.enum(['confirmada', 'falso_positivo', 'parecer', 'reaberta']),
-  })
-  .passthrough();
-
 type Evento = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
 
 interface ReqBody {
@@ -117,8 +110,10 @@ Deno.serve(
       const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
       if (inativa) return inativa;
 
-      const _raw = await req.json();
-      const _v = await validateContract(_SyncAnomSchema, _raw, req);
+      const corpo = await parseJsonBody(req, 'sincronizar-anomalia-bitrix24');
+      if (!corpo.success) return corpo.response;
+      const _raw = corpo.data;
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       // anomaliaId (uuid) e evento (enum) são obrigatórios no schema: falta de
       // campo já sai como 422 com `fields` (E-157).

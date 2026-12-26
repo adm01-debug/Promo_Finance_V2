@@ -10,6 +10,8 @@
  * bug de integração, não evolução de contrato.
  */
 import { z } from '../zod.ts';
+import { DEPRECACAO_V1_CALLBACKS, defineContract } from '../versioned-contract.ts';
+import { converterValor } from './regras.ts';
 
 /** ISO-8601 (`YYYY-MM-DD`) ou data-hora completa. */
 const dataIso = z
@@ -93,3 +95,47 @@ export const VendaAprovadaSchema = z
   .strict();
 
 export type VendaAprovada = z.infer<typeof VendaAprovadaSchema>;
+
+const valorV2 = z.number().nonnegative().optional().nullable();
+
+/**
+ * v2: uma grafia só do identificador (`os_id` obrigatório) e valores em número.
+ * Os aliases da v1 continuam passando pelo `.passthrough()`, mas não substituem
+ * o `os_id`.
+ */
+export const VendaAprovadaV2Schema = VendaAprovadaSchema.extend({
+  payload: VendaAprovadaSchema.shape.payload.innerType().extend({
+    os_id: z.string().min(1).max(64),
+    valor_total: valorV2,
+    valor_liquido: valorV2,
+    total: valorV2,
+  }),
+}).strict();
+
+/**
+ * Converte a v1 validada para a v2 sem mudar o título gerado: `converterValor`
+ * é a mesma conversão que `valorDoTitulo` aplica.
+ */
+export function upgradeVendaV1(venda: VendaAprovada): unknown {
+  const { payload } = venda;
+  const valores: Record<string, number | null> = {};
+  for (const campo of ['valor_total', 'valor_liquido', 'total'] as const) {
+    if (payload[campo] !== undefined) valores[campo] = converterValor(payload[campo]);
+  }
+  return {
+    ...venda,
+    payload: {
+      ...payload,
+      ...valores,
+      os_id: payload.os_id ?? payload.pedido_id ?? payload.order_id,
+    },
+  };
+}
+
+export const contratoVenda = defineContract({
+  functionName: 'receber-venda-aprovada',
+  versions: { v1: VendaAprovadaSchema, v2: VendaAprovadaV2Schema },
+  current: 'v2',
+  upgrade: { v1: upgradeVendaV1 },
+  deprecatedSince: { v1: DEPRECACAO_V1_CALLBACKS },
+});

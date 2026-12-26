@@ -10,8 +10,11 @@ import { z, type ZodTypeAny } from './zod.ts';
 
 export type JsonSchema = Record<string, unknown>;
 
-function checks(schema: ZodTypeAny): Array<{ kind: string; value?: unknown }> {
-  return (schema._def as { checks?: Array<{ kind: string; value?: unknown }> }).checks ?? [];
+function checks(schema: ZodTypeAny): Array<{ kind: string; value?: unknown; regex?: RegExp }> {
+  return (
+    (schema._def as { checks?: Array<{ kind: string; value?: unknown; regex?: RegExp }> }).checks ??
+    []
+  );
 }
 
 export function zodParaJsonSchema(schema: ZodTypeAny): JsonSchema {
@@ -51,6 +54,7 @@ export function zodParaJsonSchema(schema: ZodTypeAny): JsonSchema {
       else if (c.kind === 'uuid') out.format = 'uuid';
       else if (c.kind === 'url') out.format = 'uri';
       else if (c.kind === 'trim') out['x-trim'] = true;
+      else if (c.kind === 'regex') out.pattern = c.regex?.source;
       else throw new Error(`zodParaJsonSchema: check de string não coberto: ${c.kind}`);
     }
     return out;

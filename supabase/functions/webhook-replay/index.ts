@@ -2,21 +2,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeaders, createErrorResponse } from '../_shared/validation.ts';
 import { createLogger } from '../_shared/logger.ts';
-import { z } from '../_shared/zod.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { RequestSchema } from './schema.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 
 const logger = createLogger('webhook-replay');
-const ReplayBodySchema = z
-  .object({
-    ids: z.array(z.string().uuid()).optional(),
-    source: z.string().trim().min(1).optional(),
-    status: z.string().trim().min(1).optional(),
-    limit: z.number().int().min(1).max(500).optional(),
-  })
-  .strict();
-
 Deno.serve(
   withEdgeObservability('webhook-replay', async (req) => {
     const corsHeaders = corsHeadersPara(req);
@@ -49,7 +40,7 @@ Deno.serve(
         return createErrorResponse('Somente administradores', 403, undefined, req);
 
       const rawBody = await req.json().catch(() => ({}));
-      const parsed = ReplayBodySchema.safeParse(rawBody);
+      const parsed = RequestSchema.safeParse(rawBody);
       if (!parsed.success) return createValidationErrorResponse(parsed.error, corsHeaders);
       const body = parsed.data;
       const ids: string[] = Array.isArray(body.ids)

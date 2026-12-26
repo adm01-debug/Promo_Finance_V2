@@ -4,6 +4,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { RequestSchema } from './schema.ts';
 
 // Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
 // validacao administrativa em sso-validate-config, que faz a MESMA chamada).
@@ -52,15 +53,8 @@ Deno.serve(
 
     try {
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload } = await import('../_shared/validation.ts');
-      const Schema = z
-        .object({
-          provider_id: z.string().uuid(),
-          redirect_to: z.string().url().optional().nullable(),
-        })
-        .passthrough();
-      const parsed = validatePayload(Schema, raw, 'sso-initiate');
+      const parsed = validatePayload(RequestSchema, raw, 'sso-initiate');
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { provider_id, redirect_to } = parsed.data;
@@ -68,7 +62,13 @@ Deno.serve(
       // app_redirect alimenta os 302 do sso-callback — só origens confiáveis
       // (a origem da própria SPA ou PUBLIC_APP_URL) podem receber code/state.
       if (redirect_to && !origemRedirectPermitida(req, redirect_to))
-        return json({ error: 'redirect_to_forbidden' }, 400, corsHeaders);
+        return problem(
+          req,
+          'VALIDATION_ERROR',
+          'redirect_to não permitido',
+          [{ path: 'redirect_to', message: 'Origem não permitida', code: 'custom' }],
+          { reason: 'redirect_to_forbidden' }
+        );
 
       const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
       const { data: provider, error } = await admin
