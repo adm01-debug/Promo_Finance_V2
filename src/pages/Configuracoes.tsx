@@ -25,7 +25,6 @@ import { CronJobsPanel } from '@/components/configuracoes/CronJobsPanel';
 import { CronJobsStatus } from '@/components/admin/CronJobsStatus';
 import { SecuritySettings } from '@/components/configuracoes/SecuritySettings';
 import { SecurityStatusBanner } from '@/components/configuracoes/SecurityStatusBanner';
-import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { GestaoContratos } from '@/components/contratos/GestaoContratos';
 import { AssinaturaDigital } from '@/components/documentos/AssinaturaDigital';
 import { ComprovanteOCR } from '@/components/comprovantes/ComprovanteOCR';
@@ -346,7 +345,6 @@ export default function Configuracoes() {
           >
             <OpenFinancePanel />
             <WhatsAppConfigPanel />
-            <DocumentacaoAPI />
           </motion.div>
         </TabsContent>
 
@@ -390,7 +388,6 @@ export default function Configuracoes() {
         <TabsContent value="ocr">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <ComprovanteOCR />
-            <DocumentacaoAPI />
           </div>
         </TabsContent>
         {/* Roteamento Multi-CNPJ */}
