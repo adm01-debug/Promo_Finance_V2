@@ -212,7 +212,7 @@ export function ContaPagarRowAprovacaoBadge({
 
             {aguardandoSolicitacao && !temHistorico && (
               <div className="p-3 text-center text-sm text-muted-foreground">
-                <ShieldAlert className="h-8 w-8 mx-auto mb-2 text-muted-foreground/50" />
+                <ShieldAlert className="h-8 w-8 mx-auto mb-2 text-muted-foreground/80" />
                 <p>Valor acima de {formatCurrency(valorMinimoAprovacao)}</p>
                 <p className="text-xs">Requer aprovação antes do pagamento</p>
               </div>

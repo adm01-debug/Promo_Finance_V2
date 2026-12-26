@@ -66,7 +66,7 @@ export function OpenFinanceImportDialog({
           <div className="space-y-2">
             <Label>Conta Bancária de Destino</Label>
             <Select value={selectedContaBancaria} onValueChange={setSelectedContaBancaria}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Conta Bancária de Destino">
                 <SelectValue placeholder="Selecione a conta no sistema" />
               </SelectTrigger>
               <SelectContent>
@@ -86,7 +86,7 @@ export function OpenFinanceImportDialog({
           <div className="space-y-2">
             <Label>Período</Label>
             <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Período">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -65,7 +65,10 @@ export function DashboardReformaTributariaHeaderWithGlobalEmpresa({
         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 flex-wrap">
           {/* Seletor de Empresa Global */}
           <Select value={empresaId} onValueChange={setEmpresaId}>
-            <SelectTrigger className="w-36 sm:w-48 h-8 sm:h-10 text-xs sm:text-sm">
+            <SelectTrigger
+              aria-label="Todas empresas"
+              className="w-36 sm:w-48 h-8 sm:h-10 text-xs sm:text-sm"
+            >
               <Building2 className="h-3 w-3 sm:h-4 sm:w-4 mr-1 flex-shrink-0" />
               <SelectValue placeholder="Todas empresas" />
             </SelectTrigger>
@@ -86,7 +89,10 @@ export function DashboardReformaTributariaHeaderWithGlobalEmpresa({
           </Badge>
 
           <Select value={String(anoReferencia)} onValueChange={(v) => setAnoReferencia(Number(v))}>
-            <SelectTrigger className="w-20 sm:w-32 h-8 sm:h-10 text-xs sm:text-sm">
+            <SelectTrigger
+              aria-label="Ano de referência"
+              className="w-20 sm:w-32 h-8 sm:h-10 text-xs sm:text-sm"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

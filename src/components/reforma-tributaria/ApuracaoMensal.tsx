@@ -192,7 +192,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
             value={String(anoSelecionado)}
             onValueChange={(v) => setAnoSelecionado(Number(v))}
           >
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger aria-label="Ano" className="w-[120px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -222,7 +222,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                   <div>
                     <label className="text-sm font-medium">Mês</label>
                     <Select value={String(novoMes)} onValueChange={(v) => setNovoMes(Number(v))}>
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Mês">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -237,7 +237,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                   <div>
                     <label className="text-sm font-medium">Ano</label>
                     <Select value={String(novoAno)} onValueChange={(v) => setNovoAno(Number(v))}>
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Ano">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -330,6 +330,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                       <div className="flex items-center justify-end gap-1">
                         {ap.status === 'rascunho' && (
                           <Button
+                            aria-label="Calcular apuração"
                             size="sm"
                             variant="outline"
                             onClick={(e) => {
@@ -343,6 +344,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                         )}
                         {(ap.status === 'calculado' || ap.status === 'revisado') && (
                           <Button
+                            aria-label="Transmitir apuração"
                             size="sm"
                             variant="default"
                             onClick={(e) => {

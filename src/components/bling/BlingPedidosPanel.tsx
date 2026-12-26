@@ -36,6 +36,7 @@ import {
 import { useBlingPedidos, useBlingPedidoMutations } from '@/hooks/useBling';
 import { PaginationControls } from './BlingShared';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface BlingPedido {
   id: number;
@@ -132,7 +133,7 @@ export function BlingPedidosPanel() {
                       <TableRow key={p.id}>
                         <TableCell className="font-mono">{p.numero || p.id}</TableCell>
                         <TableCell>
-                          {p.data ? new Date(p.data).toLocaleDateString('pt-BR') : '-'}
+                          {p.data ? parseDateOnly(p.data).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>{p.contato?.nome || '-'}</TableCell>
                         <TableCell className="text-right">

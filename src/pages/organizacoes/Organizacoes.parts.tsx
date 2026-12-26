@@ -201,7 +201,7 @@ export function MembrosCard({
                     disabled={!ehResponsavel || membro.papel_na_org === 'RESPONSAVEL'}
                     onValueChange={(valor) => onAtualizarPapel(membro, valor as OrgPapel)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Papel na organização">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

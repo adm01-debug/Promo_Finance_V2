@@ -180,7 +180,7 @@ export function CustomerDeepScore({
             </div>
             <TooltipProvider>
               <Tooltip>
-                <TooltipTrigger>
+                <TooltipTrigger aria-label="Mais informações">
                   <Info className="h-3 w-3 text-primary/50" />
                 </TooltipTrigger>
                 <TooltipContent>

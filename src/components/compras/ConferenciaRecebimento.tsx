@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import {
   conferirPedido,
   type ConferenciaPedido,
@@ -41,7 +41,7 @@ export function ConferenciaRecebimento({
   dataPrevista,
   onResultado,
 }: ConferenciaRecebimentoProps) {
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = todayISOLocal();
   const [dataRecebimento, setDataRecebimento] = useState(hoje);
   const [linhas, setLinhas] = useState<Record<string, LinhaInformada>>(() =>
     Object.fromEntries(
@@ -141,7 +141,7 @@ export function ConferenciaRecebimento({
                 (titulo) => (
                   <th
                     key={titulo}
-                    className="p-2 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60"
+                    className="p-2 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/80"
                   >
                     {titulo}
                   </th>

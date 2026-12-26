@@ -28,7 +28,7 @@ export function BoletoGlobalHistory() {
   if (!historico || historico.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center border-2 border-dashed rounded-2xl bg-muted/5">
-        <History className="h-12 w-12 text-muted-foreground/50 mb-4" />
+        <History className="h-12 w-12 text-muted-foreground/80 mb-4" />
         <h3 className="text-lg font-bold">Sem histórico global</h3>
         <p className="text-sm text-muted-foreground max-w-xs">
           Eventos de cobrança e alterações de status aparecerão aqui conforme o sistema for

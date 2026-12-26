@@ -139,9 +139,9 @@ export function CommandPalette() {
         <CommandList className="max-h-[400px]">
           <CommandEmpty className="py-6 text-center text-sm">
             <div className="flex flex-col items-center gap-2">
-              <Search className="h-10 w-10 text-muted-foreground/50" />
+              <Search className="h-10 w-10 text-muted-foreground/80" />
               <p className="text-muted-foreground">Nenhum resultado encontrado.</p>
-              <p className="text-xs text-muted-foreground/70">
+              <p className="text-xs text-muted-foreground/80">
                 Tente buscar por outra palavra-chave.
               </p>
             </div>
@@ -210,7 +210,7 @@ export function CommandPalette() {
               <kbd className="rounded border bg-muted px-1 font-mono text-[10px]">esc</kbd>fechar
             </span>
           </div>
-          <span className="text-muted-foreground/70">
+          <span className="text-muted-foreground/80">
             Powered by <span className="font-medium text-primary">Expert IA</span>
           </span>
         </div>

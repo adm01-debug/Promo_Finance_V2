@@ -68,6 +68,11 @@ export default function ContasPagar() {
       icon: <CheckCircle2 className="h-4 w-4" />,
       variant: 'default' as const,
       onClick: logic.handleBulkMarkAsPaid,
+      confirm: {
+        title: `Dar baixa em ${logic.selectedCount} conta(s) a pagar`,
+        description: `Esta ação marca ${logic.selectedCount} conta(s) selecionada(s) como paga(s) e não pode ser desfeita automaticamente.`,
+        confirmLabel: 'Marcar como pago',
+      },
     },
     {
       id: 'cancel',
@@ -88,7 +93,7 @@ export default function ContasPagar() {
       <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
         <BankAccountSwitcher />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <CategorizacaoLoteButton
           despesas={logic.sortedContas
             .filter((c) => !c.categoria)
@@ -140,7 +145,7 @@ export default function ContasPagar() {
         <PageHeader
           title="Contas a Pagar"
           subtitle="Sincronize fluxos de saída e otimize relações estratégicas com fornecedores."
-          badge="Payables Optimization"
+          badge="Gestão de pagamentos"
           showEmpresaSwitcher
           actions={headerActions}
           showUxValidator
@@ -301,7 +306,7 @@ export default function ContasPagar() {
         <ConfirmDialog
           open={logic.deleteDialogOpen}
           onOpenChange={logic.setDeleteDialogOpen}
-          title="Purge Command"
+          title="Exclusão irreversível"
           description={`Confirmar a remoção definitiva da obrigação "${logic.deletingConta?.descricao}" no valor de ${logic.deletingConta?.valor ? formatCurrency(logic.deletingConta.valor) : ''}?`}
           confirmLabel="Confirmar Purge"
           variant="danger"
