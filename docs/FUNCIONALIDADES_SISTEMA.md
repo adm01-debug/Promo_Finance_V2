@@ -119,7 +119,7 @@
 
 | Funcionalidade        | Descrição                           | Localização             | Status |
 | --------------------- | ----------------------------------- | ----------------------- | ------ |
-| Extrato bancário      | Upload OFX/CSV + Open Finance       | `pages/Conciliacao.tsx` | ✅     |
+| Extrato bancário      | Upload OFX/CSV (Open Finance indisponível) | `pages/Conciliacao.tsx` | ✅     |
 | Regras automáticas    | Match por descrição/valor           | `regras_conciliacao`    | ✅     |
 | Conciliação IA        | Match probabilístico                | `conciliacao-ia` edge   | 🤖     |
 | Conciliações parciais | Múltiplos lançamentos por transação | `conciliacao_itens`     | ✅     |
@@ -216,7 +216,7 @@
 | Bling ERP v3           | OAuth + sync produtos/notas/pedidos (backoff exponencial) | `bling-*`                                        | ✅                  |
 | ASAAS                  | Boletos, Pix, cartão, webhooks                            | `asaas-*`                                        | ✅                  |
 | Bitrix24 CRM           | Contatos, deals, webhooks                                 | `bitrix24-sync`                                  | ✅                  |
-| Open Finance           | Saldos + extratos padronizados                            | `open-finance`                                   | ✅                  |
+| Open Finance           | Saldos + extratos padronizados (responde 503 — não homologada) | `open-finance`                                   | ❌                 |
 | CNPJa Lookup           | Cache 30d + rate limit 10/h                               | `cnpja-lookup`                                   | ✅                  |
 | Resend                 | Envio de emails transacionais                             | Múltiplas edges                                  | ✅                  |
 | WhatsApp IA            | Conversas proativas                                       | `whatsapp-*`                                     | 🤖                  |
