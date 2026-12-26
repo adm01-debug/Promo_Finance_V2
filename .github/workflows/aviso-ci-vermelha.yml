@@ -48,8 +48,15 @@ on: # zizmor: ignore[dangerous-triggers]
       - 'Branch Hygiene Audit'
       - 'Vigilância de versões RFB (upstream watch)'
       - 'Auto Update PR Branches'
+    # Filtro ANTES de enfileirar: sem ele o run consumia slot de runner para depois ser
+    # descartado pelo 'if' do job. Medido em 26/12: 30 runs na main + 17 de deployment_status
+    # em branches de PR competindo com o CI real, com ~2 slots no plano.
+    branches: [main]
     types: [completed]
-  deployment_status:
+  # deployment_status nao aceita filtro de branch no gatilho: todo deploy de Vercel de PR
+  # entrava na fila para ser descartado no 'if'. Medido: 17 runs em ~70 min so de branches.
+  # O aviso de deploy da main e coberto pelo workflow_run acima; o gatilho fica desligado ate
+  # existir filtro nativo. Ver docs/plano-execucao-2026-12-25/.
 
 # Serializa por alvo: duas runs do mesmo workflow terminando juntas não podem abrir duas issues.
 concurrency:
