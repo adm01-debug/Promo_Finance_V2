@@ -13,7 +13,7 @@
  * resultado que o quadro exige (A-06, `patch.resultado`) → 422.
  */
 import type { BancoTarefas } from './banco.ts';
-import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
+import { campo, erroDeValidacao, json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
 
 const STATUS_HTTP: Record<string, number> = {
   nao_encontrada: 404,
@@ -43,16 +43,24 @@ export function criarHandlerApi(opts: {
     try {
       if (c.acao === 'listar') {
         if (typeof c.responsavel_id !== 'string' || !UUID.test(c.responsavel_id)) {
-          return json({ erro: 'responsavel_id_invalido' }, 400);
+          return erroDeValidacao('responsavel_id_invalido', campo('responsavel_id', 'nao e uuid', 'invalid_string'));
         }
         const desde = typeof c.desde_seq === 'number' && c.desde_seq >= 0 ? c.desde_seq : 0;
         return json({ ok: true, ...(await opts.banco.listar({ responsavel_id: c.responsavel_id, desde_seq: desde }) as object) });
       }
       if (c.acao === 'atualizar') {
-        if (typeof c.tarefa_id !== 'string' || !UUID.test(c.tarefa_id)) return json({ erro: 'tarefa_id_invalido' }, 400);
-        if (typeof c.autor_id !== 'string' || !UUID.test(c.autor_id)) return json({ erro: 'autor_id_invalido' }, 400);
-        if (typeof c.versao !== 'number' || !Number.isInteger(c.versao)) return json({ erro: 'versao_invalida' }, 400);
-        if (!c.patch || typeof c.patch !== 'object' || Array.isArray(c.patch)) return json({ erro: 'patch_invalido' }, 400);
+        if (typeof c.tarefa_id !== 'string' || !UUID.test(c.tarefa_id)) {
+          return erroDeValidacao('tarefa_id_invalido', campo('tarefa_id', 'nao e uuid', 'invalid_string'));
+        }
+        if (typeof c.autor_id !== 'string' || !UUID.test(c.autor_id)) {
+          return erroDeValidacao('autor_id_invalido', campo('autor_id', 'nao e uuid', 'invalid_string'));
+        }
+        if (typeof c.versao !== 'number' || !Number.isInteger(c.versao)) {
+          return erroDeValidacao('versao_invalida', campo('versao', 'esperava inteiro', 'invalid_type'));
+        }
+        if (!c.patch || typeof c.patch !== 'object' || Array.isArray(c.patch)) {
+          return erroDeValidacao('patch_invalido', campo('patch', 'esperava objeto', 'invalid_type'));
+        }
         const r = await opts.banco.atualizar({
           tarefa_id: c.tarefa_id,
           versao: c.versao,
@@ -61,7 +69,7 @@ export function criarHandlerApi(opts: {
         });
         return json(r, r.ok ? 200 : STATUS_HTTP[r.erro ?? ''] ?? 400);
       }
-      return json({ erro: 'acao_desconhecida' }, 400);
+      return erroDeValidacao('acao_desconhecida', campo('acao', 'acao nao reconhecida', 'invalid_enum_value'));
     } catch (erro) {
       registradorDe(opts.logErro)('tarefas-api: falha', c.acao, motivoDoErro(erro));
       return json({ erro: 'falha_interna' }, 500);

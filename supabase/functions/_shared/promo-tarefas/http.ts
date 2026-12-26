@@ -5,12 +5,59 @@ import {
   conferirAssinaturaCompativel,
   type ModoAssinatura,
 } from './assinatura.ts';
+import {
+  type ContractFieldError,
+  normalizeValidationFields,
+  VALIDATION_ERROR_CODE,
+} from '../contract-response.ts';
 
 export function json(corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8' },
   });
+}
+
+export type { ContractFieldError };
+
+/** Código do corpo quando o JSON nem chega a ser objeto (sintaxe, não contrato). */
+export const CODIGO_JSON_INVALIDO = 'INVALID_JSON';
+
+/**
+ * Envelope único de erro do projeto (`_shared/contract-response.ts`):
+ * `{ code, message, fields[] }`. Toda recusa por contrato sai em 422 com
+ * `code: VALIDATION_ERROR`; a lista `fields` diz QUAL campo caiu e por quê,
+ * que era o que o `{ erro: 'x' }` sozinho não contava.
+ *
+ * `erro` continua no corpo de propósito: os emissores de hoje (Champions,
+ * Gifts, Design e Estoki) leem esse campo. Tirá-lo seria quebrar o contrato
+ * em nome de unificá-lo — a unificação é aditiva.
+ */
+export function erroDeValidacao(
+  erro: string,
+  campos?: ContractFieldError[] | unknown,
+  extra?: Record<string, unknown>,
+  status = 422,
+): Response {
+  const fields = Array.isArray(campos) && campos.every((c) => typeof c === 'object' && c !== null && 'path' in c)
+    ? campos as ContractFieldError[]
+    : normalizeValidationFields(campos);
+  return json(
+    {
+      code: status === 422 ? VALIDATION_ERROR_CODE : CODIGO_JSON_INVALIDO,
+      message: erro,
+      fields,
+      // compatibilidade com os emissores atuais (ver acima)
+      erro,
+      ...extra,
+    },
+    status,
+  );
+}
+
+/** Atalho: recusa de um campo só, no formato de `fields`. */
+export function campo(path: string, message: string, code = 'invalid'): ContractFieldError[] {
+  return [{ path, message, code }];
 }
 
 /** Registrador de erro que o sistema pode injetar nos handlers (`logErro`). */
@@ -77,6 +124,8 @@ export async function lerPostAssinado(
     if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) throw new Error('objeto');
     return { corpo };
   } catch {
-    return { resposta: json({ erro: 'json_invalido' }, 400) };
+    return {
+      resposta: erroDeValidacao('json_invalido', campo('$', 'corpo nao e um objeto JSON', 'invalid_json'), undefined, 400),
+    };
   }
 }
