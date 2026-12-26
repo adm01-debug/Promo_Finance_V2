@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1045,
+ "total": 1046,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 937
+  "unit": 938
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 705
+   "arquivos": 706
   },
   {
    "padrao": "outro",
@@ -5995,6 +5995,16 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+   "tipo": "unit",
+   "linhas": 189,
+   "testa": [
+    "src/hooks/useOfflineSync.ts",
+    "src/lib/offline/fila-offline.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/organizacoes/__tests__/convites.test.ts",
    "tipo": "unit",
    "linhas": 195,
@@ -9998,6 +10008,7 @@
   "src/hooks/useNfeRecebidas.ts": 3,
   "src/hooks/useNfeVinculo.ts": 1,
   "src/hooks/useNotasFiscaisLocais.ts": 2,
+  "src/hooks/useOfflineSync.ts": 1,
   "src/hooks/useOnboardingProgress.ts": 1,
   "src/hooks/useOperacoesIcms.ts": 1,
   "src/hooks/useOperacoesTributaveis.ts": 2,
@@ -10128,6 +10139,7 @@
   "src/lib/nfe/pre-validar-ibscbs.ts": 1,
   "src/lib/notify.ts": 1,
   "src/lib/observabilidade-banco.ts": 1,
+  "src/lib/offline/fila-offline.ts": 1,
   "src/lib/offline/fiscal-cache.ts": 3,
   "src/lib/ofx-parser.ts": 10,
   "src/lib/ofx-parser/utils.ts": 1,

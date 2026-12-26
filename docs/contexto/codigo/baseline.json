@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
+  "commit": "c63c9de4d828b1e16bf9759711f8aac4f82bd601",
   "branch": "main",
-  "data_commit": "2026-12-26T05:06:10Z",
+  "data_commit": "2026-12-26T13:01:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c63c9de",
+    "data": "2026-12-26",
+    "assunto": "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)"
+   },
    {
     "sha": "0c32c75",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "d16dc1f",
     "data": "2026-12-25",
     "assunto": "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)"
-   },
-   {
-    "sha": "8c51f19",
-    "data": "2026-12-24",
-    "assunto": "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)"
    }
   ],
-  "arquivos_mudados_7d": 266,
+  "arquivos_mudados_7d": 271,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5338,
-  "arquivos_codigo": 3455,
-  "linhas_codigo": 592921,
+  "arquivos_total": 5341,
+  "arquivos_codigo": 3458,
+  "linhas_codigo": 593444,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
   "componentes": 1108,
-  "hooks": 352,
+  "hooks": 353,
   "edge_functions": 126,
   "tabelas": 367,
   "migrations": 1271,
   "cron_jobs": 42,
-  "testes": 1045,
+  "testes": 1046,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 269
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1287,
-   "linhas": 209456
+   "linhas": 209463
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 486,
-   "linhas": 69426
+   "arquivos": 487,
+   "linhas": 69584
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 22430
   },
   "src/lib": {
-   "arquivos": 623,
-   "linhas": 85696
+   "arquivos": 625,
+   "linhas": 86054
   },
   "src/main.tsx": {
    "arquivos": 1,

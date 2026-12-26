@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461` (2026-12-26T05:06:10Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c63c9de4d828b1e16bf9759711f8aac4f82bd601` (2026-12-26T13:01:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3303), SQL (1376), Markdown (269), JavaScript (109), JSON (104), Python (46), YAML (31), Shell (30)
+- linguagens: TypeScript (3306), SQL (1376), Markdown (269), JavaScript (109), JSON (104), Python (46), YAML (31), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5338 |
-| arquivos_codigo | 3455 |
-| linhas_codigo | 592921 |
+| arquivos_total | 5341 |
+| arquivos_codigo | 3458 |
+| linhas_codigo | 593444 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 144 |
 | componentes | 1108 |
-| hooks | 352 |
+| hooks | 353 |
 | edge_functions | 126 |
 | tabelas | 367 |
 | migrations | 1271 |
 | cron_jobs | 42 |
-| testes | 1045 |
+| testes | 1046 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 269 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (133)
 - componentes: src/components (876), src/pages (224), src/hooks (3)
-- hooks: src/hooks (312), src/components (28), src/pages (6)
-- servicos_logica: src/lib (345), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (705), outro (160), co-localizado (*.test) (119)
+- hooks: src/hooks (313), src/components (28), src/pages (6)
+- servicos_logica: src/lib (346), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (706), outro (160), co-localizado (*.test) (119)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -96,7 +96,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/fornecedores | 0 | 0 | 9 | 37 | 2 | 18 |
 | components/insights-ia | 0 | 0 | 15 | 14 | 3 | 11 |
 | components/integracoes | 0 | 0 | 10 | 3 | 5 | 8 |
-| components/layout | 0 | 0 | 30 | 39 | 0 | 14 |
+| components/layout | 0 | 0 | 30 | 40 | 0 | 14 |
 | components/navigation | 0 | 0 | 6 | 8 | 0 | 4 |
 | components/nfe | 0 | 0 | 33 | 34 | 4 | 31 |
 | components/reforma-tributaria | 0 | 0 | 75 | 38 | 1 | 35 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 79 | 67 | 13 | 50 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 5 |
-| hooks | 0 | 0 | 297 | 592 | 65 | 231 |
+| hooks | 0 | 0 | 298 | 593 | 65 | 231 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 96 | 17 | 4 | 13 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 99 | 123 | 21 | 72 |
-| routes | 0 | 0 | 17 | 620 | 76 | 251 |
+| routes | 0 | 0 | 17 | 621 | 76 | 251 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -697,6 +697,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `c63c9de` feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)
 - 2026-12-26 `0c32c75` ci(fila): limita testes de PRs que só receberam a main (#1387)
 - 2026-12-25 `05d852b` fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)
 - 2026-12-25 `3cf3512` feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)
@@ -711,7 +712,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `660d9fa` chore: para de versionar o cache local do impeccable (#1345)
 - 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
 - 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
-- 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

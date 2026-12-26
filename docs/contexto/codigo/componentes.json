@@ -9576,10 +9576,11 @@
     "OfflineIndicator"
    ],
    "export_default": "OfflineBanner",
-   "linhas": 203,
+   "linhas": 210,
    "dominio": "components/offline",
    "hooks_locais": [
-    "useNetworkStatus"
+    "useNetworkStatus",
+    "useOfflineSync"
    ],
    "tabelas": [],
    "edges": [],

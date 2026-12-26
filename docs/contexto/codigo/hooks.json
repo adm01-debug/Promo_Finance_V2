@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 352,
+ "total": 353,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -5750,7 +5750,7 @@
     "useRecomendacoesIA",
     "useUpdateMeta"
    ],
-   "linhas": 134,
+   "linhas": 170,
    "dominio": "hooks",
    "tabelas": [
     "historico_score_saude",
@@ -5931,10 +5931,11 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/offline/OfflineBanner.tsx",
-    "src/components/ui/network-status-indicator.tsx"
+    "src/components/ui/network-status-indicator.tsx",
+    "src/hooks/useOfflineSync.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -6126,6 +6127,30 @@
     "src/components/admin/telemetry/RpcMetricsPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useOfflineSync.ts",
+   "hooks_exportados": [
+    "useOfflineSync"
+   ],
+   "linhas": 122,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useNetworkStatus",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/offline/OfflineBanner.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOnboardingProgress.ts",

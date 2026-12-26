@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c32c75fbd` · branch `main` · 2026-12-26 05:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c63c9de4d8` · branch `main` · 2026-12-26 13:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1667,7 +1667,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `revogado` | escreve | `src/hooks/useConvitesContador.ts` |
 | `status` | `revoked` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/layout/DownloadsTray.tsx`<br>`src/contexts/JobsContext.tsx`<br>… +3 |
-| … +327 linhas — lista completa em `context.json` | | | |
+| … +329 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1882,6 +1882,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | STATUS_CONTAS_RECEBER | 'pendente', 'recebido', 'pago', 'vencido', 'cancelado', 'parcial', 'atrasado', 'em_acordo', | `src/lib/financeiro/status-titulo.ts` |
 | STATUS_CONTAS_PAGAR | 'pendente', 'pago', 'vencido', 'cancelado', 'parcial' | `src/lib/financeiro/status-titulo.ts` |
 | Severidade | erro \| aviso | `src/lib/nfe/pre-validar-ibscbs.ts` |
+| TipoOperacaoOffline | criar_meta \| atualizar_meta \| remover_meta \| atualizar_contato \| lancar_transacao \| generico | `src/lib/offline/fila-offline.ts` |
 | OrgPapel | RESPONSAVEL \| ADMIN \| MEMBRO \| LEITOR | `src/lib/organizacoes/convites.ts` |
 | StatusConvite | PENDENTE \| UTILIZADO \| EXPIRADO | `src/lib/organizacoes/convites.ts` |
 | MotivoRecusaConvite | CONVITE_INEXISTENTE \| CONVITE_UTILIZADO \| CONVITE_EXPIRADO \| EMAIL_DIVERGENTE | `src/lib/organizacoes/convites.ts` |
@@ -1972,8 +1973,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | NaturezaReceita | tributada \| monofasica \| substituicao_tributaria \| aliquota_zero \| isenta \| suspensa \| exportacao | `src/lib/tributario/pis-cofins/types.ts` |
 | SituacaoFiltro | todos \| pendentes \| processados \| com_erro | `src/lib/webhooks/eventos.ts` |
 | SituacaoEvento | pendente \| processado \| com_erro | `src/lib/webhooks/eventos.ts` |
-| AcaoProcessamento | processar \| reabrir | `src/lib/webhooks/eventos.ts` |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +73 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5298,6 +5298,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `STATUS_RECEBER_QUITADO` | `'pago'` | `src/lib/financeiro/status-titulo.ts` |
 | `INICIO_OBRIGATORIEDADE_IBSCBS` | `'2026-08-03'` | `src/lib/nfe/pre-validar-ibscbs.ts` |
 | `CENTAVOS` | `100` | `src/lib/nfe/pre-validar-ibscbs.ts` |
+| `STORE` | `'fila'` | `src/lib/offline/fila-offline.ts` |
+| `DB_VERSION` | `1` | `src/lib/offline/fila-offline.ts` |
 | `STORE` | `'consultas'` | `src/lib/offline/fiscal-cache.ts` |
 | `DB_VERSION` | `1` | `src/lib/offline/fiscal-cache.ts` |
 | `TTL_PADRAO_MS` | `7` | `src/lib/offline/fiscal-cache.ts` |
@@ -5392,9 +5394,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `FAP_MINIMO` | `0.5` | `src/lib/tributario/folha/tabelas.ts` |
 | `FAP_MAXIMO` | `2.0` | `src/lib/tributario/folha/tabelas.ts` |
 | `RAT_AJUSTADO_MINIMO` | `0.005` | `src/lib/tributario/folha/tabelas.ts` |
-| `RAT_AJUSTADO_MAXIMO` | `0.06` | `src/lib/tributario/folha/tabelas.ts` |
-| `ALIQUOTA_FGTS` | `0.08` | `src/lib/tributario/folha/tabelas.ts` |
-| … +234 linhas — lista completa em `context.json` | | |
+| … +236 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5457,7 +5457,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `'30d': 30 * 24 * 60 * 60 * 1000,` | `src/components/nfe/SefazAnalytics.tsx` |
 | `'7d': 7 * 24 * 60 * 60 * 1000,` | `src/components/nfe/SefazAnalytics.tsx` |
 | `'90d': 90 * 24 * 60 * 60 * 1000,` | `src/components/nfe/SefazAnalytics.tsx` |
-| `await new Promise((resolve) => setTimeout(resolve, 2000));` | `src/components/offline/OfflineBanner.tsx` |
 | `const timer = setTimeout(() => { setShowReconnected(false); setWasOffline(false); }, 3000);` | `src/components/offline/OfflineBanner.tsx` |
 | `const timer = setTimeout(() => setShowWelcome(true), 2000);` | `src/components/onboarding/GuidedTour.tsx` |
 | `setTimeout(() => setJustCompleted(null), 1500);` | `src/components/onboarding/OnboardingChecklist.tsx` |
@@ -5700,7 +5699,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +31 linhas — lista completa em `context.json` | |
+| `c_fecha constant interval := interval '18 hours'; -- 18:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +30 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6165,7 +6165,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1035 linhas — lista completa em `context.json` | |
+| … +1038 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6249,7 +6249,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7876 testes em 809 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7885 testes em 810 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6547,13 +6547,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/transaction-matcher-multi.test.ts` | 9 | encontrarTodosMatches - alocação gulosa · não reutiliza lançamento já matcheado com score alto · ordena transações por valor absoluto decrescente · mantém sugestão sem consumir lançamento quando score < 80 … |
 | `src/lib/bitrix/__tests__/conexao.test.ts` | 9 | classificarConexaoBitrix · sem registro: não conectado (nunca  · token válido: conectado e operacional · dentro da janela de 5 min já conta como renovação pendente (igual à edge) … |
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
+| `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
 | `src/test/scenarios/__tests__/invariants.spec.ts` | 9 | invariants · estado vazio passa em todos · detecta duplicidade de transacao_externa_id · detecta violação de conservação de saldo … |
 | `supabase/functions/_shared/nfe/__tests__/itens_test.ts` | 9 | extrairItens — le os campos obrigatorios de prod · extrairItens — percentual do XML vira fracao (11.30 -> 0.113) · extrairItens — valores absolutos e grupo IS do item · extrairItens — totais sao a soma dos itens, nao o IBSCBSTot … |
-| `supabase/functions/bling-proxy/index.test.ts` | 9 | 063: callback não apaga tokens de outras empresas · 063: callback grava com empresa_id via upsert por empresa_id · 063: callback valida a resposta do Bling antes de escrever · 063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens … |
-| … +509 linhas — lista completa em `context.json` | | |
+| … +510 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

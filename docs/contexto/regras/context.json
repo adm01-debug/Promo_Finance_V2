@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
+  "sha": "c63c9de4d828b1e16bf9759711f8aac4f82bd601",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-26 05:10 UTC",
-  "files_total": 5371,
-  "code_files": 4832,
-  "code_lines": 697408
+  "generated_at": "2026-12-26 13:02 UTC",
+  "files_total": 5374,
+  "code_files": 4835,
+  "code_lines": 697934
  },
  "version": "1.3.2",
- "facts_hash": "1cbb41ca4e0f55d8",
+ "facts_hash": "f93059fbfecb2edb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1798,
+   ".ts": 1801,
    ".tsx": 1504,
    ".sql": 1376,
    ".mjs": 91,
@@ -77004,7 +77004,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -77399,7 +77399,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -77419,7 +77419,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -77563,7 +77563,7 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "/admin/edge-health",
@@ -77846,7 +77846,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "/bitrix24",
@@ -86172,6 +86172,10 @@
     "file": "src/hooks/useObservabilidadeBanco.ts"
    },
    {
+    "name": "useOfflineSync",
+    "file": "src/hooks/useOfflineSync.ts"
+   },
+   {
     "name": "useOnboardingProgress",
     "file": "src/hooks/useOnboardingProgress.ts"
    },
@@ -88207,7 +88211,7 @@
   {
    "module": "src/components",
    "files": 1287,
-   "lines": 210743,
+   "lines": 210750,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -88505,8 +88509,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 486,
-   "lines": 69912,
+   "files": 487,
+   "lines": 70071,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -88893,8 +88897,8 @@
   },
   {
    "module": "src/lib",
-   "files": 623,
-   "lines": 86319,
+   "files": 625,
+   "lines": 86679,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -99438,6 +99442,11 @@
     "values": "erro | aviso"
    },
    {
+    "file": "src/lib/offline/fila-offline.ts",
+    "name": "TipoOperacaoOffline",
+    "values": "criar_meta | atualizar_meta | remover_meta | atualizar_contato | lancar_transacao | generico"
+   },
+   {
     "file": "src/lib/organizacoes/convites.ts",
     "name": "OrgPapel",
     "values": "RESPONSAVEL | ADMIN | MEMBRO | LEITOR"
@@ -103407,6 +103416,10 @@
     "msg": "Erro: ${e.message}"
    },
    {
+    "file": "src/hooks/useMetasFinanceiras.ts",
+    "msg": "Sem conexão e sem armazenamento local disponível"
+   },
+   {
     "file": "src/hooks/useNegativacoes.ts",
     "msg": "Erro: ${e.message}"
    },
@@ -103437,6 +103450,14 @@
    {
     "file": "src/hooks/useObservabilidadeBanco.ts",
     "msg": "Não foi possível registrar a exceção"
+   },
+   {
+    "file": "src/hooks/useOfflineSync.ts",
+    "msg": "Operacao sem filtro para update/delete"
+   },
+   {
+    "file": "src/hooks/useOfflineSync.ts",
+    "msg": "Tabela nao suportada na fila offline: ${op.tabela}"
    },
    {
     "file": "src/hooks/useOpenFinance.ts",
@@ -127369,6 +127390,16 @@
     "value": "100"
    },
    {
+    "file": "src/lib/offline/fila-offline.ts",
+    "name": "STORE",
+    "value": "'fila'"
+   },
+   {
+    "file": "src/lib/offline/fila-offline.ts",
+    "name": "DB_VERSION",
+    "value": "1"
+   },
+   {
     "file": "src/lib/offline/fiscal-cache.ts",
     "name": "STORE",
     "value": "'consultas'"
@@ -138400,6 +138431,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useMetasFinanceiras.ts",
+    "field": "tipo",
+    "value": "criar_meta",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useMetasFinanceiras.ts",
+    "field": "tipo",
+    "value": "remover_meta",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useNegativacoes.ts",
     "field": "status",
     "value": "pendente",
@@ -149262,10 +149305,6 @@
    {
     "file": "src/components/nfe/SefazAnalytics.tsx",
     "line": "'90d': 90 * 24 * 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/components/offline/OfflineBanner.tsx",
-    "line": "await new Promise((resolve) => setTimeout(resolve, 2000));"
    },
    {
     "file": "src/components/offline/OfflineBanner.tsx",
@@ -172270,6 +172309,42 @@
    {
     "file": "src/lib/offline/__tests__/fiscal-cache.test.ts",
     "name": "valor de vigencia invalido nao expira a entrada por engano"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "fila offline (UX-04)"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "executarOperacaoOffline"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "executa insert na tabela permitida"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "propaga erro do Supabase para o item voltar para a fila"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "recusa tabela fora da lista permitida sem tocar no Supabase"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "update/delete sem filtro falham explicitamente"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "persistência e drenagem"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "degrada com segurança quando IndexedDB não existe (jsdom)"
+   },
+   {
+    "file": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    "name": "drena em ordem, remove o que deu certo e mantém a falha para o próximo ciclo"
    },
    {
     "file": "src/lib/organizacoes/__tests__/convites.test.ts",
@@ -210409,6 +210484,12 @@
       "compara:src/pages/tributario/NfeRecebidas.tsx",
       "compara:supabase/functions/_shared/sefaz/manifestacao.ts",
       "compara:supabase/functions/sefaz-manifestar/index.ts"
+     ],
+     "criar_meta": [
+      "escreve:src/hooks/useMetasFinanceiras.ts"
+     ],
+     "remover_meta": [
+      "escreve:src/hooks/useMetasFinanceiras.ts"
      ],
      "Despesa": [
       "escreve:src/hooks/useRelatoriosData.ts"
@@ -258635,7 +258716,7 @@
   },
   "src/components/offline/OfflineBanner.tsx": {
    "path": "src/components/offline/OfflineBanner.tsx",
-   "lines": 204,
+   "lines": 211,
    "exports": [
     "const OfflineBanner",
     "function OfflineIndicator"
@@ -258648,7 +258729,6 @@
     }
    ],
    "temporal": [
-    "await new Promise((resolve) => setTimeout(resolve, 2000));",
     "const timer = setTimeout(() => { setShowReconnected(false); setWasOffline(false); }, 3000);"
    ]
   },
@@ -273688,7 +273768,7 @@
   },
   "src/hooks/useMetasFinanceiras.ts": {
    "path": "src/hooks/useMetasFinanceiras.ts",
-   "lines": 135,
+   "lines": 171,
    "exports": [
     "interface MetaFinanceira",
     "function useMetasFinanceiras",
@@ -273734,7 +273814,20 @@
     ]
    },
    "errors": [
-    "Erro: ${e.message}"
+    "Erro: ${e.message}",
+    "Sem conexão e sem armazenamento local disponível"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "criar_meta",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "remover_meta",
+     "kind": "escreve"
+    }
    ],
    "hooks": [
     "useMetasFinanceiras",
@@ -274356,6 +274449,22 @@
    ],
    "pagination": [
     "500"
+   ]
+  },
+  "src/hooks/useOfflineSync.ts": {
+   "path": "src/hooks/useOfflineSync.ts",
+   "lines": 123,
+   "exports": [
+    "function executarOperacaoOffline",
+    "interface EstadoFilaOffline",
+    "function useOfflineSync"
+   ],
+   "errors": [
+    "Operacao sem filtro para update/delete",
+    "Tabela nao suportada na fila offline: ${op.tabela}"
+   ],
+   "hooks": [
+    "useOfflineSync"
    ]
   },
   "src/hooks/useOnboardingProgress.ts": {
@@ -291455,6 +291564,41 @@
     "item sem grupo adapta para ausência de CST"
    ]
   },
+  "src/lib/offline/fila-offline.ts": {
+   "path": "src/lib/offline/fila-offline.ts",
+   "lines": 170,
+   "exports": [
+    "type TipoOperacaoOffline",
+    "interface OperacaoOffline",
+    "interface ResultadoDrenagem",
+    "type ExecutorOffline",
+    "function criarChaveIdempotencia",
+    "type NovaOperacao",
+    "function enfileirarOperacao",
+    "function listarOperacoesPendentes",
+    "function contarOperacoesPendentes",
+    "function removerOperacao",
+    "function limparFilaOffline",
+    "function drenarFilaOffline"
+   ],
+   "enums": [
+    {
+     "name": "TipoOperacaoOffline",
+     "values": "criar_meta | atualizar_meta | remover_meta | atualizar_contato | lancar_transacao | generico"
+    }
+   ],
+   "params": [
+    {
+     "name": "STORE",
+     "value": "'fila'"
+    },
+    {
+     "name": "DB_VERSION",
+     "value": "1"
+    }
+   ],
+   "doc": "Fila offline de operações (UX-04). As mutações que precisam sobreviver a uma queda de conexão são enfileiradas em IndexedDB e drenadas em ordem quando a rede volta. Cada item carrega uma `chaveIdempotencia` para que o reenvio não duplique o registro no servidor. Degradação segura: sem IndexedDB (SSR …"
+  },
   "src/lib/offline/fiscal-cache.ts": {
    "path": "src/lib/offline/fiscal-cache.ts",
    "lines": 142,
@@ -291513,6 +291657,28 @@
     "aceita timestamp completo em fimVigencia comparando so o dia",
     "sem vigencia declarada, vale apenas o TTL",
     "valor de vigencia invalido nao expira a entrada por engano"
+   ]
+  },
+  "src/lib/offline/__tests__/useOfflineSync.test.ts": {
+   "path": "src/lib/offline/__tests__/useOfflineSync.test.ts",
+   "lines": 190,
+   "is_test": true,
+   "errors": [
+    "falhou"
+   ],
+   "rule_comments": [
+    "* Stub mínimo de IDB: store em memória, cobrindo o contrato usado pela fila. */"
+   ],
+   "tests": [
+    "fila offline (UX-04)",
+    "executarOperacaoOffline",
+    "executa insert na tabela permitida",
+    "propaga erro do Supabase para o item voltar para a fila",
+    "recusa tabela fora da lista permitida sem tocar no Supabase",
+    "update/delete sem filtro falham explicitamente",
+    "persistência e drenagem",
+    "degrada com segurança quando IndexedDB não existe (jsdom)",
+    "drena em ordem, remove o que deu certo e mantém a falha para o próximo ciclo"
    ]
   },
   "src/lib/ofx-parser/csv.ts": {
@@ -332732,10 +332898,23 @@
   }
  },
  "git": {
-  "sha": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
+  "sha": "c63c9de4d828b1e16bf9759711f8aac4f82bd601",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c63c9de",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)",
+    "files": [
+     "src/components/offline/OfflineBanner.tsx",
+     "src/hooks/useMetasFinanceiras.ts",
+     "src/hooks/useOfflineSync.ts",
+     "src/lib/offline/__tests__/useOfflineSync.test.ts",
+     "src/lib/offline/fila-offline.ts"
+    ]
+   },
    {
     "sha": "0c32c75",
     "date": "2026-12-26",
@@ -333088,23 +333267,6 @@
      "supabase/functions/_shared/contract-coverage_test.ts",
      "supabase/functions/validar-token-contador/index.ts"
     ]
-   },
-   {
-    "sha": "d3a86e3",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador (#1339)",
-    "files": [
-     "supabase/functions/_shared/sefaz/__fixtures__/procEventoNFe-ciencia.xml",
-     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-duplicada.xml",
-     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ibscbs-2026.xml",
-     "supabase/functions/_shared/sefaz/__fixtures__/procNFe-ok.xml",
-     "supabase/functions/_shared/sefaz/__fixtures__/resNFe-resumo.xml",
-     "supabase/functions/_shared/sefaz/parser.ts",
-     "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
-     "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-     "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -333127,6 +333289,26 @@
    [
     "supabase/functions/_shared/create-handler-gate_test.ts",
     2
+   ],
+   [
+    "src/components/offline/OfflineBanner.tsx",
+    1
+   ],
+   [
+    "src/hooks/useMetasFinanceiras.ts",
+    1
+   ],
+   [
+    "src/hooks/useOfflineSync.ts",
+    1
+   ],
+   [
+    "src/lib/offline/__tests__/useOfflineSync.test.ts",
+    1
+   ],
+   [
+    "src/lib/offline/fila-offline.ts",
+    1
    ],
    [
     ".github/workflows/freio-atualizacoes.yml",
@@ -333166,26 +333348,6 @@
    ],
    [
     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-    1
-   ],
-   [
-    "src/components/shared/SeloCnpj.tsx",
-    1
-   ],
-   [
-    "src/components/shared/__tests__/SeloCnpj.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/error-tracking.test.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/sentryItens.test.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/sentryPrivacidade.test.ts",
     1
    ]
   ]

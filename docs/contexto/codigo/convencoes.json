@@ -11,17 +11,17 @@
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (312)",
+   "src/hooks (313)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (345)",
+   "src/lib (346)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (705)",
+   "co-localizado (__tests__) (706)",
    "outro (160)",
    "co-localizado (*.test) (119)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)",
    "ci(fila): limita testes de PRs que só receberam a main (#1387)",
    "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)",
    "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)",
-   "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)",
-   "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)"
+   "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

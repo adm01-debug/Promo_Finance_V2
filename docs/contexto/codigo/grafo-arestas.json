@@ -5691,6 +5691,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/micro-interactions.helpers.ts",
    "src/hooks/useNetworkStatus.ts",
+   "src/hooks/useOfflineSync.ts",
    "src/lib/sound-feedback.ts",
    "src/lib/utils.ts"
   ],
@@ -8819,7 +8820,8 @@
   ],
   "src/hooks/useMetasFinanceiras.ts": [
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/offline/fila-offline.ts"
   ],
   "src/hooks/useMetricasAprendizadoIA.ts": [
    "src/integrations/supabase/client.ts",
@@ -8873,6 +8875,11 @@
   "src/hooks/useObservabilidadeBanco.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/observabilidade-banco.ts"
+  ],
+  "src/hooks/useOfflineSync.ts": [
+   "src/hooks/useNetworkStatus.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/offline/fila-offline.ts"
   ],
   "src/hooks/useOnboardingProgress.ts": [
    "src/hooks/useAuth.tsx",
