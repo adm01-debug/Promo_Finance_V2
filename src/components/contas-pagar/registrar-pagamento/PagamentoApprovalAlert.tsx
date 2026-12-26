@@ -8,6 +8,7 @@ interface PagamentoApprovalAlertProps {
   solicitacaoRejeitada: boolean;
   motivoRejeicao?: string | null;
   valorMinimoAprovacao?: number;
+  aFornecedor?: boolean;
 }
 
 export function PagamentoApprovalAlert({
@@ -16,6 +17,7 @@ export function PagamentoApprovalAlert({
   solicitacaoRejeitada,
   motivoRejeicao,
   valorMinimoAprovacao,
+  aFornecedor,
 }: PagamentoApprovalAlertProps) {
   if (estaAprovado) {
     return (
@@ -56,7 +58,9 @@ export function PagamentoApprovalAlert({
       <ShieldAlert className="h-4 w-4" />
       <AlertTitle>Aprovação Necessária</AlertTitle>
       <AlertDescription>
-        Pagamentos acima de {formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.
+        {aFornecedor
+          ? 'Pagamento a fornecedor sempre passa pela alçada: até R$ 5.000 aprova o analista financeiro; acima, a Diretora Financeira.'
+          : `Pagamentos acima de ${formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.`}
       </AlertDescription>
     </Alert>
   );

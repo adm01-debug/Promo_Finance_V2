@@ -70,23 +70,22 @@ describe('AnaliseCreditoPanel — decisão do pedido', () => {
     render(<AnaliseCreditoPanel />);
     fireEvent.click(screen.getByRole('button', { name: /Aprovar/ }));
 
-    const sinal = screen.getByLabelText(/Sinal \(%\)/) as HTMLInputElement;
+    const [sinal, modoFiscal] = screen.getAllByTestId('seletor') as HTMLSelectElement[];
     expect(sinal.value).toBe('');
-    expect((screen.getByTestId('seletor') as HTMLSelectElement).value).toBe('');
+    expect([...sinal.options].map((o) => o.value)).toEqual(['', '30', '50', '100']);
+    expect(modoFiscal.value).toBe('');
     expect(confirmar()).toBeDisabled();
 
-    fireEvent.change(screen.getByTestId('seletor'), { target: { value: 'venda_na_saida' } });
+    fireEvent.change(modoFiscal, { target: { value: 'venda_na_saida' } });
     fireEvent.click(screen.getByLabelText(/Combinei o modo fiscal/));
     expect(confirmar()).toBeDisabled();
-    fireEvent.change(sinal, { target: { value: '120' } });
-    expect(confirmar()).toBeDisabled();
-    fireEvent.change(sinal, { target: { value: '33,5' } });
+    fireEvent.change(sinal, { target: { value: '50' } });
     fireEvent.click(confirmar());
 
     expect(mocks.decidir).toHaveBeenCalledWith(
       expect.objectContaining({
         decisao: 'aprovado',
-        sinalPercentual: 33.5,
+        sinalPercentual: 50,
         modoFiscal: 'venda_na_saida',
         modoFiscalAlinhado: true,
       }),
