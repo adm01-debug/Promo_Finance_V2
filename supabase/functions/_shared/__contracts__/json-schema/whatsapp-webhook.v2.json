@@ -19,10 +19,6 @@
       "type": "string"
     }
   },
-  "required": [
-    "event",
-    "messageId",
-    "from"
-  ],
+  "required": ["event", "messageId", "from"],
   "additionalProperties": true
 }

@@ -12,9 +12,7 @@
           "additionalProperties": {}
         }
       },
-      "required": [
-        "FIELDS"
-      ],
+      "required": ["FIELDS"],
       "additionalProperties": true
     },
     "ts": {
@@ -48,10 +46,6 @@
       "minLength": 1
     }
   },
-  "required": [
-    "event",
-    "data",
-    "event_id"
-  ],
+  "required": ["event", "data", "event_id"],
   "additionalProperties": true
 }
