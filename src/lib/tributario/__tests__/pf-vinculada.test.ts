@@ -55,6 +55,7 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     // IRRF de 10% já cobre integralmente o mínimo → sem complemento na DAA.
     expect(r.irpfm.irJaPago).toBeCloseTo(150_000, 2);
     expect(r.irpfm.complementarDaa).toBeCloseTo(0, 2);
+    expect(r.irpfm.restituivel).toBeCloseTo(0, 2);
   });
 
   it('gera complemento na DAA quando o IR pago é menor que o mínimo', () => {
@@ -98,7 +99,21 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     });
     expect(r.dividendosAnuais).toBe(240_000);
     expect(r.irrfDividendos).toBe(20_000);
-    expect(r.totalTributadoAnual).toBe(r.irrfDividendos + r.irpfm.complementarDaa);
+    // Renda abaixo de R$ 600 mil: todo o retido volta no ajuste.
+    expect(r.irpfm.restituivel).toBe(20_000);
+    expect(r.totalTributadoAnual).toBe(0);
+  });
+
+  it('a carga anual não depende do IRRF retido, só a restituição', () => {
+    const base = { proLaboreMensal: 0, dividendosMensais: 70_000 };
+    const pelaRegra = simularPessoaFisica(base);
+    const informado = simularPessoaFisica({ ...base, irrfRetidoPorMes: [3_000] });
+    expect(informado.totalTributadoAnual).toBe(pelaRegra.totalTributadoAnual);
+    expect(informado.irrfDividendos).toBe(pelaRegra.irrfDividendos - 4_000);
+    expect(informado.irpfm.restituivel).toBeCloseTo(pelaRegra.irpfm.restituivel - 4_000, 2);
+    // 840k → mínimo de 4% = 33.600; retidos 84.000.
+    expect(pelaRegra.totalTributadoAnual).toBeCloseTo(33_600, 2);
+    expect(pelaRegra.irpfm.restituivel).toBeCloseTo(50_400, 2);
   });
 
   it('alerta IRRF quando um único mês passa de R$ 50k, mesmo com média menor', () => {
@@ -117,14 +132,16 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
   it('não inventa economia quando todo o dividendo sai em um mês', () => {
     const dividendosPorMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 600_000];
     const o = otimizarProLabore({ proLaboreMensal: 0, dividendosPorMes });
-    expect(o.cargaAtual).toBe(60_000);
+    expect(o.cargaAtual).toBe(0);
     expect(o.economia).toBe(0);
   });
 
-  it('otimizador encontra o pró-labore isento que evita a retenção', () => {
+  it('otimizador não conta IRRF restituível como economia', () => {
     const o = otimizarProLabore({ proLaboreMensal: 0, dividendosMensais: 55_000 });
-    expect(o.melhorProLaboreMensal).toBe(5_000);
-    expect(o.economia).toBeCloseTo(66_000 - 13_200, 2);
+    // 660k → mínimo de 1% = 6.600; o resto do IRRF (66.000) volta no ajuste.
+    expect(o.cargaAtual).toBeCloseTo(6_600, 2);
+    expect(o.melhorProLaboreMensal).toBe(0);
+    expect(o.economia).toBe(0);
   });
 
   it.each([
@@ -132,15 +149,22 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     [5_000, 100_000],
   ])('não recomenda zerar o pró-labore de %i com dividendos de %i/mês', (pl, dividendos) => {
     const o = otimizarProLabore({ proLaboreMensal: pl, dividendosMensais: dividendos });
-    expect(o.piso).toBe(1_621);
     expect(o.melhorProLaboreMensal).toBe(1_621);
     expect(o.economia).toBeGreaterThan(0);
   });
 
-  it('usa o pró-labore atual como piso quando é menor que o salário mínimo', () => {
-    const o = otimizarProLabore({ proLaboreMensal: 1_000, dividendosMensais: 30_000 });
-    expect(o.piso).toBe(1_000);
-    expect(o.melhorProLaboreMensal).toBe(1_000);
+  it.each([
+    [500, 50_400],
+    [1_000, 30_000],
+  ])('abaixo do salário mínimo só mantém o atual (%i com dividendos %i)', (pl, dividendos) => {
+    const o = otimizarProLabore({ proLaboreMensal: pl, dividendosMensais: dividendos });
+    expect(o.melhorProLaboreMensal).toBe(pl);
+    expect(o.economia).toBe(0);
+  });
+
+  it('o menor valor recomendado é o salário mínimo de R$ 1.621', () => {
+    const o = otimizarProLabore({ proLaboreMensal: 2_000, dividendosMensais: 50_400 });
+    expect(o.melhorProLaboreMensal).toBe(1_621);
   });
 
   it('trata entradas inválidas sem quebrar', () => {

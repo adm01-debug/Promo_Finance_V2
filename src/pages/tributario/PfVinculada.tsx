@@ -62,7 +62,9 @@ export default function PfVinculada() {
     const cenarioB = simularPessoaFisica(redistribuirProLabore(paramsPf, proLaboreMensal));
     return {
       totalCenarioBImposto: cenarioB.totalTributadoAnual,
-      diferenca: simulacaoPf.totalTributadoAnual - cenarioB.totalTributadoAnual,
+      // Em centavos, para que resíduo de ponto flutuante não eleja um cenário.
+      diferenca:
+        Math.round((simulacaoPf.totalTributadoAnual - cenarioB.totalTributadoAnual) * 100) / 100,
       cargaProLabore: cenarioB.irpfProLabore + cenarioB.inss,
     };
   }, [paramsPf, proLaboreMensal, simulacaoPf]);
@@ -120,7 +122,8 @@ export default function PfVinculada() {
           <AlertDescription>
             Dividendos acima de R$ 50.000 no mês, pagos pela mesma fonte, sofrem IRRF de 10% sobre o
             total do mês. No ano, a renda acima de R$ 600.000 fica sujeita ao IRPFM (alíquota de 0%
-            a 10% até R$ 1.200.000; 10% acima disso), com o IR já pago abatido.
+            a 10% até R$ 1.200.000; 10% acima disso), com o IR já pago abatido. O IRRF é
+            antecipação: o que exceder o mínimo devido é restituído no ajuste anual.
           </AlertDescription>
         </Alert>
 
@@ -299,7 +302,9 @@ export default function PfVinculada() {
                     ? 'Sem cenário B para comparar'
                     : comparativo.diferenca > 0
                       ? 'Cenário B é mais vantajoso'
-                      : 'Cenário A é mais vantajoso'}
+                      : comparativo.diferenca < 0
+                        ? 'Cenário A é mais vantajoso'
+                        : 'Os dois cenários têm a mesma carga'}
                 </div>
               </div>
             </div>

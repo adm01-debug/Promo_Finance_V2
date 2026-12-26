@@ -67,4 +67,35 @@ describe('PfVinculada exibe ResultadoPf (etapa 158)', () => {
     preencher('Pró-labore mensal proposto (R$)', '');
     expect(textoLimpo()).toContain('Sem cenário B para comparar');
   });
+
+  it('mostra o IRRF retido e o valor a restituir', () => {
+    render(<PfVinculada />);
+    preencher('Dividendos de Jan', '100000');
+
+    expect(textoLimpo()).toContain('IRRF 10% retido sobre dividendos');
+    expect(textoLimpo()).toContain('IRRF a restituir na DAA');
+    expect(textoLimpo()).toContain('-R$ 10.000,00');
+  });
+
+  it('IRRF digitado não cria diferença entre cenários com o mesmo pró-labore', () => {
+    render(<PfVinculada />);
+    preencher('Pró-labore mensal atual (R$)', '10000');
+    MESES.forEach((mes) => preencher(`Dividendos de ${mes}`, '60000'));
+    preencher('IRRF de Jan', '3000');
+    preencher('Pró-labore mensal proposto (R$)', '10000');
+
+    expect(textoLimpo()).toContain('Os dois cenários têm a mesma carga');
+    expect(screen.getByText('Economia anual').parentElement).toHaveTextContent('R$ 0,00');
+  });
+
+  it('o cartão do ponto ótimo mostra o alerta de pró-labore baixo do valor recomendado', () => {
+    render(<PfVinculada />);
+    preencher('Pró-labore mensal atual (R$)', '10000');
+    MESES.forEach((mes) => preencher(`Dividendos de ${mes}`, '30000'));
+
+    // Com o pró-labore atual de R$ 10 mil o alerta só pode vir do cartão.
+    expect(screen.getByText('Ponto ótimo de pró-labore').closest('.border-l-4')).toHaveTextContent(
+      /Pró-labore muito baixo/
+    );
+  });
 });

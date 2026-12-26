@@ -7,6 +7,9 @@
 //      total anual entre R$ 600.000 e R$ 1.200.000, e 10% acima disso, com o IR já pago no ano
 //      (IRPF + IRRF) abatido; a diferença é recolhida como complemento na DAA.
 //
+// O IRRF sobre dividendos é antecipação do IRPFM, não imposto definitivo: o que exceder o
+// mínimo devido no ano é restituído no ajuste. Muda o caixa, não a carga anual.
+//
 // Observação importante: este módulo é a fonte de verdade para a simulação ANUAL do sócio.
 // O módulo `irpfm.ts` mantém a visão mensal legada de distribuição de dividendos.
 
@@ -62,6 +65,8 @@ export interface DetalheIRPFM {
   irJaPago: number;
   /** Complemento a recolher na Declaração de Ajuste Anual. */
   complementarDaa: number;
+  /** IRRF retido acima do mínimo devido, restituído na Declaração de Ajuste Anual. */
+  restituivel: number;
 }
 
 export interface ResultadoSimulacaoPF {
@@ -166,7 +171,7 @@ export function gerarAlertasPF(
       tipo: 'IRRF_10',
       severidade: 'media',
       mensagem:
-        'Dividendos acima de R$ 50.000/mês da mesma fonte pagadora sofrem IRRF de 10% na distribuição.',
+        'Dividendos acima de R$ 50.000/mês da mesma fonte pagadora sofrem IRRF de 10% na distribuição (antecipação: o excedente ao imposto mínimo é restituído no ajuste).',
     });
   }
 
@@ -209,10 +214,13 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
   const aliquotaMinima = calcularAliquotaIrpfm(rendaTotalAnual);
   const impostoMinimo = rendaTotalAnual * aliquotaMinima;
   const irJaPago = irpfProLabore + irrfDividendos;
-  const complementarDaa = Math.max(0, impostoMinimo - irJaPago);
+  // O que o IRPF do pró-labore não cobre do mínimo é o custo definitivo sobre a renda.
+  const irpfmDevido = Math.max(0, impostoMinimo - irpfProLabore);
+  const complementarDaa = Math.max(0, irpfmDevido - irrfDividendos);
+  const restituivel = Math.max(0, irrfDividendos - irpfmDevido);
 
-  const totalTributadoAnual =
-    irpfProLabore + irrfDividendos + complementarDaa + outrasRendasTributadas + inss;
+  // Carga líquida de restituição: não depende do IRRF retido.
+  const totalTributadoAnual = irpfProLabore + irpfmDevido + outrasRendasTributadas + inss;
 
   return {
     rendaTotalAnual,
@@ -232,6 +240,7 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
       impostoMinimo,
       irJaPago,
       complementarDaa,
+      restituivel,
     },
 
     totalTributadoAnual,
@@ -245,7 +254,8 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
 
 /**
  * Cenário com outro pró-labore, mantendo a remuneração bruta anual e a distribuição dos
- * dividendos entre os meses. O IRRF do cenário é o da regra, não o informado.
+ * dividendos entre os meses. O IRRF do cenário é o da regra, não o informado (afeta só o
+ * caixa, não a carga anual).
  */
 export function redistribuirProLabore(
   params: ParametrosSimulacaoPF,
@@ -270,8 +280,8 @@ export function redistribuirProLabore(
  * Varre combinações de pró-labore para encontrar o ponto de menor carga total do sócio,
  * mantendo constante a remuneração bruta (pró-labore + dividendos).
  *
- * Nunca recomenda abaixo do piso: o salário mínimo ou, se menor, o pró-labore
- * atual informado. Zerar o pró-labore traz risco previdenciário.
+ * Abaixo do salário mínimo só permanece o próprio pró-labore atual (quando nada é melhor).
+ * Zerar o pró-labore traz risco previdenciário.
  */
 export function otimizarProLabore(
   params: ParametrosSimulacaoPF,
@@ -281,10 +291,8 @@ export function otimizarProLabore(
   melhorCarga: number;
   cargaAtual: number;
   economia: number;
-  piso: number;
 } {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
-  const piso = Math.min(proLaboreMensal || PF_SALARIO_MINIMO_2026, PF_SALARIO_MINIMO_2026);
   const base = { ...params, irrfRetidoPorMes: undefined };
   const remuneracaoMensal =
     proLaboreMensal + dividendosDosMeses(params).reduce((a, d) => a + d, 0) / 12;
@@ -294,9 +302,9 @@ export function otimizarProLabore(
   let melhorCarga = atual.totalTributadoAnual;
 
   const incremento = Math.max(500, passo);
-  // Testa o piso e depois os múltiplos do passo acima dele.
+  // Testa o salário mínimo e depois os múltiplos do passo acima dele.
   for (
-    let pl = piso;
+    let pl = PF_SALARIO_MINIMO_2026;
     pl <= remuneracaoMensal;
     pl = (Math.floor(pl / incremento) + 1) * incremento
   ) {
@@ -312,6 +320,5 @@ export function otimizarProLabore(
     melhorCarga,
     cargaAtual: atual.totalTributadoAnual,
     economia: Math.max(0, atual.totalTributadoAnual - melhorCarga),
-    piso,
   };
 }
