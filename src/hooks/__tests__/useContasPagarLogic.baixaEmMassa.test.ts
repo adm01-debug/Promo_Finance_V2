@@ -13,7 +13,7 @@ import {
  */
 
 // Alçada ativa de 5.000 (faixa ativa mais baixa em produção).
-const requerAprovacao: RequerAprovacao = (valor) => valor >= 5000;
+const requerAprovacao: RequerAprovacao = ({ valor }) => valor >= 5000;
 
 const conta = (
   id: string,

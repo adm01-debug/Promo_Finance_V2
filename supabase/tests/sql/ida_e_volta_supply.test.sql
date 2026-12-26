@@ -8,11 +8,12 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(24);
+SELECT plan(26);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
-       gen_random_uuid() AS empresa,
+       gen_random_uuid() AS empresa, gen_random_uuid() AS empresa2,
+       gen_random_uuid() AS oc_outra, gen_random_uuid() AS ev_outra,
        gen_random_uuid() AS oc, gen_random_uuid() AS oc_pequena,
        gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena,
        gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3;
@@ -20,7 +21,8 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
 INSERT INTO auth.users (id, email)
 SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora)) v(u);
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
-SELECT empresa, lanca, '_t pagadora', '36.835.552/0001-67' FROM _fx;
+SELECT empresa, lanca, '_t pagadora', '11.444.777/0001-61' FROM _fx
+UNION ALL SELECT empresa2, lanca, '_t outra pagadora', '11222333000181' FROM _fx;
 INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
 SELECT u, empresa, 'financeiro', true FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora)) v(u)
 ON CONFLICT DO NOTHING;
@@ -40,12 +42,12 @@ CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claims', '{"role":"service_role"}', true);
 $$;
 -- Envelope de registrar_pedido_pagamento (Supply): CNPJ só com dígitos.
-CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb) RETURNS jsonb LANGUAGE sql AS $$
+CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE sql AS $$
   SELECT jsonb_build_object(
     'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'),
     'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(),
                                      'cnpj', '33000167000101', 'razao_social', '_t Fabricante'),
-    'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', '36835552000167', 'razao_social', '_t pagadora'),
+    'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'),
     'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)
 $$;
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb) RETURNS boolean LANGUAGE sql AS $$
@@ -140,6 +142,14 @@ SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena, 1), analista), 'aprovado', '
 SELECT pg_temp.como_servico();
 SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena, 1), 900, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) ->> 'emitido' FROM _fx), 'true', 'e o Supply é avisado');
+
+-- 7. Mesmo fornecedor pago por outra empresa do grupo ------------------------------------------------------
+SELECT pg_temp.receber(ev_outra, 'pagamento.solicitado', oc_outra, pg_temp.pedido(oc_outra, '_t-OC-3', 100, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_outra || ':1', 'percentual', 100, 'valor', 100, 'gatilho', 'entrada', 'vencimento', DATE '2031-04-10')),
+  '11222333000181')) FROM _fx;
+SELECT is((SELECT erro FROM public.evento_inbox_erros e, _fx WHERE e.evento_id = ev_outra), NULL, 'segundo pagador não é recusado por fornecedor repetido');
+SELECT is((SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = (SELECT pg_temp.conta(oc_outra, 1) FROM _fx)), (SELECT empresa2 FROM _fx),
+          'e a conta nasce na empresa certa');
 
 SELECT * FROM finish();
 ROLLBACK;

@@ -13,6 +13,7 @@ import { sounds } from '@/lib/sound-feedback';
 import { haptic } from '@/lib/haptic-feedback';
 import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
+import { exigeAprovacao } from '@/lib/alcadaPagamento';
 import {
   Dialog,
   DialogContent,
@@ -78,10 +79,10 @@ export function RegistrarPagamentoDialog({
   const percentualPago = conta ? ((conta.valor_pago || 0) / conta.valor) * 100 : 0;
 
   // Check if this payment requires approval
-  const requerAprovacao = useMemo(() => {
-    if (!conta || !configAprovacao?.ativo) return false;
-    return conta.valor >= configAprovacao.valor_minimo_aprovacao;
-  }, [conta, configAprovacao]);
+  const requerAprovacao = useMemo(
+    () => !!conta && exigeAprovacao(conta, configAprovacao),
+    [conta, configAprovacao]
+  );
 
   // Check if there's a pending approval request
   const {
@@ -304,6 +305,7 @@ export function RegistrarPagamentoDialog({
               solicitacaoRejeitada={solicitacaoRejeitada}
               motivoRejeicao={solicitacaoPendente?.motivo_rejeicao}
               valorMinimoAprovacao={configAprovacao?.valor_minimo_aprovacao}
+              aFornecedor={!!conta.fornecedor_id}
             />
           </div>
         )}

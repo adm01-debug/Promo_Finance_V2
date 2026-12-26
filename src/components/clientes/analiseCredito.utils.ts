@@ -18,10 +18,5 @@ export function parseValorBRL(texto: string): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-/** Percentual digitado ("30" ou "33,5"); null quando vazio ou fora de 0–100. */
-export function parsePercentual(texto: string): number | null {
-  const limpo = texto.trim().replace('%', '').trim();
-  if (!/^\d{1,3}([.,]\d{1,2})?$/.test(limpo)) return null;
-  const n = Number(limpo.replace(',', '.'));
-  return n > 0 && n <= 100 ? n : null;
-}
+/** Sinal: o Financeiro escolhe um destes, caso a caso (decisão do dono, 14/12/2026). */
+export const PERCENTUAIS_SINAL = [30, 50, 100] as const;
