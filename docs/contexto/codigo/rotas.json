@@ -1414,6 +1414,7 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useGateIndices",
     "useGateSegurancaCi",
@@ -1431,6 +1432,8 @@
     "useMutation",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useNavigate",
     "usePapeisAlerta",
     "usePendingAnomaliasQueue",
@@ -1507,6 +1510,7 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useGateIndices",
     "useGateSegurancaCi",
@@ -1519,6 +1523,8 @@
     "useMetricasRpc",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "usePapeisAlerta",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1606,6 +1612,8 @@
     "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
     "vw_saldos_contas",
     "vw_transferencias_painel"
    ],
@@ -1663,7 +1671,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 226
+   "arquivos_puxados": 228
   },
   {
    "protegida": true,
@@ -2152,6 +2160,7 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useGateIndices",
     "useHistoricoEnvios",
@@ -2161,6 +2170,8 @@
     "useMetricasRpc",
     "useMotionValue",
     "useMutation",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "usePapeisAlerta",
     "useQuery",
     "useQueryClient",
@@ -2201,11 +2212,14 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useGateIndices",
     "useHistoricoEnvios",
     "useMetricasCobranca",
     "useMetricasRpc",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "usePapeisAlerta",
     "useRegistrarExcecaoIndice",
     "useRegrasAlerta",
@@ -2250,6 +2264,8 @@
     "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
     "vw_saldos_contas",
     "vw_transferencias_painel"
    ],
@@ -2286,7 +2302,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -2461,7 +2477,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -3759,10 +3775,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -3996,6 +4013,7 @@
     "useFormContext",
     "useFormField",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useHistoricoReguaEtapas",
     "useId",
@@ -4005,6 +4023,8 @@
     "useMetricasCobranca",
     "useMotionValue",
     "useMutation",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useNegativacoes",
     "usePrevisoesInadimplencia",
     "useProcessarFila",
@@ -4065,11 +4085,14 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useHistoricoReguaEtapas",
     "useInadimplenciaPorRamo",
     "useInadimplenciaPorVendedor",
     "useMetricasCobranca",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useNegativacoes",
     "usePrevisoesInadimplencia",
     "useProcessarFila",
@@ -4125,6 +4148,8 @@
     "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
     "vw_saldos_contas",
     "vw_transferencias_painel",
     "whatsapp_conversas"
@@ -4152,7 +4177,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -4478,7 +4503,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 197
+   "arquivos_puxados": 198
   },
   {
    "protegida": true,
@@ -4711,7 +4736,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -5234,6 +5259,11 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useBankAccount",
+    "useBankAccountMutations",
+    "useBankAccountRealtime",
+    "useBankAccountTotals",
+    "useBankAccounts",
     "useCallback",
     "useCancelTransferencia",
     "useCentrosCusto",
@@ -5279,6 +5309,11 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useBankAccount",
+    "useBankAccountMutations",
+    "useBankAccountRealtime",
+    "useBankAccountTotals",
+    "useBankAccounts",
     "useCancelTransferencia",
     "useCentrosCusto",
     "useClientes",
@@ -5347,7 +5382,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -5413,6 +5448,7 @@
     "useFormField",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useFunilFormulario",
     "useGlobalFinancialFilter",
     "useHandlersPorId",
     "useHaptic",
@@ -5508,6 +5544,7 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useFunilFormulario",
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
@@ -5603,7 +5640,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -5734,6 +5771,7 @@
     "useFormField",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useFunilFormulario",
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
@@ -5824,6 +5862,7 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useFunilFormulario",
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
@@ -5917,7 +5956,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 215
+   "arquivos_puxados": 217
   },
   {
    "protegida": true,
@@ -7171,28 +7210,52 @@
     "useAuth",
     "useCallback",
     "useContext",
+    "useDREMensal",
+    "useDSOAging",
     "useEffect",
+    "useFluxoCaixaDiario",
     "useFluxoCaixaHistorico",
     "useFluxoCaixaKPIs",
     "useFluxoCaixaPage",
     "useFluxoCaixaProjetado",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useFunilTarefas7d",
+    "useGastosCentroCusto",
     "useMemo",
+    "useMetricasCobranca",
     "useMotionValue",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useQuery",
     "useQuickDateFilter",
+    "useSaldosContas",
     "useSearchParams",
     "useSpring",
     "useState",
+    "useTransferenciasPainel",
     "useTransform",
     "useUrlTab"
    ],
    "hooks_locais": [
     "useAuth",
+    "useDREMensal",
+    "useDSOAging",
+    "useFluxoCaixaDiario",
     "useFluxoCaixaHistorico",
     "useFluxoCaixaKPIs",
     "useFluxoCaixaPage",
     "useFluxoCaixaProjetado",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useFunilTarefas7d",
+    "useGastosCentroCusto",
+    "useMetricasCobranca",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useQuickDateFilter",
+    "useSaldosContas",
+    "useTransferenciasPainel",
     "useUrlTab"
    ],
    "tabelas": [
@@ -7203,7 +7266,18 @@
     "frontend_performance_logs",
     "transacoes_bancarias",
     "user_empresas",
-    "user_roles"
+    "user_roles",
+    "vw_dre_mensal",
+    "vw_dso_aging",
+    "vw_fluxo_caixa",
+    "vw_fluxo_caixa_diario",
+    "vw_frontend_performance_24h",
+    "vw_gastos_centro_custo",
+    "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
+    "vw_saldos_contas",
+    "vw_transferencias_painel"
    ],
    "rpcs": [
     "log_audit"
@@ -7218,7 +7292,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 67
   },
   {
    "protegida": true,
@@ -7467,7 +7541,7 @@
     "operacional",
     "progressbar"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -9713,11 +9787,13 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "alert",
     "button",
-    "dialog"
+    "dialog",
+    "financeiro"
    ],
-   "arquivos_puxados": 75
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,
@@ -9766,6 +9842,7 @@
     "folha_pagamento",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "nfe_eventos",
     "nfe_recebidas",
     "regimes_simulados"
    ],
@@ -9776,9 +9853,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "button"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -10011,7 +10089,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -10846,12 +10924,15 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useHistoricoFinanceiro",
     "useMemo",
     "useMetricasCobranca",
     "useMotionValue",
     "useMutation",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
@@ -10873,9 +10954,12 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useHistoricoFinanceiro",
     "useMetricasCobranca",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useReativarEmpresa",
     "useSaldosContas",
     "useTransferenciasPainel"
@@ -10893,6 +10977,8 @@
     "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
     "vw_saldos_contas",
     "vw_transferencias_painel"
    ],
@@ -10910,7 +10996,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -11924,7 +12010,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,

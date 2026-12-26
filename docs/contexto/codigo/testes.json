@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1059,
+ "total": 1076,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 948
+  "unit": 964
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 713
+   "arquivos": 728
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 119
+   "arquivos": 120
   },
   {
    "padrao": "e2e/",
@@ -1081,6 +1081,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/admin/telemetry/__tests__/FunilTarefasPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/components/admin/telemetry/FunilTarefasPanel.tsx",
+    "src/hooks/useViews.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx",
    "tipo": "unit",
    "linhas": 96,
@@ -1112,11 +1122,11 @@
   {
    "arquivo": "src/components/admin/telemetry/__tests__/PerformanceMetrics.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 103,
    "testa": [
     "src/components/admin/telemetry/PerformanceMetrics.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
@@ -1309,6 +1319,16 @@
     "src/hooks/useCategorias.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/components/clientes/AnaliseCreditoPanel.tsx",
+    "src/hooks/useAnalisesCredito.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
@@ -1795,6 +1815,15 @@
    "casos": 12
   },
   {
+   "arquivo": "src/components/contas-bancarias/__tests__/editar-conta.test.tsx",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/components/contas-bancarias/NovaContaDialog.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
    "tipo": "unit",
    "linhas": 155,
@@ -1815,12 +1844,11 @@
   {
    "arquivo": "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 35,
    "testa": [
-    "src/components/api/DocumentacaoAPI.tsx",
     "src/components/contas-receber/WebhookConfigPanel.tsx"
    ],
-   "casos": 2
+   "casos": 1
   },
   {
    "arquivo": "src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx",
@@ -1930,6 +1958,15 @@
    "casos": 11
   },
   {
+   "arquivo": "src/components/contratos/__tests__/GestaoContratos.editar.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/components/contratos/GestaoContratos.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/copilot/__tests__/CopilotGlobalFloat.test.tsx",
    "tipo": "unit",
    "linhas": 112,
@@ -2003,6 +2040,15 @@
    "linhas": 50,
    "testa": [
     "src/components/dashboard/DashboardFiltersHeader.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/MetasFinanceirasPanel.editar.test.tsx",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/components/dashboard/MetasFinanceirasPanel.tsx"
    ],
    "casos": 1
   },
@@ -2086,6 +2132,15 @@
    "linhas": 80,
    "testa": [
     "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/fluxo-caixa/__tests__/RealizadoDiario.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/fluxo-caixa/RealizadoDiario.tsx"
    ],
    "casos": 2
   },
@@ -2491,13 +2546,13 @@
   {
    "arquivo": "src/components/providers/__tests__/NavigationTracker.test.tsx",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 237,
    "testa": [
     "src/components/providers/NavigationTracker.tsx",
     "src/lib/scrollMemory.ts",
     "src/lib/unsaved-guard.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/AlertasTributarios.test.tsx",
@@ -2521,12 +2576,12 @@
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 125,
    "testa": [
     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
     "src/hooks/useApuracoesTributarias.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/CalculadoraTributos.aliquotas.test.tsx",
@@ -2773,7 +2828,7 @@
   {
    "arquivo": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 201,
    "testa": [
     "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx"
    ],
@@ -2782,7 +2837,7 @@
   {
    "arquivo": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
    "tipo": "unit",
-   "linhas": 244,
+   "linhas": 252,
    "testa": [
     "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx"
    ],
@@ -2791,7 +2846,7 @@
   {
    "arquivo": "src/components/tributario/catalogos/__tests__/AliquotasReferenciaTab.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 104,
    "testa": [
     "src/components/tributario/catalogos/AliquotasReferenciaTab.tsx"
    ],
@@ -3316,7 +3371,7 @@
   {
    "arquivo": "src/hooks/__tests__/supabaseErroPropagado.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 108,
    "testa": [
     "src/hooks/financial/useDashboardKPIs.ts",
     "src/hooks/useAuditoriaIA.ts",
@@ -3574,6 +3629,15 @@
     "src/hooks/useBulkActions.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCalculadoraDadosReais.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useCalculadoraDadosReais.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/hooks/__tests__/useCashbackSimulador.test.ts",
@@ -3940,6 +4004,15 @@
     "src/hooks/useFluxoCaixaPage.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useFunilFormulario.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/useFunilFormulario.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useGlobalFilterSync.test.ts",
@@ -4347,6 +4420,17 @@
     "src/hooks/useSituacaoCadastral.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSmartBack.navEvent.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useSmartBack.ts",
+    "src/lib/navigation.ts",
+    "src/lib/unsaved-guard.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
@@ -5233,6 +5317,13 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/__tests__/overlay-auditoria-insert.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "src/lib/__tests__/paginar-postgrest.test.ts",
    "tipo": "unit",
    "linhas": 86,
@@ -5611,13 +5702,22 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/task-funnel.test.ts",
+   "tipo": "unit",
+   "linhas": 220,
+   "testa": [
+    "src/lib/task-funnel.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/lib/__tests__/telemetry.test.ts",
    "tipo": "unit",
-   "linhas": 443,
+   "linhas": 545,
    "testa": [
     "src/lib/telemetry.ts"
    ],
-   "casos": 27
+   "casos": 33
   },
   {
    "arquivo": "src/lib/__tests__/toast-confetti.link.test.ts",
@@ -6825,11 +6925,11 @@
   {
    "arquivo": "src/lib/tributario/__tests__/pf-vinculada.test.ts",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 189,
    "testa": [
     "src/lib/tributario/pf-vinculada.ts"
    ],
-   "casos": 13
+   "casos": 24
   },
   {
    "arquivo": "src/lib/tributario/__tests__/pis-cofins-creditos.test.ts",
@@ -7069,11 +7169,11 @@
   {
    "arquivo": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 168,
    "testa": [
     "src/lib/tributario/beneficios/beneficio-fiscal.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts",
@@ -7118,14 +7218,14 @@
   {
    "arquivo": "src/lib/tributario/calculadora/__tests__/regimes.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 198,
    "testa": [
     "src/config/reforma-tributaria.ts",
     "src/lib/tributario/calculadora/lucro-presumido.ts",
     "src/lib/tributario/calculadora/reforma-tributaria.ts",
     "src/lib/tributario/calculadora/simples-nacional.ts"
    ],
-   "casos": 14
+   "casos": 18
   },
   {
    "arquivo": "src/lib/tributario/catalogos/__tests__/aliquotas-referencia.test.ts",
@@ -7358,7 +7458,7 @@
   {
    "arquivo": "src/pages/__tests__/botoes-acao-inertes.test.tsx",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 76,
    "testa": [
     "src/components/ui/tooltip.tsx",
     "src/pages/Integracoes.tsx",
@@ -7430,7 +7530,7 @@
   {
    "arquivo": "src/pages/__tests__/Integracoes.cards-link.test.tsx",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 55,
    "testa": [
     "src/pages/Integracoes.tsx"
    ],
@@ -7439,7 +7539,7 @@
   {
    "arquivo": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 64,
    "testa": [
     "src/components/api/endpoints-api.ts",
     "src/pages/Integracoes.tsx"
@@ -7449,7 +7549,7 @@
   {
    "arquivo": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 40,
    "testa": [
     "src/pages/Integracoes.tsx"
    ],
@@ -7668,13 +7768,49 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/tributario/__tests__/AuditoriaOverlay.acesso.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/pages/tributario/AuditoriaOverlay.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/tributario/__tests__/CalculadoraTributaria.tela.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/pages/tributario/CalculadoraTributaria.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/tributario/__tests__/CalculadoraTributaria.validacao.test.ts",
+   "tipo": "unit",
+   "linhas": 15,
+   "testa": [
+    "src/pages/tributario/CalculadoraTributaria.helpers.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 61,
    "testa": [
     "src/pages/tributario/CatalogosFiscais.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/tributario/__tests__/GlossarioTributario.sigla.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/pages/tributario/GlossarioTributario.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
@@ -7688,13 +7824,11 @@
   {
    "arquivo": "src/pages/tributario/__tests__/PfVinculada.resultadoPf.test.tsx",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 101,
    "testa": [
-    "src/lib/formatters.ts",
-    "src/lib/tributario/index.ts",
     "src/pages/tributario/PfVinculada.tsx"
    ],
-   "casos": 1
+   "casos": 7
   },
   {
    "arquivo": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
@@ -8211,11 +8345,12 @@
   {
    "arquivo": "supabase/functions/_shared/credito/regras_test.ts",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 321,
    "testa": [
-    "supabase/functions/_shared/credito/regras.ts"
+    "supabase/functions/_shared/credito/regras.ts",
+    "supabase/functions/_shared/credito/schemas.ts"
    ],
-   "casos": 10
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/_shared/destinatarios-internos_test.ts",
@@ -8668,11 +8803,11 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/index.test.ts",
    "tipo": "unit",
-   "linhas": 403,
+   "linhas": 535,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/split.test.ts",
@@ -9213,6 +9348,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/overlay-rejeicoes-auditoria/index.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/portal-cliente/index.test.ts",
    "tipo": "unit",
    "linhas": 178,
@@ -9679,6 +9823,7 @@
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+  "supabase/tests/sql/decisao_do_pedido.test.sql",
   "supabase/tests/sql/devolucao_sinal.test.sql",
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
   "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
@@ -9765,6 +9910,7 @@
   "src/components/admin/telemetry/AcessosSuspeitosPanel.tsx": 1,
   "src/components/admin/telemetry/BaselineQueriesPanel.tsx": 1,
   "src/components/admin/telemetry/CronJobLogsPanel.tsx": 1,
+  "src/components/admin/telemetry/FunilTarefasPanel.tsx": 1,
   "src/components/admin/telemetry/IndicesExcecoesPanel.tsx": 1,
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": 1,
   "src/components/admin/telemetry/PerformanceMetrics.tsx": 1,
@@ -9776,7 +9922,6 @@
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
-  "src/components/api/DocumentacaoAPI.tsx": 1,
   "src/components/api/endpoints-api.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
@@ -9794,6 +9939,7 @@
   "src/components/boletos/BoletoBarcode.tsx": 1,
   "src/components/categorias/CategoriaTable.tsx": 1,
   "src/components/categorias/categoria-icones.ts": 1,
+  "src/components/clientes/AnaliseCreditoPanel.tsx": 1,
   "src/components/clientes/ClienteForm.tsx": 2,
   "src/components/clientes/RiscoCreditoCard.tsx": 1,
   "src/components/cobranca/AcordoParcelamentoDialog.tsx": 2,
@@ -9853,6 +9999,7 @@
   "src/components/contabilidade/useSpedEcdRascunho.ts": 1,
   "src/components/contabilidade/validacoes-pre-sped/exportUtils.ts": 1,
   "src/components/contabilidade/validacoes-pre-sped/types.ts": 1,
+  "src/components/contas-bancarias/NovaContaDialog.tsx": 1,
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": 2,
   "src/components/contas-receber/AplicarDescontoDialog.tsx": 1,
   "src/components/contas-receber/BaixaAutomaticaDialog.tsx": 1,
@@ -9869,6 +10016,7 @@
   "src/components/contas-receber/VincularManualmenteDialog.tsx": 1,
   "src/components/contas-receber/WebhookConfigPanel.tsx": 1,
   "src/components/contas-receber/WebhookDlqPanel.tsx": 1,
+  "src/components/contratos/GestaoContratos.tsx": 1,
   "src/components/copilot/CopilotGlobalFloat.tsx": 1,
   "src/components/custom-fields/CamposPersonalizados.tsx": 1,
   "src/components/custom-fields/CustomFieldsPanel.tsx": 1,
@@ -9876,6 +10024,7 @@
   "src/components/dashboard/DashboardConfigDialog.tsx": 1,
   "src/components/dashboard/DashboardExecutivo.tsx": 1,
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
+  "src/components/dashboard/MetasFinanceirasPanel.tsx": 1,
   "src/components/dashboard/PlanosAcaoPanel.tsx": 1,
   "src/components/dashboard/dashboard-executivo-export.ts": 1,
   "src/components/devolucoes/DevolucoesSinalPanel.tsx": 1,
@@ -9889,6 +10038,7 @@
   "src/components/financeiro/AnexoList.tsx": 1,
   "src/components/financeiro/TransferenciaDialog.tsx": 1,
   "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx": 1,
+  "src/components/fluxo-caixa/RealizadoDiario.tsx": 1,
   "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx": 1,
   "src/components/fornecedores/FornecedorForm.tsx": 3,
   "src/components/integracoes/BitrixConexaoStatus.tsx": 1,
@@ -10048,6 +10198,7 @@
   "src/hooks/useAlertasPreditivos.ts": 1,
   "src/hooks/useAlertasTributarios.ts": 5,
   "src/hooks/useAlertasTributariosCount.ts": 1,
+  "src/hooks/useAnalisesCredito.ts": 1,
   "src/hooks/useAnomaliaPreferences.ts": 1,
   "src/hooks/useAnomaliasDetectadas.ts": 2,
   "src/hooks/useApiKeys.ts": 1,
@@ -10070,7 +10221,7 @@
   "src/hooks/useBoletos.ts": 2,
   "src/hooks/useBudget.ts": 1,
   "src/hooks/useBulkActions.ts": 1,
-  "src/hooks/useCalculadoraDadosReais.ts": 1,
+  "src/hooks/useCalculadoraDadosReais.ts": 2,
   "src/hooks/useCancelamentoNFe.ts": 1,
   "src/hooks/useCashbackSimulador.ts": 1,
   "src/hooks/useCatalogoCclasstrib.ts": 2,
@@ -10113,6 +10264,7 @@
   "src/hooks/useFinancialOperations.ts": 3,
   "src/hooks/useFluxoCaixa.ts": 5,
   "src/hooks/useFluxoCaixaPage.ts": 3,
+  "src/hooks/useFunilFormulario.ts": 1,
   "src/hooks/useGeoBlocks.ts": 1,
   "src/hooks/useGlobalFilterSync.ts": 1,
   "src/hooks/useHealthScoreOperacional.ts": 1,
@@ -10171,6 +10323,7 @@
   "src/hooks/useSessoesConciliacao.ts": 1,
   "src/hooks/useSimulacaoRegimes.ts": 1,
   "src/hooks/useSituacaoCadastral.ts": 1,
+  "src/hooks/useSmartBack.ts": 1,
   "src/hooks/useSpedEcfHistorico.ts": 1,
   "src/hooks/useSplitPayment.ts": 1,
   "src/hooks/useSsoDomainResolver.ts": 1,
@@ -10180,7 +10333,7 @@
   "src/hooks/useUrlPage.ts": 1,
   "src/hooks/useUrlTab.ts": 1,
   "src/hooks/useUserEmpresas.ts": 5,
-  "src/hooks/useViews.ts": 1,
+  "src/hooks/useViews.ts": 2,
   "src/hooks/useVirtualListScrollRestoration.ts": 2,
   "src/hooks/useVirtualRows.ts": 1,
   "src/hooks/useVisibleRefetchInterval.ts": 1,
@@ -10247,7 +10400,7 @@
   "src/lib/financeiro/divergencias-pendentes.ts": 1,
   "src/lib/financeiro/status-titulo.ts": 1,
   "src/lib/format-filter-value.ts": 1,
-  "src/lib/formatters.ts": 9,
+  "src/lib/formatters.ts": 8,
   "src/lib/helloWeb.ts": 1,
   "src/lib/import-checkpoint.ts": 3,
   "src/lib/ip-mask.ts": 1,
@@ -10260,7 +10413,7 @@
   "src/lib/metas-realizado.ts": 1,
   "src/lib/mfa-sessoes.ts": 1,
   "src/lib/navigation-intent.ts": 1,
-  "src/lib/navigation.ts": 11,
+  "src/lib/navigation.ts": 12,
   "src/lib/nfe/grupo-ibscbs-item.ts": 1,
   "src/lib/nfe/parse-ibscbs.ts": 2,
   "src/lib/nfe/pre-validacao-nota.ts": 1,
@@ -10319,6 +10472,7 @@
   "src/lib/storage-path.ts": 1,
   "src/lib/supabase-write.ts": 1,
   "src/lib/sw-nav.ts": 1,
+  "src/lib/task-funnel.ts": 1,
   "src/lib/telemetry.ts": 2,
   "src/lib/toast-confetti.tsx": 1,
   "src/lib/transaction-matcher.ts": 6,
@@ -10377,7 +10531,7 @@
   "src/lib/tributario/icms/st.ts": 3,
   "src/lib/tributario/icms/tabelas.ts": 8,
   "src/lib/tributario/icms/types.ts": 3,
-  "src/lib/tributario/index.ts": 3,
+  "src/lib/tributario/index.ts": 2,
   "src/lib/tributario/ipi-iss/index.ts": 1,
   "src/lib/tributario/ipi-iss/overlay-iss.ts": 1,
   "src/lib/tributario/ipi-iss/overlay-ncm.ts": 1,
@@ -10423,7 +10577,7 @@
   "src/lib/tributario/types.ts": 15,
   "src/lib/tributario/validador-ncm-cst.ts": 1,
   "src/lib/tributario/versao.ts": 3,
-  "src/lib/unsaved-guard.ts": 9,
+  "src/lib/unsaved-guard.ts": 10,
   "src/lib/utils.ts": 1,
   "src/lib/validators.ts": 1,
   "src/lib/webhooks/eventos.ts": 1,
@@ -10465,7 +10619,11 @@
   "src/pages/bloqueios-duplicidade/filtroValor.ts": 1,
   "src/pages/bloqueios-duplicidade/types.ts": 1,
   "src/pages/bloqueios-duplicidade/useBloqueiosData.ts": 1,
+  "src/pages/tributario/AuditoriaOverlay.tsx": 1,
+  "src/pages/tributario/CalculadoraTributaria.helpers.ts": 1,
+  "src/pages/tributario/CalculadoraTributaria.tsx": 1,
   "src/pages/tributario/CatalogosFiscais.tsx": 1,
+  "src/pages/tributario/GlossarioTributario.tsx": 1,
   "src/pages/tributario/OnboardingTributario.helpers.ts": 1,
   "src/pages/tributario/OnboardingTributario.parts.tsx": 1,
   "src/pages/tributario/OnboardingTributario.tsx": 1,
@@ -10496,7 +10654,7 @@
   "supabase/functions/_shared/contract-validator.ts": 3,
   "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
-  "supabase/functions/_shared/credito/schemas.ts": 2,
+  "supabase/functions/_shared/credito/schemas.ts": 3,
   "supabase/functions/_shared/destinatarios-internos.ts": 1,
   "supabase/functions/_shared/dre-tributaria.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
@@ -10606,6 +10764,7 @@
   "supabase/functions/observabilidade-banco/index.ts": 1,
   "supabase/functions/observabilidade-banco/schema.ts": 1,
   "supabase/functions/open-finance/index.ts": 1,
+  "supabase/functions/overlay-rejeicoes-auditoria/index.ts": 1,
   "supabase/functions/portal-cliente/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
@@ -10710,8 +10869,6 @@
    "src/pages/organizacoes/Organizacoes.tsx",
    "src/pages/tributario/ArquiteturaModular.tsx",
    "src/pages/tributario/AuditoriaCompliance.tsx",
-   "src/pages/tributario/AuditoriaOverlay.tsx",
-   "src/pages/tributario/CalculadoraTributaria.tsx",
    "src/pages/tributario/CalculoIva.tsx",
    "src/pages/tributario/CashbackSimulador.tsx",
    "src/pages/tributario/CertificadosDigitais.tsx",
@@ -10723,7 +10880,6 @@
    "src/pages/tributario/DashboardTributario.tsx",
    "src/pages/tributario/FechamentoMensal.tsx",
    "src/pages/tributario/FolhaEncargos.tsx",
-   "src/pages/tributario/GlossarioTributario.tsx",
    "src/pages/tributario/HistoricoFinanceiro.tsx",
    "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
    "src/pages/tributario/IcmsStDifal.tsx",
@@ -10786,7 +10942,6 @@
    "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts",
    "src/hooks/useAlertasPendenciaConciliacao.ts",
    "src/hooks/useAliquotasReferencia.ts",
-   "src/hooks/useAnalisesCredito.ts",
    "src/hooks/useAnomaliaAuditHistory.ts",
    "src/hooks/useAnomaliaDetalhe.ts",
    "src/hooks/useAnomaliaDetectionRun.ts",
@@ -10906,7 +11061,6 @@
    "src/hooks/useSincronizarAnomaliaBitrix.ts",
    "src/hooks/useSLOMetrics.ts",
    "src/hooks/useSlowQueryAlerts.ts",
-   "src/hooks/useSmartBack.ts",
    "src/hooks/useSolicitacoesLGPD.ts",
    "src/hooks/useSoundFeedback.ts",
    "src/hooks/useSpedContabil.ts",
@@ -10980,7 +11134,6 @@
    "monitorar-erros-frontend",
    "nfe-upload-certificado",
    "notify-saved-filter",
-   "overlay-rejeicoes-auditoria",
    "prever-carga-tributaria",
    "processar-fila-cobrancas",
    "processar-nf-ocr",

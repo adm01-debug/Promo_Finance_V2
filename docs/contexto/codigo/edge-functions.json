@@ -1431,7 +1431,7 @@
    "nome": "credito-analise",
    "entrada": "supabase/functions/credito-analise/index.ts",
    "arquivos": 2,
-   "linhas": 693,
+   "linhas": 827,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1439,10 +1439,13 @@
    ],
    "tabelas": [
     "analises_credito",
+    "analises_credito_historico",
     "clientes",
     "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "alterar_modo_fiscal_pedido"
+   ],
    "env": [
     "CHAMPIONS_CREDITO_CALLBACK_SECRET",
     "CHAMPIONS_CREDITO_CALLBACK_URL"
@@ -1474,7 +1477,7 @@
    "nome": "credito-solicitacao",
    "entrada": "supabase/functions/credito-solicitacao/index.ts",
    "arquivos": 2,
-   "linhas": 239,
+   "linhas": 244,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2610,7 +2613,7 @@
    "nome": "gerar-pdf-tributario",
    "entrada": "supabase/functions/gerar-pdf-tributario/index.ts",
    "arquivos": 3,
-   "linhas": 513,
+   "linhas": 517,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3656,7 +3659,7 @@
    "nome": "overlay-rejeicoes-auditoria",
    "entrada": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
    "arquivos": 2,
-   "linhas": 232,
+   "linhas": 237,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3691,7 +3694,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "portal-cliente",

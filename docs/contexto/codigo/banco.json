@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1273,
+ "migrations": 1276,
  "seeds": [],
  "avisos": [
   "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -308,6 +308,8 @@
   "vw_gastos_centro_custo",
   "vw_metricas_cobranca",
   "vw_monthly_summary",
+  "vw_navegacao_7d",
+  "vw_navegacao_voltar_7d",
   "vw_saldos_contas",
   "vw_totals_by_category",
   "vw_transferencias_painel",
@@ -327,6 +329,7 @@
   "admin_preview_drop_old_partitions",
   "admin_run_daily_cleanup",
   "admin_tabelas_particionadas",
+  "alterar_modo_fiscal_pedido",
   "analisar_sentimento_whatsapp",
   "anular_devolucao_sinal",
   "aprovar_solicitacao_pagamento",
@@ -822,6 +825,20 @@
    "evento": "insert or delete or update",
    "tabela": "allowed_ips",
    "funcao": "audit_trigger_generic"
+  },
+  {
+   "nome": "trg_analises_credito_exige_campos",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "analises_credito",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_analises_credito_historico",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "analises_credito",
+   "funcao": "private"
   },
   {
    "nome": "trg_analises_credito_updated_at",
@@ -6737,6 +6754,13 @@
      "default": "'[]'::jsonb",
      "ref": null
     },
+    "aprovacao_comercial": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "callback_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -6784,6 +6808,13 @@
      "nn": false,
      "pk": false,
      "default": null,
+     "ref": null
+    },
+    "cliente_novo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
      "ref": null
     },
     "cliente_telefone": {
@@ -6877,6 +6908,69 @@
      "default": null,
      "ref": null
     },
+    "margem_abaixo_de_2x": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "margem_multiplo_custo": {
+     "tipo": "numeric(10,4)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modo_fiscal": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modo_fiscal_alinhado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "modo_fiscal_callback_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modo_fiscal_callback_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'nao_aplicavel'",
+     "ref": null
+    },
+    "modo_fiscal_sugerido": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modo_fiscal_versao": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "motivo_recusa": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "origem": {
      "tipo": "text",
      "nn": true,
@@ -6908,6 +7002,13 @@
     "referencia_externa": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sinal_percentual": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -7018,7 +7119,20 @@
     "vendedor_email": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "cliente_novo",
+     "sinal_percentual",
+     "modo_fiscal",
+     "modo_fiscal_sugerido",
+     "modo_fiscal_alinhado",
+     "modo_fiscal_versao",
+     "modo_fiscal_callback_status",
+     "modo_fiscal_callback_erro",
+     "margem_multiplo_custo",
+     "margem_abaixo_de_2x",
+     "aprovacao_comercial",
+     "motivo_recusa"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -7027,8 +7141,111 @@
     "credito-solicitacao"
    ],
    "triggers": [
+    "trg_analises_credito_exige_campos",
+    "trg_analises_credito_historico",
     "trg_analises_credito_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "analises_credito_historico": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "analise_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "analises_credito"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "modo_fiscal": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "modo_fiscal_anterior": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_recusa": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sinal_percentual": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "analises_credito_historico_leitura_financeiro",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_analises_credito_historico_analise",
+     "colunas": "analise_id, criado_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "analise_id->analises_credito"
+   ],
+   "criada_em": "20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "credito-analise"
+   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -29124,7 +29341,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -34231,7 +34448,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "sefaz-manifestar"
    ],
@@ -57309,6 +57526,11 @@
   "companies"
  ],
  "rpcs_usadas_no_codigo": [
+  {
+   "nome": "alterar_modo_fiscal_pedido",
+   "definida": true,
+   "usada_em": 1
+  },
   {
    "nome": "anular_devolucao_sinal",
    "definida": true,

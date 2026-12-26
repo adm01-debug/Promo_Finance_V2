@@ -6,24 +6,24 @@
    "src/pages (134)"
   ],
   "componentes": [
-   "src/components (877)",
+   "src/components (880)",
    "src/pages (225)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (314)",
+   "src/hooks (315)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (346)",
+   "src/lib (347)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (713)",
+   "co-localizado (__tests__) (728)",
    "outro (165)",
-   "co-localizado (*.test) (119)"
+   "co-localizado (*.test) (120)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1110)"
+  ".tsx (1113)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: cancelamento com sinal pago devolve tudo, com trilha (#1407)",
-   "feat: contrato validado, erro 422 único e v1/v2 em todas as Edge Functions (#1385)",
-   "ci(aviso): filtra workflow_run por branches antes de enfileirar (#1402)",
-   "fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration entra depois da main (#1405)",
-   "fix: executa o plano de correção do front-end (27 itens) (#1386)"
+   "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)",
+   "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)",
+   "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)",
+   "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)",
+   "feat: mostra o fluxo de caixa realizado dia a dia (#1426)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

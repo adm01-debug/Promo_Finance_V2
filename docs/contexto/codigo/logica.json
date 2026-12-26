@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 368,
+ "total": 369,
  "por_camada": {
   "config": 2,
   "contexts": 2,
   "integrations": 3,
-  "lib": 346,
+  "lib": 347,
   "python": 15
  },
  "arquivos": [
@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 385,
+   "usado_por": 386,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3503,7 +3503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 414,
+   "usado_por": 415,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3569,7 +3569,7 @@
     "pages/clientes",
     "pages/tributario"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -3793,7 +3793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -4060,7 +4060,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 11,
+   "coberto_por_testes": 12,
    "orfao": false
   },
   {
@@ -4241,7 +4241,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/admin",
     "hooks"
@@ -4628,7 +4628,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/cobranca",
     "hooks",
@@ -6821,16 +6821,54 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/task-funnel.ts",
+   "camada": "lib",
+   "exports": [
+    "FaseFunil",
+    "TarefaFunil",
+    "abandonarTarefa",
+    "concluirTarefa",
+    "iniciarTarefa",
+    "limparFunilParaTestes"
+   ],
+   "export_default": null,
+   "linhas": 168,
+   "tabelas": [
+    "frontend_performance_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/aprovacoes",
+    "components/contas-pagar",
+    "components/contas-receber",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/telemetry.ts",
    "camada": "lib",
    "exports": [
+    "NavEvent",
+    "NavEventData",
     "addBreadcrumb",
     "initTelemetry",
+    "pathNavSanitizado",
     "reportError",
+    "reportNavEvent",
     "sanitizeBreadcrumbData"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 410,
    "tabelas": [
     "frontend_error_logs",
     "frontend_performance_logs"
@@ -6844,9 +6882,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/error",
+    "components/providers",
     "hooks",
     "integrations/supabase"
    ],
@@ -7217,7 +7256,7 @@
     "validarBeneficioForm"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 319,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7343,7 +7382,7 @@
     "calcularReformaTributaria"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 192,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7366,7 +7405,7 @@
     "calcularSimplesNacional"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 180,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7409,7 +7448,7 @@
     "TributoDetalhe"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 202,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9182,14 +9221,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/tributario",
     "hooks",
     "lib/tributario",
     "pages/tributario"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -10321,20 +10360,24 @@
     "PF_IRPFM_ALIQUOTA_MAXIMA",
     "PF_IRPFM_PISO_ANUAL",
     "PF_IRPFM_TETO_ANUAL",
+    "PF_IRPF_DESCONTO_SIMPLIFICADO_MENSAL",
     "PF_IRPF_ISENCAO_MENSAL",
     "PF_IRPF_LIMITE_REDUTOR_MENSAL",
     "PF_LIMITE_IRRF_DIVIDENDOS_MENSAL",
+    "PF_SALARIO_MINIMO_2026",
     "ParametrosSimulacaoPF",
     "ResultadoSimulacaoPF",
     "SeveridadeAlertaPF",
     "calcularAliquotaIrpfm",
     "calcularIrpfMensal",
+    "calcularIrrfDividendosMes",
     "gerarAlertasPF",
     "otimizarProLabore",
+    "redistribuirProLabore",
     "simularPessoaFisica"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 339,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -11147,7 +11190,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -11169,7 +11212,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 310,
+   "usado_por": 311,
    "usado_por_modulos": [
     "components/admin",
     "components/alertas",

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3406)",
-   "SQL (1379)",
-   "Markdown (271)",
+   "TypeScript (3429)",
+   "SQL (1383)",
+   "Markdown (272)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
@@ -1485,6 +1485,10 @@
    "arquivos_md": 3
   },
   {
+   "pasta": "docs/contratos",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/auditoria-financeira-20260910",
    "arquivos_md": 2
   },
@@ -1494,10 +1498,6 @@
   },
   {
    "pasta": "docs/contexto",
-   "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/contratos",
    "arquivos_md": 2
   },
   {
@@ -1992,10 +1992,6 @@
     "arquivos": 1
    },
    {
-    "host": "api.promobrindes.com",
-    "arquivos": 1
-   },
-   {
     "host": "api.qualquer-coisa.com",
     "arquivos": 1
    },
@@ -2017,6 +2013,10 @@
    },
    {
     "host": "app.png",
+    "arquivos": 1
+   },
+   {
+    "host": "app.promofinance.com.br",
     "arquivos": 1
    },
    {
@@ -2526,7 +2526,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 53
+    "ocorrencias": 54
    },
    {
     "papel": "alert",
@@ -2541,12 +2541,12 @@
     "ocorrencias": 25
    },
    {
-    "papel": "system",
+    "papel": "financeiro",
     "ocorrencias": 19
    },
    {
-    "papel": "financeiro",
-    "ocorrencias": 18
+    "papel": "system",
+    "ocorrencias": 19
    },
    {
     "papel": "visualizador",

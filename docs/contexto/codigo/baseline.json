@@ -2,11 +2,96 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c68ff34f8f85e44805c701e035ded32c4a3d4904",
+  "commit": "74afe2730ee49b0e92ad4d0939b0f70eb595e151",
   "branch": "main",
-  "data_commit": "2026-12-26T15:54:24Z",
+  "data_commit": "2026-12-26T20:21:20Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "74afe27",
+    "data": "2026-12-26",
+    "assunto": "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)"
+   },
+   {
+    "sha": "b1742b9",
+    "data": "2026-12-26",
+    "assunto": "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)"
+   },
+   {
+    "sha": "762fc9f",
+    "data": "2026-12-26",
+    "assunto": "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)"
+   },
+   {
+    "sha": "f3d4016",
+    "data": "2026-12-26",
+    "assunto": "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)"
+   },
+   {
+    "sha": "36b4287",
+    "data": "2026-12-26",
+    "assunto": "feat: mostra o fluxo de caixa realizado dia a dia (#1426)"
+   },
+   {
+    "sha": "4825c45",
+    "data": "2026-12-26",
+    "assunto": "feat: liga a edição de meta e corrige a criação recusada por falta de empresa (#1424)"
+   },
+   {
+    "sha": "34f9194",
+    "data": "2026-12-26",
+    "assunto": "fix: glossário busca e exibe a sigla do verbete (#1419)"
+   },
+   {
+    "sha": "4f5a5ac",
+    "data": "2026-12-26",
+    "assunto": "fix: catálogos fiscais informam a origem piloto, permitem nova tentativa e exigem UF no benefício (#1423)"
+   },
+   {
+    "sha": "46ab7a6",
+    "data": "2026-12-26",
+    "assunto": "feat: liga a edição de conta bancária (o item \"Editar\" não fazia nada) (#1415)"
+   },
+   {
+    "sha": "422cac9",
+    "data": "2026-12-26",
+    "assunto": "feat: liga a edição de contrato e corrige o cadastro recusado por falta de empresa (#1416)"
+   },
+   {
+    "sha": "6a70fd6",
+    "data": "2026-12-26",
+    "assunto": "fix(ferramentas): auxiliar de busca aponta para programa que existe (#1413)"
+   },
+   {
+    "sha": "acc0e0a",
+    "data": "2026-12-26",
+    "assunto": "fix: auditoria de overlays envia codigo_rejeicao no insert (#1412)"
+   },
+   {
+    "sha": "0a5f575",
+    "data": "2026-12-26",
+    "assunto": "fix: isenta acesso_auditoria do expurgo e destrava o Gate #35 (#1411)"
+   },
+   {
+    "sha": "a2affa4",
+    "data": "2026-12-26",
+    "assunto": "feat(plano200): Onda 1 - apuracao, SPED, barreira de rota, docs e API fantasma (#1388)"
+   },
+   {
+    "sha": "fa78fe7",
+    "data": "2026-12-26",
+    "assunto": "feat: Financeiro define sinal e modo fiscal de cada pedido (#1409)"
+   },
+   {
+    "sha": "31a5e8f",
+    "data": "2026-12-26",
+    "assunto": "chore(docs): marca E006-E009 como concluídos no plano de 200 etapas (#1410)"
+   },
+   {
+    "sha": "4d94ab6",
+    "data": "2026-12-26",
+    "assunto": "feat(telemetria): recupera o painel do funil de tarefas e a navegacao 7d (N-157) (#1362)"
+   },
    {
     "sha": "c68ff34",
     "data": "2026-12-26",
@@ -46,130 +131,45 @@
     "sha": "05d852b",
     "data": "2026-12-25",
     "assunto": "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)"
-   },
-   {
-    "sha": "3cf3512",
-    "data": "2026-12-25",
-    "assunto": "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)"
-   },
-   {
-    "sha": "29aa521",
-    "data": "2026-12-25",
-    "assunto": "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)"
-   },
-   {
-    "sha": "28a863c",
-    "data": "2026-12-25",
-    "assunto": "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)"
-   },
-   {
-    "sha": "a480cfc",
-    "data": "2026-12-25",
-    "assunto": "feat(sentry): impede que dado de pessoa e financeiro saiam para o Sentry (#1377)"
-   },
-   {
-    "sha": "28f6477",
-    "data": "2026-12-25",
-    "assunto": "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)"
-   },
-   {
-    "sha": "8e1c232",
-    "data": "2026-12-25",
-    "assunto": "fix(ci): regenera baselines do Gate #26 a partir da producao (#1375)"
-   },
-   {
-    "sha": "47c53fa",
-    "data": "2026-12-25",
-    "assunto": "chore(db): pausa rotinas de expurgo (#1376)"
-   },
-   {
-    "sha": "0cec697",
-    "data": "2026-12-25",
-    "assunto": "fix(cnpja): declara somenteCache no CnpjaLookupSchema (FIS-35 quebrada em producao) (#1356)"
-   },
-   {
-    "sha": "c5c21e1",
-    "data": "2026-12-25",
-    "assunto": "fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)"
-   },
-   {
-    "sha": "660d9fa",
-    "data": "2026-12-25",
-    "assunto": "chore: para de versionar o cache local do impeccable (#1345)"
-   },
-   {
-    "sha": "333d5f8",
-    "data": "2026-12-25",
-    "assunto": "fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)"
-   },
-   {
-    "sha": "46aef2b",
-    "data": "2026-12-25",
-    "assunto": "feat: abre issue automatica quando uma verificacao reprova na main (#1333)"
-   },
-   {
-    "sha": "fa22e94",
-    "data": "2026-12-25",
-    "assunto": "test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)"
-   },
-   {
-    "sha": "191e6a4",
-    "data": "2026-12-25",
-    "assunto": "fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)"
-   },
-   {
-    "sha": "50e81bd",
-    "data": "2026-12-25",
-    "assunto": "chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)"
-   },
-   {
-    "sha": "4ac62cb",
-    "data": "2026-12-25",
-    "assunto": "fix(contador): convite volta a ser enviado — sai do gateway Lovable para o Resend direto (#1337)"
-   },
-   {
-    "sha": "d317614",
-    "data": "2026-12-25",
-    "assunto": "chore: plano de execução em 200 etapas para o que foi planejado e não executado (#1373)"
    }
   ],
-  "arquivos_mudados_7d": 839,
+  "arquivos_mudados_7d": 917,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 258
+    "pasta": "src/lib/tributario",
+    "mudancas": 264
    },
    {
-    "pasta": "src/lib/tributario",
-    "mudancas": 256
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 261
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 181
-   },
-   {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 173
+    "mudancas": 184
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 165
+    "mudancas": 171
+   },
+   {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 168
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
-   },
-   {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 140
-   },
-   {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 139
+    "mudancas": 161
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 137
+    "mudancas": 144
+   },
+   {
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 143
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 142
    },
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,11 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 95
+    "mudancas": 96
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 63
    },
    {
     "pasta": "src/components/layout",
@@ -186,10 +190,6 @@
    {
     "pasta": "src/components/nfe",
     "mudancas": 62
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 61
    },
    {
     "pasta": "src/components/conciliacao",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/config.toml",
@@ -246,10 +246,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "deno.lock",
     "mudancas": 7
    },
@@ -258,15 +254,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/copilot-global/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
     "mudancas": 7
    },
    {
@@ -282,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 6
    },
@@ -294,7 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
    }
   ],
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5459,
-  "arquivos_codigo": 3558,
-  "linhas_codigo": 596727,
+  "arquivos_total": 5487,
+  "arquivos_codigo": 3581,
+  "linhas_codigo": 600280,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 145,
-  "componentes": 1110,
-  "hooks": 354,
+  "componentes": 1113,
+  "hooks": 355,
   "edge_functions": 126,
-  "tabelas": 373,
-  "migrations": 1273,
+  "tabelas": 374,
+  "migrations": 1276,
   "cron_jobs": 42,
-  "testes": 1059,
+  "testes": 1076,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 271
+  "docs_md": 272
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -708,15 +708,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 179
+   "linhas": 178
   },
   "src/__tests__": {
    "arquivos": 3,
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1290,
-   "linhas": 210583
+   "arquivos": 1301,
+   "linhas": 211833
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 490,
-   "linhas": 69915
+   "arquivos": 494,
+   "linhas": 70445
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,16 +739,16 @@
    "linhas": 22603
   },
   "src/lib": {
-   "arquivos": 628,
-   "linhas": 86177
+   "arquivos": 631,
+   "linhas": 87072
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 328,
-   "linhas": 54401
+   "arquivos": 332,
+   "linhas": 54754
   },
   "src/routes": {
    "arquivos": 19,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 523,
-   "linhas": 84748
+   "arquivos": 524,
+   "linhas": 85274
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -861,6 +861,10 @@
    "linhas": 829
   },
   {
+   "arquivo": "supabase/functions/credito-analise/index.ts",
+   "linhas": 825
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 811
   },
@@ -875,10 +879,6 @@
   {
    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
    "linhas": 692
-  },
-  {
-   "arquivo": "supabase/functions/credito-analise/index.ts",
-   "linhas": 691
   },
   {
    "arquivo": "supabase/functions/mcp-query/index.ts",
@@ -1009,6 +1009,7 @@
    "alertas_preditivos",
    "alertas_tributarios",
    "allowed_countries",
+   "analises_credito",
    "anexos_financeiros",
    "anomalia_detection_runs",
    "anomalia_toast_eventos",

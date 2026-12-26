@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 354,
+ "total": 355,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1575,7 +1575,7 @@
     "useAliquotasReferencia",
     "useResumoAliquotaReferencia"
    ],
-   "linhas": 49,
+   "linhas": 50,
    "dominio": "hooks",
    "tabelas": [
     "catalogo_aliquota_referencia"
@@ -1597,7 +1597,7 @@
    "hooks_exportados": [
     "useAnalisesCredito"
    ],
-   "linhas": 225,
+   "linhas": 304,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1609,11 +1609,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/clientes/AnaliseCreditoPanel.tsx"
+    "src/components/clientes/AnaliseCreditoPanel.tsx",
+    "src/components/clientes/AvisoMargem.tsx",
+    "src/components/clientes/DialogoAnaliseCredito.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAnomaliaAuditHistory.ts",
@@ -2294,7 +2296,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 173,
+   "usado_por": 175,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2401,8 +2403,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/contas-bancarias/NovaContaDialog.tsx",
     "src/components/financeiro/BankAccountSwitcher.tsx"
    ],
    "coberto_por_testes": 0
@@ -2749,11 +2752,12 @@
    "hooks_exportados": [
     "useCalculadoraDadosReais"
    ],
-   "linhas": 96,
+   "linhas": 121,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber",
     "folha_pagamento",
+    "nfe_eventos",
     "nfe_recebidas"
    ],
    "rpcs": [],
@@ -2766,7 +2770,7 @@
    "usado_por_arquivos": [
     "src/pages/tributario/CalculadoraTributaria.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCalculoIva.ts",
@@ -3763,7 +3767,7 @@
     "useDeleteContrato",
     "useUpdateContrato"
    ],
-   "linhas": 123,
+   "linhas": 129,
    "dominio": "hooks",
    "tabelas": [
     "contratos"
@@ -4723,7 +4727,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "usado_por_arquivos": [
     "src/components/admin/sso/ScimTokensTab.tsx",
     "src/components/clientes/ClienteDetailDialog.tsx",
@@ -4737,6 +4741,7 @@
     "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
     "src/components/contas-bancarias/ContaBancariaCard.tsx",
     "src/components/contas-bancarias/DistribuicaoBancos.tsx",
+    "src/components/contas-bancarias/NovaContaDialog.tsx",
     "src/components/contas-bancarias/TransferenciaDialog.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
     "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
@@ -4753,8 +4758,7 @@
     "src/components/pix-hub/PixRecebimento.tsx",
     "src/components/pix-hub/PixTemplates.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
-    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-    "src/components/tesouraria/FluxoInterEmpresas.tsx"
+    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -4879,6 +4883,28 @@
     "src/pages/admin/AdminErrosFrontend.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFunilFormulario.ts",
+   "hooks_exportados": [
+    "useFunilFormulario"
+   ],
+   "linhas": 58,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/contas-pagar/ContaPagarForm.tsx",
+    "src/components/contas-receber/ContaReceberForm.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGateSegurancaCi.ts",
@@ -5787,7 +5813,7 @@
     "useRecomendacoesIA",
     "useUpdateMeta"
    ],
-   "linhas": 170,
+   "linhas": 180,
    "dominio": "hooks",
    "tabelas": [
     "historico_score_saude",
@@ -8205,7 +8231,7 @@
    "hooks_exportados": [
     "useSmartBack"
    ],
-   "linhas": 71,
+   "linhas": 80,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8223,7 +8249,7 @@
     "src/hooks/useKeyboardNavigation.ts",
     "src/hooks/useSwipeBack.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSolicitacoesLGPD.ts",
@@ -8930,14 +8956,18 @@
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
     "useFrontendPerformance24h",
+    "useFunilTarefas7d",
     "useGastosCentroCusto",
     "useMetricasCobranca",
+    "useNavegacao7d",
+    "useNavegacaoVoltar7d",
     "useSaldosContas",
     "useTransferenciasPainel"
    ],
-   "linhas": 157,
+   "linhas": 283,
    "dominio": "hooks",
    "tabelas": [
+    "frontend_performance_logs",
     "vw_dre_mensal",
     "vw_dso_aging",
     "vw_fluxo_caixa",
@@ -8945,6 +8975,8 @@
     "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
+    "vw_navegacao_7d",
+    "vw_navegacao_voltar_7d",
     "vw_saldos_contas",
     "vw_transferencias_painel"
    ],
@@ -8954,13 +8986,15 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/admin/telemetry/FunilTarefasPanel.tsx",
     "src/components/admin/telemetry/PerformanceMetrics.tsx",
     "src/components/cobranca/FilaCobrancasPanel.tsx",
+    "src/components/fluxo-caixa/RealizadoDiario.tsx",
     "src/components/tributario/historico/DreMensalTab.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useVigiaSaude.ts",
