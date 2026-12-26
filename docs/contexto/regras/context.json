@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3cf3512f5845a48bd88c4e19a6258faa736c6e9f",
+  "sha": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-26 01:53 UTC",
-  "files_total": 5367,
-  "code_files": 4829,
-  "code_lines": 697108
+  "generated_at": "2026-12-26 04:41 UTC",
+  "files_total": 5368,
+  "code_files": 4830,
+  "code_lines": 697126
  },
  "version": "1.3.2",
- "facts_hash": "843d8654430b2c29",
+ "facts_hash": "b72f491edd3e5305",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1798,
    ".tsx": 1504,
-   ".sql": 1375,
+   ".sql": 1376,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -38853,16 +38853,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Admins e managers gerenciam configs n8n",
-    "table": "n8n_workflow_configs",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "ncms_write_admin",
     "table": "ncms",
     "cmd": "ALL",
@@ -42611,6 +42601,16 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', '')::uuid)",
     "check": "",
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "name": "Somente admin gerencia configs n8n",
+    "table": "n8n_workflow_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -61896,6 +61896,7 @@
    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
    "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
    "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+   "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -73440,6 +73441,14 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "n8n_workflow_configs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
     "kind": "revoke",
@@ -89756,8 +89765,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1270,
-   "lines": 107200,
+   "files": 1271,
+   "lines": 107218,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -190113,16 +190122,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Admins e managers gerenciam configs n8n",
-    "table": "n8n_workflow_configs",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "ncms_write_admin",
     "table": "ncms",
     "cmd": "ALL",
@@ -193871,6 +193870,16 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', '')::uuid)",
     "check": "",
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
+   },
+   {
+    "name": "Somente admin gerencia configs n8n",
+    "table": "n8n_workflow_configs",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -213811,16 +213820,16 @@
    "n8n_workflow_configs": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "INSERT": [
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "UPDATE": [
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "DELETE": [
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ]
    },
    "ncms": {
@@ -228133,6 +228142,14 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "n8n_workflow_configs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
     "kind": "revoke",
@@ -332374,6 +332391,10 @@
    "path": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
    "lines": 213
   },
+  "supabase/migrations/20261226233700_n8n_configs_so_admin.sql": {
+   "path": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
+   "lines": 18
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -332665,10 +332686,19 @@
   }
  },
  "git": {
-  "sha": "3cf3512f5845a48bd88c4e19a6258faa736c6e9f",
+  "sha": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "05d852b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)",
+    "files": [
+     "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
+    ]
+   },
    {
     "sha": "3cf3512",
     "date": "2026-12-25",
@@ -333028,16 +333058,6 @@
      "supabase/functions/external-data/index.test.ts",
      "supabase/functions/external-data/index.ts"
     ]
-   },
-   {
-    "sha": "6fdcf39",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix: plano de design sem a tela de Compras, desligada na main (#1360)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
@@ -333064,6 +333084,10 @@
    [
     ".impeccable/hook.cache.json",
     2
+   ],
+   [
+    "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
+    1
    ],
    [
     "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
@@ -333115,10 +333139,6 @@
    ],
    [
     "src/lib/sentryPrivacidade.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
     1
    ]
   ]

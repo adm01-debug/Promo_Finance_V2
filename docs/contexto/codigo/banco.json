@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1270,
+ "migrations": 1271,
  "seeds": [],
  "avisos": [
   "230 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -32817,7 +32817,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins e managers gerenciam configs n8n",
+     "nome": "Somente admin gerencia configs n8n",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"

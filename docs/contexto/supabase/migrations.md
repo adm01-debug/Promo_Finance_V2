@@ -1274,3 +1274,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261226220000 | [arquiva_acoes_e_creditos_antes_de_apagar](migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql) | 15 |
 | 20261226230100 | [cleanup_old_cron_logs_nao_apaga](migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql) | 6 |
 | 20261226231000 | [tarefa_pagar_fornecedor](migrations/20261226231000_tarefa_pagar_fornecedor.sql) | 9 |
+| 20261226233700 | [n8n_configs_so_admin](migrations/20261226233700_n8n_configs_so_admin.sql) | 4 |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3cf3512f5845a48bd88c4e19a6258faa736c6e9f` (2026-12-25T23:30:06Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05d852bf52d574c9ad3cd76a28c1fcfd17e290d7` (2026-12-25T23:16:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3303), SQL (1375), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (30)
+- linguagens: TypeScript (3303), SQL (1376), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5334 |
+| arquivos_total | 5335 |
 | arquivos_codigo | 3453 |
 | linhas_codigo | 592641 |
 | rotas | 136 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 352 |
 | edge_functions | 126 |
 | tabelas | 367 |
-| migrations | 1270 |
+| migrations | 1271 |
 | cron_jobs | 42 |
 | testes | 1044 |
 | workflows | 24 |
@@ -520,7 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
 - package.json (7)
-- src/lib/query-keys.ts (7)
+- src/pages/Relatorios.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -696,6 +696,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `05d852b` fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)
 - 2026-12-25 `3cf3512` feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)
 - 2026-12-25 `29aa521` fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)
 - 2026-12-25 `28a863c` feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)
@@ -710,7 +711,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
 - 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
 - 2026-12-25 `191e6a4` fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)
-- 2026-12-25 `50e81bd` chore: reauditoria técnica das 20 dimensões em 25/12 (nota 5,7; era 5,9) (#1372)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

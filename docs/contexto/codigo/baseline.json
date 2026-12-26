@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3cf3512f5845a48bd88c4e19a6258faa736c6e9f",
+  "commit": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
   "branch": "main",
-  "data_commit": "2026-12-25T23:30:06Z",
+  "data_commit": "2026-12-25T23:16:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "05d852b",
+    "data": "2026-12-25",
+    "assunto": "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)"
+   },
    {
     "sha": "3cf3512",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "e1a65f2",
     "data": "2026-12-24",
     "assunto": "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)"
-   },
-   {
-    "sha": "aaaacea",
-    "data": "2026-12-24",
-    "assunto": "test(seg23): prova que sefaz-manifestar barra empresa de terceiro (#1358)"
    }
   ],
-  "arquivos_mudados_7d": 262,
+  "arquivos_mudados_7d": 263,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/lib/query-keys.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5334,
+  "arquivos_total": 5335,
   "arquivos_codigo": 3453,
   "linhas_codigo": 592641,
   "rotas": 136,
@@ -334,7 +334,7 @@
   "hooks": 352,
   "edge_functions": 126,
   "tabelas": 367,
-  "migrations": 1270,
+  "migrations": 1271,
   "cron_jobs": 42,
   "testes": 1044,
   "workflows": 24,

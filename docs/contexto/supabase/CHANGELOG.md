@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 04:46 UTC
+
+- **edge functions** alterado (2): `calcular-slo-metrics-diario`, `cnpja-lookup`
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **migrations** adicionado (1): `20261226233700_n8n_configs_so_admin`
+- **policies (RLS)** adicionado (1): `public.n8n_workflow_configs.Somente admin gerencia configs n8n`
+- **policies (RLS)** removido (1): `public.n8n_workflow_configs.Admins e managers gerenciam configs n8n`
+
 ## 2026-12-26 01:54 UTC
 
 - **colunas** adicionado (6): `public.registros_arquivados.arquivado_em`, `public.registros_arquivados.arquivado_por`, `public.registros_arquivados.dados`, `public.registros_arquivados.id`, `public.registros_arquivados.registro_id`, `public.registros_arquivados.tabela`

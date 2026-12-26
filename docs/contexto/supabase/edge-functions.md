@@ -17,11 +17,11 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | bling-proxy | bling-proxy | ACTIVE | 176 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bling-proxy/index.ts |
 | bling-webhook | bling-webhook | ACTIVE | 177 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/bling-webhook/index.ts |
 | calcular-health-score-operacional | calcular-health-score-operacional | ACTIVE | 175 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calcular-health-score-operacional/index.ts |
-| calcular-slo-metrics-diario | calcular-slo-metrics-diario | ACTIVE | 176 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calcular-slo-metrics-diario/index.ts |
+| calcular-slo-metrics-diario | calcular-slo-metrics-diario | ACTIVE | 177 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calcular-slo-metrics-diario/index.ts |
 | calculo-iva | calculo-iva | ACTIVE | 177 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/calculo-iva/index.ts |
 | categorizar-despesa | categorizar-despesa | ACTIVE | 182 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/categorizar-despesa/index.ts |
 | ci-security-gate-log | ci-security-gate-log | ACTIVE | 175 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/ci-security-gate-log/index.ts |
-| cnpja-lookup | cnpja-lookup | ACTIVE | 174 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/cnpja-lookup/index.ts |
+| cnpja-lookup | cnpja-lookup | ACTIVE | 175 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/cnpja-lookup/index.ts |
 | comparar-benchmark-setorial | comparar-benchmark-setorial | ACTIVE | 176 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/comparar-benchmark-setorial/index.ts |
 | compare-schemas | compare-schemas | ACTIVE | 173 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/compare-schemas/index.ts |
 | conciliacao-ia | conciliacao-ia | ACTIVE | 179 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/conciliacao-ia/index.ts |

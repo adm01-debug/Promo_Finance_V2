@@ -471,9 +471,9 @@
         "name": "calcular-slo-metrics-diario",
         "slug": "calcular-slo-metrics-diario",
         "status": "ACTIVE",
-        "updated_at": 1797444481768,
+        "updated_at": 1798252503681,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -519,9 +519,9 @@
         "name": "cnpja-lookup",
         "slug": "cnpja-lookup",
         "status": "ACTIVE",
-        "updated_at": 1798200892560,
+        "updated_at": 1798252501721,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1785349017739,
@@ -88849,7 +88849,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 230,
+          "code_total_files": 231,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -124002,6 +124002,12 @@
         "statements": 9,
         "statements_sha": "52a2786fa1e9a32b",
         "version": "20261226231000"
+      },
+      {
+        "name": "n8n_configs_so_admin",
+        "statements": 4,
+        "statements_sha": "bca6cbf8aecea1e7",
+        "version": "20261226233700"
       }
     ],
     "policies": [
@@ -128208,15 +128214,15 @@
       },
       {
         "cmd": "ALL",
-        "name": "Admins e managers gerenciam configs n8n",
+        "name": "Somente admin gerencia configs n8n",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "n8n_workflow_configs",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role))"
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
