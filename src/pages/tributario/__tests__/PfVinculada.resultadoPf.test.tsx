@@ -47,4 +47,24 @@ describe('PfVinculada exibe ResultadoPf (etapa 158)', () => {
     expect(textoLimpo()).toContain('R$ 20.000,00');
     expect(textoLimpo()).not.toContain('R$ 12.500,00');
   });
+
+  it.each([
+    ['10000', '30000'],
+    ['5000', '100000'],
+  ])('com pró-labore de %s e dividendos de %s, mostra o piso e não zera', (pl, dividendos) => {
+    render(<PfVinculada />);
+    preencher('Pró-labore mensal atual (R$)', pl);
+    MESES.forEach((mes) => preencher(`Dividendos de ${mes}`, dividendos));
+
+    expect(textoLimpo()).toContain('um pró-labore de R$ 1.621,00/mês');
+    expect(textoLimpo()).toContain('Piso da recomendação: R$ 1.621,00/mês');
+    // Proposto vazio não é tratado como zero.
+    expect(textoLimpo()).toContain('Sem cenário B para comparar');
+    expect(textoLimpo()).not.toContain('é mais vantajoso');
+
+    preencher('Pró-labore mensal proposto (R$)', '0');
+    expect(textoLimpo()).toContain('é mais vantajoso');
+    preencher('Pró-labore mensal proposto (R$)', '');
+    expect(textoLimpo()).toContain('Sem cenário B para comparar');
+  });
 });

@@ -6,7 +6,11 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/formatters';
-import type { ResultadoSimulacaoPF, SeveridadeAlertaPF } from '@/lib/tributario/pf-vinculada';
+import {
+  PF_SALARIO_MINIMO_2026,
+  type ResultadoSimulacaoPF,
+  type SeveridadeAlertaPF,
+} from '@/lib/tributario/pf-vinculada';
 
 export interface ResultadoPfProps {
   data: ResultadoSimulacaoPF;
@@ -15,6 +19,7 @@ export interface ResultadoPfProps {
     melhorCarga: number;
     cargaAtual: number;
     economia: number;
+    piso: number;
   };
   className?: string;
 }
@@ -147,6 +152,11 @@ export function ResultadoPf({ data, otimizacao, className }: ResultadoPfProps) {
               <strong>{formatCurrency(otimizacao.melhorProLaboreMensal)}/mês</strong> reduz a carga
               anual para <strong>{formatCurrency(otimizacao.melhorCarga)}</strong> — economia de{' '}
               <strong className="text-success">{formatCurrency(otimizacao.economia)}</strong>.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Piso da recomendação: {formatCurrency(otimizacao.piso)}/mês. A sugestão nunca fica
+              abaixo do salário mínimo de 2026 ({formatCurrency(PF_SALARIO_MINIMO_2026)}) ou do
+              pró-labore atual, se este for menor.
             </p>
           </CardContent>
         </Card>

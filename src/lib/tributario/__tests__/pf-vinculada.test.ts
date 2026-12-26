@@ -127,6 +127,22 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     expect(o.economia).toBeCloseTo(66_000 - 13_200, 2);
   });
 
+  it.each([
+    [10_000, 30_000],
+    [5_000, 100_000],
+  ])('não recomenda zerar o pró-labore de %i com dividendos de %i/mês', (pl, dividendos) => {
+    const o = otimizarProLabore({ proLaboreMensal: pl, dividendosMensais: dividendos });
+    expect(o.piso).toBe(1_621);
+    expect(o.melhorProLaboreMensal).toBe(1_621);
+    expect(o.economia).toBeGreaterThan(0);
+  });
+
+  it('usa o pró-labore atual como piso quando é menor que o salário mínimo', () => {
+    const o = otimizarProLabore({ proLaboreMensal: 1_000, dividendosMensais: 30_000 });
+    expect(o.piso).toBe(1_000);
+    expect(o.melhorProLaboreMensal).toBe(1_000);
+  });
+
   it('trata entradas inválidas sem quebrar', () => {
     const r = simularPessoaFisica({ proLaboreMensal: Number.NaN, dividendosMensais: -100 });
     expect(r.rendaTotalAnual).toBe(0);

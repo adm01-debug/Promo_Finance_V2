@@ -40,7 +40,8 @@ export default function PfVinculada() {
     Array.from({ length: 12 }, () => ({ dividendos: 0, irrf: 0 }))
   );
   const [proLaboreAtual, setProLaboreAtual] = useState(0);
-  const [proLaboreMensal, setProLaboreMensal] = useState(0);
+  // null = campo vazio (sem cenário B); 0 = simular sem pró-labore
+  const [proLaboreMensal, setProLaboreMensal] = useState<number | null>(null);
   const [uniformeOpen, setUniformeOpen] = useState(false);
   const [uniformeValor, setUniformeValor] = useState('');
 
@@ -57,9 +58,9 @@ export default function PfVinculada() {
 
   // Comparativo: situação atual vs. outro pró-labore, com a mesma remuneração bruta
   const comparativo = useMemo(() => {
+    if (proLaboreMensal === null) return null;
     const cenarioB = simularPessoaFisica(redistribuirProLabore(paramsPf, proLaboreMensal));
     return {
-      totalAtualImposto: simulacaoPf.totalTributadoAnual,
       totalCenarioBImposto: cenarioB.totalTributadoAnual,
       diferenca: simulacaoPf.totalTributadoAnual - cenarioB.totalTributadoAnual,
       cargaProLabore: cenarioB.irpfProLabore + cenarioB.inss,
@@ -242,8 +243,10 @@ export default function PfVinculada() {
                 type="number"
                 min={0}
                 step={1000}
-                value={proLaboreMensal || ''}
-                onChange={(e) => setProLaboreMensal(Number(e.target.value))}
+                value={proLaboreMensal ?? ''}
+                onChange={(e) =>
+                  setProLaboreMensal(e.target.value === '' ? null : Number(e.target.value))
+                }
               />
             </div>
 
@@ -253,7 +256,7 @@ export default function PfVinculada() {
               <div className="rounded-lg border p-4 space-y-1">
                 <div className="text-xs text-muted-foreground">Cenário A — situação atual</div>
                 <div className="text-2xl font-bold text-destructive">
-                  {formatCurrency(comparativo.totalAtualImposto)}
+                  {formatCurrency(simulacaoPf.totalTributadoAnual)}
                 </div>
                 <div className="text-xs text-muted-foreground">Carga anual do sócio</div>
               </div>
@@ -263,18 +266,22 @@ export default function PfVinculada() {
                   Cenário B — pró-labore + dividendos
                 </div>
                 <div className="text-2xl font-bold">
-                  {formatCurrency(comparativo.totalCenarioBImposto)}
+                  {comparativo ? formatCurrency(comparativo.totalCenarioBImposto) : '—'}
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  Inclui IRPF + INSS do pró-labore ({formatCurrency(comparativo.cargaProLabore)})
+                  {comparativo
+                    ? `Inclui IRPF + INSS do pró-labore (${formatCurrency(comparativo.cargaProLabore)})`
+                    : 'Informe o pró-labore proposto'}
                 </div>
               </div>
 
               <div
                 className={`rounded-lg border p-4 space-y-1 ${
-                  comparativo.diferenca > 0
-                    ? 'border-success bg-success/5'
-                    : 'border-warning bg-warning/5'
+                  !comparativo
+                    ? ''
+                    : comparativo.diferenca > 0
+                      ? 'border-success bg-success/5'
+                      : 'border-warning bg-warning/5'
                 }`}
               >
                 <div className="text-xs text-muted-foreground flex items-center gap-1">
@@ -282,15 +289,17 @@ export default function PfVinculada() {
                 </div>
                 <div
                   className={`text-2xl font-bold ${
-                    comparativo.diferenca > 0 ? 'text-success' : 'text-warning'
+                    !comparativo ? '' : comparativo.diferenca > 0 ? 'text-success' : 'text-warning'
                   }`}
                 >
-                  {formatCurrency(Math.abs(comparativo.diferenca))}
+                  {comparativo ? formatCurrency(Math.abs(comparativo.diferenca)) : '—'}
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  {comparativo.diferenca > 0
-                    ? 'Cenário B é mais vantajoso'
-                    : 'Cenário A é mais vantajoso'}
+                  {!comparativo
+                    ? 'Sem cenário B para comparar'
+                    : comparativo.diferenca > 0
+                      ? 'Cenário B é mais vantajoso'
+                      : 'Cenário A é mais vantajoso'}
                 </div>
               </div>
             </div>

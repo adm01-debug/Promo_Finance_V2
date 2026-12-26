@@ -28,6 +28,8 @@ export const PF_IRPF_LIMITE_REDUTOR_MENSAL = 7_350;
 export const PF_INSS_TETO_MENSAL = 908;
 /** Alíquota conservadora aplicada a "outras rendas" (ganho de capital padrão). */
 export const PF_ALIQUOTA_OUTRAS_RENDAS = 0.15;
+/** Salário mínimo de 2026 (Decreto 12.797/2025): piso do pró-labore recomendado. */
+export const PF_SALARIO_MINIMO_2026 = 1_621;
 
 export type SeveridadeAlertaPF = 'alta' | 'media' | 'baixa';
 
@@ -267,12 +269,22 @@ export function redistribuirProLabore(
 /**
  * Varre combinações de pró-labore para encontrar o ponto de menor carga total do sócio,
  * mantendo constante a remuneração bruta (pró-labore + dividendos).
+ *
+ * Nunca recomenda abaixo do piso: o salário mínimo ou, se menor, o pró-labore
+ * atual informado. Zerar o pró-labore traz risco previdenciário.
  */
 export function otimizarProLabore(
   params: ParametrosSimulacaoPF,
   passo = 1_000
-): { melhorProLaboreMensal: number; melhorCarga: number; cargaAtual: number; economia: number } {
+): {
+  melhorProLaboreMensal: number;
+  melhorCarga: number;
+  cargaAtual: number;
+  economia: number;
+  piso: number;
+} {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
+  const piso = Math.min(proLaboreMensal || PF_SALARIO_MINIMO_2026, PF_SALARIO_MINIMO_2026);
   const base = { ...params, irrfRetidoPorMes: undefined };
   const remuneracaoMensal =
     proLaboreMensal + dividendosDosMeses(params).reduce((a, d) => a + d, 0) / 12;
@@ -282,7 +294,12 @@ export function otimizarProLabore(
   let melhorCarga = atual.totalTributadoAnual;
 
   const incremento = Math.max(500, passo);
-  for (let pl = 0; pl <= remuneracaoMensal; pl += incremento) {
+  // Testa o piso e depois os múltiplos do passo acima dele.
+  for (
+    let pl = piso;
+    pl <= remuneracaoMensal;
+    pl = (Math.floor(pl / incremento) + 1) * incremento
+  ) {
     const cenario = simularPessoaFisica(redistribuirProLabore(base, pl));
     if (cenario.totalTributadoAnual < melhorCarga - 0.01) {
       melhorCarga = cenario.totalTributadoAnual;
@@ -295,5 +312,6 @@ export function otimizarProLabore(
     melhorCarga,
     cargaAtual: atual.totalTributadoAnual,
     economia: Math.max(0, atual.totalTributadoAnual - melhorCarga),
+    piso,
   };
 }
