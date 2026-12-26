@@ -4,7 +4,7 @@ import { Calendar, AlertTriangle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 
 interface ProjecaoDia {
@@ -88,7 +88,7 @@ export const ProjecaoDiariaGrid = memo(function ProjecaoDiariaGrid({
                   >
                     <div className="flex items-center justify-between mb-1 sm:mb-2">
                       <span className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">
-                        {new Date(dia.data).toLocaleDateString('pt-BR', {
+                        {parseDateOnly(dia.data).toLocaleDateString('pt-BR', {
                           weekday: 'short',
                           day: '2-digit',
                         })}

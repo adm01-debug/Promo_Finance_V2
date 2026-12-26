@@ -128,7 +128,7 @@ let flushTimer: ReturnType<typeof setTimeout> | null = null;
 // Rotas que embutem segredo no path. O React Router casa case-insensitive
 // e tolera trailing slash/sub-path — prefixo + toLowerCase cobre todos os
 // casos (mesma regra de isSensitiveRoute em src/lib/navigation.ts).
-const SENSITIVE_PATH_PREFIXES = ['/convite/', '/contador/'];
+const SENSITIVE_PATH_PREFIXES = ['/convite/', '/contador/', '/portal/'];
 
 function pathSemSegredo(pathname: string): string {
   // pathname do URL() mantém %-encoding: '/convite%2F<token>' não casa o

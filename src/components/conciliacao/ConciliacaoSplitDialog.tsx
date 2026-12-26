@@ -216,6 +216,7 @@ export function ConciliacaoSplitDialog({
                       </div>
                     </div>
                     <Input
+                      aria-label="Valor parcial"
                       type="number"
                       step="0.01"
                       min="0"

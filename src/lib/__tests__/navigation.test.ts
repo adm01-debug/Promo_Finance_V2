@@ -134,6 +134,7 @@ describe('pilha reativa e rotas sensíveis', () => {
   it('identifica rotas com token no path', () => {
     expect(isSensitiveRoute('/contador/abc123')).toBe(true);
     expect(isSensitiveRoute('/convite/xyz')).toBe(true);
+    expect(isSensitiveRoute('/portal/xyz')).toBe(true);
     expect(isSensitiveRoute('/clientes/portal-tokens')).toBe(false);
   });
 });

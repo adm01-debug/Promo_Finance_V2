@@ -14,7 +14,7 @@ export default function PerDcompPage() {
         <PageHeader
           title="Per/Dcomp"
           subtitle="Pedidos de Restituição, Ressarcimento e Declaração de Compensação de tributos federais."
-          badge="Cash Management"
+          badge="Gestão de caixa"
           icon={Calculator}
           gradientFrom="from-blue-600"
           gradientVia="via-primary"

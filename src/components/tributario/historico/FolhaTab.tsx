@@ -95,6 +95,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Ano</Label>
             <Input
+              aria-label="Ano"
               type="number"
               value={novo.ano}
               onChange={(e) => setNovo({ ...novo, ano: Number(e.target.value) })}
@@ -106,7 +107,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
               value={String(novo.mes)}
               onValueChange={(v) => setNovo({ ...novo, mes: Number(v) })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Mês">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -121,6 +122,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Salários</Label>
             <Input
+              aria-label="Salários"
               type="number"
               value={novo.salarios}
               onChange={(e) => setNovo({ ...novo, salarios: Number(e.target.value) })}
@@ -129,6 +131,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Pró-labore</Label>
             <Input
+              aria-label="Pró-labore"
               type="number"
               value={novo.pro_labore}
               onChange={(e) => setNovo({ ...novo, pro_labore: Number(e.target.value) })}
@@ -137,6 +140,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Encargos</Label>
             <Input
+              aria-label="Encargos"
               type="number"
               value={novo.encargos}
               onChange={(e) => setNovo({ ...novo, encargos: Number(e.target.value) })}
@@ -145,6 +149,7 @@ export function FolhaTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Funcionários</Label>
             <Input
+              aria-label="Funcionários"
               type="number"
               value={novo.numero_funcionarios}
               onChange={(e) => setNovo({ ...novo, numero_funcionarios: Number(e.target.value) })}

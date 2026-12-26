@@ -108,7 +108,7 @@ export function SimulacaoDialog({
                 value={simForm.tipo_evento}
                 onValueChange={(v) => setSimForm({ ...simForm, tipo_evento: v as TipoEvento })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo de evento">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -123,6 +123,7 @@ export function SimulacaoDialog({
             <div className="space-y-2">
               <Label>{isLote ? 'Valor base' : 'Valor'}</Label>
               <Input
+                aria-label="Valor"
                 type="number"
                 value={simForm.valor}
                 onChange={(e) => setSimForm({ ...simForm, valor: Number(e.target.value) })}
@@ -133,6 +134,7 @@ export function SimulacaoDialog({
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Input
+                aria-label="Descrição"
                 value={simForm.descricao}
                 onChange={(e) => setSimForm({ ...simForm, descricao: e.target.value })}
               />
@@ -143,7 +145,7 @@ export function SimulacaoDialog({
                 value={simForm.categoria_id}
                 onValueChange={(v) => setSimForm({ ...simForm, categoria_id: v })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Categoria (Opcional)">
                   <SelectValue placeholder="Qualquer uma" />
                 </SelectTrigger>
                 <SelectContent>
@@ -168,6 +170,7 @@ export function SimulacaoDialog({
                 <Badge variant="secondary">{simForm.lote_quantidade} eventos</Badge>
               </div>
               <Input
+                aria-label="Quantidade no lote"
                 type="range"
                 min="1"
                 max="20"
@@ -235,7 +238,7 @@ function SingleResultView({
           <div className="min-h-[120px] rounded-lg border border-dashed flex flex-col p-3 bg-muted/10">
             {before?.status === 'sem_regra' ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-4">
-                <X className="h-6 w-6 text-muted-foreground/30 mb-1" />
+                <X className="h-6 w-6 text-muted-foreground/80 mb-1" />
                 <span className="text-[10px] text-muted-foreground">
                   Nenhum lançamento automático configurado para este evento.
                 </span>

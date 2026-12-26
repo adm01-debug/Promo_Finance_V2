@@ -84,7 +84,12 @@ export function AdvancedFiltersPopover({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="icon" className={cn('relative', className)}>
+        <Button
+          aria-label="Filtros"
+          variant="outline"
+          size="icon"
+          className={cn('relative', className)}
+        >
           <CalendarIcon className="h-4 w-4" />
           {activeFiltersCount > 0 && (
             <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-[10px] bg-primary text-primary-foreground">
@@ -260,7 +265,7 @@ export function AdvancedFiltersPopover({
                 updateFilter('tipoCobranca', value === 'all' ? undefined : value)
               }
             >
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger aria-label="Tipo" className="h-9 text-xs">
                 <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent className="bg-popover border border-border z-[60]">
@@ -282,7 +287,7 @@ export function AdvancedFiltersPopover({
                 value={filters.empresaId || 'all'}
                 onValueChange={(value) => updateFilter('empresaId', value)}
               >
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger aria-label="Empresa" className="h-9 text-xs">
                   <SelectValue placeholder="Todas as empresas" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border border-border z-[60]">
@@ -305,7 +310,7 @@ export function AdvancedFiltersPopover({
                 value={filters.contaBancariaId || 'all'}
                 onValueChange={(value) => updateFilter('contaBancariaId', value)}
               >
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger aria-label="Conta" className="h-9 text-xs">
                   <SelectValue placeholder="Todas as contas" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border border-border z-[60]">

@@ -146,7 +146,7 @@ export function CalculadoraTributos() {
           <div className="space-y-2">
             <Label>Tipo de Operação</Label>
             <Select value={tipoOperacao} onValueChange={(v) => setTipoOperacao(v as TipoOperacao)}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de Operação">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -165,7 +165,7 @@ export function CalculadoraTributos() {
             <div className="space-y-2">
               <Label>UF Origem</Label>
               <Select value={ufOrigem} onValueChange={setUfOrigem}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="UF Origem">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -180,7 +180,7 @@ export function CalculadoraTributos() {
             <div className="space-y-2">
               <Label>UF Destino</Label>
               <Select value={ufDestino} onValueChange={setUfDestino}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="UF Destino">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -226,7 +226,7 @@ export function CalculadoraTributos() {
               </span>
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger aria-label="Mais informações">
                     <Info className="h-4 w-4 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
@@ -271,7 +271,7 @@ export function CalculadoraTributos() {
               <Label>Regime Especial</Label>
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger aria-label="Mais informações">
                     <Info className="h-4 w-4 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
@@ -284,7 +284,7 @@ export function CalculadoraTributos() {
               value={regimeEspecial}
               onValueChange={(v) => setRegimeEspecial(v as RegimeEspecial)}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione se aplicável">
                 <SelectValue placeholder="Selecione se aplicável" />
               </SelectTrigger>
               <SelectContent>
@@ -304,7 +304,7 @@ export function CalculadoraTributos() {
               <Label>Imposto Seletivo (IS)</Label>
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger aria-label="Mais informações">
                     <AlertTriangle className="h-4 w-4 text-imposto-seletivo" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
@@ -317,7 +317,7 @@ export function CalculadoraTributos() {
               value={categoriaIS || 'nenhum'}
               onValueChange={(v) => setCategoriaIS(v === 'nenhum' ? undefined : (v as CategoriaIS))}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione se aplicável">
                 <SelectValue placeholder="Selecione se aplicável" />
               </SelectTrigger>
               <SelectContent>
@@ -355,7 +355,11 @@ export function CalculadoraTributos() {
               <Label>Operação de Exportação</Label>
               <p className="text-xs text-muted-foreground">Imunidade tributária</p>
             </div>
-            <Switch checked={isExportacao} onCheckedChange={setIsExportacao} />
+            <Switch
+              aria-label="Operação de Exportação"
+              checked={isExportacao}
+              onCheckedChange={setIsExportacao}
+            />
           </div>
         </CardContent>
       </Card>

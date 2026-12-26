@@ -94,7 +94,7 @@ export function ScoreCell({ conta }: { conta: ContaReceberWithRelations }) {
         >
           {clienteData.score}
         </div>
-        <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mt-1">
+        <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/80 mt-1">
           {getScoreLabel(clienteData.score)}
         </span>
       </div>

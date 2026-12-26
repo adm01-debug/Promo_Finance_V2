@@ -215,7 +215,7 @@ export function BlingNFePanel() {
                 />
               </div>
               <Select value={filtroSituacao} onValueChange={setFiltroSituacao}>
-                <SelectTrigger className="w-full md:w-48">
+                <SelectTrigger aria-label="Situação" className="w-full md:w-48">
                   <SelectValue placeholder="Situação" />
                 </SelectTrigger>
                 <SelectContent>
@@ -229,7 +229,7 @@ export function BlingNFePanel() {
                 </SelectContent>
               </Select>
               <Select value={filtroTipo} onValueChange={setFiltroTipo}>
-                <SelectTrigger className="w-full md:w-40">
+                <SelectTrigger aria-label="Tipo" className="w-full md:w-40">
                   <SelectValue placeholder="Tipo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -243,6 +243,7 @@ export function BlingNFePanel() {
               <div className="flex-1">
                 <Label className="text-xs text-muted-foreground">Data Inicial</Label>
                 <Input
+                  aria-label="Data Inicial"
                   type="date"
                   value={dataInicial}
                   onChange={(e) => setDataInicial(e.target.value)}
@@ -251,6 +252,7 @@ export function BlingNFePanel() {
               <div className="flex-1">
                 <Label className="text-xs text-muted-foreground">Data Final</Label>
                 <Input
+                  aria-label="Data Final"
                   type="date"
                   value={dataFinal}
                   onChange={(e) => setDataFinal(e.target.value)}

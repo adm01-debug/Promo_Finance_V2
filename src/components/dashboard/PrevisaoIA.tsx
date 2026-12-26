@@ -204,7 +204,7 @@ export function PrevisaoIA({ className }: { className?: string }) {
                   Insights de IA
                 </CardTitle>
                 {geradoEm && (
-                  <CardDescription className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60">
+                  <CardDescription className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/80">
                     Análise gerada em {new Date(geradoEm).toLocaleTimeString('pt-BR')}
                   </CardDescription>
                 )}
