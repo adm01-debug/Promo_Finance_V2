@@ -9,7 +9,6 @@ const sentry = {
   captureMessage: vi.fn(),
   setUser: vi.fn(),
   addBreadcrumb: vi.fn(),
-  browserTracingIntegration: vi.fn(() => ({ name: 'BrowserTracing' })),
 };
 
 vi.mock('@sentry/react', () => sentry);
@@ -29,9 +28,12 @@ async function carregarInicializado() {
     beforeSend: (e: Record<string, unknown>) => unknown;
     beforeSendSpan: (s: Record<string, unknown>) => unknown;
     beforeSendTransaction: (e: Record<string, unknown>) => unknown;
-    integrations: (d: unknown[]) => unknown[];
-    dataCollection: { urlQueryParams: boolean };
+    beforeBreadcrumb: (b: Record<string, unknown>) => Record<string, unknown> | null;
+    integrations?: unknown;
+    dataCollection: Record<string, unknown>;
     tracesSampleRate: number;
+    replaysSessionSampleRate: number;
+    replaysOnErrorSampleRate: number;
   };
   return { mod, opts };
 }
@@ -56,6 +58,7 @@ afterEach(() => {
 describe('redactPath', () => {
   it('mascara o token de /convite/ e /contador/, em qualquer caixa', async () => {
     const { redactPath } = await carregar();
+    expect(redactPath('/portal/tok-cliente')).toBe('/portal/[redacted]');
     expect(redactPath('/convite/abc123')).toBe('/convite/[redacted]');
     expect(redactPath('/contador/XYZ-999')).toBe('/contador/[redacted]');
     expect(redactPath('/CONVITE/abc')).toBe('/CONVITE/[redacted]');
@@ -141,7 +144,7 @@ describe('errorTracker — com Sentry inicializado', () => {
       tags: { t: 'v' },
     });
     expect(sentry.captureException).toHaveBeenCalledWith(erro, {
-      user: { id: 'u1', email: 'a@b.c' },
+      user: { id: 'u1' },
       extra: { k: 1 },
       tags: { t: 'v' },
     });
@@ -156,7 +159,7 @@ describe('errorTracker — com Sentry inicializado', () => {
   it('delega captureMessage, setUser e addBreadcrumb', async () => {
     const { mod } = await carregarInicializado();
     mod.errorTracker.captureMessage('oi', 'warning');
-    mod.errorTracker.setUser({ id: 'u2' });
+    mod.errorTracker.setUser({ id: 'u2', email: 'a@b.c', name: 'Maria' });
     mod.errorTracker.addBreadcrumb({ category: 'ui', message: 'clique', data: { x: 1 } });
     expect(sentry.captureMessage).toHaveBeenCalledWith('oi', 'warning');
     expect(sentry.setUser).toHaveBeenCalledWith({ id: 'u2' });
@@ -228,19 +231,19 @@ describe('initSentry', () => {
     expect(console.error).toHaveBeenCalledWith('[ErrorTracker] ERROR: depois');
   });
 
-  it('acrescenta o tracing às integrações padrão em vez de substituí-las', async () => {
+  it('não liga tracing nem gravação de tela e desliga toda a coleta automática', async () => {
     const { opts } = await carregarInicializado();
-    const padrao = [{ name: 'GlobalHandlers' }, { name: 'Dedupe' }];
-    const resultado = opts.integrations(padrao);
-    expect(resultado).toHaveLength(3);
-    expect(resultado.slice(0, 2)).toEqual(padrao);
-    expect(resultado[2]).toEqual({ name: 'BrowserTracing' });
-  });
-
-  it('desliga a coleta de query string e amostra 10% das transações', async () => {
-    const { opts } = await carregarInicializado();
-    expect(opts.dataCollection).toEqual({ urlQueryParams: false });
-    expect(opts.tracesSampleRate).toBe(0.1);
+    expect(opts.integrations).toBeUndefined();
+    expect(opts.tracesSampleRate).toBe(0);
+    expect(opts.replaysSessionSampleRate).toBe(0);
+    expect(opts.replaysOnErrorSampleRate).toBe(0);
+    expect(opts.dataCollection).toMatchObject({
+      userInfo: false,
+      cookies: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      stackFrameVariables: false,
+    });
   });
 });
 
@@ -259,23 +262,23 @@ describe('initSentry — beforeSend', () => {
     const saida = opts.beforeSend(evento) as typeof evento;
     const req = saida.request as Record<string, unknown>;
     expect(req.data).toBeUndefined();
-    expect(req.url).toBe('/convite/[redacted]');
-    expect((req.headers as Record<string, unknown>).Referer).toBe('/contador/[redacted]');
+    expect(req.url).toBe('/convite/[codigo]');
+    expect(req.headers).not.toHaveProperty('Referer');
     expect((req.headers as Record<string, unknown>)['User-Agent']).toBe('x');
-    expect(saida.transaction).toBe('/convite/[redacted]');
+    expect(saida.transaction).toBe('/convite/[codigo]');
     expect(saida.extra).toBeUndefined();
   });
 
-  it('redige breadcrumbs de navegação, de fetch e de console', async () => {
+  it('redige breadcrumbs de navegação e de fetch e descarta a trilha de console', async () => {
     const { opts } = await carregarInicializado();
     const evento = {
       breadcrumbs: [
         { category: 'navigation', data: { from: '/convite/a', to: '/contador/b?z=1' } },
-        { category: 'fetch', data: { url: '/rest/v1/clientes?cpf=111' } },
+        { category: 'fetch', data: { url: '/rest/v1/clientes?nome=ilike.*maria*' } },
+        { category: 'console', message: 'saldo da Maria: 10' },
         {
-          category: 'console',
-          message: 'erro em /convite/tok e depois?',
-          data: { arguments: ['/contador/tok', 42] },
+          category: 'ui.click',
+          message: 'div > button[type="button"][aria-label="Excluir Maria"]',
         },
         { category: 'navigation' },
       ],
@@ -283,13 +286,42 @@ describe('initSentry — beforeSend', () => {
     const saida = opts.beforeSend(evento) as {
       breadcrumbs: { data?: Record<string, unknown>; message?: string }[];
     };
+    expect(saida.breadcrumbs).toHaveLength(4);
     expect(saida.breadcrumbs[0].data).toEqual({
-      from: '/convite/[redacted]',
-      to: '/contador/[redacted]',
+      from: '/convite/[codigo]',
+      to: '/contador/[codigo]',
     });
     expect(saida.breadcrumbs[1].data!.url).toBe('/rest/v1/clientes');
-    expect(saida.breadcrumbs[2].message).toBe('erro em /convite/[redacted] e depois?');
-    expect(saida.breadcrumbs[2].data!.arguments).toEqual(['/contador/[redacted]', 42]);
+    expect(saida.breadcrumbs[2].message).toBe('div > button[type="button"]');
+    expect(opts.beforeBreadcrumb({ category: 'console', message: 'x' })).toBeNull();
+  });
+
+  it('mascara dado de pessoa e financeiro em mensagem, contexts e tags e reduz o usuário ao id', async () => {
+    const { opts } = await carregarInicializado();
+    const saida = opts.beforeSend({
+      message: 'R$ 1.234,56 de ana@x.com, CPF 123.456.789-00, CNPJ 12.345.678/0001-90',
+      exception: {
+        values: [{ value: 'falha em "https://x.co/rest/v1/c?nome=eq.Ana" Key (cpf)=(123)' }],
+      },
+      contexts: { c: { email: 'ana@x.com' } },
+      tags: { quem: 'ana@x.com' },
+      user: { id: 'u1', email: 'ana@x.com', ip_address: '1.2.3.4' },
+    }) as Record<string, any>;
+    expect(saida.message).toBe('[valor] de [email], CPF [cpf], CNPJ [cnpj]');
+    expect(saida.exception.values[0].value).toBe(
+      'falha em "https://x.co/rest/v1/c" Key (cpf)=([valor])'
+    );
+    expect(saida.contexts.c.email).toBe('[email]');
+    expect(saida.tags.quem).toBe('[email]');
+    expect(saida.user).toEqual({ id: 'u1' });
+  });
+
+  it('limita a repetição do mesmo erro por aba', async () => {
+    const { opts } = await carregarInicializado();
+    const erro = () => ({ exception: { values: [{ type: 'Error', value: 'laço' }] } });
+    expect(opts.beforeSend(erro())).not.toBeNull();
+    expect(opts.beforeSend(erro())).not.toBeNull();
+    expect(opts.beforeSend(erro())).toBeNull();
   });
 
   it('redige message, logentry e os values das exceptions', async () => {
@@ -303,9 +335,9 @@ describe('initSentry — beforeSend', () => {
       logentry: { message: string };
       exception: { values: { value: unknown }[] };
     };
-    expect(saida.message).toBe('falha ao abrir /convite/[redacted]');
-    expect(saida.logentry.message).toBe('log de /contador/[redacted]');
-    expect(saida.exception.values[0].value).toBe('erro em /convite/[redacted]');
+    expect(saida.message).toBe('falha ao abrir /convite/[codigo]');
+    expect(saida.logentry.message).toBe('log de /contador/[codigo]');
+    expect(saida.exception.values[0].value).toBe('erro em /convite/[codigo]');
     expect(saida.exception.values[1].value).toBe(7);
   });
 
@@ -324,9 +356,9 @@ describe('initSentry — beforeSend', () => {
       },
     }) as { contexts: { trace: { data: Record<string, unknown> } } };
     const d = saida.contexts.trace.data;
-    expect(d['url.full']).toBe('https://app.local/convite/[redacted]');
-    expect(d['url.path']).toBe('/contador/[redacted]');
-    expect(d['http.request.header.referer']).toEqual(['/convite/[redacted]', 5]);
+    expect(d['url.full']).toBe('https://app.local/convite/[codigo]');
+    expect(d['url.path']).toBe('/contador/[codigo]');
+    expect(d).not.toHaveProperty(['http.request.header.referer']);
     expect(d.outro).toBe('intacto');
   });
 
@@ -343,8 +375,8 @@ describe('initSentry — beforeSendSpan e beforeSendTransaction', () => {
       name: '/convite/tok?a=1',
       attributes: { 'url.full': '/contador/tok', 'url.query': 'a=1' },
     }) as { name: string; attributes: Record<string, unknown> };
-    expect(saida.name).toBe('/convite/[redacted]');
-    expect(saida.attributes['url.full']).toBe('/contador/[redacted]');
+    expect(saida.name).toBe('/convite/[codigo]');
+    expect(saida.attributes['url.full']).toBe('/contador/[codigo]');
   });
 
   it('beforeSendSpan tolera span sem nome e sem attributes', async () => {
@@ -366,15 +398,25 @@ describe('initSentry — beforeSendSpan e beforeSendTransaction', () => {
       request: { url: string };
       spans: { description: unknown; data?: Record<string, unknown> }[];
     };
-    expect(saida.transaction).toBe('/convite/[redacted]');
-    expect(saida.request.url).toBe('/contador/[redacted]');
-    expect(saida.spans[0].description).toBe('/convite/[redacted]');
-    expect(saida.spans[0].data!['url.path']).toBe('/contador/[redacted]');
+    expect(saida.transaction).toBe('/convite/[codigo]');
+    expect(saida.request.url).toBe('/contador/[codigo]');
+    expect(saida.spans[0].description).toBe('/convite/[codigo]');
+    expect(saida.spans[0].data!['url.path']).toBe('/contador/[codigo]');
     expect(saida.spans[1].description).toBe(2);
   });
 
   it('beforeSendTransaction tolera evento sem spans e sem request', async () => {
     const { opts } = await carregarInicializado();
     expect(opts.beforeSendTransaction({})).toEqual({});
+  });
+});
+
+describe('initSentry — dado colado na query', () => {
+  it('não deixa resto de telefone quando o valor da query tem espaço', async () => {
+    const { opts } = await carregarInicializado();
+    const saida = opts.beforeSend({
+      message: 'GET /rest/v1/c?fone=(11) 90783-8179&select=* falhou',
+    }) as { message: string };
+    expect(saida.message).not.toContain('8179');
   });
 });

@@ -4,7 +4,7 @@
 
 - Node.js 22.12+ (`package.json` `engines`); Vercel roda Node 24.x
 - Bun
-- Conta Vercel (time `juca1`)
+- Conta Vercel (time `promo-brindes-2027`)
 - Projeto Supabase: `bwwbeyolnnzppeuhgkcd`
 
 ## Deploy Vercel (produção)
