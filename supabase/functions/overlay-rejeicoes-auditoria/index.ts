@@ -164,6 +164,8 @@ Deno.serve(
         }
         novos.push({
           empresa_id: empresaId,
+          // NOT NULL sem default na tabela; o código da rejeição é o próprio motivo.
+          codigo_rejeicao: r.motivo,
           catalogo: r.catalogo,
           identificador: r.identificador,
           descricao: r.descricao ?? null,
