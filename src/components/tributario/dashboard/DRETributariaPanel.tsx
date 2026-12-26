@@ -61,6 +61,7 @@ export function DRETributariaPanel({ empresaId }: Props) {
           <CardTitle>DRE Tributária</CardTitle>
           <div className="flex items-center gap-2">
             <input
+              aria-label="Período"
               type="month"
               value={periodo}
               onChange={(e) => setPeriodo(e.target.value)}

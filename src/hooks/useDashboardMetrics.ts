@@ -16,7 +16,7 @@ import { useDivergenciasConciliacao } from '@/hooks/useDivergenciasConciliacao';
 import { useBoletos } from '@/hooks/useBoletos';
 import { useCobrancaKPIs } from '@/hooks/useCobrancas';
 import { useAuth } from '@/hooks/useAuth';
-import { toISOLocal } from '@/lib/formatters';
+import { toISOLocal, parseDateOnly } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 export interface DashboardFilters {
@@ -41,18 +41,28 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   const centroCustoSelecionado = normalizeFilterSentinel(centroCustoFilter);
 
   // Dados reais do Supabase
-  const { data: empresas = [], isLoading: loadingEmpresas } = useEmpresas();
-  const { data: centrosCusto = [], isLoading: loadingCC } = useCentrosCusto();
-  const { data: contasBancarias = [], isLoading: loadingBancos } = useContasBancarias();
-  const { data: contasPagarAgregado, isLoading: loadingPagar } = useContasPagar();
+  const empresasQuery = useEmpresas();
+  const { data: empresas = [], isLoading: loadingEmpresas } = empresasQuery;
+  const centrosCustoQuery = useCentrosCusto();
+  const { data: centrosCusto = [], isLoading: loadingCC } = centrosCustoQuery;
+  const contasBancariasQuery = useContasBancarias();
+  const { data: contasBancarias = [], isLoading: loadingBancos } = contasBancariasQuery;
+  const contasPagarQuery = useContasPagar();
+  const { data: contasPagarAgregado, isLoading: loadingPagar } = contasPagarQuery;
   const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasReceberAgregado, isLoading: loadingReceber } = useContasReceber();
+  const contasReceberQuery = useContasReceber();
+  const { data: contasReceberAgregado, isLoading: loadingReceber } = contasReceberQuery;
   const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { data: clientes = [], isLoading: loadingClientes } = useClientes();
-  const { count: aprovacoesPendentes } = useAprovacoesPendentesCount();
-  const { divergencias } = useDivergenciasConciliacao();
-  const { stats: boletosStats, isLoading: loadingBoletos } = useBoletos();
-  const { data: cobrancaKpis, isLoading: loadingCobranca } = useCobrancaKPIs();
+  const clientesQuery = useClientes();
+  const { data: clientes = [], isLoading: loadingClientes } = clientesQuery;
+  const aprovacoesQuery = useAprovacoesPendentesCount();
+  const { count: aprovacoesPendentes } = aprovacoesQuery;
+  const divergenciasQuery = useDivergenciasConciliacao();
+  const { divergencias } = divergenciasQuery;
+  const boletosQuery = useBoletos();
+  const { stats: boletosStats, isLoading: loadingBoletos } = boletosQuery;
+  const cobrancaQuery = useCobrancaKPIs();
+  const { data: cobrancaKpis, isLoading: loadingCobranca } = cobrancaQuery;
 
   // Empresa efetiva para os totais agregados no banco: mesma precedência usada
   // no filtro client-side abaixo (seleção explícita > empresa atual > todas).
@@ -64,14 +74,10 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   // hook (breakdown por centro de custo, top clientes, fluxo projetado,
   // status pie) continuam sobre a lista limitada e herdam o mesmo gap para
   // empresas com >1000 lançamentos abertos — não cobertos por este fix.
-  const { data: totaisPagar, isLoading: loadingTotaisPagar } = useTotaisContasPagar(
-    empresaIdParaTotais,
-    centroCustoSelecionado
-  );
-  const { data: totaisReceber, isLoading: loadingTotaisReceber } = useTotaisContasReceber(
-    empresaIdParaTotais,
-    centroCustoSelecionado
-  );
+  const totaisPagarQuery = useTotaisContasPagar(empresaIdParaTotais, centroCustoSelecionado);
+  const { data: totaisPagar, isLoading: loadingTotaisPagar } = totaisPagarQuery;
+  const totaisReceberQuery = useTotaisContasReceber(empresaIdParaTotais, centroCustoSelecionado);
+  const { data: totaisReceber, isLoading: loadingTotaisReceber } = totaisReceberQuery;
 
   const isLoading =
     loadingEmpresas ||
@@ -155,13 +161,13 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   const inadimplencia = totalReceber > 0 ? (totalVencidasReceber / totalReceber) * 100 : 0;
 
   const venceHojeReceber = contasReceberFiltradas.filter((c) => {
-    const dataVenc = new Date(c.data_vencimento ?? '');
+    const dataVenc = parseDateOnly(c.data_vencimento ?? '');
     dataVenc.setHours(0, 0, 0, 0);
     return dataVenc.getTime() === hoje.getTime() && c.status === 'pendente';
   });
 
   const venceHojePagar = contasPagarFiltradas.filter((c) => {
-    const dataVenc = new Date(c.data_vencimento ?? '');
+    const dataVenc = parseDateOnly(c.data_vencimento ?? '');
     dataVenc.setHours(0, 0, 0, 0);
     return dataVenc.getTime() === hoje.getTime() && c.status === 'pendente';
   });
@@ -326,6 +332,23 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   return {
     // Loading
     isLoading,
+    // Erro: sem as principais o painel não abre; as demais só avisam no topo
+    consultasPrincipais: [
+      empresasQuery,
+      contasBancariasQuery,
+      contasPagarQuery,
+      contasReceberQuery,
+      totaisPagarQuery,
+      totaisReceberQuery,
+    ],
+    consultasSecundarias: [
+      centrosCustoQuery,
+      clientesQuery,
+      aprovacoesQuery,
+      divergenciasQuery,
+      boletosQuery,
+      cobrancaQuery,
+    ],
     // Data sources
     empresas,
     centrosCusto,

@@ -119,6 +119,7 @@ export function HistoricoRow({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
+                    aria-label="Baixar TXT"
                     size="sm"
                     variant="outline"
                     disabled={bloqueada}
@@ -134,6 +135,7 @@ export function HistoricoRow({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
+                    aria-label="Baixar ZIP"
                     size="sm"
                     variant="outline"
                     disabled={bloqueada}

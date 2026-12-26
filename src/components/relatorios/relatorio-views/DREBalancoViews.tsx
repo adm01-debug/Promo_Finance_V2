@@ -9,7 +9,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { AlertTriangle, Users } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { format } from 'date-fns';
 
 export function DREView({ data }: { data: Record<string, unknown> }) {
@@ -18,8 +18,8 @@ export function DREView({ data }: { data: Record<string, unknown> }) {
     <div className="space-y-4">
       {periodo && (
         <div className="text-sm text-muted-foreground">
-          Período: {format(new Date(periodo.inicio), 'dd/MM/yyyy')} a{' '}
-          {format(new Date(periodo.fim), 'dd/MM/yyyy')}
+          Período: {format(parseDateOnly(periodo.inicio), 'dd/MM/yyyy')} a{' '}
+          {format(parseDateOnly(periodo.fim), 'dd/MM/yyyy')}
         </div>
       )}
       <div className="space-y-2 font-mono text-sm">
@@ -163,8 +163,7 @@ export function InadimplenciaView({ data }: { data: Record<string, unknown> }) {
       }
     | undefined;
   const clientes = data.clientes_inadimplentes as
-    | Array<{ nome: string; valor: number; quantidade: number }>
-    | undefined;
+    Array<{ nome: string; valor: number; quantidade: number }> | undefined;
 
   return (
     <div className="space-y-6">

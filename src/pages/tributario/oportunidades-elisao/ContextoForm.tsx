@@ -115,7 +115,7 @@ export function ContextoForm(props: ContextoFormProps) {
         <div>
           <Label>Empresa</Label>
           <Select value={empresaId} onValueChange={setEmpresaId}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Empresa">
               <SelectValue placeholder="Selecione" />
             </SelectTrigger>
             <SelectContent>
@@ -130,7 +130,7 @@ export function ContextoForm(props: ContextoFormProps) {
         <div>
           <Label>Regime atual</Label>
           <Select value={regimeAtual} onValueChange={(v) => setRegimeAtual(v as RegimeAplicavel)}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Regime atual">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -142,15 +142,26 @@ export function ContextoForm(props: ContextoFormProps) {
         </div>
         <div>
           <Label>Patrimônio Líquido (R$)</Label>
-          <Input type="number" value={pl} onChange={(e) => setPl(Number(e.target.value))} />
+          <Input
+            aria-label="Patrimônio Líquido (R$)"
+            type="number"
+            value={pl}
+            onChange={(e) => setPl(Number(e.target.value))}
+          />
         </div>
         <div>
           <Label>Lucro Líquido anual (R$)</Label>
-          <Input type="number" value={lucro} onChange={(e) => setLucro(Number(e.target.value))} />
+          <Input
+            aria-label="Lucro Líquido anual (R$)"
+            type="number"
+            value={lucro}
+            onChange={(e) => setLucro(Number(e.target.value))}
+          />
         </div>
         <div>
           <Label>Importação anual (R$)</Label>
           <Input
+            aria-label="Importação anual (R$)"
             type="number"
             value={importacao}
             onChange={(e) => setImportacao(Number(e.target.value))}
@@ -158,11 +169,17 @@ export function ContextoForm(props: ContextoFormProps) {
         </div>
         <div>
           <Label>Despesas P&D (R$)</Label>
-          <Input type="number" value={pd} onChange={(e) => setPd(Number(e.target.value))} />
+          <Input
+            aria-label="Despesas P&D (R$)"
+            type="number"
+            value={pd}
+            onChange={(e) => setPd(Number(e.target.value))}
+          />
         </div>
         <div>
           <Label>Benefício ICMS anual (R$)</Label>
           <Input
+            aria-label="Benefício ICMS anual (R$)"
             type="number"
             value={beneficioIcms}
             onChange={(e) => setBeneficioIcms(Number(e.target.value))}
@@ -171,6 +188,7 @@ export function ContextoForm(props: ContextoFormProps) {
         <div>
           <Label>Dividendos PF anuais (R$)</Label>
           <Input
+            aria-label="Dividendos PF anuais (R$)"
             type="number"
             value={dividendos}
             onChange={(e) => setDividendos(Number(e.target.value))}

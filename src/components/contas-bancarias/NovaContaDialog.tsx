@@ -105,7 +105,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
           <div className="grid gap-2">
             <Label>Empresa (Tenant CNPJ)</Label>
             <Select value={empresaId} onValueChange={setEmpresaId}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Empresa (Tenant CNPJ)">
                 <SelectValue placeholder="Selecione a empresa" />
               </SelectTrigger>
               <SelectContent>
@@ -120,7 +120,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
           <div className="grid gap-2">
             <Label>Banco</Label>
             <Select value={banco} onValueChange={setBanco}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Banco">
                 <SelectValue placeholder="Selecione o banco" />
               </SelectTrigger>
               <SelectContent>
@@ -136,6 +136,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
             <div className="grid gap-2">
               <Label>Agência</Label>
               <Input
+                aria-label="Agência"
                 placeholder="0000"
                 value={agencia}
                 onChange={(e) => setAgencia(e.target.value)}
@@ -144,6 +145,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
             <div className="grid gap-2">
               <Label>Conta</Label>
               <Input
+                aria-label="Conta"
                 placeholder="00000-0"
                 value={conta}
                 onChange={(e) => setConta(e.target.value)}
@@ -153,7 +155,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
           <div className="grid gap-2">
             <Label>Tipo de Conta</Label>
             <Select value={tipo} onValueChange={setTipo}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de Conta">
                 <SelectValue placeholder="Selecione o tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -165,6 +167,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
           <div className="grid gap-2">
             <Label>Saldo Inicial</Label>
             <Input
+              aria-label="Saldo Inicial"
               type="number"
               placeholder="0,00"
               value={saldo}

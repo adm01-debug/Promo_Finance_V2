@@ -14,7 +14,6 @@ import { ConciliacaoPendentesConteudo } from './ConciliacaoPendentesConteudo';
 
 import type { Dispatch, SetStateAction } from 'react';
 import type { TransacaoExtrato } from '@/hooks/conciliacaoPage.types';
-import type { QueryObserverResult, RefetchOptions } from '@tanstack/react-query';
 interface ConciliacaoPendentesProps {
   statusTab: string;
   setStatusTab: import('react').Dispatch<import('react').SetStateAction<string>>;
@@ -62,7 +61,7 @@ interface ConciliacaoPendentesProps {
     isFetching: boolean;
     isError: boolean;
     error: Error | null;
-    refetch: (options?: RefetchOptions) => Promise<QueryObserverResult<TransacaoExtrato[], Error>>;
+    refetch: () => void;
   };
 }
 

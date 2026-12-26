@@ -60,7 +60,12 @@ async function resolverEmpresaId(divergencia: Divergencia | null): Promise<strin
 export function useDivergenciasConciliacao() {
   const queryClient = useQueryClient();
 
-  const { data: divergencias = [], isLoading } = useQuery({
+  const {
+    data: divergencias = [],
+    isLoading,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['divergencias-conciliacao'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -131,5 +136,5 @@ export function useDivergenciasConciliacao() {
     },
   });
 
-  return { divergencias, isLoading, resolverDivergencia };
+  return { divergencias, isLoading, error, refetch, resolverDivergencia };
 }

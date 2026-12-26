@@ -130,7 +130,7 @@ function AdminErrosFrontendConteudo() {
               />
             </div>
             <Select value={severity} onValueChange={setSeverity}>
-              <SelectTrigger className="md:w-40">
+              <SelectTrigger aria-label="Filtro: Todas severidades" className="md:w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -142,7 +142,7 @@ function AdminErrosFrontendConteudo() {
               </SelectContent>
             </Select>
             <Select value={win} onValueChange={(v) => setWin(v as ErrorWindow)}>
-              <SelectTrigger className="md:w-32">
+              <SelectTrigger aria-label="Período" className="md:w-32">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

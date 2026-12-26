@@ -261,7 +261,7 @@ export function SubscriptionPopover({
         <div className="space-y-1 border-t pt-3">
           <Label className="text-xs">Frequência</Label>
           <Select value={freq} onValueChange={(v) => setFreq(v as SubscriptionFrequencia)}>
-            <SelectTrigger className="h-8 text-xs">
+            <SelectTrigger aria-label="Frequência" className="h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
