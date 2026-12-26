@@ -3,6 +3,7 @@ import { CalendarX, Pencil, Plus, Trash2, TrendingUp } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -50,7 +51,8 @@ export function BenchmarksSetoriaisTab() {
   const [dialogAberto, setDialogAberto] = useState(false);
   const [emEdicao, setEmEdicao] = useState<BenchmarkSetorial | null>(null);
 
-  const { data: itens = [], isLoading, isError, error } = useBenchmarksSetoriais();
+  const consulta = useBenchmarksSetoriais();
+  const { data: itens = [], isLoading, isError } = consulta;
   const criar = useCriarBenchmarkSetorial();
   const atualizar = useAtualizarBenchmarkSetorial();
   const excluir = useExcluirBenchmarkSetorial();
@@ -125,10 +127,10 @@ export function BenchmarksSetoriaisTab() {
               ))}
             </div>
           ) : isError ? (
-            <p className="py-8 text-center text-sm text-destructive">
-              Não foi possível carregar os benchmarks setoriais
-              {error instanceof Error && error.message ? `: ${error.message}` : '.'}
-            </p>
+            <QueryErrorState
+              queries={consulta}
+              title="Não foi possível carregar os benchmarks setoriais"
+            />
           ) : itens.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-muted-foreground font-medium">

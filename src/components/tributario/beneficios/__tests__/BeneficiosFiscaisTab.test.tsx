@@ -13,9 +13,16 @@ if (!Element.prototype.scrollIntoView) {
 }
 
 const mutateCriar = vi.fn();
+const refetch = vi.fn();
 const mutateAtualizar = vi.fn();
 const mutateExcluir = vi.fn();
-let estado: { data: unknown[]; isLoading: boolean; isError: boolean; error: unknown } = {
+let estado: {
+  data: unknown[];
+  isLoading: boolean;
+  isError: boolean;
+  error: unknown;
+  refetch?: () => void;
+} = {
   data: [],
   isLoading: false,
   isError: false,
@@ -85,11 +92,12 @@ describe('BeneficiosFiscaisTab', () => {
     const { rerender } = render(<BeneficiosFiscaisTab />);
     expect(screen.getByLabelText('Carregando benefícios fiscais')).toBeInTheDocument();
 
-    estado = { data: [], isLoading: false, isError: true, error: new Error('boom') };
+    estado = { data: [], isLoading: false, isError: true, error: new Error('boom'), refetch };
     rerender(<BeneficiosFiscaisTab />);
-    expect(
-      screen.getByText(/Não foi possível carregar os benefícios fiscais: boom/)
-    ).toBeInTheDocument();
+    expect(screen.getByText('Não foi possível carregar os benefícios fiscais')).toBeInTheDocument();
+    expect(screen.getByText(/boom/)).toBeInTheDocument();
+    screen.getByRole('button', { name: /Tentar novamente/ }).click();
+    expect(refetch).toHaveBeenCalledTimes(1);
 
     estado = { data: [], isLoading: false, isError: false, error: null };
     rerender(<BeneficiosFiscaisTab />);

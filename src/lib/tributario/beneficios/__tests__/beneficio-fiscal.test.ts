@@ -51,10 +51,13 @@ describe('validarBeneficioForm', () => {
     });
   });
 
-  it('percentual vazio vira null e UF vazia vira null', () => {
-    const r = com({ percentual: '', uf: '' });
+  it('percentual vazio vira null', () => {
+    const r = com({ percentual: '' });
     expect(r.ok && r.valor.percentual).toBeNull();
-    expect(r.ok && r.valor.uf).toBeNull();
+  });
+
+  it('exige a UF: benefício sem UF não aparece em nenhuma consulta', () => {
+    expect(errosDe(com({ uf: '' })).uf).toBe('Selecione a UF.');
   });
 
   it('rejeita percentual fora de 0 a 100 e não numérico', () => {
@@ -74,7 +77,7 @@ describe('validarBeneficioForm', () => {
     expect(erros.codigo).toMatch(/Informe o código/);
     expect(erros.nome).toMatch(/Informe o nome/);
     expect(erros.tipo).toBe('Selecione o tipo.');
-    expect(erros.uf).toBe('UF inválida.');
+    expect(erros.uf).toBe('Selecione a UF.');
   });
 
   it('valida a vigência (fim >= início, início obrigatório)', () => {
