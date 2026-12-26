@@ -1,6 +1,6 @@
 -- ============================================================
 -- pgTAP: alçada de pagamento por papel, com soma do dia e valor assinado
--- (migration 20261228150000_alcada_diretora_financeira_e_soma_do_dia.sql)
+-- (migration 20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/alcada_diretora_financeira.test.sql
 -- Postgres descartável, dentro de BEGIN/ROLLBACK.
 -- ============================================================
