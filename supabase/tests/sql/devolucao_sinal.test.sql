@@ -41,7 +41,7 @@ DO $$ BEGIN
   END IF;
 END $$;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
-SELECT coord, 'coordenador_financeiro' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
+SELECT coord, 'diretora_financeira' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
 
 CREATE FUNCTION pg_temp.como(p_user uuid) RETURNS void LANGUAGE sql AS $$
   SELECT set_config('request.jwt.claim.sub', p_user::text, true),
