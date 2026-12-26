@@ -110,8 +110,8 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                     size="sm"
                     className="bg-background/20 hover:bg-background/30 border-0"
                     onClick={handleSync}
-                    disabled={isSyncing || !isOnline || totalPendentes === 0}
-                    title={!isOnline ? 'Aguarde a conexão voltar para sincronizar' : undefined}
+                    disabled={isSyncing || totalPendentes === 0}
+                    title={totalPendentes === 0 ? 'Nada pendente para sincronizar' : undefined}
                   >
                     <RefreshCw className={cn('h-4 w-4 mr-1.5', isSyncing && 'animate-spin')} />
                     {isSyncing ? 'Sincronizando...' : 'Sincronizar'}

@@ -13,7 +13,7 @@ const TABLES = new Set([
   'transacoes_bancarias',
   'contas_pagar',
   'contas_receber',
-  'contatos',
+  'contatos_financeiros',
 ]);
 
 /**
