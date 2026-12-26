@@ -55,9 +55,9 @@ export function PrevisaoIAAlertas({ alertas }: Props) {
     <motion.div variants={itemVariants}>
       <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden">
         <CardHeader className="pb-4 border-b border-line">
-          <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             <AlertTriangle className="h-4 w-4 text-primary" />
-            Neural Sentinel: Threat Matrix
+            Alertas de risco
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6">
@@ -100,7 +100,7 @@ export function PrevisaoIAAlertas({ alertas }: Props) {
                 </div>
                 <div className="space-y-1">
                   <p className="text-lg font-black tracking-tight">System Secured</p>
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
+                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/80">
                     Zero active threats detected in matrix
                   </p>
                 </div>

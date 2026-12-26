@@ -288,6 +288,7 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
             </span>
             <div className="flex gap-1">
               <Button
+                aria-label="Página anterior"
                 size="sm"
                 variant="outline"
                 disabled={pagina <= 1}
@@ -296,6 +297,7 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
                 <ChevronLeft className="h-3 w-3" />
               </Button>
               <Button
+                aria-label="Próxima página"
                 size="sm"
                 variant="outline"
                 disabled={pagina >= totalPaginas}

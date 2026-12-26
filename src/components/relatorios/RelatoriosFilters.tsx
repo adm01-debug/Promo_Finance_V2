@@ -64,6 +64,7 @@ export function RelatoriosFilters({
           <div className="space-y-2">
             <Label>Data Início</Label>
             <Input
+              aria-label="Data Início"
               type="date"
               value={periodoInicio}
               onChange={(e) => onPeriodoInicioChange(e.target.value)}
@@ -72,6 +73,7 @@ export function RelatoriosFilters({
           <div className="space-y-2">
             <Label>Data Fim</Label>
             <Input
+              aria-label="Data Fim"
               type="date"
               value={periodoFim}
               onChange={(e) => onPeriodoFimChange(e.target.value)}
@@ -80,7 +82,7 @@ export function RelatoriosFilters({
           <div className="space-y-2">
             <Label>Empresa</Label>
             <Select value={empresaSelecionada} onValueChange={onEmpresaChange}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Empresa">
                 <SelectValue placeholder="Todas" />
               </SelectTrigger>
               <SelectContent>
@@ -96,7 +98,7 @@ export function RelatoriosFilters({
           <div className="space-y-2">
             <Label>Conta Bancária</Label>
             <Select value={contaSelecionada} onValueChange={onContaChange}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Conta Bancária">
                 <SelectValue placeholder="Todas" />
               </SelectTrigger>
               <SelectContent>

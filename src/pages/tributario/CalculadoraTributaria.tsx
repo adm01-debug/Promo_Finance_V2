@@ -168,7 +168,7 @@ export default function CalculadoraTributaria() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Calculator className="h-6 w-6 text-primary" /> Calculadora Tributária em Tempo Real
@@ -180,7 +180,7 @@ export default function CalculadoraTributaria() {
         </div>
         <div className="flex flex-wrap gap-2 items-center">
           <Select value={empresaId} onValueChange={setEmpresaId}>
-            <SelectTrigger className="w-52 h-9">
+            <SelectTrigger aria-label="Selecionar empresa" className="w-52 h-9">
               <SelectValue placeholder="Selecionar empresa" />
             </SelectTrigger>
             <SelectContent>
@@ -195,6 +195,7 @@ export default function CalculadoraTributaria() {
             <Database className="h-3.5 w-3.5 text-muted-foreground" />
             <Label className="text-xs">Usar dados reais</Label>
             <Switch
+              aria-label="Usar dados reais"
               checked={usarDadosReais}
               onCheckedChange={setUsarDadosReais}
               disabled={!empresaId || fetchingReais}

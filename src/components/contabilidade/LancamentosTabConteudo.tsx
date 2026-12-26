@@ -89,13 +89,16 @@ export function LancamentosTabConteudo({
             placeholder="Buscar por histórico ou nº do lançamento..."
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            className="h-14 pl-12 bg-card/5 border-line rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
+            className="h-14 pl-12 bg-card/5 border-line rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/80"
           />
         </div>
 
         <div className="flex items-center gap-3">
           <Select value={preset} onValueChange={(v) => handlePreset(v as DatePreset)}>
-            <SelectTrigger className="h-12 w-[180px] rounded-2xl border-line bg-card/5 font-bold">
+            <SelectTrigger
+              aria-label="Filtro: Todo o período"
+              className="h-12 w-[180px] rounded-2xl border-line bg-card/5 font-bold"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">

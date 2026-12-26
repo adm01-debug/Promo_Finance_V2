@@ -156,11 +156,21 @@ export function EvidenciasTab() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-medium">Início</label>
-              <Input type="date" value={inicio} onChange={(e) => setInicio(e.target.value)} />
+              <Input
+                aria-label="Início"
+                type="date"
+                value={inicio}
+                onChange={(e) => setInicio(e.target.value)}
+              />
             </div>
             <div>
               <label className="text-sm font-medium">Fim</label>
-              <Input type="date" value={fim} onChange={(e) => setFim(e.target.value)} />
+              <Input
+                aria-label="Fim"
+                type="date"
+                value={fim}
+                onChange={(e) => setFim(e.target.value)}
+              />
             </div>
           </div>
           <div>

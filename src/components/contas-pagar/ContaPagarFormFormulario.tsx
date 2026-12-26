@@ -150,7 +150,7 @@ export function ContaPagarFormFormulario({
                 exit={{ opacity: 0, y: -10 }}
               >
                 <Select onValueChange={handleFornecedorSelect} value={form.watch('fornecedor_id')}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Selecione um fornecedor">
                     <SelectValue placeholder="Selecione um fornecedor" />
                   </SelectTrigger>
                   <SelectContent>
