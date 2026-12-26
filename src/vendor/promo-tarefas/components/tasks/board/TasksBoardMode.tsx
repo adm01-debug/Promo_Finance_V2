@@ -133,6 +133,7 @@ export function TasksBoardMode({
     const aoRedimensionar = () => atualizarBordas();
     window.addEventListener('resize', aoRedimensionar);
     const Observador = typeof ResizeObserver === 'undefined' ? null : ResizeObserver;
+    // lgtm[js/superfluous-trailing-arguments] ResizeObserver exige callback: API do DOM.
     const observador = trilho && Observador ? new Observador(aoRedimensionar) : null;
     if (trilho && observador) observador.observe(trilho);
     return () => {
