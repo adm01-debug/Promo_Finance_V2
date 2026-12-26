@@ -8,8 +8,11 @@ import {
   formatarCnpj,
   mesesDesde,
   normalizarCnpj,
+  pendenciaDaDecisao,
+  valorDoSinal,
   vinculoDesatualizado,
 } from './regras.ts';
+import { CreditoAnaliseSchema, CreditoSolicitacaoSchema } from './schemas.ts';
 
 const HOJE = new Date('2026-11-26T12:00:00Z');
 
@@ -225,3 +228,94 @@ Deno.test('aprovar com limite só é liberado quando há destino para gravar', (
     null
   );
 });
+
+const APROVACAO = {
+  decisao: 'aprovado' as const,
+  clienteNovo: true,
+  sinalPercentual: 30,
+  modoFiscal: 'venda_na_saida',
+  modoFiscalAlinhado: true,
+};
+
+Deno.test('aprovar cliente novo exige sinal, modo fiscal e alinhamento com o vendedor', () => {
+  assertEquals(pendenciaDaDecisao(APROVACAO), null);
+  assertEquals(
+    pendenciaDaDecisao({ ...APROVACAO, sinalPercentual: undefined }),
+    'sinal_obrigatorio'
+  );
+  assertEquals(pendenciaDaDecisao({ ...APROVACAO, modoFiscal: null }), 'modo_fiscal_obrigatorio');
+  assertEquals(
+    pendenciaDaDecisao({ ...APROVACAO, modoFiscalAlinhado: false }),
+    'modo_fiscal_sem_alinhamento'
+  );
+});
+
+Deno.test('cliente recorrente aprova sem sinal, mas não sem modo fiscal', () => {
+  const recorrente = { ...APROVACAO, clienteNovo: false, sinalPercentual: null };
+  assertEquals(pendenciaDaDecisao(recorrente), null);
+  assertEquals(pendenciaDaDecisao({ ...recorrente, modoFiscal: null }), 'modo_fiscal_obrigatorio');
+});
+
+Deno.test('recusar exige o tipo do motivo e a explicação', () => {
+  const recusa = { decisao: 'reprovado' as const, clienteNovo: true };
+  assertEquals(pendenciaDaDecisao({ ...recusa, parecer: 'x' }), 'motivo_recusa_obrigatorio');
+  assertEquals(
+    pendenciaDaDecisao({ ...recusa, motivoRecusa: 'margem', parecer: '  ' }),
+    'parecer_obrigatorio'
+  );
+  assertEquals(
+    pendenciaDaDecisao({ ...recusa, motivoRecusa: 'margem', parecer: 'margem baixa' }),
+    null
+  );
+});
+
+Deno.test('valor do sinal em centavos exatos', () => {
+  assertEquals(valorDoSinal(1000, 30), 300);
+  assertEquals(valorDoSinal(999.99, 33.33), 333.3);
+  assertEquals(valorDoSinal(1234.56, 100), 1234.56);
+  assertEquals(valorDoSinal(null, 30), null);
+  assertEquals(valorDoSinal(1000, null), null);
+});
+
+Deno.test('schema da decisão: faixa do sinal e modos fiscais aceitos', () => {
+  const base = {
+    action: 'decidir',
+    analise_id: '11111111-1111-4111-8111-111111111111',
+    decisao: 'aprovado',
+  };
+  const aceita = (extra: Record<string, unknown>) =>
+    CreditoAnaliseSchema.safeParse({ ...base, ...extra }).success;
+  for (const pct of [0.01, 29.99, 33.33, 50, 100])
+    assertEquals(aceita({ sinal_percentual: pct }), true);
+  for (const pct of [0, -1, 100.01, 33.333]) assertEquals(aceita({ sinal_percentual: pct }), false);
+  assertEquals(aceita({ modo_fiscal: 'remessa_e_venda_apos_entrega' }), true);
+  assertEquals(aceita({ modo_fiscal: 'venda_a_ordem' }), false);
+});
+
+Deno.test(
+  'solicitação antiga do Champions continua aceita; margem e aprovação são opcionais',
+  () => {
+    const envelope = (extra: Record<string, unknown>) => ({
+      event: 'credito.solicitado',
+      correlation_key: 'k',
+      payload: { pedido_id: 'p', cliente: {}, ...extra },
+    });
+    assertEquals(CreditoSolicitacaoSchema.safeParse(envelope({})).success, true);
+    assertEquals(
+      CreditoSolicitacaoSchema.safeParse(
+        envelope({
+          cliente_novo: false,
+          modo_fiscal_sugerido: 'venda_na_saida',
+          margem: { multiplo_custo: 1.8, abaixo_de_2x: true },
+          aprovacao_comercial: { motivo: 'cliente estratégico' },
+        })
+      ).success,
+      true
+    );
+    // Aprovação sem motivo não serve ao Financeiro, que decide vendo o motivo.
+    assertEquals(
+      CreditoSolicitacaoSchema.safeParse(envelope({ aprovacao_comercial: { motivo: '' } })).success,
+      false
+    );
+  }
+);

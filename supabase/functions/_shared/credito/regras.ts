@@ -193,3 +193,43 @@ export function escolherCadastroDoCnpj<T extends { empresa_id: string | null }>(
   }
   return candidatos[0];
 }
+
+/**
+ * O que falta para registrar a decisão (o banco repete a regra em gatilho).
+ * Sinal do cliente novo é definido caso a caso pelo Financeiro e o modo fiscal é
+ * definido por pedido, combinado com o vendedor: nada aqui sugere valor.
+ */
+export function pendenciaDaDecisao(params: {
+  decisao: 'aprovado' | 'reprovado';
+  clienteNovo: boolean;
+  sinalPercentual?: number | null;
+  modoFiscal?: string | null;
+  modoFiscalAlinhado?: boolean;
+  motivoRecusa?: string | null;
+  parecer?: string | null;
+}):
+  | 'sinal_obrigatorio'
+  | 'modo_fiscal_obrigatorio'
+  | 'modo_fiscal_sem_alinhamento'
+  | 'motivo_recusa_obrigatorio'
+  | 'parecer_obrigatorio'
+  | null {
+  if (params.decisao === 'reprovado') {
+    if (!params.motivoRecusa) return 'motivo_recusa_obrigatorio';
+    return (params.parecer ?? '').trim() ? null : 'parecer_obrigatorio';
+  }
+  if (params.clienteNovo && params.sinalPercentual == null) return 'sinal_obrigatorio';
+  if (!params.modoFiscal) return 'modo_fiscal_obrigatorio';
+  return params.modoFiscalAlinhado ? null : 'modo_fiscal_sem_alinhamento';
+}
+
+/** Valor do sinal em reais, a partir do percentual que o Financeiro definiu. */
+export function valorDoSinal(
+  valorPedido: number | null | undefined,
+  percentual: number | null | undefined
+): number | null {
+  if (valorPedido == null || percentual == null) return null;
+  // Em centavos inteiros: 1.005 * 100 em ponto flutuante perderia um centavo.
+  const centavos = Math.round(valorPedido * 100);
+  return Math.round((centavos * Math.round(percentual * 100)) / 10_000) / 100;
+}
