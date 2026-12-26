@@ -7,7 +7,6 @@
     "npm:@dnd-kit/sortable@10": "10.0.0_@dnd-kit+core@6.3.1__react@19.3.1__react-dom@19.3.1___react@19.3.1_react@19.3.1_react-dom@19.3.1__react@19.3.1",
     "npm:@dnd-kit/utilities@^3.2.2": "3.2.2_react@19.3.1",
     "npm:@dyad-sh/react-vite-component-tagger@0.9": "0.9.0_vite@8.3.8__@types+node@20.19.43__esbuild@0.28.2_@types+node@20.19.43_esbuild@0.28.2",
-    "npm:@hello-pangea/dnd@^18.0.1": "18.0.1_react@19.3.1_react-dom@19.3.1__react@19.3.1_@types+react@19.3.0",
     "npm:@hookform/resolvers@5.2.2": "5.2.2_react-hook-form@7.92.0__@types+react@19.3.0__react@19.3.1_@types+react@19.3.0_react@19.3.1",
     "npm:@lovable.dev/cloud-auth-js@1": "1.3.0_react@19.3.1",
     "npm:@playwright/test@^1.58.2": "1.65.1",
@@ -94,7 +93,6 @@
     "npm:ogl@^1.0.11": "1.0.11",
     "npm:pdf-lib@1.17.1": "1.17.1",
     "npm:postcss@^8.5.31": "8.5.33",
-    "npm:postgres@3.4.5": "3.4.5",
     "npm:prettier-plugin-tailwindcss@~0.5.9": "0.5.14_prettier@3.10.1",
     "npm:prettier@^3.10.1": "3.10.1",
     "npm:react-day-picker@^10.0.2": "10.0.2_@types+react@19.3.0_react@19.3.1",
@@ -645,18 +643,6 @@
       "integrity": "sha512-QuQDBRRcm1Q8AbSac2W1YElurOhprj3Iko/o+P1fJxUWS4rOGKMVli98OXS7uo4z+cKAif6a+L9bcZFSyauQpQ==",
       "dependencies": [
         "type-fest@4.41.0"
-      ]
-    },
-    "@hello-pangea/dnd@18.0.1_react@19.3.1_react-dom@19.3.1__react@19.3.1_@types+react@19.3.0": {
-      "integrity": "sha512-xojVWG8s/TGrKT1fC8K2tIWeejJYTAeJuj36zM//yEm/ZrnZUSFGS15BpO+jGZT1ybWvyXmeDJwPYb4dhWlbZQ==",
-      "dependencies": [
-        "@babel/runtime",
-        "css-box-model",
-        "raf-schd",
-        "react",
-        "react-dom",
-        "react-redux",
-        "redux"
       ]
     },
     "@hookform/resolvers@5.2.2_react-hook-form@7.92.0__@types+react@19.3.0__react@19.3.1_@types+react@19.3.0_react@19.3.1": {
@@ -3020,12 +3006,6 @@
         "which"
       ]
     },
-    "css-box-model@1.2.1": {
-      "integrity": "sha512-a7Vr4Q/kd/aw96bnJG332W9V9LkJO69JRcaCYDUqjp6/z0w6VcZjgAcTbgFxEPfBgdnAwlh3iwu+hLopa+flJw==",
-      "dependencies": [
-        "tiny-invariant"
-      ]
-    },
     "css-line-break@2.1.0": {
       "integrity": "sha512-FHcKFCZcAha3LwfVBhCQbW2nCNbkZXn7KVUJcsT5/P8YmfsVja0FMPJr0B903j/E69HUphKiV9iQArX8SDYA4w==",
       "dependencies": [
@@ -5293,9 +5273,6 @@
         "source-map-js"
       ]
     },
-    "postgres@3.4.5": {
-      "integrity": "sha512-cDWgoah1Gez9rN3H4165peY9qfpEo+SA61oQv65O3cRUE1pOEoJWwddwcqKE8XZYjbblOJlYDlLV4h67HrEVDg=="
-    },
     "powershell-utils@0.2.1": {
       "integrity": "sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A=="
     },
@@ -5348,9 +5325,6 @@
     },
     "queue-microtask@1.2.3": {
       "integrity": "sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A=="
-    },
-    "raf-schd@4.0.3": {
-      "integrity": "sha512-tQkJl2GRWh83ui2DiPTJz9wEiMN20syf+5oKfB03yYP7ioZcJwsIK8FjrtLwH1m7C7e+Tt2yYBlrOpdT+dyeIQ=="
     },
     "raf@3.4.1": {
       "integrity": "sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==",
@@ -6878,7 +6852,6 @@
         "npm:@dnd-kit/sortable@10",
         "npm:@dnd-kit/utilities@^3.2.2",
         "npm:@dyad-sh/react-vite-component-tagger@0.9",
-        "npm:@hello-pangea/dnd@^18.0.1",
         "npm:@hookform/resolvers@5.2.2",
         "npm:@lovable.dev/cloud-auth-js@1",
         "npm:@playwright/test@^1.58.2",

@@ -72,6 +72,7 @@ export default function ContasBancarias() {
   const [selectedEmpresa, setSelectedEmpresa] = useState<string>('all');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaBancaria | null>(null);
+  const [contaEmEdicao, setContaEmEdicao] = useState<ContaBancaria | null>(null);
   const [isDeleting] = useState(false);
   const [transferenciaOpen, setTransferenciaOpen] = useState(false);
   const [regrasOpen, setRegrasOpen] = useState(false);
@@ -294,6 +295,7 @@ export default function ContasBancarias() {
                 bancoIcon={info.icon}
                 bancoColor={info.color}
                 onDelete={handleOpenDeleteDialog}
+                onEdit={setContaEmEdicao}
               />
             );
           })
@@ -334,6 +336,17 @@ export default function ContasBancarias() {
         isLoading={isDeleting}
         onConfirm={handleDeleteConta}
       />
+
+      {contaEmEdicao && (
+        <NovaContaDialog
+          key={contaEmEdicao.id}
+          open
+          onOpenChange={(aberto) => !aberto && setContaEmEdicao(null)}
+          empresas={empresas}
+          bancos={Object.keys(bancoLogos)}
+          contaEmEdicao={contaEmEdicao}
+        />
+      )}
 
       <TransferenciaDialog open={transferenciaOpen} onOpenChange={setTransferenciaOpen} />
       <RegrasConciliacaoDialog open={regrasOpen} onOpenChange={setRegrasOpen} />
