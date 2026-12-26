@@ -41,25 +41,6 @@ vi.mock('@/components/ui/select', () => ({
   ),
 }));
 
-vi.mock('@/components/ui/checkbox', () => ({
-  Checkbox: ({
-    id,
-    checked,
-    onCheckedChange,
-  }: {
-    id: string;
-    checked: boolean;
-    onCheckedChange: (v: boolean) => void;
-  }) => (
-    <input
-      id={id}
-      type="checkbox"
-      checked={checked}
-      onChange={(e) => onCheckedChange(e.target.checked)}
-    />
-  ),
-}));
-
 import { AnaliseCreditoPanel } from '../AnaliseCreditoPanel';
 
 const analise = (extra: Partial<AnaliseCredito> = {}): AnaliseCredito =>

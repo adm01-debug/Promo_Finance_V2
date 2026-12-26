@@ -285,7 +285,7 @@ export function DialogoAnalise({
               <Checkbox
                 id="credito-modo-alinhado"
                 checked={alinhado}
-                onCheckedChange={(v) => setAlinhado(v === true)}
+                onChange={(e) => setAlinhado(e.target.checked)}
               />
               <Label htmlFor="credito-modo-alinhado">
                 Combinei o modo fiscal com o vendedor
