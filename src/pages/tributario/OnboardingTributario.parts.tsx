@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import type { CnpjaData } from '@/hooks/useCnpjaLookup';
+import { HEADER_FATURAMENTO, HEADER_FOLHA } from '@/lib/csv-importer';
 import { regimeLabel } from './OnboardingTributario.helpers';
 
 export type Step = 1 | 2 | 3 | 4;
@@ -127,15 +128,19 @@ export function InfoRow({ label, value, mono }: { label: string; value: string; 
 }
 
 export function StepImportarHistorico({
+  empresaId,
   onVoltar,
   onAvancar,
   onPular,
 }: {
+  empresaId: string;
   onVoltar: () => void;
   onAvancar: () => void;
   onPular: () => void;
 }) {
   const navigate = useNavigate();
+  const irParaImportacao = (aba: 'faturamento' | 'folha') =>
+    navigate(`/tributario/historico-financeiro?empresa=${empresaId}&aba=${aba}`);
   return (
     <motion.div
       key="step-3"
@@ -161,14 +166,14 @@ export function StepImportarHistorico({
               <CardHeader>
                 <CardTitle className="text-base">Faturamento mensal</CardTitle>
                 <CardDescription className="text-xs">
-                  CSV com colunas: ano, mês, receita_bruta, receita_servicos.
+                  CSV com colunas: {HEADER_FATURAMENTO.join(', ')}.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <Button
                   variant="outline"
                   className="w-full"
-                  onClick={() => navigate('/tributario/dashboard')}
+                  onClick={() => irParaImportacao('faturamento')}
                 >
                   Ir para importação
                 </Button>
@@ -179,14 +184,17 @@ export function StepImportarHistorico({
               <CardHeader>
                 <CardTitle className="text-base">Folha de pagamento</CardTitle>
                 <CardDescription className="text-xs">
-                  CSV com colunas: ano, mês, total_folha, encargos.
+                  {/* numero_funcionarios é a única opcional no importador. */}
+                  CSV com colunas:{' '}
+                  {HEADER_FOLHA.filter((c) => c !== 'numero_funcionarios').join(', ')}{' '}
+                  (numero_funcionarios é opcional).
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <Button
                   variant="outline"
                   className="w-full"
-                  onClick={() => navigate('/tributario/dashboard')}
+                  onClick={() => irParaImportacao('folha')}
                 >
                   Ir para importação
                 </Button>

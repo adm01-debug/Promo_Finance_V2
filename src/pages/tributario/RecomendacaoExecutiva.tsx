@@ -2,7 +2,7 @@
 // Resumo executivo do regime ótimo + 3 cenários ranqueados
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -43,14 +43,21 @@ const REGIME_LABEL: Record<RegimeTributario, string> = {
 const formatBRL = (n: number) =>
   n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
+const AVISO_SEM_HISTORICO =
+  'Sem faturamento cadastrado: a recomendação usa valores de exemplo, não os da empresa.';
+
 const formatPct = (n: number) => `${n.toFixed(2)}%`;
 
 export default function RecomendacaoExecutiva() {
   const navigate = useNavigate();
   const { data: empresas = [] } = useAllEmpresas();
-  const [empresaId, setEmpresaId] = useState<string | undefined>();
-  const { resultado, regimeAtual, setRegimeAtual, parametros, salvarSimulacao, isRecomendacaoIA } =
+  const empresaDaUrl = useSearchParams()[0].get('empresa') ?? undefined; // onboarding
+  const [empresaId, setEmpresaId] = useState<string | undefined>(empresaDaUrl);
+  const { resultado, regimeAtual, setRegimeAtual, parametros, salvarSimulacao, ...sim } =
     useSimulacaoRegimes({ empresaId });
+  const alertas = sim.faturamentoMensal.length
+    ? resultado.alertas
+    : [AVISO_SEM_HISTORICO, ...resultado.alertas];
   const gerarPdf = useGerarPdfTributario();
   const enviarBitrix = useEnviarBitrix24Tributario();
 
@@ -153,7 +160,7 @@ export default function RecomendacaoExecutiva() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <Badge variant="default">Regime recomendado</Badge>
-                {isRecomendacaoIA && (
+                {sim.isRecomendacaoIA && (
                   <Badge
                     variant="outline"
                     className="bg-primary/5 text-primary border-primary/20 animate-pulse"
@@ -205,9 +212,9 @@ export default function RecomendacaoExecutiva() {
       </Card>
 
       {/* Alertas */}
-      {resultado.alertas.length > 0 && (
+      {alertas.length > 0 && (
         <div className="space-y-2">
-          {resultado.alertas.map((alerta, i) => (
+          {alertas.map((alerta, i) => (
             <Alert key={i} variant="default">
               <AlertTriangle className="h-4 w-4" aria-hidden />
               <AlertDescription>{alerta}</AlertDescription>

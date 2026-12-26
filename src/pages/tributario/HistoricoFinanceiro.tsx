@@ -2,6 +2,7 @@
 // Modularizado — tabs extraídos para components/tributario/historico/
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
@@ -19,7 +20,11 @@ import { DreMensalTab } from '@/components/tributario/historico/DreMensalTab';
 
 export default function HistoricoFinanceiro() {
   const { data: empresas = [] } = useAllEmpresas();
-  const [empresaId, setEmpresaId] = useState<string | undefined>();
+  // `?empresa=&aba=` vêm do onboarding tributário.
+  const [params] = useSearchParams();
+  const [empresaId, setEmpresaId] = useState<string | undefined>(
+    params.get('empresa') ?? undefined
+  );
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6">
@@ -54,7 +59,7 @@ export default function HistoricoFinanceiro() {
       </Card>
 
       {empresaId && (
-        <Tabs defaultValue="faturamento">
+        <Tabs defaultValue={params.get('aba') === 'folha' ? 'folha' : 'faturamento'}>
           <TabsList>
             <TabsTrigger value="faturamento">Faturamento Mensal</TabsTrigger>
             <TabsTrigger value="folha">Folha de Pagamento</TabsTrigger>
