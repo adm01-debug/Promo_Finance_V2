@@ -112,6 +112,7 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 min="0.01"
@@ -123,6 +124,7 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Descrição do pagamento (opcional)"

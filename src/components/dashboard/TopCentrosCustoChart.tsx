@@ -59,9 +59,9 @@ export function TopCentrosCustoChart({
             <div className="h-12 w-12 rounded-[1rem] bg-primary/10 flex items-center justify-center shrink-0 shadow-2xl shadow-primary/10">
               <Layers className="h-4 w-4 text-primary" />
             </div>
-            Neural Cost Allocation Matrix
+            Despesas por centro de custo
           </CardTitle>
-          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
             Por volume financeiro estratégico
           </CardDescription>
         </CardHeader>

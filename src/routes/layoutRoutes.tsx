@@ -30,20 +30,15 @@ function PageSkeleton() {
 // rota (que roda antes do Outlet) e via "nenhuma empresa vinculada" no lugar do
 // "Acesso restrito" que pede o perfil certo.
 export function LayoutProtegido() {
+  const { pathname } = useLocation();
   return (
     <ProtectedRoute>
       <MainLayout>
-        <Suspense fallback={<PageSkeleton />}>
-          {/* E010 do plano de 200 etapas: barreira por conteudo de rota. Sem
-              ela um erro em qualquer tela subia ate o ErrorBoundary global de
-              App.tsx e desmontava Sidebar, Header e todos os canais realtime.
-              Aqui o MainLayout continua montado e so a area de conteudo cai;
-              o global segue como ultima barreira. `resetKey` pela rota faz a
-              barreira se limpar ao navegar para outra tela. */}
-          <ErrorBoundary resetKey={useLocation().pathname}>
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<PageSkeleton />}>
             <EmpresaGuardDasRotasFilhas />
-          </ErrorBoundary>
-        </Suspense>
+          </Suspense>
+        </ErrorBoundary>
       </MainLayout>
     </ProtectedRoute>
   );

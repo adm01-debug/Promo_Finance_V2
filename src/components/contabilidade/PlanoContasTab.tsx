@@ -167,6 +167,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                         Código Estrutural
                       </Label>
                       <Input
+                        aria-label="Código Estrutural"
                         value={form.codigo}
                         onChange={(e) => setForm({ ...form, codigo: e.target.value })}
                         placeholder="1.1.01.001"
@@ -178,6 +179,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                         Cód. Referencial CFC
                       </Label>
                       <Input
+                        aria-label="Cód. Referencial CFC"
                         value={form.codigo_referencial}
                         onChange={(e) => setForm({ ...form, codigo_referencial: e.target.value })}
                         placeholder="1.01.01.01.01"
@@ -190,6 +192,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                       Descrição da Conta
                     </Label>
                     <Input
+                      aria-label="Descrição da Conta"
                       value={form.descricao}
                       onChange={(e) => setForm({ ...form, descricao: e.target.value })}
                       className="h-12 bg-card/5 border-line-2 rounded-xl font-bold transition-all focus:ring-primary/20"
@@ -204,7 +207,10 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.natureza}
                         onValueChange={(v) => setForm({ ...form, natureza: v })}
                       >
-                        <SelectTrigger className="h-12 rounded-xl border-line-2 bg-card/5 font-bold">
+                        <SelectTrigger
+                          aria-label="Natureza"
+                          className="h-12 rounded-xl border-line-2 bg-card/5 font-bold"
+                        >
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
@@ -225,7 +231,10 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.tipo}
                         onValueChange={(v) => setForm({ ...form, tipo: v })}
                       >
-                        <SelectTrigger className="h-12 rounded-xl border-line-2 bg-card/5 font-bold">
+                        <SelectTrigger
+                          aria-label="Tipo"
+                          className="h-12 rounded-xl border-line-2 bg-card/5 font-bold"
+                        >
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
@@ -323,7 +332,7 @@ export function PlanoContasTab({ empresaId }: Props) {
               placeholder="Buscar por código, descrição ou referencial..."
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              className="h-14 pl-12 bg-card/5 border-line-2 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
+              className="h-14 pl-12 bg-card/5 border-line-2 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/80"
             />
           </div>
           <TooltipProvider>

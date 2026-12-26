@@ -136,6 +136,7 @@ export function AuditFiltersBar({
               <div>
                 <label className="text-xs text-muted-foreground block mb-1">Início</label>
                 <Input
+                  aria-label="Início"
                   type="date"
                   value={value.inicio}
                   onChange={(e) => onChange({ ...value, inicio: e.target.value })}
@@ -145,6 +146,7 @@ export function AuditFiltersBar({
               <div>
                 <label className="text-xs text-muted-foreground block mb-1">Fim</label>
                 <Input
+                  aria-label="Fim"
                   type="date"
                   value={value.fim}
                   onChange={(e) => onChange({ ...value, fim: e.target.value })}
@@ -160,6 +162,7 @@ export function AuditFiltersBar({
                   }}
                 >
                   <Input
+                    aria-label="Busca"
                     placeholder="usuário, tabela, detalhe..."
                     value={busca}
                     onChange={(e) => setBusca(e.target.value)}
@@ -173,7 +176,7 @@ export function AuditFiltersBar({
                     value={value.usuario || 'todos'}
                     onValueChange={(v) => onChange({ ...value, usuario: v === 'todos' ? '' : v })}
                   >
-                    <SelectTrigger className="w-52">
+                    <SelectTrigger aria-label="Usuário" className="w-52">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -194,7 +197,7 @@ export function AuditFiltersBar({
                     value={value.acao || 'todas'}
                     onValueChange={(v) => onChange({ ...value, acao: v })}
                   >
-                    <SelectTrigger className="w-40">
+                    <SelectTrigger aria-label="Ação" className="w-40">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -209,7 +212,7 @@ export function AuditFiltersBar({
                 </div>
               )}
             </div>
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               {PRESETS.map((p) => (
                 <Button
                   key={p.dias}
@@ -221,6 +224,7 @@ export function AuditFiltersBar({
                 </Button>
               ))}
               <Button
+                aria-label="Limpar filtros"
                 size="sm"
                 variant="ghost"
                 onClick={() => {

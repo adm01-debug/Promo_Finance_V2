@@ -137,7 +137,10 @@ export default function Integracoes() {
       className="space-y-6"
     >
       {/* Header */}
-      <motion.div variants={itemVariants} className="flex items-center justify-between">
+      <motion.div
+        variants={itemVariants}
+        className="flex flex-wrap items-center justify-between gap-4"
+      >
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
             <Link2 className="h-6 w-6 text-primary" />

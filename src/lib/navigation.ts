@@ -430,8 +430,8 @@ export function recordNavEntry(entry: NavEntry, type: 'POP' | 'PUSH' | 'REPLACE'
   notifyNavStack();
 }
 
-/** Rotas públicas cujo path carrega segredo (token de convite/contador). */
-const SENSITIVE_ROUTE_PREFIXES = ['/contador/', '/convite/'];
+/** Rotas públicas cujo path carrega segredo (token de convite/contador/portal). */
+const SENSITIVE_ROUTE_PREFIXES = ['/contador/', '/convite/', '/portal/'];
 
 export function isSensitiveRoute(pathname: string): boolean {
   // O React Router casa rotas sem diferenciar maiúsculas — /Convite/x

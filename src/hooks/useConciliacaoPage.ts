@@ -56,8 +56,19 @@ export function useConciliacaoPage() {
   const [isProcessingImport, setIsProcessingImport] = useState(false);
 
   // Só a empresa ativa (E-052) — ver useDadosConciliacaoDaEmpresa.
-  const { currentEmpresaId, contasBancarias, contasPagar, contasReceber } =
+  const { currentEmpresaId, contasBancarias, contasPagar, contasReceber, consultasBase } =
     useDadosConciliacaoDaEmpresa();
+  // Sem contas bancárias ou sem os lançamentos a casar, a fila apareceria
+  // vazia: a falha delas conta como falha da lista.
+  const consultasComFalha = [query, ...consultasBase].filter((q) => q.error);
+  const transacoesQuery = {
+    ...query,
+    isError: consultasComFalha.length > 0,
+    refetch: () => {
+      consultasBase.filter((q) => q.error).forEach((q) => void q.refetch());
+      return query.refetch();
+    },
+  };
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
   const queryClient = useQueryClient();
 
@@ -420,7 +431,7 @@ export function useConciliacaoPage() {
     selectedTransacaoSplit,
     setSelectedTransacaoSplit,
     transacoes,
-    transacoesQuery: query,
+    transacoesQuery,
     transacoesImportadas,
     extratoImportado,
     filters,

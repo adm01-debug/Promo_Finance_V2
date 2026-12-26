@@ -129,12 +129,12 @@ export function GlossarioTooltip({
             </>
           )}
           {info?.fundamentoLegal && (
-            <p className="text-[10px] text-muted-foreground/70 mt-1.5 italic">
+            <p className="text-[10px] text-muted-foreground/80 mt-1.5 italic">
               📜 {info.fundamentoLegal}
             </p>
           )}
           {fundamento && (
-            <p className="text-[10px] text-muted-foreground/70 mt-1.5 italic">
+            <p className="text-[10px] text-muted-foreground/80 mt-1.5 italic">
               {isSimulado ? '⚠️ Simulado — ' : ''}
               {fundamento}
             </p>
