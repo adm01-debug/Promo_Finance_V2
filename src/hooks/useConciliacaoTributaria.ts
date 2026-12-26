@@ -39,6 +39,22 @@ export interface ResumoConciliacao {
   percentualAcuracia: number;
 }
 
+
+/**
+ * `auditoria_tributaria.empresa_id` e NOT NULL: quando a tela nao tem empresa
+ * selecionada, cai para a primeira empresa cadastrada em vez de falhar.
+ */
+async function resolverEmpresaIdAuditoria(empresaId?: string | null): Promise<string | null> {
+  if (empresaId) return empresaId;
+  const { data } = await supabase
+    .from('empresas')
+    .select('id')
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return data?.id ?? null;
+}
+
 export function useConciliacaoTributaria(empresaId?: string, competencia?: string) {
   const [isAnalisando, setIsAnalisando] = useState(false);
   const [divergencias, setDivergencias] = useState<DiferencaConciliacao[]>([]);
@@ -195,11 +211,62 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
   });
 
   // Justificar divergência
-  const justificarDivergencia = (id: string, justificativa: string) => {
-    setDivergencias((prev) =>
-      prev.map((d) => (d.id === id ? { ...d, status: 'justificado' as const, justificativa } : d))
+  /**
+   * As divergencias deste hook sao calculadas em memoria (`id` no formato
+   * `nfe-tributos-<uuid>`), nao sao linhas de `divergencias_conciliacao`.
+   * A justificativa precisa sobreviver ao recarregamento, entao vai para
+   * `auditoria_tributaria`; o estado local so muda depois de gravar.
+   */
+  const justificarDivergencia = async (id: string, justificativa: string) => {
+    const alvo = divergencias.find((d) => d.id === id);
+    const texto = justificativa.trim();
+    if (!texto) {
+      toast.error('Informe a justificativa');
+      return;
+    }
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const empresaAuditoria = await resolverEmpresaIdAuditoria(
+      empresaValida ? empresaId! : null
     );
-    toast.success('Divergência justificada');
+    if (!empresaAuditoria) {
+      toast.error('Nenhuma empresa encontrada para registrar a justificativa');
+      return;
+    }
+
+    const { error } = await supabase.from('auditoria_tributaria').insert({
+      empresa_id: empresaAuditoria,
+      user_id: user?.id ?? null,
+      user_email: user?.email ?? null,
+      acao: 'update',
+      entidade_tipo: 'conciliacao_tributaria_divergencia',
+      entidade_id: null,
+      payload_anterior: alvo
+        ? { status: alvo.status, justificativa: alvo.justificativa ?? null }
+        : null,
+      payload_novo: {
+        divergencia_id: id,
+        competencia: alvo?.competencia ?? competencia ?? null,
+        documento: alvo?.documento ?? null,
+        status: 'justificado',
+        justificativa: texto,
+      },
+    });
+
+    if (error) {
+      toast.error('Nao foi possivel gravar a justificativa: ' + error.message);
+      return;
+    }
+
+    setDivergencias((prev) =>
+      prev.map((d) =>
+        d.id === id ? { ...d, status: 'justificado' as const, justificativa: texto } : d
+      )
+    );
+    toast.success('Divergencia justificada');
   };
 
   // Resumo
