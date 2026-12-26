@@ -120,7 +120,7 @@ export default function Configuracoes() {
       <AtalhosRapidos />
 
       <Tabs value={tab} onValueChange={setTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-12 lg:w-[1500px]">
+        <TabsList className="flex w-full">
           <TabsTrigger value="regua" className="gap-2">
             <Clock className="h-4 w-4" />
             <span className="hidden sm:inline">Régua</span>
@@ -207,7 +207,7 @@ export default function Configuracoes() {
                         Reposição automática baseada em demanda histórica.
                       </p>
                     </div>
-                    <Switch defaultChecked />
+                    <Switch aria-label="Compras Preditivas" defaultChecked />
                   </div>
                   <div className="flex items-center justify-between p-4 rounded-xl border border-line bg-card/5">
                     <div className="space-y-0.5">
@@ -216,7 +216,7 @@ export default function Configuracoes() {
                         Selecionar fornecedores por melhor benefício fiscal (ICMS/IPI).
                       </p>
                     </div>
-                    <Switch defaultChecked />
+                    <Switch aria-label="Otimização Tributária" defaultChecked />
                   </div>
                 </div>
                 <div className="space-y-4">

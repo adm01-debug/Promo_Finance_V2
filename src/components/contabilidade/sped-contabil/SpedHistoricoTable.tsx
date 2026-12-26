@@ -21,7 +21,7 @@ export function SpedHistoricoTable({
   if (historicoFiltrado.length === 0) {
     return (
       <div className="py-20 text-center space-y-4">
-        <div className="inline-flex p-4 rounded-full bg-card/5 text-muted-foreground/30">
+        <div className="inline-flex p-4 rounded-full bg-card/5 text-muted-foreground/80">
           <Filter className="h-8 w-8" />
         </div>
         <p className="text-muted-foreground font-medium">

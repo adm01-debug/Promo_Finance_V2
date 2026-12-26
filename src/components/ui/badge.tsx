@@ -18,6 +18,7 @@ function Badge({ className, variant, removable, onRemove, children, ...props }: 
       {children}
       {removable && onRemove && (
         <button
+          aria-label="Remover"
           onClick={(e) => {
             e.stopPropagation();
             onRemove();

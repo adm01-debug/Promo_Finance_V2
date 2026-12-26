@@ -67,7 +67,7 @@ export function ContaReceberFormFieldsCliente({
               />
             </div>
             <Select onValueChange={onClienteSelect} value={form.watch('cliente_id')}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione um cliente">
                 <SelectValue placeholder="Selecione um cliente" />
               </SelectTrigger>
               <SelectContent>

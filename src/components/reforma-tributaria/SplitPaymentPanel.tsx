@@ -123,7 +123,7 @@ export function SplitPaymentPanel() {
             <div className="space-y-2 min-w-48">
               <Label>Empresa</Label>
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Empresa">
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
                 <SelectContent>
@@ -155,6 +155,7 @@ export function SplitPaymentPanel() {
                   <div className="space-y-2">
                     <Label>Valor da Operação</Label>
                     <Input
+                      aria-label="Valor da Operação"
                       type="number"
                       value={valorSimulacao}
                       onChange={(e) => setValorSimulacao(Number(e.target.value))}

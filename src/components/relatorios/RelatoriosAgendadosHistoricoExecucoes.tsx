@@ -83,7 +83,7 @@ export function RelatoriosAgendadosHistoricoExecucoes({
         <div className="flex flex-wrap gap-3 pt-4">
           <Filter className="h-4 w-4 text-muted-foreground mt-2" />
           <Select value={filtroTipo} onValueChange={setFiltroTipo}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger aria-label="Tipo" className="w-[180px]">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>
@@ -96,7 +96,7 @@ export function RelatoriosAgendadosHistoricoExecucoes({
             </SelectContent>
           </Select>
           <Select value={filtroStatus} onValueChange={setFiltroStatus}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger aria-label="Status" className="w-[150px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -108,6 +108,7 @@ export function RelatoriosAgendadosHistoricoExecucoes({
           </Select>
           <div className="flex items-center gap-2">
             <Input
+              aria-label="Data inicial"
               type="date"
               value={filtroDataInicio}
               onChange={(e) => setFiltroDataInicio(e.target.value)}
@@ -115,6 +116,7 @@ export function RelatoriosAgendadosHistoricoExecucoes({
             />
             <span className="text-muted-foreground text-sm">até</span>
             <Input
+              aria-label="Data final"
               type="date"
               value={filtroDataFim}
               onChange={(e) => setFiltroDataFim(e.target.value)}

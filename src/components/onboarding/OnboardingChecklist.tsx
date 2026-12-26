@@ -230,7 +230,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
                   <p className="text-muted-foreground">
                     Você completou a configuração inicial do sistema!
                   </p>
-                  <p className="text-xs text-muted-foreground/70">
+                  <p className="text-xs text-muted-foreground/80">
                     Agora explore todas as funcionalidades do Dashboard.
                   </p>
                 </div>
@@ -272,7 +272,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
                     {completedCount} de {totalItems} concluídos
                   </p>
                   {remainingMinutes > 0 && (
-                    <span className="flex items-center gap-1 text-[10px] text-muted-foreground/60">
+                    <span className="flex items-center gap-1 text-[10px] text-muted-foreground/80">
                       <Clock className="h-2.5 w-2.5" />~{remainingMinutes} min restantes
                     </span>
                   )}
@@ -325,8 +325,8 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
               )}
             </div>
             <div className="flex justify-between mt-1">
-              <span className="text-[10px] text-muted-foreground/50">{Math.round(progress)}%</span>
-              <span className="text-[10px] text-muted-foreground/50">
+              <span className="text-[10px] text-muted-foreground/80">{Math.round(progress)}%</span>
+              <span className="text-[10px] text-muted-foreground/80">
                 {completedCount}/{totalItems}
               </span>
             </div>
@@ -368,6 +368,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
 
                         <button
                           onClick={() => toggleItem(item.id)}
+                          aria-label={`${item.completed ? 'Desmarcar' : 'Marcar'} ${item.title}`}
                           className="flex-shrink-0 mt-0.5"
                         >
                           <motion.div
@@ -392,7 +393,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
                           </p>
                           <p className="text-xs text-muted-foreground mt-0.5">{item.description}</p>
                           {!item.completed && (
-                            <span className="flex items-center gap-1 text-[10px] text-muted-foreground/50 mt-1">
+                            <span className="flex items-center gap-1 text-[10px] text-muted-foreground/80 mt-1">
                               <Clock className="h-2.5 w-2.5" />~{item.estimatedMinutes} min
                             </span>
                           )}

@@ -76,6 +76,7 @@ export function RetencoesTable({ retencoes, selectedRetencoes, onSelectionChange
               <TableRow key={retencao.id}>
                 <TableCell>
                   <Checkbox
+                    aria-label="Selecionar retenção"
                     checked={selectedRetencoes.includes(retencao.id)}
                     onChange={(e) => {
                       const checked = (e.target as HTMLInputElement).checked;

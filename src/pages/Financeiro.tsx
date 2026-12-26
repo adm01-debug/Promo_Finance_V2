@@ -20,7 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { TableShimmerSkeleton } from '@/components/ui/loading-skeleton';
-import { formatCurrency, formatDate } from '@/lib/formatters';
+import { formatCurrency, formatDate, todayISOLocal } from '@/lib/formatters';
 import { useContasPagar } from '@/hooks/financial/useContasPagar';
 import { useContasReceber } from '@/hooks/financial/useContasReceber';
 import { useBoletos } from '@/hooks/useBoletos';
@@ -83,8 +83,7 @@ export default function Financeiro() {
 
     const paidThisMonth = (contasPagar ?? [])
       .filter(
-        (c) =>
-          c.status === 'pago' && c.data_pagamento?.startsWith(new Date().toISOString().slice(0, 7))
+        (c) => c.status === 'pago' && c.data_pagamento?.startsWith(todayISOLocal().slice(0, 7))
       )
       .reduce((acc, c) => acc + (c.valor_pago ?? c.valor ?? 0), 0);
 
@@ -93,10 +92,7 @@ export default function Financeiro() {
       .reduce((acc, c) => acc + (c.valor ?? 0), 0);
 
     const receivedThisMonth = (contasReceber ?? [])
-      .filter(
-        (c) =>
-          estaQuitado(c) && c.data_recebimento?.startsWith(new Date().toISOString().slice(0, 7))
-      )
+      .filter((c) => estaQuitado(c) && c.data_recebimento?.startsWith(todayISOLocal().slice(0, 7)))
       .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
 
     return {

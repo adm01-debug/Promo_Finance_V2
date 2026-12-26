@@ -16,7 +16,7 @@ import { instalarRecargaPorPreloadError } from '@/lib/preload-error-reload';
 // Inicializa telemetria de erros frontend (window.onerror + unhandledrejection).
 // Persiste em frontend_error_logs/frontend_performance_logs (Supabase) —
 // funciona independente do Sentry estar configurado ou não.
-initTelemetry();
+if (!['localhost', '127.0.0.1'].includes(window.location.hostname)) initTelemetry();
 
 // E-081: chunk de build anterior (aba aberta de antes do deploy) recarrega a
 // aba uma vez, em vez de deixar tela branca — respeitando trabalho não salvo.

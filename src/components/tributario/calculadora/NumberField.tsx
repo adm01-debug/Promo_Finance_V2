@@ -26,6 +26,7 @@ export function NumberField({
       <Label className="text-xs text-muted-foreground">{label}</Label>
       <div className="relative">
         <Input
+          aria-label={label}
           type="number"
           inputMode="decimal"
           step={step}

@@ -251,6 +251,7 @@ export const AlertasRejeicao = () => {
           </CardTitle>
           <div className="flex items-center gap-2">
             <Button
+              aria-label="Verificar novas rejeições"
               variant="ghost"
               size="sm"
               onClick={verificarNovasRejeicoes}
@@ -383,6 +384,7 @@ export const AlertasRejeicao = () => {
                           <div className="flex items-center gap-1">
                             {!alerta.lido && (
                               <Button
+                                aria-label="Marcar como lido"
                                 variant="ghost"
                                 size="sm"
                                 className="h-7 w-7 p-0"
@@ -395,6 +397,7 @@ export const AlertasRejeicao = () => {
                               </Button>
                             )}
                             <Button
+                              aria-label="Excluir alerta"
                               variant="ghost"
                               size="sm"
                               className="h-7 w-7 p-0 text-destructive hover:text-destructive"

@@ -194,7 +194,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Empresa</Label>
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Empresa">
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
                 <SelectContent>
@@ -210,6 +210,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Competência</Label>
               <Input
+                aria-label="Competência"
                 type="month"
                 value={competencia}
                 onChange={(e) => setCompetencia(e.target.value)}
@@ -219,7 +220,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Tipo de Arquivo</Label>
               <Select value={tipoArquivo} onValueChange={(v) => setTipoArquivo(v as TipoArquivo)}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo de Arquivo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

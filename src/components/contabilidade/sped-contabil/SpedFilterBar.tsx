@@ -40,6 +40,7 @@ export function SpedFilterBar({
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
+            aria-label="Buscar Ano"
             value={searchAno}
             onChange={(e) => onSearchAnoChange(e.target.value)}
             placeholder="Ex.: 2024"
@@ -53,7 +54,10 @@ export function SpedFilterBar({
           Status
         </Label>
         <Select value={statusFilter} onValueChange={(v) => onStatusFilterChange(v as StatusFilter)}>
-          <SelectTrigger className="h-10 bg-black/20 border-line rounded-xl text-xs">
+          <SelectTrigger
+            aria-label="Status"
+            className="h-10 bg-black/20 border-line rounded-xl text-xs"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +77,10 @@ export function SpedFilterBar({
           value={validacaoFilter}
           onValueChange={(v) => onValidacaoFilterChange(v as ValidacaoFilter)}
         >
-          <SelectTrigger className="h-10 bg-black/20 border-line rounded-xl text-xs">
+          <SelectTrigger
+            aria-label="Validações"
+            className="h-10 bg-black/20 border-line rounded-xl text-xs"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

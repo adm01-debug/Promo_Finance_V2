@@ -181,6 +181,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Data</Label>
                 <Input
+                  aria-label="Coluna Data"
                   value={mapping.data}
                   onChange={(e) => setMapping({ ...mapping, data: e.target.value })}
                 />
@@ -188,6 +189,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Descrição</Label>
                 <Input
+                  aria-label="Coluna Descrição"
                   value={mapping.descricao}
                   onChange={(e) => setMapping({ ...mapping, descricao: e.target.value })}
                 />
@@ -195,6 +197,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Valor</Label>
                 <Input
+                  aria-label="Coluna Valor"
                   value={mapping.valor}
                   onChange={(e) => setMapping({ ...mapping, valor: e.target.value })}
                 />
@@ -202,6 +205,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Tipo (D/C)</Label>
                 <Input
+                  aria-label="Coluna Tipo (D/C)"
                   value={mapping.tipo}
                   onChange={(e) => setMapping({ ...mapping, tipo: e.target.value })}
                 />
