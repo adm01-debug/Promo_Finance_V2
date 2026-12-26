@@ -1,5 +1,14 @@
 // Tipos, constantes e builder de input da página CalculadoraTributaria — extraídos para zerar max-lines.
+import { z } from 'zod';
 import type { InputCalculadora, AtividadePresumido } from '@/lib/tributario/calculadora';
+import {
+  creditosPisCofinsSchema,
+  estadualMunicipalSchema,
+  folhaSchema,
+  lalurSchema,
+  receitasSchema,
+  retencoesSchema,
+} from '@/components/tributario/calculadora/schemas';
 
 export type CampoInput = {
   receitaBrutaAnual: number;
@@ -135,13 +144,63 @@ export function buildInput(
       anexo: f.anexoSimples,
       rbt12: f.rbt12,
       folha12m: f.folha12m,
+      folha,
+      estadualMunicipal,
     },
     reforma: {
       receitas,
       anoReferencia: f.anoReforma,
+      aliquotaIcms: f.aliquotaIcms,
+      aliquotaIss: f.aliquotaIss,
       regimeEspecialReducao: f.reducaoReforma,
       categoriaImpostoSeletivo: f.categoriaSeletivo,
       aliquotaISCustomizada: f.categoriaSeletivo !== 'nenhum' ? f.aliquotaISCustomizada : undefined,
     },
   };
+}
+
+const naoNegativo = z.number().min(0);
+
+const camposSchema = z.object({
+  receitaBrutaAnual: receitasSchema.shape.receitaBrutaAnual,
+  percentualServicos: receitasSchema.shape.percentualServicos,
+  folhaAnual: folhaSchema.shape.folhaAnual,
+  aliquotaRat: folhaSchema.shape.aliquotaRat,
+  aliquotaTerceiros: folhaSchema.shape.aliquotaTerceiros,
+  aliquotaIcms: estadualMunicipalSchema.shape.aliquotaIcms,
+  aliquotaIss: estadualMunicipalSchema.shape.aliquotaIss,
+  creditoIcmsCompras: estadualMunicipalSchema.shape.creditoIcmsCompras,
+  prejuizoAcumulado: naoNegativo,
+  adicoesLalur: lalurSchema.shape.adicoesOutras,
+  exclusoesLalur: lalurSchema.shape.exclusoesOutras,
+  creditoPisCofinsInsumos: creditosPisCofinsSchema.shape.insumos,
+  creditoPisCofinsEnergia: creditosPisCofinsSchema.shape.energiaEletrica,
+  creditoPisCofinsAlugueis: creditosPisCofinsSchema.shape.alugueisPj,
+  creditoPisCofinsFretes: creditosPisCofinsSchema.shape.fretesVenda,
+  irrfSofrido: retencoesSchema.shape.irrfSofrido,
+  csrfSofrido: retencoesSchema.shape.csrfSofrido,
+  rbt12: naoNegativo,
+  folha12m: naoNegativo,
+  reducaoReforma: z.number().min(0).max(1),
+  aliquotaISCustomizada: z.number().min(0).max(100),
+});
+
+const FAIXA_ACEITA: Partial<Record<keyof CampoInput, string>> = {
+  percentualServicos: '% Serviços: de 0 a 100',
+  aliquotaRat: 'RAT: decimal de 0 a 0,03 (0,02 = 2%)',
+  aliquotaTerceiros: 'Terceiros: decimal de 0 a 0,1 (0,058 = 5,8%)',
+  aliquotaIcms: 'Alíq. ICMS: decimal de 0 a 0,4 (0,18 = 18%)',
+  aliquotaIss: 'Alíq. ISS: decimal de 0 a 0,05 (0,05 = 5%)',
+  reducaoReforma: 'Redução regime especial: decimal de 0 a 1 (0,6 = 60%)',
+  aliquotaISCustomizada: 'Alíquota IS: de 0 a 100%',
+};
+
+/** Mensagens dos campos fora da faixa aceita (lista vazia = pode salvar). */
+export function validarCampos(f: CampoInput): string[] {
+  const r = camposSchema.safeParse(f);
+  if (r.success) return [];
+  const campos = r.error.issues.map((i) => i.path[0] as keyof CampoInput);
+  return [
+    ...new Set(campos.map((c) => FAIXA_ACEITA[c] ?? 'Valores em R$ não podem ser negativos')),
+  ];
 }

@@ -13,6 +13,8 @@ import {
 const LIMITE_ANUAL = 4_800_000;
 const SUBLIMITE_PADRAO = 3_600_000;
 const FATOR_R_CORTE = 0.28;
+/** ISS que a 6ª faixa do Anexo IV ainda reserva ao DAS (nos demais anexos é zero). */
+const PARCELA_ISS_6A_FAIXA_IV = 0.421;
 
 const ANEXOS: Record<string, FaixaSimples[]> = {
   I: ANEXO_I,
@@ -92,12 +94,23 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
     valor: das,
   });
 
-  // Sublimite estadual — acima disso, ICMS/ISS saem do DAS
+  // Sublimite estadual — acima disso, ICMS/ISS saem do DAS (LC 123/2006, arts. 19 e 20).
+  // Mesma regra de `calcularCargaSimples` (lib/contabilidade/simulacao-regimes).
   const sublimite = input.ufSublimite ?? SUBLIMITE_PADRAO;
+  // Só na 6ª faixa: abaixo dela a tabela do DAS ainda contém ICMS/ISS e somar duplicaria.
+  const foraDoDas = input.rbt12 > sublimite && faixa.faixa === 6;
+  const dasDevido = foraDoDas && anexoEfetivo === 'IV' ? das * (1 - PARCELA_ISS_6A_FAIXA_IV) : das;
   if (input.rbt12 > sublimite) {
     alertas.push(
       `RBT12 (R$ ${input.rbt12.toLocaleString('pt-BR')}) > sublimite (R$ ${sublimite.toLocaleString('pt-BR')}): ICMS/ISS fora do DAS — recolher em separado.`
     );
+  }
+  if (dasDevido < das) {
+    push(memoria, {
+      grupo: 'Simples',
+      descricao: '(−) ISS que sai do DAS acima do sublimite',
+      valor: dasDevido - das,
+    });
   }
   if (input.rbt12 > LIMITE_ANUAL * 0.9) {
     alertas.push('RBT12 próximo do teto de R$ 4,8 mi — planejar transição.');
@@ -106,12 +119,60 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
   const tributos: TributoDetalhe[] = [
     {
       nome: 'DAS',
-      valor: das,
+      valor: dasDevido,
       base: receitaBruta,
-      aliquotaEfetiva: aliq,
+      aliquotaEfetiva: receitaBruta > 0 ? dasDevido / receitaBruta : aliq,
       formula: `Anexo ${anexoEfetivo} — [(RBT12 × alíq nominal − PD) / RBT12] × receita`,
     },
   ];
+  const somar = (grupo: string, tributo: TributoDetalhe) => {
+    if (tributo.valor <= 0) return;
+    tributos.push(tributo);
+    push(memoria, {
+      grupo,
+      descricao: `${tributo.nome} fora do DAS: ${tributo.formula}`,
+      base: tributo.base,
+      aliquota: tributo.aliquotaEfetiva,
+      valor: tributo.valor,
+    });
+  };
+
+  // CPP patronal do Anexo IV: fora do DAS (LC 123/2006, art. 18 §5º-C) — 20% + RAT.
+  if (anexoEfetivo === 'IV') {
+    const folha = Math.max(0, input.folha?.folhaAnual ?? input.folha12m);
+    const rat = Math.min(0.06, Math.max(0, input.folha?.aliquotaRat ?? 0.02));
+    somar('CPP', {
+      nome: 'CPP',
+      valor: folha * (0.2 + rat),
+      base: folha,
+      aliquotaEfetiva: 0.2 + rat,
+      formula: `20% + RAT ${(rat * 100).toFixed(2)}% sobre a folha`,
+    });
+  }
+
+  if (foraDoDas) {
+    const em = input.estadualMunicipal ?? {};
+    const percServ = input.receitas.percentualServicos / 100;
+    const mercadorias = receitaBruta * (1 - percServ);
+    const servicos = receitaBruta * percServ;
+    const icmsAliq = em.aliquotaIcms ?? 0.18;
+    const issAliq = em.aliquotaIss ?? 0.05;
+    somar('ICMS', {
+      nome: 'ICMS',
+      valor: Math.max(0, mercadorias * icmsAliq - (em.creditoIcmsCompras ?? 0)),
+      base: mercadorias,
+      aliquotaEfetiva: icmsAliq,
+      formula: `${(icmsAliq * 100).toFixed(2)}% mercadorias − créditos`,
+    });
+    somar('ISS', {
+      nome: 'ISS',
+      valor: servicos * issAliq,
+      base: servicos,
+      aliquotaEfetiva: issAliq,
+      formula: `${(issAliq * 100).toFixed(2)}% serviços`,
+    });
+  }
+  const total = tributos.reduce((s, t) => s + t.valor, 0);
 
   return {
     regime: 'simples_nacional',
@@ -119,10 +180,10 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
     elegivel: true,
     tributos,
     retencoesCompensadas: 0,
-    totalTributos: das,
-    totalAPagar: das,
+    totalTributos: total,
+    totalAPagar: total,
     receitaBase: receitaBruta,
-    cargaEfetiva: receitaBruta > 0 ? (das / receitaBruta) * 100 : 0,
+    cargaEfetiva: receitaBruta > 0 ? (total / receitaBruta) * 100 : 0,
     memoria,
     alertas,
   };

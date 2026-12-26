@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { QueryErrorState } from '@/components/ui/query-boundary';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -27,7 +31,12 @@ import { useCalculadoraDadosReais } from '@/hooks/useCalculadoraDadosReais';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { gerarPdfMemorialCalculo } from '@/lib/tributario/relatorio-pdf/memorial';
 import { ParametrosCard } from './CalculadoraTributaria.parts';
-import { DEFAULT_INPUT, buildInput, type CampoInput } from './CalculadoraTributaria.helpers';
+import {
+  DEFAULT_INPUT,
+  buildInput,
+  validarCampos,
+  type CampoInput,
+} from './CalculadoraTributaria.helpers';
 import { todayISOLocal } from '@/lib/formatters';
 
 export default function CalculadoraTributaria() {
@@ -35,25 +44,31 @@ export default function CalculadoraTributaria() {
   const [regimeSelecionado, setRegimeSelecionado] = useState<string>('lucro_real');
   const [salvando, setSalvando] = useState(false);
   const [usarDadosReais, setUsarDadosReais] = useState(false);
-  const { data: empresas = [] } = useAllEmpresas();
+  const queryClient = useQueryClient();
+  const empresasQuery = useAllEmpresas();
+  const empresas = empresasQuery.data ?? [];
   const [empresaId, setEmpresaId] = useState<string | undefined>();
   const empresaSelecionada = empresas.find((e) => e.id === empresaId);
 
-  const { data: dadosReais, isFetching: fetchingReais } = useCalculadoraDadosReais(
-    empresaId,
-    usarDadosReais
-  );
+  const reaisQuery = useCalculadoraDadosReais(empresaId, usarDadosReais);
+  const { data: dadosReais, isFetching: fetchingReais } = reaisQuery;
+  // Sem o dado da empresa (carregando ou com erro), o formulário ainda tem o
+  // exemplo ou a empresa anterior: não mostrar resultado nem deixar salvar.
+  const aguardandoReais = usarDadosReais && !!empresaId && !dadosReais;
+  const errosCampos = validarCampos(form);
+  const bloqueado = aguardandoReais || errosCampos.length > 0;
 
   useEffect(() => {
     if (usarDadosReais && dadosReais) {
+      // Zero real é dado: não cair no valor de exemplo nem no da empresa anterior.
       setForm((p) => ({
         ...p,
-        receitaBrutaAnual: dadosReais.receitaBrutaAnual || p.receitaBrutaAnual,
-        folhaAnual: dadosReais.folhaAnual || p.folhaAnual,
-        creditoPisCofinsInsumos: dadosReais.creditoPisCofinsInsumos || p.creditoPisCofinsInsumos,
-        creditoIcmsCompras: dadosReais.creditoIcmsCompras || p.creditoIcmsCompras,
-        rbt12: dadosReais.rbt12 || p.rbt12,
-        folha12m: dadosReais.folha12m || p.folha12m,
+        receitaBrutaAnual: dadosReais.receitaBrutaAnual,
+        folhaAnual: dadosReais.folhaAnual,
+        creditoPisCofinsInsumos: dadosReais.creditoPisCofinsInsumos,
+        creditoIcmsCompras: dadosReais.creditoIcmsCompras,
+        rbt12: dadosReais.rbt12,
+        folha12m: dadosReais.folha12m,
       }));
       toast.success(
         `Dados aplicados: ${dadosReais.amostragem.contasReceber} recebimentos, ${dadosReais.amostragem.folhaLinhas} folhas, ${dadosReais.amostragem.nfeRecebidas} NF-e`
@@ -98,6 +113,12 @@ export default function CalculadoraTributaria() {
   const resultadoAtivo: ResultadoRegime | undefined =
     resultado.cenarios.find((c) => c.regime === regimeSelecionado) ?? resultado.cenarios[0];
 
+  function resetar() {
+    setForm({ ...DEFAULT_INPUT, cnaePreponderante: cnaeEmpresa });
+    setCnaeManual(false);
+    setUsarDadosReais(false);
+  }
+
   async function exportarPDF() {
     if (!resultadoAtivo) return;
     try {
@@ -137,7 +158,8 @@ export default function CalculadoraTributaria() {
         empresa_id: empresaId,
         created_by: user.id,
         ano_referencia: new Date().getFullYear(),
-        regime_atual: resultadoAtivo?.regime ?? 'lucro_real',
+        // Regime do cadastro, não a aba aberta.
+        regime_atual: empresaSelecionada?.regime_tributario ?? null,
         regime_recomendado:
           resultado.melhorCenario?.regime ?? resultadoAtivo?.regime ?? 'lucro_real',
         economia_anual_estimada: resultado.economiaAnualVsPior,
@@ -158,6 +180,8 @@ export default function CalculadoraTributaria() {
         } as unknown as NonNullable<Json>,
       });
       if (error) throw error;
+      void queryClient.invalidateQueries({ queryKey: ['calculadora-historico', empresaId] });
+      void queryClient.invalidateQueries({ queryKey: ['calculadora-ultimo-cenario'] });
       toast.success('Cenário salvo com sucesso');
     } catch (e) {
       toast.error(`Falha ao salvar: ${(e as Error).message}`);
@@ -179,9 +203,13 @@ export default function CalculadoraTributaria() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2 items-center">
-          <Select value={empresaId} onValueChange={setEmpresaId}>
+          <Select value={empresaId} onValueChange={setEmpresaId} disabled={empresasQuery.isLoading}>
             <SelectTrigger aria-label="Selecionar empresa" className="w-52 h-9">
-              <SelectValue placeholder="Selecionar empresa" />
+              <SelectValue
+                placeholder={
+                  empresasQuery.isLoading ? 'Carregando empresas…' : 'Selecionar empresa'
+                }
+              />
             </SelectTrigger>
             <SelectContent>
               {empresas.map((e) => (
@@ -201,17 +229,26 @@ export default function CalculadoraTributaria() {
               disabled={!empresaId || fetchingReais}
             />
           </div>
-          <Button variant="outline" size="sm" onClick={() => setForm(DEFAULT_INPUT)}>
+          <Button variant="outline" size="sm" onClick={resetar}>
             <RefreshCw className="h-4 w-4 mr-2" /> Resetar
           </Button>
-          <Button variant="outline" size="sm" onClick={exportarPDF}>
+          <Button variant="outline" size="sm" onClick={exportarPDF} disabled={bloqueado}>
             <FileDown className="h-4 w-4 mr-2" /> PDF
           </Button>
-          <Button size="sm" onClick={salvarCenario} disabled={salvando || !empresaId}>
+          <Button size="sm" onClick={salvarCenario} disabled={salvando || !empresaId || bloqueado}>
             <Save className="h-4 w-4 mr-2" /> {salvando ? 'Salvando…' : 'Salvar cenário'}
           </Button>
         </div>
       </header>
+
+      <QueryErrorState queries={empresasQuery} title="Não foi possível carregar as empresas" />
+
+      {errosCampos.length > 0 && (
+        <Alert variant="error">
+          <AlertTitle>Campos fora da faixa: corrija para salvar ou gerar o PDF</AlertTitle>
+          <AlertDescription>{errosCampos.join(' · ')}</AlertDescription>
+        </Alert>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <ParametrosCard
@@ -228,13 +265,26 @@ export default function CalculadoraTributaria() {
 
         {/* RESULTADO */}
         <div className="lg:col-span-5 space-y-4">
-          {resultadoAtivo && <ResultadoBreakdown resultado={resultadoAtivo} />}
-          {resultadoAtivo && <MemoriaCalculo resultado={resultadoAtivo} />}
+          {aguardandoReais ? (
+            reaisQuery.isError ? (
+              <QueryErrorState
+                queries={reaisQuery}
+                title="Não foi possível carregar os dados reais"
+              />
+            ) : (
+              <Skeleton className="h-40 w-full" />
+            )
+          ) : (
+            <>
+              {resultadoAtivo && <ResultadoBreakdown resultado={resultadoAtivo} />}
+              {resultadoAtivo && <MemoriaCalculo resultado={resultadoAtivo} />}
+            </>
+          )}
         </div>
 
         {/* COMPARATIVO + HISTÓRICO */}
         <div className="lg:col-span-3 space-y-4">
-          <ComparativoRegimes resultado={resultado} />
+          {!aguardandoReais && <ComparativoRegimes resultado={resultado} />}
           <HistoricoCenariosCalculadora empresaId={empresaId} />
         </div>
       </div>

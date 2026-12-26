@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 import { toISOLocal } from '@/lib/formatters';
+import { paginarTudo } from '@/lib/paginar-postgrest';
 
 export interface DadosReaisAgregados {
   receitaBrutaAnual: number;
@@ -29,33 +30,57 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
       doze.setMonth(doze.getMonth() - 12);
       const dozeIso = toISOLocal(doze);
 
-      const [receber, folha, nfe] = await Promise.all([
-        supabase
-          .from('contas_receber')
-          .select('valor, valor_recebido, data_emissao, status, metadata')
-          .eq('empresa_id', empresaId!)
-          .gte('data_emissao', dozeIso),
-        supabase
-          .from('folha_pagamento')
-          .select('total_folha, valor_total, salarios, encargos, mes_referencia')
-          .eq('empresa_id', empresaId!)
-          .gte('mes_referencia', dozeIso),
-        supabase
-          .from('nfe_recebidas')
-          .select('valor_total, data_emissao')
-          .eq('empresa_id', empresaId!)
-          .gte('data_emissao', dozeIso),
+      // Paginado: o PostgREST corta a resposta sem avisar e a soma sairia parcial.
+      const [receber, folha, nfe, cancelamentos] = await Promise.all([
+        paginarTudo(
+          supabase
+            .from('contas_receber')
+            .select('valor, valor_recebido, data_emissao, status, metadata', { count: 'exact' })
+            .eq('empresa_id', empresaId!)
+            .gte('data_emissao', dozeIso)
+            .order('id')
+        ),
+        paginarTudo(
+          supabase
+            .from('folha_pagamento')
+            .select('total_folha, valor_total, salarios, encargos, mes_referencia', {
+              count: 'exact',
+            })
+            .eq('empresa_id', empresaId!)
+            .gte('mes_referencia', dozeIso)
+            .order('id')
+        ),
+        // Só compra real: homologação é teste; nota cancelada/denegada ou que o
+        // destinatário recusou não gera crédito.
+        paginarTudo(
+          supabase
+            .from('nfe_recebidas')
+            .select('chave_acesso, valor_total', { count: 'exact' })
+            .eq('empresa_id', empresaId!)
+            .eq('ambiente', 'producao')
+            .or('situacao_nfe.is.null,situacao_nfe.eq.autorizada')
+            .not('manifestacao_status', 'in', '(desconhecida,nao_realizada)')
+            .gte('data_emissao', dozeIso)
+            .order('id')
+        ),
+        // O puxador SEFAZ registra o cancelamento só como evento (110111/110112).
+        paginarTudo(
+          supabase
+            .from('nfe_eventos')
+            .select('chave_acesso', { count: 'exact' })
+            .in('tipo_evento', ['110111', '110112'])
+            .order('id')
+        ),
       ]);
-      if (receber.error) throw receber.error;
-      if (folha.error) throw folha.error;
-      if (nfe.error) throw nfe.error;
+      const canceladas = new Set(cancelamentos.map((e) => e.chave_acesso));
+      const comprasValidas = nfe.filter((n) => !canceladas.has(n.chave_acesso));
 
       // Receita efetivamente recebida: só títulos liquidados usam o helper
       // (nele 0 sem marcador de acordo = legado "não gravado" → nominal).
       // Títulos em aberto/vencidos/contribuem só pelo que já foi recebido —
       // o helper transformaria o DEFAULT 0 em nominal e pendência viraria
       // receita no rbt12/faixas.
-      const receitaBrutaAnual = (receber.data ?? []).reduce(
+      const receitaBrutaAnual = receber.reduce(
         (s, r) =>
           s +
           (r.status === 'pago' || r.status === 'recebido'
@@ -64,14 +89,14 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
         0
       );
 
-      const folhaAnual = (folha.data ?? []).reduce(
+      const folhaAnual = folha.reduce(
         (s, f) =>
           s + Number(f.total_folha ?? f.valor_total ?? (f.salarios ?? 0) + (f.encargos ?? 0)),
         0
       );
 
       // NF-e recebidas = base para créditos PIS/COFINS (insumos) e crédito ICMS
-      const baseCompras = (nfe.data ?? []).reduce((s, n) => s + Number(n.valor_total ?? 0), 0);
+      const baseCompras = comprasValidas.reduce((s, n) => s + Number(n.valor_total ?? 0), 0);
       const creditoPisCofinsInsumos = baseCompras;
       // Estimativa conservadora de crédito ICMS 18% sobre compras
       const creditoIcmsCompras = baseCompras * 0.18;
@@ -86,9 +111,9 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
         rbt12: receitaBrutaAnual,
         folha12m: folhaAnual,
         amostragem: {
-          contasReceber: receber.data?.length ?? 0,
-          folhaLinhas: folha.data?.length ?? 0,
-          nfeRecebidas: nfe.data?.length ?? 0,
+          contasReceber: receber.length,
+          folhaLinhas: folha.length,
+          nfeRecebidas: comprasValidas.length,
         },
       };
     },
