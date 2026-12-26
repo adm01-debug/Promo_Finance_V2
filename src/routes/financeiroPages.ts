@@ -22,3 +22,4 @@ export const ScoringClientesPage = lazy(() => import('../pages/clientes/ScoringC
 export const AnaliseCreditoPage = lazy(() => import('../pages/clientes/AnaliseCredito'));
 export const DevolucoesSinalPage = lazy(() => import('../pages/DevolucoesSinal'));
 export const Compras = lazy(() => import('../pages/Compras'));
+export const RegistroOperacional = lazy(() => import('../pages/RegistroOperacional'));

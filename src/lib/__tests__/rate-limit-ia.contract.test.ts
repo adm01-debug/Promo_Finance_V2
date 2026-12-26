@@ -22,6 +22,9 @@ const DIR = join(process.cwd(), 'supabase/functions');
 // DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
   /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
+// A edge pode nao citar o URL: ela importa `IA_CHAT_URL`/`IA_OCR_URL` de
+// `_shared/ia.ts` e so chama `lerTextoDoPdf`/`fetchComTimeout` dali.
+const PROVIDER_COMPARTILHADO = /_shared\/ia(\.ts)?['"]/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
@@ -29,9 +32,16 @@ function edgesQueChamamIA() {
     .filter((entrada) => existsSync(join(DIR, entrada.name, 'index.ts')))
     .map((entrada) => ({
       nome: entrada.name,
-      fonte: readFileSync(join(DIR, entrada.name, 'index.ts'), 'utf8'),
+      // A edge pode importar o URL de `_shared` (ex.: `ia.ts` com o provider
+      // atual); varre tamb?m os m?dulos locais para n?o deixar de ver a chamada.
+      fonte:
+        readFileSync(join(DIR, entrada.name, 'index.ts'), 'utf8') +
+        readdirSync(join(DIR, entrada.name))
+          .filter((arq) => arq.endsWith('.ts') && !arq.includes('_test') && arq !== 'index.ts')
+          .map((arq) => readFileSync(join(DIR, entrada.name, arq), 'utf8'))
+          .join('\n'),
     }))
-    .filter((edge) => ENDPOINT_IA.test(edge.fonte));
+    .filter((edge) => ENDPOINT_IA.test(edge.fonte) || PROVIDER_COMPARTILHADO.test(edge.fonte));
 }
 
 describe('rate limit nas edges que chamam IA', () => {

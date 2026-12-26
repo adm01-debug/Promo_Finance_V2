@@ -279,15 +279,18 @@ async function authorizeHmacOrSharedSecret(
   return { ok: false, response: json({ error: 'unauthorized' }, 401) };
 }
 
-async function executeAction(admin: AdminCallback, body: CallbackBody): Promise<unknown> {
+async function executeAction(
+  admin: AdminCallback,
+  body: CallbackBody,
+  externalId: string
+): Promise<unknown> {
   const payload = body.payload;
 
   switch (body.action) {
     case 'create_task':
-      // Etapa 210: activity_id e deal_id são NOT NULL em bitrix24_activities; a
-      // linha é validada antes do insert para o fluxo receber um erro claro em
-      // vez de um NOT NULL violation no banco.
-      return await insertSingle(admin, 'bitrix24_activities', montarTaskRow(payload));
+      // Bitrix24 fora do caminho: a tarefa nasce no modulo proprio (`tarefas`),
+      // com a chave de idempotencia amarrada a entrega do n8n.
+      return await insertSingle(admin, 'tarefas', montarTaskRow(payload, externalId));
     case 'create_alert': {
       const severity = (asString(payload.severity) ?? 'warning').toLowerCase();
       if (!ALLOWED_ALERT_SEVERITY.has(severity)) {
@@ -362,7 +365,7 @@ function processarComIdempotencia(admin: AdminCallback): ProcessadorCallback {
     const worker = serviceClient();
     const body = args.payload as CallbackBody;
     const { claim, result, failure } = await processWithIdempotency(worker, args, () =>
-      executeAction(admin, body)
+      executeAction(admin, body, args.externalId)
     );
     return { claim, result, failure };
   };

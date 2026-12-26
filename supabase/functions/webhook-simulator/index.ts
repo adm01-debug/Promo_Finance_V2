@@ -65,10 +65,6 @@ Deno.serve(
           { name: 'Pedido Alterado', type: 'pedido.alterado' },
           { name: 'Estoque Alterado', type: 'estoque.alterado' },
         ],
-        'bitrix24-webhook': [
-          { name: 'Novo Negócio', type: 'ONCRMDEALADD' },
-          { name: 'Negócio Atualizado', type: 'ONCRMDEALUPDATE' },
-        ],
       };
 
       const fuzzingScenarios = [

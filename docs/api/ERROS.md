@@ -123,8 +123,9 @@ atualizada. Quem consome essas funções deve ler `message ?? error`.
   notify-performance-alert 1, overlay-rejeicoes-auditoria 7,
   prever-carga-tributaria 3, sso-callback 6, sso-generate-metadata 1,
   sso-initiate 5, sso-logout 4, sync-catalogo-cclasstrib 4 (inclui
-  `{ ok: false, error }`), sync-profile-to-bitrix 7, validar-token-contador 8,
+  `{ ok: false, error }`), sync-profile-to-bitrix 6, validar-token-contador 8,
   whatsapp-ia-proativo 12.
+
 - **`{ ok|success: false, error }` por helper**: digest-silenciamentos-erro 2,
   monitorar-erros-frontend 2, sync-aliquota-referencia 2,
   sync-catalogo-ncm-nbs 2, sync-fundamentacao-legal 2.
