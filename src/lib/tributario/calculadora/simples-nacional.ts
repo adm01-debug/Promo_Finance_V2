@@ -13,8 +13,6 @@ import {
 const LIMITE_ANUAL = 4_800_000;
 const SUBLIMITE_PADRAO = 3_600_000;
 const FATOR_R_CORTE = 0.28;
-/** ISS que a 6ª faixa do Anexo IV ainda reserva ao DAS (nos demais anexos é zero). */
-const PARCELA_ISS_6A_FAIXA_IV = 0.421;
 
 const ANEXOS: Record<string, FaixaSimples[]> = {
   I: ANEXO_I,
@@ -95,22 +93,14 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
   });
 
   // Sublimite estadual — acima disso, ICMS/ISS saem do DAS (LC 123/2006, arts. 19 e 20).
-  // Mesma regra de `calcularCargaSimples` (lib/contabilidade/simulacao-regimes).
   const sublimite = input.ufSublimite ?? SUBLIMITE_PADRAO;
   // Só na 6ª faixa: abaixo dela a tabela do DAS ainda contém ICMS/ISS e somar duplicaria.
+  // A repartição da 6ª faixa não tem ICMS/ISS em nenhum anexo: o DAS não é reduzido.
   const foraDoDas = input.rbt12 > sublimite && faixa.faixa === 6;
-  const dasDevido = foraDoDas && anexoEfetivo === 'IV' ? das * (1 - PARCELA_ISS_6A_FAIXA_IV) : das;
   if (input.rbt12 > sublimite) {
     alertas.push(
       `RBT12 (R$ ${input.rbt12.toLocaleString('pt-BR')}) > sublimite (R$ ${sublimite.toLocaleString('pt-BR')}): ICMS/ISS fora do DAS — recolher em separado.`
     );
-  }
-  if (dasDevido < das) {
-    push(memoria, {
-      grupo: 'Simples',
-      descricao: '(−) ISS que sai do DAS acima do sublimite',
-      valor: dasDevido - das,
-    });
   }
   if (input.rbt12 > LIMITE_ANUAL * 0.9) {
     alertas.push('RBT12 próximo do teto de R$ 4,8 mi — planejar transição.');
@@ -119,9 +109,9 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
   const tributos: TributoDetalhe[] = [
     {
       nome: 'DAS',
-      valor: dasDevido,
+      valor: das,
       base: receitaBruta,
-      aliquotaEfetiva: receitaBruta > 0 ? dasDevido / receitaBruta : aliq,
+      aliquotaEfetiva: aliq,
       formula: `Anexo ${anexoEfetivo} — [(RBT12 × alíq nominal − PD) / RBT12] × receita`,
     },
   ];

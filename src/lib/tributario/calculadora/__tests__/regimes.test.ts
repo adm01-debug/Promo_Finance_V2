@@ -112,17 +112,18 @@ describe('calcularSimplesNacional — parcelas fora do DAS', () => {
     expect(r.totalAPagar).toBeCloseTo(total(r, 'DAS') + 200_000 + 63_000, 2);
   });
 
-  it('Anexo IV acima do sublimite tira do DAS os 42,1% de ISS antes de somar o ISS', () => {
+  it('Anexo IV acima do sublimite mantém o DAS da 6ª faixa e soma ISS e CPP por fora', () => {
     const r = calcularSimplesNacional({
       receitas: { receitaBrutaAnual: 4_000_000, percentualServicos: 100 },
       anexo: 'IV',
       rbt12: 4_000_000,
       folha12m: 800_000,
     });
-    // 6ª faixa: 4mi × 33% − 828k = 492k
-    expect(total(r, 'DAS')).toBeCloseTo(492_000 * (1 - 0.421), 2);
+    // 6ª faixa: 4mi × 33% − 828k = 492k, repartidos só entre IRPJ, CSLL, Cofins e PIS
+    expect(total(r, 'DAS')).toBeCloseTo(492_000, 2);
     expect(total(r, 'ISS')).toBeCloseTo(200_000, 2);
     expect(total(r, 'CPP')).toBeCloseTo(176_000, 2);
+    expect(r.totalAPagar).toBeCloseTo(868_000, 2);
   });
 });
 
