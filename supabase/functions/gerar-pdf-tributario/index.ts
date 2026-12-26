@@ -2,7 +2,7 @@
 // Gera PDF executivo com recomendação tributária e faz upload no bucket
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { jsPDF } from 'npm:jspdf@2.5.1';
-import autoTable from 'npm:jspdf-autotable@3.8.2';
+import autoTableModulo from 'npm:jspdf-autotable@3.8.2';
 import { createLogger } from '../_shared/observability.ts';
 import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
@@ -15,6 +15,10 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { RequestSchema } from './schema.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem } from '../_shared/http-errors.ts';
+
+// No Deno o default deste pacote CJS chega como objeto; a função fica em `.default`.
+const autoTable = ((autoTableModulo as unknown as { default?: unknown }).default ??
+  autoTableModulo) as unknown as typeof autoTableModulo;
 type ReqBody = z.infer<typeof RequestSchema>;
 
 const formatBRL = (n: number) =>
