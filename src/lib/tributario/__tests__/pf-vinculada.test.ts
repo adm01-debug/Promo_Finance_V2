@@ -13,11 +13,24 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     expect(calcularIrpfMensal(0)).toBe(0);
   });
 
-  it('aplica redutor linear entre R$ 5.000 e R$ 7.350', () => {
-    const meio = calcularIrpfMensal(6_175);
-    const cheio = 6_175 * 0.275 - 908.73;
-    expect(meio).toBeGreaterThan(0);
-    expect(meio).toBeLessThan(cheio);
+  // Base = bruto − maior entre desconto simplificado e INSS; redução medida pelo bruto.
+  it.each([
+    [5_000.01, 0],
+    [6_000, 380.02], // base 5.340 → 559,77 − redução de 179,75
+    [10_000, 1_584.88], // base 10.000 − INSS no teto (932,31), sem redução
+  ])('IRPF mensal de R$ %f é R$ %f', (bruto, imposto) => {
+    expect(calcularIrpfMensal(bruto)).toBeCloseTo(imposto, 2);
+  });
+
+  it('limita o INSS a 11% do teto previdenciário de 2026', () => {
+    const r = simularPessoaFisica({ proLaboreMensal: 20_000 });
+    expect(r.inss).toBeCloseTo(932.31 * 12, 2);
+  });
+
+  it('arredonda a restituição em centavos, sem resíduo de ponto flutuante', () => {
+    // 0,1 × 3 = 0,30000000000000004 de retido contra mínimo zero.
+    const r = simularPessoaFisica({ proLaboreMensal: 0, irrfRetidoPorMes: [0.1, 0.1, 0.1] });
+    expect(r.irpfm.restituivel).toBe(0.3);
   });
 
   it('não aplica IRPFM para renda total de R$ 480k', () => {

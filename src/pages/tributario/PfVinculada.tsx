@@ -234,8 +234,8 @@ export default function PfVinculada() {
               Comparativo: dividendos vs. pró-labore
             </CardTitle>
             <CardDescription>
-              Simule mover parte da remuneração para pró-labore (com INSS+IRRF) para escapar da
-              faixa do IRPFM.
+              Simule mover parte da remuneração para pró-labore, com o mesmo bruto anual. A alíquota
+              mínima do IRPFM não muda; mudam o IRPF (abatido do mínimo) e o INSS.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

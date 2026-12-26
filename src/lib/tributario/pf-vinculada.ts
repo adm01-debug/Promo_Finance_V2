@@ -27,8 +27,18 @@ export const PF_IRPFM_ALIQUOTA_MAXIMA = 0.1;
 export const PF_IRPF_ISENCAO_MENSAL = 5_000;
 /** Limite superior do desconto redutor da isenção ampliada. */
 export const PF_IRPF_LIMITE_REDUTOR_MENSAL = 7_350;
-/** Teto mensal aproximado da contribuição previdenciária do contribuinte individual (2026). */
-export const PF_INSS_TETO_MENSAL = 908;
+/** Teto mensal do INSS do pró-labore em 2026: 11% do teto previdenciário de R$ 8.475,55. */
+export const PF_INSS_TETO_MENSAL = 932.31;
+/** Desconto simplificado mensal do IRPF (2026): substitui as deduções quando maior. */
+export const PF_IRPF_DESCONTO_SIMPLIFICADO_MENSAL = 607.2;
+/** Tabela progressiva mensal do IRPF (2026), aplicada sobre a base de cálculo. */
+const PF_IRPF_TABELA_MENSAL = [
+  { ate: 2_428.8, aliquota: 0, deducao: 0 },
+  { ate: 2_826.65, aliquota: 0.075, deducao: 182.16 },
+  { ate: 3_751.05, aliquota: 0.15, deducao: 394.16 },
+  { ate: 4_664.68, aliquota: 0.225, deducao: 675.49 },
+  { ate: Infinity, aliquota: 0.275, deducao: 908.73 },
+];
 /** Alíquota conservadora aplicada a "outras rendas" (ganho de capital padrão). */
 export const PF_ALIQUOTA_OUTRAS_RENDAS = 0.15;
 /** Salário mínimo de 2026 (Decreto 12.797/2025): piso do pró-labore recomendado. */
@@ -107,26 +117,30 @@ function dividendosDosMeses(params: ParametrosSimulacaoPF): number[] {
   return meses.map(sanitizar);
 }
 
+/** INSS de 11% retido do pró-labore, limitado ao teto. */
+function calcularInssMensal(proLaboreMensal: number): number {
+  return Math.min(proLaboreMensal * 0.11, PF_INSS_TETO_MENSAL);
+}
+
 /**
- * IRPF mensal sobre o pró-labore conforme a tabela vigente a partir de 2026.
+ * IRPF mensal sobre o pró-labore bruto conforme as regras vigentes a partir de 2026.
  *
- * Até R$ 5.000 há isenção integral. Entre R$ 5.000 e R$ 7.350 aplica-se um redutor
- * decrescente e linear que zera na fronteira superior, evitando salto de carga.
+ * A tabela incide sobre o bruto menos o maior entre o desconto simplificado e o INSS.
+ * A redução da Lei 15.270/2025 é medida pelo rendimento bruto: zera o imposto até
+ * R$ 5.000, decresce até R$ 7.350 e não existe acima disso.
  */
-export function calcularIrpfMensal(baseMensal: number): number {
-  const base = sanitizar(baseMensal);
-  if (base <= PF_IRPF_ISENCAO_MENSAL) return 0;
+export function calcularIrpfMensal(rendimentoBrutoMensal: number): number {
+  const bruto = sanitizar(rendimentoBrutoMensal);
+  const base = bruto - Math.max(PF_IRPF_DESCONTO_SIMPLIFICADO_MENSAL, calcularInssMensal(bruto));
+  const faixa = PF_IRPF_TABELA_MENSAL.find((f) => base <= f.ate)!;
+  const imposto = base * faixa.aliquota - faixa.deducao;
 
-  const bruto = base * 0.275 - 908.73;
+  let reducao = 0;
+  if (bruto <= PF_IRPF_ISENCAO_MENSAL) reducao = 312.89;
+  else if (bruto <= PF_IRPF_LIMITE_REDUTOR_MENSAL) reducao = 978.62 - 0.133145 * bruto;
 
-  if (base <= PF_IRPF_LIMITE_REDUTOR_MENSAL) {
-    const amplitude = PF_IRPF_LIMITE_REDUTOR_MENSAL - PF_IRPF_ISENCAO_MENSAL;
-    const progresso = (base - PF_IRPF_ISENCAO_MENSAL) / amplitude;
-    const reducao = Math.max(0, 312.89 * (1 - progresso));
-    return Math.max(0, bruto - reducao);
-  }
-
-  return Math.max(0, bruto);
+  // Em centavos: em R$ 5.000 o resíduo de ponto flutuante viraria imposto.
+  return Math.max(0, Math.round((imposto - reducao) * 100) / 100);
 }
 
 /**
@@ -209,7 +223,7 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
 
   const irpfProLabore = calcularIrpfMensal(proLaboreMensal) * 12;
   const outrasRendasTributadas = outrasRendasAnuais * PF_ALIQUOTA_OUTRAS_RENDAS;
-  const inss = Math.min(proLaboreMensal * 0.11, PF_INSS_TETO_MENSAL) * 12;
+  const inss = calcularInssMensal(proLaboreMensal) * 12;
 
   const aliquotaMinima = calcularAliquotaIrpfm(rendaTotalAnual);
   const impostoMinimo = rendaTotalAnual * aliquotaMinima;
@@ -217,7 +231,8 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
   // O que o IRPF do pró-labore não cobre do mínimo é o custo definitivo sobre a renda.
   const irpfmDevido = Math.max(0, impostoMinimo - irpfProLabore);
   const complementarDaa = Math.max(0, irpfmDevido - irrfDividendos);
-  const restituivel = Math.max(0, irrfDividendos - irpfmDevido);
+  // Em centavos: resíduo de ponto flutuante apareceria na tela como "-R$ 0,00".
+  const restituivel = Math.max(0, Math.round((irrfDividendos - irpfmDevido) * 100) / 100);
 
   // Carga líquida de restituição: não depende do IRRF retido.
   const totalTributadoAnual = irpfProLabore + irpfmDevido + outrasRendasTributadas + inss;
