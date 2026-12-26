@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c63c9de4d828b1e16bf9759711f8aac4f82bd601",
+  "commit": "93a02ece0a3bade91e25bd69c8f8a063d82a797f",
   "branch": "main",
-  "data_commit": "2026-12-26T13:01:49Z",
+  "data_commit": "2026-12-26T13:43:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "93a02ec",
+    "data": "2026-12-26",
+    "assunto": "fix: executa o plano de correção do front-end (27 itens) (#1386)"
+   },
    {
     "sha": "c63c9de",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "7cf2b30",
     "data": "2026-12-25",
     "assunto": "fix: excluir usuario do Auth nao apaga mais o historico financeiro (#1330)"
-   },
-   {
-    "sha": "d16dc1f",
-    "data": "2026-12-25",
-    "assunto": "fix: baixa de titulo sempre com lock otimista e sem a sobrecarga antiga da RPC (#1329)"
    }
   ],
-  "arquivos_mudados_7d": 271,
+  "arquivos_mudados_7d": 640,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 255
+    "mudancas": 256
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,55 +145,55 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 163
+    "mudancas": 179
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 153
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 153
+    "mudancas": 173
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 145
+    "mudancas": 166
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 135
-   },
-   {
-    "pasta": "src/components/tributario",
-    "mudancas": 129
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 157
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 119
+    "mudancas": 140
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 139
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 137
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 134
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 75
+    "mudancas": 95
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 56
-   },
-   {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 52
+    "mudancas": 62
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 51
+    "mudancas": 62
    },
    {
-    "pasta": "src/components/cobranca",
-    "mudancas": 47
+    "pasta": "src/components/dashboard",
+    "mudancas": 61
+   },
+   {
+    "pasta": "src/components/conciliacao",
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -242,7 +242,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
    {
@@ -254,7 +254,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Relatorios.tsx",
+    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 7
    },
    {
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     "mudancas": 6
    }
   ],
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5341,
-  "arquivos_codigo": 3458,
-  "linhas_codigo": 593444,
+  "arquivos_total": 5347,
+  "arquivos_codigo": 3463,
+  "linhas_codigo": 594823,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,10 +336,10 @@
   "tabelas": 367,
   "migrations": 1271,
   "cron_jobs": 42,
-  "testes": 1046,
+  "testes": 1051,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 269
+  "docs_md": 270
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -536,11 +536,11 @@
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 258
+   "linhas": 260
   },
   "scripts/a11y": {
    "arquivos": 2,
-   "linhas": 135
+   "linhas": 138
   },
   "scripts/admin": {
    "arquivos": 3,
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1287,
-   "linhas": 209463
+   "arquivos": 1288,
+   "linhas": 210203
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 487,
-   "linhas": 69584
+   "arquivos": 488,
+   "linhas": 69756
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 22430
   },
   "src/lib": {
-   "arquivos": 625,
-   "linhas": 86054
+   "arquivos": 628,
+   "linhas": 86176
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,11 +748,11 @@
   },
   "src/pages": {
    "arquivos": 327,
-   "linhas": 54084
+   "linhas": 54382
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1707
+   "linhas": 1725
   },
   "src/test": {
    "arquivos": 28,
@@ -772,11 +772,11 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 147
+   "linhas": 161
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 144
+   "linhas": 154
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -850,7 +850,7 @@
   },
   {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "linhas": 843
+   "linhas": 846
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
@@ -886,7 +886,7 @@
   }
  ],
  "qualidade": {
-  "any": 412,
+  "any": 415,
   "console_log": 259,
   "ts_ignore": 2,
   "eslint_disable": 1,
@@ -926,7 +926,7 @@
   },
   {
    "arquivo": "src/hooks/useFluxoCaixa.ts",
-   "linha": 34,
+   "linha": 35,
    "tipo": "TODO",
    "texto": "o"
   },

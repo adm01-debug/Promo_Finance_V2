@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (706)",
+   "co-localizado (__tests__) (711)",
    "outro (160)",
    "co-localizado (*.test) (119)"
   ],
@@ -33,7 +33,7 @@
    "scripts/security (21)"
   ],
   "docs": [
-   "docs (63)",
+   "docs (64)",
    "(raiz) (19)",
    ".github (2)"
   ]
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: executa o plano de correção do front-end (27 itens) (#1386)",
    "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)",
    "ci(fila): limita testes de PRs que só receberam a main (#1387)",
    "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)",
-   "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)",
-   "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)"
+   "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

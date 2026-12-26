@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c63c9de4d828b1e16bf9759711f8aac4f82bd601` (2026-12-26T13:01:49Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `93a02ece0a3bade91e25bd69c8f8a063d82a797f` (2026-12-26T13:43:47Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3306), SQL (1376), Markdown (269), JavaScript (109), JSON (104), Python (46), YAML (31), Shell (30)
+- linguagens: TypeScript (3311), SQL (1376), Markdown (270), JavaScript (109), JSON (104), Python (46), YAML (31), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5341 |
-| arquivos_codigo | 3458 |
-| linhas_codigo | 593444 |
+| arquivos_total | 5347 |
+| arquivos_codigo | 3463 |
+| linhas_codigo | 594823 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,21 +48,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 367 |
 | migrations | 1271 |
 | cron_jobs | 42 |
-| testes | 1046 |
+| testes | 1051 |
 | workflows | 25 |
 | scripts | 140 |
-| docs_md | 269 |
+| docs_md | 270 |
 
 ## Onde ficam as coisas
 - telas: src/pages (133)
 - componentes: src/components (876), src/pages (224), src/hooks (3)
 - hooks: src/hooks (313), src/components (28), src/pages (6)
 - servicos_logica: src/lib (346), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (706), outro (160), co-localizado (*.test) (119)
+- testes: co-localizado (__tests__) (711), outro (160), co-localizado (*.test) (119)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
-- docs: docs (63), (raiz) (19), .github (2)
+- docs: docs (64), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -480,7 +480,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, DEEPSEEK_API_KEY, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_MENSAGENS_SECRET, ZENVIA_TOKEN
 
 ## Permissões / papéis
-- papéis no código: admin (53), alert (45), status (28), user (25), system (19), financeiro (18), visualizador (11), list (8), presentation (8), assistant (6), dialog (6), AMBOS (5), ORIGEM (5), progressbar (5), group (4), img (4), operacional (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), coordenador_financeiro (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
+- papéis no código: admin (53), alert (46), status (28), user (25), system (19), financeiro (18), visualizador (11), list (8), presentation (8), assistant (6), dialog (6), AMBOS (5), ORIGEM (5), progressbar (5), group (4), img (4), operacional (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), coordenador_financeiro (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx, src/routes/layoutRoutes.tsx · rotas protegidas: 125 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /portal/:token, /reset-password, /status, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -517,10 +517,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/ci/README.md (9)
 - scripts/automation.config.json (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
-- src/pages/AdminTelemetria.tsx (8)
+- src/pages/Relatorios.tsx (8)
 - deno.lock (7)
 - package.json (7)
-- src/pages/Relatorios.tsx (7)
+- src/pages/AdminTelemetria.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ORFAOS_TRIAGEM.md` — Órfãos triados — Promo Finance V2 (2026-12-13) (93 linhas)
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (279 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (204 linhas)
+- `docs/PLANO_CORRECAO_FRONTEND_2026-12-25.md` — Plano de correção do front-end (2026-12-25) (81 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
 - `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1414 linhas)
 - `docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md` — Plano de Melhorias e Correções — 50 Etapas (741 linhas)
@@ -697,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `93a02ec` fix: executa o plano de correção do front-end (27 itens) (#1386)
 - 2026-12-26 `c63c9de` feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)
 - 2026-12-26 `0c32c75` ci(fila): limita testes de PRs que só receberam a main (#1387)
 - 2026-12-25 `05d852b` fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)
@@ -711,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `c5c21e1` fix(cron): cleanup_old_cron_logs apaga de verdade (era stub SELECT 0) (#1338)
 - 2026-12-25 `660d9fa` chore: para de versionar o cache local do impeccable (#1345)
 - 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
-- 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

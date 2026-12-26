@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3306)",
+   "TypeScript (3311)",
    "SQL (1376)",
-   "Markdown (269)",
+   "Markdown (270)",
    "JavaScript (109)",
    "JSON (104)",
    "Python (46)",
@@ -1313,6 +1313,11 @@
    "linhas": 204
   },
   {
+   "arquivo": "docs/PLANO_CORRECAO_FRONTEND_2026-12-25.md",
+   "titulo": "Plano de correção do front-end (2026-12-25)",
+   "linhas": 81
+  },
+  {
    "arquivo": "docs/PLANO_EXCELENCIA_10_10.md",
    "titulo": "Plano de Excelência 10/10 — Promo Finance",
    "linhas": 72
@@ -2015,6 +2020,10 @@
     "arquivos": 1
    },
    {
+    "host": "app.teste",
+    "arquivos": 1
+   },
+   {
     "host": "asaas.com.evil.example",
     "arquivos": 1
    },
@@ -2522,7 +2531,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 45
+    "ocorrencias": 46
    },
    {
     "papel": "status",
