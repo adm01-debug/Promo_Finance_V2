@@ -309,7 +309,7 @@ export default function Empresas() {
             {searchTerm ? (
               <Card className="border-dashed border-2 border-border/60">
                 <CardContent className="py-14 flex flex-col items-center text-center">
-                  <Search className="h-10 w-10 text-muted-foreground/40 mb-4" />
+                  <Search className="h-10 w-10 text-muted-foreground/80 mb-4" />
                   <h3 className="text-lg font-bold text-foreground">
                     Nenhum resultado para "{searchTerm}"
                   </h3>

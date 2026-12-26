@@ -126,7 +126,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
 
       {/* Client Info */}
       <div className="space-y-3 px-1">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
           Entity Data
         </h4>
         <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/5 border border-line group hover:border-primary/30 transition-all">
@@ -146,12 +146,12 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
 
       {/* Dates */}
       <div className="space-y-3 px-1">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
-          Timeline Matrix
+        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
+          Linha do tempo
         </h4>
         <div className="grid grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-card/5 border border-line">
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
+            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
               Emissão
             </span>
             <p className="text-md font-bold mt-1 tabular-nums">{formatDate(conta.data_emissao)}</p>
@@ -164,7 +164,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
                 : 'bg-card/5 border-line'
             )}
           >
-            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
+            <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
               Vencimento
             </span>
             <p
@@ -188,7 +188,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
 
       {/* Details Grid */}
       <div className="space-y-3 px-1">
-        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
           Configuration Details
         </h4>
         <div className="grid gap-3">
@@ -213,7 +213,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
 
           {conta.chave_pix && (
             <div className="flex justify-between items-center p-3 rounded-xl bg-card/5 border border-line">
-              <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <span className="text-xs font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Chave PIX
               </span>
               <Button
@@ -232,7 +232,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
       {/* Acordos de parcelamento */}
       {acordos.length > 0 && (
         <div className="space-y-2 px-1">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             Acordos de Parcelamento
           </h4>
           <div className="space-y-3">
@@ -298,7 +298,7 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
       {/* Observações */}
       {conta.observacoes && (
         <div className="space-y-2 px-1">
-          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             Audit Notes
           </h4>
           <div className="p-4 rounded-2xl bg-card/5 border border-line text-sm text-muted-foreground italic leading-relaxed">
@@ -340,7 +340,7 @@ function DetailRow({ label, value }: { label: string; value: string | null | und
   if (!value) return null;
   return (
     <div className="flex justify-between items-center p-3 px-4 rounded-xl bg-card/5 border border-line">
-      <span className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.15em]">
+      <span className="text-[10px] font-black text-muted-foreground/80 uppercase tracking-[0.15em]">
         {label}
       </span>
       <span className="text-xs font-bold tracking-tight">{value}</span>

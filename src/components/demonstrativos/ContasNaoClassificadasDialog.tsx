@@ -172,7 +172,10 @@ export const ContasNaoClassificadasDialog = ({ open, onOpenChange, contas, isLoa
                       }
                       disabled={!c.conta_id}
                     >
-                      <SelectTrigger className="w-full sm:w-[280px] rounded-xl border-border/40 h-10 bg-background/50">
+                      <SelectTrigger
+                        aria-label="Definir destino"
+                        className="w-full sm:w-[280px] rounded-xl border-border/40 h-10 bg-background/50"
+                      >
                         <SelectValue placeholder="Definir destino..." />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-border/40 shadow-2xl">

@@ -34,6 +34,7 @@ import {
 import { useBlingNFe, useBlingNFeMutations } from '@/hooks/useBling';
 import { PaginationControls } from './BlingShared';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface BlingNFe {
   id: number;
@@ -120,7 +121,9 @@ export function BlingNFeTab() {
                     <TableRow key={n.id}>
                       <TableCell className="font-mono">{n.numero || '-'}</TableCell>
                       <TableCell>
-                        {n.dataEmissao ? new Date(n.dataEmissao).toLocaleDateString('pt-BR') : '-'}
+                        {n.dataEmissao
+                          ? parseDateOnly(n.dataEmissao).toLocaleDateString('pt-BR')
+                          : '-'}
                       </TableCell>
                       <TableCell>{n.contato?.nome || '-'}</TableCell>
                       <TableCell className="text-right font-semibold">

@@ -215,6 +215,7 @@ export function DocumentAnalyzer({ onAnalysisComplete }: DocumentAnalyzerProps) 
                   )}
                 </div>
                 <Button
+                  aria-label="Remover documento"
                   variant="ghost"
                   size="sm"
                   onClick={() => removeDocument(doc.name)}

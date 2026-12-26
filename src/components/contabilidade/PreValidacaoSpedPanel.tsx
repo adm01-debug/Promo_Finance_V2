@@ -103,7 +103,7 @@ export function PreValidacaoSpedPanel({ resultado, className }: Props) {
             </div>
             <div>
               <CardTitle className="text-2xl font-black tracking-tighter">
-                Validations Analytics
+                Resumo das validações
               </CardTitle>
               <CardDescription className="text-sm font-medium opacity-60">
                 Pré-auditoria cruzada para transmissão SPED

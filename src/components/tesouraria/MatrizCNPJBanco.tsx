@@ -6,10 +6,13 @@ import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export function MatrizCNPJBanco() {
-  const { data: empresas = [], isLoading: le } = useEmpresas();
-  const { data: contas = [], isLoading: lc } = useContasBancarias();
+  const empresasQuery = useEmpresas();
+  const { data: empresas = [], isLoading: le } = empresasQuery;
+  const contasQuery = useContasBancarias();
+  const { data: contas = [], isLoading: lc } = contasQuery;
 
   const isLoading = le || lc;
 
@@ -63,6 +66,13 @@ export function MatrizCNPJBanco() {
 
     return { bancos, matrizData, totaisBanco, totaisEmpresa, totalGeral };
   }, [empresas, contas]);
+
+  const consultas = [empresasQuery, contasQuery];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState queries={consultas} title="Não foi possível carregar a matriz de saldos" />
+    );
+  }
 
   if (isLoading) {
     return <Skeleton className="h-96 rounded-xl" />;
@@ -156,7 +166,7 @@ export function MatrizCNPJBanco() {
                           </TooltipContent>
                         </Tooltip>
                       ) : (
-                        <span className="text-muted-foreground/40">—</span>
+                        <span className="text-muted-foreground/80">—</span>
                       )}
                     </td>
                   );

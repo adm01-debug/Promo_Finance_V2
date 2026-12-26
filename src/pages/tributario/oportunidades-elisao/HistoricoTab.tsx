@@ -43,7 +43,7 @@ export function HistoricoTab({ oportunidadesSalvas, atualizarStatus }: Historico
                   value={o.status}
                   onValueChange={(v) => atualizarStatus.mutate({ id: o.id, status: v })}
                 >
-                  <SelectTrigger className="w-44">
+                  <SelectTrigger aria-label="Filtro do histórico" className="w-44">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

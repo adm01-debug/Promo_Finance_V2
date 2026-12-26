@@ -44,7 +44,7 @@ export function StatsCards({ totalValue, totalCount, periodo, topSupplier }: Sta
               tentativas
             </span>
           </h3>
-          <p className="text-[10px] font-medium text-muted-foreground/60 italic">
+          <p className="text-[10px] font-medium text-muted-foreground/80 italic">
             Últimas {periodo === 'all' ? 'total' : periodo}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function StatsCards({ totalValue, totalCount, periodo, topSupplier }: Sta
           <h3 className="text-2xl font-black tracking-tighter truncate">
             {topSupplier ? topSupplier[0] : 'Nenhum'}
           </h3>
-          <p className="text-[10px] font-bold text-muted-foreground/60">
+          <p className="text-[10px] font-bold text-muted-foreground/80">
             {topSupplier ? `${topSupplier[1]} bloqueios detectados` : 'Sem recorrências'}
           </p>
         </div>

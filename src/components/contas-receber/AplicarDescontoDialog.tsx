@@ -114,6 +114,7 @@ export function AplicarDescontoDialog({ conta, open, onOpenChange }: AplicarDesc
           <div className="space-y-2">
             <Label>{tipo === 'valor' ? 'Valor do desconto (R$)' : 'Percentual (%)'}</Label>
             <Input
+              aria-label="Desconto"
               type="number"
               step={tipo === 'percentual' ? '0.1' : '0.01'}
               min="0"
@@ -143,6 +144,7 @@ export function AplicarDescontoDialog({ conta, open, onOpenChange }: AplicarDesc
           <div className="space-y-2">
             <Label>Motivo (opcional)</Label>
             <Textarea
+              aria-label="Motivo (opcional)"
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
               placeholder="Ex: Pagamento antecipado, fidelidade..."

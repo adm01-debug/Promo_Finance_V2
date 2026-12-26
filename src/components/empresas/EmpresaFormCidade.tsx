@@ -42,7 +42,7 @@ export function EmpresaFormCidade({
           onValueChange={(value) => setValue('estado', value)}
           disabled={isLoading}
         >
-          <SelectTrigger>
+          <SelectTrigger aria-label="Estado">
             <SelectValue placeholder="UF" />
           </SelectTrigger>
           <SelectContent>

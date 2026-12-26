@@ -62,6 +62,7 @@ export function RegraFormDialog({
           <div>
             <Label>Nome</Label>
             <Input
+              aria-label="Nome"
               value={form.nome}
               onChange={(e) => setForm({ ...form, nome: e.target.value })}
               placeholder="Ex.: Pagamento de fornecedores via banco"
@@ -74,7 +75,7 @@ export function RegraFormDialog({
                 value={form.tipo_evento}
                 onValueChange={(v) => setForm({ ...form, tipo_evento: v as TipoEvento })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo de evento">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -92,7 +93,7 @@ export function RegraFormDialog({
                 value={form.categoria_id || 'all'}
                 onValueChange={(v) => setForm({ ...form, categoria_id: v === 'all' ? null : v })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Categoria (Filtro)">
                   <SelectValue placeholder="Todas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -113,7 +114,7 @@ export function RegraFormDialog({
                 value={form.conta_debito_id}
                 onValueChange={(v) => setForm({ ...form, conta_debito_id: v })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Conta de débito">
                   <SelectValue placeholder="Selecione..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
@@ -131,7 +132,7 @@ export function RegraFormDialog({
                 value={form.conta_credito_id}
                 onValueChange={(v) => setForm({ ...form, conta_credito_id: v })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Conta de crédito">
                   <SelectValue placeholder="Selecione..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
@@ -147,6 +148,7 @@ export function RegraFormDialog({
           <div>
             <Label>Histórico (template)</Label>
             <Input
+              aria-label="Histórico (template)"
               value={form.historico_template}
               onChange={(e) => setForm({ ...form, historico_template: e.target.value })}
               placeholder="Use {descricao}, {valor}, {data}"
@@ -155,6 +157,7 @@ export function RegraFormDialog({
           <div>
             <Label>Prioridade (menor = mais alta)</Label>
             <Input
+              aria-label="Prioridade (menor = mais alta)"
               type="number"
               value={form.prioridade}
               onChange={(e) => setForm({ ...form, prioridade: Number(e.target.value) || 100 })}

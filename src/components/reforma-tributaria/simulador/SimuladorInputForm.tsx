@@ -83,6 +83,7 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
         <div className="space-y-2">
           <Label>Faturamento Anual</Label>
           <Input
+            aria-label="Faturamento Anual"
             type="number"
             value={faturamentoAnual}
             onChange={(e) => setFaturamentoAnual(Number(e.target.value))}
@@ -115,6 +116,7 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
           <div className="space-y-2">
             <Label>Compras Anuais</Label>
             <Input
+              aria-label="Compras Anuais"
               type="number"
               value={comprasAnual}
               onChange={(e) => setComprasAnual(Number(e.target.value))}
@@ -125,6 +127,7 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
           <div className="space-y-2">
             <Label>Serviços Tomados</Label>
             <Input
+              aria-label="Serviços Tomados"
               type="number"
               value={servicosTomadosAnual}
               onChange={(e) => setServicosTomadosAnual(Number(e.target.value))}
@@ -142,7 +145,7 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
             value={regimeEspecial}
             onValueChange={(v) => setRegimeEspecial(v as RegimeEspecial)}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="Regime Especial">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -164,12 +167,16 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
                 Imposto Seletivo sobre produtos nocivos
               </p>
             </div>
-            <Switch checked={temProdutosIS} onCheckedChange={setTemProdutosIS} />
+            <Switch
+              aria-label="Produtos Sujeitos ao IS"
+              checked={temProdutosIS}
+              onCheckedChange={setTemProdutosIS}
+            />
           </div>
 
           {temProdutosIS && (
             <Select value={categoriaIS} onValueChange={(v) => setCategoriaIS(v as CategoriaIS)}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Categoria do Imposto Seletivo">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -189,6 +196,7 @@ export function SimuladorInputForm(props: SimuladorInputFormProps) {
             <div className="space-y-1">
               <Label className="text-xs text-muted-foreground">Alíquota IS (%)</Label>
               <Input
+                aria-label="Alíquota IS (%)"
                 type="number"
                 min={0}
                 step="0.01"

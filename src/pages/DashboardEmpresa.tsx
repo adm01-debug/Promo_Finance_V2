@@ -293,7 +293,7 @@ export default function DashboardEmpresa() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={empresaId} onValueChange={setSelectedEmpresa}>
-            <SelectTrigger className="w-[280px]">
+            <SelectTrigger aria-label="Selecione a empresa" className="w-[280px]">
               <Building2 className="h-4 w-4 mr-2" />
               <SelectValue placeholder="Selecione a empresa" />
             </SelectTrigger>
@@ -306,7 +306,7 @@ export default function DashboardEmpresa() {
             </SelectContent>
           </Select>
           <Select value={periodoAnalise} onValueChange={setPeriodoAnalise}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger aria-label="Período" className="w-[140px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

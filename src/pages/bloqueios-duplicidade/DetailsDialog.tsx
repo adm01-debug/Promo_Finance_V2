@@ -41,13 +41,13 @@ export function DetailsDialog({ open, onOpenChange, selectedBlock }: DetailsDial
         <div className="grid gap-6 py-6">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-card/[0.03] border border-line space-y-1">
-              <span className="text-[10px] uppercase font-black text-muted-foreground/60 tracking-widest">
+              <span className="text-[10px] uppercase font-black text-muted-foreground/80 tracking-widest">
                 ID do Evento
               </span>
               <p className="text-xs font-mono truncate">{selectedBlock?.id}</p>
             </div>
             <div className="p-4 rounded-2xl bg-card/[0.03] border border-line space-y-1">
-              <span className="text-[10px] uppercase font-black text-muted-foreground/60 tracking-widest">
+              <span className="text-[10px] uppercase font-black text-muted-foreground/80 tracking-widest">
                 Tipo de Bloqueio
               </span>
               <Badge className="bg-destructive/20 text-destructive border-none text-[10px] uppercase font-black">
