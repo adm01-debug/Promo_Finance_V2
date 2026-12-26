@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1043,
+ "total": 1044,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
@@ -9553,6 +9553,7 @@
   "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
+  "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
  "cobertura_por_arquivo": {

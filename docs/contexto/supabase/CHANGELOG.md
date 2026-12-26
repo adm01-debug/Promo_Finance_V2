@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 01:54 UTC
+
+- **colunas** adicionado (6): `public.registros_arquivados.arquivado_em`, `public.registros_arquivados.arquivado_por`, `public.registros_arquivados.dados`, `public.registros_arquivados.id`, `public.registros_arquivados.registro_id`, `public.registros_arquivados.tabela`
+- **constraints** adicionado (1): `public.registros_arquivados.registros_arquivados_pkey`
+- **cron jobs** alterado (3): `15:pgss-baseline-cleanup`, `4:cleanup-cron-logs`, `7:cleanup-rpc-obs-metrics-daily`
+- **functions** adicionado (1): `public.arquivar_linha_removida()`
+- **functions** alterado (11): `private.outbox_alimenta_tarefas()`, `private.tarefas_contexto_pagamento(p_ids jsonb, p_dados jsonb)`, `public.capture_index_usage_snapshot()`, `public.capture_slow_queries(threshold_ms numeric)`, `public.cleanup_log_tables()`, `public.cleanup_old_cron_logs()`, `public.cleanup_old_login_attempts()`, `public.detect_query_regressions()`, `public.has_role(_user_id uuid, _role app_role)`, `public.snapshot_table_bloat()`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`
+- **grants** adicionado (2): `public.registros_arquivados:authenticated`, `public.registros_arquivados:service_role`
+- **indexes** adicionado (2): `public.idx_registros_arquivados_origem`, `public.registros_arquivados_pkey`
+- **migrations** adicionado (4): `20261226210000_pausa_rotinas_de_expurgo`, `20261226220000_arquiva_acoes_e_creditos_antes_de_apagar`, `20261226230100_cleanup_old_cron_logs_nao_apaga`, `20261226231000_tarefa_pagar_fornecedor`
+- **policies (RLS)** adicionado (1): `public.registros_arquivados.registros_arquivados_select_admin`
+- **tabelas** adicionado (1): `public.registros_arquivados`
+- **triggers** adicionado (2): `public.acoes_recomendadas.trg_arquivar_removida`, `public.creditos_tributarios.trg_arquivar_removida`
+
 ## 2026-12-25 19:15 UTC
 
 - **functions** alterado (2): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`

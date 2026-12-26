@@ -714,6 +714,8 @@ Uso e tamanho em `stats.md`.
 | public.regimes_simulados | regimes_simulados_pkey | btree | id | sim | sim |  |
 | public.regimes_tributarios | idx_regimes_tributarios_empresa_id | btree | empresa_id | não | sim |  |
 | public.regimes_tributarios | regimes_tributarios_pkey | btree | id | sim | sim |  |
+| public.registros_arquivados | idx_registros_arquivados_origem | btree | tabela, registro_id | não | sim |  |
+| public.registros_arquivados | registros_arquivados_pkey | btree | id | sim | sim |  |
 | public.regras_conciliacao | idx_regras_conciliacao_created_by_fk | btree | created_by | não | sim |  |
 | public.regras_conciliacao | idx_regras_conciliacao_empresa_id | btree | empresa_id | não | sim |  |
 | public.regras_conciliacao | idx_regras_conciliacao_user_id_fk | btree | user_id | não | sim |  |

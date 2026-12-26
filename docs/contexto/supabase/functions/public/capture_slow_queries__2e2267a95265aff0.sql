@@ -22,8 +22,8 @@ BEGIN
     RETURN QUERY SELECT 0, 0; RETURN;
   END IF;
 
-  DELETE FROM public.slow_query_alerts WHERE captured_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_deleted = ROW_COUNT;
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
+  v_deleted := 0;
 
   WITH slow AS (
     SELECT s.queryid, LEFT(regexp_replace(s.query, '\s+', ' ', 'g'), 2000) AS query_normalized,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "29aa521362a548b4ef8cd9ac0ca2722937d96f59",
+  "sha": "3cf3512f5845a48bd88c4e19a6258faa736c6e9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-25 23:21 UTC",
-  "files_total": 5365,
-  "code_files": 4827,
-  "code_lines": 696585
+  "generated_at": "2026-12-26 01:53 UTC",
+  "files_total": 5367,
+  "code_files": 4829,
+  "code_lines": 697108
  },
  "version": "1.3.2",
- "facts_hash": "38a98d448ef32583",
+ "facts_hash": "843d8654430b2c29",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -377,7 +377,7 @@
   "languages": {
    ".ts": 1798,
    ".tsx": 1504,
-   ".sql": 1373,
+   ".sql": 1375,
    ".mjs": 89,
    ".py": 46,
    ".js": 16,
@@ -18425,7 +18425,7 @@
      },
      {
       "name": "campos_validacao",
-      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
+      "type": "jsonb NOT NULL",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260518173107_33c5b93d-df4e-4dd5-ba5e-58a068a54b39.sql"
@@ -45740,6 +45740,15 @@
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
    },
    {
+    "name": "trg_outbox_alimenta_tarefas",
+    "when": "AFTER INSERT",
+    "table": "outbox",
+    "function": "outbox_alimenta_tarefas",
+    "condition": "NEW.origem = 'finance' AND NEW.tipo IN ('conta_pagar.criada', 'conta_pagar.liberada', 'pagamento.efetuado')",
+    "each": "row",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -52037,6 +52046,40 @@
      "registros_arquivados"
     ]
    },
+   "tarefas_contexto_pagamento": {
+    "args": "p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_dados jsonb := COALESCE(p_dados, '{}'::jsonb) || COALESCE(p_ids, '{}'::jsonb); v_psp public.pagamento_solicitado_parcelas%ROWTYPE; v_forn text; v_venc date; v_valor numeric; v_oc numeric; v_dia numeric; BEGIN IF lower(COALESCE(v_dados ->> 'conta_pagar_id', '')) ~ c_uuid THEN SELECT * INTO v_psp FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = (v_dados ->> 'conta_pagar_id')::uuid; END IF; IF v_psp.id IS NULL AND lower(COALESCE(v_dados ->> 'supply_pedido_compra_id', '')) ~ c_uuid AND COALESCE(v_dados ->> 'parcela', '') ~ '^[0-9]{1,2}$' THEN SELECT * INTO v_psp FROM public.pag …",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "evento_inbox",
+     "fornecedores",
+     "pagamento_solicitado_parcelas",
+     "v_dia",
+     "v_forn",
+     "v_oc",
+     "v_psp",
+     "v_venc"
+    ]
+   },
+   "outbox_alimenta_tarefas": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN BEGIN PERFORM public.tarefas_processar_evento( NEW.evento_id, NEW.tipo, NEW.origem, private.tarefas_contexto_pagamento(NEW.ids, NEW.dados)); EXCEPTION WHEN others THEN INSERT INTO public.evento_publicacao_falha (evento_id, tipo, chave_negocio, origem, motivo) VALUES (NEW.evento_id, NEW.tipo, NEW.chave_unica, NEW.origem, 'tarefa_nao_processada: ' || left(SQLERRM, 500)); RAISE WARNING 'tarefa_nao_processada: % %: %', NEW.tipo, NEW.evento_id, SQLERRM; END; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -52335,7 +52378,7 @@
     "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
@@ -52419,13 +52462,13 @@
     ]
    },
    "evento_supply": {
-    "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
+    "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_parcelas jsonb",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', p_cnpj_forn, 'razao_social', p_razao), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_emp, 'razao_social', 'Promo', 'empresa_codigo', 'PB'), 'banco_pagador', p_banco, 'centro_custo', NULL, 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', (SELECT solicitante FROM _fx), 'parcelas', p_parcelas)",
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', p_cnpj_forn, 'razao_social', p_razao), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', (SELECT cnpj_emp FROM _fx), 'razao_social', 'Promo', 'empresa_codigo', 'PB'), 'banco_pagador', 'inter', 'centro_custo', NULL, 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', (SELECT solicitante FROM _fx), 'parcelas', p_parcelas)",
     "raises": [],
     "tables": [
      "_fx"
@@ -52435,7 +52478,7 @@
     "args": "p_oc uuid, p_n int, p_pct numeric, p_valor numeric, p_gatilho text",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
@@ -52453,6 +52496,32 @@
     "raises": [],
     "tables": [
      "supabase_migrations"
+    ]
+   },
+   "tarefa": {
+    "args": "p_oc uuid, p_parcela int",
+    "returns": "public.tarefas",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT t.* FROM public.tarefas t WHERE t.tipo = 'pagar_fornecedor' AND t.compra_id = p_oc AND t.chave_idempotencia LIKE '%:compra:' || p_oc::text || ':parcela:' || p_parcela::text",
+    "raises": [],
+    "tables": [
+     "tarefas"
+    ]
+   },
+   "coluna": {
+    "args": "p_tarefa public.tarefas",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT c.nome FROM public.tarefa_colunas c WHERE c.id = p_tarefa.coluna_id",
+    "raises": [],
+    "tables": [
+     "tarefa_colunas"
     ]
    },
    "reservar": {
@@ -61826,6 +61895,7 @@
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
    "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
+   "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -61851,6 +61921,7 @@
    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
+   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -73357,6 +73428,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.outbox_alimenta_tarefas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -74721,6 +74808,14 @@
     "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
    }
   ],
   "raises": [
@@ -89661,8 +89756,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1269,
-   "lines": 106987,
+   "files": 1270,
+   "lines": 107200,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -89784,8 +89879,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 24,
-   "lines": 5619,
+   "files": 25,
+   "lines": 5929,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -89820,6 +89915,7 @@
     "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
+    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    ]
   }
@@ -118560,7 +118656,7 @@
    {
     "table": "configuracoes_duplicidade",
     "column": "campos_validacao",
-    "rule": "default '[]'::jsonb"
+    "rule": "obrigatório"
    },
    {
     "table": "configuracoes_duplicidade",
@@ -196904,6 +197000,15 @@
     "src": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql"
    },
    {
+    "name": "trg_outbox_alimenta_tarefas",
+    "when": "AFTER INSERT",
+    "table": "outbox",
+    "function": "outbox_alimenta_tarefas",
+    "condition": "NEW.origem = 'finance' AND NEW.tipo IN ('conta_pagar.criada', 'conta_pagar.liberada', 'pagamento.efetuado')",
+    "each": "row",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -203201,6 +203306,40 @@
      "registros_arquivados"
     ]
    },
+   "tarefas_contexto_pagamento": {
+    "args": "p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_dados jsonb := COALESCE(p_dados, '{}'::jsonb) || COALESCE(p_ids, '{}'::jsonb); v_psp public.pagamento_solicitado_parcelas%ROWTYPE; v_forn text; v_venc date; v_valor numeric; v_oc numeric; v_dia numeric; BEGIN IF lower(COALESCE(v_dados ->> 'conta_pagar_id', '')) ~ c_uuid THEN SELECT * INTO v_psp FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = (v_dados ->> 'conta_pagar_id')::uuid; END IF; IF v_psp.id IS NULL AND lower(COALESCE(v_dados ->> 'supply_pedido_compra_id', '')) ~ c_uuid AND COALESCE(v_dados ->> 'parcela', '') ~ '^[0-9]{1,2}$' THEN SELECT * INTO v_psp FROM public.pag …",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "evento_inbox",
+     "fornecedores",
+     "pagamento_solicitado_parcelas",
+     "v_dia",
+     "v_forn",
+     "v_oc",
+     "v_psp",
+     "v_venc"
+    ]
+   },
+   "outbox_alimenta_tarefas": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN BEGIN PERFORM public.tarefas_processar_evento( NEW.evento_id, NEW.tipo, NEW.origem, private.tarefas_contexto_pagamento(NEW.ids, NEW.dados)); EXCEPTION WHEN others THEN INSERT INTO public.evento_publicacao_falha (evento_id, tipo, chave_negocio, origem, motivo) VALUES (NEW.evento_id, NEW.tipo, NEW.chave_unica, NEW.origem, 'tarefa_nao_processada: ' || left(SQLERRM, 500)); RAISE WARNING 'tarefa_nao_processada: % %: %', NEW.tipo, NEW.evento_id, SQLERRM; END; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "evento_publicacao_falha"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -203499,7 +203638,7 @@
     "args": "p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply'",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(), CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END, p_dados)",
@@ -203583,13 +203722,13 @@
     ]
    },
    "evento_supply": {
-    "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'",
+    "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_parcelas jsonb",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', p_cnpj_forn, 'razao_social', p_razao), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_emp, 'razao_social', 'Promo', 'empresa_codigo', 'PB'), 'banco_pagador', p_banco, 'centro_custo', NULL, 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', (SELECT solicitante FROM _fx), 'parcelas', p_parcelas)",
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', p_cnpj_forn, 'razao_social', p_razao), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', (SELECT cnpj_emp FROM _fx), 'razao_social', 'Promo', 'empresa_codigo', 'PB'), 'banco_pagador', 'inter', 'centro_custo', NULL, 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', (SELECT solicitante FROM _fx), 'parcelas', p_parcelas)",
     "raises": [],
     "tables": [
      "_fx"
@@ -203599,7 +203738,7 @@
     "args": "p_oc uuid, p_n int, p_pct numeric, p_valor numeric, p_gatilho text",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
@@ -203617,6 +203756,32 @@
     "raises": [],
     "tables": [
      "supabase_migrations"
+    ]
+   },
+   "tarefa": {
+    "args": "p_oc uuid, p_parcela int",
+    "returns": "public.tarefas",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT t.* FROM public.tarefas t WHERE t.tipo = 'pagar_fornecedor' AND t.compra_id = p_oc AND t.chave_idempotencia LIKE '%:compra:' || p_oc::text || ':parcela:' || p_parcela::text",
+    "raises": [],
+    "tables": [
+     "tarefas"
+    ]
+   },
+   "coluna": {
+    "args": "p_tarefa public.tarefas",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT c.nome FROM public.tarefa_colunas c WHERE c.id = p_tarefa.coluna_id",
+    "raises": [],
+    "tables": [
+     "tarefa_colunas"
     ]
    },
    "reservar": {
@@ -216350,6 +216515,7 @@
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
+   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/tests/test_harness.js",
    "supabase/tests/test_harness_v2.js"
@@ -216551,6 +216717,7 @@
    "nfe_unlink_conta_pagar",
    "notificar_bloqueio_duplicidade",
    "notify_performance_alert_trigger",
+   "outbox_alimenta_tarefas",
    "pagamento_fornecedor_aprovado",
    "pagamento_manual_exige_comprovante",
    "pode_ver_dado_sensivel",
@@ -216620,6 +216787,7 @@
    "tarefas_conferir_coluna",
    "tarefas_conferir_fechamento",
    "tarefas_config",
+   "tarefas_contexto_pagamento",
    "tarefas_cronometro",
    "tarefas_disponivel",
    "tarefas_eh_dia_util",
@@ -227953,6 +228121,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.outbox_alimenta_tarefas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -229317,6 +229501,14 @@
     "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/pagamento_solicitado_supply.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
    }
   ],
   "guards": [
@@ -332178,6 +332370,10 @@
    "lines": 45,
    "uses_service_role": true
   },
+  "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql": {
+   "path": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+   "lines": 213
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -332443,6 +332639,18 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql": {
+   "path": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+   "lines": 310,
+   "is_test": true,
+   "temporal": [
+    "now() + interval '7 days', CURRENT_DATE) ->> 'emitido')::boolean FROM _fx),"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
    "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "lines": 239,
@@ -332457,10 +332665,20 @@
   }
  },
  "git": {
-  "sha": "29aa521362a548b4ef8cd9ac0ca2722937d96f59",
+  "sha": "3cf3512f5845a48bd88c4e19a6258faa736c6e9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3cf3512",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)",
+    "files": [
+     "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
+    ]
+   },
    {
     "sha": "29aa521",
     "date": "2026-12-25",
@@ -332820,18 +333038,6 @@
      "docs/auditoria-design/AUDITORIA.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "90c6209",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore: auditoria de design, padrão-alvo e plano de 150 etapas (#1317)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
@@ -332860,12 +333066,12 @@
     2
    ],
    [
-    "docs/auditoria-design/AUDITORIA.md",
-    2
+    "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    1
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    2
+    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    1
    ],
    [
     "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",

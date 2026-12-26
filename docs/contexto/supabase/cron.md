@@ -6,16 +6,16 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 |---|---|---|---|---|---|---|
 | 2 | executar-regua-cobranca-diaria | `0 12 * * *` | sim | postgres | postgres | `SELECT public.invocar_regua_cobranca(false);` |
 | 3 | capture-slow-queries | `0 * * * *` | sim | postgres | postgres | `SELECT public.capture_slow_queries()` |
-| 4 | cleanup-cron-logs | `0 4 * * 0` | sim | postgres | postgres | `SELECT public.cleanup_old_cron_logs()` |
+| 4 | cleanup-cron-logs | `0 4 * * 0` | não | postgres | postgres | `SELECT public.cleanup_old_cron_logs()` |
 | 5 | cleanup-expired-tokens | `0 1 * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_tokens()` |
 | 6 | cleanup-login-attempts | `30 1 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_login_attempts()` |
-| 7 | cleanup-rpc-obs-metrics-daily | `0 5 * * *` | sim | postgres | postgres | `SELECT public.cleanup_rpc_observability_metrics()` |
+| 7 | cleanup-rpc-obs-metrics-daily | `0 5 * * *` | não | postgres | postgres | `SELECT public.cleanup_rpc_observability_metrics()` |
 | 9 | daily-log-cleanup | `0 6 * * *` | sim | postgres | postgres | `SELECT public.run_daily_cleanup()` |
 | 11 | detect-query-regressions-5min | `*/30 * * * *` | sim | postgres | postgres | `SELECT public.detect_query_regressions()` |
 | 12 | integrity-invariants-hourly | `45 * * * *` | sim | postgres | postgres | `SELECT public.run_integrity_cycle()` |
 | 13 | maintain-monthly-partitions | `0 0 1 * *` | sim | postgres | postgres | `SELECT public.maintain_monthly_partitions()` |
 | 14 | monitor-table-bloat-daily | `0 2 * * *` | sim | postgres | postgres | `SELECT public.monitor_table_bloat()` |
-| 15 | pgss-baseline-cleanup | `0 23 * * 0` | sim | postgres | postgres | `SELECT public.cleanup_pgss_baseline()` |
+| 15 | pgss-baseline-cleanup | `0 23 * * 0` | não | postgres | postgres | `SELECT public.cleanup_pgss_baseline()` |
 | 18 | refresh-performance-alerts-weekly | `0 1 * * 0` | sim | postgres | postgres | `SELECT public.refresh_performance_alerts_weekly()` |
 | 19 | sefaz-observability-hourly | `15 * * * *` | sim | postgres | postgres | `SELECT public.sefaz_run_observability_checks()` |
 | 20 | snapshot-table-bloat-daily | `30 2 * * *` | sim | postgres | postgres | `SELECT public.snapshot_table_bloat()` |

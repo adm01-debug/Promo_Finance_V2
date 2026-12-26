@@ -168,9 +168,8 @@ BEGIN
   ------------------------------------------------------------------
   -- C) Retenção: 30 dias
   ------------------------------------------------------------------
-  DELETE FROM public.performance_alerts
-   WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_deleted = ROW_COUNT;
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
+  v_deleted := 0;
 
   ------------------------------------------------------------------
   -- D) Espelhar métricas no dashboard unificado

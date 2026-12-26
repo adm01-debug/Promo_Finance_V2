@@ -1270,3 +1270,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224002100 | [fin_remove_overload_baixa_sem_lock](migrations/20261224002100_fin_remove_overload_baixa_sem_lock.sql) | 0 |
 | 20261224002200 | [fin_remove_cascade_auth_users](migrations/20261224002200_fin_remove_cascade_auth_users.sql) | 0 |
 | 20261225010000 | [g35_isencao_audit_logs_arquivo](migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql) | 0 |
+| 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 7 |
+| 20261226220000 | [arquiva_acoes_e_creditos_antes_de_apagar](migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql) | 15 |
+| 20261226230100 | [cleanup_old_cron_logs_nao_apaga](migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql) | 6 |
+| 20261226231000 | [tarefa_pagar_fornecedor](migrations/20261226231000_tarefa_pagar_fornecedor.sql) | 9 |

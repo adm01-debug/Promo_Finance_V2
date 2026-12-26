@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -42856,6 +42856,84 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "uuid"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.regras_conciliacao. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -74119,6 +74197,23 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "registros_arquivados_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "deferrable": false,
@@ -79845,7 +79940,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_cron_logs()",
           "database": "postgres",
           "jobid": 4,
@@ -79872,7 +79967,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_rpc_observability_metrics()",
           "database": "postgres",
           "jobid": 7,
@@ -79926,7 +80021,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_pgss_baseline()",
           "database": "postgres",
           "jobid": 15,
@@ -81009,8 +81104,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -81322,8 +81422,13 @@
       {
         "args": "p_ids jsonb, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "private.outbox_alimenta_tarefas"
@@ -81709,6 +81814,44 @@
         "name": "arquivar_competencia_financeira",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226220000_arquiva_acoes_e_creditos_antes_de_apagar.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.acoes_recomendadas.trg_arquivar_removida",
+            "public.creditos_tributarios.trg_arquivar_removida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "4e1cd06b034cd288",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_linha_removida",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -82164,7 +82307,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "c987913b2b9ae6cf",
+        "definition_sha": "4a9294290c569c55",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -82292,7 +82435,7 @@
           "search_path=public, pg_catalog, extensions"
         ],
         "definition": null,
-        "definition_sha": "0838a80e37270a11",
+        "definition_sha": "407601a87c98a945",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -82863,9 +83006,13 @@
             {
               "file": "supabase/migrations/20261225010000_g35_isencao_audit_logs_arquivo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -82878,7 +83025,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "3d9f9d70f6da0e17",
+        "definition_sha": "bbcb947dff0816a4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -82916,13 +83063,9 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 5,
           "cron": [
             "4:cleanup-cron-logs"
           ],
@@ -82930,17 +83073,17 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Não apaga nada: o histórico do agendador é guardado para sempre.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "cbbed1ff6d29d790",
+        "definition_sha": "f2428ebf14072efb",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "plpgsql",
+        "language": "sql",
         "leakproof": false,
         "name": "cleanup_old_cron_logs",
         "owner": "postgres",
@@ -82990,7 +83133,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e1dd23c52158ed17",
+        "definition_sha": "dc06648b8926f507",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -84159,7 +84302,7 @@
           "search_path=public, pg_catalog, extensions"
         ],
         "definition": null,
-        "definition_sha": "6722f5873cdee71c",
+        "definition_sha": "ca14f416876bbe2b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88706,7 +88849,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 231,
+          "code_total_files": 230,
           "cron": [],
           "db": [
             "public.admin_backfill_empresa_id",
@@ -93321,7 +93464,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "bcb8b74deca56ab9",
+        "definition_sha": "4ef45ff37521d681",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -95008,9 +95151,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.outbox_alimenta_tarefas"
@@ -97910,6 +98057,24 @@
           "grantee": "anon",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "registros_arquivados_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "registros_arquivados_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "registros_arquivados_id_seq"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "rpc_observability_metrics_id_seq"
         },
         {
@@ -100667,6 +100832,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "regimes_tributarios"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "registros_arquivados"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "registros_arquivados"
         },
         {
           "grantee": "authenticated",
@@ -112162,6 +112339,35 @@
         "predicate": null,
         "schema": "public",
         "table": "regimes_tributarios"
+      },
+      {
+        "columns": [
+          "tabela",
+          "registro_id"
+        ],
+        "definition": "CREATE INDEX idx_registros_arquivados_origem ON public.registros_arquivados USING btree (tabela, registro_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_registros_arquivados_origem",
+        "predicate": null,
+        "schema": "public",
+        "table": "registros_arquivados"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX registros_arquivados_pkey ON public.registros_arquivados USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registros_arquivados_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "registros_arquivados"
       },
       {
         "columns": [
@@ -123772,6 +123978,30 @@
         "name": "g35_isencao_audit_logs_arquivo",
         "statements": null,
         "version": "20261225010000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 7,
+        "statements_sha": "56a006d4ad24d728",
+        "version": "20261226210000"
+      },
+      {
+        "name": "arquiva_acoes_e_creditos_antes_de_apagar",
+        "statements": 15,
+        "statements_sha": "57104ea16a0cf953",
+        "version": "20261226220000"
+      },
+      {
+        "name": "cleanup_old_cron_logs_nao_apaga",
+        "statements": 6,
+        "statements_sha": "8be08d61319570bb",
+        "version": "20261226230100"
+      },
+      {
+        "name": "tarefa_pagar_fornecedor",
+        "statements": 9,
+        "statements_sha": "52a2786fa1e9a32b",
+        "version": "20261226231000"
       }
     ],
     "policies": [
@@ -129489,6 +129719,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "registros_arquivados_select_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registros_arquivados",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND empresa_acessivel((NULLIF((dados ->> 'empresa_id'::text), ''::text))::uuid))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -132178,6 +132420,15 @@
         "increment": 1,
         "name": "evento_publicacao_falha_id_seq",
         "owned_by": "public.evento_publicacao_falha.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "registros_arquivados_id_seq",
+        "owned_by": "public.registros_arquivados.id",
         "schema": "public",
         "start_value": 1
       },
@@ -135704,6 +135955,21 @@
         "schema": "public"
       },
       {
+        "comment": "Cópia permanente das linhas removidas de acoes_recomendadas e creditos_tributarios.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "registros_arquivados",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.regras_conciliacao (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: FOREIGN KEY (created_by) REFERENCES auth.users(id); PRIMARY KEY (id); FOREIGN KEY (user_id) REFERENCES auth.users(id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -137071,6 +137337,17 @@
     ],
     "triggers": [
       {
+        "definition": "CREATE TRIGGER trg_arquivar_removida AFTER DELETE ON acoes_recomendadas FOR EACH ROW EXECUTE FUNCTION arquivar_linha_removida()",
+        "events": "DELETE",
+        "function": "public.arquivar_linha_removida",
+        "level": "ROW",
+        "name": "trg_arquivar_removida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "acoes_recomendadas",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_d9c737e24ed42de7266f BEFORE UPDATE ON acordos_parcelamento FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -137784,6 +138061,17 @@
         "status": "enabled",
         "table": "convites_contador",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_arquivar_removida AFTER DELETE ON creditos_tributarios FOR EACH ROW EXECUTE FUNCTION arquivar_linha_removida()",
+        "events": "DELETE",
+        "function": "public.arquivar_linha_removida",
+        "level": "ROW",
+        "name": "trg_arquivar_removida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "creditos_tributarios",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER set_updated_at_0c7ce82e1f5cca97d953 BEFORE UPDATE ON custom_field_definitions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1269,
+ "migrations": 1270,
  "seeds": [],
  "avisos": [
   "230 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2044,6 +2044,13 @@
    "evento": "update",
    "tabela": "organizacoes",
    "funcao": "set_updated_at"
+  },
+  {
+   "nome": "trg_outbox_alimenta_tarefas",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "outbox",
+   "funcao": "private"
   },
   {
    "nome": "trg_overlay_rejeicoes_updated_at",
@@ -36389,7 +36396,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_outbox_alimenta_tarefas"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

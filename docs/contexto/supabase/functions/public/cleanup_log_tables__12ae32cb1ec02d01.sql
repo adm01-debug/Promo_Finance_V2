@@ -48,6 +48,8 @@ BEGIN
        AND dias IS NOT NULL
        AND coluna IS NOT NULL
        AND split_part(tabela, '.', -1) <> ALL (v_protegidas)
+       -- Guardar tudo: só cache, contador de limite e histórico do agendador são apagados.
+       AND split_part(tabela, '.', -1) IN ('cnpja_cache', 'regime_decision_cache', 'rate_limit_logs', 'cron_job_logs')
      ORDER BY tabela
   LOOP
     IF to_regclass(v_rec.tabela) IS NULL THEN
@@ -74,6 +76,7 @@ BEGIN
     'politicas_aplicadas', (
       SELECT count(*) FROM public.retencao_politicas
        WHERE ativo AND dias IS NOT NULL AND split_part(tabela, '.', -1) <> ALL (v_protegidas)
+         AND split_part(tabela, '.', -1) IN ('cnpja_cache', 'regime_decision_cache', 'rate_limit_logs', 'cron_job_logs')
     ),
     'duration_ms', (EXTRACT(EPOCH FROM (now() - v_start)) * 1000)::integer,
     'success', true

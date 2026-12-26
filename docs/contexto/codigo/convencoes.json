@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)",
    "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)",
    "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)",
    "feat(sentry): impede que dado de pessoa e financeiro saiam para o Sentry (#1377)",
-   "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)",
-   "fix(ci): regenera baselines do Gate #26 a partir da producao (#1375)"
+   "fix(db): arquiva ações recomendadas e créditos tributários antes de saírem da tabela (#1380)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

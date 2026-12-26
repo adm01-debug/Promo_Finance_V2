@@ -113,7 +113,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_arquivar_removida | AFTER | DELETE | ROW | enabled | public.arquivar_linha_removida |
 
 
 ## Grants

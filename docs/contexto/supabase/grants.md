@@ -458,6 +458,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.regimes_simulados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regimes_tributarios | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.regimes_tributarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registros_arquivados | authenticated | SELECT |
+| public.registros_arquivados | service_role | SELECT |
 | public.regras_conciliacao | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.regras_conciliacao | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regras_contabilizacao_automatica | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -756,6 +758,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.driver_locations_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.driver_locations_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.registros_arquivados_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.registros_arquivados_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.registros_arquivados_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.rpc_observability_metrics_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.rpc_observability_metrics_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.rpc_observability_metrics_id_seq | service_role | USAGE, SELECT, UPDATE |

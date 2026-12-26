@@ -28,8 +28,7 @@ BEGIN
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
 
-  DELETE FROM public.index_usage_snapshots
-  WHERE snapshot_date < current_date - interval '180 days';
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
 
   RETURN v_linhas;
 END

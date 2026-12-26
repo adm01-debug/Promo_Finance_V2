@@ -68,9 +68,8 @@ BEGIN
   END;
 
   -- Retenção: 90 dias de snapshots
-  DELETE FROM public.bloat_snapshots
-   WHERE snapshot_date < CURRENT_DATE - INTERVAL '90 days';
-  GET DIAGNOSTICS v_deleted = ROW_COUNT;
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
+  v_deleted := 0;
 
   -- Log em cron_job_logs
   INSERT INTO public.cron_job_logs (

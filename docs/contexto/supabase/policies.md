@@ -481,6 +481,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.regimes_simulados | regimes_simulados_empresa_insert | INSERT | PERMISSIVE | authenticated |  | `empresa_acessivel(empresa_id)` |
 | public.regimes_simulados | regimes_simulados_empresa_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.regimes_tributarios | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
+| public.registros_arquivados | registros_arquivados_select_admin | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND empresa_acessivel((NULLIF((dados ->> 'empresa_id'::text), ''::text))::uuid))` |  |
 | public.regras_conciliacao | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.regras_contabilizacao_automatica | regras_contab_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.regras_contabilizacao_automatica | regras_contab_write | ALL | PERMISSIVE | authenticated | `(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'contador'::app_role)))` | `(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'contador'::app_role)))` |
