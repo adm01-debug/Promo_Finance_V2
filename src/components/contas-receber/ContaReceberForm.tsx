@@ -35,7 +35,6 @@ import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
-import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
