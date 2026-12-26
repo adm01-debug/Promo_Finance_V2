@@ -101,7 +101,11 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   const totalDivergencias = useMemo(() => {
     return (divergencias || []).filter((d) => {
       if (!d) return false;
-      return d.status === 'pendente' && contaBancariaIdsFiltradas.has(d.conta_bancaria_id);
+      return (
+        !d.resolvida &&
+        d.conta_bancaria_id != null &&
+        contaBancariaIdsFiltradas.has(d.conta_bancaria_id)
+      );
     }).length;
   }, [divergencias, contaBancariaIdsFiltradas]);
 
