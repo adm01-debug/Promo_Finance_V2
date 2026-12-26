@@ -21,6 +21,17 @@ export function json(corpo: unknown, status = 200): Response {
 export type { ContractFieldError };
 
 /** Código do corpo quando o JSON nem chega a ser objeto (sintaxe, não contrato). */
+/**
+ * Código do corpo por status, igual ao mapa canônico `CODIGOS_ERRO` de
+ * `_shared/http-errors.ts` — onde JSON ilegível também é 422, não 400.
+ */
+const CODIGO_POR_STATUS: Record<number, string> = {
+  404: 'NOT_FOUND',
+  409: 'CONFLICT',
+  422: VALIDATION_ERROR_CODE,
+};
+
+/** Código do corpo quando o JSON nem chega a ser objeto. */
 export const CODIGO_JSON_INVALIDO = 'INVALID_JSON';
 
 /**
@@ -38,13 +49,14 @@ export function erroDeValidacao(
   campos?: ContractFieldError[] | unknown,
   extra?: Record<string, unknown>,
   status = 422,
+  code?: string,
 ): Response {
   const fields = Array.isArray(campos) && campos.every((c) => typeof c === 'object' && c !== null && 'path' in c)
     ? campos as ContractFieldError[]
     : normalizeValidationFields(campos);
   return json(
     {
-      code: status === 422 ? VALIDATION_ERROR_CODE : CODIGO_JSON_INVALIDO,
+      code: code ?? CODIGO_POR_STATUS[status] ?? VALIDATION_ERROR_CODE,
       message: erro,
       fields,
       // compatibilidade com os emissores atuais (ver acima)
@@ -125,7 +137,13 @@ export async function lerPostAssinado(
     return { corpo };
   } catch {
     return {
-      resposta: erroDeValidacao('json_invalido', campo('$', 'corpo nao e um objeto JSON', 'invalid_json'), undefined, 400),
+      resposta: erroDeValidacao(
+        'json_invalido',
+        campo('$', 'corpo nao e um objeto JSON', 'invalid_json'),
+        undefined,
+        422,
+        CODIGO_JSON_INVALIDO,
+      ),
     };
   }
 }

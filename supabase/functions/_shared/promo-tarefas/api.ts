@@ -67,7 +67,19 @@ export function criarHandlerApi(opts: {
           patch: c.patch as Record<string, unknown>,
           autor_id: c.autor_id,
         });
-        return json(r, r.ok ? 200 : STATUS_HTTP[r.erro ?? ''] ?? 400);
+        if (!r.ok) {
+          // Recusa de regra do quadro (A-04/A-05/A-06): sai no mesmo envelope
+          // das recusas de payload, apontando o campo que o banco recusou.
+          // Fallback 422, nao 400: motivo desconhecido ainda e recusa, nao sintaxe.
+          const motivo = r.erro ?? 'recusa_sem_motivo';
+          return erroDeValidacao(
+            motivo,
+            campo(r.campo ?? 'patch', motivo, 'regra_do_quadro'),
+            { ...r },
+            STATUS_HTTP[motivo] ?? 422,
+          );
+        }
+        return json(r, 200);
       }
       return erroDeValidacao('acao_desconhecida', campo('acao', 'acao nao reconhecida', 'invalid_enum_value'));
     } catch (erro) {

@@ -112,9 +112,9 @@ for (const [nome, handler] of RECEBEDORES) {
     assertEquals(r.status, 200, JSON.stringify(r.corpo));
   });
 
-  Deno.test(`${nome}: corpo que nem e JSON sai no mesmo formato, em 400 (sintaxe, nao contrato)`, async () => {
+  Deno.test(`${nome}: corpo que nem e JSON sai no mesmo formato (422/INVALID_JSON, como CODIGOS_ERRO)`, async () => {
     const r = await postar(handler, null, '{nao-e-json');
-    assertEquals(r.status, 400);
+    assertEquals(r.status, 422);
     assertEquals(r.corpo.code, 'INVALID_JSON');
     assertEquals(r.corpo.erro, 'json_invalido');
     const fields = r.corpo.fields as Array<Record<string, unknown>>;
@@ -179,4 +179,63 @@ Deno.test('v1/v2: cada recusa do v2 aponta o campo que faltou', async () => {
   for (const [caso, corpo, erro, caminho] of casos) {
     exigirEnvelopeUnico(await postar(v2, corpo), erro, caminho, `v2 / ${caso}`);
   }
+});
+
+// -----------------------------------------------------------------------------
+// tarefas-api: recusa de REGRA do quadro (A-04/A-05/A-06) no mesmo envelope
+// -----------------------------------------------------------------------------
+function apiQueRecusa(erro: string, campoRecusado?: string) {
+  const banco: BancoTarefas = {
+    ...bancoFalso,
+    atualizar: () =>
+      Promise.resolve({ ok: false, erro: erro as never, campo: campoRecusado, versao: 3 }),
+  };
+  return criarHandlerApi({ segredos: [SEGREDO], banco, logErro: () => {} });
+}
+
+const ATUALIZAR_OK = { acao: 'atualizar', tarefa_id: UUID_A, autor_id: UUID_B, versao: 3, patch: { status: 'doing' } };
+
+Deno.test('tarefas-api: as 10 recusas de regra do quadro saem no envelope unico', async () => {
+  const recusas422 = [
+    'campo_nao_permitido',
+    'campo_travado',
+    'conclusao_por_evento',
+    'checklist_obrigatorio',
+    'coluna_cheia',
+    'limite_por_pessoa',
+    'coluna_incoerente',
+    'motivo_cancelamento_obrigatorio',
+    'motivo_cancelamento_invalido',
+    'resultado_obrigatorio',
+  ];
+  for (const erro of recusas422) {
+    const r = await postar(apiQueRecusa(erro, 'status'), ATUALIZAR_OK);
+    exigirEnvelopeUnico(r, erro, 'status', `tarefas-api / ${erro}`);
+    // o corpo antigo continua inteiro, para quem ja lia `ok`/`versao`
+    assertEquals(r.corpo.ok, false, `${erro}: ok`);
+    assertEquals(r.corpo.versao, 3, `${erro}: versao`);
+  }
+});
+
+Deno.test('tarefas-api: nao_encontrada e versao_desatualizada mantem 404/409 com o code canonico', async () => {
+  const naoAchou = await postar(apiQueRecusa('nao_encontrada'), ATUALIZAR_OK);
+  assertEquals(naoAchou.status, 404);
+  assertEquals(naoAchou.corpo.code, 'NOT_FOUND');
+  assertEquals(naoAchou.corpo.erro, 'nao_encontrada');
+
+  const conflito = await postar(apiQueRecusa('versao_desatualizada'), ATUALIZAR_OK);
+  assertEquals(conflito.status, 409);
+  assertEquals(conflito.corpo.code, 'CONFLICT');
+  assertEquals(conflito.corpo.erro, 'versao_desatualizada');
+});
+
+Deno.test('tarefas-api: motivo que o mapa nao conhece cai em 422, nao em 400', async () => {
+  const r = await postar(apiQueRecusa('motivo_que_ninguem_mapeou', 'prazo'), ATUALIZAR_OK);
+  exigirEnvelopeUnico(r, 'motivo_que_ninguem_mapeou', 'prazo', 'tarefas-api / motivo desconhecido');
+});
+
+Deno.test('tarefas-api: atualizacao aceita continua 200 com o corpo de sempre', async () => {
+  const r = await postar(api, ATUALIZAR_OK);
+  assertEquals(r.status, 200);
+  assertEquals(r.corpo.ok, true);
 });
