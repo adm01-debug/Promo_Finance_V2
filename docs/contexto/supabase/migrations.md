@@ -1275,3 +1275,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261226230100 | [cleanup_old_cron_logs_nao_apaga](migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql) | 6 |
 | 20261226231000 | [tarefa_pagar_fornecedor](migrations/20261226231000_tarefa_pagar_fornecedor.sql) | 9 |
 | 20261226233700 | [n8n_configs_so_admin](migrations/20261226233700_n8n_configs_so_admin.sql) | 4 |
+| 20261226235000 | [vw_navegacao_7d](migrations/20261226235000_vw_navegacao_7d.sql) | 6 |
+| 20261226240000 | [kit_0207_adocao_barramento_e_tarefas](migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql) | 582 |
+| 20261228090000 | [decisao_do_pedido_sinal_e_modo_fiscal](migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql) | 25 |
+| 20261228100000 | [devolucao_integral_do_sinal](migrations/20261228100000_devolucao_integral_do_sinal.sql) | 36 |
+| 20261228110000 | [g35_isencao_acesso_auditoria](migrations/20261228110000_g35_isencao_acesso_auditoria.sql) | 0 |

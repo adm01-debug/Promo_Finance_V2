@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1271,
+ "migrations": 1273,
  "seeds": [],
  "avisos": [
-  "230 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -283,7 +283,10 @@
  "views": [
   "IF",
   "drivers_safe_view",
+  "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_rota_entrada",
+  "evento_rota_saude",
   "extratos_bancarios_importados",
   "mcp_probe",
   "orders_operator_view",
@@ -312,12 +315,20 @@
   "vw_webhooks_recentes"
  ],
  "funcoes": [
+  "acesso_auditar",
+  "acesso_chefe_id",
+  "acesso_meu_colaborador_id",
+  "acesso_meus_papeis",
+  "acesso_minha_conta_id",
+  "acesso_pode",
+  "acesso_tem_papel",
   "admin_backfill_empresa_id",
   "admin_drop_old_partitions",
   "admin_preview_drop_old_partitions",
   "admin_run_daily_cleanup",
   "admin_tabelas_particionadas",
   "analisar_sentimento_whatsapp",
+  "anular_devolucao_sinal",
   "aprovar_solicitacao_pagamento",
   "arquivar_audit_logs",
   "arquivar_competencia_financeira",
@@ -386,19 +397,30 @@
   "ensure_monthly_partitions",
   "ensure_single_default_filter",
   "escalate_stale_integrity_alerts",
+  "evento_inbox_ao_receber",
+  "evento_inbox_processar",
+  "eventos_cron_valido",
   "eventos_destino_ativar",
   "eventos_destino_salvar",
   "eventos_finalizar",
+  "eventos_painel_destino_ativar",
+  "eventos_painel_destino_salvar",
   "eventos_painel_destinos",
   "eventos_painel_entrada_erros",
   "eventos_painel_fila",
+  "eventos_painel_reenfileirar",
+  "eventos_painel_reprocessar_entrada",
   "eventos_painel_resumo",
   "eventos_publicar",
   "eventos_receber",
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
+  "eventos_rota_testar",
+  "eventos_segredo_destino",
+  "eventos_tratador_do_sistema",
   "exec_sql",
   "export_asaas_audit_csv",
   "faixa_simples_reparticao_valida",
@@ -548,6 +570,7 @@
   "registrar_bloqueio_duplicidade_regra_remoto",
   "registrar_comprovante_pagamento_pix",
   "registrar_decisao_elisao",
+  "registrar_devolucao_sinal",
   "registrar_evento_cobranca",
   "registrar_evento_pagar",
   "registrar_evento_receber",
@@ -649,6 +672,7 @@
   "tarefas_rodizio_escolher",
   "tarefas_somar_dias_uteis",
   "tarefas_somar_horas_uteis",
+  "tarefas_status_publicacao",
   "tarefas_subtrair_dias_uteis",
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
@@ -847,6 +871,13 @@
    "evento": "update",
    "tabela": "api_keys",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_assinatura_devolucao_na_alcada",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "aprovacao_assinaturas",
+   "funcao": "private"
   },
   {
    "nome": "update_apuracoes_irpj_updated_at",
@@ -1290,8 +1321,22 @@
    "funcao": "private"
   },
   {
+   "nome": "trg_contas_pagar_protege_devolucao",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_contas_pagar_transicao_status",
    "quando": "before",
+   "evento": "update of status",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_devolucao_acompanha_pagamento",
+   "quando": "after",
    "evento": "update of status",
    "tabela": "contas_pagar",
    "funcao": "private"
@@ -1581,6 +1626,13 @@
    "quando": "after",
    "evento": "insert",
    "tabela": "evento_inbox",
+   "funcao": "evento_inbox_ao_receber"
+  },
+  {
+   "nome": "trg_finance_falha_republicada_entrega",
+   "quando": "after",
+   "evento": "update of republicado_em",
+   "tabela": "evento_publicacao_falha",
    "funcao": "private"
   },
   {
@@ -3742,6 +3794,198 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "acesso_auditoria": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "antes": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ator_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "depois": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entidade_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "acesso_auditoria_sem_app",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "acesso_auditoria_colaborador_idx",
+     "colunas": "colaborador_id, criado_em desc",
+     "unico": false
+    },
+    {
+     "nome": "acesso_auditoria_entidade_idx",
+     "colunas": "entidade, entidade_id, criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "acesso_delegacao": {
+   "colunas": {
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "de_colaborador": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fim": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "inicio": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "papeis": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "para_colaborador": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revogada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "acesso_delegacao_ler_minhas",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "acesso_delegacao_para_idx",
+     "colunas": "para_colaborador, inicio, fim",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "acesso_papeis": {
    "colunas": {
     "ativo": {
@@ -3767,9 +4011,9 @@
     },
     "desde": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "now()",
      "ref": null
     },
     "id": {
@@ -3819,6 +4063,11 @@
    ],
    "indices": [
     {
+     "nome": "acesso_papeis_colaborador_idx",
+     "colunas": "colaborador_id",
+     "unico": false
+    },
+    {
      "nome": "acesso_papeis_papel_idx",
      "colunas": "papel",
      "unico": false
@@ -3845,7 +4094,7 @@
      "tipo": "timestamptz",
      "nn": true,
      "pk": false,
-     "default": "now()",
+     "default": "now()'",
      "ref": null
     },
     "auth_user_id": {
@@ -3872,7 +4121,7 @@
     "colaborador_id": {
      "tipo": "uuid",
      "nn": false,
-     "pk": true,
+     "pk": false,
      "default": null,
      "ref": null
     },
@@ -3890,15 +4139,36 @@
      "default": null,
      "ref": null
     },
-    "email": {
-     "tipo": "text",
-     "nn": true,
+    "dp_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
     },
+    "email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    },
     "situacao": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "time_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -3915,7 +4185,19 @@
    "rls": true,
    "policies": [
     {
+     "nome": "acesso_usuario_atualizar_proprio",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "acesso_usuario_ler_proprio",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "acesso_usuario_ler_time",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -3923,17 +4205,54 @@
    ],
    "indices": [
     {
+     "nome": "acesso_usuario_auth_user_id_uidx",
+     "colunas": "auth_user_id",
+     "unico": true
+    },
+    {
      "nome": "acesso_usuario_chefe_idx",
      "colunas": "chefe_id",
      "unico": false
     },
     {
+     "nome": "acesso_usuario_colaborador_uidx",
+     "colunas": "colaborador_id",
+     "unico": true
+    },
+    {
+     "nome": "acesso_usuario_conta_uidx",
+     "colunas": "coalesce(user_id, auth_user_id",
+     "unico": true
+    },
+    {
      "nome": "acesso_usuario_departamento_idx",
      "colunas": "departamento_id",
      "unico": false
+    },
+    {
+     "nome": "acesso_usuario_dp_idx",
+     "colunas": "dp_colaborador_id",
+     "unico": false
+    },
+    {
+     "nome": "acesso_usuario_dp_uidx",
+     "colunas": "dp_colaborador_id",
+     "unico": true
+    },
+    {
+     "nome": "acesso_usuario_time_idx",
+     "colunas": "time_id",
+     "unico": false
+    },
+    {
+     "nome": "acesso_usuario_user_id_uidx",
+     "colunas": "user_id",
+     "unico": true
     }
    ],
-   "fks": [],
+   "fks": [
+    "chefe_id->acesso_usuario"
+   ],
    "criada_em": "20261221115000_promo_tarefas_modelo.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -7849,7 +8168,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_assinatura_devolucao_na_alcada"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -17747,7 +18068,9 @@
     "trg_audit_contas_pagar",
     "trg_auditoria_contas_pagar",
     "trg_conta_paga_resolve_nao_realizado",
+    "trg_contas_pagar_protege_devolucao",
     "trg_contas_pagar_transicao_status",
+    "trg_devolucao_acompanha_pagamento",
     "trg_registrar_bloqueio_duplicidade_pagar",
     "trg_sync_valor_cp",
     "trg_validar_duplicidade_pagar",
@@ -18542,7 +18865,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 31,
+   "usada_no_front": 32,
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
@@ -18746,6 +19069,55 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "contratos_produzidos": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dono": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "convites": {
    "colunas": {
@@ -20011,6 +20383,287 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "devolucoes_sinal": {
+   "colunas": {
+    "cliente_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "clientes"
+    },
+    "cliente_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "devolvida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "devolucoes_sinal_leitura_financeiro",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_devolucoes_sinal_cliente",
+     "colunas": "cliente_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_devolucoes_sinal_empresa",
+     "colunas": "empresa_id, criado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "cliente_id->clientes",
+    "conta_pagar_id->contas_pagar",
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261228100000_devolucao_integral_do_sinal.sql",
+   "colunas_types": {
+    "cliente_id": "string | null",
+    "cliente_nome": "string | null",
+    "conta_pagar_id": "string",
+    "criado_em": "string",
+    "criado_por": "string",
+    "devolvida_em": "string | null",
+    "empresa_id": "string",
+    "id": "string",
+    "motivo": "string",
+    "pedido_numero": "string | null",
+    "status": "string",
+    "valor": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "devolucoes_sinal_historico": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "clock_timestamp()",
+     "ref": null
+    },
+    "detalhe": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "devolucao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "devolucoes_sinal"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "devolucoes_sinal_historico_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_devolucoes_sinal_historico_devolucao",
+     "colunas": "devolucao_id, criado_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "devolucao_id->devolucoes_sinal"
+   ],
+   "criada_em": "20261228100000_devolucao_integral_do_sinal.sql",
+   "colunas_types": {
+    "acao": "string",
+    "criado_em": "string",
+    "detalhe": "string | null",
+    "devolucao_id": "string",
+    "id": "string",
+    "usuario_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "devolucoes_sinal_titulos": {
+   "colunas": {
+    "conta_receber_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_receber"
+    },
+    "devolucao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "devolucoes_sinal"
+    },
+    "valor": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "devolucoes_sinal_titulos_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_devolucoes_sinal_titulos_conta",
+     "colunas": "conta_receber_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "conta_receber_id->contas_receber",
+    "devolucao_id->devolucoes_sinal"
+   ],
+   "criada_em": "20261228100000_devolucao_integral_do_sinal.sql",
+   "colunas_types": {
+    "conta_receber_id": "string",
+    "devolucao_id": "string",
+    "valor": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "digest_envios_log": {
    "colunas": {
@@ -23602,7 +24255,7 @@
      "tipo": "int",
      "nn": true,
      "pk": false,
-     "default": "8",
+     "default": "7",
      "ref": null
     },
     "nome": {
@@ -23610,6 +24263,13 @@
      "nn": false,
      "pk": true,
      "default": null,
+     "ref": null
+    },
+    "nome_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ativa'",
      "ref": null
     },
     "segredo_env": {
@@ -23649,7 +24309,9 @@
     "url": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "nome_chave"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -23804,7 +24466,13 @@
    },
    "rls": true,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_erros_abertos_idx",
+     "colunas": "ultimo_em desc",
+     "unico": false
+    }
+   ],
    "fks": [
     "evento_id->evento_inbox"
    ],
@@ -23844,6 +24512,13 @@
      "default": "now()",
      "ref": null
     },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "evento_id": {
      "tipo": "uuid",
      "nn": false,
@@ -23855,6 +24530,13 @@
      "tipo": "bigserial",
      "nn": false,
      "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
      "default": null,
      "ref": null
     },
@@ -23872,9 +24554,23 @@
      "default": null,
      "ref": null
     },
+    "republicado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -23883,6 +24579,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "evento_publicacao_falha_aberta_idx",
+     "colunas": "tipo, id",
+     "unico": false
+    },
     {
      "nome": "evento_publicacao_falha_vez_idx",
      "colunas": "criado_em desc",
@@ -23901,12 +24602,19 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "versao",
+     "dados",
+     "ids",
+     "republicado_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_finance_falha_republicada_entrega"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -30421,7 +31129,6 @@
    "usada_em_edges": [
     "_shared",
     "enviar-digest-conformidade",
-    "eventos-despachante",
     "gerar-snapshots-conformidade"
    ],
    "triggers": [
@@ -36314,7 +37021,7 @@
    "colunas": {
     "chave_unica": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -36372,6 +37079,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "outbox_tipo_chave_idx",
+     "colunas": "tipo, chave_unica",
+     "unico": true
+    },
     {
      "nome": "outbox_tipo_idx",
      "colunas": "tipo, ocorrido_em",
@@ -43088,6 +43800,13 @@
      "default": null,
      "ref": null
     },
+    "chave_regra": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "checklist_modelo": {
      "tipo": "jsonb",
      "nn": true,
@@ -43232,6 +43951,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "regras_tarefa_chave_idx",
+     "colunas": "quadro_id, chave_regra",
+     "unico": true
+    },
     {
      "nome": "regras_tarefa_coluna_id_idx",
      "colunas": "coluna_id",
@@ -47619,7 +48343,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -56586,6 +57310,11 @@
  ],
  "rpcs_usadas_no_codigo": [
   {
+   "nome": "anular_devolucao_sinal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "aprovar_solicitacao_pagamento",
    "definida": true,
    "usada_em": 2
@@ -56677,21 +57406,21 @@
   },
   {
    "nome": "eventos_cron_valido",
-   "definida": false,
-   "usada_em": 1
-  },
-  {
-   "nome": "eventos_destino_ativar",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "eventos_destino_salvar",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "eventos_finalizar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_destino_ativar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_destino_salvar",
    "definida": true,
    "usada_em": 1
   },
@@ -56711,6 +57440,16 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_painel_reenfileirar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_reprocessar_entrada",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_painel_resumo",
    "definida": true,
    "usada_em": 1
@@ -56721,23 +57460,13 @@
    "usada_em": 1
   },
   {
-   "nome": "eventos_reenfileirar",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "eventos_reprocessar_entrada",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "eventos_reservar_lote",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "eventos_segredo_destino",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -56992,6 +57721,11 @@
   },
   {
    "nome": "registrar_comprovante_pagamento_pix",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_devolucao_sinal",
    "definida": true,
    "usada_em": 1
   },

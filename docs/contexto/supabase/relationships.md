@@ -3,6 +3,7 @@
 
 | de | colunas | para | colunas | on delete | on update |
 |---|---|---|---|---|---|
+| public.acesso_usuario | chefe_id | public.acesso_usuario | colaborador_id | NO ACTION | NO ACTION |
 | public.acoes_recomendadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | created_by | auth.users | id | NO ACTION | NO ACTION |
@@ -17,6 +18,7 @@
 | public.aliquotas_iss_municipal | item_lista_id | public.itens_lista_iss | id | NO ACTION | NO ACTION |
 | public.analises_credito | cliente_id | public.clientes | id | SET NULL | NO ACTION |
 | public.analises_credito | empresa_id | public.empresas | id | SET NULL | NO ACTION |
+| public.analises_credito_historico | analise_id | public.analises_credito | id | RESTRICT | NO ACTION |
 | public.anomalia_detection_runs | triggered_by | auth.users | id | NO ACTION | NO ACTION |
 | public.anomalia_toast_eventos | anomalia_id | public.anomalias_detectadas | id | CASCADE | NO ACTION |
 | public.anomalia_toast_eventos | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
@@ -98,6 +100,12 @@
 | public.custom_field_values | definition_id | public.custom_field_definitions | id | CASCADE | NO ACTION |
 | public.darfs | alerta_id | public.alertas_tributarios | id | NO ACTION | NO ACTION |
 | public.darfs | empresa_id | public.empresas | id | SET NULL | NO ACTION |
+| public.devolucoes_sinal | cliente_id | public.clientes | id | RESTRICT | NO ACTION |
+| public.devolucoes_sinal | conta_pagar_id | public.contas_pagar | id | RESTRICT | NO ACTION |
+| public.devolucoes_sinal | empresa_id | public.empresas | id | RESTRICT | NO ACTION |
+| public.devolucoes_sinal_historico | devolucao_id | public.devolucoes_sinal | id | RESTRICT | NO ACTION |
+| public.devolucoes_sinal_titulos | conta_receber_id | public.contas_receber | id | RESTRICT | NO ACTION |
+| public.devolucoes_sinal_titulos | devolucao_id | public.devolucoes_sinal | id | RESTRICT | NO ACTION |
 | public.dispositivos_conhecidos | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.divergencias_conciliacao | conta_bancaria_id | public.contas_bancarias | id | SET NULL | NO ACTION |
 | public.divergencias_conciliacao | resolvido_por | auth.users | id | NO ACTION | NO ACTION |

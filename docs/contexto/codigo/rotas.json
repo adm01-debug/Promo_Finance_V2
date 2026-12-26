@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 136,
+  "urls": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 135
+  "lazy": 136
  },
  "urls": [
   {
@@ -662,14 +662,14 @@
     "frontend_performance_logs"
    ],
    "rpcs": [
-    "eventos_destino_ativar",
-    "eventos_destino_salvar",
+    "eventos_painel_destino_ativar",
+    "eventos_painel_destino_salvar",
     "eventos_painel_destinos",
     "eventos_painel_entrada_erros",
     "eventos_painel_fila",
-    "eventos_painel_resumo",
-    "eventos_reenfileirar",
-    "eventos_reprocessar_entrada"
+    "eventos_painel_reenfileirar",
+    "eventos_painel_reprocessar_entrada",
+    "eventos_painel_resumo"
    ],
    "edges": [
     "eventos-inbox"
@@ -6710,6 +6710,105 @@
     "button"
    ],
    "arquivos_puxados": 14
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/devolucoes-sinal",
+   "componente": "DevolucoesSinalPage",
+   "arquivo": "src/pages/DevolucoesSinal.tsx",
+   "definida_em": "src/routes/financeiroRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAnularDevolucao",
+    "useAuth",
+    "useCallback",
+    "useConfiguracaoAprovacao",
+    "useContext",
+    "useCriarSolicitacaoAprovacao",
+    "useDebounce",
+    "useDefinirEmpresaPadrao",
+    "useDevolucoesSinal",
+    "useEffect",
+    "useEmpresaScope",
+    "useInvalidar",
+    "useLocation",
+    "useMemo",
+    "useMotionValue",
+    "useMutation",
+    "useNavigate",
+    "useNumericInput",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRegistrarDevolucao",
+    "useScrollPosition",
+    "useSearchInput",
+    "useSmartBack",
+    "useSpring",
+    "useState",
+    "useSyncExternalStore",
+    "useTemVinculoAtivo",
+    "useThrottledCallback",
+    "useTitulosRecebidos",
+    "useTransform",
+    "useTypingDetection",
+    "useUserEmpresas",
+    "useWindowSize"
+   ],
+   "hooks_locais": [
+    "useAnularDevolucao",
+    "useAuth",
+    "useConfiguracaoAprovacao",
+    "useCriarSolicitacaoAprovacao",
+    "useDebounce",
+    "useDefinirEmpresaPadrao",
+    "useDevolucoesSinal",
+    "useEmpresaScope",
+    "useNumericInput",
+    "useRegistrarDevolucao",
+    "useScrollPosition",
+    "useSearchInput",
+    "useSmartBack",
+    "useTemVinculoAtivo",
+    "useThrottledCallback",
+    "useTitulosRecebidos",
+    "useTypingDetection",
+    "useUserEmpresas",
+    "useWindowSize"
+   ],
+   "tabelas": [
+    "aprovacao_comentarios",
+    "configuracoes_aprovacao",
+    "contas_receber",
+    "devolucoes_sinal",
+    "empresas",
+    "fluxos_aprovacao_niveis",
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "solicitacoes_aprovacao",
+    "user_empresas"
+   ],
+   "rpcs": [
+    "anular_devolucao_sinal",
+    "aprovar_solicitacao_pagamento",
+    "registrar_auditoria_config",
+    "registrar_devolucao_sinal"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -13558,6 +13657,7 @@
   "DashboardTributario": "src/pages/tributario/DashboardTributario.tsx",
   "Demonstrativos": "src/pages/Demonstrativos.tsx",
   "DesignSystemDebug": "src/pages/design-system-debug.tsx",
+  "DevolucoesSinalPage": "src/pages/DevolucoesSinal.tsx",
   "Empresas": "src/pages/Empresas.tsx",
   "Especimes": "src/pages/dev/Especimes.tsx",
   "Expert": "src/pages/Expert.tsx",

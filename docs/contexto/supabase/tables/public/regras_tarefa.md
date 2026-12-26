@@ -39,6 +39,7 @@
 | 21 | `ativa` | `boolean` | não | `true` |  |  |
 | 22 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 23 | `atualizado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 24 | `chave_regra` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -70,6 +71,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` | `CREATE UNIQUE INDEX regras_tarefa_chave_idx ON public.regras_tarefa USING btree (quadro_id, chave_regra) WHERE (chave_regra IS NOT NULL)` |
 | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  | `CREATE INDEX regras_tarefa_coluna_id_idx ON public.regras_tarefa USING btree (coluna_id)` |
 | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` | `CREATE INDEX regras_tarefa_conclusao_idx ON public.regras_tarefa USING btree (evento_conclusao) WHERE ativa` |
 | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` | `CREATE INDEX regras_tarefa_evento_idx ON public.regras_tarefa USING btree (evento) WHERE ativa` |

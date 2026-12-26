@@ -4,25 +4,16 @@ CREATE OR REPLACE FUNCTION public.eventos_destino_ativar(p_nome text, p_ativo bo
  SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-DECLARE
-  v_ativo boolean;
-BEGIN
-  IF NOT public.is_user_admin() THEN
-    RAISE EXCEPTION 'barramento: somente admin' USING ERRCODE = '42501';
-  END IF;
-  IF p_ativo IS NULL THEN
-    RAISE EXCEPTION 'barramento: ativo não pode ser nulo' USING ERRCODE = '22023';
-  END IF;
-
-  UPDATE public.evento_destinos d
-     SET ativo = p_ativo
-   WHERE d.nome = p_nome
-  RETURNING d.ativo INTO v_ativo;
-
-  IF v_ativo IS NULL THEN
-    RAISE EXCEPTION 'barramento: destino % não existe', COALESCE(p_nome, '(vazio)')
-      USING ERRCODE = '22023';
-  END IF;
-  RETURN v_ativo;
-END
+declare
+  v_nome text := nullif(btrim(coalesce(p_nome, '')), '');
+begin
+  if v_nome is null or p_ativo is null then
+    raise exception 'parametro_invalido' using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.evento_destinos d where d.nome = v_nome) then
+    raise exception 'destino_inexistente: %', v_nome using errcode = '22023';
+  end if;
+  update public.evento_destinos set ativo = p_ativo where nome = v_nome;
+  return p_ativo;
+end;
 $function$

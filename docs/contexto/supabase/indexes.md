@@ -4,13 +4,26 @@ Uso e tamanho em `stats.md`.
 
 | tabela | índice | método | colunas | único | válido | predicado |
 |---|---|---|---|---|---|---|
+| public.acesso_auditoria | acesso_auditoria_colaborador_idx | btree | colaborador_id, criado_em | não | sim |  |
+| public.acesso_auditoria | acesso_auditoria_entidade_idx | btree | entidade, entidade_id, criado_em | não | sim |  |
+| public.acesso_auditoria | acesso_auditoria_pkey | btree | id | sim | sim |  |
+| public.acesso_delegacao | acesso_delegacao_para_idx | btree | para_colaborador, inicio, fim | não | sim | `(revogada_em IS NULL)` |
+| public.acesso_delegacao | acesso_delegacao_pkey | btree | id | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_colaborador_idx | btree | colaborador_id | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
 | public.acesso_usuario | acesso_usuario_auth_user_id_key | btree | auth_user_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_auth_user_id_uidx | btree | auth_user_id | sim | sim | `(auth_user_id IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_colaborador_uidx | btree | colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` |
+| public.acesso_usuario | acesso_usuario_conta_uidx | btree |  | sim | sim | `(COALESCE(user_id, auth_user_id) IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_dp_idx | btree | dp_colaborador_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_dp_uidx | btree | dp_colaborador_id | sim | sim | `(dp_colaborador_id IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_time_idx | btree | time_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_user_id_uidx | btree | user_id | sim | sim | `(user_id IS NOT NULL)` |
 | public.acessos_suspeitos | acessos_suspeitos_pkey | btree | id | sim | sim |  |
 | public.acessos_suspeitos | idx_acessos_suspeitos_empresa_id | btree | empresa_id | não | sim |  |
 | public.acessos_suspeitos | uq_acessos_suspeitos_janela | btree | tipo, janela_inicio | sim | sim |  |
@@ -54,6 +67,8 @@ Uso e tamanho em `stats.md`.
 | public.analises_credito | idx_analises_credito_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
 | public.analises_credito | idx_analises_credito_empresa_id | btree | empresa_id | não | sim |  |
 | public.analises_credito | idx_analises_credito_status_created | btree | status, created_at | não | sim |  |
+| public.analises_credito_historico | analises_credito_historico_pkey | btree | id | sim | sim |  |
+| public.analises_credito_historico | idx_analises_credito_historico_analise | btree | analise_id, criado_em | não | sim |  |
 | public.anexos_financeiros | anexos_financeiros_comprovante_idx | btree | entidade_id, created_at | não | sim | `(finalidade = 'comprovante_pagamento'::text)` |
 | public.anexos_financeiros | anexos_financeiros_pkey | btree | id | sim | sim |  |
 | public.anexos_financeiros | idx_anexos_financeiros_empresa_id | btree | empresa_id | não | sim |  |
@@ -282,6 +297,7 @@ Uso e tamanho em `stats.md`.
 | public.contratos | idx_contratos_empresa_id | btree | empresa_id | não | sim |  |
 | public.contratos | idx_contratos_fornecedor_id_fk | btree | fornecedor_id | não | sim |  |
 | public.contratos | idx_contratos_user_id_fk | btree | user_id | não | sim |  |
+| public.contratos_produzidos | contratos_produzidos_pkey | btree | tipo | sim | sim |  |
 | public.convites | convites_pkey | btree | id | sim | sim |  |
 | public.convites | convites_token_key | btree | token | sim | sim |  |
 | public.convites | idx_convites_organizacao_id | btree | organizacao_id | não | sim |  |
@@ -306,6 +322,14 @@ Uso e tamanho em `stats.md`.
 | public.darfs | darfs_pkey | btree | id | sim | sim |  |
 | public.darfs | idx_darfs_alerta_id_fk | btree | alerta_id | não | sim |  |
 | public.darfs | idx_darfs_empresa_id | btree | empresa_id | não | sim |  |
+| public.devolucoes_sinal | devolucoes_sinal_conta_pagar_id_key | btree | conta_pagar_id | sim | sim |  |
+| public.devolucoes_sinal | devolucoes_sinal_pkey | btree | id | sim | sim |  |
+| public.devolucoes_sinal | idx_devolucoes_sinal_cliente | btree | cliente_id | não | sim |  |
+| public.devolucoes_sinal | idx_devolucoes_sinal_empresa | btree | empresa_id, criado_em | não | sim |  |
+| public.devolucoes_sinal_historico | devolucoes_sinal_historico_pkey | btree | id | sim | sim |  |
+| public.devolucoes_sinal_historico | idx_devolucoes_sinal_historico_devolucao | btree | devolucao_id, criado_em | não | sim |  |
+| public.devolucoes_sinal_titulos | devolucoes_sinal_titulos_pkey | btree | devolucao_id, conta_receber_id | sim | sim |  |
+| public.devolucoes_sinal_titulos | idx_devolucoes_sinal_titulos_conta | btree | conta_receber_id | não | sim |  |
 | public.digest_envios_log | digest_envios_log_pkey | btree | id | sim | sim |  |
 | public.digest_envios_log | idx_digest_envios_log_created_at | btree | created_at | não | sim |  |
 | public.dispositivos_conhecidos | dispositivos_conhecidos_pkey | btree | id | sim | sim |  |
@@ -371,7 +395,9 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
 | public.evento_inbox_erros | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
 | public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.eventos_contabilizacao_log | eventos_contabilizacao_log_pkey | btree | id | sim | sim |  |
@@ -598,12 +624,12 @@ Uso e tamanho em `stats.md`.
 | public.organizacao_membros | uq_org_membro | btree | organizacao_id, usuario_id | sim | sim |  |
 | public.organizacoes | organizacoes_cnpj_key | btree | cnpj | sim | sim |  |
 | public.organizacoes | organizacoes_pkey | btree | id | sim | sim |  |
-| public.outbox | outbox_chave_unica_key | btree | chave_unica | sim | sim |  |
 | public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
 | public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
 | public.outbox_entregas | outbox_entregas_destino_idx | btree | destino | não | sim |  |
 | public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
-| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text]))` |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.overlay_rejeicoes_auditoria | idx_overlay_rejeicoes_auditoria_empresa_id | btree | empresa_id | não | sim |  |
 | public.overlay_rejeicoes_auditoria | overlay_rejeicoes_auditoria_pkey | btree | id | sim | sim |  |
 | public.pagamento_nao_realizado_motivos | pagamento_nao_realizado_motivos_ordem_key | btree | ordem | sim | sim |  |
@@ -728,6 +754,7 @@ Uso e tamanho em `stats.md`.
 | public.regras_roteamento_financeiro | idx_regras_roteamento_financeiro_conta_bancaria_id_fk | btree | conta_bancaria_id | não | sim |  |
 | public.regras_roteamento_financeiro | idx_regras_roteamento_financeiro_empresa_id | btree | empresa_id | não | sim |  |
 | public.regras_roteamento_financeiro | regras_roteamento_financeiro_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` |
 | public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
 | public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
 | public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |

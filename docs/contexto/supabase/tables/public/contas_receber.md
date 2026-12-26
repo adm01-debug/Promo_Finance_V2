@@ -94,6 +94,7 @@
 |---|---|---|---|
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_receber_id_fkey | contas_receber_id | NO ACTION |
 | public.boletos | fk_boletos_conta_receber | conta_receber_id | NO ACTION |
+| public.devolucoes_sinal_titulos | devolucoes_sinal_titulos_conta_receber_id_fkey | conta_receber_id | RESTRICT |
 | public.execucoes_regua_cobranca | execucoes_regua_cobranca_conta_receber_id_fkey | conta_receber_id | CASCADE |
 | public.fila_cobrancas | fila_cobrancas_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.historico_cobranca | historico_cobranca_conta_receber_id_fkey | conta_receber_id | NO ACTION |

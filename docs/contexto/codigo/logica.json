@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 384,
+   "usado_por": 385,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -915,7 +915,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 22294,
+   "linhas": 22467,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3503,7 +3503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 412,
+   "usado_por": 414,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3532,6 +3532,7 @@
     "components/dashboard-empresa",
     "components/dashboard-receber",
     "components/demonstrativos",
+    "components/devolucoes",
     "components/empresas",
     "components/expert",
     "components/financeiro",
@@ -4040,7 +4041,7 @@
     "subscribeNavStack"
    ],
    "export_default": null,
-   "linhas": 468,
+   "linhas": 469,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4198,7 +4199,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/navigation",
     "hooks",

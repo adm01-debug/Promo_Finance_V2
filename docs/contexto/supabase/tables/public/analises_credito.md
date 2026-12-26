@@ -47,6 +47,18 @@
 | 29 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 30 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 31 | `limite_aplicado_em` | `timestamp with time zone` | sim |  |  | Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado. |
+| 32 | `cliente_novo` | `boolean` | não | `true` |  | Cliente novo exige sinal definido pelo Financeiro. Padrão true: sem informação do Champions, o campo é cobrado. |
+| 33 | `sinal_percentual` | `numeric(5,2)` | sim |  |  | Percentual de sinal definido caso a caso pelo Financeiro (DD-28). Nunca sugerido nem calculado pelo sistema. |
+| 34 | `modo_fiscal` | `text` | sim |  |  | remessa_e_venda_apos_entrega \| venda_na_saida. Definido por pedido pelo Financeiro com o vendedor. |
+| 35 | `modo_fiscal_sugerido` | `text` | sim |  |  |  |
+| 36 | `modo_fiscal_alinhado` | `boolean` | não | `false` |  | O analista confirmou que combinou o modo fiscal com o vendedor. |
+| 37 | `modo_fiscal_versao` | `integer` | não | `0` |  |  |
+| 38 | `modo_fiscal_callback_status` | `text` | não | `'nao_aplicavel'::text` |  |  |
+| 39 | `modo_fiscal_callback_erro` | `text` | sim |  |  |  |
+| 40 | `margem_multiplo_custo` | `numeric(10,4)` | sim |  |  |  |
+| 41 | `margem_abaixo_de_2x` | `boolean` | sim |  |  |  |
+| 42 | `aprovacao_comercial` | `jsonb` | sim |  |  | Aprovação do Coordenador Comercial para margem abaixo de 2x, com o motivo. Informa a decisão; não a substitui. |
+| 43 | `motivo_recusa` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -56,9 +68,21 @@
 | analises_credito_callback_check | CHECK | `CHECK (callback_status = ANY (ARRAY['pendente'::text, 'enviado'::text, 'falhou'::text, 'nao_aplicavel'::text]))` |  |  | sim |
 | analises_credito_cliente_id_fkey | FOREIGN KEY | `FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | analises_credito_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| analises_credito_modo_fiscal_callback_check | CHECK | `CHECK (modo_fiscal_callback_status = ANY (ARRAY['nao_aplicavel'::text, 'pendente'::text, 'enviado'::text, 'falhou'::text]))` |  |  | sim |
+| analises_credito_modo_fiscal_check | CHECK | `CHECK (modo_fiscal IS NULL OR (modo_fiscal = ANY (ARRAY['remessa_e_venda_apos_entrega'::text, 'venda_na_saida'::text])))` |  |  | sim |
+| analises_credito_modo_fiscal_sugerido_check | CHECK | `CHECK (modo_fiscal_sugerido IS NULL OR (modo_fiscal_sugerido = ANY (ARRAY['remessa_e_venda_apos_entrega'::text, 'venda_na_saida'::text])))` |  |  | sim |
+| analises_credito_motivo_recusa_check | CHECK | `CHECK (motivo_recusa IS NULL OR (motivo_recusa = ANY (ARRAY['credito'::text, 'margem'::text, 'outro'::text])))` |  |  | sim |
 | analises_credito_origem_ref_key | UNIQUE | `UNIQUE (origem, referencia_externa)` |  |  | sim |
 | analises_credito_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| analises_credito_sinal_percentual_check | CHECK | `CHECK (sinal_percentual IS NULL OR sinal_percentual > 0::numeric AND sinal_percentual <= 100::numeric)` |  |  | sim |
 | analises_credito_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_analise'::text, 'aprovado'::text, 'reprovado'::text]))` |  |  | sim |
+
+
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.analises_credito_historico | analises_credito_historico_analise_id_fkey | analise_id | RESTRICT |
 
 
 ## Índices
@@ -90,6 +114,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_analises_credito_exige_campos | BEFORE | INSERT OR UPDATE | ROW | enabled | private.analises_credito_exige_campos |
+| trg_analises_credito_historico | AFTER | UPDATE | ROW | enabled | private.analises_credito_grava_historico |
 | trg_analises_credito_updated_at | BEFORE | UPDATE | ROW | enabled | public.tg_analises_credito_updated_at |
 
 

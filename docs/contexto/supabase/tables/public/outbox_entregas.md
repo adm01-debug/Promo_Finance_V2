@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.evento_fila_saude |
+| usada por views | public.evento_fila_motivos, public.evento_fila_saude, public.evento_rota_saude |
 
 
 ## Colunas
@@ -34,7 +34,7 @@
 | outbox_entregas_destino_fkey | FOREIGN KEY | `FOREIGN KEY (destino) REFERENCES evento_destinos(nome)` | NO ACTION | NO ACTION | sim |
 | outbox_entregas_evento_id_fkey | FOREIGN KEY | `FOREIGN KEY (evento_id) REFERENCES outbox(evento_id)` | NO ACTION | NO ACTION | sim |
 | outbox_entregas_pkey | PRIMARY KEY | `PRIMARY KEY (evento_id, destino)` |  |  | sim |
-| outbox_entregas_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'entregue'::text, 'morto'::text]))` |  |  | sim |
+| outbox_entregas_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text, 'entregue'::text, 'morto'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -43,7 +43,7 @@
 |---|---|---|---|---|---|---|
 | outbox_entregas_destino_idx | btree | destino | não | sim |  | `CREATE INDEX outbox_entregas_destino_idx ON public.outbox_entregas USING btree (destino)` |
 | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  | `CREATE UNIQUE INDEX outbox_entregas_pkey ON public.outbox_entregas USING btree (evento_id, destino)` |
-| outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text]))` | `CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text]))` |
+| outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` | `CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 
 
 ## Policies (RLS)

@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.evento_rota_entrada |
 
 
 ## Colunas
@@ -59,7 +60,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| trg_evento_inbox_processar | AFTER | INSERT | ROW | enabled | private.evento_inbox_ao_receber |
+| trg_evento_inbox_processar | AFTER | INSERT | ROW | enabled | public.evento_inbox_ao_receber |
 
 
 ## Grants

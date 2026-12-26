@@ -12,7 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.vw_frontend_performance_24h |
+| usada por views | public.vw_frontend_performance_24h, public.vw_navegacao_7d, public.vw_navegacao_voltar_7d |
 
 
 ## Colunas

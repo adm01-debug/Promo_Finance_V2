@@ -1263,7 +1263,7 @@
   {
    "arquivo": "scripts/security/migration-ddl-silenciado.mjs",
    "descricao": "* Gate estático (etapa 146): DDL silenciado em migration NOVA.",
-   "linhas": 139,
+   "linhas": 173,
    "env": [
     "MIGRATIONS_BASE"
    ],

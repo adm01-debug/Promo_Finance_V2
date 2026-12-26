@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1108,
+ "total": 1110,
  "orfaos": 26,
  "nomes_duplicados": {
   "Accordion": [
@@ -7743,6 +7743,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/devolucoes/DevolucoesSinalPanel.tsx",
+   "exports": [
+    "DevolucoesSinalPanel"
+   ],
+   "export_default": null,
+   "linhas": 277,
+   "dominio": "components/devolucoes",
+   "hooks_locais": [
+    "useAnularDevolucao",
+    "useCriarSolicitacaoAprovacao",
+    "useDebounce",
+    "useDevolucoesSinal",
+    "useRegistrarDevolucao",
+    "useTitulosRecebidos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/documentos/AssinaturaDigital.tsx",
    "exports": [
     "AssinaturaDigital"
@@ -8950,7 +8971,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -12866,7 +12887,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 516,
+   "usado_por": 517,
    "orfao": false
   },
   {
@@ -12915,7 +12936,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 615,
+   "usado_por": 616,
    "orfao": false
   },
   {
@@ -12956,7 +12977,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 545,
+   "usado_por": 546,
    "orfao": false
   },
   {
@@ -13152,7 +13173,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -13351,7 +13372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -13365,7 +13386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 206,
+   "usado_por": 207,
    "orfao": false
   },
   {
@@ -13796,7 +13817,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -13924,7 +13945,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -15955,6 +15976,20 @@
    "hooks_locais": [
     "useTheme"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/DevolucoesSinal.tsx",
+   "exports": [
+    "DevolucoesSinalPage"
+   ],
+   "export_default": "DevolucoesSinalPage",
+   "linhas": 19,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

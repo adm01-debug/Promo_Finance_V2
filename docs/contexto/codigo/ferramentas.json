@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3311)",
-   "SQL (1376)",
-   "Markdown (270)",
+   "TypeScript (3406)",
+   "SQL (1379)",
+   "Markdown (271)",
+   "JSON (117)",
    "JavaScript (109)",
-   "JSON (104)",
    "Python (46)",
    "YAML (31)",
    "Shell (30)"
@@ -252,11 +252,12 @@
    "arquivo": ".github/workflows/aviso-ci-vermelha.yml",
    "nome": "Aviso de CI vermelha na main",
    "gatilhos": [
-    "deployment_status",
     "workflow_run"
    ],
    "crons": [],
-   "branches": [],
+   "branches": [
+    "main"
+   ],
    "jobs": [
     "avisar"
    ],
@@ -1275,7 +1276,7 @@
   {
    "arquivo": "docs/MATRIZ_PAPEIS.md",
    "titulo": "Matriz papel × rota × acesso a dados",
-   "linhas": 105
+   "linhas": 106
   },
   {
    "arquivo": "docs/MIGRATIONS_ADR.md",
@@ -1496,15 +1497,15 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/contratos",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/api",
    "arquivos_md": 1
   },
   {
    "pasta": "docs/auditoria-20260912",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/contratos",
    "arquivos_md": 1
   },
   {
@@ -1617,7 +1618,6 @@
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_URL",
-   "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
    "CNPJA_API_KEY",
    "CRON_DISPATCH_SECRET",
    "DEEPSEEK_API_KEY",
@@ -1793,7 +1793,7 @@
    },
    {
     "host": "test.supabase.co",
-    "arquivos": 13
+    "arquivos": 16
    },
    {
     "host": "www.portalfiscal.inf.br",
@@ -1805,7 +1805,7 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 8
+    "arquivos": 9
    },
    {
     "host": "api.supabase.com",
@@ -2401,7 +2401,6 @@
    "BLING_CLIENT_ID",
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
-   "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
    "CI_GATE_LOG_SECRET",
    "CNPJA_API_KEY",
    "CRON_DISPATCH_SECRET",
@@ -2753,7 +2752,7 @@
    "src/components/navigation/UnsavedGuardProvider.tsx",
    "src/routes/layoutRoutes.tsx"
   ],
-  "rotas_protegidas": 125,
+  "rotas_protegidas": 126,
   "rotas_publicas": [
    "/__especimes",
    "/*",

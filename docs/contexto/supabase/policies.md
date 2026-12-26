@@ -5,8 +5,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 
 | tabela | policy | cmd | tipo | roles | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
-| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = tarefas_meu_colaborador_id())` |  |
-| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `(auth_user_id = auth.uid())` |  |
+| public.acesso_auditoria | acesso_auditoria_sem_app | SELECT | PERMISSIVE | authenticated | `false` |  |
+| public.acesso_delegacao | acesso_delegacao_ler_minhas | SELECT | PERMISSIVE | authenticated | `((para_colaborador = acesso_meu_colaborador_id()) OR (de_colaborador = acesso_meu_colaborador_id()))` |  |
+| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = acesso_meu_colaborador_id())` |  |
+| public.acesso_usuario | acesso_usuario_atualizar_proprio | UPDATE | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |
+| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |  |
+| public.acesso_usuario | acesso_usuario_ler_time | SELECT | PERMISSIVE | authenticated | `((time_id IS NOT NULL) AND (time_id = ( SELECT x.time_id    FROM acesso_usuario x   WHERE ((x.user_id = auth.uid()) OR (x.auth_user_id = auth.uid()))  LIMIT 1)))` |  |
 | public.acessos_suspeitos | acessos_suspeitos_tenant_select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |  |
 | public.acoes_recomendadas | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.acordos_parcelamento | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
@@ -41,6 +45,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.allowed_countries | Public read | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.allowed_ips | allowed_ips_admin_all | ALL | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.analises_credito | analises_credito_leitura_financeiro | SELECT | PERMISSIVE | authenticated | `(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |  |
+| public.analises_credito_historico | analises_credito_historico_leitura_financeiro | SELECT | PERMISSIVE | authenticated | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND (EXISTS ( SELECT 1    FROM analises_credito a   WHERE ((a.id = analises_credito_historico.analise_id) AND empresa_acessivel(a.empresa_id)))))` |  |
 | public.anexos_financeiros | anexos_financeiros_atualizacao_empresa | UPDATE | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` | `((empresa_id IS NOT NULL) AND (empresa_id = private.empresa_da_entidade_financeira(entidade_tipo, entidade_id)) AND ((storage_path IS NULL) OR starts_with(lower(storage_path), lower((((entidade_tipo \|\| '/'::text) \|\| (entidade_id)::text) \|\| '/'::text)))) AND empresa_acessivel(empresa_id))` |
 | public.anexos_financeiros | anexos_financeiros_insercao_empresa | INSERT | PERMISSIVE | authenticated |  | `((empresa_id IS NOT NULL) AND (empresa_id = private.empresa_da_entidade_financeira(entidade_tipo, entidade_id)) AND ((storage_path IS NULL) OR starts_with(lower(storage_path), lower((((entidade_tipo \|\| '/'::text) \|\| (entidade_id)::text) \|\| '/'::text)))) AND empresa_acessivel(empresa_id))` |
 | public.anexos_financeiros | anexos_financeiros_leitura_empresa | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
@@ -199,6 +204,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.darfs | Financeiro+ podem inserir darfs | INSERT | PERMISSIVE | authenticated |  | `(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |
 | public.darfs | Financeiro+ podem ver darfs | SELECT | PERMISSIVE | authenticated | `(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |  |
 | public.darfs | darfs_tenant_rw | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
+| public.devolucoes_sinal | devolucoes_sinal_leitura_financeiro | SELECT | PERMISSIVE | authenticated | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |  |
+| public.devolucoes_sinal_historico | devolucoes_sinal_historico_leitura | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM devolucoes_sinal d   WHERE (d.id = devolucoes_sinal_historico.devolucao_id)))` |  |
+| public.devolucoes_sinal_titulos | devolucoes_sinal_titulos_leitura | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM devolucoes_sinal d   WHERE (d.id = devolucoes_sinal_titulos.devolucao_id)))` |  |
 | public.digest_envios_log | Admins podem consultar o log de envios do digest | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role)` |  |
 | public.digest_envios_log | digest_envios_log_admin | ALL | PERMISSIVE | authenticated | `is_user_admin()` | `is_user_admin()` |
 | public.dispositivos_conhecidos | User-based access | ALL | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |  |

@@ -94,6 +94,7 @@
 | public.creditos_tributarios | creditos_tributarios_empresa_id_fkey | empresa_id | CASCADE |
 | public.custom_field_definitions | custom_field_definitions_empresa_id_fkey | empresa_id | CASCADE |
 | public.darfs | darfs_empresa_id_fkey | empresa_id | SET NULL |
+| public.devolucoes_sinal | devolucoes_sinal_empresa_id_fkey | empresa_id | RESTRICT |
 | public.elisao_alertas | elisao_alertas_empresa_id_fkey | empresa_id | CASCADE |
 | public.elisao_creditos_auditoria | elisao_creditos_auditoria_empresa_id_fkey | empresa_id | CASCADE |
 | public.elisao_simulacoes_regime | elisao_simulacoes_regime_empresa_id_fkey | empresa_id | CASCADE |

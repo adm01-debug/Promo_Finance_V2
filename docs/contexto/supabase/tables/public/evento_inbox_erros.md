@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.evento_fila_motivos |
 
 
 ## Colunas
@@ -37,6 +38,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` | `CREATE INDEX evento_inbox_erros_abertos_idx ON public.evento_inbox_erros USING btree (ultimo_em DESC) WHERE (resolvido_em IS NULL)` |
 | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  | `CREATE UNIQUE INDEX evento_inbox_erros_pkey ON public.evento_inbox_erros USING btree (evento_id)` |
 
 

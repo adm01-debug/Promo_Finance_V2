@@ -7,6 +7,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | objeto | role | privilégios |
 |---|---|---|
+| public.acesso_auditoria | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.acesso_delegacao | authenticated | SELECT |
+| public.acesso_delegacao | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acesso_papeis | authenticated | SELECT |
 | public.acesso_papeis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acesso_usuario | authenticated | SELECT |
@@ -41,6 +44,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.allowed_ips | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.analises_credito | authenticated | SELECT |
 | public.analises_credito | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.analises_credito_historico | authenticated | SELECT |
+| public.analises_credito_historico | service_role | SELECT |
 | public.anexos_financeiros | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.anexos_financeiros | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.anomalia_detection_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -169,6 +174,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contas_receber | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contratos | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contratos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contratos_produzidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.convites | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.convites | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.convites_contador | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -183,6 +189,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.custom_field_values | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.darfs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.darfs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.devolucoes_sinal | authenticated | SELECT |
+| public.devolucoes_sinal | service_role | SELECT |
+| public.devolucoes_sinal_historico | authenticated | SELECT |
+| public.devolucoes_sinal_historico | service_role | SELECT |
+| public.devolucoes_sinal_titulos | authenticated | SELECT |
+| public.devolucoes_sinal_titulos | service_role | SELECT |
 | public.digest_envios_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.digest_envios_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dispositivos_conhecidos | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -224,10 +236,13 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.estrategias_elisao_catalogo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.estrategias_elisao_catalogo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_destinos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_fila_motivos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_fila_saude | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_inbox_erros | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_publicacao_falha | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_rota_entrada | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_rota_saude | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.eventos_contabilizacao_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.eventos_contabilizacao_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evidencias_pacotes | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -646,6 +661,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_gastos_centro_custo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_metricas_cobranca | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_metricas_cobranca | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_navegacao_7d | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_navegacao_7d | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_navegacao_voltar_7d | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_navegacao_voltar_7d | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_saldos_contas | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_saldos_contas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_transferencias_painel | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -699,6 +718,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
+| public.acesso_usuario.email | authenticated | UPDATE |
 | public.empresas_certificados.ambiente | authenticated | SELECT |
 | public.empresas_certificados.ativo | authenticated | SELECT |
 | public.empresas_certificados.cnpj | authenticated | SELECT |
@@ -754,6 +774,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | sequence | role | privilégios |
 |---|---|---|
+| public.acesso_auditoria_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.driver_locations_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.driver_locations_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.driver_locations_id_seq | service_role | USAGE, SELECT, UPDATE |

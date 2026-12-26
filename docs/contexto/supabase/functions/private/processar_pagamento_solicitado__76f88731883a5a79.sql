@@ -292,7 +292,7 @@ BEGIN
     );
 
     -- Gancho do RB-024 (tarefa "Pagar fornecedor"): sem destino, fica na outbox.
-    PERFORM public.eventos_publicar(
+    PERFORM private.finance_fato_publicar(
       'conta_pagar.criada', 'finance',
       jsonb_build_object('conta_pagar_id', v_conta_id, 'parcela', v_k, 'total_parcelas', v_n,
                          'gatilho', v_gatilho, 'liberada', v_liberada, 'valor', v_resto,

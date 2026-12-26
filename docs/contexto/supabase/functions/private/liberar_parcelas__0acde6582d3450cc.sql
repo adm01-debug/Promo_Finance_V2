@@ -23,7 +23,7 @@ BEGIN
                       || jsonb_build_object('liberacao', 'liberada', 'liberada_em', now(),
                                             'liberada_por_evento_id', p_evento_id)
      WHERE c.id = r.conta_pagar_id;
-    PERFORM public.eventos_publicar(
+    PERFORM private.finance_fato_publicar(
       'conta_pagar.liberada', 'finance',
       jsonb_build_object('conta_pagar_id', r.conta_pagar_id, 'parcela', r.parcela,
                          'gatilho', r.gatilho, 'empresa_id', r.empresa_id,

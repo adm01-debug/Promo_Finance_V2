@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (133)"
+   "src/pages (134)"
   ],
   "componentes": [
-   "src/components (876)",
-   "src/pages (224)",
+   "src/components (877)",
+   "src/pages (225)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (313)",
+   "src/hooks (314)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,8 +21,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (711)",
-   "outro (160)",
+   "co-localizado (__tests__) (713)",
+   "outro (165)",
    "co-localizado (*.test) (119)"
   ],
   "edge_functions": "supabase/functions",
@@ -43,11 +43,11 @@
   "hooks": "use + PascalCase",
   "servicos": "kebab-case (52%)",
   "edge_functions": "kebab-case (99%)",
-  "tabelas": "snake_case (81%)"
+  "tabelas": "snake_case (82%)"
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1108)"
+  ".tsx (1110)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: executa o plano de correção do front-end (27 itens) (#1386)",
-   "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)",
-   "ci(fila): limita testes de PRs que só receberam a main (#1387)",
-   "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)",
-   "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)"
+   "feat: cancelamento com sinal pago devolve tudo, com trilha (#1407)",
+   "feat: contrato validado, erro 422 único e v1/v2 em todas as Edge Functions (#1385)",
+   "ci(aviso): filtra workflow_run por branches antes de enfileirar (#1402)",
+   "fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration entra depois da main (#1405)",
+   "fix: executa o plano de correção do front-end (27 itens) (#1386)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

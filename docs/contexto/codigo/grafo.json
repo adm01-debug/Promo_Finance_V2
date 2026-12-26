@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2435,
- "arestas": 10693,
+ "nos": 2523,
+ "arestas": 10870,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 617
+   "importado_por": 618
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 546
+   "importado_por": 547
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 517
+   "importado_por": 518
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 421
+   "importado_por": 423
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 387
+   "importado_por": 388
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 267
+   "importado_por": 268
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -38,19 +38,19 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 207
+   "importado_por": 208
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 177
+   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 176
+   "importado_por": 177
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 175
+   "importado_por": 176
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -69,6 +69,10 @@
    "importado_por": 118
   },
   {
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 115
+  },
+  {
    "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 102
   },
@@ -77,8 +81,12 @@
    "importado_por": 101
   },
   {
+   "arquivo": "supabase/functions/_shared/validation.ts",
+   "importado_por": 97
+  },
+  {
    "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 92
+   "importado_por": 94
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
@@ -105,24 +113,16 @@
    "importado_por": 74
   },
   {
-   "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 73
-  },
-  {
    "arquivo": "supabase/functions/_shared/erros.ts",
    "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 59
-  },
-  {
-   "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 58
   },
   {
    "arquivo": "src/hooks/useFinancialData.ts",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/components/layout/PageHeader.tsx",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
@@ -269,32 +269,51 @@
   "src/hooks/usePrefetchRoutes.tsx",
   "src/lib/arquitetura/escopo-empresa.ts",
   "src/lib/compras/pedidos.ts",
+  "supabase/functions/analise-preditiva/schema.ts",
+  "supabase/functions/analyze-document/schema.ts",
+  "supabase/functions/asaas-proxy/schema.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
+  "supabase/functions/benchmarking-setorial/schema.ts",
+  "supabase/functions/bitrix24-sync/schema.ts",
   "supabase/functions/bitrix24-webhook/schema.ts",
+  "supabase/functions/bling-proxy/schema.ts",
   "supabase/functions/bling-webhook/schema.ts",
+  "supabase/functions/calcular-health-score-operacional/schema.ts",
+  "supabase/functions/calculo-iva/schema.ts",
+  "supabase/functions/cnpja-lookup/schema.ts",
+  "supabase/functions/contabilizar-evento/schema.ts",
+  "supabase/functions/credito-analise/schema.ts",
+  "supabase/functions/enviar-alerta-email/schema.ts",
+  "supabase/functions/executar-relatorios/schema.ts",
+  "supabase/functions/expert-agent/schema.ts",
   "supabase/functions/external-data/validate_contract.ts",
+  "supabase/functions/nfe-vinculo-proxy/schema.ts",
+  "supabase/functions/simular-presumido/schema.ts",
+  "supabase/functions/simular-real/schema.ts",
+  "supabase/functions/simular-simples/schema.ts",
   "supabase/functions/sso-test-login/mocks.ts",
+  "supabase/functions/whatsapp-ia-proativo/schema.ts",
   "supabase/functions/whatsapp-webhook/schema.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
    "depende_de": 14,
-   "importado_por": 96
+   "importado_por": 97
   },
   {
    "modulo": "hooks",
    "depende_de": 32,
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "modulo": "components/ui",
    "depende_de": 5,
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "modulo": "pages",
-   "depende_de": 73,
+   "depende_de": 74,
    "importado_por": 3
   },
   {

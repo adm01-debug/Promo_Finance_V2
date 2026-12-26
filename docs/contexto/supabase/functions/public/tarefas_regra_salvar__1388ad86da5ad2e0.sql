@@ -72,7 +72,7 @@ begin
     insert into public.regras_tarefa (
       sistema, nome, evento, condicao, tipo, titulo_modelo, descricao_modelo, time_id,
       quadro_id, coluna_id, responsavel, sla_horas_uteis, prazo_campo, checklist_modelo,
-      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa)
+      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa, chave_regra)
     values (
       btrim(p_regra->>'sistema'), btrim(p_regra->>'nome'), btrim(p_regra->>'evento'),
       v_cond, btrim(p_regra->>'tipo'), btrim(p_regra->>'titulo_modelo'),
@@ -82,7 +82,8 @@ begin
       v_chave, v_concl, v_evento_concl,
       coalesce(nullif(p_regra->>'prioridade', ''), 'medium'),
       coalesce((select array(select jsonb_array_elements_text(p_regra->'campos_travados'))), '{}'),
-      coalesce((p_regra->>'ativa')::boolean, true))
+      coalesce((p_regra->>'ativa')::boolean, true),
+      nullif(btrim(coalesce(p_regra->>'chave_regra', '')), ''))
     returning id into v_id;
   else
     update public.regras_tarefa set

@@ -83,6 +83,7 @@
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_pagar_id_fkey | contas_pagar_id | NO ACTION |
 | public.asaas_transfers | asaas_transfers_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 | public.boletos | boletos_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
+| public.devolucoes_sinal | devolucoes_sinal_conta_pagar_id_fkey | conta_pagar_id | RESTRICT |
 | public.fornecedor_credito_usos | fornecedor_credito_usos_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 | public.movimentacoes | fk_movimentacoes_conta_pagar | conta_pagar_id | SET NULL |
 | public.nfe_recebidas | nfe_recebidas_conta_pagar_id_fkey | conta_pagar_id | SET NULL |
@@ -157,7 +158,9 @@
 | trg_conta_paga_resolve_nao_realizado | AFTER | UPDATE | ROW | enabled | private.conta_paga_resolve_nao_realizado |
 | trg_contas_pagar_alcada_aprovacao | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_alcada_aprovacao |
 | trg_contas_pagar_parcela_liberada | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_exige_parcela_liberada |
+| trg_contas_pagar_protege_devolucao | BEFORE | DELETE OR UPDATE | ROW | enabled | private.contas_pagar_protege_devolucao |
 | trg_contas_pagar_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_transicao_status |
+| trg_devolucao_acompanha_pagamento | AFTER | UPDATE | ROW | enabled | private.devolucao_acompanha_pagamento |
 | trg_registrar_bloqueio_duplicidade_pagar | BEFORE | INSERT | ROW | enabled | public.registrar_bloqueio_duplicidade_pagar |
 | trg_validar_duplicidade_pagar | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validar_duplicidade_financeira |
 

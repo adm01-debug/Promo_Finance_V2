@@ -69,7 +69,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_assinatura_devolucao_na_alcada | BEFORE | INSERT | ROW | enabled | private.assinatura_devolucao_na_alcada |
 
 
 ## Grants

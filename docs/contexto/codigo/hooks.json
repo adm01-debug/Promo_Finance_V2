@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 353,
+ "total": 354,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -727,14 +727,14 @@
    "dominio": "hooks/admin",
    "tabelas": [],
    "rpcs": [
-    "eventos_destino_ativar",
-    "eventos_destino_salvar",
+    "eventos_painel_destino_ativar",
+    "eventos_painel_destino_salvar",
     "eventos_painel_destinos",
     "eventos_painel_entrada_erros",
     "eventos_painel_fila",
-    "eventos_painel_resumo",
-    "eventos_reenfileirar",
-    "eventos_reprocessar_entrada"
+    "eventos_painel_reenfileirar",
+    "eventos_painel_reprocessar_entrada",
+    "eventos_painel_resumo"
    ],
    "edges": [],
    "hooks_internos": [
@@ -1901,13 +1901,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/aprovacoes/AprovacoesPendentes.tsx",
     "src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "src/components/aprovacoes/HistoricoAprovacoes.tsx",
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "src/components/devolucoes/DevolucoesSinalPanel.tsx",
     "src/components/pix-hub/AprovacaoRapidaMobile.tsx",
     "src/hooks/useContasPagarLogic.ts",
     "src/pages/Aprovacoes.tsx"
@@ -2293,7 +2294,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -4100,8 +4101,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/devolucoes/DevolucoesSinalPanel.tsx",
     "src/components/security/EventosSegurancaTab.tsx",
     "src/components/ui/search-input.tsx",
     "src/hooks/useOptimizedQueries.ts",
@@ -4189,6 +4191,40 @@
    "usado_por_arquivos": [
     "src/components/security/KnownDevicesPanel.tsx",
     "src/pages/Auth.hooks.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDevolucoesSinal.ts",
+   "hooks_exportados": [
+    "useAnularDevolucao",
+    "useDevolucoesSinal",
+    "useRegistrarDevolucao",
+    "useTitulosRecebidos"
+   ],
+   "linhas": 150,
+   "dominio": "hooks",
+   "tabelas": [
+    "contas_receber",
+    "devolucoes_sinal",
+    "solicitacoes_aprovacao"
+   ],
+   "rpcs": [
+    "anular_devolucao_sinal",
+    "registrar_devolucao_sinal"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useInvalidar",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/devolucoes/DevolucoesSinalPanel.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -83,6 +83,12 @@
   "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v2.json",
   "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v1.json",
   "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v2.json",
+  "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v1.json",
+  "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v2.json",
+  "supabase/functions/_shared/__contracts__/json-schema/n8n-callback.v1.json",
+  "supabase/functions/_shared/__contracts__/json-schema/n8n-callback.v2.json",
+  "supabase/functions/_shared/__contracts__/json-schema/receber-venda-aprovada.v1.json",
+  "supabase/functions/_shared/__contracts__/json-schema/receber-venda-aprovada.v2.json",
   "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v1.json",
   "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v2.json",
   "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
@@ -107,11 +113,13 @@
   "supabase/functions/_shared/contador/assinatura.ts",
   "supabase/functions/_shared/contador/assinatura_test.ts",
   "supabase/functions/_shared/contract-coverage_test.ts",
+  "supabase/functions/_shared/contract-exaustivo_test.ts",
   "supabase/functions/_shared/contract-response.ts",
   "supabase/functions/_shared/contract-response_test.ts",
   "supabase/functions/_shared/contract-schemas_test.ts",
   "supabase/functions/_shared/contract-validator.ts",
   "supabase/functions/_shared/contract-validator_test.ts",
+  "supabase/functions/_shared/contract-versions_test.ts",
   "supabase/functions/_shared/contract_matrix_test.ts",
   "supabase/functions/_shared/correlation.ts",
   "supabase/functions/_shared/cors.ts",
@@ -220,6 +228,7 @@
   "supabase/functions/_shared/testing/contracts.fixtures_test.ts",
   "supabase/functions/_shared/testing/contracts.registry.ts",
   "supabase/functions/_shared/testing/contracts.registry_test.ts",
+  "supabase/functions/_shared/testing/payload-valido.ts",
   "supabase/functions/_shared/testing/security_matrix_test.ts",
   "supabase/functions/_shared/tributario-logic.ts",
   "supabase/functions/_shared/tributario-logic_test.ts",
@@ -249,8 +258,8 @@
   {
    "nome": "aceitar-convite",
    "entrada": "supabase/functions/aceitar-convite/index.ts",
-   "arquivos": 1,
-   "linhas": 164,
+   "arquivos": 2,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -287,8 +296,8 @@
   {
    "nome": "analise-fluxo-ia",
    "entrada": "supabase/functions/analise-fluxo-ia/index.ts",
-   "arquivos": 1,
-   "linhas": 339,
+   "arquivos": 2,
+   "linhas": 345,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -314,6 +323,7 @@
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",
+    "validation.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -327,8 +337,8 @@
   {
    "nome": "analise-preditiva",
    "entrada": "supabase/functions/analise-preditiva/index.ts",
-   "arquivos": 1,
-   "linhas": 367,
+   "arquivos": 2,
+   "linhas": 369,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -372,8 +382,8 @@
   {
    "nome": "analyze-document",
    "entrada": "supabase/functions/analyze-document/index.ts",
-   "arquivos": 1,
-   "linhas": 218,
+   "arquivos": 2,
+   "linhas": 220,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -412,8 +422,8 @@
   {
    "nome": "api-keys-manage",
    "entrada": "supabase/functions/api-keys-manage/index.ts",
-   "arquivos": 1,
-   "linhas": 169,
+   "arquivos": 2,
+   "linhas": 172,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -446,8 +456,8 @@
   {
    "nome": "asaas-proxy",
    "entrada": "supabase/functions/asaas-proxy/index.ts",
-   "arquivos": 4,
-   "linhas": 1598,
+   "arquivos": 5,
+   "linhas": 1633,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -557,8 +567,8 @@
   {
    "nome": "benchmarking-setorial",
    "entrada": "supabase/functions/benchmarking-setorial/index.ts",
-   "arquivos": 1,
-   "linhas": 178,
+   "arquivos": 2,
+   "linhas": 180,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -596,8 +606,8 @@
   {
    "nome": "bitrix24-sync",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
-   "arquivos": 1,
-   "linhas": 1164,
+   "arquivos": 2,
+   "linhas": 1166,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -685,8 +695,8 @@
   {
    "nome": "bling-proxy",
    "entrada": "supabase/functions/bling-proxy/index.ts",
-   "arquivos": 1,
-   "linhas": 1134,
+   "arquivos": 2,
+   "linhas": 1139,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -715,6 +725,7 @@
     "edge-observability.ts",
     "empresa-usuario.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -771,8 +782,8 @@
   {
    "nome": "calcular-health-score-operacional",
    "entrada": "supabase/functions/calcular-health-score-operacional/index.ts",
-   "arquivos": 1,
-   "linhas": 331,
+   "arquivos": 2,
+   "linhas": 333,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -859,8 +870,8 @@
   {
    "nome": "calculo-iva",
    "entrada": "supabase/functions/calculo-iva/index.ts",
-   "arquivos": 1,
-   "linhas": 68,
+   "arquivos": 2,
+   "linhas": 72,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -887,8 +898,8 @@
   {
    "nome": "categorizar-despesa",
    "entrada": "supabase/functions/categorizar-despesa/index.ts",
-   "arquivos": 1,
-   "linhas": 205,
+   "arquivos": 2,
+   "linhas": 207,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -963,8 +974,8 @@
   {
    "nome": "cnpja-lookup",
    "entrada": "supabase/functions/cnpja-lookup/index.ts",
-   "arquivos": 1,
-   "linhas": 354,
+   "arquivos": 2,
+   "linhas": 356,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1007,8 +1018,8 @@
   {
    "nome": "comparar-benchmark-setorial",
    "entrada": "supabase/functions/comparar-benchmark-setorial/index.ts",
-   "arquivos": 1,
-   "linhas": 317,
+   "arquivos": 2,
+   "linhas": 320,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1083,8 +1094,8 @@
   {
    "nome": "conciliacao-ia",
    "entrada": "supabase/functions/conciliacao-ia/index.ts",
-   "arquivos": 1,
-   "linhas": 284,
+   "arquivos": 2,
+   "linhas": 289,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1109,7 +1120,9 @@
     "ia.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useConciliacaoIA.ts"
@@ -1123,7 +1136,7 @@
    "nome": "conciliacao-proxy",
    "entrada": "supabase/functions/conciliacao-proxy/index.ts",
    "arquivos": 2,
-   "linhas": 151,
+   "linhas": 159,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1145,7 +1158,8 @@
     "cors.ts",
     "edge-observability.ts",
     "proxy-audit.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useConciliacao.ts"
@@ -1158,8 +1172,8 @@
   {
    "nome": "consulta-tributaria",
    "entrada": "supabase/functions/consulta-tributaria/index.ts",
-   "arquivos": 2,
-   "linhas": 532,
+   "arquivos": 3,
+   "linhas": 549,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1184,6 +1198,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-response.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
@@ -1202,8 +1217,8 @@
   {
    "nome": "contabilizar-evento",
    "entrada": "supabase/functions/contabilizar-evento/index.ts",
-   "arquivos": 1,
-   "linhas": 277,
+   "arquivos": 2,
+   "linhas": 279,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1244,8 +1259,8 @@
   {
    "nome": "convidar-contador",
    "entrada": "supabase/functions/convidar-contador/index.ts",
-   "arquivos": 1,
-   "linhas": 275,
+   "arquivos": 2,
+   "linhas": 277,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1270,7 +1285,8 @@
     "edge-observability.ts",
     "handler-deps.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/tributario/onboarding/StepConvidarContador.tsx"
@@ -1320,8 +1336,8 @@
   {
    "nome": "copilot-global",
    "entrada": "supabase/functions/copilot-global/index.ts",
-   "arquivos": 1,
-   "linhas": 368,
+   "arquivos": 2,
+   "linhas": 369,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1354,7 +1370,8 @@
     "ia.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/copilot/CopilotGlobalFloat.tsx"
@@ -1369,8 +1386,8 @@
   {
    "nome": "copilot-tributario",
    "entrada": "supabase/functions/copilot-tributario/index.ts",
-   "arquivos": 1,
-   "linhas": 201,
+   "arquivos": 2,
+   "linhas": 203,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1399,7 +1416,8 @@
     "ia.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/tributario/dashboard/CopilotTributarioFloat.tsx"
@@ -1412,8 +1430,8 @@
   {
    "nome": "credito-analise",
    "entrada": "supabase/functions/credito-analise/index.ts",
-   "arquivos": 1,
-   "linhas": 686,
+   "arquivos": 2,
+   "linhas": 693,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1440,6 +1458,7 @@
     "correlation.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "observability.ts",
     "regras.ts",
     "schemas.ts",
@@ -1454,8 +1473,8 @@
   {
    "nome": "credito-solicitacao",
    "entrada": "supabase/functions/credito-solicitacao/index.ts",
-   "arquivos": 1,
-   "linhas": 204,
+   "arquivos": 2,
+   "linhas": 239,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1466,34 +1485,34 @@
     "clientes"
    ],
    "rpcs": [],
-   "env": [
-    "CHAMPIONS_CREDITO_WEBHOOK_SECRET"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "auth-guard.ts",
     "cnpja.ts",
+    "contract-response.ts",
     "correlation.ts",
     "cors.ts",
     "edge-observability.ts",
+    "handler-deps.ts",
     "observability.ts",
     "regras.ts",
     "schemas.ts",
-    "validation.ts"
+    "versioned-contract.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "decidir-regime",
    "entrada": "supabase/functions/decidir-regime/index.ts",
-   "arquivos": 1,
-   "linhas": 391,
+   "arquivos": 2,
+   "linhas": 395,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1525,7 +1544,8 @@
     "rate-limit.ts",
     "resilience.ts",
     "tributario-logic.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useDecidirRegimeServer.ts"
@@ -1541,8 +1561,8 @@
   {
    "nome": "detectar-anomalias-financeiras",
    "entrada": "supabase/functions/detectar-anomalias-financeiras/index.ts",
-   "arquivos": 1,
-   "linhas": 421,
+   "arquivos": 2,
+   "linhas": 424,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1575,7 +1595,8 @@
     "edge-observability.ts",
     "erros.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useAnomaliaDetectionRun.ts",
@@ -1589,8 +1610,8 @@
   {
    "nome": "digest-silenciamentos-erro",
    "entrada": "supabase/functions/digest-silenciamentos-erro/index.ts",
-   "arquivos": 1,
-   "linhas": 275,
+   "arquivos": 2,
+   "linhas": 277,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1633,8 +1654,8 @@
   {
    "nome": "enviar-alerta-email",
    "entrada": "supabase/functions/enviar-alerta-email/index.ts",
-   "arquivos": 2,
-   "linhas": 342,
+   "arquivos": 3,
+   "linhas": 344,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1678,8 +1699,8 @@
   {
    "nome": "enviar-bitrix24-tributario",
    "entrada": "supabase/functions/enviar-bitrix24-tributario/index.ts",
-   "arquivos": 1,
-   "linhas": 219,
+   "arquivos": 2,
+   "linhas": 222,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1707,7 +1728,9 @@
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "zapp-notify.ts"
+    "validation.ts",
+    "zapp-notify.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/usePdfTributario.ts"
@@ -1720,8 +1743,8 @@
   {
    "nome": "enviar-convite-organizacao",
    "entrada": "supabase/functions/enviar-convite-organizacao/index.ts",
-   "arquivos": 1,
-   "linhas": 224,
+   "arquivos": 2,
+   "linhas": 226,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1765,7 +1788,7 @@
   {
    "nome": "enviar-digest-conformidade",
    "entrada": "supabase/functions/enviar-digest-conformidade/index.ts",
-   "arquivos": 1,
+   "arquivos": 2,
    "linhas": 491,
    "verify_jwt": true,
    "metodos": [
@@ -1895,7 +1918,8 @@
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/contas-receber/EnviarCobrancaDialog.tsx"
@@ -1910,13 +1934,11 @@
   {
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
-   "arquivos": 2,
-   "linhas": 85,
+   "arquivos": 1,
+   "linhas": 41,
    "verify_jwt": false,
    "metodos": [],
-   "tabelas": [
-    "integration_secrets"
-   ],
+   "tabelas": [],
    "rpcs": [
     "eventos_cron_valido",
     "eventos_segredo_destino"
@@ -2025,8 +2047,8 @@
   {
    "nome": "executar-fechamento-tributario",
    "entrada": "supabase/functions/executar-fechamento-tributario/index.ts",
-   "arquivos": 1,
-   "linhas": 365,
+   "arquivos": 2,
+   "linhas": 367,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2064,7 +2086,9 @@
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useFechamentoTributario.ts"
@@ -2077,8 +2101,8 @@
   {
    "nome": "executar-regua-cobranca",
    "entrada": "supabase/functions/executar-regua-cobranca/index.ts",
-   "arquivos": 2,
-   "linhas": 535,
+   "arquivos": 3,
+   "linhas": 536,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2121,8 +2145,8 @@
   {
    "nome": "executar-relatorios",
    "entrada": "supabase/functions/executar-relatorios/index.ts",
-   "arquivos": 1,
-   "linhas": 591,
+   "arquivos": 2,
+   "linhas": 594,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2163,8 +2187,8 @@
   {
    "nome": "expert-agent",
    "entrada": "supabase/functions/expert-agent/index.ts",
-   "arquivos": 1,
-   "linhas": 249,
+   "arquivos": 2,
+   "linhas": 251,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2203,8 +2227,8 @@
   {
    "nome": "exportar-sped-contribuicoes",
    "entrada": "supabase/functions/exportar-sped-contribuicoes/index.ts",
-   "arquivos": 2,
-   "linhas": 340,
+   "arquivos": 3,
+   "linhas": 347,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2234,7 +2258,8 @@
     "http-errors.ts",
     "observability.ts",
     "push-helper.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useExportarSped.ts"
@@ -2248,7 +2273,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 2,
-   "linhas": 533,
+   "linhas": 534,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2289,8 +2314,8 @@
   {
    "nome": "gerar-acoes-recomendadas",
    "entrada": "supabase/functions/gerar-acoes-recomendadas/index.ts",
-   "arquivos": 1,
-   "linhas": 249,
+   "arquivos": 2,
+   "linhas": 252,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2325,7 +2350,8 @@
     "ia.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useAcoesRecomendadas.ts"
@@ -2338,8 +2364,8 @@
   {
    "nome": "gerar-alertas",
    "entrada": "supabase/functions/gerar-alertas/index.ts",
-   "arquivos": 1,
-   "linhas": 341,
+   "arquivos": 2,
+   "linhas": 343,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2370,7 +2396,8 @@
     "edge-observability.ts",
     "erros.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2454,8 +2481,8 @@
   {
    "nome": "gerar-dre-tributaria",
    "entrada": "supabase/functions/gerar-dre-tributaria/index.ts",
-   "arquivos": 1,
-   "linhas": 166,
+   "arquivos": 2,
+   "linhas": 167,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2496,8 +2523,8 @@
   {
    "nome": "gerar-heatmap-tributario",
    "entrada": "supabase/functions/gerar-heatmap-tributario/index.ts",
-   "arquivos": 1,
-   "linhas": 311,
+   "arquivos": 2,
+   "linhas": 313,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2537,8 +2564,8 @@
   {
    "nome": "gerar-pacote-evidencias",
    "entrada": "supabase/functions/gerar-pacote-evidencias/index.ts",
-   "arquivos": 1,
-   "linhas": 406,
+   "arquivos": 2,
+   "linhas": 400,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2567,7 +2594,8 @@
     "edge-observability.ts",
     "erros.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useEvidenciasPack.ts",
@@ -2581,8 +2609,8 @@
   {
    "nome": "gerar-pdf-tributario",
    "entrada": "supabase/functions/gerar-pdf-tributario/index.ts",
-   "arquivos": 2,
-   "linhas": 509,
+   "arquivos": 3,
+   "linhas": 513,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2614,7 +2642,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
-    "rate-limit.ts"
+    "rate-limit.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/usePdfTributario.ts"
@@ -2627,8 +2656,8 @@
   {
    "nome": "gerar-relatorio-anual",
    "entrada": "supabase/functions/gerar-relatorio-anual/index.ts",
-   "arquivos": 1,
-   "linhas": 187,
+   "arquivos": 2,
+   "linhas": 190,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2656,7 +2685,8 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useRelatorioAnual.ts"
@@ -2671,8 +2701,8 @@
   {
    "nome": "gerar-resumo-executivo-semanal",
    "entrada": "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-   "arquivos": 1,
-   "linhas": 315,
+   "arquivos": 2,
+   "linhas": 318,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2708,7 +2738,8 @@
     "ia.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
@@ -2764,8 +2795,8 @@
   {
    "nome": "gerar-snapshots-conformidade",
    "entrada": "supabase/functions/gerar-snapshots-conformidade/index.ts",
-   "arquivos": 1,
-   "linhas": 289,
+   "arquivos": 2,
+   "linhas": 290,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2809,8 +2840,8 @@
   {
    "nome": "gerar-sped-ecd",
    "entrada": "supabase/functions/gerar-sped-ecd/index.ts",
-   "arquivos": 2,
-   "linhas": 606,
+   "arquivos": 3,
+   "linhas": 610,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2839,7 +2870,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "push-helper.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSpedContabil.ts"
@@ -2852,8 +2884,8 @@
   {
    "nome": "gerar-sped-ecf",
    "entrada": "supabase/functions/gerar-sped-ecf/index.ts",
-   "arquivos": 2,
-   "linhas": 599,
+   "arquivos": 3,
+   "linhas": 603,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2882,7 +2914,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "push-helper.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSpedContabil.ts"
@@ -2955,8 +2988,8 @@
   {
    "nome": "guardar-xml-nfe-autorizada",
    "entrada": "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-   "arquivos": 1,
-   "linhas": 342,
+   "arquivos": 2,
+   "linhas": 345,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3036,8 +3069,8 @@
   {
    "nome": "insights-relatorio",
    "entrada": "supabase/functions/insights-relatorio/index.ts",
-   "arquivos": 1,
-   "linhas": 172,
+   "arquivos": 2,
+   "linhas": 174,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3076,8 +3109,8 @@
   {
    "nome": "log-sped-bitrix24",
    "entrada": "supabase/functions/log-sped-bitrix24/index.ts",
-   "arquivos": 1,
-   "linhas": 254,
+   "arquivos": 2,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3106,7 +3139,8 @@
     "observability.ts",
     "resilience.ts",
     "validation.ts",
-    "zapp-notify.ts"
+    "zapp-notify.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSpedContabil.ts"
@@ -3119,8 +3153,8 @@
   {
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
-   "arquivos": 2,
-   "linhas": 744,
+   "arquivos": 3,
+   "linhas": 747,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3229,8 +3263,8 @@
   {
    "nome": "monitorar-erros-frontend",
    "entrada": "supabase/functions/monitorar-erros-frontend/index.ts",
-   "arquivos": 1,
-   "linhas": 274,
+   "arquivos": 2,
+   "linhas": 276,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3275,7 +3309,7 @@
    "nome": "n8n-callback",
    "entrada": "supabase/functions/n8n-callback/index.ts",
    "arquivos": 3,
-   "linhas": 495,
+   "linhas": 530,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3301,7 +3335,7 @@
     "observability.ts",
     "sentry.ts",
     "string-utils.ts",
-    "validation.ts",
+    "versioned-contract.ts",
     "webhook-idempotency.ts",
     "webhook-pipeline.ts",
     "zod.ts"
@@ -3310,12 +3344,12 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "n8n-dispatch",
    "entrada": "supabase/functions/n8n-dispatch/index.ts",
-   "arquivos": 1,
+   "arquivos": 2,
    "linhas": 264,
    "verify_jwt": true,
    "metodos": [
@@ -3344,7 +3378,8 @@
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3355,8 +3390,8 @@
   {
    "nome": "nfe-upload-certificado",
    "entrada": "supabase/functions/nfe-upload-certificado/index.ts",
-   "arquivos": 1,
-   "linhas": 238,
+   "arquivos": 2,
+   "linhas": 253,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3388,7 +3423,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCertificadosDigitais.ts"
@@ -3401,8 +3437,8 @@
   {
    "nome": "nfe-vinculo-proxy",
    "entrada": "supabase/functions/nfe-vinculo-proxy/index.ts",
-   "arquivos": 1,
-   "linhas": 163,
+   "arquivos": 2,
+   "linhas": 175,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3423,7 +3459,8 @@
     "cors.ts",
     "edge-observability.ts",
     "proxy-audit.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useNfeVinculo.ts"
@@ -3437,7 +3474,7 @@
    "nome": "notify-performance-alert",
    "entrada": "supabase/functions/notify-performance-alert/index.ts",
    "arquivos": 2,
-   "linhas": 309,
+   "linhas": 316,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3474,8 +3511,8 @@
   {
    "nome": "notify-saved-filter",
    "entrada": "supabase/functions/notify-saved-filter/index.ts",
-   "arquivos": 1,
-   "linhas": 258,
+   "arquivos": 2,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3502,7 +3539,8 @@
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts"
@@ -3556,8 +3594,8 @@
   {
    "nome": "open-finance",
    "entrada": "supabase/functions/open-finance/index.ts",
-   "arquivos": 1,
-   "linhas": 525,
+   "arquivos": 2,
+   "linhas": 531,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3602,7 +3640,9 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useOpenFinance.ts"
@@ -3615,8 +3655,8 @@
   {
    "nome": "overlay-rejeicoes-auditoria",
    "entrada": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
-   "arquivos": 1,
-   "linhas": 228,
+   "arquivos": 2,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3696,8 +3736,8 @@
   {
    "nome": "prever-carga-tributaria",
    "entrada": "supabase/functions/prever-carga-tributaria/index.ts",
-   "arquivos": 1,
-   "linhas": 165,
+   "arquivos": 2,
+   "linhas": 167,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3779,8 +3819,8 @@
   {
    "nome": "processar-nf-ocr",
    "entrada": "supabase/functions/processar-nf-ocr/index.ts",
-   "arquivos": 2,
-   "linhas": 238,
+   "arquivos": 3,
+   "linhas": 242,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3806,7 +3846,8 @@
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useProcessarNFOCR.ts"
@@ -3819,8 +3860,8 @@
   {
    "nome": "processar-solicitacao-lgpd",
    "entrada": "supabase/functions/processar-solicitacao-lgpd/index.ts",
-   "arquivos": 2,
-   "linhas": 298,
+   "arquivos": 3,
+   "linhas": 300,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3852,7 +3893,8 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSolicitacoesLGPD.ts"
@@ -3865,8 +3907,8 @@
   {
    "nome": "projecao-reforma",
    "entrada": "supabase/functions/projecao-reforma/index.ts",
-   "arquivos": 1,
-   "linhas": 227,
+   "arquivos": 2,
+   "linhas": 231,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3883,7 +3925,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3895,7 +3938,7 @@
    "nome": "receber-venda-aprovada",
    "entrada": "supabase/functions/receber-venda-aprovada/index.ts",
    "arquivos": 2,
-   "linhas": 284,
+   "linhas": 309,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3920,19 +3963,20 @@
     "handler-deps.ts",
     "observability.ts",
     "regras.ts",
-    "schemas.ts"
+    "schemas.ts",
+    "versioned-contract.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "relatorio-diario-anomalias",
    "entrada": "supabase/functions/relatorio-diario-anomalias/index.ts",
-   "arquivos": 1,
-   "linhas": 339,
+   "arquivos": 2,
+   "linhas": 345,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3965,7 +4009,8 @@
     "handler-deps.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3976,8 +4021,8 @@
   {
    "nome": "reprocessar-creditos-ibscbs",
    "entrada": "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
-   "arquivos": 1,
-   "linhas": 336,
+   "arquivos": 2,
+   "linhas": 337,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4101,8 +4146,8 @@
   {
    "nome": "sefaz-dfe-puxar",
    "entrada": "supabase/functions/sefaz-dfe-puxar/index.ts",
-   "arquivos": 1,
-   "linhas": 594,
+   "arquivos": 2,
+   "linhas": 595,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -4148,8 +4193,8 @@
   {
    "nome": "sefaz-manifestar",
    "entrada": "supabase/functions/sefaz-manifestar/index.ts",
-   "arquivos": 1,
-   "linhas": 328,
+   "arquivos": 2,
+   "linhas": 331,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -4180,7 +4225,8 @@
     "manifestacao.ts",
     "observability.ts",
     "pfx.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useManifestarNfe.ts"
@@ -4193,8 +4239,8 @@
   {
    "nome": "send-device-alert",
    "entrada": "supabase/functions/send-device-alert/index.ts",
-   "arquivos": 1,
-   "linhas": 181,
+   "arquivos": 2,
+   "linhas": 184,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -4219,7 +4265,8 @@
     "http-errors.ts",
     "observability.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useDeviceDetection.ts"
@@ -4232,8 +4279,8 @@
   {
    "nome": "send-push-notification",
    "entrada": "supabase/functions/send-push-notification/index.ts",
-   "arquivos": 2,
-   "linhas": 506,
+   "arquivos": 3,
+   "linhas": 510,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -4264,7 +4311,8 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts",
@@ -4283,8 +4331,8 @@
   {
    "nome": "simular-presumido",
    "entrada": "supabase/functions/simular-presumido/index.ts",
-   "arquivos": 1,
-   "linhas": 47,
+   "arquivos": 2,
+   "linhas": 49,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4313,8 +4361,8 @@
   {
    "nome": "simular-real",
    "entrada": "supabase/functions/simular-real/index.ts",
-   "arquivos": 1,
-   "linhas": 47,
+   "arquivos": 2,
+   "linhas": 49,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4343,8 +4391,8 @@
   {
    "nome": "simular-simples",
    "entrada": "supabase/functions/simular-simples/index.ts",
-   "arquivos": 1,
-   "linhas": 62,
+   "arquivos": 2,
+   "linhas": 64,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4373,8 +4421,8 @@
   {
    "nome": "sincronizar-anomalia-bitrix24",
    "entrada": "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
-   "arquivos": 1,
-   "linhas": 232,
+   "arquivos": 2,
+   "linhas": 236,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4400,7 +4448,9 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSincronizarAnomaliaBitrix.ts"
@@ -4501,8 +4551,8 @@
   {
    "nome": "sso-generate-metadata",
    "entrada": "supabase/functions/sso-generate-metadata/index.ts",
-   "arquivos": 1,
-   "linhas": 79,
+   "arquivos": 2,
+   "linhas": 84,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4517,7 +4567,8 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSSO.ts"
@@ -4530,8 +4581,8 @@
   {
    "nome": "sso-initiate",
    "entrada": "supabase/functions/sso-initiate/index.ts",
-   "arquivos": 1,
-   "linhas": 176,
+   "arquivos": 2,
+   "linhas": 185,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4556,7 +4607,8 @@
     "edge-observability.ts",
     "http-errors.ts",
     "resilience.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/sso/SsoLoginButtons.tsx",
@@ -4610,8 +4662,8 @@
   {
    "nome": "sso-test-login",
    "entrada": "supabase/functions/sso-test-login/index.ts",
-   "arquivos": 3,
-   "linhas": 443,
+   "arquivos": 4,
+   "linhas": 446,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4634,7 +4686,8 @@
     "cors.ts",
     "edge-observability.ts",
     "rate-limit-auth.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSSO.ts",
@@ -4648,8 +4701,8 @@
   {
    "nome": "sso-validate-config",
    "entrada": "supabase/functions/sso-validate-config/index.ts",
-   "arquivos": 1,
-   "linhas": 144,
+   "arquivos": 2,
+   "linhas": 157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4664,7 +4717,8 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "validation.ts"
+    "validation.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSSO.ts"
@@ -4677,8 +4731,8 @@
   {
    "nome": "sync-aliquota-referencia",
    "entrada": "supabase/functions/sync-aliquota-referencia/index.ts",
-   "arquivos": 2,
-   "linhas": 593,
+   "arquivos": 3,
+   "linhas": 598,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4711,8 +4765,8 @@
   {
    "nome": "sync-catalogo-cclasstrib",
    "entrada": "supabase/functions/sync-catalogo-cclasstrib/index.ts",
-   "arquivos": 2,
-   "linhas": 536,
+   "arquivos": 3,
+   "linhas": 541,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4746,8 +4800,8 @@
   {
    "nome": "sync-catalogo-ncm-nbs",
    "entrada": "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-   "arquivos": 2,
-   "linhas": 580,
+   "arquivos": 3,
+   "linhas": 585,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4780,8 +4834,8 @@
   {
    "nome": "sync-fundamentacao-legal",
    "entrada": "supabase/functions/sync-fundamentacao-legal/index.ts",
-   "arquivos": 2,
-   "linhas": 418,
+   "arquivos": 3,
+   "linhas": 423,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4814,8 +4868,8 @@
   {
    "nome": "sync-profile-to-bitrix",
    "entrada": "supabase/functions/sync-profile-to-bitrix/index.ts",
-   "arquivos": 1,
-   "linhas": 321,
+   "arquivos": 2,
+   "linhas": 323,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -4846,7 +4900,8 @@
     "edge-observability.ts",
     "erros.ts",
     "observability.ts",
-    "resilience.ts"
+    "resilience.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/MeuPerfil.tsx"
@@ -4917,7 +4972,7 @@
    "nome": "upload-anexo",
    "entrada": "supabase/functions/upload-anexo/index.ts",
    "arquivos": 2,
-   "linhas": 337,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -4994,8 +5049,8 @@
   {
    "nome": "validate-ip-geo",
    "entrada": "supabase/functions/validate-ip-geo/index.ts",
-   "arquivos": 1,
-   "linhas": 262,
+   "arquivos": 2,
+   "linhas": 267,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5026,7 +5081,8 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "rate-limit.ts"
+    "rate-limit.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useAuthValidation.ts",
@@ -5040,8 +5096,8 @@
   {
    "nome": "verificar-conformidade-fiscal",
    "entrada": "supabase/functions/verificar-conformidade-fiscal/index.ts",
-   "arquivos": 1,
-   "linhas": 353,
+   "arquivos": 2,
+   "linhas": 351,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5073,7 +5129,8 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "observability.ts"
+    "observability.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useConformidadeFiscal.ts"
@@ -5158,8 +5215,8 @@
   {
    "nome": "webhook-replay",
    "entrada": "supabase/functions/webhook-replay/index.ts",
-   "arquivos": 1,
-   "linhas": 116,
+   "arquivos": 2,
+   "linhas": 118,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5242,8 +5299,8 @@
   {
    "nome": "webhook-simulator",
    "entrada": "supabase/functions/webhook-simulator/index.ts",
-   "arquivos": 1,
-   "linhas": 239,
+   "arquivos": 2,
+   "linhas": 240,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5268,7 +5325,8 @@
     "correlation.ts",
     "edge-observability.ts",
     "http-errors.ts",
-    "webhook-auth.ts"
+    "webhook-auth.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/WebhookSimulator.tsx"
@@ -5281,8 +5339,8 @@
   {
    "nome": "whatsapp-ai-analyzer",
    "entrada": "supabase/functions/whatsapp-ai-analyzer/index.ts",
-   "arquivos": 1,
-   "linhas": 191,
+   "arquivos": 2,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -5306,7 +5364,8 @@
     "handler-deps.ts",
     "http-errors.ts",
     "ia.ts",
-    "rate-limit.ts"
+    "rate-limit.ts",
+    "zod.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -5317,8 +5376,8 @@
   {
    "nome": "whatsapp-ia-proativo",
    "entrada": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "arquivos": 1,
-   "linhas": 916,
+   "arquivos": 2,
+   "linhas": 935,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

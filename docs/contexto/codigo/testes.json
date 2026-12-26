@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1051,
+ "total": 1059,
  "por_tipo": {
-  "contrato": 15,
+  "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 943
+  "unit": 948
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 711
+   "arquivos": 713
   },
   {
    "padrao": "outro",
-   "arquivos": 160
+   "arquivos": 165
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -809,11 +809,11 @@
   {
    "arquivo": "scripts/security/test-migration-ddl-silenciado.test.mjs",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 162,
    "testa": [
     "scripts/security/migration-ddl-silenciado.mjs"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "scripts/security/test-rpc-runtime.evaluate.test.ts",
@@ -2012,6 +2012,15 @@
    "linhas": 101,
    "testa": [
     "src/components/dashboard/PlanosAcaoPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/devolucoes/__tests__/DevolucoesSinalPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/components/devolucoes/DevolucoesSinalPanel.tsx"
    ],
    "casos": 4
   },
@@ -3848,6 +3857,15 @@
     "src/hooks/useDeviceDetection.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDevolucoesSinal.test.ts",
+   "tipo": "unit",
+   "linhas": 9,
+   "testa": [
+    "src/hooks/useDevolucoesSinal.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
@@ -8114,6 +8132,19 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-exaustivo_test.ts",
+   "tipo": "contrato",
+   "linhas": 276,
+   "testa": [
+    "supabase/functions/_shared/contract-validator.ts",
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    "supabase/functions/_shared/testing/payload-valido.ts",
+    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/zod.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/contract-response_test.ts",
    "tipo": "contrato",
    "linhas": 53,
@@ -8126,11 +8157,14 @@
   {
    "arquivo": "supabase/functions/_shared/contract-schemas_test.ts",
    "tipo": "contrato",
-   "linhas": 122,
+   "linhas": 134,
    "testa": [
+    "supabase/functions/_shared/credito/schemas.ts",
     "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/venda/schemas.ts",
     "supabase/functions/_shared/zod-json-schema.ts",
-    "supabase/functions/_shared/zod.ts"
+    "supabase/functions/_shared/zod.ts",
+    "supabase/functions/n8n-callback/schema.ts"
    ],
    "casos": 3
   },
@@ -8146,6 +8180,19 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-versions_test.ts",
+   "tipo": "contrato",
+   "linhas": 140,
+   "testa": [
+    "supabase/functions/_shared/credito/schemas.ts",
+    "supabase/functions/_shared/venda/schemas.ts",
+    "supabase/functions/_shared/versioned-contract.ts",
+    "supabase/functions/_shared/zod.ts",
+    "supabase/functions/n8n-callback/schema.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/cors_test.ts",
    "tipo": "unit",
    "linhas": 66,
@@ -8157,7 +8204,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 141,
    "testa": [],
    "casos": 2
   },
@@ -8409,7 +8456,7 @@
   {
    "arquivo": "supabase/functions/_shared/schema-por-funcao_test.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 82,
    "testa": [
     "supabase/functions/_shared/fuzzer.ts",
     "supabase/functions/_shared/zod.ts"
@@ -8797,6 +8844,17 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/credito-solicitacao/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/credito-solicitacao/index.ts"
+   ],
+   "casos": 0
+  },
+  {
    "arquivo": "supabase/functions/enviar-alerta-email/html.test.ts",
    "tipo": "unit",
    "linhas": 22,
@@ -9081,6 +9139,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/n8n-callback/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 15,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/n8n-callback/index.ts"
+   ],
+   "casos": 0
+  },
+  {
    "arquivo": "supabase/functions/n8n-callback/create-task_test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -9162,6 +9230,17 @@
     "supabase/functions/processar-solicitacao-lgpd/escrita.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/receber-venda-aprovada/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/receber-venda-aprovada/index.ts"
+   ],
+   "casos": 0
   },
   {
    "arquivo": "supabase/functions/receber-venda-aprovada/contrato_champions_test.ts",
@@ -9600,6 +9679,7 @@
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+  "supabase/tests/sql/devolucao_sinal.test.sql",
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
   "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
@@ -9798,6 +9878,7 @@
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
   "src/components/dashboard/PlanosAcaoPanel.tsx": 1,
   "src/components/dashboard/dashboard-executivo-export.ts": 1,
+  "src/components/devolucoes/DevolucoesSinalPanel.tsx": 1,
   "src/components/effects/BlurText.tsx": 1,
   "src/components/empresa/EmpresaActionPicker.tsx": 1,
   "src/components/empresa/EmpresaScopeBar.tsx": 1,
@@ -10024,6 +10105,7 @@
   "src/hooks/useDashboardMetrics.ts": 2,
   "src/hooks/useDebounce.ts": 2,
   "src/hooks/useDeviceDetection.ts": 1,
+  "src/hooks/useDevolucoesSinal.ts": 1,
   "src/hooks/useEmpresas.ts": 1,
   "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": 1,
   "src/hooks/useExpertContext.ts": 3,
@@ -10407,13 +10489,14 @@
   "supabase/functions/_shared/bitrix-ip.ts": 1,
   "supabase/functions/_shared/carga-tributaria.ts": 1,
   "supabase/functions/_shared/cnae.ts": 1,
-  "supabase/functions/_shared/compat-harness.ts": 4,
+  "supabase/functions/_shared/compat-harness.ts": 7,
   "supabase/functions/_shared/comprovante-transferencia.ts": 1,
   "supabase/functions/_shared/contador/assinatura.ts": 1,
   "supabase/functions/_shared/contract-response.ts": 2,
-  "supabase/functions/_shared/contract-validator.ts": 2,
+  "supabase/functions/_shared/contract-validator.ts": 3,
   "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
+  "supabase/functions/_shared/credito/schemas.ts": 2,
   "supabase/functions/_shared/destinatarios-internos.ts": 1,
   "supabase/functions/_shared/dre-tributaria.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
@@ -10455,12 +10538,14 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 24,
-  "supabase/functions/_shared/testing/contracts.registry.ts": 4,
+  "supabase/functions/_shared/testing/contract-harness.ts": 26,
+  "supabase/functions/_shared/testing/contracts.registry.ts": 5,
+  "supabase/functions/_shared/testing/payload-valido.ts": 1,
   "supabase/functions/_shared/tributario-logic.ts": 2,
-  "supabase/functions/_shared/validation.ts": 8,
+  "supabase/functions/_shared/validation.ts": 9,
   "supabase/functions/_shared/venda/regras.ts": 1,
-  "supabase/functions/_shared/versioned-contract.ts": 1,
+  "supabase/functions/_shared/venda/schemas.ts": 2,
+  "supabase/functions/_shared/versioned-contract.ts": 2,
   "supabase/functions/_shared/webauthn-regras.ts": 2,
   "supabase/functions/_shared/webhook-auth.ts": 3,
   "supabase/functions/_shared/webhook-idempotency.ts": 1,
@@ -10468,7 +10553,7 @@
   "supabase/functions/_shared/zapp-link.ts": 1,
   "supabase/functions/_shared/zapp-notify.ts": 1,
   "supabase/functions/_shared/zod-json-schema.ts": 1,
-  "supabase/functions/_shared/zod.ts": 7,
+  "supabase/functions/_shared/zod.ts": 9,
   "supabase/functions/analise-fluxo-ia/index.ts": 1,
   "supabase/functions/analyze-document/index.ts": 1,
   "supabase/functions/api-keys-manage/index.ts": 1,
@@ -10488,6 +10573,7 @@
   "supabase/functions/contabilizar-evento/index.ts": 1,
   "supabase/functions/convidar-contador/index.ts": 1,
   "supabase/functions/convidar-usuario/index.ts": 1,
+  "supabase/functions/credito-solicitacao/index.ts": 1,
   "supabase/functions/enviar-alerta-email/html.ts": 2,
   "supabase/functions/enviar-alerta-email/index.ts": 1,
   "supabase/functions/enviar-sms-cobranca/mensagem.ts": 1,
@@ -10512,7 +10598,8 @@
   "supabase/functions/mfa-sessoes/schema.ts": 1,
   "supabase/functions/monitor-health/index.ts": 1,
   "supabase/functions/n8n-callback/create-task.ts": 1,
-  "supabase/functions/n8n-callback/index.ts": 1,
+  "supabase/functions/n8n-callback/index.ts": 2,
+  "supabase/functions/n8n-callback/schema.ts": 2,
   "supabase/functions/n8n-dispatch/index.ts": 1,
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
   "supabase/functions/notify-performance-alert/index.ts": 1,
@@ -10522,7 +10609,7 @@
   "supabase/functions/portal-cliente/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
-  "supabase/functions/receber-venda-aprovada/index.ts": 2,
+  "supabase/functions/receber-venda-aprovada/index.ts": 3,
   "supabase/functions/relatorio-diario-anomalias/index.ts": 1,
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": 1,
   "supabase/functions/scim-server/index.ts": 1,
@@ -10583,6 +10670,7 @@
    "src/pages/DashboardEmpresa.tsx",
    "src/pages/DashboardReceber.tsx",
    "src/pages/Demonstrativos.tsx",
+   "src/pages/DevolucoesSinal.tsx",
    "src/pages/Index.tsx",
    "src/pages/InteligenciaOperacional.tsx",
    "src/pages/MetasFinanceiras.tsx",
@@ -10866,7 +10954,6 @@
    "copilot-global",
    "copilot-tributario",
    "credito-analise",
-   "credito-solicitacao",
    "detectar-anomalias-financeiras",
    "digest-silenciamentos-erro",
    "enviar-bitrix24-tributario",
