@@ -15,7 +15,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 /** Estados de uma entrega, iguais ao CHECK de `outbox_entregas.status`. */
-export const STATUS_ENTREGA = ['pendente', 'enviando', 'entregue', 'morto'] as const;
+export const STATUS_ENTREGA = ['pendente', 'erro', 'enviando', 'entregue', 'morto'] as const;
 export type StatusEntrega = (typeof STATUS_ENTREGA)[number];
 
 /** Teto de linhas que a RPC devolve (LEAST(..., 500) no banco). */
@@ -162,7 +162,7 @@ export function useReenfileirarEntrega() {
   const invalidar = useInvalidarBarramento();
   return useMutation({
     mutationFn: async ({ eventoId, destino }: { eventoId: string; destino: string }) => {
-      const { data, error } = await supabase.rpc('eventos_reenfileirar', {
+      const { data, error } = await supabase.rpc('eventos_painel_reenfileirar', {
         p_evento_id: eventoId,
         p_destino: destino,
       });
@@ -177,7 +177,7 @@ export function useReprocessarEntrada() {
   const invalidar = useInvalidarBarramento();
   return useMutation({
     mutationFn: async (eventoId: string) => {
-      const { data, error } = await supabase.rpc('eventos_reprocessar_entrada', {
+      const { data, error } = await supabase.rpc('eventos_painel_reprocessar_entrada', {
         p_evento_id: eventoId,
       });
       if (error) throw error;
@@ -191,7 +191,7 @@ export function useSalvarDestino() {
   const invalidar = useInvalidarBarramento();
   return useMutation({
     mutationFn: async (d: DestinoParaSalvar) => {
-      const { data, error } = await supabase.rpc('eventos_destino_salvar', {
+      const { data, error } = await supabase.rpc('eventos_painel_destino_salvar', {
         p_nome: d.nome,
         p_url: d.url,
         p_tipos: d.tipos,
@@ -210,7 +210,7 @@ export function useAtivarDestino() {
   const invalidar = useInvalidarBarramento();
   return useMutation({
     mutationFn: async ({ nome, ativo }: { nome: string; ativo: boolean }) => {
-      const { data, error } = await supabase.rpc('eventos_destino_ativar', {
+      const { data, error } = await supabase.rpc('eventos_painel_destino_ativar', {
         p_nome: nome,
         p_ativo: ativo,
       });
