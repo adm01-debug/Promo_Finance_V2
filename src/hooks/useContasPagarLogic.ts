@@ -19,6 +19,7 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { exigeAprovacao, type ContaDaAlcada } from '@/lib/alcadaPagamento';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
@@ -185,10 +186,7 @@ export function useContasPagarLogic() {
   );
 
   // KPIs, filtragem e ordenação: funções puras em useContasPagarLogic.calculos.ts
-  const requerAprovacao = (valor: number) => {
-    if (!configuracao?.ativo) return false;
-    return valor >= configuracao.valor_minimo_aprovacao;
-  };
+  const requerAprovacao = (conta: ContaDaAlcada) => exigeAprovacao(conta, configuracao);
 
   const {
     totalPagar,

@@ -1430,22 +1430,28 @@ export type Database = {
       aprovacao_assinaturas: {
         Row: {
           assinado_em: string
+          fornecedor_assinado: string | null
           id: string
           solicitacao_id: string
           user_id: string
+          valor_assinado: number | null
         }
         ComputedFields: never
         Insert: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id: string
           user_id: string
+          valor_assinado?: number | null
         }
         Update: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id?: string
           user_id?: string
+          valor_assinado?: number | null
         }
         Relationships: [
           {

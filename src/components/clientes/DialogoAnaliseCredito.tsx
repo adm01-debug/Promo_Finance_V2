@@ -29,7 +29,7 @@ import {
   type ModoFiscal,
   type MotivoRecusa,
 } from '@/hooks/useAnalisesCredito';
-import { formatBRL, parsePercentual, parseValorBRL } from './analiseCredito.utils';
+import { formatBRL, PERCENTUAIS_SINAL, parseValorBRL } from './analiseCredito.utils';
 import { AvisoMargem } from './AvisoMargem';
 
 export type ModoDialogo = 'aprovar' | 'reprovar' | 'dados' | 'modo_fiscal';
@@ -113,9 +113,6 @@ export function DialogoAnalise({
   const limiteInvalido =
     modo === 'aprovar' && limite.trim() !== '' && parseValorBRL(limite) === null;
 
-  const sinalInvalido =
-    modo === 'aprovar' && sinal.trim() !== '' && parsePercentual(sinal) === null;
-
   const titulo = {
     aprovar: 'Aprovar crédito',
     reprovar: 'Reprovar crédito',
@@ -124,12 +121,7 @@ export function DialogoAnalise({
   }[modo];
 
   const incompleto = {
-    aprovar:
-      limiteInvalido ||
-      sinalInvalido ||
-      (analise.cliente_novo && !sinal.trim()) ||
-      !modoFiscal ||
-      !alinhado,
+    aprovar: limiteInvalido || (analise.cliente_novo && !sinal) || !modoFiscal || !alinhado,
     reprovar: !motivoRecusa || !parecer.trim(),
     dados: false,
     modo_fiscal: !modoFiscal || modoFiscal === analise.modo_fiscal || !parecer.trim(),
@@ -163,7 +155,7 @@ export function DialogoAnalise({
       parcelasMax:
         modo === 'aprovar' && Number.isInteger(parcelasNum) && parcelasNum > 0 ? parcelasNum : null,
       parecer: parecer.trim() || null,
-      sinalPercentual: parsePercentual(sinal),
+      sinalPercentual: sinal ? Number(sinal) : null,
       modoFiscal: modoFiscal || null,
       modoFiscalAlinhado: alinhado,
       motivoRecusa: motivoRecusa || null,
@@ -264,21 +256,20 @@ export function DialogoAnalise({
           <div className="space-y-3">
             <div className="space-y-1">
               <Label htmlFor="credito-sinal">
-                Sinal (%) {analise.cliente_novo ? '— cliente novo, obrigatório' : '(opcional)'}
+                Sinal {analise.cliente_novo ? '— cliente novo, obrigatório' : '(opcional)'}
               </Label>
-              <Input
-                id="credito-sinal"
-                inputMode="decimal"
-                value={sinal}
-                onChange={(e) => setSinal(e.target.value)}
-                aria-invalid={sinalInvalido}
-                placeholder="Definido caso a caso"
-              />
-              {sinalInvalido && (
-                <p className="text-xs text-destructive">
-                  Informe um percentual maior que 0 e até 100.
-                </p>
-              )}
+              <Select value={sinal} onValueChange={setSinal}>
+                <SelectTrigger id="credito-sinal">
+                  <SelectValue placeholder="Escolha caso a caso" />
+                </SelectTrigger>
+                <SelectContent>
+                  {PERCENTUAIS_SINAL.map((percentual) => (
+                    <SelectItem key={percentual} value={String(percentual)}>
+                      {percentual}% antecipado
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <SeletorModoFiscal valor={modoFiscal} onMudar={setModoFiscal} />
             <div className="flex items-center gap-2">

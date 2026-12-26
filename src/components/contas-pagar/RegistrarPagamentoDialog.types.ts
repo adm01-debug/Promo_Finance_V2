@@ -5,6 +5,8 @@ export interface ContaPagar {
   id: string;
   /** Empresa do titulo: e ela que define a alcada aplicavel. */
   empresa_id?: string | null;
+  /** Pagamento a fornecedor passa sempre pela alçada. */
+  fornecedor_id?: string | null;
   fornecedor_nome: string;
   descricao: string;
   valor: number;

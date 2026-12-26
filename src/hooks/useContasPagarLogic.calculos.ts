@@ -8,12 +8,13 @@ import {
   subMonths,
 } from 'date-fns';
 import type { AdvancedFilters } from '@/components/ui/advanced-filters';
+import type { ContaDaAlcada } from '@/lib/alcadaPagamento';
 import type { ContaPagarType } from './useContasPagarLogic.types';
 import { parseDateOnly } from '@/lib/formatters';
 
 // conta_pagar_id e status vêm do banco podendo ser null (montarAprovacaoStatusMap devolve exatamente isso)
 export type AprovacaoStatusMap = ReadonlyMap<string | null, string | null>;
-export type RequerAprovacao = (valor: number) => boolean;
+export type RequerAprovacao = (conta: ContaDaAlcada) => boolean;
 
 /** Campos que os KPIs leem — vale para a lista normalizada (allContas) e para ContaPagarType. */
 export interface ContaKpi {
@@ -72,7 +73,7 @@ export function calcularKpisContasPagar<C extends ContaKpi>(
   }).length;
 
   const contasPendentesAprovacao = allContas.filter((c) => {
-    const precisaAprovacao = requerAprovacao(c.valor);
+    const precisaAprovacao = requerAprovacao(c);
     const temSolicitacaoPendente = aprovacaoStatusMap.get(c.id) === 'pendente';
     const naoAprovado = !c.aprovado_por && precisaAprovacao;
     return (
@@ -118,7 +119,7 @@ export function filtrarContasPagar(
   return contas.filter((c) => {
     let matchesAprovacao = true;
     if (aprovacaoFilter === 'pendente_aprovacao') {
-      const precisaAprovacao = requerAprovacao(c.valor);
+      const precisaAprovacao = requerAprovacao(c);
       const temSolicitacaoPendente = aprovacaoStatusMap.get(c.id) === 'pendente';
       const naoAprovado = !c.aprovado_por && precisaAprovacao;
       matchesAprovacao =
@@ -189,7 +190,7 @@ export function ordenarContasPagar(
   requerAprovacao: RequerAprovacao
 ): ContaPagarType[] {
   const calcularPrioridadeAprovacao = (conta: ContaPagarType) => {
-    const precisaAprovacao = requerAprovacao(conta.valor);
+    const precisaAprovacao = requerAprovacao(conta);
     const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente';
     const naoAprovado = !conta.aprovado_por && precisaAprovacao;
     const pendente =
@@ -261,7 +262,7 @@ export function calcularStatusAprovacao(
   aprovacaoStatusMap: AprovacaoStatusMap,
   requerAprovacao: RequerAprovacao
 ) {
-  const precisaAprovacao = requerAprovacao(conta.valor);
+  const precisaAprovacao = requerAprovacao(conta);
   const aprovacaoStatus = aprovacaoStatusMap.get(conta.id);
   // Mesma precedência do diálogo: a solicitação mais recente decide —
   // pendente/rejeitada revoga uma aprovação antiga gravada na conta;

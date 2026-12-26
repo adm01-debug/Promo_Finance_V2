@@ -63,17 +63,18 @@ FROM _fx, LATERAL (VALUES (solicitante), (analista), (coordenador)) v(u);
 
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx
-UNION ALL SELECT coordenador, 'coordenador_financeiro' FROM _fx;
+UNION ALL SELECT coordenador, 'diretora_financeira' FROM _fx;
 
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
 SELECT fornecedor, '_t Fornecedor Teste', '11.222.333/0001-81', empresa FROM _fx;
 
+-- Vencimentos diferentes: no mesmo dia a alçada somaria as três (DD-43).
 INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id)
 SELECT conta_baixa, '_t baixa', 4000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx
 UNION ALL
-SELECT conta_alta, '_t alta', 8000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx
+SELECT conta_alta, '_t alta', 8000, DATE '2001-01-11', 'pendente', empresa, fornecedor, solicitante FROM _fx
 UNION ALL
-SELECT conta_enorme, '_t enorme', 1000000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx;
+SELECT conta_enorme, '_t enorme', 1000000, DATE '2001-01-12', 'pendente', empresa, fornecedor, solicitante FROM _fx;
 
 -- 1. Sem chave cadastrada ---------------------------------------------------
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k1') ->> 'codigo',

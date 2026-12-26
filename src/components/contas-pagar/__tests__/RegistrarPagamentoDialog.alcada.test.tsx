@@ -77,6 +77,30 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     expect(mockUseConfig).not.toHaveBeenCalledWith('empresa-B');
   });
 
+  it('conta de fornecedor abaixo da faixa também pede aprovação', async () => {
+    mockUseConfig.mockReturnValue({
+      data: { ativo: true, valor_minimo_aprovacao: 5000 },
+      isPending: false,
+      isError: false,
+    });
+    const Wrapper = wrapper();
+    render(
+      <Wrapper>
+        <RegistrarPagamentoDialog
+          conta={{ ...conta, valor: 900, fornecedor_id: 'f1' }}
+          open
+          onOpenChange={() => {}}
+        />
+      </Wrapper>
+    );
+
+    expect(
+      await screen.findByText('Solicitar Aprovação', {}, { timeout: 5000 })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/sempre passa pela alçada/)).toBeInTheDocument();
+    expect(screen.queryByText('Confirmar Pagamento')).not.toBeInTheDocument();
+  });
+
   it('registro legado sem empresa_id cai no filtro global', () => {
     const Wrapper = wrapper();
     render(

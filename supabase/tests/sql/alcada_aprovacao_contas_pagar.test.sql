@@ -10,7 +10,7 @@
 --   * aprovação pela RPC libera e grava aprovado_por; o flag da RPC não vaza
 --   * aprovado_por fora da RPC é recusado (autoaprovação)
 --   * estorno (pago -> parcial com valor_pago menor) passa
---   * sessão sem usuário (service_role/cron) passa direto
+--   * chamada de serviço passa pela alçada; manutenção direta no banco, não
 --
 -- Requer ao menos 1 usuário em auth.users (FKs de aprovado_por e
 -- solicitado_por). Tudo roda dentro de BEGIN/ROLLBACK.
@@ -24,11 +24,12 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(20);
+SELECT plan(21);
 
 CREATE TEMP TABLE _fx AS
 SELECT
-  (SELECT id FROM auth.users ORDER BY created_at LIMIT 1) AS u1,
+  gen_random_uuid() AS u1,   -- lança e pede
+  gen_random_uuid() AS u2,   -- aprova (quem pediu não aprova)
   gen_random_uuid() AS empresa,
   gen_random_uuid() AS conta_alta,
   gen_random_uuid() AS conta_baixa,
@@ -47,6 +48,16 @@ CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
   SELECT set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claims', '{"role":"service_role"}', true);
 $$;
+
+CREATE FUNCTION pg_temp.como_aprovador() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', (SELECT u2::text FROM _fx), true),
+         set_config('request.jwt.claims',
+                    json_build_object('sub', (SELECT u2 FROM _fx), 'role', 'authenticated')::text,
+                    true);
+$$;
+
+INSERT INTO auth.users (id, email)
+SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (u1), (u2)) v(u);
 
 -- Fixtures: empresa própria com alçada de 5.000 e quorum 1.
 INSERT INTO public.empresas (id, user_id, razao_social)
@@ -151,6 +162,7 @@ UPDATE public.solicitacoes_aprovacao SET status = 'pendente'
 -- ---------------------------------------------------------------------------
 -- 4) Aprovação pela RPC
 -- ---------------------------------------------------------------------------
+SELECT pg_temp.como_aprovador();
 SELECT lives_ok(
   format($$SELECT public.aprovar_solicitacao_pagamento(%L)$$, (SELECT sol_pendente FROM _fx)),
   'RPC aprova a solicitação (grava aprovado_por pela guarda)'
@@ -158,9 +170,10 @@ SELECT lives_ok(
 
 SELECT is(
   (SELECT aprovado_por FROM public.contas_pagar WHERE id = (SELECT conta_alta FROM _fx)),
-  (SELECT u1 FROM _fx),
+  (SELECT u2 FROM _fx),
   'RPC gravou aprovado_por na conta'
 );
+SELECT pg_temp.como_usuario();
 
 SELECT ok(
   current_setting('app.aprovacao_rpc', true) IS DISTINCT FROM 'on',
@@ -183,8 +196,8 @@ SELECT throws_ok(
 -- ---------------------------------------------------------------------------
 -- 5) Rejeição mais recente revoga a aprovação antiga
 -- ---------------------------------------------------------------------------
-INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por, status, solicitado_em)
-SELECT sol_rejeitada, u1, conta_alta, u1, 'rejeitado', now() FROM _fx;
+INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por, status, motivo_rejeicao, solicitado_em)
+SELECT sol_rejeitada, u1, conta_alta, u1, 'rejeitado', '_t recusada', now() FROM _fx;
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
@@ -198,10 +211,18 @@ SELECT throws_ok(
 -- ---------------------------------------------------------------------------
 SELECT pg_temp.como_servico();
 
+SELECT throws_ok(
+  format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
+         (SELECT conta_alta FROM _fx)),
+  '42501', 'Pagamento acima da alçada exige aprovação',
+  'chamada de serviço também passa pela alçada'
+);
+
+SELECT FROM set_config('request.jwt.claims', '', true);
 SELECT lives_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  'sessão sem auth.uid() (service_role/cron) passa direto'
+  'manutenção direta no banco (cron, migration) não é barrada'
 );
 
 SELECT pg_temp.como_usuario();
