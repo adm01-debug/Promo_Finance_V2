@@ -85,7 +85,7 @@ export default function ObservabilidadeDigest() {
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex flex-wrap items-center gap-3">
           <Select value={dias} onValueChange={setDias}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger aria-label="Período" className="w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

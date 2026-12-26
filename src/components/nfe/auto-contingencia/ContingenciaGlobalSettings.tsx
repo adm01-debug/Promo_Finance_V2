@@ -41,6 +41,7 @@ export function ContingenciaGlobalSettings({
             <div className="space-y-2">
               <Label>Intervalo de verificação (segundos)</Label>
               <Input
+                aria-label="Intervalo de verificação (segundos)"
                 type="number"
                 min="10"
                 max="300"
@@ -53,6 +54,7 @@ export function ContingenciaGlobalSettings({
             <div className="space-y-2">
               <Label>Delay para desativar (minutos)</Label>
               <Input
+                aria-label="Delay para desativar (minutos)"
                 type="number"
                 min="1"
                 max="60"
@@ -65,6 +67,7 @@ export function ContingenciaGlobalSettings({
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
               <Label className="text-sm">Notificar ao ativar</Label>
               <Switch
+                aria-label="Notificar ao ativar contingência"
                 checked={config.notifyOnActivation}
                 onCheckedChange={(notifyOnActivation) => onConfigChange({ notifyOnActivation })}
               />
@@ -72,6 +75,7 @@ export function ContingenciaGlobalSettings({
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
               <Label className="text-sm">Desativar automaticamente</Label>
               <Switch
+                aria-label="Desativar quando a SEFAZ voltar"
                 checked={config.autoDeactivateWhenOnline}
                 onCheckedChange={(autoDeactivateWhenOnline) =>
                   onConfigChange({ autoDeactivateWhenOnline })

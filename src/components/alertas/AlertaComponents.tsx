@@ -156,7 +156,7 @@ export function AlertaRow({
       )}
       <div className="flex items-start gap-3 sm:gap-4">
         <div className="pt-0.5">
-          <Checkbox checked={isSelected} onChange={onToggle} />
+          <Checkbox aria-label="Selecionar alerta" checked={isSelected} onChange={onToggle} />
         </div>
         <motion.div
           className={cn(

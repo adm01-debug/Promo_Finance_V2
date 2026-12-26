@@ -21,7 +21,7 @@ interface Props {
 }
 
 function Valor({ value, muted }: { value: number; muted?: boolean }) {
-  if (!value) return <span className="text-muted-foreground/50">—</span>;
+  if (!value) return <span className="text-muted-foreground/80">—</span>;
   return (
     <span className={cn('tabular-nums', muted && 'text-muted-foreground')}>
       {formatCurrency(value)}

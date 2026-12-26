@@ -118,6 +118,7 @@ export function GestaoContratos() {
                 <div>
                   <Label>Descrição *</Label>
                   <Input
+                    aria-label="Descrição"
                     value={form.descricao}
                     onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
                   />
@@ -129,7 +130,7 @@ export function GestaoContratos() {
                       value={form.tipo}
                       onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Tipo">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -143,6 +144,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Nº Contrato</Label>
                     <Input
+                      aria-label="Nº Contrato"
                       value={form.numero_contrato}
                       onChange={(e) => setForm((f) => ({ ...f, numero_contrato: e.target.value }))}
                     />
@@ -152,6 +154,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Data Início *</Label>
                     <Input
+                      aria-label="Data Início"
                       type="date"
                       value={form.data_inicio}
                       onChange={(e) => setForm((f) => ({ ...f, data_inicio: e.target.value }))}
@@ -160,6 +163,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Data Fim</Label>
                     <Input
+                      aria-label="Data Fim"
                       type="date"
                       value={form.data_fim}
                       onChange={(e) => setForm((f) => ({ ...f, data_fim: e.target.value }))}
@@ -170,6 +174,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Valor Mensal</Label>
                     <Input
+                      aria-label="Valor Mensal"
                       type="number"
                       value={form.valor_mensal}
                       onChange={(e) => setForm((f) => ({ ...f, valor_mensal: e.target.value }))}
@@ -178,6 +183,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Valor Total</Label>
                     <Input
+                      aria-label="Valor Total"
                       type="number"
                       value={form.valor_total}
                       onChange={(e) => setForm((f) => ({ ...f, valor_total: e.target.value }))}
@@ -187,6 +193,7 @@ export function GestaoContratos() {
                 <div className="flex items-center justify-between">
                   <Label>Renovação Automática</Label>
                   <Switch
+                    aria-label="Renovação automática"
                     checked={form.renovacao_automatica}
                     onCheckedChange={(v) => setForm((f) => ({ ...f, renovacao_automatica: v }))}
                   />

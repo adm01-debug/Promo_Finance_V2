@@ -84,7 +84,7 @@ export function BoletoHistorico({ boletoId }: BoletoHistoricoProps) {
                         {item.descricao}
                       </span>
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
                       {new Date(item.created_at).toLocaleString('pt-BR')}
                     </span>
                     {item.metadados && Object.keys(item.metadados).length > 0 && (

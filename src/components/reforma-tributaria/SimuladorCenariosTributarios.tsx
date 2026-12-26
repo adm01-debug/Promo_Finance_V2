@@ -107,6 +107,7 @@ export function SimuladorCenariosTributarios() {
         <div className="space-y-1">
           <label className="text-sm font-medium">Cenário CBS</label>
           <select
+            aria-label="Cenário CBS"
             className="border rounded px-2 py-1 text-sm bg-background"
             value={cenarioCBS ?? ''}
             onChange={(e) =>
@@ -124,6 +125,7 @@ export function SimuladorCenariosTributarios() {
           <div className="space-y-1">
             <label className="text-sm font-medium">Alíquota CBS (%)</label>
             <input
+              aria-label="Alíquota CBS (%)"
               type="number"
               min={0}
               max={30}

@@ -107,7 +107,7 @@ export default function DarfConsolidado() {
                       value={linha.codigo}
                       onValueChange={(v) => atualizar(linha.id, { codigo: v })}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Código de receita">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -122,6 +122,7 @@ export default function DarfConsolidado() {
                   <div className="md:col-span-2">
                     <Label className="text-xs">Competência</Label>
                     <Input
+                      aria-label="Competência"
                       type="month"
                       value={linha.periodoApuracao}
                       onChange={(e) => atualizar(linha.id, { periodoApuracao: e.target.value })}
@@ -130,6 +131,7 @@ export default function DarfConsolidado() {
                   <div className="md:col-span-2">
                     <Label className="text-xs">Principal (R$)</Label>
                     <Input
+                      aria-label="Principal (R$)"
                       inputMode="decimal"
                       defaultValue="0"
                       onChange={(e) => atualizar(linha.id, { principal: num(e.target.value) })}
@@ -138,6 +140,7 @@ export default function DarfConsolidado() {
                   <div className="md:col-span-3">
                     <Label className="text-xs">Origem</Label>
                     <Input
+                      aria-label="Origem"
                       value={linha.origem}
                       placeholder="Ex.: apuração PIS/COFINS"
                       onChange={(e) => atualizar(linha.id, { origem: e.target.value })}
@@ -171,6 +174,7 @@ export default function DarfConsolidado() {
               <div>
                 <Label className="text-xs">Data de pagamento prevista</Label>
                 <Input
+                  aria-label="Data de pagamento prevista"
                   type="date"
                   value={dataPagamento}
                   onChange={(e) => setDataPagamento(e.target.value)}
@@ -182,6 +186,7 @@ export default function DarfConsolidado() {
               <div>
                 <Label className="text-xs">SELIC mensal de referência (%)</Label>
                 <Input
+                  aria-label="SELIC mensal de referência (%)"
                   inputMode="decimal"
                   defaultValue="0,89"
                   onChange={(e) => setSelicPadrao(num(e.target.value))}
@@ -194,7 +199,11 @@ export default function DarfConsolidado() {
                     IRPJ/CSLL trimestral, até 3 quotas.
                   </p>
                 </div>
-                <Switch checked={parcelar} onCheckedChange={setParcelar} />
+                <Switch
+                  aria-label="Parcelar em quotas"
+                  checked={parcelar}
+                  onCheckedChange={setParcelar}
+                />
               </div>
               <Button className="w-full" onClick={baixarCsv} disabled={!resultado}>
                 <Download className="mr-2 h-4 w-4" /> Exportar CSV

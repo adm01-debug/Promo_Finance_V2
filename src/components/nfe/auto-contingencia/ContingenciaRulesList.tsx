@@ -156,6 +156,7 @@ export function ContingenciaRulesList({
                       </div>
                       <div className="flex items-center gap-2">
                         <Switch
+                          aria-label="Ativar regra"
                           checked={rule.enabled}
                           onCheckedChange={(enabled) => onToggleRule(rule.id, enabled)}
                         />
