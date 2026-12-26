@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(58);
+SELECT plan(69);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -93,8 +93,8 @@ CREATE FUNCTION pg_temp.paga_no_caixa(p_nome text, p_valor numeric, p_dia date) 
 DECLARE v text := '_t/' || gen_random_uuid() || '.pdf';
 BEGIN
   INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v);
-  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, storage_path, finalidade, nome_arquivo, created_at)
-  SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, v, 'comprovante_pagamento', 't.pdf', clock_timestamp() FROM _fx;
+  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, storage_path, finalidade, nome_arquivo, url, created_at)
+  SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
   RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia));
 END $$;
 INSERT INTO storage.buckets (id, name) VALUES ('financeiro', 'financeiro') ON CONFLICT DO NOTHING;
@@ -114,17 +114,17 @@ SELECT is(pg_temp.paga('f2'), 'ok 1', 'e a conta é paga');
 
 -- 2. Fornecedor da conta ---------------------------------------------------------------
 SELECT pg_temp.aprovada('troca', 1000, 'C', '2031-01-12');
-SELECT isnt(pg_temp.muda('lanca', 'troca', format('fornecedor_id = %L, status = ''pago'', valor_pago = 1000', pg_temp.forn('C2'))), 'ok 1',
+SELECT is(pg_temp.muda('lanca', 'troca', format('fornecedor_id = %L, status = ''pago'', valor_pago = 1000', pg_temp.forn('C2'))), 'O fornecedor muda antes do pagamento, com nova aprovação',
           'trocar o fornecedor e pagar na mesma gravação é recusado');
-SELECT isnt(pg_temp.muda('servico', 'troca', format('fornecedor_id = %L, status = ''pago'', valor_pago = 1000', pg_temp.forn('C2'))), 'ok 1',
+SELECT is(pg_temp.muda('servico', 'troca', format('fornecedor_id = %L, status = ''pago'', valor_pago = 1000', pg_temp.forn('C2'))), 'O fornecedor muda antes do pagamento, com nova aprovação',
           'também pela chave de serviço');
 SELECT is(pg_temp.muda('lanca', 'troca', format('fornecedor_id = %L', pg_temp.forn('C2'))), 'ok 1', 'corrigir o fornecedor antes de pagar é permitido');
 SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('troca')), 'rejeitado', 'e pede nova aprovação');
 SELECT is(pg_temp.paga('troca'), :recusa, 'a aprovação do fornecedor anterior não vale');
 SELECT pg_temp.conta('tira', 1000, 'D', '2031-01-13');
-SELECT isnt(pg_temp.muda('lanca', 'tira', 'fornecedor_id = NULL, status = ''pago'', valor_pago = 1000'), 'ok 1', 'tirar o fornecedor e pagar é recusado');
-SELECT isnt(pg_temp.muda('lanca', 'tira', 'fornecedor_id = NULL'), 'ok 1', 'conta de fornecedor não fica sem fornecedor');
-SELECT isnt(pg_temp.muda('servico', 'tira', 'fornecedor_id = NULL'), 'ok 1', 'nem pela chave de serviço');
+SELECT is(pg_temp.muda('lanca', 'tira', 'fornecedor_id = NULL, status = ''pago'', valor_pago = 1000'), 'O fornecedor muda antes do pagamento, com nova aprovação', 'tirar o fornecedor e pagar é recusado');
+SELECT is(pg_temp.muda('lanca', 'tira', 'fornecedor_id = NULL'), 'Conta de fornecedor não fica sem fornecedor', 'conta de fornecedor não fica sem fornecedor');
+SELECT is(pg_temp.muda('servico', 'tira', 'fornecedor_id = NULL'), 'Conta de fornecedor não fica sem fornecedor', 'nem pela chave de serviço');
 SELECT is(pg_temp.paga('tira', 'servico'), :recusa, 'chave de serviço também precisa da aprovação');
 
 -- 3. Soma do dia ---------------------------------------------------------------------------
@@ -157,7 +157,7 @@ SELECT is((SELECT data_pagamento FROM public.contas_pagar WHERE id = pg_temp.id(
 SELECT is(pg_temp.paga('l2'), :recusa, 'a segunda do dia não');
 SELECT pg_temp.aprovada('v1', 100, 'H2', '2031-02-10');
 SELECT pg_temp.paga('v1');
-SELECT isnt(pg_temp.muda('lanca', 'v1', 'data_pagamento = data_pagamento - 1'), 'ok 1', 'a data de um pagamento feito não muda');
+SELECT is(pg_temp.muda('lanca', 'v1', 'data_pagamento = data_pagamento - 1'), 'Pagamento feito não se edita na conta', 'a data de um pagamento feito não muda');
 
 -- 4. Conta aprovada que passa do limite por causa de outra ---------------------------------------
 SELECT pg_temp.aprovada('p1', 3000, 'I', '2031-03-01');
@@ -173,38 +173,62 @@ SELECT is(pg_temp.paga('p1'), 'ok 1', 'e a conta é paga');
 -- 5. Quem lançou e quem pediu ficam registrados ------------------------------------------------------
 SELECT pg_temp.conta('q1', 900, 'J', '2031-04-01');
 SELECT pg_temp.pede('q1');
-SELECT isnt(pg_temp.muda('lanca', 'q1', format('user_id = %L', (SELECT diretora FROM _fx))), 'ok 1', 'quem lançou a conta não muda');
-SELECT isnt(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET user_id = %L WHERE id = %L', (SELECT diretora FROM _fx), pg_temp.sol('q1'))), 'ok 1', 'quem pediu não muda');
-SELECT isnt(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET solicitado_por = %L WHERE id = %L', (SELECT diretora FROM _fx), pg_temp.sol('q1'))), 'ok 1', 'nem em solicitado_por');
+SELECT is(pg_temp.muda('lanca', 'q1', format('user_id = %L', (SELECT diretora FROM _fx))), 'Quem lançou a conta não muda', 'quem lançou a conta não muda');
+SELECT is(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET user_id = %L WHERE id = %L', (SELECT diretora FROM _fx), pg_temp.sol('q1'))), 'Quem pediu, quando pediu e a conta do pedido não mudam', 'quem pediu não muda');
+SELECT is(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET solicitado_por = %L WHERE id = %L', (SELECT diretora FROM _fx), pg_temp.sol('q1'))), 'Quem pediu, quando pediu e a conta do pedido não mudam', 'nem em solicitado_por');
 SELECT pg_temp.api('lanca', format('INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento) VALUES (%L, ''_t outro'', 10, ''2031-04-02'', ''pendente'', %L, %L, %L, ''outro'')',
   gen_random_uuid(), (SELECT empresa FROM _fx), pg_temp.forn('J'), (SELECT diretora FROM _fx)));
 SELECT is((SELECT count(*)::int FROM public.contas_pagar c, _fx WHERE c.descricao = '_t outro' AND c.user_id IS DISTINCT FROM lanca), 0, 'conta criada em nome de outra pessoa não existe');
 
 -- 6. Só se paga até o valor aprovado e o saldo ---------------------------------------------------------
 SELECT pg_temp.aprovada('m1', 100, 'K', '2031-05-01');
-SELECT isnt(pg_temp.muda('lanca', 'm1', 'status = ''pago'', valor_pago = 50000'), 'ok 1', 'aprovada em R$ 100 não aceita R$ 50.000');
-SELECT isnt(pg_temp.paga_no_caixa('m1', 50000, (SELECT hoje FROM _fx)), 'ok 1', 'nem pelo caixa');
+SELECT is(pg_temp.muda('lanca', 'm1', 'status = ''pago'', valor_pago = 50000'), 'Pagamento maior que o saldo da conta', 'aprovada em R$ 100 não aceita R$ 50.000');
+SELECT is(pg_temp.paga_no_caixa('m1', 50000, (SELECT hoje FROM _fx)), 'Pagamento maior que o saldo da conta', 'nem pelo caixa');
 SELECT is(pg_temp.paga('m1'), 'ok 1', 'aceita os R$ 100');
 SELECT pg_temp.conta('m2', 100, NULL, '2031-05-02');
-SELECT isnt(pg_temp.muda('lanca', 'm2', 'status = ''pago'', valor_pago = 50000'), 'ok 1', 'conta sem fornecedor também respeita o saldo');
+SELECT is(pg_temp.muda('lanca', 'm2', 'status = ''pago'', valor_pago = 50000'), 'Pagamento maior que o saldo da conta', 'conta sem fornecedor também respeita o saldo');
 SELECT is(pg_temp.paga('m2'), 'ok 1', 'e abaixo da faixa segue sem aprovação');
-SELECT isnt(pg_temp.muda('lanca', 'm2', 'valor = 9000'), 'ok 1', 'conta paga não aumenta de valor');
+SELECT is(pg_temp.muda('lanca', 'm2', 'valor = 9000'), 'Conta paga não aumenta de valor', 'conta paga não aumenta de valor');
 
 -- 7. Conta não nasce paga ----------------------------------------------------------------------------------
-SELECT isnt(pg_temp.api('lanca', format('INSERT INTO public.contas_pagar (descricao, valor, valor_pago, data_vencimento, status, empresa_id, numero_documento) VALUES (''_t nasce'', 20000, 20000, ''2031-06-01'', ''pago'', %L, ''nasce'')', (SELECT empresa FROM _fx))), 'ok 1',
+SELECT is(pg_temp.api('lanca', format('INSERT INTO public.contas_pagar (descricao, valor, valor_pago, data_vencimento, status, empresa_id, numero_documento) VALUES (''_t nasce'', 20000, 20000, ''2031-06-01'', ''pago'', %L, ''nasce'')', (SELECT empresa FROM _fx))), 'Conta a pagar nasce em aberto',
           'conta sem fornecedor não nasce paga');
-SELECT isnt(pg_temp.api('servico', format('INSERT INTO public.contas_pagar (descricao, valor, valor_pago, data_vencimento, status, empresa_id, fornecedor_id, numero_documento) VALUES (''_t nasce2'', 20, 20, ''2031-06-02'', ''pago'', %L, %L, ''nasce2'')', (SELECT empresa FROM _fx), pg_temp.forn('L'))), 'ok 1',
+SELECT is(pg_temp.api('servico', format('INSERT INTO public.contas_pagar (descricao, valor, valor_pago, data_vencimento, status, empresa_id, fornecedor_id, numero_documento) VALUES (''_t nasce2'', 20, 20, ''2031-06-02'', ''pago'', %L, %L, ''nasce2'')', (SELECT empresa FROM _fx), pg_temp.forn('L'))), 'Conta a pagar nasce em aberto',
           'nem pela chave de serviço');
-SELECT isnt(pg_temp.muda('lanca', 'm2', format('fornecedor_id = %L', pg_temp.forn('L'))), 'ok 1', 'conta já paga não recebe fornecedor depois');
-SELECT isnt(pg_temp.api('lanca', format('DELETE FROM public.contas_pagar WHERE id = %L', pg_temp.id('m2'))), 'ok 1', 'conta com pagamento não é excluída');
+SELECT is(pg_temp.muda('lanca', 'm2', format('fornecedor_id = %L', pg_temp.forn('L'))), 'O fornecedor de conta com pagamento não muda', 'conta já paga não recebe fornecedor depois');
+SELECT is(pg_temp.api('lanca', format('DELETE FROM public.contas_pagar WHERE id = %L', pg_temp.id('m2'))), 'Conta com pagamento não é excluída', 'conta com pagamento não é excluída');
 
 -- 8. Baixa do servidor depois do PIX ---------------------------------------------------------------------------
 SELECT pg_temp.conta('b1', 700, 'M', '2031-07-01');
 INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, fornecedor_id, idempotency_key, user_id)
 SELECT empresa, 1, 'pix@teste.invalid', 'EMAIL', 'DONE', pg_temp.id('b1'), pg_temp.forn('M'), '_t b1', lanca FROM _fx;
-SELECT isnt(pg_temp.paga('b1', 'servico'), 'ok 1', 'PIX de R$ 1 não dá baixa em R$ 700');
+SELECT is(pg_temp.paga('b1', 'servico'), 'Pagamento a fornecedor exige aprovação na alçada', 'PIX de R$ 1 não dá baixa em R$ 700');
 UPDATE public.asaas_transfers SET valor = 700 WHERE idempotency_key = '_t b1';
 SELECT is(pg_temp.paga('b1', 'servico'), 'ok 1', 'PIX liberado do valor inteiro dá baixa');
+
+-- 9. O que prova o pagamento não se edita ---------------------------------------------------------------------------
+SELECT pg_temp.aprovada('z1', 3000, 'N', '2031-08-01');
+SELECT pg_temp.aprovada('z2', 3000, 'N', '2031-08-02');
+SELECT is(pg_temp.paga_no_caixa('z1', 3000, (SELECT hoje + 1 FROM _fx)), 'A data do pagamento não pode ser futura', 'pagamento não tem data futura');
+SELECT is(pg_temp.paga_no_caixa('z1', 2999, (SELECT hoje FROM _fx)), 'ok 1', 'pagamento parcial de hoje pelo caixa');
+CREATE FUNCTION pg_temp.caixa(p_nome text, p_acao text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome))) $$;
+SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET data_movimentacao = data_movimentacao - 1'), 'Lançamento de pagamento não se altera', 'a data do lançamento não muda');
+SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET valor = 1'), 'Lançamento de pagamento não se altera', 'nem o valor');
+SELECT is(pg_temp.caixa('z1', 'DELETE FROM public.movimentacoes'), 'Lançamento de pagamento não se altera', 'nem é apagado');
+SELECT is(pg_temp.muda('lanca', 'z1', 'status = ''pendente'', valor_pago = 0'), 'Pagamento feito não se edita na conta', 'o pagamento não se desfaz direto na conta');
+SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET deleted_at = now()'), 'ok 1', 'o estorno do lançamento é permitido');
+SELECT is(pg_temp.status('z1'), 'pendente', 'e a conta volta a ficar em aberto');
+SELECT is(pg_temp.paga('z2'), :recusa, 'mas o que saiu no dia continua somando');
+SELECT is(pg_temp.api('lanca', format('UPDATE public.asaas_transfers SET status = ''CANCELLED'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))),
+          'Transferência de pagamento só é gravada pelo servidor', 'PIX enviado não muda pela tela');
+SELECT is(pg_temp.api('servico', format('UPDATE public.asaas_transfers SET status = ''DONE'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))), 'ok 1', 'o servidor atualiza o PIX');
+SELECT pg_temp.aprovada('w1', 100, 'O', '2031-08-03');
+SELECT is(pg_temp.muda('lanca', 'w1', 'valor_original = 4000'), 'ok 1', 'valor corrigido por valor_original');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('w1')), 'rejeitado', 'também pede nova aprovação');
+SELECT is(pg_temp.paga('w1'), :recusa, 'a aprovação de R$ 100 não paga R$ 4.000');
+SELECT is(pg_temp.api('lanca', format('INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, descricao, conta_pagar_id, origem) SELECT %L, ''saida'', 4000, current_date, ''_t'', %L, ''conciliacao''', (SELECT empresa FROM _fx), pg_temp.id('w1'))),
+          'Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo', 'saída ligada à conta pela API é pagamento manual');
 
 SELECT * FROM finish();
 ROLLBACK;
