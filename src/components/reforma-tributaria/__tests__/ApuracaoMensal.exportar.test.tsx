@@ -118,9 +118,7 @@ describe('ApuracaoMensal - transmissao desabilitada (E007)', () => {
     });
     render(<ApuracaoMensal />);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /transmiss[aã]o indispon[ií]vel/i })
-    );
+    await userEvent.click(screen.getByRole('button', { name: /transmiss[aã]o indispon[ií]vel/i }));
 
     expect(transmitir.mutate).not.toHaveBeenCalled();
   });
