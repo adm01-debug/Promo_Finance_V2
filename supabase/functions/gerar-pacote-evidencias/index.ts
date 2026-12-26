@@ -2,28 +2,14 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import JSZip from 'npm:jszip@3.10.1';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('gerar-pacote-evidencias');
-
-const _EvidBodySchema = z.object({
-  periodo_inicio: z.string().min(1),
-  periodo_fim: z.string().min(1),
-  escopos: z.array(z.enum(['financeiro', 'tributario', 'sistema', 'conformidade'])).min(1),
-  // Obrigatório quando o pacote inclui algum escopo com dado por empresa
-  // (financeiro/tributario/conformidade). "sistema" (audit_logs) não tem
-  // empresa_id — é trilha de plataforma, não de tenant.
-  empresa_id: z.string().uuid().optional(),
-  // FIN-08: o pacote tem até 50.000 linhas por escopo de trilha/dado
-  // financeiro. Gerar sem justificativa registrada impedia saber por que
-  // alguém tirou o dado da plataforma.
-  justificativa: z.string().trim().min(10).max(500),
-});
-
 type Escopo = 'financeiro' | 'tributario' | 'sistema' | 'conformidade';
 
 interface Body {
@@ -310,20 +296,11 @@ serve(
       let body: Body;
       try {
         const _raw = await req.json();
-        const _v = await validateContract(_EvidBodySchema, _raw, req);
+        const _v = await validateContract(RequestSchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as Body;
       } catch {
-        return problem(req, 'VALIDATION_ERROR', 'invalid json');
-      }
-
-      if (
-        !body.periodo_inicio ||
-        !body.periodo_fim ||
-        !Array.isArray(body.escopos) ||
-        body.escopos.length === 0
-      ) {
-        return problem(req, 'VALIDATION_ERROR', 'invalid payload');
+        return erros.jsonInvalido(req);
       }
 
       const exigeEmpresa = body.escopos.some((e) => ESCOPOS_POR_EMPRESA.includes(e));
@@ -332,7 +309,8 @@ serve(
           return problem(
             req,
             'VALIDATION_ERROR',
-            'empresa_id é obrigatório para os escopos financeiro/tributario/conformidade'
+            'empresa_id é obrigatório para os escopos financeiro/tributario/conformidade',
+            [{ path: 'empresa_id', message: 'Obrigatório', code: 'custom' }]
           );
         }
         // "admin" em user_roles é papel global (RBAC), não vínculo com empresa —

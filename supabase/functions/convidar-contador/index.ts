@@ -3,23 +3,16 @@
 // Gera token assinado para acesso read-only e envia e-mail via Resend
 // ============================================
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'npm:zod@3.23.8';
 import { create as createJwt, getNumericDate } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { problem } from '../_shared/http-errors.ts';
-
+import { RequestSchema } from './schema.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { resolverChaveAssinatura } from '../_shared/contador/assinatura.ts';
-const BodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  email: z.string().trim().email().max(255),
-  nome: z.string().trim().max(120).optional(),
-  origin: z.string().url().optional(),
-});
 
 async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
@@ -100,7 +93,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         corsHeaders
       );
     }
-    const parsed = BodySchema.safeParse(rawBody);
+    const parsed = RequestSchema.safeParse(rawBody);
     if (!parsed.success) {
       log.warn('invalid_body', {
         context: { errors: parsed.error.flatten().fieldErrors },

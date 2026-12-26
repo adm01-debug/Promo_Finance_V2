@@ -1,7 +1,6 @@
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -9,12 +8,10 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { problem } from '../_shared/http-errors.ts';
-const log = createLogger('open-finance');
+import { parseJsonBody } from '../_shared/validation.ts';
+import { RequestSchema } from './schema.ts';
 
-const _OFSchema = z.object({
-  action: z.string().min(1),
-  params: z.record(z.unknown()).optional(),
-});
+const log = createLogger('open-finance');
 
 interface OpenFinanceRequest {
   action:
@@ -104,8 +101,10 @@ serve(
           return problem(req, 'UNAUTHORIZED', 'Invalid token');
         }
 
-        const _raw = await req.json();
-        const _v = await validateContract(_OFSchema, _raw, req);
+        const corpo = await parseJsonBody(req, 'open-finance');
+        if (!corpo.success) return corpo.response;
+        const _raw = corpo.data;
+        const _v = await validateContract(RequestSchema, _raw, req);
         if (!_v.success) return _v.response;
         const { action, params } = _v.data as unknown as OpenFinanceRequest;
 

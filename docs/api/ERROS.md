@@ -26,7 +26,7 @@ Todo erro responde `Content-Type: application/json`, com CORS, neste formato:
 | ------------ | ------------------ | --------------------------------------------------------------- |
 | `code`       | sempre             | decisão do cliente (tabela abaixo)                              |
 | `message`    | sempre             | texto para a tela (PT-BR)                                       |
-| `fields`     | erro de entrada    | erro por campo; `path` com ponto (`itens.0.valor`), `$` = corpo |
+| `fields`     | sempre em 422      | erro por campo; `path` com ponto (`itens.0.valor`), `$` = corpo |
 | `request_id` | com `x-request-id` | correlaciona a tela com `edge_function_logs`                    |
 | extras       | conforme a função  | ex.: `retry_after`, `reason`, `details`, `checklist`            |
 
@@ -63,6 +63,26 @@ Regras:
    texto fixo; mensagem de SQL, tabela ou segredo nunca vai para o corpo.
 5. **429 traz `retry_after`** (segundos) quando a função sabe o prazo.
 
+## Versões de contrato (v1/v2) nos webhooks
+
+`defineContract` (`_shared/versioned-contract.ts`). O chamador escolhe pelo header
+`x-contract-version` ou pelo campo `contract_version`; sem nenhum dos dois vale a
+**v1**. A resposta devolve `x-contract-version`, e a v1 traz `Deprecation`.
+
+| Webhook                  | O que a v2 exige a mais                                                |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `n8n-callback`           | `event_id` (na v1 a chave é o hash do corpo)                           |
+| `receber-venda-aprovada` | `payload.os_id`; `valor_total`, `valor_liquido` e `total` só em número |
+| `credito-solicitacao`    | `payload.valor_total` em número ou `null`                              |
+
+`asaas-webhook`, `bitrix24-webhook`, `bling-webhook` e `whatsapp-webhook` já tinham
+v1/v2. Versão desconhecida é 422 `UNSUPPORTED_CONTRACT_VERSION`; versão encerrada é
+410 `CONTRACT_VERSION_SUNSET`. Os três da tabela não têm data de fim da v1: ela só
+entra (`sunset`) depois que os chamadores migrarem.
+
+Garantia de compatibilidade: `<fn>/compat_test.ts` roda as fixtures congeladas de
+`__contracts__/v1/` e exige o mesmo efeito no banco que a v2.
+
 ## Exceções conhecidas
 
 - Status explícito fora do mapa, mantido por contrato: 402 (créditos do gateway
@@ -75,34 +95,37 @@ Regras:
 
 ## Dívida restante
 
-O teste barra o `status: 400` literal. Ainda passam 400 numérico a helper local
-(`json(400, ...)`, `responder(req, 400, ...)`, `res(..., 400)`): bling-proxy,
-conciliacao-proxy, consulta-tributaria, credito-analise, credito-solicitacao,
-mcp-query, n8n-callback, nfe-vinculo-proxy, notify-performance-alert,
-sefaz-manifestar, sso-callback, sso-generate-metadata, sso-initiate, sso-logout,
-sso-validate-config, validar-token-contador e whatsapp-ia-proativo. Migrar para
-`problem()` função a função, conferindo o consumidor (app ou integração).
+O teste barra o `status: 400` literal. Falha de validação de entrada já é 422 em
+todas as funções. Ainda respondem 400 por helper local, por não serem validação
+de entrada: `bling-proxy` (troca do código OAuth recusada), `conciliacao-proxy` e
+`nfe-vinculo-proxy` (erro de RPC), `sefaz-manifestar`, `sso-callback` (erro do IdP)
+e `sso-initiate` (IdP sem `authorization_endpoint`). `mcp-query`, ferramenta
+interna, mantém 400 com `{ error }` fixado pelos testes dela.
+
+Textos obrigatórios que hoje aceitam `""` estão em `ACEITA_VAZIO`
+(`contract-exaustivo_test.ts`); a lista só encolhe.
 
 ### Corpo `{ error }` fora do envelope
 
-210 respostas em 41 funções ainda devolvem `error` em vez de `{ code, message }`.
+202 respostas em 41 funções ainda devolvem `error` em vez de `{ code, message }`.
 Contagem por arquivo em `DIVIDA_CORPO_ERROR` (`contract-coverage_test.ts`): o
 teste falha se o número de um arquivo subir e também se cair sem a lista ser
 atualizada. Quem consome essas funções deve ler `message ?? error`.
 
 - **Helper local com `{ error }`** (`json`, `res`, `jsonComCors`, `jsonResp`,
   `jsonResponse`, `respostaJson`): aceitar-convite 12, api-keys-manage 1,
-  bling-proxy 11, ci-security-gate-log 4, comparar-benchmark-setorial 3,
-  consulta-tributaria 12, convidar-contador 5, convidar-usuario 1 (405 responde
+  bling-proxy 10, ci-security-gate-log 4, comparar-benchmark-setorial 3,
+  consulta-tributaria 8, convidar-contador 5, convidar-usuario 1 (405 responde
   `{ error: codigo, message }`), enviar-convite-organizacao 9,
   enviar-digest-conformidade 12, executar-regua-cobranca 4,
   gerar-dre-tributaria 3, gerar-heatmap-tributario 6,
-  gerar-snapshots-conformidade 8, mcp-query 29, n8n-callback 7,
-  notify-performance-alert 2, overlay-rejeicoes-auditoria 7,
-  prever-carga-tributaria 3, sso-callback 6, sso-generate-metadata 2,
-  sso-initiate 6, sso-logout 4, sync-catalogo-cclasstrib 4 (inclui
-  `{ ok: false, error }`), sync-profile-to-bitrix 6, validar-token-contador 9,
-  whatsapp-ia-proativo 17.
+  gerar-snapshots-conformidade 8, mcp-query 29, n8n-callback 6,
+  notify-performance-alert 1, overlay-rejeicoes-auditoria 7,
+  prever-carga-tributaria 3, sso-callback 6, sso-generate-metadata 1,
+  sso-initiate 5, sso-logout 4, sync-catalogo-cclasstrib 4 (inclui
+  `{ ok: false, error }`), sync-profile-to-bitrix 6, validar-token-contador 8,
+  whatsapp-ia-proativo 12.
+
 - **`{ ok|success: false, error }` por helper**: digest-silenciamentos-erro 2,
   monitorar-erros-frontend 2, sync-aliquota-referencia 2,
   sync-catalogo-ncm-nbs 2, sync-fundamentacao-legal 2.

@@ -5,9 +5,9 @@
 // faturamento do periodo. Calculo puro em ../_shared/dre-tributaria.ts
 // (testado em ../_shared/dre-tributaria_test.ts).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { RequestSchema } from './schema.ts';
 import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
-import { z } from '../_shared/zod.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import {
@@ -15,12 +15,6 @@ import {
   type DRETributariaCalculada,
   type EsferaDreMensal,
 } from '../_shared/dre-tributaria.ts';
-
-const ReqBodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  periodo: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
-});
-
 Deno.serve(
   withEdgeObservability('gerar-dre-tributaria', async (req) => {
     if (req.method === 'OPTIONS') return respostaPreflight(req);
@@ -32,7 +26,7 @@ Deno.serve(
     if (!guard.ok) return guard.resposta;
 
     try {
-      const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
         return problem(
           req,

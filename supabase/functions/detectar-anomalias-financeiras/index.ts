@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { competenciasConsecutivas } from '../_shared/carga-tributaria.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirChamadaInterna, exigirPapel } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -9,12 +9,9 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('detectar-anomalias-financeiras');
-
-const AnomaliaRunInputSchema = z.object({
-  run_id: z.string().uuid().optional(),
-});
-
 // Lock key estável (int4) — derivado a partir de string fixa
 const LOCK_KEY = 738291045;
 
@@ -72,12 +69,12 @@ serve(
 
       const triggerSource = req.headers.get('x-trigger-source') === 'cron' ? 'cron' : 'manual';
 
-      let body: z.infer<typeof AnomaliaRunInputSchema> = {};
+      let body: z.infer<typeof RequestSchema> = {};
       if (req.method === 'POST') {
         // Invokes sem body (ex.: botão "Detectar" sem payload) lançariam
         // SyntaxError no req.json() — parse defensivo.
         const json = await req.json().catch(() => ({}));
-        const validation = await validateContract(AnomaliaRunInputSchema, json, req);
+        const validation = await validateContract(RequestSchema, json, req);
         if (!validation.success) return validation.response;
         body = validation.data;
       }

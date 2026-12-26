@@ -1,0 +1,41 @@
+{
+  "descricao": "Alias pedido_id e valor em texto (PR #770) viram os_id e número na v2.",
+  "headers": {},
+  "v1": {
+    "event": "venda.aprovada",
+    "correlation_key": "venda-1",
+    "payload": {
+      "pedido_id": "ped-2026-0001",
+      "pedido_numero": "PV-2026-0001",
+      "valor_total": "3450.90",
+      "vencimento": "2027-02-10",
+      "cliente": {
+        "nome": "Cliente Exemplo SA",
+        "email": "compras@exemplo.com"
+      },
+      "origem": "promo_champions"
+    }
+  },
+  "v2": {
+    "event": "venda.aprovada",
+    "correlation_key": "venda-1",
+    "payload": {
+      "pedido_id": "ped-2026-0001",
+      "pedido_numero": "PV-2026-0001",
+      "valor_total": 3450.9,
+      "vencimento": "2027-02-10",
+      "cliente": {
+        "nome": "Cliente Exemplo SA",
+        "email": "compras@exemplo.com"
+      },
+      "origem": "promo_champions",
+      "os_id": "ped-2026-0001"
+    }
+  },
+  "retornos": {
+    "contas_receber": {
+      "id": "cr-1"
+    }
+  },
+  "efeitos": ["POST contas_receber"]
+}

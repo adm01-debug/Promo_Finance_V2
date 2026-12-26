@@ -26,7 +26,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'copilot-global',
   'copilot-tributario',
   'credito-analise',
-  'credito-solicitacao',
   'decidir-regime',
   'detectar-anomalias-financeiras',
   'digest-silenciamentos-erro',

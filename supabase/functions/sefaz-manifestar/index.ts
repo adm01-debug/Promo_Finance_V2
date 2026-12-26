@@ -18,7 +18,6 @@
 
 // deno-lint-ignore-file no-explicit-any
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validatePayload } from '../_shared/validation.ts';
 import { VALIDATION_ERROR_CODE, normalizeValidationFields } from '../_shared/contract-response.ts';
 import { loadCertificado, makeAdminClient, type CertificadoRow } from '../_shared/sefaz/pfx.ts';
@@ -36,6 +35,7 @@ import {
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 
 const VALID_TIPOS: ReadonlyArray<ManifTipo> = ['210200', '210210', '210220', '210240'];
 
@@ -256,12 +256,7 @@ const handleManifestar = async (req: Request) => {
   let body: ManifestarArgs;
   try {
     const raw = await req.json();
-    const ManifSchema = z.object({
-      chave_acesso: z.string().length(44),
-      tipo: z.enum(['210200', '210210', '210220', '210240']),
-      justificativa: z.string().optional(),
-    });
-    const __c = validatePayload(ManifSchema, raw, 'sefaz-manifestar');
+    const __c = validatePayload(RequestSchema, raw, 'sefaz-manifestar');
     if (!__c.success)
       return res(422, {
         code: VALIDATION_ERROR_CODE,

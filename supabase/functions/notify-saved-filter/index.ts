@@ -7,6 +7,8 @@
 //
 // Rodamos isso server-side por dois motivos:
 // - O histórico precisa ser inserido com service_role (RLS bloqueia inserts
+import { RequestSchema } from './schema.ts';
+
 //   do cliente, para evitar spoof de notificações por outros usuários).
 // - A chave do Resend não pode vazar para o navegador.
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
@@ -68,29 +70,10 @@ const handler = async (req: Request): Promise<Response> => {
     const __json = await parseJsonBody(req, 'notify-saved-filter');
     if (!__json.success) return __json.response;
     const raw = __json.data;
-    const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-    const Schema = z
-      .object({
-        sourceRef: z.string().optional(),
-        filterName: z.string().min(1),
-        title: z.string().min(1),
-        body: z.string(),
-        channels: z.object({
-          inapp: z.boolean().optional(),
-          email: z.boolean().optional(),
-          push: z.boolean().optional(),
-        }),
-        metadata: z.record(z.any()).optional(),
-        url: z.string().optional(),
-      })
-      .passthrough();
-    const parsed = validatePayload(Schema, raw, 'notify-saved-filter');
+    const parsed = validatePayload(RequestSchema, raw, 'notify-saved-filter');
     if (!parsed.success) return parsed.response;
     const payload = parsed.data as NotifyRequest;
-    if (!payload?.title || !payload?.filterName || !payload?.channels) {
-      return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
-    }
 
     // Cliente admin para inserts no histórico (RLS bloqueia inserts client-side).
     const admin = createClient(supabaseUrl, serviceKey);
