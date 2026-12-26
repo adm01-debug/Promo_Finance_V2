@@ -3,7 +3,11 @@
   "properties": {
     "action": {
       "type": "string",
-      "enum": ["create_task", "create_alert", "log"]
+      "enum": [
+        "create_task",
+        "create_alert",
+        "log"
+      ]
     },
     "payload": {
       "type": "object",
@@ -15,6 +19,10 @@
       "maxLength": 200
     }
   },
-  "required": ["action", "payload", "event_id"],
+  "required": [
+    "action",
+    "payload",
+    "event_id"
+  ],
   "additionalProperties": true
 }

@@ -141,12 +141,117 @@
               "type": "null"
             }
           ]
+        },
+        "cliente_novo": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modo_fiscal_sugerido": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "remessa_e_venda_apos_entrega",
+                "venda_na_saida"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "margem": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "multiplo_custo": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 99999
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "abaixo_de_2x": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "abaixo_de_2x"
+              ],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aprovacao_comercial": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "motivo": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "aprovado_por": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "aprovado_em": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "motivo"
+              ],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
-      "required": ["pedido_id", "cliente"],
+      "required": [
+        "pedido_id",
+        "cliente"
+      ],
       "additionalProperties": true
     }
   },
-  "required": ["event", "correlation_key", "payload"],
+  "required": [
+    "event",
+    "correlation_key",
+    "payload"
+  ],
   "additionalProperties": false
 }

@@ -324,6 +324,10 @@
       "additionalProperties": true
     }
   },
-  "required": ["event", "correlation_key", "payload"],
+  "required": [
+    "event",
+    "correlation_key",
+    "payload"
+  ],
   "additionalProperties": false
 }
