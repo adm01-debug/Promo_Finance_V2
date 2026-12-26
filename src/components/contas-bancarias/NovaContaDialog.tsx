@@ -21,6 +21,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { codigoCompe } from '@/lib/bancos/codigo-compe';
+import { useBankAccountMutations } from '@/hooks/useBankAccounts';
+import type { ContaBancaria } from '@/hooks/useFinancialData';
 
 interface Empresa {
   id: string;
@@ -33,17 +35,21 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   empresas: Empresa[];
   bancos: string[];
+  /** Quando informada, o diálogo edita esta conta (saldos e empresa não mudam). */
+  contaEmEdicao?: ContaBancaria;
 }
 
-export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props) {
+export function NovaContaDialog({ open, onOpenChange, empresas, bancos, contaEmEdicao }: Props) {
   const queryClient = useQueryClient();
-  const [empresaId, setEmpresaId] = useState('');
-  const [banco, setBanco] = useState('');
-  const [agencia, setAgencia] = useState('');
-  const [conta, setConta] = useState('');
-  const [tipo, setTipo] = useState('corrente');
+  const { update } = useBankAccountMutations();
+  const [empresaId, setEmpresaId] = useState(contaEmEdicao?.empresa_id ?? '');
+  const [banco, setBanco] = useState(contaEmEdicao?.banco ?? '');
+  const [agencia, setAgencia] = useState(contaEmEdicao?.agencia ?? '');
+  const [conta, setConta] = useState(contaEmEdicao?.conta ?? '');
+  const [tipo, setTipo] = useState(contaEmEdicao?.tipo_conta ?? 'corrente');
   const [saldo, setSaldo] = useState('0');
   const [loading, setLoading] = useState(false);
+  const opcoesBanco = !banco || bancos.includes(banco) ? bancos : [...bancos, banco];
 
   const handleSubmit = async () => {
     if (!empresaId || !banco || !conta) {
@@ -51,13 +57,32 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
       return;
     }
 
-    const codigoBanco = codigoCompe(banco);
+    const codigoBanco =
+      contaEmEdicao && banco === contaEmEdicao.banco
+        ? (contaEmEdicao.codigo_banco ?? codigoCompe(banco))
+        : codigoCompe(banco);
     if (!codigoBanco) {
       toast.error(`Banco sem código COMPE cadastrado: ${banco}`);
       return;
     }
 
     setLoading(true);
+    if (contaEmEdicao) {
+      try {
+        await update({
+          id: contaEmEdicao.id,
+          data: { banco, codigo_banco: codigoBanco, agencia, conta, tipo_conta: tipo },
+        });
+        queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
+        onOpenChange(false);
+      } catch {
+        // o hook já avisa o erro
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     try {
       const { error } = await supabase.from('contas_bancarias').insert({
         empresa_id: empresaId,
@@ -91,32 +116,38 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          Nova Conta
-        </Button>
-      </DialogTrigger>
+      {!contaEmEdicao && (
+        <DialogTrigger asChild>
+          <Button>
+            <Plus className="h-4 w-4 mr-2" />
+            Nova Conta
+          </Button>
+        </DialogTrigger>
+      )}
       <DialogContent aria-describedby={undefined}>
         <DialogHeader>
-          <DialogTitle>Adicionar Conta Bancária</DialogTitle>
+          <DialogTitle>
+            {contaEmEdicao ? 'Editar Conta Bancária' : 'Adicionar Conta Bancária'}
+          </DialogTitle>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-          <div className="grid gap-2">
-            <Label>Empresa (Tenant CNPJ)</Label>
-            <Select value={empresaId} onValueChange={setEmpresaId}>
-              <SelectTrigger aria-label="Empresa (Tenant CNPJ)">
-                <SelectValue placeholder="Selecione a empresa" />
-              </SelectTrigger>
-              <SelectContent>
-                {empresas.map((empresa) => (
-                  <SelectItem key={empresa.id} value={empresa.id}>
-                    {empresa.nome_fantasia || empresa.razao_social}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          {!contaEmEdicao && (
+            <div className="grid gap-2">
+              <Label>Empresa (Tenant CNPJ)</Label>
+              <Select value={empresaId} onValueChange={setEmpresaId}>
+                <SelectTrigger aria-label="Empresa (Tenant CNPJ)">
+                  <SelectValue placeholder="Selecione a empresa" />
+                </SelectTrigger>
+                <SelectContent>
+                  {empresas.map((empresa) => (
+                    <SelectItem key={empresa.id} value={empresa.id}>
+                      {empresa.nome_fantasia || empresa.razao_social}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           <div className="grid gap-2">
             <Label>Banco</Label>
             <Select value={banco} onValueChange={setBanco}>
@@ -124,7 +155,7 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
                 <SelectValue placeholder="Selecione o banco" />
               </SelectTrigger>
               <SelectContent>
-                {bancos.map((b) => (
+                {opcoesBanco.map((b) => (
                   <SelectItem key={b} value={b}>
                     {b}
                   </SelectItem>
@@ -164,18 +195,26 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
               </SelectContent>
             </Select>
           </div>
-          <div className="grid gap-2">
-            <Label>Saldo Inicial</Label>
-            <Input
-              aria-label="Saldo Inicial"
-              type="number"
-              placeholder="0,00"
-              value={saldo}
-              onChange={(e) => setSaldo(e.target.value)}
-            />
-          </div>
+          {!contaEmEdicao && (
+            <div className="grid gap-2">
+              <Label>Saldo Inicial</Label>
+              <Input
+                aria-label="Saldo Inicial"
+                type="number"
+                placeholder="0,00"
+                value={saldo}
+                onChange={(e) => setSaldo(e.target.value)}
+              />
+            </div>
+          )}
           <Button className="w-full mt-2" onClick={handleSubmit} disabled={loading}>
-            {loading ? 'Adicionando...' : 'Adicionar Conta'}
+            {contaEmEdicao
+              ? loading
+                ? 'Salvando...'
+                : 'Salvar Alterações'
+              : loading
+                ? 'Adicionando...'
+                : 'Adicionar Conta'}
           </Button>
         </div>
       </DialogContent>
