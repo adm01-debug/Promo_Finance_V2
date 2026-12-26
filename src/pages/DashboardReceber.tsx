@@ -29,6 +29,7 @@ import { useAuth } from '@/hooks/useAuth';
 import type { ReceberFilters } from './DashboardReceber.types';
 import { RECEBER_DEFAULTS, containerVariants } from './DashboardReceber.helpers';
 import { DashboardReceberConteudo } from './DashboardReceberConteudo';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 export default function DashboardReceber() {
   const filtersController = useManagedFilters<ReceberFilters>({
@@ -72,7 +73,8 @@ export default function DashboardReceber() {
   const setStatusFilter = (v: string) => filtersController.setField('statusFilter', v);
   const setClienteId = (v: string) => filtersController.setField('clienteId', v);
 
-  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceberQuery = useContasReceber();
+  const { data: contasReceberAgregado } = contasReceberQuery;
   const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: empresas = [] } = useEmpresas();
   const { data: clientes = [] } = useClientes();
@@ -337,14 +339,20 @@ export default function DashboardReceber() {
         />
       </Card>
 
-      <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
-      <ReceberInadimplenciaBar kpis={kpis} />
-      <ReceberChartsSection
-        agingData={agingData}
-        topClientes={topClientes}
-        evolucaoMensal={evolucaoMensal}
-        contasVencidasDetalhes={contasVencidasDetalhes}
-      />
+      <QueryBoundary
+        queries={contasReceberQuery}
+        renderWhileLoading
+        errorTitle="Não foi possível carregar os recebíveis"
+      >
+        <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
+        <ReceberInadimplenciaBar kpis={kpis} />
+        <ReceberChartsSection
+          agingData={agingData}
+          topClientes={topClientes}
+          evolucaoMensal={evolucaoMensal}
+          contasVencidasDetalhes={contasVencidasDetalhes}
+        />
+      </QueryBoundary>
     </motion.div>
   );
 }

@@ -150,7 +150,10 @@ export function BIFuturistaConteudo({
           />
         </div>
         <Select value={empresaId} onValueChange={setEmpresaId}>
-          <SelectTrigger className="w-[200px] bg-background/50 backdrop-blur-sm border-border">
+          <SelectTrigger
+            aria-label="Empresa"
+            className="w-[200px] bg-background/50 backdrop-blur-sm border-border"
+          >
             <Building2 className="w-4 h-4 mr-2" />
             <SelectValue placeholder="Empresa" />
           </SelectTrigger>
@@ -169,7 +172,10 @@ export function BIFuturistaConteudo({
           value={filters?.centroCustoId || 'todos'}
           onValueChange={(val) => setFilters((f) => ({ ...f, centroCustoId: val }))}
         >
-          <SelectTrigger className="w-[180px] bg-background/50 backdrop-blur-sm border-border">
+          <SelectTrigger
+            aria-label="Centro de Custo"
+            className="w-[180px] bg-background/50 backdrop-blur-sm border-border"
+          >
             <LayoutGrid className="w-4 h-4 mr-2" />
             <SelectValue placeholder="Centro de Custo" />
           </SelectTrigger>
@@ -186,7 +192,10 @@ export function BIFuturistaConteudo({
           value={filters?.contaBancariaId || 'todos'}
           onValueChange={(val) => setFilters((f) => ({ ...f, contaBancariaId: val }))}
         >
-          <SelectTrigger className="w-[180px] bg-background/50 backdrop-blur-sm border-border">
+          <SelectTrigger
+            aria-label="Conta Bancária"
+            className="w-[180px] bg-background/50 backdrop-blur-sm border-border"
+          >
             <Wallet className="w-4 h-4 mr-2" />
             <SelectValue placeholder="Conta Bancária" />
           </SelectTrigger>
@@ -213,7 +222,10 @@ export function BIFuturistaConteudo({
             }
           }}
         >
-          <SelectTrigger className="w-[160px] bg-background/50 backdrop-blur-sm border-border">
+          <SelectTrigger
+            aria-label="Período"
+            className="w-[160px] bg-background/50 backdrop-blur-sm border-border"
+          >
             <Calendar className="w-4 h-4 mr-2" />
             <SelectValue />
           </SelectTrigger>

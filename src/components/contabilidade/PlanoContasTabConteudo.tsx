@@ -121,7 +121,7 @@ export function PlanoContasTabConteudo({ filtered }: PlanoContasTabConteudoProps
                       <span>{c.codigo_referencial}</span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2 text-muted-foreground/30">
+                    <div className="flex items-center gap-2 text-muted-foreground/80">
                       <AlertCircle className="h-3 w-3" />
                       <span className="text-[10px] font-black uppercase">Não vinculado</span>
                     </div>

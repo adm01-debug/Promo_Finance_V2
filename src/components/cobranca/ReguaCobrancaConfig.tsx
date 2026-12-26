@@ -204,6 +204,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-muted-foreground">Auto</span>
                       <Switch
+                        aria-label="Execução automática"
                         checked={etapa.auto_executar || false}
                         onCheckedChange={(checked) =>
                           updateRegua.mutate({ id: etapa.id, auto_executar: checked })
@@ -213,6 +214,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-muted-foreground">Ativo</span>
                       <Switch
+                        aria-label="Etapa ativa"
                         checked={etapa.ativo || false}
                         onCheckedChange={(checked) =>
                           updateRegua.mutate({ id: etapa.id, ativo: checked })
@@ -401,6 +403,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                             </div>
                             <div className="flex items-center gap-2">
                               <Switch
+                                aria-label="Modelo ativo"
                                 checked={template.ativo}
                                 onCheckedChange={(checked) =>
                                   updateTemplate.mutate({ id: template.id, ativo: checked })
@@ -462,6 +465,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                           )}
                           {isEditing ? (
                             <Textarea
+                              aria-label="Texto do modelo"
                               value={editCorpo}
                               onChange={(e) => setEditCorpo(e.target.value)}
                               rows={4}

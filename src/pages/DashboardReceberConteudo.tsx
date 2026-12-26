@@ -83,7 +83,7 @@ export function DashboardReceberConteudo({
     <CardContent>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <Select value={periodo} onValueChange={handlePeriodoChange}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Período">
             <Calendar className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Período" />
           </SelectTrigger>
@@ -95,7 +95,7 @@ export function DashboardReceberConteudo({
           </SelectContent>
         </Select>
         <Select value={empresaId} onValueChange={setEmpresaId}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Empresa">
             <Building2 className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Empresa" />
           </SelectTrigger>
@@ -109,7 +109,7 @@ export function DashboardReceberConteudo({
           </SelectContent>
         </Select>
         <Select value={vendedorId} onValueChange={setVendedorId}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Vendedor">
             <Users className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Vendedor" />
           </SelectTrigger>
@@ -123,7 +123,7 @@ export function DashboardReceberConteudo({
           </SelectContent>
         </Select>
         <Select value={ramoAtividade} onValueChange={setRamoAtividade}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Ramo">
             <PieChartIcon className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Ramo" />
           </SelectTrigger>
@@ -137,7 +137,7 @@ export function DashboardReceberConteudo({
           </SelectContent>
         </Select>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Status">
             <Clock className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Status" />
           </SelectTrigger>
@@ -150,7 +150,7 @@ export function DashboardReceberConteudo({
           </SelectContent>
         </Select>
         <Select value={clienteId} onValueChange={setClienteId}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Cliente">
             <Users className="h-4 w-4 mr-2" />
             <SelectValue placeholder="Cliente" />
           </SelectTrigger>

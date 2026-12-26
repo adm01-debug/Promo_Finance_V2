@@ -155,6 +155,7 @@ export function ParametrosCard({
                   <div className="col-span-2 flex items-center justify-between rounded-md border border-border p-2">
                     <Label className="text-xs">CSLL 15% (financeira)</Label>
                     <Switch
+                      aria-label="CSLL 15% (financeira)"
                       checked={form.csllFinanceira}
                       onCheckedChange={(v) => update('csllFinanceira', v)}
                     />
@@ -267,7 +268,7 @@ export function ParametrosCard({
                   }
                   disabled={Boolean(atividadeDerivada)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Atividade">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -296,7 +297,7 @@ export function ParametrosCard({
                     value={form.anexoSimples}
                     onValueChange={(v) => update('anexoSimples', v as CampoInput['anexoSimples'])}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Anexo">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -351,7 +352,7 @@ export function ParametrosCard({
                       update('categoriaSeletivo', v as CampoInput['categoriaSeletivo'])
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Categoria Imposto Seletivo">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

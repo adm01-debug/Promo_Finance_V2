@@ -105,7 +105,7 @@ export function AntecipacaoDialog({ paymentId, onClose, empresaId }: Props) {
           </div>
         ) : (
           <div className="py-8 text-center space-y-2">
-            <AlertCircle className="h-10 w-10 mx-auto text-muted-foreground/30" />
+            <AlertCircle className="h-10 w-10 mx-auto text-muted-foreground/80" />
             <p className="text-sm text-muted-foreground">
               Não foi possível simular para este título no momento.
             </p>
