@@ -12,9 +12,7 @@
           "additionalProperties": {}
         }
       },
-      "required": [
-        "FIELDS"
-      ],
+      "required": ["FIELDS"],
       "additionalProperties": true
     },
     "ts": {
@@ -43,9 +41,6 @@
       "additionalProperties": true
     }
   },
-  "required": [
-    "event",
-    "data"
-  ],
+  "required": ["event", "data"],
   "additionalProperties": true
 }

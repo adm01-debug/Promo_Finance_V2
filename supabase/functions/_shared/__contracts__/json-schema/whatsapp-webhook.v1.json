@@ -17,9 +17,6 @@
       "type": "string"
     }
   },
-  "required": [
-    "event",
-    "from"
-  ],
+  "required": ["event", "from"],
   "additionalProperties": true
 }
