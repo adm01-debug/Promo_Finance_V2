@@ -6,7 +6,7 @@
 > Não cobre: tabelas acessadas por `.rpc()` (chamada de função, não de tabela), por nome em variável
 > (`from(nome)`) nem por SQL cru. Chamadas `storage.from('bucket')` são bucket de storage, não tabela, e ficam de fora.
 
-**123 edge functions · 132 tabelas citadas · 30 funções sem `.from()` literal.**
+**126 edge functions · 136 tabelas citadas · 33 funções sem `.from()` literal.**
 
 ## Por função
 
@@ -18,7 +18,7 @@
 | `analyze-document` | — |
 | `api-keys-manage` | `api_keys`, `user_empresas` |
 | `asaas-proxy` | `asaas_audit_trail`, `asaas_config`, `asaas_credit_risk_analysis`, `asaas_customers`, `asaas_payment_links`, `asaas_payments`, `asaas_reconciliation_suggestions`, `asaas_sync_queue`, `asaas_transfers`, `clientes`, `contas_receber`, `user_empresas`, `user_roles` |
-| `asaas-webhook` | `asaas_audit_trail`, `asaas_payments`, `asaas_transfers`, `contas_receber` |
+| `asaas-webhook` | `asaas_audit_trail`, `asaas_customers`, `asaas_payments`, `asaas_transfers`, `contas_receber`, `empresas` |
 | `benchmarking-setorial` | — |
 | `bitrix24-sync` | `bitrix24_stage_mappings`, `bitrix_field_mappings`, `bitrix_oauth_tokens`, `bitrix_sync_logs`, `clientes`, `contas_receber`, `elisao_tarefas_acionaveis` |
 | `bitrix24-webhook` | — |
@@ -40,7 +40,7 @@
 | `convidar-usuario` | `profiles`, `user_roles` |
 | `copilot-global` | `acoes_recomendadas`, `alertas`, `contas_bancarias`, `contas_pagar`, `contas_receber`, `health_scores_operacionais`, `user_roles` |
 | `copilot-tributario` | `empresas`, `user_roles` |
-| `credito-analise` | `analises_credito`, `clientes`, `user_empresas` |
+| `credito-analise` | `analises_credito`, `analises_credito_historico`, `clientes`, `user_empresas` |
 | `credito-solicitacao` | `analises_credito`, `clientes` |
 | `decidir-regime` | `empresas`, `faturamento_mensal`, `folha_pagamento`, `regime_decision_cache`, `tax_audit_trail` |
 | `detectar-anomalias-financeiras` | `anomalia_detection_runs`, `anomalias_detectadas`, `contas_pagar`, `empresas`, `movimentacoes`, `regime_decision_cache`, `transacoes_bancarias` |
@@ -51,7 +51,7 @@
 | `enviar-digest-conformidade` | `alertas_tributarios`, `digest_envios_log`, `empresas`, `integration_secrets`, `profiles`, `user_digest_preferences`, `user_roles` |
 | `enviar-relatorios-tributarios-agendados` | `empresas`, `relatorios_tributarios_agendados` |
 | `enviar-sms-cobranca` | `clientes`, `contas_receber`, `execucoes_cobranca` |
-| `eventos-despachante` | `integration_secrets` |
+| `eventos-despachante` | — |
 | `eventos-inbox` | — |
 | `executar-analise-preditiva` | `alertas_preditivos`, `clientes`, `contas_bancarias`, `contas_pagar`, `contas_receber`, `empresas`, `historico_analises_preditivas`, `historico_score_saude`, `metas_financeiras`, `recomendacoes_metas_ia`, `transacoes_bancarias`, `user_empresas` |
 | `executar-fechamento-tributario` | `apuracoes_tributarias`, `contas_bancarias`, `darfs`, `empresas`, `fechamentos_tributarios`, `regime_decision_cache`, `sped_contabil_arquivos`, `transacoes_bancarias`, `user_roles`, `verificacoes_conformidade` |
@@ -59,13 +59,13 @@
 | `executar-relatorios` | `contas_bancarias`, `contas_pagar`, `contas_receber`, `historico_relatorios`, `relatorios_agendados`, `user_empresas` |
 | `expert-agent` | — |
 | `exportar-sped-contribuicoes` | `apuracoes_tributarias`, `empresas`, `user_empresas`, `user_roles` |
-| `external-data` | `companies`, `query_telemetry`, `user_empresas` |
+| `external-data` | `companies`, `query_telemetry`, `user_empresas`, `user_roles` |
 | `gerar-acoes-recomendadas` | `acoes_recomendadas`, `alertas_tributarios`, `anomalias_detectadas`, `apuracoes_tributarias`, `empresas`, `health_scores_operacionais`, `solicitacoes_lgpd` |
 | `gerar-alertas` | `alertas`, `contas_pagar`, `contas_receber`, `metas_financeiras` |
 | `gerar-alertas-dispatcher` | — |
 | `gerar-alertas-tributarios` | `alertas_tributarios`, `apuracoes_tributarias`, `benchmarks_setoriais`, `edge_function_logs`, `empresas`, `faturamento_mensal`, `folha_pagamento`, `movimentacoes`, `notas_fiscais` |
 | `gerar-dre-tributaria` | `empresas`, `faturamento_mensal`, `user_empresas`, `vw_dre_mensal` |
-| `gerar-heatmap-tributario` | `faturamento_mensal`, `user_empresas` |
+| `gerar-heatmap-tributario` | `apuracoes_irpj_csll`, `apuracoes_tributarias`, `faturamento_mensal`, `user_empresas` |
 | `gerar-pacote-evidencias` | `evidencias_pacotes`, `user_empresas`, `user_roles` |
 | `gerar-pdf-tributario` | `apuracoes_tributarias`, `empresas`, `user_empresas` |
 | `gerar-relatorio-anual` | `alertas_tributarios`, `empresas`, `user_empresas`, `vw_tributario_dashboard` |
@@ -93,6 +93,7 @@
 | `observabilidade-banco` | `index_usage_snapshots`, `indices_uso_excecoes`, `pg_stat_statements_baseline` |
 | `open-finance` | `contas_bancarias`, `open_finance_consents`, `transacoes_bancarias` |
 | `overlay-rejeicoes-auditoria` | `overlay_rejeicoes_auditoria` |
+| `portal-cliente` | `clientes`, `contas_receber`, `portal_cliente_acessos`, `portal_cliente_tokens` |
 | `prever-carga-tributaria` | `faturamento_mensal`, `user_empresas` |
 | `processar-fila-cobrancas` | `execucoes_cobranca`, `fila_cobrancas` |
 | `processar-nf-ocr` | `notas_fiscais_ocr` |
@@ -123,6 +124,8 @@
 | `sync-catalogo-ncm-nbs` | — |
 | `sync-fundamentacao-legal` | — |
 | `sync-profile-to-bitrix` | `audit_logs`, `bitrix_oauth_tokens`, `profiles` |
+| `tarefas-api` | — |
+| `tarefas-inbox` | — |
 | `upload-anexo` | `anexos_financeiros`, `user_empresas` |
 | `validar-token-contador` | `convites_contador`, `empresas` |
 | `validate-ip-geo` | `auth_logs`, `user_sessions` |
@@ -148,15 +151,17 @@
 | `aliquotas_internas_uf` | `consulta-tributaria` |
 | `aliquotas_iss_municipal` | `consulta-tributaria` |
 | `analises_credito` | `credito-analise`, `credito-solicitacao` |
+| `analises_credito_historico` | `credito-analise` |
 | `anexos_financeiros` | `upload-anexo` |
 | `anomalia_detection_runs` | `detectar-anomalias-financeiras` |
 | `anomalias_detectadas` | `detectar-anomalias-financeiras`, `gerar-acoes-recomendadas`, `relatorio-diario-anomalias`, `sincronizar-anomalia-bitrix24` |
 | `api_keys` | `api-keys-manage` |
-| `apuracoes_tributarias` | `calcular-health-score-operacional`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `gerar-acoes-recomendadas`, `gerar-alertas-tributarios`, `gerar-pdf-tributario`, `verificar-conformidade-fiscal` |
+| `apuracoes_irpj_csll` | `gerar-heatmap-tributario` |
+| `apuracoes_tributarias` | `calcular-health-score-operacional`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `gerar-acoes-recomendadas`, `gerar-alertas-tributarios`, `gerar-heatmap-tributario`, `gerar-pdf-tributario`, `verificar-conformidade-fiscal` |
 | `asaas_audit_trail` | `asaas-proxy`, `asaas-webhook`, `whatsapp-webhook` |
 | `asaas_config` | `asaas-proxy`, `gerar-resumo-financeiro-diario`, `health` |
 | `asaas_credit_risk_analysis` | `asaas-proxy` |
-| `asaas_customers` | `asaas-proxy` |
+| `asaas_customers` | `asaas-proxy`, `asaas-webhook` |
 | `asaas_payment_links` | `asaas-proxy` |
 | `asaas_payments` | `asaas-proxy`, `asaas-webhook`, `gerar-resumo-financeiro-diario` |
 | `asaas_reconciliation_suggestions` | `asaas-proxy` |
@@ -173,14 +178,14 @@
 | `bitrix_sync_logs` | `bitrix24-sync` |
 | `bling_tokens` | `bling-proxy` |
 | `ci_security_gate_events` | `ci-security-gate-log` |
-| `clientes` | `analise-preditiva`, `asaas-proxy`, `bitrix24-sync`, `credito-analise`, `credito-solicitacao`, `enviar-sms-cobranca`, `executar-analise-preditiva`, `receber-venda-aprovada`, `whatsapp-ia-proativo` |
+| `clientes` | `analise-preditiva`, `asaas-proxy`, `bitrix24-sync`, `credito-analise`, `credito-solicitacao`, `enviar-sms-cobranca`, `executar-analise-preditiva`, `portal-cliente`, `receber-venda-aprovada`, `whatsapp-ia-proativo` |
 | `cnaes` | `consulta-tributaria` |
 | `cnpja_cache` | `cnpja-lookup` |
 | `companies` | `external-data` |
 | `conformidade_snapshots` | `gerar-snapshots-conformidade` |
 | `contas_bancarias` | `analise-preditiva`, `calcular-health-score-operacional`, `copilot-global`, `executar-analise-preditiva`, `executar-fechamento-tributario`, `executar-relatorios`, `open-finance` |
 | `contas_pagar` | `analise-preditiva`, `copilot-global`, `detectar-anomalias-financeiras`, `executar-analise-preditiva`, `executar-relatorios`, `gerar-alertas`, `gerar-resumo-executivo-semanal`, `verificar-conformidade-fiscal` |
-| `contas_receber` | `analise-preditiva`, `asaas-proxy`, `asaas-webhook`, `bitrix24-sync`, `calcular-health-score-operacional`, `copilot-global`, `enviar-sms-cobranca`, `executar-analise-preditiva`, `executar-regua-cobranca`, `executar-relatorios`, `gerar-alertas`, `gerar-resumo-executivo-semanal`, `receber-venda-aprovada`, `whatsapp-ia-proativo` |
+| `contas_receber` | `analise-preditiva`, `asaas-proxy`, `asaas-webhook`, `bitrix24-sync`, `calcular-health-score-operacional`, `copilot-global`, `enviar-sms-cobranca`, `executar-analise-preditiva`, `executar-regua-cobranca`, `executar-relatorios`, `gerar-alertas`, `gerar-resumo-executivo-semanal`, `portal-cliente`, `receber-venda-aprovada`, `whatsapp-ia-proativo` |
 | `convites` | `aceitar-convite`, `enviar-convite-organizacao` |
 | `convites_contador` | `convidar-contador`, `validar-token-contador` |
 | `cron_job_logs` | `sefaz-dfe-dispatcher` |
@@ -188,7 +193,7 @@
 | `digest_envios_log` | `enviar-digest-conformidade` |
 | `edge_function_logs` | `gerar-alertas-tributarios` |
 | `elisao_tarefas_acionaveis` | `bitrix24-sync` |
-| `empresas` | `calcular-health-score-operacional`, `comparar-benchmark-setorial`, `copilot-tributario`, `decidir-regime`, `detectar-anomalias-financeiras`, `enviar-digest-conformidade`, `enviar-relatorios-tributarios-agendados`, `executar-analise-preditiva`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `gerar-acoes-recomendadas`, `gerar-alertas-tributarios`, `gerar-dre-tributaria`, `gerar-pdf-tributario`, `gerar-relatorio-anual`, `gerar-resumo-executivo-semanal`, `gerar-resumo-financeiro-diario`, `gerar-snapshots-conformidade`, `gerar-sped-ecd`, `gerar-sped-ecf`, `guardar-xml-nfe-autorizada`, `n8n-callback`, `validar-token-contador`, `verificar-conformidade-fiscal` |
+| `empresas` | `asaas-webhook`, `calcular-health-score-operacional`, `comparar-benchmark-setorial`, `copilot-tributario`, `decidir-regime`, `detectar-anomalias-financeiras`, `enviar-digest-conformidade`, `enviar-relatorios-tributarios-agendados`, `executar-analise-preditiva`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `gerar-acoes-recomendadas`, `gerar-alertas-tributarios`, `gerar-dre-tributaria`, `gerar-pdf-tributario`, `gerar-relatorio-anual`, `gerar-resumo-executivo-semanal`, `gerar-resumo-financeiro-diario`, `gerar-snapshots-conformidade`, `gerar-sped-ecd`, `gerar-sped-ecf`, `guardar-xml-nfe-autorizada`, `n8n-callback`, `validar-token-contador`, `verificar-conformidade-fiscal` |
 | `empresas_certificados` | `sefaz-dfe-dispatcher`, `sefaz-dfe-puxar`, `sefaz-manifestar` |
 | `entregas_obrigacoes` | `gerar-snapshots-conformidade` |
 | `espelho_cargos` | `sincronizar-espelho-fontes` |
@@ -212,7 +217,7 @@
 | `historico_score_saude` | `executar-analise-preditiva` |
 | `index_usage_snapshots` | `observabilidade-banco` |
 | `indices_uso_excecoes` | `observabilidade-banco` |
-| `integration_secrets` | `enviar-digest-conformidade`, `eventos-despachante`, `gerar-snapshots-conformidade` |
+| `integration_secrets` | `enviar-digest-conformidade`, `gerar-snapshots-conformidade` |
 | `lancamentos_contabeis` | `contabilizar-evento`, `gerar-sped-ecd`, `gerar-sped-ecf` |
 | `metas_financeiras` | `executar-analise-preditiva`, `gerar-alertas` |
 | `mfa_sessions` | `mfa-sessoes` |
@@ -233,6 +238,8 @@
 | `performance_alerts` | `notify-performance-alert` |
 | `pg_stat_statements_baseline` | `observabilidade-banco` |
 | `plano_contas` | `gerar-sped-ecd`, `gerar-sped-ecf` |
+| `portal_cliente_acessos` | `portal-cliente` |
+| `portal_cliente_tokens` | `portal-cliente` |
 | `profiles` | `convidar-usuario`, `digest-silenciamentos-erro`, `enviar-digest-conformidade`, `monitor-health`, `monitorar-erros-frontend`, `processar-solicitacao-lgpd`, `relatorio-diario-anomalias`, `scim-server`, `sso-callback`, `sync-profile-to-bitrix` |
 | `protocolos_st_ncms` | `consulta-tributaria` |
 | `protocolos_st_ufs` | `consulta-tributaria` |
@@ -262,7 +269,7 @@
 | `user_digest_preferences` | `enviar-digest-conformidade` |
 | `user_empresas` | `api-keys-manage`, `asaas-proxy`, `calcular-health-score-operacional`, `comparar-benchmark-setorial`, `contabilizar-evento`, `convidar-contador`, `credito-analise`, `enviar-bitrix24-tributario`, `executar-analise-preditiva`, `executar-relatorios`, `exportar-sped-contribuicoes`, `external-data`, `gerar-dre-tributaria`, `gerar-heatmap-tributario`, `gerar-pacote-evidencias`, `gerar-pdf-tributario`, `gerar-relatorio-anual`, `gerar-sped-ecd`, `gerar-sped-ecf`, `prever-carga-tributaria`, `scim-server`, `sefaz-manifestar`, `sso-callback`, `upload-anexo`, `verificar-conformidade-fiscal`, `whatsapp-ia-proativo` |
 | `user_passkeys` | `webauthn-autenticacao`, `webauthn-registro` |
-| `user_roles` | `asaas-proxy`, `bling-proxy`, `contabilizar-evento`, `convidar-usuario`, `copilot-global`, `copilot-tributario`, `digest-silenciamentos-erro`, `enviar-digest-conformidade`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `gerar-pacote-evidencias`, `gerar-sped-ecd`, `gerar-sped-ecf`, `monitorar-erros-frontend`, `relatorio-diario-anomalias`, `scim-server`, `sso-callback`, `sso-test-login`, `verificar-conformidade-fiscal` |
+| `user_roles` | `asaas-proxy`, `bling-proxy`, `contabilizar-evento`, `convidar-usuario`, `copilot-global`, `copilot-tributario`, `digest-silenciamentos-erro`, `enviar-digest-conformidade`, `executar-fechamento-tributario`, `exportar-sped-contribuicoes`, `external-data`, `gerar-pacote-evidencias`, `gerar-sped-ecd`, `gerar-sped-ecf`, `monitorar-erros-frontend`, `relatorio-diario-anomalias`, `scim-server`, `sso-callback`, `sso-test-login`, `verificar-conformidade-fiscal` |
 | `user_sessions` | `validate-ip-geo` |
 | `vendas_recebidas` | `receber-venda-aprovada` |
 | `verificacoes_conformidade` | `executar-fechamento-tributario`, `verificar-conformidade-fiscal` |
