@@ -29,7 +29,8 @@ export default function GlossarioTributario() {
     return termos.filter(
       (t) =>
         t.termo.toLowerCase().includes(search.toLowerCase()) ||
-        t.significado.toLowerCase().includes(search.toLowerCase())
+        t.significado.toLowerCase().includes(search.toLowerCase()) ||
+        t.sigla?.toLowerCase().includes(search.toLowerCase())
     );
   }, [termos, search]);
 
@@ -74,7 +75,10 @@ export default function GlossarioTributario() {
               <Card key={item.id} className="hover:shadow-md transition-shadow">
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
-                    <CardTitle className="text-xl font-bold text-primary">{item.termo}</CardTitle>
+                    <CardTitle className="text-xl font-bold text-primary">
+                      {item.termo}
+                      {item.sigla && !item.termo.includes(item.sigla) && ` (${item.sigla})`}
+                    </CardTitle>
                     {item.categoria && (
                       <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
                         {item.categoria}
