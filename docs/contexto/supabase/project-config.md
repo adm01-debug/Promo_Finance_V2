@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 1 |
 
 ```json
 {
@@ -19,22 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "claude/fix-supabase-preview-cron-260928-1235",
-      "id": "41b67141-271f-40c6-89c5-6d97780a3c57",
-      "is_default": false,
-      "name": "claude/fix-supabase-preview-cron-260928-1235",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "fix/codex-055358-integracoes-financeiras-clean",
-      "id": "de5323f7-ae18-4a5c-b498-6ca5710f842e",
-      "is_default": false,
-      "name": "fix/codex-055358-integracoes-financeiras-clean",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "main",
       "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",

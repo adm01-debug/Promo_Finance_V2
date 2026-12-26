@@ -281,22 +281,6 @@
     },
     "branches": [
       {
-        "git_branch": "claude/fix-supabase-preview-cron-260928-1235",
-        "id": "41b67141-271f-40c6-89c5-6d97780a3c57",
-        "is_default": false,
-        "name": "claude/fix-supabase-preview-cron-260928-1235",
-        "persistent": false,
-        "status": "MIGRATIONS_FAILED"
-      },
-      {
-        "git_branch": "fix/codex-055358-integracoes-financeiras-clean",
-        "id": "de5323f7-ae18-4a5c-b498-6ca5710f842e",
-        "is_default": false,
-        "name": "fix/codex-055358-integracoes-financeiras-clean",
-        "persistent": false,
-        "status": "MIGRATIONS_FAILED"
-      },
-      {
         "git_branch": "main",
         "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
         "is_default": true,
@@ -82275,8 +82259,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -82307,8 +82296,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -83974,8 +83968,13 @@
       {
         "args": "p_analise_id uuid, p_modo_fiscal text, p_motivo text, p_usuario_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/credito-analise/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -86987,7 +86986,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 116,
+          "code_total_files": 117,
           "cron": [],
           "db": [
             "public.anular_devolucao_sinal",
@@ -91436,7 +91435,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 62,
+          "code_total_files": 63,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",

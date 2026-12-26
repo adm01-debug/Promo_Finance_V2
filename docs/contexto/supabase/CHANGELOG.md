@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 21:32 UTC
+
+- **functions** alterado (5): `private.analises_credito_exige_campos()`, `private.analises_credito_grava_historico()`, `public.alterar_modo_fiscal_pedido(p_analise_id uuid, p_modo_fiscal text, p_motivo text, p_usuario_id uuid)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`
+
 ## 2026-12-26 19:53 UTC
 
 - **colunas** adicionado (97): `public.acesso_auditoria.acao`, `public.acesso_auditoria.antes`, `public.acesso_auditoria.ator_user_id`, `public.acesso_auditoria.colaborador_id`, `public.acesso_auditoria.criado_em`, `public.acesso_auditoria.depois`, `public.acesso_auditoria.entidade`, `public.acesso_auditoria.entidade_id`, `public.acesso_auditoria.id`, `public.acesso_auditoria.origem`, `public.acesso_auditoria.tenant_id`, `public.acesso_delegacao.criado_em`, `public.acesso_delegacao.de_colaborador`, `public.acesso_delegacao.fim`, `public.acesso_delegacao.id`, `public.acesso_delegacao.inicio`, `public.acesso_delegacao.papeis`, `public.acesso_delegacao.para_colaborador`, `public.acesso_delegacao.revogada_em`, `public.acesso_usuario.dp_colaborador_id`, `public.acesso_usuario.time_id`, `public.acesso_usuario.user_id`, `public.analises_credito.aprovacao_comercial`, `public.analises_credito.cliente_novo`, `public.analises_credito.margem_abaixo_de_2x`, `public.analises_credito.margem_multiplo_custo`, `public.analises_credito.modo_fiscal`, `public.analises_credito.modo_fiscal_alinhado`, `public.analises_credito.modo_fiscal_callback_erro`, `public.analises_credito.modo_fiscal_callback_status`, `public.analises_credito.modo_fiscal_sugerido`, `public.analises_credito.modo_fiscal_versao`, `public.analises_credito.motivo_recusa`, `public.analises_credito.sinal_percentual`, `public.analises_credito_historico.acao`, `public.analises_credito_historico.analise_id`, `public.analises_credito_historico.criado_em`, `public.analises_credito_historico.id`, `public.analises_credito_historico.modo_fiscal`, `public.analises_credito_historico.modo_fiscal_anterior` … (+57)
