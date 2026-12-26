@@ -21893,6 +21893,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      situacao_aprovacao_conta: {
+        Args: { p_conta_pagar_id: string; p_dia?: string }
+        Returns: Json
+      }
       snapshot_table_bloat: { Args: Record<PropertyKey, never>; Returns: Json }
       solicitacao_aprovacao_visivel: {
         Args: {

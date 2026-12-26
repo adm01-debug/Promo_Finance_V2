@@ -4,6 +4,8 @@ import { formatCurrency } from '@/lib/formatters';
 
 interface PagamentoApprovalAlertProps {
   estaAprovado: boolean;
+  /** Aprovada antes, mas a soma do dia passou do limite de quem assinou. */
+  aprovacaoVencida?: boolean;
   temSolicitacaoPendente: boolean;
   solicitacaoRejeitada: boolean;
   motivoRejeicao?: string | null;
@@ -13,6 +15,7 @@ interface PagamentoApprovalAlertProps {
 
 export function PagamentoApprovalAlert({
   estaAprovado,
+  aprovacaoVencida,
   temSolicitacaoPendente,
   solicitacaoRejeitada,
   motivoRejeicao,
@@ -25,6 +28,19 @@ export function PagamentoApprovalAlert({
         <ShieldCheck className="h-4 w-4 text-success" />
         <AlertTitle className="text-success">Pagamento Aprovado</AlertTitle>
         <AlertDescription>Este pagamento foi aprovado e pode ser efetuado.</AlertDescription>
+      </Alert>
+    );
+  }
+
+  if (aprovacaoVencida) {
+    return (
+      <Alert variant="error">
+        <ShieldAlert className="h-4 w-4" />
+        <AlertTitle>A aprovação não cobre mais este pagamento</AlertTitle>
+        <AlertDescription>
+          O valor ou a soma do dia para este fornecedor mudou depois da assinatura. Peça nova
+          aprovação: acima de R$ 5.000 quem assina é a Diretora Financeira.
+        </AlertDescription>
       </Alert>
     );
   }

@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(69);
+SELECT plan(76);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -229,6 +229,31 @@ SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.s
 SELECT is(pg_temp.paga('w1'), :recusa, 'a aprovação de R$ 100 não paga R$ 4.000');
 SELECT is(pg_temp.api('lanca', format('INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, descricao, conta_pagar_id, origem) SELECT %L, ''saida'', 4000, current_date, ''_t'', %L, ''conciliacao''', (SELECT empresa FROM _fx), pg_temp.id('w1'))),
           'Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo', 'saída ligada à conta pela API é pagamento manual');
+
+-- 10. Quem recebe o papel enxerga as contas de todas as empresas do administrador ------------------------------------
+CREATE TEMP TABLE _g AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS nova, gen_random_uuid() AS prova,
+  gen_random_uuid() AS emp2, gen_random_uuid() AS alheia, gen_random_uuid() AS forn2, gen_random_uuid() AS conta2;
+INSERT INTO auth.users (id, email) SELECT adm, adm || '@exemplo.com' FROM _g UNION ALL SELECT nova, nova || '@exemplo.com' FROM _g
+UNION ALL SELECT prova, prova || '@teste.invalid' FROM _g;
+INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT emp2, adm, '_t api 2', '11222333000181' FROM _g
+UNION ALL SELECT alheia, lanca, '_t alheia', '99888777000166' FROM _g, _fx;
+INSERT INTO public.user_roles (user_id, role, is_active) SELECT adm, 'admin'::public.app_role, true FROM _g
+UNION ALL SELECT nova, 'financeiro', true FROM _g UNION ALL SELECT prova, 'financeiro', true FROM _g ON CONFLICT DO NOTHING;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT adm, e, 'admin'::public.app_role, true FROM _g, _fx, LATERAL (VALUES (empresa), (emp2)) v(e)
+ON CONFLICT (user_id, empresa_id) DO UPDATE SET role = 'admin', ativo = true;
+INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn2, '_t F emp2', '20000001000199', emp2 FROM _g;
+INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento)
+SELECT conta2, '_t emp2', 9000, '2031-09-01', 'pendente', emp2, forn2, adm, 'emp2' FROM _g;
+ALTER TABLE _fx ADD COLUMN adm uuid, ADD COLUMN nova uuid;
+UPDATE _fx SET adm = _g.adm, nova = _g.nova FROM _g;
+SELECT is(pg_temp.api('nova', format('SELECT 1 FROM public.contas_pagar WHERE id = %L', (SELECT conta2 FROM _g))), 'ok 0', 'sem papel não vê a conta da outra empresa');
+SELECT is(pg_temp.api('adm', format('INSERT INTO public.papeis_alcada_pagamento (user_id, papel) VALUES (%L, ''diretora_financeira''), (%L, ''analista_financeiro'')', nova, prova)), 'ok 2', 'administrador dá o papel') FROM _g;
+SELECT is(pg_temp.api('nova', format('SELECT 1 FROM public.contas_pagar WHERE id = %L', (SELECT conta2 FROM _g))), 'ok 1', 'com o papel passa a ver');
+SELECT is(pg_temp.api('adm', format('INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por) VALUES (%L, %L, %L)', adm, conta2, adm)), 'ok 1', 'pedido de aprovação na outra empresa') FROM _g;
+SELECT is(pg_temp.api('nova', format('SELECT public.aprovar_solicitacao_pagamento(%L)', (SELECT s.id FROM public.solicitacoes_aprovacao s, _g WHERE s.conta_pagar_id = conta2))), 'ok 1', 'e a nova diretora aprova');
+SELECT is((SELECT count(*)::int FROM public.user_empresas ue, _g WHERE ue.user_id = nova AND ue.empresa_id = alheia), 0, 'não entra em empresa que o administrador não administra');
+SELECT is((SELECT count(*)::int FROM public.user_empresas ue, _g WHERE ue.user_id = prova AND ue.empresa_id = emp2), 0, 'usuário de teste não ganha empresa');
 
 SELECT * FROM finish();
 ROLLBACK;
