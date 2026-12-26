@@ -57,6 +57,7 @@ export function CashbackSimuladorPanel() {
             <div className="space-y-2">
               <Label>Renda Familiar Mensal</Label>
               <Input
+                aria-label="Renda Familiar Mensal"
                 type="number"
                 value={rendaFamiliar}
                 onChange={(e) => setRendaFamiliar(Number(e.target.value))}
@@ -64,7 +65,11 @@ export function CashbackSimuladorPanel() {
             </div>
             <div className="flex items-center justify-between">
               <Label>Inscrito no CadÚnico</Label>
-              <Switch checked={inscritoCadUnico} onCheckedChange={setInscritoCadUnico} />
+              <Switch
+                aria-label="Inscrito no CadÚnico"
+                checked={inscritoCadUnico}
+                onCheckedChange={setInscritoCadUnico}
+              />
             </div>
             <div className="p-3 rounded bg-muted">
               <Badge variant={elegivel ? 'default' : 'secondary'}>

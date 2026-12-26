@@ -13,7 +13,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { format } from 'date-fns';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { InsightsIA } from './InsightsIA';
 import { clickable } from '@/lib/clickable';
 
@@ -261,7 +261,7 @@ export function DetalhesDrillLevel({ detalhesData, isLoadingDetalhes, categoria 
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.descricao}</TableCell>
                 <TableCell>{item.entidade}</TableCell>
-                <TableCell>{format(new Date(item.vencimento), 'dd/MM/yyyy')}</TableCell>
+                <TableCell>{format(parseDateOnly(item.vencimento), 'dd/MM/yyyy')}</TableCell>
                 <TableCell>
                   <Badge
                     variant={

@@ -14,6 +14,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import ReactMarkdown from 'react-markdown';
 import { motion, AnimatePresence } from 'framer-motion';
+import { parseDateOnly } from '@/lib/formatters';
 
 export function RelatoriosResumosSemanais() {
   const { data: resumos = [], isLoading } = useResumosSemanais();
@@ -30,8 +31,8 @@ export function RelatoriosResumosSemanais() {
       return;
     }
     const corpo = conteudoRef.current?.innerHTML ?? '';
-    const periodo = `${format(new Date(selectedResumo.semana_inicio), 'dd/MM/yyyy')} a ${format(
-      new Date(selectedResumo.semana_fim),
+    const periodo = `${format(parseDateOnly(selectedResumo.semana_inicio), 'dd/MM/yyyy')} a ${format(
+      parseDateOnly(selectedResumo.semana_fim),
       'dd/MM/yyyy'
     )}`;
     aba.document.write(
@@ -57,7 +58,7 @@ export function RelatoriosResumosSemanais() {
         body: { empresa_id: selectedResumo.empresa_id },
       });
       if (error) throw error;
-      toast.success('Resumo regenerado e reenviado aos destinat?rios configurados.');
+      toast.success('Resumo regenerado e reenviado aos destinatários configurados.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Falha ao reenviar o resumo.');
     } finally {
@@ -110,8 +111,8 @@ export function RelatoriosResumosSemanais() {
                       variant="outline"
                       className="bg-primary/10 text-primary border-primary/20 text-[10px] uppercase"
                     >
-                      Semana {format(new Date(resumo.semana_inicio), 'dd/MM')} -{' '}
-                      {format(new Date(resumo.semana_fim), 'dd/MM')}
+                      Semana {format(parseDateOnly(resumo.semana_inicio), 'dd/MM')} -{' '}
+                      {format(parseDateOnly(resumo.semana_fim), 'dd/MM')}
                     </Badge>
                     {resumo.enviado_em && (
                       <Badge
@@ -157,8 +158,8 @@ export function RelatoriosResumosSemanais() {
                       </CardTitle>
                       <CardDescription>
                         Análise de IA para o período de{' '}
-                        {format(new Date(selectedResumo.semana_inicio), 'dd/MM/yyyy')} a{' '}
-                        {format(new Date(selectedResumo.semana_fim), 'dd/MM/yyyy')}
+                        {format(parseDateOnly(selectedResumo.semana_inicio), 'dd/MM/yyyy')} a{' '}
+                        {format(parseDateOnly(selectedResumo.semana_fim), 'dd/MM/yyyy')}
                       </CardDescription>
                     </div>
                     <div className="flex gap-2">

@@ -19,6 +19,7 @@ import { BalancoView } from './dre-balanco/BalancoView';
 import { LancamentosDrillDown } from './dre-balanco/LancamentosDrillDown';
 import { exportarBalanco, exportarDRE } from './dre-balanco/exporters';
 import type { DrillDownState, ModoDemonstrativo } from './dre-balanco/types';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 interface Props {
   empresaId?: string;
@@ -132,6 +133,8 @@ export function DreBalancoTab({ empresaId, ano }: Props) {
     dre: dreNovo,
     balanco: balancoNovo,
     isLoading: isLoadingNovo,
+    error: erroNovo,
+    refetch: refetchNovo,
   } = useDemonstrativosContabeis({
     empresaId: selectedEmpresaId,
     ano,
@@ -250,7 +253,12 @@ export function DreBalancoTab({ empresaId, ano }: Props) {
             onExport={handleExport}
           />
 
-          {isLoadingNovo ? (
+          {erroNovo ? (
+            <QueryErrorState
+              queries={{ error: erroNovo, refetch: refetchNovo }}
+              title="Não foi possível carregar as demonstrações"
+            />
+          ) : isLoadingNovo ? (
             <div className="space-y-2">
               {Array.from({ length: 8 }).map((_, i) => (
                 <Skeleton key={i} className="h-8 w-full" />

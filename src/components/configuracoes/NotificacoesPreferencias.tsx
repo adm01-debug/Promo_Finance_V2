@@ -90,6 +90,7 @@ export function NotificacoesPreferencias({ preferencias, onPreferenciasChange }:
               </div>
             </div>
             <Switch
+              aria-label="Notificações por e-mail"
               checked={preferencias.notificacoesEmail}
               onCheckedChange={(checked) =>
                 onPreferenciasChange((p) => ({ ...p, notificacoesEmail: checked }))
@@ -139,6 +140,7 @@ export function NotificacoesPreferencias({ preferencias, onPreferenciasChange }:
               </div>
             </div>
             <Switch
+              aria-label="Alertas de fluxo de caixa"
               checked={preferencias.alertasFluxoCaixa}
               onCheckedChange={(checked) =>
                 onPreferenciasChange((p) => ({ ...p, alertasFluxoCaixa: checked }))
@@ -160,7 +162,7 @@ export function NotificacoesPreferencias({ preferencias, onPreferenciasChange }:
                 </p>
               </div>
             </div>
-            <Switch checked={true} disabled />
+            <Switch aria-label="Alertas de duplicidade" checked={true} disabled />
           </motion.div>
         </CardContent>
       </Card>

@@ -173,7 +173,7 @@ export default function AlcadaPagamentoAdmin() {
             <div className="space-y-2">
               <Label>Usuário</Label>
               <Select value={userId} onValueChange={setUserId}>
-                <SelectTrigger className="bg-card/5 border-border">
+                <SelectTrigger aria-label="Usuário" className="bg-card/5 border-border">
                   <SelectValue placeholder="Selecione um usuário" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border text-foreground">
@@ -189,7 +189,7 @@ export default function AlcadaPagamentoAdmin() {
             <div className="space-y-2">
               <Label>Papel</Label>
               <Select value={papel} onValueChange={(v: PapelAlcada) => setPapel(v)}>
-                <SelectTrigger className="bg-card/5 border-border">
+                <SelectTrigger aria-label="Papel" className="bg-card/5 border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border text-foreground">

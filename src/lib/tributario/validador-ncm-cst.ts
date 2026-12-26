@@ -75,7 +75,7 @@ export function validarItemFiscal(
     divergencias.push({
       codigo: 'REG-010',
       campo: 'NCM',
-      mensagem: `NCM ${item.ncm} com tamanho inv?lido (esperado 8 d?gitos).`,
+      mensagem: `NCM ${item.ncm} com tamanho inválido (esperado 8 dígitos).`,
     });
   }
 
@@ -91,7 +91,7 @@ export function validarItemFiscal(
         divergencias.push({
           codigo: 'REG-013',
           campo: 'cClassTrib',
-          mensagem: `cClassTrib ${cClassTrib} n?o consta do cat?logo vigente em ${referencias.referencia}.`,
+          mensagem: `cClassTrib ${cClassTrib} não consta do catálogo vigente em ${referencias.referencia}.`,
           fundamento: resumoFundamento(
             escolherFundamento(referencias.fundamentos, cClassTrib, cst)
           ),
@@ -115,7 +115,7 @@ export function validarItemFiscal(
     divergencias.push({
       codigo: 'REG-012',
       campo: 'NCM',
-      mensagem: `NCM ${ncm} n?o consta do cat?logo vigente em ${referencias.referencia}.`,
+      mensagem: `NCM ${ncm} não consta do catálogo vigente em ${referencias.referencia}.`,
     });
   }
 
@@ -160,7 +160,7 @@ export function validarConsistenciaNcmCst(ncm: string, cst: string): ValidacaoNC
     divergencias.push({
       codigo: 'REG-010',
       campo: 'NCM',
-      mensagem: 'NCM com tamanho inv?lido (esperado 8 d?gitos).',
+      mensagem: 'NCM com tamanho inválido (esperado 8 dígitos).',
     });
   }
 

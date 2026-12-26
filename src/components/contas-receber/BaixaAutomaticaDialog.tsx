@@ -673,7 +673,10 @@ export function BaixaAutomaticaDialog({
                   value={contaBancariaId || SEM_CONTA}
                   onValueChange={(valor) => setContaBancariaId(valor === SEM_CONTA ? '' : valor)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger
+                    aria-label="Selecione a conta para registrar os lançamentos"
+                    className="w-full"
+                  >
                     <SelectValue placeholder="Selecione a conta para registrar os lançamentos" />
                   </SelectTrigger>
                   <SelectContent>
