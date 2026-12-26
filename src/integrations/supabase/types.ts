@@ -5890,6 +5890,144 @@ export type Database = {
           },
         ]
       }
+      devolucoes_sinal: {
+        Row: {
+          cliente_id: string | null
+          cliente_nome: string | null
+          conta_pagar_id: string
+          criado_em: string
+          criado_por: string
+          devolvida_em: string | null
+          empresa_id: string
+          id: string
+          motivo: string
+          pedido_numero: string | null
+          status: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          conta_pagar_id: string
+          criado_em?: string
+          criado_por: string
+          devolvida_em?: string | null
+          empresa_id: string
+          id?: string
+          motivo: string
+          pedido_numero?: string | null
+          status?: string
+          valor: number
+        }
+        Update: {
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          conta_pagar_id?: string
+          criado_em?: string
+          criado_por?: string
+          devolvida_em?: string | null
+          empresa_id?: string
+          id?: string
+          motivo?: string
+          pedido_numero?: string | null
+          status?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "devolucoes_sinal_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "devolucoes_sinal_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: true
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "devolucoes_sinal_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      devolucoes_sinal_historico: {
+        Row: {
+          acao: string
+          criado_em: string
+          detalhe: string | null
+          devolucao_id: string
+          id: string
+          usuario_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          acao: string
+          criado_em?: string
+          detalhe?: string | null
+          devolucao_id: string
+          id?: string
+          usuario_id?: string | null
+        }
+        Update: {
+          acao?: string
+          criado_em?: string
+          detalhe?: string | null
+          devolucao_id?: string
+          id?: string
+          usuario_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "devolucoes_sinal_historico_devolucao_id_fkey"
+            columns: ["devolucao_id"]
+            isOneToOne: false
+            referencedRelation: "devolucoes_sinal"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      devolucoes_sinal_titulos: {
+        Row: {
+          conta_receber_id: string
+          devolucao_id: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          conta_receber_id: string
+          devolucao_id: string
+          valor: number
+        }
+        Update: {
+          conta_receber_id?: string
+          devolucao_id?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "devolucoes_sinal_titulos_conta_receber_id_fkey"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "contas_receber"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "devolucoes_sinal_titulos_devolucao_id_fkey"
+            columns: ["devolucao_id"]
+            isOneToOne: false
+            referencedRelation: "devolucoes_sinal"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       digest_envios_log: {
         Row: {
           created_at: string
@@ -20067,6 +20205,10 @@ export type Database = {
           tabela: string
         }[]
       }
+      anular_devolucao_sinal: {
+        Args: { p_devolucao_id: string; p_motivo: string }
+        Returns: undefined
+      }
       aprovar_solicitacao_pagamento: {
         Args: { p_solicitacao_id: string }
         Returns: Json
@@ -21423,6 +21565,14 @@ export type Database = {
           p_transferencia_id: string
           p_url_assinada: string
           p_url_expira_em: string
+        }
+        Returns: Json
+      }
+      registrar_devolucao_sinal: {
+        Args: {
+          p_conta_receber_id: string
+          p_data_prevista?: string
+          p_motivo: string
         }
         Returns: Json
       }
