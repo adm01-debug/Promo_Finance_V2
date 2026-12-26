@@ -1,5 +1,5 @@
 -- pgTAP: sinal obrigatório do cliente novo, modo fiscal por pedido e recusa com motivo
--- (migration 20261228090000). Postgres descartável, dentro de BEGIN/ROLLBACK:
+-- (migration 20261228121000). Postgres descartável, dentro de BEGIN/ROLLBACK:
 --   psql "$DATABASE_URL" -f supabase/tests/sql/decisao_do_pedido.test.sql
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
