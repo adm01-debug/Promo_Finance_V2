@@ -6,6 +6,7 @@ import type { z } from 'zod';
 import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 import {
   useFornecedores,
   useCentrosCusto,
@@ -137,6 +138,10 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       setShowFornecedorSelect(false);
     }
   }, [conta, open, form]);
+
+  // N-157: abrir a criação é o início da tarefa "lançar conta a pagar"; o
+  // fechamento sem gravar (requestClose) é abandono.
+  useFunilFormulario('conta_pagar_nova', { aberto: open, editando: isEditing });
 
   const onSubmit = (data: ContaPagarFormData) => {
     if (isEditing && conta) {

@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Edit, DollarSign } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
 import { supabase } from '@/integrations/supabase/client';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useClientes,
@@ -370,6 +371,13 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         });
       }
     },
+  });
+
+  // N-157: funil de criacao (abriu -> salvou | abandonou).
+  useFunilFormulario('conta_receber_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: createMutation.isSuccess,
   });
 
   const onSubmit = (data: ContaReceberFormData) => {
