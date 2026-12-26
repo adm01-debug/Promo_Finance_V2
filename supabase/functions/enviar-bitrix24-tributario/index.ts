@@ -4,13 +4,13 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 import { mensagemErro } from '../_shared/erros.ts';
+import { RequestSchema } from './schema.ts';
 import { problem } from '../_shared/http-errors.ts';
 const _BxTribSchema = z.object({
   empresaId: z.string().uuid(),
@@ -60,13 +60,12 @@ Deno.serve(
         return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
-      const _raw = await req.json();
-      const _v = await validateContract(_BxTribSchema, _raw, req);
+      const corpo = await parseJsonBody(req, 'enviar-bitrix24-tributario');
+      if (!corpo.success) return corpo.response;
+      const _raw = corpo.data;
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
-      if (!body.empresaId || !body.signedUrl || !body.empresaNome) {
-        return problem(req, 'VALIDATION_ERROR', 'Campos obrigatórios ausentes');
-      }
 
       const userId = claimsData.claims.sub;
       const { data: acesso, error: acessoErr } = await supabaseAuth

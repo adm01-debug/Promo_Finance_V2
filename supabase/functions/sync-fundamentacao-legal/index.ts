@@ -8,6 +8,8 @@
 // (`/fundamentacoes-legais?data=AAAA-MM-DD`; 170 linhas em 2026-06-01).
 //
 // Escreve com service_role: nao aceita JWT de usuario, so chamada interna
+import { RequestSchema } from './schema.ts';
+
 // (`x-cron-secret` do segredo `internal_jobs`).
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersComSegredoPara, exigirChamadaInterna } from '../_shared/auth-guard.ts';
@@ -16,7 +18,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { validatePayload } from '../_shared/validation.ts';
-import { z } from '../_shared/zod.ts';
 import {
   buscarDadosAbertos,
   decidirEncerramentos,
@@ -162,7 +163,7 @@ export const handler = async (req: Request) => {
   try {
     const url = new URL(req.url);
     const params = validatePayload(
-      z.object({ data: z.string().trim().optional() }),
+      RequestSchema,
       { data: url.searchParams.get('data') ?? undefined },
       'sync-fundamentacao-legal'
     );

@@ -1,12 +1,24 @@
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 interface ValidationResult {
   valid: boolean;
   message: string;
   discovered?: Record<string, unknown>;
   errors?: string[];
+}
+
+/** 422 canônico; `valid: false` fica porque a tela de SSO lê esse campo. */
+function configInvalida(req: Request, message: string, campos: string[]): Response {
+  return problem(
+    req,
+    'VALIDATION_ERROR',
+    message,
+    campos.map((path) => ({ path, message, code: 'custom' })),
+    { valid: false }
+  );
 }
 
 Deno.serve(
@@ -16,19 +28,8 @@ Deno.serve(
 
     try {
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload } = await import('../_shared/validation.ts');
-      const Schema = z
-        .object({
-          tipo: z.enum(['oidc', 'saml']),
-          discovery_url: z.string().url().optional().nullable(),
-          metadata_xml: z.string().optional().nullable(),
-          metadata_url: z.string().url().optional().nullable(),
-          sso_url: z.string().url().optional().nullable(),
-          x509_cert: z.string().optional().nullable(),
-        })
-        .passthrough();
-      const parsed = validatePayload(Schema, raw, 'sso-validate-config');
+      const parsed = validatePayload(RequestSchema, raw, 'sso-validate-config');
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { tipo, discovery_url, metadata_xml, metadata_url, sso_url, x509_cert } = parsed.data;
@@ -37,7 +38,7 @@ Deno.serve(
 
       if (tipo === 'oidc') {
         if (!discovery_url) {
-          return json({ valid: false, message: 'discovery_url é obrigatório' }, 400, corsHeaders);
+          return configInvalida(req, 'discovery_url é obrigatório', ['discovery_url']);
         }
         const res = await fetch(discovery_url, { signal: AbortSignal.timeout(10_000) });
         if (!res.ok) {
@@ -106,11 +107,10 @@ Deno.serve(
         }
         // Validação manual
         if (!sso_url || !x509_cert) {
-          return json(
-            { valid: false, message: 'sso_url e x509_cert obrigatórios' },
-            400,
-            corsHeaders
-          );
+          return configInvalida(req, 'sso_url e x509_cert obrigatórios', [
+            ...(sso_url ? [] : ['sso_url']),
+            ...(x509_cert ? [] : ['x509_cert']),
+          ]);
         }
         try {
           new URL(sso_url);
@@ -125,7 +125,7 @@ Deno.serve(
         return json(result, 200, corsHeaders);
       }
 
-      return json({ valid: false, message: "tipo deve ser 'oidc' ou 'saml'" }, 400, corsHeaders);
+      return configInvalida(req, "tipo deve ser 'oidc' ou 'saml'", ['tipo']);
     } catch (e) {
       return json(
         { valid: false, message: e instanceof Error ? e.message : 'Erro desconhecido' },

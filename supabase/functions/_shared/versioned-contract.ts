@@ -14,6 +14,9 @@ export type ContractVersion = (typeof SUPPORTED_CONTRACT_VERSIONS)[number];
  */
 export const DEPRECACAO_V1_PADRAO = '2026-11-25T00:00:00Z';
 
+/** Mesma coisa para n8n-callback, receber-venda-aprovada e credito-solicitacao. */
+export const DEPRECACAO_V1_CALLBACKS = '2026-12-25T00:00:00Z';
+
 interface VersionedContractOptions<V1, V2> {
   v1: ZodSchema<V1>;
   v2: ZodSchema<V2>;
@@ -292,15 +295,34 @@ export function defineContract<S extends Record<string, ZodTypeAny>, C extends k
   };
 }
 
+/** Contrato de `defineContract`: o `data` devolvido já está na versão corrente. */
+interface ContratoDefinido<T> {
+  parse(req: Request, payload: unknown): ContractParseResult<T>;
+}
+
 /**
  * Contrato v1/v2 sem upgrade (forma original): v1 é o padrão e está
  * descontinuada desde `DEPRECACAO_V1_PADRAO`; o handler trata as duas formas.
+ * Aceita também um contrato pronto de `defineContract`, com upgrade.
  */
+export function validateVersionedContract<T>(
+  req: Request,
+  payload: unknown,
+  contrato: ContratoDefinido<T>
+): ContractParseResult<T>;
 export function validateVersionedContract<V1, V2>(
   req: Request,
   payload: unknown,
   options: VersionedContractOptions<V1, V2> & { sunsetV1?: string; now?: () => number }
-): VersionedContractResult<V1, V2> {
+): VersionedContractResult<V1, V2>;
+export function validateVersionedContract<V1, V2>(
+  req: Request,
+  payload: unknown,
+  options:
+    | ContratoDefinido<unknown>
+    | (VersionedContractOptions<V1, V2> & { sunsetV1?: string; now?: () => number })
+): VersionedContractResult<V1, V2> | ContractParseResult<unknown> {
+  if ('parse' in options) return options.parse(req, payload);
   const res = resolver(
     req,
     payload,

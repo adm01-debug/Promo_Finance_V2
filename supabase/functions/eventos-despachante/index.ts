@@ -12,7 +12,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
-import { CHAVE_SEGREDO_CRON, resolverSegredoCron } from './segredo-cron.ts';
 
 /** O cliente real do supabase-js no Deno n?o casa com o gen?rico do kit. */
 // deno-lint-ignore no-explicit-any

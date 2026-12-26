@@ -19,6 +19,7 @@ import { clientDeServico, exigirPapel } from '../_shared/auth-guard.ts';
 import { createErrorResponse, parseJsonBody, validatePayload } from '../_shared/validation.ts';
 import { CreditoAnaliseSchema } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
+import { erros } from '../_shared/http-errors.ts';
 import {
   avaliarAlertas,
   bloqueioParaAprovarComLimite,
@@ -422,7 +423,11 @@ Deno.serve(
         const cnpjInformado = input.cnpj !== undefined;
         const novoCnpj = cnpjInformado && input.cnpj ? normalizarCnpj(input.cnpj) : null;
         if (input.cnpj && !novoCnpj) {
-          return responder(req, 400, { error: 'CNPJ inválido (14 dígitos)' });
+          return erros.validacao(
+            req,
+            [{ path: 'cnpj', message: 'CNPJ inválido (14 dígitos)', code: 'custom' }],
+            'CNPJ inválido (14 dígitos)'
+          );
         }
         // Campo esvaziado: o analista apagou o documento — a ficha da Receita
         // vai junto, em vez de voltar preenchida pelo CNPJ antigo.

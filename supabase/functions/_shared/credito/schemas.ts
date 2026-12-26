@@ -4,6 +4,7 @@
  * as funções continuam validando com `validatePayload` de lá.
  */
 import { z } from '../zod.ts';
+import { DEPRECACAO_V1_CALLBACKS, defineContract } from '../versioned-contract.ts';
 
 const uuid = z.string().uuid();
 
@@ -35,6 +36,32 @@ export const CreditoSolicitacaoSchema = z
       .passthrough(),
   })
   .strict();
+
+/** v2: `valor_total` só em número — texto não numérico virava pedido sem valor. */
+export const CreditoSolicitacaoV2Schema = CreditoSolicitacaoSchema.extend({
+  payload: CreditoSolicitacaoSchema.shape.payload.extend({
+    valor_total: z.number().optional().nullable(),
+  }),
+}).strict();
+
+/** Mesma conversão que a função fazia na v1: texto não numérico vira `null`. */
+export function upgradeSolicitacaoV1(s: z.infer<typeof CreditoSolicitacaoSchema>): unknown {
+  const { valor_total: valor } = s.payload;
+  if (typeof valor !== 'string') return s;
+  const numero = Number(valor);
+  return {
+    ...s,
+    payload: { ...s.payload, valor_total: Number.isFinite(numero) ? numero : null },
+  };
+}
+
+export const contratoSolicitacao = defineContract({
+  functionName: 'credito-solicitacao',
+  versions: { v1: CreditoSolicitacaoSchema, v2: CreditoSolicitacaoV2Schema },
+  current: 'v2',
+  upgrade: { v1: upgradeSolicitacaoV1 },
+  deprecatedSince: { v1: DEPRECACAO_V1_CALLBACKS },
+});
 
 export const CreditoAnaliseSchema = z.discriminatedUnion('action', [
   z

@@ -5,8 +5,8 @@
 //     cenario_agressivo_total, acoes_recomendadas[], resumo_executivo, origem }
 // Calculo puro em ../_shared/previsao-carga.ts (testado em ../_shared/previsao-carga_test.ts).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { RequestSchema } from './schema.ts';
 import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
-import { z } from '../_shared/zod.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
@@ -16,11 +16,6 @@ import {
   type HistoricoFaturamento,
   type PrevisaoMesCarga,
 } from '../_shared/previsao-carga.ts';
-
-const ReqBodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  meses_historico: z.number().int().min(3).max(24).default(12),
-});
 
 interface AcaoRecomendada {
   titulo: string;
@@ -90,7 +85,7 @@ Deno.serve(
     if (!guard.ok) return guard.resposta;
 
     try {
-      const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
         return problem(
           req,

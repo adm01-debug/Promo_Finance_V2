@@ -1,6 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -11,6 +10,7 @@ import { fetchComTimeout } from '../_shared/resilience.ts';
 import { exigirInternaOuUsuarioComPapel } from '../_shared/auth-guard.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { RequestSchema } from './schema.ts';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
@@ -21,11 +21,6 @@ const log = createLogger('relatorio-diario-anomalias');
 // do JWT anon (publico no bundle) e substituia os destinatarios do Resend, o que
 // permitia mandar o relatorio — com dados financeiros de todos os tenants — para
 // um e-mail escolhido pelo chamador. O relatorio vai sempre para os admins.
-const _RelAnomSchema = z
-  .object({
-    horas: z.number().positive().max(720).optional(),
-  })
-  .partial();
 
 interface Anomalia {
   id: string;
@@ -79,7 +74,7 @@ export function createHandler(deps: DepsRelatorio = depsPadrao()) {
         const supabase = guard.dados.supabase;
 
         const _raw = await req.json().catch(() => ({}));
-        const _v = await validateContract(_RelAnomSchema, _raw, req);
+        const _v = await validateContract(RequestSchema, _raw, req);
         if (!_v.success) return _v.response;
         const body = _v.data;
         const horasJanela: number = Number(body?.horas ?? 24);

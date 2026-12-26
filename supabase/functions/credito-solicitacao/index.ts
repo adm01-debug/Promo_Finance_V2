@@ -14,9 +14,11 @@ import { createLogger } from '../_shared/observability.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { clientDeServico, segredosIguais } from '../_shared/auth-guard.ts';
-import { validatePayload } from '../_shared/validation.ts';
-import { CreditoSolicitacaoSchema } from '../_shared/credito/schemas.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
+import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
+import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { validateVersionedContract } from '../_shared/versioned-contract.ts';
+import { contratoSolicitacao } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
 import { avaliarAlertas, filtroCnpjCliente, normalizarCnpj } from '../_shared/credito/regras.ts';
 
@@ -37,15 +39,31 @@ async function hmacHex(secret: string, body: string): Promise<string> {
     .join('');
 }
 
-function responder(req: Request, status: number, body: unknown): Response {
+function responder(
+  req: Request,
+  status: number,
+  body: unknown,
+  extras: Record<string, string> = {}
+): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
+    headers: { ...corsHeadersPara(req), ...extras, 'Content-Type': 'application/json' },
   });
 }
 
-Deno.serve(
-  withEdgeObservability('credito-solicitacao', async (req: Request) => {
+/** Envelope canônico + `ok`/`error`, que o Champions já recebia nesta recusa. */
+async function recusar(req: Request, error: string, resposta: Response): Promise<Response> {
+  const extras: Record<string, string> = {};
+  for (const h of ['x-contract-version', 'deprecation', 'sunset']) {
+    const valor = resposta.headers.get(h);
+    if (valor) extras[h] = valor;
+  }
+  return responder(req, resposta.status, { ok: false, error, ...(await resposta.json()) }, extras);
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return async (req: Request): Promise<Response> => {
     if (req.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeadersPara(req) });
     }
@@ -56,7 +74,7 @@ Deno.serve(
     const logger = createLogger('credito-solicitacao', getRequestId(req));
     const t0 = Date.now();
 
-    const secret = Deno.env.get('CHAMPIONS_CREDITO_WEBHOOK_SECRET');
+    const secret = deps.env('CHAMPIONS_CREDITO_WEBHOOK_SECRET');
     if (!secret) {
       logger.error('secret_missing', { error_message: 'CHAMPIONS_CREDITO_WEBHOOK_SECRET ausente' });
       await logger.flush();
@@ -82,26 +100,27 @@ Deno.serve(
     try {
       parsed = JSON.parse(rawBody);
     } catch {
-      return responder(req, 400, { ok: false, error: 'invalid_json' });
+      return recusar(
+        req,
+        'invalid_json',
+        createValidationErrorResponse(
+          [{ path: '$', message: 'JSON inválido', code: 'invalid_json' }],
+          corsHeadersPara(req),
+          'Payload inválido'
+        )
+      );
     }
 
-    const validation = validatePayload(CreditoSolicitacaoSchema, parsed, 'credito-solicitacao');
-    if (!validation.success) {
-      return responder(req, 422, {
-        ok: false,
-        error: 'invalid_payload',
-        details: validation.details,
-      });
-    }
+    // v1 (padrão, descontinuada) e v2; o resto da função só enxerga a v2.
+    const validation = validateVersionedContract(req, parsed, contratoSolicitacao);
+    if (!validation.success) return recusar(req, 'invalid_payload', validation.response);
+    const versao = validation.headers;
     const { correlation_key, payload } = validation.data;
     const cliente = payload.cliente ?? {};
     const cnpj = normalizarCnpj(cliente.cnpj ?? null);
-    const valorPedido =
-      typeof payload.valor_total === 'string'
-        ? Number(payload.valor_total)
-        : (payload.valor_total ?? null);
+    const valorPedido = payload.valor_total ?? null;
 
-    const admin = clientDeServico();
+    const admin = deps.supabase();
 
     // Vincula ao cadastro do Finance quando o CNPJ (ou e-mail) já existe.
     let clienteId: string | null = null;
@@ -153,15 +172,20 @@ Deno.serve(
       if (insertError.code === '23505') {
         logger.info('duplicate_ignored', { context: { pedido_id: payload.pedido_id } });
         await logger.flush();
-        return responder(req, 200, {
-          ok: true,
-          status: 'duplicate_ignored',
-          pedido_id: payload.pedido_id,
-        });
+        return responder(
+          req,
+          200,
+          {
+            ok: true,
+            status: 'duplicate_ignored',
+            pedido_id: payload.pedido_id,
+          },
+          versao
+        );
       }
       logger.error('insert_failed', { error_message: insertError.message });
       await logger.flush();
-      return responder(req, 500, { ok: false, error: 'internal' });
+      return responder(req, 500, { ok: false, error: 'internal' }, versao);
     }
 
     const analiseId = inserida.id as string;
@@ -199,6 +223,12 @@ Deno.serve(
       context: { analise_id: analiseId, pedido_id: payload.pedido_id, com_cnpj: !!cnpj },
     });
     await logger.flush();
-    return responder(req, 200, { ok: true, status: 'processed', analise_id: analiseId });
-  })
-);
+    return responder(req, 200, { ok: true, status: 'processed', analise_id: analiseId }, versao);
+  };
+}
+
+export const handler = createHandler();
+
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability('credito-solicitacao', handler));
+}

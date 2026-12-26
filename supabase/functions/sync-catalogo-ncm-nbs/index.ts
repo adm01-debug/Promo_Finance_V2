@@ -8,6 +8,8 @@
 // Fonte: https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora/dados-abertos
 // (`/ncm/vigentes` e `/nbs/lista`, ambas exigem `data=AAAA-MM-DD`).
 //
+import { RequestSchema } from './schema.ts';
+
 // Escreve com service_role: nao aceita JWT de usuario, so chamada interna
 // (`x-cron-secret` do segredo `internal_jobs`).
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
@@ -17,7 +19,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { validatePayload } from '../_shared/validation.ts';
-import { z } from '../_shared/zod.ts';
 import {
   buscarDadosAbertos,
   decidirEncerramentos,
@@ -246,7 +247,7 @@ export const handler = async (req: Request) => {
     // `validatePayload` (AGENTS.md) em vez de `safeParse` solto: o helper marca o
     // desvio de contrato no log da funcao e devolve os campos para a resposta.
     const params = validatePayload(
-      z.object({ data: z.string().trim().optional() }),
+      RequestSchema,
       { data: url.searchParams.get('data') ?? undefined },
       'sync-catalogo-ncm-nbs'
     );

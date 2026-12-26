@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
@@ -11,34 +11,10 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { TransacaoExtratoSchema, LancamentoSistemaSchema, RequestSchema } from './schema.ts';
+
 const log = createLogger('conciliacao-ia');
-
-const TransacaoExtratoSchema = z.object({
-  id: z.string(),
-  data: z.string(),
-  descricao: z.string(),
-  valor: z.number(),
-  tipo: z.enum(['credito', 'debito']),
-});
-
-const LancamentoSistemaSchema = z.object({
-  id: z.string(),
-  tipo: z.enum(['pagar', 'receber']),
-  entidade: z.string(),
-  descricao: z.string().optional(),
-  valor: z.number(),
-  dataVencimento: z.string(),
-  documento: z.string().optional(),
-});
-
-// Limites adicionados como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array).
-// Extrato mensal típico < 300 lançamentos; feedback histórico raramente > 50.
-const ConciliacaoInputSchema = z.object({
-  transacoes: z.array(TransacaoExtratoSchema).max(500),
-  lancamentos: z.array(LancamentoSistemaSchema).max(500),
-  historicoFeedback: z.array(z.any()).max(200).optional(),
-});
-
 type TransacaoExtrato = z.infer<typeof TransacaoExtratoSchema>;
 type LancamentoSistema = z.infer<typeof LancamentoSistemaSchema>;
 
@@ -124,8 +100,10 @@ serve(
           if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
         }
 
-        const body = await req.json();
-        const validation = await validateContract(ConciliacaoInputSchema, body, req);
+        const corpo = await parseJsonBody(req, 'conciliacao-ia');
+        if (!corpo.success) return corpo.response;
+        const body = corpo.data;
+        const validation = await validateContract(RequestSchema, body, req);
 
         if (!validation.success) {
           return validation.response;

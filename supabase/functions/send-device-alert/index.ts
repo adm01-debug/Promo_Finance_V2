@@ -7,6 +7,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { RequestSchema } from './schema.ts';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
@@ -40,19 +41,8 @@ const handler = async (req: Request): Promise<Response> => {
     const __json = await parseJsonBody(req, 'send-device-alert');
     if (!__json.success) return __json.response;
     const raw = __json.data;
-    const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-    const Schema = z
-      .object({
-        userId: z.string().uuid(),
-        email: z.string().email(),
-        browser: z.string(),
-        os: z.string(),
-        deviceType: z.string(),
-        timestamp: z.string(),
-      })
-      .passthrough();
-    const parsed = validatePayload(Schema, raw, 'send-device-alert');
+    const parsed = validatePayload(RequestSchema, raw, 'send-device-alert');
     if (!parsed.success) return parsed.response;
     const { userId, email, browser, os, deviceType, timestamp } = parsed.data as DeviceAlertRequest;
     if (userId !== auth.dados.userId || !auth.dados.email) {

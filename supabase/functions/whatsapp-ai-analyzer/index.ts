@@ -1,5 +1,4 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -7,13 +6,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem, erros } from '../_shared/http-errors.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
-
-const WhatsappAnalyzerBodySchema = z.object({
-  record: z.object({
-    id: z.union([z.string(), z.number()]),
-    mensagem: z.string().min(1).max(4096),
-  }),
-});
+import { RequestSchema } from './schema.ts';
 
 /**
  * Vínculo do usuário com a empresa do registro. Injetado para o teste exercitar
@@ -65,7 +58,7 @@ export function createHandler(deps: DepsAnalise = depsPadrao()) {
       }
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(WhatsappAnalyzerBodySchema, rawBody, req);
+      const validation = await validateContract(RequestSchema, rawBody, req);
       if (!validation.success) return validation.response;
       const { id, mensagem } = validation.data.record;
 

@@ -20264,6 +20264,21 @@ export type Database = {
         }
         Returns: string
       }
+      eventos_painel_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_painel_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
       eventos_painel_destinos: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -20311,6 +20326,14 @@ export type Database = {
           tipo: string
           ultimo_erro: string
         }[]
+      }
+      eventos_painel_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: string
+      }
+      eventos_painel_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
       }
       eventos_painel_resumo: { Args: Record<PropertyKey, never>; Returns: Json }
       eventos_publicar: {

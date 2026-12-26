@@ -55,8 +55,7 @@ let inserindo = false;
 // Mantém a promise viva além do response quando o runtime suporta waitUntil.
 function segurarNoIsolado(p: Promise<unknown>): void {
   const edgeRuntime = (globalThis as Record<string, unknown>)['EdgeRuntime'] as
-    | { waitUntil?: (p: Promise<unknown>) => void }
-    | undefined;
+    { waitUntil?: (p: Promise<unknown>) => void } | undefined;
   edgeRuntime?.waitUntil?.(p);
 }
 
