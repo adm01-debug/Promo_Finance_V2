@@ -196,9 +196,57 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
   });
 
   // Justificar divergência
-  const justificarDivergencia = (id: string, justificativa: string) => {
+  /**
+   * As divergencias deste hook sao calculadas em memoria (`id` no formato
+   * `nfe-tributos-<uuid>`), nao sao linhas de `divergencias_conciliacao`.
+   * A justificativa precisa sobreviver ao recarregamento, entao vai para
+   * `auditoria_tributaria`; o estado local so muda depois de gravar.
+   */
+  const justificarDivergencia = async (id: string, justificativa: string) => {
+    const alvo = divergencias.find((d) => d.id === id);
+    const texto = justificativa.trim();
+    if (!texto) {
+      toast.error('Informe a justificativa');
+      return;
+    }
+    // A trilha é por empresa: com "todas", não há onde registrar.
+    if (!empresaValida) {
+      toast.error('Selecione uma empresa para registrar a justificativa');
+      return;
+    }
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const { error } = await supabase.from('auditoria_tributaria').insert({
+      empresa_id: empresaId!,
+      user_id: user?.id ?? null,
+      user_email: user?.email ?? null,
+      acao: 'update',
+      entidade_tipo: 'conciliacao_tributaria_divergencia',
+      entidade_id: null,
+      payload_anterior: alvo
+        ? { status: alvo.status, justificativa: alvo.justificativa ?? null }
+        : null,
+      payload_novo: {
+        divergencia_id: id,
+        competencia: alvo?.competencia ?? competencia ?? null,
+        documento: alvo?.documento ?? null,
+        status: 'justificado',
+        justificativa: texto,
+      },
+    });
+
+    if (error) {
+      toast.error('Não foi possível gravar a justificativa: ' + error.message);
+      return;
+    }
+
     setDivergencias((prev) =>
-      prev.map((d) => (d.id === id ? { ...d, status: 'justificado' as const, justificativa } : d))
+      prev.map((d) =>
+        d.id === id ? { ...d, status: 'justificado' as const, justificativa: texto } : d
+      )
     );
     toast.success('Divergência justificada');
   };
