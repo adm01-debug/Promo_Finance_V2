@@ -2,7 +2,8 @@
  * Modelo puro do catálogo `public.beneficios_fiscais` (benefícios/incentivos
  * por UF). Constraints reais do banco espelhadas aqui:
  *  - codigo e nome obrigatórios; UNIQUE (codigo);
- *  - uf do enum `uf_brasil` (27 UFs) ou nula;
+ *  - uf do enum `uf_brasil` (27 UFs) ou nula no banco; o formulário exige a UF porque a
+ *    Consulta Rápida só devolve benefícios da UF consultada;
  *  - tipo em CREDITO_PRESUMIDO | CREDITO_OUTORGADO | REDUCAO_BASE | ISENCAO |
  *    DIFERIMENTO | ALIQUOTA_ZERO | SUSPENSAO | FINANCIAMENTO |
  *    INCENTIVO_MUNICIPAL | OUTRO;
@@ -167,8 +168,8 @@ export const beneficioFormSchema = z
       .string()
       .transform((s) => s.trim())
       .pipe(z.string().min(2, 'Informe o nome (mínimo 2 caracteres).').max(200, 'Máximo de 200.')),
-    uf: z.string().refine((v) => v === '' || (UFS_BENEFICIO as readonly string[]).includes(v), {
-      message: 'UF inválida.',
+    uf: z.string().refine((v) => (UFS_BENEFICIO as readonly string[]).includes(v), {
+      message: 'Selecione a UF.',
     }),
     tipo: z.enum(TIPOS_BENEFICIO, { error: 'Selecione o tipo.' }),
     descricao: textoOpcional(2000),
@@ -205,7 +206,7 @@ export function validarBeneficioForm(form: BeneficioFormValues): ResultadoBenefi
       valor: {
         codigo: d.codigo,
         nome: d.nome,
-        uf: d.uf === '' ? null : (d.uf as UfBeneficio),
+        uf: d.uf as UfBeneficio,
         tipo: d.tipo,
         descricao: d.descricao,
         percentual: d.percentual,

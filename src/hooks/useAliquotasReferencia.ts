@@ -39,11 +39,12 @@ export function useAliquotasReferencia(ano: number) {
 /** Resumo (CBS, IBS estadual e m?dia municipal) do ano pedido. */
 export function useResumoAliquotaReferencia(
   ano: number
-): ResumoAliquotaReferencia & { isLoading: boolean; isError: boolean } {
-  const { data, isLoading, isError } = useAliquotasReferencia(ano);
+): ResumoAliquotaReferencia & { isLoading: boolean; isError: boolean; refetch: () => unknown } {
+  const { data, isLoading, isError, refetch } = useAliquotasReferencia(ano);
   return {
     ...resumirAliquotasReferencia(data ?? [], ano),
     isLoading,
     isError,
+    refetch,
   };
 }
