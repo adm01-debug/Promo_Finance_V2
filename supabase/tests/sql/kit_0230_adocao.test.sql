@@ -6,7 +6,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(17);
+SELECT plan(19);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS u1, gen_random_uuid() AS u2, gen_random_uuid() AS u3,
@@ -64,6 +64,16 @@ SET LOCAL ROLE authenticated;
 SELECT is((SELECT count(*)::int FROM public.acesso_usuario a, _fx WHERE a.auth_user_id = u1), 1, 'lê a própria linha');
 SELECT is((SELECT count(*)::int FROM public.acesso_usuario a, _fx WHERE a.auth_user_id = u2), 1, 'lê o colega do mesmo time');
 SELECT is((SELECT count(*)::int FROM public.acesso_usuario a, _fx WHERE a.auth_user_id = u3), 0, 'não lê outro time');
+RESET ROLE;
+
+-- 7. A pessoa pode chegar antes do chefe -----------------------------------------------------
+SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{"role":"service_role"}', true);
+SET LOCAL ROLE service_role;
+SELECT lives_ok($$INSERT INTO public.acesso_usuario (colaborador_id, email, chefe_id, time_id, situacao)
+  VALUES (gen_random_uuid(), 'sem-chefe@teste.invalid', '00000000-0000-4000-8000-0000000000aa', 'financeiro', 'ativo')$$,
+  'pessoa cujo chefe ainda não chegou é gravada pelo servidor');
+SELECT is((SELECT chefe_id FROM public.acesso_usuario WHERE email = 'sem-chefe@teste.invalid'),
+          '00000000-0000-4000-8000-0000000000aa'::uuid, 'e o chefe fica anotado');
 RESET ROLE;
 
 SELECT * FROM finish();

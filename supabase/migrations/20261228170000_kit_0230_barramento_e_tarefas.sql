@@ -6522,6 +6522,11 @@ begin
 end
 $semente_finance$;
 
+-- A copia de acesso chega por evento, sem ordem garantida: a pessoa pode chegar antes do
+-- chefe. A chave recriada pelas copias acima (e ja presente em producao desde a
+-- 20261226240000) recusaria a linha, por isso sai no fim. `chefe_id` continua gravado.
+alter table public.acesso_usuario drop constraint if exists acesso_usuario_chefe_fk;
+
 do $confere$
 declare
   v text;
@@ -6620,6 +6625,10 @@ begin
   if (select count(*) from public.regras_tarefa r
        where r.sistema = 'finance' and r.evento = 'conta_pagar.criada') <> 4 then
     raise exception 'adocao_kit_0230: a R-01 deveria continuar com 4 linhas';
+  end if;
+  if exists (select 1 from pg_constraint where conrelid = 'public.acesso_usuario'::regclass
+                and conname = 'acesso_usuario_chefe_fk') then
+    raise exception 'adocao_kit_0230: acesso_usuario ainda exige o chefe antes da pessoa';
   end if;
 end
 $confere$;
