@@ -184,10 +184,8 @@ export function NavigationTracker() {
     if (excludedRoutes.includes(path) || isSensitiveRoute(path) || !meta) return;
     if (meta.requiredRoles?.length && !hasRole(meta.requiredRoles)) return;
 
-    // N-197: guarda tambem a query, para "conciliacao de novembro, so
-    // divergencias" virar um favorito de um clique.
-    addRecentItem(path, getRouteLabel(path), location.search);
-  }, [location.pathname, location.search, addRecentItem, hasRole]);
+    addRecentItem(path, getRouteLabel(path));
+  }, [location.pathname, addRecentItem, hasRole]);
 
   // This component doesn't render anything
   return null;

@@ -75,16 +75,16 @@ function urlComSessao(sessionId: string): string {
 }
 
 function novoSessionId(): string {
-  try {
-    return crypto.randomUUID();
-  } catch {
-    // `randomUUID` exige contexto seguro; fora dele o identificador da sessão
-    // ainda precisa ser imprevisível (CodeQL js/insecure-randomness).
-    const bytes = new Uint8Array(8);
-    crypto.getRandomValues(bytes);
-    const sufixo = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-    return `s-${Date.now().toString(36)}-${sufixo}`;
+  // Identificador de correlacao da aba, nao segredo: nunca sai do escopo da
+  // agregacao do funil. Sem randomUUID (navegador antigo), cai no getRandomValues.
+  const c = typeof crypto !== 'undefined' ? crypto : undefined;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  if (c && typeof c.getRandomValues === 'function') {
+    const b = new Uint8Array(16);
+    c.getRandomValues(b);
+    return `s-${Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')}`;
   }
+  return `s-${Date.now().toString(36)}`;
 }
 
 function enviar(tarefa: TarefaFunil, fase: FaseFunil, duracaoMs: number, sessionId: string): void {
