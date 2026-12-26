@@ -42,7 +42,7 @@ export function useMetasFinanceiras(ano?: number, mes?: number) {
 
 export function useCreateMeta() {
   const qc = useQueryClient();
-  const { user } = useAuth();
+  const { user, currentEmpresaId } = useAuth();
   return useMutation({
     mutationFn: async (input: {
       titulo: string;
@@ -51,7 +51,9 @@ export function useCreateMeta() {
       ano: number;
       mes: number;
     }) => {
-      const payload = { ...input, user_id: user?.id ?? null };
+      // Sem empresa_id a RLS de metas_financeiras recusa o cadastro.
+      if (!currentEmpresaId) throw new Error('Selecione uma empresa antes de criar a meta');
+      const payload = { ...input, user_id: user?.id ?? null, empresa_id: currentEmpresaId };
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         const enfileirada = await enfileirarOperacao({
           tipo: 'criar_meta',
@@ -93,10 +95,18 @@ export function useUpdateMeta() {
     }: {
       id: string;
       titulo?: string;
+      tipo?: string;
+      mes?: number;
       valor_meta?: number;
       ativo?: boolean;
     }) => {
-      const { error } = await supabase.from('metas_financeiras').update(data).eq('id', id);
+      // .single() faz a recusa por RLS (0 linhas) virar erro em vez de falso sucesso.
+      const { error } = await supabase
+        .from('metas_financeiras')
+        .update(data)
+        .eq('id', id)
+        .select('id')
+        .single();
       if (error) throw error;
     },
     onSuccess: () => {
