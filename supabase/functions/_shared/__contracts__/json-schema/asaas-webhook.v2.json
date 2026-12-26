@@ -53,7 +53,9 @@
           "type": "string"
         }
       },
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "additionalProperties": true
     },
     "transfer": {
@@ -69,7 +71,9 @@
           "type": "string"
         }
       },
-      "required": ["id"],
+      "required": [
+        "id"
+      ],
       "additionalProperties": true
     },
     "id": {
@@ -78,6 +82,9 @@
       "minLength": 1
     }
   },
-  "required": ["event", "id"],
+  "required": [
+    "event",
+    "id"
+  ],
   "additionalProperties": true
 }
