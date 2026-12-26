@@ -20,7 +20,7 @@ describe('exigeAprovacao', () => {
 
 describe('mensagemErroAprovacao', () => {
   const erro = (original: string) =>
-    new Error('Falha ao aprovar: Sem permissão', { cause: { message: original } });
+    Object.assign(new Error('Falha ao aprovar: Sem permissão'), { cause: { message: original } });
 
   it('explica a recusa por alçada e por ter lançado a conta', () => {
     expect(mensagemErroAprovacao(erro('alcada_insuficiente'))).toMatch(/Diretora Financeira/);

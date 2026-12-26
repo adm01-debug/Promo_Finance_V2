@@ -24,6 +24,6 @@ const MOTIVOS: Record<string, string> = {
 
 /** Recusa da aprovação em português; `mustSucceed` guarda o erro original em `cause`. */
 export function mensagemErroAprovacao(error: Error): string {
-  const original = (error.cause as { message?: string } | undefined)?.message ?? error.message;
+  const original = (error as { cause?: { message?: string } }).cause?.message ?? error.message;
   return MOTIVOS[original] ?? error.message;
 }
