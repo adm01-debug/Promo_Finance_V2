@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1044,
+ "total": 1045,
  "por_tipo": {
   "contrato": 15,
   "e2e": 39,
   "pytest": 31,
-  "unit": 936
+  "unit": 937
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 159
+   "arquivos": 160
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -414,6 +414,15 @@
     "scripts/ci/fila-merge.mjs"
    ],
    "casos": 37
+  },
+  {
+   "arquivo": "scripts/ci/freio-atualizacoes.unit.mjs",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "scripts/ci/freio-atualizacoes.mjs"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "scripts/ci/gerar-matriz-conformidade-contratos.unit.mjs",
@@ -9577,6 +9586,7 @@
   "scripts/ci/check-papel-vocabulario.mjs": 1,
   "scripts/ci/check-vercel-headers.mjs": 1,
   "scripts/ci/fila-merge.mjs": 1,
+  "scripts/ci/freio-atualizacoes.mjs": 1,
   "scripts/ci/gerar-matriz-conformidade-contratos.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,

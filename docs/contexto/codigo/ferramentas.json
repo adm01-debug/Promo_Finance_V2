@@ -6,11 +6,11 @@
    "TypeScript (3303)",
    "SQL (1376)",
    "Markdown (269)",
-   "JavaScript (107)",
+   "JavaScript (109)",
    "JSON (104)",
    "Python (46)",
-   "Shell (30)",
-   "YAML (30)"
+   "YAML (31)",
+   "Shell (30)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -591,6 +591,36 @@
     "actions/checkout",
     "actions/setup-node",
     "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/freio-atualizacoes.yml",
+   "nome": "Freio de atualização em massa",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "13,28,43,58 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "freio"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/freio-atualizacoes.mjs",
+    "scripts/ci/freio-atualizacoes.unit.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
    ]
   },
   {

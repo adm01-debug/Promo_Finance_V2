@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05d852bf52d574c9ad3cd76a28c1fcfd17e290d7` (2026-12-25T23:16:15-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461` (2026-12-26T05:06:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3303), SQL (1376), Markdown (269), JavaScript (107), JSON (104), Python (46), Shell (30), YAML (30)
+- linguagens: TypeScript (3303), SQL (1376), Markdown (269), JavaScript (109), JSON (104), Python (46), YAML (31), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5335 |
-| arquivos_codigo | 3453 |
-| linhas_codigo | 592641 |
+| arquivos_total | 5338 |
+| arquivos_codigo | 3455 |
+| linhas_codigo | 592921 |
 | rotas | 136 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 367 |
 | migrations | 1271 |
 | cron_jobs | 42 |
-| testes | 1044 |
-| workflows | 24 |
-| scripts | 139 |
+| testes | 1045 |
+| workflows | 25 |
+| scripts | 140 |
 | docs_md | 269 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (876), src/pages (224), src/hooks (3)
 - hooks: src/hooks (312), src/components (28), src/pages (6)
 - servicos_logica: src/lib (345), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (705), outro (159), co-localizado (*.test) (119)
+- testes: co-localizado (__tests__) (705), outro (160), co-localizado (*.test) (119)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/integrity (23), scripts/ci (21), scripts/security (21)
+- scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
 - docs: docs (63), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
@@ -515,8 +515,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (10)
 - .env.example (9)
 - docs/ci/README.md (9)
+- scripts/automation.config.json (9)
 - supabase/functions/_shared/create-handler-gate_test.ts (9)
-- scripts/automation.config.json (8)
 - src/pages/AdminTelemetria.tsx (8)
 - deno.lock (7)
 - package.json (7)
@@ -535,6 +535,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deno-tests.yml` — Deno Edge Function Tests (pull_request, push, workflow_dispatch)
 - `dependency-review.yml` — Dependency Review (pull_request)
 - `estado-real.yml` — Estado real (CI e edge functions) (push, schedule, workflow_dispatch; cron 38 11 * * 1)
+- `freio-atualizacoes.yml` — Freio de atualização em massa (push, schedule, workflow_dispatch; cron 13,28,43,58 * * * *)
 - `functions-deploy.yml` — Deploy controlado de Edge Function (workflow_dispatch)
 - `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 - `graphify.yml` — Graphify — mapas privados (pull_request, push, workflow_dispatch)
@@ -696,6 +697,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `0c32c75` ci(fila): limita testes de PRs que só receberam a main (#1387)
 - 2026-12-25 `05d852b` fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)
 - 2026-12-25 `3cf3512` feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)
 - 2026-12-25 `29aa521` fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)
@@ -710,7 +712,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `333d5f8` fix(security): resgata allowlist do gate canonico da PR #1321 (#1342)
 - 2026-12-25 `46aef2b` feat: abre issue automatica quando uma verificacao reprova na main (#1333)
 - 2026-12-25 `fa22e94` test(fis35): cobre o selo de situacao cadastral lido do cache (#1364)
-- 2026-12-25 `191e6a4` fix(ia): whatsapp-ai-analyzer volta a funcionar usando o provedor unico (DeepSeek) (#1359)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
+  "commit": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
   "branch": "main",
-  "data_commit": "2026-12-25T23:16:15-03:00",
+  "data_commit": "2026-12-26T05:06:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c32c75",
+    "data": "2026-12-26",
+    "assunto": "ci(fila): limita testes de PRs que só receberam a main (#1387)"
+   },
    {
     "sha": "05d852b",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "8c51f19",
     "data": "2026-12-24",
     "assunto": "chore: auditoria de órfãos registra produção no ar e as 3 correções de 23/12 (#1363)"
-   },
-   {
-    "sha": "e1a65f2",
-    "data": "2026-12-24",
-    "assunto": "feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cron validado no banco (#1335)"
    }
   ],
-  "arquivos_mudados_7d": 263,
+  "arquivos_mudados_7d": 266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -234,12 +234,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5335,
-  "arquivos_codigo": 3453,
-  "linhas_codigo": 592641,
+  "arquivos_total": 5338,
+  "arquivos_codigo": 3455,
+  "linhas_codigo": 592921,
   "rotas": 136,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,9 +336,9 @@
   "tabelas": 367,
   "migrations": 1271,
   "cron_jobs": 42,
-  "testes": 1044,
-  "workflows": 24,
-  "scripts": 139,
+  "testes": 1045,
+  "workflows": 25,
+  "scripts": 140,
   "docs_md": 269
  },
  "por_pasta": {
@@ -571,8 +571,8 @@
    "linhas": 176
   },
   "scripts/ci": {
-   "arquivos": 34,
-   "linhas": 9307
+   "arquivos": 36,
+   "linhas": 9587
   },
   "scripts/data": {
    "arquivos": 3,
@@ -887,7 +887,7 @@
  ],
  "qualidade": {
   "any": 412,
-  "console_log": 258,
+  "console_log": 259,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
+  "sha": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-26 04:41 UTC",
-  "files_total": 5368,
-  "code_files": 4830,
-  "code_lines": 697126
+  "generated_at": "2026-12-26 05:10 UTC",
+  "files_total": 5371,
+  "code_files": 4832,
+  "code_lines": 697408
  },
  "version": "1.3.2",
- "facts_hash": "b72f491edd3e5305",
+ "facts_hash": "1cbb41ca4e0f55d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,6 +278,15 @@
     ]
    },
    {
+    "file": ".github/workflows/freio-atualizacoes.yml",
+    "name": "Freio de atualização em massa",
+    "triggers": [
+     "push",
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/functions-deploy.yml",
     "name": "Deploy controlado de Edge Function",
     "triggers": [
@@ -378,7 +387,7 @@
    ".ts": 1798,
    ".tsx": 1504,
    ".sql": 1376,
-   ".mjs": 89,
+   ".mjs": 91,
    ".py": 46,
    ".js": 16,
    ".cjs": 2
@@ -84395,6 +84404,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "13,28,43,58 * * * *",
+    "file": ".github/workflows/freio-atualizacoes.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "17 6 * * *",
     "file": ".github/workflows/graphify-diario.yml"
    },
@@ -87881,8 +87895,8 @@
   },
   {
    "module": "scripts",
-   "files": 183,
-   "lines": 56838,
+   "files": 185,
+   "lines": 57120,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -87971,6 +87985,7 @@
     "check-papel-vocabulario.mjs: APOSENTADOS, relatorio",
     "check-vercel-headers.mjs: VERCEL, BASELINE, lerJson, parseCsp, dividir, comCspSerializada",
     "fila-merge.mjs: checksObrigatorios, estadoDoCheck, classificar, decidir, confirmarCandidato, resolverDesconhecidos",
+    "freio-atualizacoes.mjs: TENTATIVAS_MAX, ehAtualizacao, ehProtegido, ordenar, planejar, executar",
     "gerar-matriz-conformidade-contratos.mjs: PADRAO_BODY, PADRAO_VALIDACAO, PADRAO_INVALID_JSON, PADRAO_BODY_HELPER, PADRAO_422, PADRAO_VERSION",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, montarMatriz, renderizar, main",
     "github-settings-guard.mjs: assinaturaDe, validarBaseline",
@@ -87986,8 +88001,7 @@
     "redigir-log.mjs: redigir, confinar",
     "register-deployment.mjs: resolverDestino, registrar",
     "secrets-scope.mjs: nomesDeSecretsParaEscopo, decidirReescrita, extrairNomesDeSecrets",
-    "smoke-functions.mjs: smokeFunction, runSmokeSuite",
-    "unchanged-from-log.mjs: stripAnsi, extractUnchangedSlugs"
+    "smoke-functions.mjs: smokeFunction, runSmokeSuite"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -88099,6 +88113,8 @@
     "scripts/ci/check-vercel-headers.unit.mjs",
     "scripts/ci/fila-merge.mjs",
     "scripts/ci/fila-merge.unit.mjs",
+    "scripts/ci/freio-atualizacoes.mjs",
+    "scripts/ci/freio-atualizacoes.unit.mjs",
     "scripts/ci/gerar-matriz-conformidade-contratos.mjs",
     "scripts/ci/gerar-matriz-conformidade-contratos.unit.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
@@ -88117,9 +88133,7 @@
     "scripts/data/test_data_migrate_pg_scenarios.py",
     "scripts/data/test_verify_scenarios.py",
     "scripts/db/replay-bootstrap.sql",
-    "scripts/db/test-vw-fluxo-caixa.sql",
-    "scripts/db/extension-fixtures/pg_net--0.1.sql",
-    "scripts/edge-deploy/deployment-record.mjs"
+    "scripts/db/test-vw-fluxo-caixa.sql"
    ]
   },
   {
@@ -238168,6 +238182,38 @@
     "timeout: 30_000,"
    ]
   },
+  "scripts/ci/freio-atualizacoes.mjs": {
+   "path": "scripts/ci/freio-atualizacoes.mjs",
+   "lines": 177,
+   "exports": [
+    "const TENTATIVAS_MAX",
+    "function ehAtualizacao",
+    "function ehProtegido",
+    "function ordenar",
+    "function planejar",
+    "function executar"
+   ],
+   "env": [
+    "GITHUB_API_URL",
+    "SIMULAR",
+    "VAGAS",
+    "WORKFLOWS"
+   ],
+   "params": [
+    {
+     "name": "TENTATIVAS_MAX",
+     "value": "4"
+    }
+   ],
+   "rule_comments": [
+    "3. Entre as atualizações, no máximo VAGAS PRs por vez. As demais são adiadas."
+   ],
+   "doc": "!/usr/bin/env node Freio de atualização em massa: adia a bateria pesada de PRs que só receberam a `main`. Medido em 23-24/12/2026 (Zapp, Fast, Gifts e Finance): 716 de 1.276 baterias de PR em 24 h eram commits \"Merge branch 'main'\", em rajadas de até 165 por hora, para 41 merges. Com `strict=true` s …"
+  },
+  "scripts/ci/freio-atualizacoes.unit.mjs": {
+   "path": "scripts/ci/freio-atualizacoes.unit.mjs",
+   "lines": 105
+  },
   "scripts/ci/gerar-matriz-conformidade-contratos.mjs": {
    "path": "scripts/ci/gerar-matriz-conformidade-contratos.mjs",
    "lines": 216,
@@ -332686,10 +332732,22 @@
   }
  },
  "git": {
-  "sha": "05d852bf52d574c9ad3cd76a28c1fcfd17e290d7",
+  "sha": "0c32c75fbd2a8ef7ab3e4ddcf2d5e04f49872461",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0c32c75",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci(fila): limita testes de PRs que só receberam a main (#1387)",
+    "files": [
+     ".github/workflows/freio-atualizacoes.yml",
+     "scripts/automation.config.json",
+     "scripts/ci/freio-atualizacoes.mjs",
+     "scripts/ci/freio-atualizacoes.unit.mjs"
+    ]
+   },
    {
     "sha": "05d852b",
     "date": "2026-12-25",
@@ -333047,20 +333105,13 @@
      "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
      "supabase/functions/sefaz-dfe-puxar/__tests__/parser_test.ts"
     ]
-   },
-   {
-    "sha": "815e77d",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): external-data exige papel e nao so vinculo ativo (FIN-01) (#1341)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "supabase/functions/external-data/index.test.ts",
-     "supabase/functions/external-data/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/automation.config.json",
+    3
+   ],
    [
     "env.manifest.json",
     3
@@ -333074,16 +333125,20 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
     "supabase/functions/_shared/create-handler-gate_test.ts",
     2
    ],
    [
-    ".impeccable/hook.cache.json",
-    2
+    ".github/workflows/freio-atualizacoes.yml",
+    1
+   ],
+   [
+    "scripts/ci/freio-atualizacoes.mjs",
+    1
+   ],
+   [
+    "scripts/ci/freio-atualizacoes.unit.mjs",
+    1
    ],
    [
     "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
@@ -333131,14 +333186,6 @@
    ],
    [
     "src/lib/__tests__/sentryPrivacidade.test.ts",
-    1
-   ],
-   [
-    "src/lib/error-tracking.ts",
-    1
-   ],
-   [
-    "src/lib/sentryPrivacidade.ts",
     1
    ]
   ]
