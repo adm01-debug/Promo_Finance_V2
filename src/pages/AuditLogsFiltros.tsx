@@ -191,7 +191,7 @@ export function AuditLogsFiltros({
               />
             </div>
             <Select value={actionFilter} onValueChange={setActionFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de Ação">
                 <SelectValue placeholder="Tipo de Ação" />
               </SelectTrigger>
               <SelectContent>
@@ -207,7 +207,7 @@ export function AuditLogsFiltros({
               </SelectContent>
             </Select>
             <Select value={tableFilter} onValueChange={setTableFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tabela">
                 <SelectValue placeholder="Tabela" />
               </SelectTrigger>
               <SelectContent>
@@ -220,7 +220,7 @@ export function AuditLogsFiltros({
               </SelectContent>
             </Select>
             <Select value={userFilter} onValueChange={setUserFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Usuário">
                 <SelectValue placeholder="Usuário" />
               </SelectTrigger>
               <SelectContent>

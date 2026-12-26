@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { Loader2, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -114,7 +114,7 @@ export function RelatoriosDetalhado({ transacoes, isLoading }: RelatoriosDetalha
                         <Checkbox className="border-line-2" />
                       </TableCell>
                       <TableCell className="font-medium text-muted-foreground">
-                        {new Date(item.data).toLocaleDateString('pt-BR')}
+                        {parseDateOnly(item.data).toLocaleDateString('pt-BR')}
                       </TableCell>
                       <TableCell className="font-bold">{item.descricao}</TableCell>
                       <TableCell>

@@ -1,5 +1,6 @@
 import { parseDateOnly, toISOLocal, todayISOLocal } from '@/lib/formatters';
 import { useState, useEffect, useRef, type ComponentProps } from 'react';
+import { addMonths } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -235,8 +236,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         const centavos = ultima
           ? valorCentavos - centavosPorParcela * (numeroParcelas - 1)
           : centavosPorParcela;
-        const vencimento = new Date(vencimentoBase);
-        vencimento.setMonth(vencimento.getMonth() + indice);
+        const vencimento = addMonths(vencimentoBase, indice);
         return {
           ...base,
           valor: centavos / 100,

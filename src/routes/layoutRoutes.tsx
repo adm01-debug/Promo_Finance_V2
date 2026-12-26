@@ -4,9 +4,10 @@
 // desmontava e remontava Sidebar, Header, tours e os canais realtime. Aqui o
 // layout monta uma vez e o <Outlet> troca so o conteudo.
 import { Suspense, createContext, useContext } from 'react';
-import { Outlet, useOutlet } from 'react-router-dom';
+import { Outlet, useLocation, useOutlet } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { EmpresaGuard } from '@/components/auth/EmpresaGuard';
+import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
@@ -29,12 +30,15 @@ function PageSkeleton() {
 // rota (que roda antes do Outlet) e via "nenhuma empresa vinculada" no lugar do
 // "Acesso restrito" que pede o perfil certo.
 export function LayoutProtegido() {
+  const { pathname } = useLocation();
   return (
     <ProtectedRoute>
       <MainLayout>
-        <Suspense fallback={<PageSkeleton />}>
-          <EmpresaGuardDasRotasFilhas />
-        </Suspense>
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<PageSkeleton />}>
+            <EmpresaGuardDasRotasFilhas />
+          </Suspense>
+        </ErrorBoundary>
       </MainLayout>
     </ProtectedRoute>
   );

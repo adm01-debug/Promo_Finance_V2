@@ -18,6 +18,7 @@ import { useAcoesRecomendadas, type AcaoRecomendada } from '@/hooks/useAcoesReco
 import { formatCurrency } from '@/lib/formatters';
 import type { EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { cn } from '@/lib/utils';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const URGENCIA_CONFIG: Record<
   AcaoRecomendada['urgencia'],
@@ -40,7 +41,7 @@ interface Props {
 }
 
 export function CentroAcoesInteligentes({ empresaId }: Props) {
-  const { data: acoes, isLoading, regenerar } = useAcoesRecomendadas(empresaId);
+  const { data: acoes, isLoading, error, refetch, regenerar } = useAcoesRecomendadas(empresaId);
 
   return (
     <Card
@@ -83,7 +84,12 @@ export function CentroAcoesInteligentes({ empresaId }: Props) {
           </div>
         )}
 
-        {!isLoading && (!acoes || acoes.length === 0) && (
+        <QueryErrorState
+          queries={{ error, refetch }}
+          title="Não foi possível carregar as ações prioritárias"
+        />
+
+        {!isLoading && !error && (!acoes || acoes.length === 0) && (
           <div className="rounded-lg border border-dashed border-border p-10 text-center">
             <div className="p-3 rounded-full bg-emerald-50 text-emerald-600 w-fit mx-auto mb-4">
               <CheckCircle2 className="h-8 w-8" />

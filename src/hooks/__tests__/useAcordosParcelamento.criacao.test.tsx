@@ -102,6 +102,19 @@ describe('criarAcordo — vencimentos e centavos', () => {
     ]);
   });
 
+  it('parcela no dia 31 volta ao dia 31 depois de fevereiro', async () => {
+    const { args } = await criaAcordo({
+      ...ACORDO_BASE,
+      data_primeiro_vencimento: '2027-01-31',
+      dia_vencimento: 31,
+    });
+    expect(args.p_parcelas.map((p) => p.data_vencimento)).toEqual([
+      '2027-01-31',
+      '2027-02-28',
+      '2027-03-31',
+    ]);
+  });
+
   it('divide 100,00 em 3 parcelas inteiras com a sobra nas primeiras', async () => {
     const { args } = await criaAcordo(ACORDO_BASE);
     expect(args.p_parcelas.map((p) => p.valor)).toEqual([33.34, 33.33, 33.33]);

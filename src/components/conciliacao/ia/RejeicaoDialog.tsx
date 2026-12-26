@@ -73,6 +73,7 @@ export function RejeicaoDialog({
             <div className="space-y-2">
               <label className="text-sm font-medium">Motivo da rejeição (opcional)</label>
               <Textarea
+                aria-label="Motivo da rejeição (opcional)"
                 placeholder="Ex: O valor está errado, não é o mesmo cliente, etc..."
                 value={motivoRejeicao}
                 onChange={(e) => onMotivoChange(e.target.value)}

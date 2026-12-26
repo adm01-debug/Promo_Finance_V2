@@ -20,7 +20,7 @@ const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MIN = 60;
 
 function sanitizeCnpj(raw: string): string {
-  return (raw || '').replace(/\D/g, '');
+  return (raw || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
 }
 
 function isValidCnpj(cnpj: string): boolean {
@@ -142,7 +142,7 @@ Deno.serve(
       const cnpj = sanitizeCnpj(String(validation.data.cnpj));
 
       if (!isValidCnpj(cnpj)) {
-        return createErrorResponse('CNPJ inválido. Informe 14 dígitos.', undefined, req);
+        return createErrorResponse('CNPJ inválido. Informe 14 caracteres.', undefined, req);
       }
 
       // Cliente admin para cache e rate limit

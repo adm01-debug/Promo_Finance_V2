@@ -14,7 +14,7 @@ export default function ImportacaoXMLPage() {
         <PageHeader
           title="Importação XML"
           subtitle="Processamento inteligente e em massa de documentos fiscais eletrônicos."
-          badge="Data Integration"
+          badge="Integração de dados"
           icon={FileSpreadsheet}
           gradientFrom="from-emerald-500"
           gradientVia="via-primary"

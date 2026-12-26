@@ -166,7 +166,7 @@ export const SefazAnalytics = () => {
           </p>
         </div>
         <Select value={periodo} onValueChange={(v) => setPeriodo(v as Periodo)}>
-          <SelectTrigger className="w-[140px]">
+          <SelectTrigger aria-label="Período" className="w-[140px]">
             <Calendar className="h-4 w-4 mr-2" />
             <SelectValue />
           </SelectTrigger>

@@ -96,7 +96,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
               </div>
             ) : (
               <Select value={customerId} onValueChange={setCustomerId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Cliente">
                   <SelectValue placeholder="Selecione o cliente" />
                 </SelectTrigger>
                 <SelectContent>
@@ -114,6 +114,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 min="0.01"
@@ -125,7 +126,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Ciclo *</Label>
               <Select value={ciclo} onValueChange={setCiclo}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Ciclo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -143,7 +144,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Tipo</Label>
               <Select value={tipo} onValueChange={setTipo}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -155,6 +156,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Próximo Vencimento *</Label>
               <Input
+                aria-label="Próximo Vencimento"
                 type="date"
                 value={proximoVencimento}
                 onChange={(e) => setProximoVencimento(e.target.value)}
@@ -167,6 +169,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Máximo de parcelas</Label>
               <Input
+                aria-label="Máximo de parcelas"
                 type="number"
                 min="1"
                 value={maxParcelas}
@@ -177,6 +180,7 @@ export function AssinaturaDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Mensalidade..."

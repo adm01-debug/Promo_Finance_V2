@@ -191,13 +191,15 @@ describe('addBreadcrumb e reportError', () => {
   it('sanitiza URL absoluta de rota sensível e cai para a página em URL inválida', async () => {
     const mod = await carregar();
     mod.reportError({ message: 'a', url: 'https://app.local/convite/tok?x=1' });
+    mod.reportError({ message: 'p', url: 'https://app.local/portal/tok' });
     mod.reportError({ message: 'b', url: 'nao-e-url' });
     mod.reportError({ message: 'c', url: 'https://app.local/CONTADOR%2Ftok/extra' });
     await vi.advanceTimersByTimeAsync(2000);
     const rows = insert.mock.calls[0][0] as { url: string }[];
     expect(rows[0].url).toBe('https://app.local/convite/[redacted]');
-    expect(rows[1].url).toBe(`${window.location.origin}${window.location.pathname}`);
-    expect(rows[2].url).toBe('https://app.local/CONTADOR/[redacted]');
+    expect(rows[1].url).toBe('https://app.local/portal/[redacted]');
+    expect(rows[2].url).toBe(`${window.location.origin}${window.location.pathname}`);
+    expect(rows[3].url).toBe('https://app.local/CONTADOR/[redacted]');
   });
 
   it('agrupa os reports no mesmo flush por causa do debounce', async () => {

@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -289,7 +289,7 @@ export function BlingFinanceiroPanel() {
                       <TableRow key={b.id}>
                         <TableCell className="font-mono text-xs">{b.id}</TableCell>
                         <TableCell>
-                          {b.data ? new Date(b.data).toLocaleDateString('pt-BR') : '-'}
+                          {b.data ? parseDateOnly(b.data).toLocaleDateString('pt-BR') : '-'}
                         </TableCell>
                         <TableCell>{b.portador?.descricao || '-'}</TableCell>
                         <TableCell className="text-right font-semibold">
@@ -322,6 +322,7 @@ export function BlingFinanceiroPanel() {
             <div>
               <Label>Valor {showBaixa?.tipo === 'receber' ? 'Recebido' : 'Pago'} (R$)</Label>
               <Input
+                aria-label="Valor da baixa (R$)"
                 type="number"
                 step="0.01"
                 value={baixaForm.valorRecebido}
@@ -331,6 +332,7 @@ export function BlingFinanceiroPanel() {
             <div>
               <Label>Data</Label>
               <Input
+                aria-label="Data"
                 type="date"
                 value={baixaForm.data}
                 onChange={(e) => setBaixaForm((p) => ({ ...p, data: e.target.value }))}
