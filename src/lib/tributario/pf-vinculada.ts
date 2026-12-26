@@ -41,7 +41,11 @@ export interface ParametrosSimulacaoPF {
   /** Pró-labore bruto mensal (R$). */
   proLaboreMensal: number;
   /** Dividendos distribuídos por mês pela mesma fonte pagadora (R$). */
-  dividendosMensais: number;
+  dividendosMensais?: number;
+  /** Dividendos mês a mês (R$); quando informado, substitui `dividendosMensais`. */
+  dividendosPorMes?: number[];
+  /** IRRF efetivamente retido em cada mês (R$); 0 ou ausente = retenção pela regra. */
+  irrfRetidoPorMes?: number[];
   /** Demais rendimentos anuais do sócio (aluguéis, ganho de capital etc.). */
   outrasRendasAnuais?: number;
 }
@@ -82,6 +86,18 @@ export interface ResultadoSimulacaoPF {
 function sanitizar(valor: number | undefined | null): number {
   const n = Number(valor);
   return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/** IRRF de 10% sobre o valor integral quando o pagamento do mês supera o limite. */
+export function calcularIrrfDividendosMes(dividendosMes: number): number {
+  const valor = sanitizar(dividendosMes);
+  return valor > PF_LIMITE_IRRF_DIVIDENDOS_MENSAL ? valor * PF_ALIQUOTA_IRRF_DIVIDENDOS : 0;
+}
+
+function dividendosDosMeses(params: ParametrosSimulacaoPF): number[] {
+  const meses =
+    params.dividendosPorMes ?? Array<number>(12).fill(sanitizar(params.dividendosMensais));
+  return meses.map(sanitizar);
 }
 
 /**
@@ -172,19 +188,17 @@ export function gerarAlertasPF(
  */
 export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSimulacaoPF {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
-  const dividendosMensais = sanitizar(params.dividendosMensais);
+  const meses = dividendosDosMeses(params);
   const outrasRendasAnuais = sanitizar(params.outrasRendasAnuais);
 
   const proLaboreAnual = proLaboreMensal * 12;
-  const dividendosAnuais = dividendosMensais * 12;
+  const dividendosAnuais = meses.reduce((a, d) => a + d, 0);
   const rendaTotalAnual = proLaboreAnual + dividendosAnuais + outrasRendasAnuais;
 
-  // IRRF 10% incide sobre o valor integral quando o pagamento mensal supera o limite.
-  const irrfDividendosMensal =
-    dividendosMensais > PF_LIMITE_IRRF_DIVIDENDOS_MENSAL
-      ? dividendosMensais * PF_ALIQUOTA_IRRF_DIVIDENDOS
-      : 0;
-  const irrfDividendos = irrfDividendosMensal * 12;
+  const irrfDividendos = meses.reduce(
+    (a, d, i) => a + (sanitizar(params.irrfRetidoPorMes?.[i]) || calcularIrrfDividendosMes(d)),
+    0
+  );
 
   const irpfProLabore = calcularIrpfMensal(proLaboreMensal) * 12;
   const outrasRendasTributadas = outrasRendasAnuais * PF_ALIQUOTA_OUTRAS_RENDAS;
@@ -222,8 +236,31 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
     percentualDaRenda: rendaTotalAnual > 0 ? (totalTributadoAnual / rendaTotalAnual) * 100 : 0,
     rendaLiquidaAnual: rendaTotalAnual - totalTributadoAnual,
 
-    alertas: gerarAlertasPF(proLaboreMensal, dividendosMensais, rendaTotalAnual),
+    alertas: gerarAlertasPF(proLaboreMensal, Math.max(0, ...meses), rendaTotalAnual),
     baseLegal: 'Lei 15.270/2025',
+  };
+}
+
+/**
+ * Cenário com outro pró-labore, mantendo a remuneração bruta anual e a distribuição dos
+ * dividendos entre os meses. O IRRF do cenário é o da regra, não o informado.
+ */
+export function redistribuirProLabore(
+  params: ParametrosSimulacaoPF,
+  proLaboreMensal: number
+): ParametrosSimulacaoPF {
+  const meses = dividendosDosMeses(params);
+  const total = meses.reduce((a, d) => a + d, 0);
+  const novoPl = sanitizar(proLaboreMensal);
+  const novoTotal = Math.max(0, total + (sanitizar(params.proLaboreMensal) - novoPl) * 12);
+  const centavos = (v: number) => Math.round(v * 100) / 100;
+  return {
+    proLaboreMensal: novoPl,
+    dividendosPorMes:
+      total > 0
+        ? meses.map((d) => centavos((d * novoTotal) / total))
+        : Array<number>(12).fill(centavos(novoTotal / 12)),
+    outrasRendasAnuais: params.outrasRendasAnuais,
   };
 }
 
@@ -236,20 +273,17 @@ export function otimizarProLabore(
   passo = 1_000
 ): { melhorProLaboreMensal: number; melhorCarga: number; cargaAtual: number; economia: number } {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
-  const dividendosMensais = sanitizar(params.dividendosMensais);
-  const remuneracaoMensal = proLaboreMensal + dividendosMensais;
+  const base = { ...params, irrfRetidoPorMes: undefined };
+  const remuneracaoMensal =
+    proLaboreMensal + dividendosDosMeses(params).reduce((a, d) => a + d, 0) / 12;
 
-  const atual = simularPessoaFisica(params);
+  const atual = simularPessoaFisica(base);
   let melhorProLaboreMensal = proLaboreMensal;
   let melhorCarga = atual.totalTributadoAnual;
 
   const incremento = Math.max(500, passo);
   for (let pl = 0; pl <= remuneracaoMensal; pl += incremento) {
-    const cenario = simularPessoaFisica({
-      proLaboreMensal: pl,
-      dividendosMensais: remuneracaoMensal - pl,
-      outrasRendasAnuais: params.outrasRendasAnuais,
-    });
+    const cenario = simularPessoaFisica(redistribuirProLabore(base, pl));
     if (cenario.totalTributadoAnual < melhorCarga - 0.01) {
       melhorCarga = cenario.totalTributadoAnual;
       melhorProLaboreMensal = pl;

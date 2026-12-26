@@ -3,6 +3,7 @@ import {
   calcularAliquotaIrpfm,
   calcularIrpfMensal,
   otimizarProLabore,
+  redistribuirProLabore,
   simularPessoaFisica,
 } from '../pf-vinculada';
 
@@ -87,6 +88,43 @@ describe('Tributação PF vinculada — Lei 15.270/2025', () => {
     const o = otimizarProLabore(params);
     expect(o.melhorCarga).toBeLessThanOrEqual(o.cargaAtual + 0.01);
     expect(o.economia).toBeGreaterThanOrEqual(0);
+  });
+
+  it('soma o IRRF mês a mês e fecha o total com as parcelas', () => {
+    const r = simularPessoaFisica({
+      proLaboreMensal: 0,
+      dividendosPorMes: [100_000, 100_000, 40_000],
+      irrfRetidoPorMes: [10_000, 0, 0],
+    });
+    expect(r.dividendosAnuais).toBe(240_000);
+    expect(r.irrfDividendos).toBe(20_000);
+    expect(r.totalTributadoAnual).toBe(r.irrfDividendos + r.irpfm.complementarDaa);
+  });
+
+  it('alerta IRRF quando um único mês passa de R$ 50k, mesmo com média menor', () => {
+    const r = simularPessoaFisica({ proLaboreMensal: 0, dividendosPorMes: [600_000] });
+    expect(r.alertas.some((a) => a.tipo === 'IRRF_10')).toBe(true);
+  });
+
+  it('redistribui pró-labore mantendo o bruto anual e o perfil dos meses', () => {
+    const c = redistribuirProLabore(
+      { proLaboreMensal: 0, dividendosPorMes: [0, 120_000, 240_000] },
+      10_000
+    );
+    expect(c.dividendosPorMes).toEqual([0, 80_000, 160_000]);
+  });
+
+  it('não inventa economia quando todo o dividendo sai em um mês', () => {
+    const dividendosPorMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 600_000];
+    const o = otimizarProLabore({ proLaboreMensal: 0, dividendosPorMes });
+    expect(o.cargaAtual).toBe(60_000);
+    expect(o.economia).toBe(0);
+  });
+
+  it('otimizador encontra o pró-labore isento que evita a retenção', () => {
+    const o = otimizarProLabore({ proLaboreMensal: 0, dividendosMensais: 55_000 });
+    expect(o.melhorProLaboreMensal).toBe(5_000);
+    expect(o.economia).toBeCloseTo(66_000 - 13_200, 2);
   });
 
   it('trata entradas inválidas sem quebrar', () => {

@@ -1,5 +1,5 @@
 // PÁGINA: PF Vinculada — Lei 15.270/2025 (IRPFM)
-// Imposto Mínimo PF sobre dividendos > R$ 50k/mês
+// IRRF de 10% no mês acima de R$ 50 mil + IRPFM anual (regra em lib/tributario/pf-vinculada)
 import { useEffect, useMemo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -9,14 +9,16 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ArrowDown, TrendingDown, Info } from 'lucide-react';
-import {
-  calcularIRPFMMensal,
-  calcularIRPFMAnual,
-  IRPFM_LIMITE_ISENCAO_MENSAL,
-} from '@/lib/tributario';
 import { formatCurrency } from '@/lib/formatters';
 import { ResultadoPf } from '@/components/tributario/pf/ResultadoPf';
-import { gerarAlertasPF, type ResultadoSimulacaoPF } from '@/lib/tributario/pf-vinculada';
+import {
+  calcularIrrfDividendosMes,
+  otimizarProLabore,
+  redistribuirProLabore,
+  simularPessoaFisica,
+  PF_LIMITE_IRRF_DIVIDENDOS_MENSAL,
+  type ParametrosSimulacaoPF,
+} from '@/lib/tributario/pf-vinculada';
 import {
   Dialog,
   DialogContent,
@@ -37,84 +39,34 @@ export default function PfVinculada() {
   const [linhas, setLinhas] = useState<LinhaMes[]>(
     Array.from({ length: 12 }, () => ({ dividendos: 0, irrf: 0 }))
   );
+  const [proLaboreAtual, setProLaboreAtual] = useState(0);
   const [proLaboreMensal, setProLaboreMensal] = useState(0);
   const [uniformeOpen, setUniformeOpen] = useState(false);
   const [uniformeValor, setUniformeValor] = useState('');
 
-  const resultado = useMemo(() => {
-    return calcularIRPFMAnual(
-      linhas.map((l) => ({ dividendosMensais: l.dividendos, irrfRetido: l.irrf }))
-    );
-  }, [linhas]);
-
-  // ResultadoSimulacaoPF para o breakdown do ResultadoPf. IRRF e INSS saem do
-  // detalhe mês a mês (que já recebe o IRRF digitado); proLaboreMensal só é
-  // preenchido na simulação do card comparativo, então não entra no total.
-  const simulacaoPf = useMemo<ResultadoSimulacaoPF>(() => {
-    const irrfDividendos = linhas.reduce((a, l) => a + l.irrf, 0);
-    const dividendosAnuais = resultado.totalDividendos;
-    // O imposto líquido do mês já desconta o IRRF retido; somar as duas parcelas
-    // contaria o mesmo valor duas vezes.
-    const totalTributadoAnual = resultado.totalLiquido + irrfDividendos;
-    return {
-      rendaTotalAnual: dividendosAnuais,
-      proLaboreAnual: 0,
-      dividendosAnuais,
-      outrasRendasAnuais: 0,
-      irpfProLabore: 0,
-      irrfDividendos,
-      outrasRendasTributadas: 0,
-      inss: 0,
-      irpfm: {
-        aplicavel: resultado.totalImposto > 0,
-        aliquotaMinima: dividendosAnuais > 0 ? resultado.totalImposto / dividendosAnuais : 0,
-        baseCalculo: dividendosAnuais,
-        impostoMinimo: resultado.totalImposto,
-        irJaPago: irrfDividendos,
-        complementarDaa: Math.max(0, resultado.totalImposto - irrfDividendos),
-      },
-      totalTributadoAnual,
-      percentualDaRenda: dividendosAnuais > 0 ? (totalTributadoAnual / dividendosAnuais) * 100 : 0,
-      rendaLiquidaAnual: dividendosAnuais - totalTributadoAnual,
-      alertas: gerarAlertasPF(0, dividendosAnuais / 12, dividendosAnuais),
-      baseLegal: 'Lei 15.270/2025',
-    };
-  }, [linhas, resultado]);
-
-  const detalheMes = (idx: number) => {
-    const l = linhas[idx];
-    return calcularIRPFMMensal({ dividendosMensais: l.dividendos, irrfRetido: l.irrf });
-  };
-
-  // Comparativo: distribuir tudo via PJ vs. mover parte para pró-labore (sem IRPFM)
-  const comparativo = useMemo(() => {
-    const totalDist = linhas.reduce((a, l) => a + l.dividendos, 0);
-    const proLaboreAnual = proLaboreMensal * 12;
-    // Cenário B: reduz dividendos no valor do pró-labore proposto
-    const novoMensal = Math.max(0, totalDist / 12 - proLaboreMensal);
-    const cenarioB = calcularIRPFMAnual(
-      Array.from({ length: 12 }, () => ({ dividendosMensais: novoMensal }))
-    );
-    // Pró-labore: ~27,5% IRRF + 11% INSS (teto) — estimativa simplificada
-    const cargaProLabore = proLaboreAnual * 0.275 + Math.min(proLaboreAnual, 7507.49 * 12) * 0.11;
-    return {
-      totalAtualImposto: resultado.totalImposto,
-      totalCenarioBImposto: cenarioB.totalImposto + cargaProLabore,
-      diferenca: resultado.totalImposto - (cenarioB.totalImposto + cargaProLabore),
-      proLaboreAnual,
-      cargaProLabore,
-    };
-  }, [linhas, proLaboreMensal, resultado]);
-
-  const otimizacao = useMemo(
+  const paramsPf = useMemo<ParametrosSimulacaoPF>(
     () => ({
-      melhorProLaboreMensal: proLaboreMensal,
-      melhorCarga: comparativo.totalCenarioBImposto,
-      cargaAtual: comparativo.totalAtualImposto,
-      economia: comparativo.diferenca,
+      proLaboreMensal: proLaboreAtual,
+      dividendosPorMes: linhas.map((l) => l.dividendos),
+      irrfRetidoPorMes: linhas.map((l) => l.irrf),
     }),
-    [proLaboreMensal, comparativo]
+    [linhas, proLaboreAtual]
   );
+
+  const simulacaoPf = useMemo(() => simularPessoaFisica(paramsPf), [paramsPf]);
+
+  // Comparativo: situação atual vs. outro pró-labore, com a mesma remuneração bruta
+  const comparativo = useMemo(() => {
+    const cenarioB = simularPessoaFisica(redistribuirProLabore(paramsPf, proLaboreMensal));
+    return {
+      totalAtualImposto: simulacaoPf.totalTributadoAnual,
+      totalCenarioBImposto: cenarioB.totalTributadoAnual,
+      diferenca: simulacaoPf.totalTributadoAnual - cenarioB.totalTributadoAnual,
+      cargaProLabore: cenarioB.irpfProLabore + cenarioB.inss,
+    };
+  }, [paramsPf, proLaboreMensal, simulacaoPf]);
+
+  const otimizacao = useMemo(() => otimizarProLabore(paramsPf), [paramsPf]);
 
   const setLinha = (idx: number, campo: keyof LinhaMes, valor: number) => {
     setLinhas((prev) => prev.map((l, i) => (i === idx ? { ...l, [campo]: valor } : l)));
@@ -155,9 +107,9 @@ export default function PfVinculada() {
         <header>
           <h1 className="text-3xl font-bold tracking-tight">PF Vinculada — IRPFM</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Imposto Mínimo PF sobre dividendos &gt; R${' '}
-            {IRPFM_LIMITE_ISENCAO_MENSAL.toLocaleString('pt-BR')}/mês. Vigência: 2026 (Lei
-            15.270/2025).
+            IRRF sobre dividendos acima de R${' '}
+            {PF_LIMITE_IRRF_DIVIDENDOS_MENSAL.toLocaleString('pt-BR')}/mês e Imposto Mínimo PF
+            anual. Vigência: 2026 (Lei 15.270/2025).
           </p>
         </header>
 
@@ -165,8 +117,9 @@ export default function PfVinculada() {
           <Info className="h-4 w-4" aria-hidden />
           <AlertTitle>Como funciona o IRPFM</AlertTitle>
           <AlertDescription>
-            Aplica-se alíquota progressiva (5%, 7,5% ou 10%) sobre o valor que exceder R$ 50.000
-            mensais em dividendos recebidos por pessoa física. IRRF já retido na fonte é abatido.
+            Dividendos acima de R$ 50.000 no mês, pagos pela mesma fonte, sofrem IRRF de 10% sobre o
+            total do mês. No ano, a renda acima de R$ 600.000 fica sujeita ao IRPFM (alíquota de 0%
+            a 10% até R$ 1.200.000; 10% acima disso), com o IR já pago abatido.
           </AlertDescription>
         </Alert>
 
@@ -174,11 +127,23 @@ export default function PfVinculada() {
           <CardHeader>
             <CardTitle className="text-base">Distribuição mensal de dividendos</CardTitle>
             <CardDescription>
-              Informe o valor recebido em cada mês para calcular o IRPFM apurado.
+              Informe o valor recebido em cada mês. IRRF em branco = retenção de 10% pela regra.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="prolabore-atual">Pró-labore mensal atual (R$)</Label>
+                <Input
+                  id="prolabore-atual"
+                  type="number"
+                  min={0}
+                  step={1000}
+                  value={proLaboreAtual || ''}
+                  onChange={(e) => setProLaboreAtual(Number(e.target.value))}
+                  className="w-48"
+                />
+              </div>
               <Button variant="outline" size="sm" onClick={preencherUniforme}>
                 Preencher 12 meses
               </Button>
@@ -190,14 +155,14 @@ export default function PfVinculada() {
                     <th className="py-2 px-2">Mês</th>
                     <th className="py-2 px-2">Dividendos (R$)</th>
                     <th className="py-2 px-2">IRRF retido (R$)</th>
-                    <th className="py-2 px-2">Base IRPFM</th>
+                    <th className="py-2 px-2">Base IRRF</th>
                     <th className="py-2 px-2">Alíquota</th>
-                    <th className="py-2 px-2 text-right">Imposto líquido</th>
+                    <th className="py-2 px-2 text-right">IRRF do mês</th>
                   </tr>
                 </thead>
                 <tbody>
                   {linhas.map((linha, idx) => {
-                    const det = detalheMes(idx);
+                    const irrfRegra = calcularIrrfDividendosMes(linha.dividendos);
                     return (
                       <tr key={idx} className="border-b last:border-b-0">
                         <td className="py-1.5 px-2 font-medium">{MESES[idx]}</td>
@@ -218,21 +183,22 @@ export default function PfVinculada() {
                             min={0}
                             step={100}
                             value={linha.irrf || ''}
+                            placeholder={irrfRegra ? String(irrfRegra) : undefined}
                             onChange={(e) => setLinha(idx, 'irrf', Number(e.target.value))}
                             className="h-8 w-28"
                             aria-label={`IRRF de ${MESES[idx]}`}
                           />
                         </td>
                         <td className="py-1.5 px-2 text-muted-foreground">
-                          {formatCurrency(det.baseCalculo)}
+                          {formatCurrency(irrfRegra > 0 ? linha.dividendos : 0)}
                         </td>
                         <td className="py-1.5 px-2">
-                          <Badge variant={det.aliquotaEfetiva > 0 ? 'destructive' : 'secondary'}>
-                            {det.aliquotaEfetiva.toFixed(1)}%
+                          <Badge variant={irrfRegra > 0 ? 'destructive' : 'secondary'}>
+                            {irrfRegra > 0 ? '10.0' : '0.0'}%
                           </Badge>
                         </td>
                         <td className="py-1.5 px-2 text-right font-medium">
-                          {formatCurrency(det.impostoLiquido)}
+                          {formatCurrency(linha.irrf || irrfRegra)}
                         </td>
                       </tr>
                     );
@@ -241,12 +207,12 @@ export default function PfVinculada() {
                 <tfoot>
                   <tr className="border-t-2 font-semibold">
                     <td className="py-2 px-2">Total</td>
-                    <td className="py-2 px-2">{formatCurrency(resultado.totalDividendos)}</td>
+                    <td className="py-2 px-2">{formatCurrency(simulacaoPf.dividendosAnuais)}</td>
                     <td className="py-2 px-2" />
                     <td className="py-2 px-2" />
                     <td className="py-2 px-2" />
                     <td className="py-2 px-2 text-right text-destructive">
-                      {formatCurrency(resultado.totalLiquido)}
+                      {formatCurrency(simulacaoPf.irrfDividendos)}
                     </td>
                   </tr>
                 </tfoot>
@@ -285,11 +251,11 @@ export default function PfVinculada() {
 
             <div className="grid gap-4 md:grid-cols-3">
               <div className="rounded-lg border p-4 space-y-1">
-                <div className="text-xs text-muted-foreground">Cenário A — só dividendos</div>
+                <div className="text-xs text-muted-foreground">Cenário A — situação atual</div>
                 <div className="text-2xl font-bold text-destructive">
                   {formatCurrency(comparativo.totalAtualImposto)}
                 </div>
-                <div className="text-xs text-muted-foreground">IRPFM anual</div>
+                <div className="text-xs text-muted-foreground">Carga anual do sócio</div>
               </div>
 
               <div className="rounded-lg border p-4 space-y-1">
@@ -300,7 +266,7 @@ export default function PfVinculada() {
                   {formatCurrency(comparativo.totalCenarioBImposto)}
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  IRPFM + INSS/IRRF pró-labore ({formatCurrency(comparativo.cargaProLabore)})
+                  Inclui IRPF + INSS do pró-labore ({formatCurrency(comparativo.cargaProLabore)})
                 </div>
               </div>
 
@@ -332,8 +298,8 @@ export default function PfVinculada() {
             <Alert>
               <Info className="h-4 w-4" aria-hidden />
               <AlertDescription className="text-xs">
-                Estimativa simplificada do pró-labore: 27,5% IRRF + 11% INSS (limitado ao teto
-                previdenciário). Considere também encargos patronais (~20% INSS) ao planejar a
+                Pró-labore pela tabela progressiva de 2026 (isento até R$ 5.000) e INSS de 11%
+                limitado ao teto. Considere também encargos patronais (~20% INSS) ao planejar a
                 mudança.
               </AlertDescription>
             </Alert>

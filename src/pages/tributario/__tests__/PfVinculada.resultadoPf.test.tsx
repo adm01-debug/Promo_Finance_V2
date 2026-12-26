@@ -1,6 +1,6 @@
 /**
  * Etapa 158 — o breakdown do ResultadoPf mostra os MESMOS totais que a tabela
- * mensal da página calcula. Cenário: 12 meses de R$ 50.000 de dividendos, IRRF 0.
+ * mensal da página calcula, pela regra de lib/tributario/pf-vinculada.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -10,40 +10,41 @@ vi.mock('@/components/reforma-tributaria/AnimatedCounter', () => ({
 }));
 
 import PfVinculada from '../PfVinculada';
-import { calcularIRPFMAnual } from '@/lib/tributario';
-import { formatCurrency } from '@/lib/formatters';
 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
+const preencher = (rotulo: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(rotulo), { target: { value } });
+const textoLimpo = () => (document.body.textContent ?? '').replace(/\u00a0/g, ' ');
+
 describe('PfVinculada exibe ResultadoPf (etapa 158)', () => {
-  it('totais do breakdown são os mesmos da tabela mensal', () => {
+  it('R$ 100 mil/mês com IRRF em branco retém 10% sobre o total do mês', () => {
     render(<PfVinculada />);
+    MESES.forEach((mes) => preencher(`Dividendos de ${mes}`, '100000'));
 
-    // preencher campo a campo é o caminho estável (o dialog uniforme é coberto à parte)
-    MESES.forEach((mes) => {
-      fireEvent.change(screen.getByLabelText(`Dividendos de ${mes}`), {
-        target: { value: '50000' },
-      });
-    });
-
-    const textoLimpo = () => (document.body.textContent ?? '').replace(/\u00a0/g, ' ');
-
-    const esperado = calcularIRPFMAnual(
-      Array.from({ length: 12 }, () => ({ dividendosMensais: 50_000, irrfRetido: 0 }))
-    );
-
-    // 1) tabela mensal continua mostrando o total de dividendos
-    expect(textoLimpo()).toContain(
-      formatCurrency(esperado.totalDividendos).replace(/\u00a0/g, ' ')
-    );
-
-    // 2) o breakdown do sócio está na tela (título do ResultadoPf)
     expect(screen.getByText('Carga tributária anual do sócio')).toBeInTheDocument();
-
-    // 3) mesmo total de imposto da tabela
-    expect(textoLimpo()).toContain(formatCurrency(esperado.totalLiquido).replace(/\u00a0/g, ' '));
-
-    // 4) alertas por severidade do ResultadoPf (a tabela inline não tinha)
+    expect(textoLimpo()).toContain('R$ 120.000,00');
+    expect(textoLimpo()).not.toContain('R$ 30.000,00');
     expect(screen.getByText(/Sócio administrador sem pró-labore/i)).toBeInTheDocument();
+  });
+
+  it('pró-labore atual informado entra na carga e nos alertas, sem IR até R$ 5.000', () => {
+    render(<PfVinculada />);
+    preencher('Pró-labore mensal atual (R$)', '5000');
+
+    expect(screen.queryByText(/Sócio administrador sem pró-labore/i)).not.toBeInTheDocument();
+    // Só INSS: 11% de R$ 5.000 × 12.
+    expect(textoLimpo()).toContain('R$ 6.600,00');
+    expect(textoLimpo()).not.toContain('R$ 23.100,00');
+  });
+
+  it('IRRF informado em só um mês fecha com o total', () => {
+    render(<PfVinculada />);
+    preencher('Dividendos de Jan', '100000');
+    preencher('IRRF de Jan', '10000');
+    preencher('Dividendos de Fev', '100000');
+
+    expect(textoLimpo()).toContain('R$ 20.000,00');
+    expect(textoLimpo()).not.toContain('R$ 12.500,00');
   });
 });
