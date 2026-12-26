@@ -155,9 +155,10 @@ export function DataGrid<T extends Record<string, unknown>>({
     return key.includes('.')
       ? key
           .split('.')
-          .reduce<
-            Record<string, unknown> | undefined
-          >((obj, k) => obj?.[k] as Record<string, unknown> | undefined, row as unknown as Record<string, unknown>)
+          .reduce<Record<string, unknown> | undefined>(
+            (obj, k) => obj?.[k] as Record<string, unknown> | undefined,
+            row as unknown as Record<string, unknown>
+          )
       : row[key as keyof T];
   };
   const toggleColumn = (columnKey: string) =>
@@ -211,6 +212,7 @@ export function DataGrid<T extends Record<string, unknown>>({
           <div className="flex items-center gap-2">
             {onRefresh && (
               <button
+                aria-label="Atualizar"
                 onClick={onRefresh}
                 disabled={loading}
                 className="p-2 hover:bg-muted rounded-lg text-muted-foreground disabled:opacity-50"

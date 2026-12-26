@@ -62,7 +62,7 @@ export const DREStatement = ({
                 <TrendingUp className="h-7 w-7" />
               </div>
               <div>
-                <CardTitle className="text-5xl font-black tracking-tighter leading-none mb-1">
+                <CardTitle className="text-3xl sm:text-5xl font-black tracking-tighter leading-none mb-1">
                   Demonstração do Resultado
                 </CardTitle>
                 <CardDescription className="text-lg font-medium opacity-70">
@@ -172,16 +172,16 @@ export const DREStatement = ({
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="bg-card/[0.02] border-b border-line">
-                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                       Ref.
                     </th>
-                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                       Descrição Detalhada
                     </th>
-                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                       Valor Realizado
                     </th>
-                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                       Análise (AV)
                     </th>
                   </tr>
@@ -204,7 +204,7 @@ export const DREStatement = ({
                         linha.codigo === '99' ? 'bg-warning/5 border-l-4 border-l-warning' : ''
                       )}
                     >
-                      <td className="p-6 text-[11px] font-mono text-muted-foreground/40 group-hover:text-primary transition-colors">
+                      <td className="p-6 text-[11px] font-mono text-muted-foreground/80 group-hover:text-primary transition-colors">
                         {linha.codigo}
                       </td>
                       <td
@@ -257,7 +257,7 @@ export const DREStatement = ({
                               )}
                             />
                           </div>
-                          <span className="text-xs font-black tabular-nums text-muted-foreground/60 w-10">
+                          <span className="text-xs font-black tabular-nums text-muted-foreground/80 w-10">
                             {linha.percentual.toFixed(1)}%
                           </span>
                         </div>

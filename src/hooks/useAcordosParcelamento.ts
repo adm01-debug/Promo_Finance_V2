@@ -70,7 +70,7 @@ export function useAcordosParcelamento() {
       }> = [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
-      let dataVencimento = parseISO(data.data_primeiro_vencimento);
+      const primeiroVencimento = parseISO(data.data_primeiro_vencimento);
 
       for (let i = 1; i <= data.numero_parcelas; i++) {
         // A sobra dos centavos vai para as PRIMEIRAS parcelas: 100,00 em 3
@@ -80,11 +80,9 @@ export function useAcordosParcelamento() {
         parcelas.push({
           numero_parcela: i,
           valor: valorParcelaAjustado,
-          data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
+          data_vencimento: format(addMonths(primeiroVencimento, i - 1), 'yyyy-MM-dd'),
           status: 'pendente',
         });
-
-        dataVencimento = addMonths(dataVencimento, 1);
       }
 
       // Escrita única e transacional (public.criar_acordo_parcelamento): numera

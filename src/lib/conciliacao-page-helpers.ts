@@ -10,6 +10,7 @@ import {
 } from '@/lib/transaction-matcher';
 import type { ImportReport } from '@/components/conciliacao/RelatorioImportacaoDialog';
 import { toLocalDate } from '@/lib/formatters';
+import { paginarTudo } from '@/lib/paginar-postgrest';
 
 export interface TransacaoImportada extends TransacaoOFX {
   conciliada: boolean;
@@ -129,19 +130,16 @@ export async function carregarTransacoesBanco(
       return null;
     }
     if (!conta) return [];
-    const { data, error } = await supabase
-      .from('transacoes_bancarias')
-      .select('*')
-      .eq('conta_bancaria_id', contaId)
-      .limit(500)
-      .order('data', { ascending: false });
+    const transacoes = await paginarTudo(
+      supabase
+        .from('transacoes_bancarias')
+        .select('*', { count: 'exact' })
+        .eq('conta_bancaria_id', contaId)
+        .order('data', { ascending: false })
+        .order('id')
+    );
 
-    if (error) {
-      toast.error('Erro ao carregar transações');
-      return null;
-    }
-
-    return (data || []).map((t) => ({
+    return transacoes.map((t) => ({
       id: t.id,
       // `transacoes_bancarias.data` é DATE: o PostgREST devolve "2026-09-13",
       // e `new Date` interpreta isso como meia-noite UTC. Em Brasília (UTC-3)

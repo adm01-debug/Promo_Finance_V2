@@ -28,7 +28,7 @@ export function SortableHeader({
       variant="ghost"
       size="sm"
       className={cn(
-        'gap-1 -ml-3 h-8 text-caption text-muted-foreground/60 hover:text-foreground',
+        'gap-1 -ml-3 h-8 text-caption text-muted-foreground/80 hover:text-foreground',
         className
       )}
       onClick={() => onSort(sortKey)}

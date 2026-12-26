@@ -158,7 +158,7 @@ export default function Cobrancas() {
               Inadimplência
             </span>
           </h1>
-          <p className="text-lg font-medium text-muted-foreground/70 mt-2 italic max-w-2xl">
+          <p className="text-lg font-medium text-muted-foreground/80 mt-2 italic max-w-2xl">
             Régua de cobrança neuro-automatizada e gestão de inadimplência estratégica 10/10.
           </p>
         </div>

@@ -14,7 +14,7 @@ export default function RetencoesFontePage() {
         <PageHeader
           title="Retenções na Fonte"
           subtitle="Controle centralizado de IRRF, CSRF, INSS, ISS e novos tributos CBS/IBS."
-          badge="Cash-Out Management"
+          badge="Gestão de saídas"
           icon={Receipt}
           gradientFrom="from-destructive/80"
           gradientVia="via-primary"
