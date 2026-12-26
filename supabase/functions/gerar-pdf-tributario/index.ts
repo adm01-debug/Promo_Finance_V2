@@ -212,13 +212,25 @@ Deno.serve(
       doc.text(splitJust, 15, resumoY + 10);
 
       if (decisao?.alertas?.length > 0) {
+        // Abaixo da justificativa: em y fixo os alertas caíam sobre a tabela.
+        let y = resumoY + 10 + splitJust.length * 5 + 6;
+        if (y > 270) {
+          doc.addPage();
+          y = 20;
+        }
         doc.setFontSize(12);
         doc.setTextColor(180, 83, 9);
-        doc.text('Alertas:', 15, 70);
+        doc.text('Alertas:', 15, y);
+        y += 8;
         doc.setFontSize(9);
-        decisao.alertas.forEach((alerta: string, i: number) => {
+        decisao.alertas.forEach((alerta: string) => {
           const split = doc.splitTextToSize(`• ${alerta}`, pageWidth - 30);
-          doc.text(split, 15, 78 + i * 10);
+          if (y + split.length * 5 > 285) {
+            doc.addPage();
+            y = 20;
+          }
+          doc.text(split, 15, y);
+          y += split.length * 5 + 2;
         });
       }
 
