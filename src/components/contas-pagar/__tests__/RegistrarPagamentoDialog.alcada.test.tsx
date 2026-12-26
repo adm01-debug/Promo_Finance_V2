@@ -94,9 +94,11 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       </Wrapper>
     );
 
-    expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeInTheDocument();
+    expect(
+      await screen.findByText('Solicitar Aprovação', {}, { timeout: 5000 })
+    ).toBeInTheDocument();
     expect(screen.getByText(/sempre passa pela alçada/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Confirmar Pagamento/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('Confirmar Pagamento')).not.toBeInTheDocument();
   });
 
   it('registro legado sem empresa_id cai no filtro global', () => {

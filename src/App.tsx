@@ -10,8 +10,7 @@ import { KeyboardShortcutsProvider } from '@/components/layout/KeyboardShortcuts
 import { DataPrefetcher } from '@/components/providers/DataPrefetcher';
 import { NavigationTracker } from '@/components/providers/NavigationTracker';
 import { RouteAnnouncer } from '@/components/accessibility/RouteAnnouncer';
-import { ErrorBoundary } from '@/components/error/ErrorBoundary';
-import { PageLoading } from '@/components/ui/loading-skeleton';
+import { ErrorBoundary } from '@/components/error/ErrorBoundary';import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { JobsProvider } from '@/contexts/JobsContext';
