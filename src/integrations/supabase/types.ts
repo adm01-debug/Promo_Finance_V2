@@ -19657,6 +19657,24 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      vw_navegacao_7d: {
+        Row: {
+          permanencia_media_ms: number | null
+          url: string | null
+          visitas: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      vw_navegacao_voltar_7d: {
+        Row: {
+          metodo: string | null
+          origem: string | null
+          voltas: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       vw_gastos_centro_custo: {
         Row: {
           categoria: string | null
