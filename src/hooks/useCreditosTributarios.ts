@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa, idsDoEscopo } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import { todayISOLocal } from '@/lib/formatters';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 
 export interface CreditoTributario {
   id: string;
@@ -308,7 +308,7 @@ export function useCreditosTributarios(empresaIdParam?: string) {
       const dataEmissao = nf.data_emissao ?? '';
 
       // Determinar alíquotas baseado no ano
-      const ano = new Date(dataEmissao).getFullYear();
+      const ano = parseDateOnly(dataEmissao).getFullYear();
       let aliquotaCBS = 0,
         aliquotaIBS = 0;
 

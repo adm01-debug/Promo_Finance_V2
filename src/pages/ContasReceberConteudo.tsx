@@ -15,6 +15,7 @@ import { ContasReceberConteudoConteudo } from './ContasReceberConteudoConteudo';
 import { ContasReceberConteudoConteudo2 } from './ContasReceberConteudoConteudo2';
 import { ContasReceberConteudoConteudo3 } from './ContasReceberConteudoConteudo3';
 import type { ContasReceberConteudoProps } from './ContasReceberConteudo.types';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 export function ContasReceberConteudo({
   headerActions,
@@ -44,6 +45,8 @@ export function ContasReceberConteudo({
   handleViewConta,
   isLoading,
   isUpdating,
+  listaQuery,
+  kpisQuery,
   pageSize,
   currentPage,
   totalPages,
@@ -104,14 +107,20 @@ export function ContasReceberConteudo({
       <PageHeader
         title="Contas a Receber"
         subtitle="Monitore ativos financeiros e maximize a eficiência do capital de giro."
-        badge="Receivables Governance"
+        badge="Gestão de recebíveis"
         showEmpresaSwitcher
         actions={headerActions}
         showUxValidator
       />
 
       <motion.div variants={itemVariants}>
-        <ContasReceberKPIs {...kpis} onKpiClick={handleKpiClick} />
+        <QueryBoundary
+          queries={kpisQuery}
+          renderWhileLoading
+          errorTitle="Não foi possível carregar os totais a receber"
+        >
+          <ContasReceberKPIs {...kpis} onKpiClick={handleKpiClick} />
+        </QueryBoundary>
       </motion.div>
 
       <ContasReceberConteudoConteudo2
@@ -136,36 +145,42 @@ export function ContasReceberConteudo({
         setAdvancedFilters={setAdvancedFilters}
       />
 
-      <ContasReceberConteudoConteudo
-        viewMode={viewMode}
-        sortedContas={sortedContas}
-        handleViewConta={handleViewConta}
-        isLoading={isLoading}
-        isUpdating={isUpdating}
-        pageSize={pageSize}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        totalCount={totalCount}
-        setCurrentPage={setCurrentPage}
-        handlePageSizeChange={handlePageSizeChange}
-        isAllSelected={isAllSelected}
-        selectAll={selectAll}
-        sortKey={sortKey}
-        sortDirection={sortDirection}
-        handleSort={handleSort}
-        empresas={empresas}
-        colCount={colCount}
-        contas={contas}
-        setFormOpen={setFormOpen}
-        isSelected={isSelected}
-        toggleSelect={toggleSelect}
-        setEditingConta={setEditingConta}
-        handleOpenDeleteDialog={handleOpenDeleteDialog}
-        setSelectedConta={setSelectedConta}
-        setRecebimentoDialogOpen={setRecebimentoDialogOpen}
-        handleEnviarCobranca={handleEnviarCobranca}
-        handleAplicarDesconto={handleAplicarDesconto}
-      />
+      <QueryBoundary
+        queries={listaQuery}
+        renderWhileLoading
+        errorTitle="Não foi possível carregar as contas a receber"
+      >
+        <ContasReceberConteudoConteudo
+          viewMode={viewMode}
+          sortedContas={sortedContas}
+          handleViewConta={handleViewConta}
+          isLoading={isLoading}
+          isUpdating={isUpdating}
+          pageSize={pageSize}
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalCount={totalCount}
+          setCurrentPage={setCurrentPage}
+          handlePageSizeChange={handlePageSizeChange}
+          isAllSelected={isAllSelected}
+          selectAll={selectAll}
+          sortKey={sortKey}
+          sortDirection={sortDirection}
+          handleSort={handleSort}
+          empresas={empresas}
+          colCount={colCount}
+          contas={contas}
+          setFormOpen={setFormOpen}
+          isSelected={isSelected}
+          toggleSelect={toggleSelect}
+          setEditingConta={setEditingConta}
+          handleOpenDeleteDialog={handleOpenDeleteDialog}
+          setSelectedConta={setSelectedConta}
+          setRecebimentoDialogOpen={setRecebimentoDialogOpen}
+          handleEnviarCobranca={handleEnviarCobranca}
+          handleAplicarDesconto={handleAplicarDesconto}
+        />
+      </QueryBoundary>
 
       <ContaReceberForm
         open={formOpen}

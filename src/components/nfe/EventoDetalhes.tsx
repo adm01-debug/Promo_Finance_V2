@@ -63,6 +63,7 @@ export const EventoDetalhes = ({ evento }: { evento: EventoSefaz }) => {
               {evento.chaveAcesso}
             </code>
             <Button
+              aria-label="Copiar chave de acesso"
               variant="ghost"
               size="sm"
               onClick={() => handleCopy(evento.chaveAcesso!, 'Chave de acesso')}
@@ -80,6 +81,7 @@ export const EventoDetalhes = ({ evento }: { evento: EventoSefaz }) => {
           <div className="flex items-center gap-2">
             <code className="text-sm font-mono">{evento.protocolo}</code>
             <Button
+              aria-label="Copiar protocolo"
               variant="ghost"
               size="sm"
               onClick={() => handleCopy(evento.protocolo!, 'Protocolo')}

@@ -275,6 +275,7 @@ export function BlingProdutosPanel() {
             <div>
               <Label>Nome</Label>
               <Input
+                aria-label="Nome"
                 value={prodForm.nome}
                 onChange={(e) => setProdForm((p) => ({ ...p, nome: e.target.value }))}
               />
@@ -283,6 +284,7 @@ export function BlingProdutosPanel() {
               <div>
                 <Label>Código (SKU)</Label>
                 <Input
+                  aria-label="Código (SKU)"
                   value={prodForm.codigo}
                   onChange={(e) => setProdForm((p) => ({ ...p, codigo: e.target.value }))}
                 />
@@ -290,6 +292,7 @@ export function BlingProdutosPanel() {
               <div>
                 <Label>Preço (R$)</Label>
                 <Input
+                  aria-label="Preço (R$)"
                   type="number"
                   step="0.01"
                   value={prodForm.preco}
@@ -304,7 +307,7 @@ export function BlingProdutosPanel() {
                   value={prodForm.tipo}
                   onValueChange={(v) => setProdForm((p) => ({ ...p, tipo: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -320,7 +323,7 @@ export function BlingProdutosPanel() {
                   value={prodForm.formato}
                   onValueChange={(v) => setProdForm((p) => ({ ...p, formato: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Formato">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

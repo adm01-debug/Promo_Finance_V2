@@ -133,6 +133,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Nome do link *</Label>
               <Input
+                aria-label="Nome do link"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Ex: Venda de Produto X"
@@ -143,6 +144,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
               <div className="space-y-2">
                 <Label>Valor (R$) *</Label>
                 <Input
+                  aria-label="Valor (R$)"
                   type="number"
                   step="0.01"
                   min="0.01"
@@ -154,7 +156,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
               <div className="space-y-2">
                 <Label>Tipo</Label>
                 <Select value={tipoCobranca} onValueChange={setTipoCobranca}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -170,6 +172,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
               <div className="space-y-2">
                 <Label>Dias para vencimento</Label>
                 <Input
+                  aria-label="Dias para vencimento"
                   type="number"
                   min="1"
                   value={diasLimite}
@@ -180,6 +183,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
                 <div className="space-y-2">
                   <Label>Máx. parcelas</Label>
                   <Input
+                    aria-label="Máx. parcelas"
                     type="number"
                     min="2"
                     max="12"
@@ -194,6 +198,7 @@ export function LinkPagamentoDialog({ open, onOpenChange, empresaId }: Props) {
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Descrição do pagamento..."

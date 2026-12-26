@@ -75,7 +75,7 @@ function MiniKPICard({
             <Icon className={cn('h-4 w-4 transition-all duration-300', iconColor)} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 truncate mb-0.5">
+            <p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/80 truncate mb-0.5">
               {label}
             </p>
             <p

@@ -11,6 +11,8 @@ interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /** Mudou, a tela de erro sai: trocar de rota recupera sem recarregar o app. */
+  resetKey?: string;
 }
 
 interface State {
@@ -63,6 +65,10 @@ export class ErrorBoundary extends Component<Props, State> {
       // Mensagem de erro pode embutir o path atual (ex.: falha em /convite/:token).
       data: { message: redactPath(error.message) },
     });
+  }
+
+  public componentDidUpdate(prev: Props) {
+    if (this.state.hasError && prev.resetKey !== this.props.resetKey) this.handleRetry();
   }
 
   private handleReload = () => {
@@ -154,7 +160,7 @@ Component Stack: ${this.state.errorInfo?.componentStack || 'N/A'}
                     {this.state.error.message}
                   </p>
                   {this.state.errorInfo?.componentStack && (
-                    <pre className="mt-2 text-xs text-muted-foreground/70 whitespace-pre-wrap max-h-24 overflow-auto">
+                    <pre className="mt-2 text-xs text-muted-foreground/80 whitespace-pre-wrap max-h-24 overflow-auto">
                       {this.state.errorInfo.componentStack.slice(0, 300)}...
                     </pre>
                   )}

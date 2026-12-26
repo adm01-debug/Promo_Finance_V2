@@ -46,6 +46,7 @@ export function ConfiguracoesAvancadas({
             <div className="space-y-1">
               <Label className="text-xs">Juros ao mês (%)</Label>
               <Input
+                aria-label="Juros ao mês (%)"
                 type="number"
                 step="0.01"
                 min="0"
@@ -58,6 +59,7 @@ export function ConfiguracoesAvancadas({
             <div className="space-y-1">
               <Label className="text-xs">Multa por atraso (%)</Label>
               <Input
+                aria-label="Multa por atraso (%)"
                 type="number"
                 step="0.01"
                 min="0"
@@ -73,6 +75,7 @@ export function ConfiguracoesAvancadas({
             <div className="space-y-1">
               <Label className="text-xs">Desconto (R$)</Label>
               <Input
+                aria-label="Desconto (R$)"
                 type="number"
                 step="0.01"
                 min="0"
@@ -85,6 +88,7 @@ export function ConfiguracoesAvancadas({
             <div className="space-y-1">
               <Label className="text-xs">Dias para desconto</Label>
               <Input
+                aria-label="Dias para desconto"
                 type="number"
                 min="0"
                 value={descontoDias}
@@ -135,6 +139,7 @@ export function SplitCobrancaConfig({
             <div className="space-y-1">
               <Label className="text-xs">Wallet ID Destino</Label>
               <Input
+                aria-label="Wallet ID Destino"
                 value={splitWalletId}
                 onChange={(e) => setSplitWalletId(e.target.value)}
                 placeholder="Ex: d7a1..."
@@ -144,6 +149,7 @@ export function SplitCobrancaConfig({
             <div className="space-y-1">
               <Label className="text-xs">Percentual (%)</Label>
               <Input
+                aria-label="Percentual (%)"
                 type="number"
                 min="0"
                 max="100"

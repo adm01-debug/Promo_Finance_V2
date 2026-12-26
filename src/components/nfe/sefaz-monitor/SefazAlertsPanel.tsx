@@ -163,6 +163,7 @@ export function SefazContingencyAlerts({
                     </div>
                     {!alert.dismissed && (
                       <button
+                        aria-label="Dispensar alerta"
                         onClick={() => onDismiss(alert.id)}
                         className="text-muted-foreground hover:text-foreground"
                       >

@@ -114,6 +114,7 @@ export function RegrasTable({
                   {isEditing && editingRegra ? (
                     <div className="flex items-center gap-1">
                       <Input
+                        aria-label="Nome da regra"
                         value={editingRegra.nome}
                         onChange={(e) => setEditingRegra({ ...editingRegra, nome: e.target.value })}
                         className="h-8"
@@ -148,7 +149,7 @@ export function RegrasTable({
                         })
                       }
                     >
-                      <SelectTrigger className="h-8">
+                      <SelectTrigger aria-label="Tipo de evento" className="h-8">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -179,7 +180,7 @@ export function RegrasTable({
                           setEditingRegra({ ...editingRegra, conta_debito_id: v })
                         }
                       >
-                        <SelectTrigger className="h-7 text-[10px] flex-1">
+                        <SelectTrigger aria-label="Débito" className="h-7 text-[10px] flex-1">
                           <SelectValue placeholder="Débito" />
                         </SelectTrigger>
                         <SelectContent className="max-h-60">
@@ -196,7 +197,7 @@ export function RegrasTable({
                           setEditingRegra({ ...editingRegra, conta_credito_id: v })
                         }
                       >
-                        <SelectTrigger className="h-7 text-[10px] flex-1">
+                        <SelectTrigger aria-label="Crédito" className="h-7 text-[10px] flex-1">
                           <SelectValue placeholder="Crédito" />
                         </SelectTrigger>
                         <SelectContent className="max-h-60">
@@ -233,6 +234,7 @@ export function RegrasTable({
                   {isEditing && editingRegra ? (
                     <div className="flex items-center gap-1 justify-end">
                       <Input
+                        aria-label="Prioridade"
                         type="number"
                         value={editingRegra.prioridade}
                         onChange={(e) =>
@@ -263,7 +265,11 @@ export function RegrasTable({
                   )}
                 </TableCell>
                 <TableCell className="text-center">
-                  <Switch checked={r.ativo} onCheckedChange={(v) => onToggleAtivo(r.id, v)} />
+                  <Switch
+                    aria-label="Regra ativa"
+                    checked={r.ativo}
+                    onCheckedChange={(v) => onToggleAtivo(r.id, v)}
+                  />
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-1">
