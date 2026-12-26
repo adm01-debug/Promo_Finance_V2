@@ -39,7 +39,6 @@ export interface ResumoConciliacao {
   percentualAcuracia: number;
 }
 
-
 /**
  * `auditoria_tributaria.empresa_id` e NOT NULL: quando a tela nao tem empresa
  * selecionada, cai para a primeira empresa cadastrada em vez de falhar.
@@ -229,9 +228,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       data: { user },
     } = await supabase.auth.getUser();
 
-    const empresaAuditoria = await resolverEmpresaIdAuditoria(
-      empresaValida ? empresaId! : null
-    );
+    const empresaAuditoria = await resolverEmpresaIdAuditoria(empresaValida ? empresaId! : null);
     if (!empresaAuditoria) {
       toast.error('Nenhuma empresa encontrada para registrar a justificativa');
       return;

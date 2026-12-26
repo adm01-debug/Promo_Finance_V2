@@ -30,7 +30,6 @@ const ROTULO_DECISAO: Record<DecisaoDivergencia, string> = {
   corrigido: 'Corrigido',
 };
 
-
 /**
  * `auditoria_tributaria.empresa_id` e NOT NULL. A divergencia normalmente ja
  * traz a empresa; quando nao traz, herda da conta bancaria vinculada.
