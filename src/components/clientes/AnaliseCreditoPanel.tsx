@@ -1,43 +1,21 @@
 import { useState, type ReactNode } from 'react';
-import { AlertTriangle, CheckCircle2, FileSearch, Send, Unlink, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FileSearch, Send, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Textarea } from '@/components/ui/textarea';
-import { parseCurrency } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import {
+  MODO_FISCAL_LABEL,
+  MOTIVO_RECUSA_LABEL,
   useAnalisesCredito,
   type AnaliseCredito,
   type FiltroAnaliseCredito,
 } from '@/hooks/useAnalisesCredito';
-
-const formatBRL = (v: number | null | undefined) =>
-  typeof v === 'number' ? v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '—';
-
-const formatData = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleDateString('pt-BR') : '—';
-
-/** Valor em pt-BR ("1.500,00") ou plano ("1500.5"); null quando vazio/inválido. */
-function parseValorBRL(texto: string): number | null {
-  if (!texto.trim()) return null;
-  // Parser único do sistema: recusa separador ambíguo ("1,500.00") em vez de
-  // gravar um limite mil vezes menor.
-  const n = parseCurrency(texto, 'BRL');
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
+import { formatBRL, formatData, formatPercentual } from './analiseCredito.utils';
+import { AvisoMargem } from './AvisoMargem';
+import { DialogoAnalise, type DialogoState, type ModoDialogo } from './DialogoAnaliseCredito';
 
 const formatCnpj = (cnpj: string | null) =>
   cnpj && cnpj.length === 14
@@ -61,17 +39,15 @@ const STATUS_CLASS: Record<AnaliseCredito['status'], string> = {
 /** Mesmo prazo da edge function: aviso 'pendente' recém-gravado pode estar em curso. */
 const CALLBACK_EM_CURSO_MS = 2 * 60_000;
 
+const modoFiscalNaoAvisado = (analise: AnaliseCredito) =>
+  analise.modo_fiscal_callback_status === 'falhou' ||
+  analise.modo_fiscal_callback_status === 'pendente';
+
 const podeReenviar = (analise: AnaliseCredito, desvioRelogioMs = 0) =>
   analise.callback_status === 'falhou' ||
+  (analise.callback_status === 'enviado' && modoFiscalNaoAvisado(analise)) ||
   (analise.callback_status === 'pendente' &&
     Date.now() + desvioRelogioMs - Date.parse(analise.decidido_em ?? '') >= CALLBACK_EM_CURSO_MS);
-
-type ModoDialogo = 'aprovar' | 'reprovar' | 'dados';
-
-interface DialogoState {
-  modo: ModoDialogo;
-  analise: AnaliseCredito;
-}
 
 export function AnaliseCreditoPanel() {
   const [filtro, setFiltro] = useState<FiltroAnaliseCredito>('pendente');
@@ -87,6 +63,8 @@ export function AnaliseCreditoPanel() {
     isDecidindo,
     atualizarDados,
     isAtualizando,
+    alterarModoFiscal,
+    isAlterandoModoFiscal,
     reenviarCallback,
     isReenviando,
   } = useAnalisesCredito(filtro);
@@ -148,13 +126,16 @@ export function AnaliseCreditoPanel() {
       {dialogo && (
         <DialogoAnalise
           estado={dialogo}
-          ocupado={isDecidindo || isAtualizando}
+          ocupado={isDecidindo || isAtualizando || isAlterandoModoFiscal}
           onFechar={() => setDialogo(null)}
           onDecidir={(input) => {
             decidir(input, { onSuccess: () => setDialogo(null) });
           }}
           onAtualizar={(input) => {
             atualizarDados(input, { onSuccess: () => setDialogo(null) });
+          }}
+          onAlterarModoFiscal={(input) => {
+            alterarModoFiscal(input, { onSuccess: () => setDialogo(null) });
           }}
         />
       )}
@@ -177,6 +158,11 @@ function AnaliseCard({
 }) {
   const decidida = analise.status === 'aprovado' || analise.status === 'reprovado';
   const cnpja = analise.dados_cnpja;
+  const naoAvisado =
+    decidida && (analise.callback_status !== 'enviado' || modoFiscalNaoAvisado(analise));
+  const mudancas = (analise.historico ?? [])
+    .filter((h) => h.acao === 'modo_fiscal_alterado')
+    .sort((a, b) => a.criado_em.localeCompare(b.criado_em));
 
   return (
     <Card>
@@ -199,18 +185,16 @@ function AnaliseCard({
           <Badge variant="outline" className={cn('font-semibold', STATUS_CLASS[analise.status])}>
             {STATUS_LABEL[analise.status]}
           </Badge>
-          {decidida && analise.callback_status !== 'enviado' && (
+          {naoAvisado && (
             <Badge variant="destructive" title={analise.callback_erro ?? undefined}>
               Champions não avisado
             </Badge>
           )}
-          {decidida &&
-            analise.callback_status !== 'enviado' &&
-            podeReenviar(analise, desvioRelogioMs) && (
-              <Button size="sm" variant="outline" onClick={onReenviar} disabled={reenviando}>
-                <Send className="h-4 w-4 mr-1" /> Reenviar ao Champions
-              </Button>
-            )}
+          {naoAvisado && podeReenviar(analise, desvioRelogioMs) && (
+            <Button size="sm" variant="outline" onClick={onReenviar} disabled={reenviando}>
+              <Send className="h-4 w-4 mr-1" /> Reenviar ao Champions
+            </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
@@ -229,7 +213,14 @@ function AnaliseCard({
               .filter(Boolean)
               .join(' · ') || '—'}
           </Linha>
+          <Linha rotulo="Modo fiscal sugerido pelo vendedor">
+            {analise.modo_fiscal_sugerido
+              ? MODO_FISCAL_LABEL[analise.modo_fiscal_sugerido]
+              : 'não informado'}
+          </Linha>
         </div>
+
+        <AvisoMargem analise={analise} />
 
         {analise.alertas.length > 0 && (
           <ul className="space-y-1">
@@ -254,10 +245,26 @@ function AnaliseCard({
           <p className="text-xs text-muted-foreground">
             Decidido em {formatData(analise.decidido_em)}
             {analise.status === 'aprovado'
-              ? ` · limite ${formatBRL(analise.limite_aprovado)}${analise.parcelas_max ? ` · até ${analise.parcelas_max}x` : ''}`
-              : ''}
+              ? ` · limite ${formatBRL(analise.limite_aprovado)}${analise.parcelas_max ? ` · até ${analise.parcelas_max}x` : ''}${analise.sinal_percentual != null ? ` · sinal ${formatPercentual(analise.sinal_percentual)}` : ''}${analise.modo_fiscal ? ` · ${MODO_FISCAL_LABEL[analise.modo_fiscal]}` : ''}`
+              : analise.motivo_recusa
+                ? ` · ${MOTIVO_RECUSA_LABEL[analise.motivo_recusa]}`
+                : ''}
             {analise.parecer ? ` · ${analise.parecer}` : ''}
           </p>
+        )}
+
+        {mudancas.map((h) => (
+          <p key={h.id} className="text-xs text-muted-foreground">
+            Modo fiscal mudou em {formatData(h.criado_em)}:{' '}
+            {h.modo_fiscal_anterior ? MODO_FISCAL_LABEL[h.modo_fiscal_anterior] : '—'} →{' '}
+            {h.modo_fiscal ? MODO_FISCAL_LABEL[h.modo_fiscal] : '—'} · {h.motivo}
+          </p>
+        ))}
+
+        {analise.status === 'aprovado' && (
+          <Button size="sm" variant="outline" onClick={() => onAbrir('modo_fiscal')}>
+            Mudar modo fiscal
+          </Button>
         )}
 
         {!decidida && !analise.cnpj && (
@@ -292,202 +299,5 @@ function Linha({ rotulo, children }: { rotulo: string; children: ReactNode }) {
       <span className="text-muted-foreground">{rotulo}: </span>
       <span>{children}</span>
     </p>
-  );
-}
-
-function DialogoAnalise({
-  estado,
-  ocupado,
-  onFechar,
-  onDecidir,
-  onAtualizar,
-}: {
-  estado: DialogoState;
-  ocupado: boolean;
-  onFechar: () => void;
-  onDecidir: (input: {
-    analiseId: string;
-    decisao: 'aprovado' | 'reprovado';
-    limiteAprovado?: number | null;
-    parcelasMax?: number | null;
-    parecer?: string | null;
-  }) => void;
-  onAtualizar: (input: {
-    analiseId: string;
-    cnpj?: string | null;
-    escavador?: string | null;
-    consultaFinanceira?: string | null;
-    desvincularCliente?: boolean;
-  }) => void;
-}) {
-  const { modo, analise } = estado;
-  // Pré-preenchido no formato do campo ("1.500,75"): o parser é estrito e
-  // recusaria o ponto decimal do JavaScript, travando a aprovação.
-  const [limite, setLimite] = useState<string>(
-    analise.valor_pedido != null
-      ? analise.valor_pedido.toLocaleString('pt-BR', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-      : ''
-  );
-  const [parcelas, setParcelas] = useState<string>('1');
-  const [parecer, setParecer] = useState<string>('');
-  const [cnpj, setCnpj] = useState<string>(analise.cnpj ?? '');
-  const [escavador, setEscavador] = useState<string>(analise.dados_escavador?.resumo ?? '');
-  const [consulta, setConsulta] = useState<string>(analise.dados_consulta_financeira?.resumo ?? '');
-
-  // Texto digitado que não vira valor bloqueia a aprovação (ex.: "1.500,00" mal colado).
-  const limiteInvalido =
-    modo === 'aprovar' && limite.trim() !== '' && parseValorBRL(limite) === null;
-
-  const titulo =
-    modo === 'aprovar'
-      ? 'Aprovar crédito'
-      : modo === 'reprovar'
-        ? 'Reprovar crédito'
-        : 'Registrar consultas';
-
-  const confirmar = () => {
-    if (modo === 'dados') {
-      // Só o que o analista mexeu vai na requisição; campo intocado não
-      // sobrescreve o que outro analista salvou enquanto o diálogo estava aberto.
-      const mudou = (atual: string, inicial: string) =>
-        atual.trim() !== inicial.trim() ? atual.trim() || null : undefined;
-      onAtualizar({
-        analiseId: analise.id,
-        cnpj: mudou(cnpj, analise.cnpj ?? ''),
-        escavador: mudou(escavador, analise.dados_escavador?.resumo ?? ''),
-        consultaFinanceira: mudou(consulta, analise.dados_consulta_financeira?.resumo ?? ''),
-      });
-      return;
-    }
-    const parcelasNum = Number(parcelas);
-    onDecidir({
-      analiseId: analise.id,
-      decisao: modo === 'aprovar' ? 'aprovado' : 'reprovado',
-      limiteAprovado: modo === 'aprovar' ? parseValorBRL(limite) : null,
-      parcelasMax:
-        modo === 'aprovar' && Number.isInteger(parcelasNum) && parcelasNum > 0 ? parcelasNum : null,
-      parecer: parecer.trim() || null,
-    });
-  };
-
-  return (
-    <Dialog open onOpenChange={(open) => !open && onFechar()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{titulo}</DialogTitle>
-          <DialogDescription>
-            {analise.cliente_empresa || analise.cliente_nome} · pedido{' '}
-            {analise.pedido_numero ?? analise.referencia_externa} ·{' '}
-            {formatBRL(analise.valor_pedido)}
-          </DialogDescription>
-        </DialogHeader>
-
-        {modo === 'dados' && (
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <Label htmlFor="credito-cnpj">CNPJ (reconsulta o CNPJ.já ao salvar)</Label>
-              <Input
-                id="credito-cnpj"
-                value={cnpj}
-                onChange={(e) => setCnpj(e.target.value)}
-                placeholder="00.000.000/0000-00"
-              />
-            </div>
-            {analise.cliente_id && (
-              <div className="space-y-1">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => onAtualizar({ analiseId: analise.id, desvincularCliente: true })}
-                  disabled={ocupado}
-                >
-                  <Unlink className="h-4 w-4 mr-1" /> Desvincular cadastro
-                </Button>
-                <p className="text-xs text-muted-foreground">
-                  Solta o cadastro de cliente ligado a esta análise (não altera o cadastro). Use
-                  quando o vínculo veio do e-mail e o cadastro é de outro cliente.
-                </p>
-              </div>
-            )}
-            <div className="space-y-1">
-              <Label htmlFor="credito-escavador">Escavador (processos, protestos)</Label>
-              <Textarea
-                id="credito-escavador"
-                value={escavador}
-                onChange={(e) => setEscavador(e.target.value)}
-                rows={3}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="credito-consulta">Consulta financeira (Serasa/SCR/referências)</Label>
-              <Textarea
-                id="credito-consulta"
-                value={consulta}
-                onChange={(e) => setConsulta(e.target.value)}
-                rows={3}
-              />
-            </div>
-          </div>
-        )}
-
-        {modo === 'aprovar' && (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1">
-              <Label htmlFor="credito-limite">Limite aprovado (R$)</Label>
-              <Input
-                id="credito-limite"
-                inputMode="decimal"
-                value={limite}
-                onChange={(e) => setLimite(e.target.value)}
-                aria-invalid={limiteInvalido}
-              />
-              {limiteInvalido && (
-                <p className="text-xs text-destructive">Informe um valor válido, ex.: 1.500,00</p>
-              )}
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="credito-parcelas">Parcelas (máx.)</Label>
-              <Input
-                id="credito-parcelas"
-                inputMode="numeric"
-                value={parcelas}
-                onChange={(e) => setParcelas(e.target.value)}
-              />
-            </div>
-          </div>
-        )}
-
-        {modo !== 'dados' && (
-          <div className="space-y-1">
-            <Label htmlFor="credito-parecer">
-              Parecer {modo === 'reprovar' ? '(motivo — vai para o vendedor)' : '(opcional)'}
-            </Label>
-            <Textarea
-              id="credito-parecer"
-              value={parecer}
-              onChange={(e) => setParecer(e.target.value)}
-              rows={3}
-            />
-          </div>
-        )}
-
-        <DialogFooter>
-          <Button variant="outline" onClick={onFechar} disabled={ocupado}>
-            Cancelar
-          </Button>
-          <Button
-            onClick={confirmar}
-            disabled={ocupado || limiteInvalido || (modo === 'reprovar' && !parecer.trim())}
-            variant={modo === 'reprovar' ? 'destructive' : 'default'}
-          >
-            {ocupado ? 'Enviando…' : titulo}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 }
