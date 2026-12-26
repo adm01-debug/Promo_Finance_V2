@@ -71,9 +71,12 @@ export function calcularReformaTributaria(input: InputReforma): ResultadoRegime 
   // Tributos residuais em transição (mantidos até saírem)
   const pisAntigo = receita * 0.0165 * fase.pisResidual;
   const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;
+  const icmsAliq = input.aliquotaIcms ?? 0.18;
+  const issAliq = input.aliquotaIss ?? 0.05;
   const icmsResidual =
-    receita * 0.18 * fase.icmsResidual * (1 - input.receitas.percentualServicos / 100);
-  const issResidual = receita * 0.05 * fase.issResidual * (input.receitas.percentualServicos / 100);
+    receita * icmsAliq * fase.icmsResidual * (1 - input.receitas.percentualServicos / 100);
+  const issResidual =
+    receita * issAliq * fase.issResidual * (input.receitas.percentualServicos / 100);
 
   if (fase.pisResidual > 0)
     push(memoria, {
@@ -140,14 +143,14 @@ export function calcularReformaTributaria(input: InputReforma): ResultadoRegime 
       nome: 'ICMS residual',
       valor: icmsResidual,
       base: receita,
-      aliquotaEfetiva: 0.18 * fase.icmsResidual,
+      aliquotaEfetiva: icmsAliq * fase.icmsResidual,
       formula: 'transição',
     },
     {
       nome: 'ISS residual',
       valor: issResidual,
       base: receita,
-      aliquotaEfetiva: 0.05 * fase.issResidual,
+      aliquotaEfetiva: issAliq * fase.issResidual,
       formula: 'transição',
     },
     {
