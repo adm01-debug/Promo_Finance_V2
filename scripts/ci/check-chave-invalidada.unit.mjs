@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analisar, orfas, EXCECOES } from './check-chave-invalidada.mjs';
+import { analisar, orfas, EXCECOES, IGNORAR } from './check-chave-invalidada.mjs';
 
 const ARQUIVO_A = 'src/a.tsx';
 const ARQUIVO_B = 'src/b.tsx';
@@ -86,4 +86,12 @@ test('169: exceção documentada não vira erro, exceção nova vira', () => {
     fontes({ [ARQUIVO_A]: `qc.invalidateQueries({ queryKey: ['chave-nova'] });` })
   );
   assert.equal(orfas(semExcecao, {}).length, 1);
+});
+
+test('169: cópia selada em src/vendor/ fica fora da varredura', () => {
+  const ignora = (caminho) => IGNORAR.some((r) => r.test(caminho));
+  assert.equal(ignora('src/vendor/promo-tarefas/hooks/tasks/useAvisosTarefa.ts'), true);
+  assert.equal(ignora('src\\vendor\\promo-tarefas\\hooks\\tasks\\useAvisosTarefa.ts'), true);
+  assert.equal(ignora('src/hooks/useVendorDeFornecedor.ts'), false);
+  assert.equal(ignora('src/pages/Tarefas.tsx'), false);
 });

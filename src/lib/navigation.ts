@@ -61,6 +61,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/orcamento-evento': { label: 'Orçamento vs Realizado' },
   '/contratos': { label: 'Contratos' },
   '/compras': { label: 'Gestão de Compras' },
+  '/tarefas': { label: 'Tarefas' },
   '/vendedores': { label: 'Vendedores' },
   '/pix-hub': { label: 'Hub PIX' },
   '/comprovante-ocr': { label: 'OCR de Comprovantes' },

@@ -51,6 +51,16 @@
     "src/lib/compras/conferencia-pedido.ts",
     "src/lib/compras/conferencia-recebimento.ts",
     "src/lib/compras/pedidos.ts",
-    "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx"
+    "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
+    "src/vendor/promo-tarefas/components/tasks/list/prazoCompleto.ts",
+    "src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx",
+    "src/vendor/promo-tarefas/components/tasks/shared/DateLabel.tsx",
+    "src/vendor/promo-tarefas/components/tasks/shared/TaskCheckbox.tsx",
+    "src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts",
+    "src/vendor/promo-tarefas/hooks/tasks/useWorkItemDraft.ts",
+    "src/vendor/promo-tarefas/hooks/tasks/workItemBoardGroups.ts",
+    "src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
+    "src/vendor/promo-tarefas/test/mocks/supabase.ts",
+    "src/vendor/promo-tarefas/test/mocks/tarefas.ts"
   ]
 }
