@@ -50,9 +50,6 @@
       "type": "number"
     }
   },
-  "required": [
-    "event",
-    "data"
-  ],
+  "required": ["event", "data"],
   "additionalProperties": false
 }
