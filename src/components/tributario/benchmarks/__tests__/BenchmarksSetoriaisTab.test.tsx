@@ -13,9 +13,16 @@ if (!Element.prototype.scrollIntoView) {
 }
 
 const mutateCriar = vi.fn();
+const refetch = vi.fn();
 const mutateAtualizar = vi.fn();
 const mutateExcluir = vi.fn();
-let estado: { data: unknown[]; isLoading: boolean; isError: boolean; error: unknown } = {
+let estado: {
+  data: unknown[];
+  isLoading: boolean;
+  isError: boolean;
+  error: unknown;
+  refetch?: () => void;
+} = {
   data: [],
   isLoading: false,
   isError: false,
@@ -85,11 +92,14 @@ describe('BenchmarksSetoriaisTab', () => {
     const { rerender } = render(<BenchmarksSetoriaisTab />);
     expect(screen.getByLabelText('Carregando benchmarks')).toBeInTheDocument();
 
-    estado = { data: [], isLoading: false, isError: true, error: new Error('boom') };
+    estado = { data: [], isLoading: false, isError: true, error: new Error('boom'), refetch };
     rerender(<BenchmarksSetoriaisTab />);
     expect(
-      screen.getByText(/Não foi possível carregar os benchmarks setoriais: boom/)
+      screen.getByText('Não foi possível carregar os benchmarks setoriais')
     ).toBeInTheDocument();
+    expect(screen.getByText(/boom/)).toBeInTheDocument();
+    screen.getByRole('button', { name: /Tentar novamente/ }).click();
+    expect(refetch).toHaveBeenCalledTimes(1);
 
     estado = { data: [], isLoading: false, isError: false, error: null };
     rerender(<BenchmarksSetoriaisTab />);
