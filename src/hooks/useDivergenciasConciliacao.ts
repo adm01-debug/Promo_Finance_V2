@@ -31,30 +31,24 @@ const ROTULO_DECISAO: Record<DecisaoDivergencia, string> = {
 };
 
 /**
- * `auditoria_tributaria.empresa_id` e NOT NULL. A divergencia normalmente ja
- * traz a empresa; quando nao traz, herda da conta bancaria vinculada.
+ * Empresa da trilha (`auditoria_tributaria.empresa_id` é obrigatória): a da divergência
+ * ou a da conta bancária dela. Sem nenhuma das duas, recusa: gravar a decisão na
+ * trilha de outra empresa seria pior que não gravar.
  */
 async function resolverEmpresaId(divergencia: Divergencia | null): Promise<string> {
   if (divergencia?.empresa_id) return divergencia.empresa_id;
 
   if (divergencia?.conta_bancaria_id) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('contas_bancarias')
       .select('empresa_id')
       .eq('id', divergencia.conta_bancaria_id)
       .maybeSingle();
+    if (error) throw error;
     if (data?.empresa_id) return data.empresa_id;
   }
 
-  const { data } = await supabase
-    .from('empresas')
-    .select('id')
-    .order('created_at', { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  if (data?.id) return data.id;
-
-  throw new Error('Nenhuma empresa encontrada para registrar a auditoria');
+  throw new Error('a divergência não está ligada a nenhuma empresa');
 }
 
 export function useDivergenciasConciliacao() {
@@ -93,6 +87,8 @@ export function useDivergenciasConciliacao() {
         data: { user },
       } = await supabase.auth.getUser();
 
+      // Antes de gravar: sem empresa não há trilha, e decisão sem trilha não vale.
+      const empresaId = await resolverEmpresaId(atual ?? null);
       const agora = new Date().toISOString();
 
       // O update e a trilha vao na mesma chamada logica: se o update falhar
@@ -104,8 +100,6 @@ export function useDivergenciasConciliacao() {
         .eq('id', id);
 
       if (error) throw error;
-
-      const empresaId = await resolverEmpresaId(atual ?? null);
 
       const { error: erroAuditoria } = await supabase.from('auditoria_tributaria').insert({
         empresa_id: empresaId,
