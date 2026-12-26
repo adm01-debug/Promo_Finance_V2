@@ -179,7 +179,7 @@ export default function OrcamentoEvento() {
         </div>
         <div className="flex items-center gap-2">
           <Select value={filtroStatus} onValueChange={setFiltroStatus}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger aria-label="Filtro: Todos" className="w-[150px]">
               <Filter className="h-4 w-4 mr-2" />
               <SelectValue />
             </SelectTrigger>
@@ -191,7 +191,7 @@ export default function OrcamentoEvento() {
             </SelectContent>
           </Select>
           <Select value={ordenacao} onValueChange={setOrdenacao}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger aria-label="Ordenar" className="w-[160px]">
               <ArrowUpDown className="h-4 w-4 mr-2" />
               <SelectValue />
             </SelectTrigger>

@@ -169,6 +169,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                   <div className="space-y-1.5">
                     <Label className="text-xs font-bold text-muted-foreground">Título</Label>
                     <Input
+                      aria-label="Título"
                       className="h-10 rounded-lg"
                       placeholder="Ex: Meta de Faturamento"
                       value={form.titulo}
@@ -182,7 +183,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         value={form.tipo}
                         onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}
                       >
-                        <SelectTrigger className="h-10 rounded-lg">
+                        <SelectTrigger aria-label="Tipo" className="h-10 rounded-lg">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -198,7 +199,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                         value={form.mes}
                         onValueChange={(v) => setForm((f) => ({ ...f, mes: v }))}
                       >
-                        <SelectTrigger className="h-10 rounded-lg">
+                        <SelectTrigger aria-label="Mês" className="h-10 rounded-lg">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -214,6 +215,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                   <div className="space-y-1.5">
                     <Label className="text-xs font-bold text-muted-foreground">Valor Alvo</Label>
                     <Input
+                      aria-label="Valor Alvo"
                       type="number"
                       className="h-10 rounded-lg font-bold"
                       placeholder="0,00"

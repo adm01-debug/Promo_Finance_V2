@@ -32,25 +32,25 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent border-b border-line bg-card/[0.02]">
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80">
                 Evento / Timestamp
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80">
                 Agente Responsável
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80">
                 Análise de Bloqueio
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80">
                 Match
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80">
                 Contexto do Conflito
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60 text-center">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80 text-center">
                 Idempotency
               </TableHead>
-              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60 text-right">
+              <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/80 text-right">
                 Ações
               </TableHead>
             </TableRow>
@@ -165,7 +165,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                             key={key}
                             className="flex flex-col p-2 bg-card/5 rounded-lg min-w-[80px]"
                           >
-                            <span className="text-[9px] uppercase font-black text-muted-foreground/60">
+                            <span className="text-[9px] uppercase font-black text-muted-foreground/80">
                               {key}
                             </span>
                             <span className="text-[11px] font-bold truncate">
@@ -197,6 +197,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                     </TableCell>
                     <TableCell className="p-6 text-right">
                       <Button
+                        aria-label="Ver detalhes"
                         variant="ghost"
                         size="sm"
                         className="rounded-lg h-10 w-10 p-0 hover:bg-card/10 group-hover:text-primary transition-all"

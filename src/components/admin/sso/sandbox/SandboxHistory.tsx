@@ -112,7 +112,7 @@ export function SandboxHistory({ onReplay }: Props) {
           value={providerId || 'all'}
           onValueChange={(v) => setProviderId(v === 'all' ? '' : v)}
         >
-          <SelectTrigger className="h-9 w-[200px]">
+          <SelectTrigger aria-label="Todos os providers" className="h-9 w-[200px]">
             <SelectValue placeholder="Todos os providers" />
           </SelectTrigger>
           <SelectContent>

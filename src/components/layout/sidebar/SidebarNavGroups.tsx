@@ -171,6 +171,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
               <Tooltip delayDuration={0}>
                 <TooltipTrigger asChild>
                   <button
+                    aria-label={translatedGroupLabel}
                     onClick={() => toggleGroup(group.id)}
                     className={cn(
                       'w-full flex items-center justify-center p-2 rounded-lg transition-colors',

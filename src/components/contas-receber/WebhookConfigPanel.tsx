@@ -98,7 +98,7 @@ export function WebhookConfigPanel() {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 flex items-center gap-2">
+          <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80 flex items-center gap-2">
             <Terminal className="h-3.5 w-3.5" /> Recent Payloads / Logs
           </h4>
           {isLoading && (
@@ -110,7 +110,7 @@ export function WebhookConfigPanel() {
           {logs.length === 0 && !isLoading ? (
             <div className="p-8 text-center bg-card/5 rounded-xl border border-line">
               <Braces className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
-              <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">
+              <p className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Nenhum evento capturado
               </p>
             </div>

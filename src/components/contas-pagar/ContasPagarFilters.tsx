@@ -73,11 +73,14 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
           <div className="flex items-center gap-2 flex-1 min-w-[140px]">
             <Tag className="h-4 w-4 text-primary/40 shrink-0" />
             <Select value={statusFilter} onValueChange={onStatusChange}>
-              <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
+              <SelectTrigger
+                aria-label="Status"
+                className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0"
+              >
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
-                <SelectItem value="all">Global Status</SelectItem>
+                <SelectItem value="all">Todos os status</SelectItem>
                 <SelectItem value="pendente">Pendente</SelectItem>
                 <SelectItem value="vencido">Vencido</SelectItem>
                 <SelectItem value="pago">Pago</SelectItem>
@@ -90,11 +93,14 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
           <div className="flex items-center gap-2 flex-1 min-w-[140px]">
             <Target className="h-4 w-4 text-primary/40 shrink-0" />
             <Select value={centroCustoFilter} onValueChange={onCentroCustoChange}>
-              <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
+              <SelectTrigger
+                aria-label="Centro Custo"
+                className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0"
+              >
                 <SelectValue placeholder="Centro Custo" />
               </SelectTrigger>
               <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
-                <SelectItem value="all">Cost Centers</SelectItem>
+                <SelectItem value="all">Todos os centros de custo</SelectItem>
                 {centrosCusto.map((cc) => (
                   <SelectItem key={cc.id} value={cc.id}>
                     {cc.nome}
@@ -107,11 +113,14 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
           <div className="flex items-center gap-2 flex-1 min-w-[160px]">
             <ShieldAlert className="h-4 w-4 text-warning/40 shrink-0" />
             <Select value={aprovacaoFilter} onValueChange={onAprovacaoChange}>
-              <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
+              <SelectTrigger
+                aria-label="Aprovação"
+                className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0"
+              >
                 <SelectValue placeholder="Aprovação" />
               </SelectTrigger>
               <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
-                <SelectItem value="all">Governance Status</SelectItem>
+                <SelectItem value="all">Todas as aprovações</SelectItem>
                 <SelectItem value="pendente_aprovacao">
                   <div className="flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-warning" />
@@ -129,7 +138,10 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
           <div className="flex items-center gap-2 flex-1 min-w-[160px]">
             <ArrowDownAZ className="h-4 w-4 text-primary/40 shrink-0" />
             <Select value={ordenacao} onValueChange={onOrdenacaoChange}>
-              <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
+              <SelectTrigger
+                aria-label="Ordenar"
+                className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0"
+              >
                 <SelectValue placeholder="Ordenar" />
               </SelectTrigger>
               <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">

@@ -14,7 +14,7 @@ export default function RelatoriosContabeisPage() {
         <PageHeader
           title="Relatórios Contábeis"
           subtitle="Demonstrativos de resultados, balancetes e fluxos de caixa com visão tributária."
-          badge="Business Intelligence"
+          badge="Inteligência de negócio"
           icon={FileBarChart}
           gradientFrom="from-slate-700"
           gradientVia="via-primary"

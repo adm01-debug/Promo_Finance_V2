@@ -23,7 +23,7 @@ export default function Compras() {
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em]">
             <ShoppingCart className="h-3 w-3" />
-            Procurement & Supply Chain
+            Compras e suprimentos
           </div>
           <h1 className="text-5xl font-black tracking-tighter md:text-6xl">
             Gestão de{' '}

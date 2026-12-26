@@ -321,6 +321,7 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
                     </div>
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                       <Button
+                        aria-label="Abrir sugestão"
                         size="sm"
                         variant="ghost"
                         className="h-7 px-2"
@@ -329,6 +330,7 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
                         <ChevronRight className="h-4 w-4" />
                       </Button>
                       <Button
+                        aria-label="Dispensar sugestão"
                         size="sm"
                         variant="ghost"
                         className="h-7 px-2 text-muted-foreground"

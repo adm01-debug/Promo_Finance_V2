@@ -18,6 +18,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
       <div>
         <Label>Nome do provedor *</Label>
         <Input
+          aria-label="Nome do provedor"
           value={form.nome ?? ''}
           onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
           placeholder="Ex: Azure AD - Empresa XYZ"
@@ -52,6 +53,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
           <div>
             <Label>Discovery URL (.well-known/openid-configuration) *</Label>
             <Input
+              aria-label="Discovery URL (.well-known/openid-configuration)"
               value={form.discovery_url ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, discovery_url: e.target.value }))}
               placeholder={preset?.discovery_url_template ?? 'https://...'}
@@ -61,6 +63,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
             <div>
               <Label>Client ID *</Label>
               <Input
+                aria-label="Client ID"
                 value={form.client_id ?? ''}
                 onChange={(e) => setForm((p) => ({ ...p, client_id: e.target.value }))}
               />
@@ -68,6 +71,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
             <div>
               <Label>Nome do secret (Client Secret) *</Label>
               <Input
+                aria-label="Nome do secret (Client Secret)"
                 value={form.client_secret_ref ?? ''}
                 onChange={(e) => setForm((p) => ({ ...p, client_secret_ref: e.target.value }))}
                 placeholder="SSO_AZURE_SECRET"
@@ -86,6 +90,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
           <div>
             <Label>Metadata XML do IdP</Label>
             <Textarea
+              aria-label="Metadata XML do IdP"
               rows={6}
               value={form.metadata_xml ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, metadata_xml: e.target.value }))}
@@ -99,6 +104,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
           <div>
             <Label>SSO URL (SingleSignOnService Location)</Label>
             <Input
+              aria-label="SSO URL (SingleSignOnService Location)"
               value={form.sso_url ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, sso_url: e.target.value }))}
             />
@@ -106,6 +112,7 @@ export function SSOStepConexao({ form, setForm, preset }: Props) {
           <div>
             <Label>Certificado X.509</Label>
             <Textarea
+              aria-label="Certificado X.509"
               rows={4}
               value={form.x509_cert ?? ''}
               onChange={(e) => setForm((p) => ({ ...p, x509_cert: e.target.value }))}

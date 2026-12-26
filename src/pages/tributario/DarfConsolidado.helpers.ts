@@ -1,4 +1,5 @@
 import type { LinhaDebito } from './DarfConsolidado.types';
+import { todayISOLocal } from '@/lib/formatters';
 
 export const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -12,7 +13,7 @@ export const num = (v: string) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-export const competenciaAtual = () => new Date().toISOString().slice(0, 7);
+export const competenciaAtual = () => todayISOLocal().slice(0, 7);
 
 export const novaLinha = (): LinhaDebito => ({
   id: crypto.randomUUID(),

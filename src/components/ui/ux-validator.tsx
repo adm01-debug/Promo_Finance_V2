@@ -207,6 +207,7 @@ export const VisualValidator = () => {
         animate={{ scale: 1 }}
       >
         <Button
+          aria-label="Abrir validador de UX"
           onClick={() => setIsOpen(true)}
           className="h-14 w-14 rounded-full shadow-2xl bg-black text-foreground hover:bg-zinc-900 border border-border premium-button"
         >
