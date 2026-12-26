@@ -81,19 +81,25 @@ export function useUpdateContrato() {
       descricao?: string;
       tipo?: string;
       data_inicio?: string;
-      data_fim?: string;
-      valor_mensal?: number;
-      valor_total?: number;
+      data_fim?: string | null;
+      valor_mensal?: number | null;
+      valor_total?: number | null;
       empresa_id?: string;
       renovacao_automatica?: boolean;
-      numero_contrato?: string;
+      numero_contrato?: string | null;
       status?: string;
       cliente_id?: string | null;
       fornecedor_id?: string | null;
       dias_aviso_renovacao?: number | null;
       observacoes?: string | null;
     }) => {
-      const { error } = await supabase.from('contratos').update(data).eq('id', id);
+      // .single() faz a recusa por RLS (0 linhas) virar erro em vez de falso sucesso.
+      const { error } = await supabase
+        .from('contratos')
+        .update(data)
+        .eq('id', id)
+        .select('id')
+        .single();
       if (error) throw error;
     },
     onSuccess: () => {

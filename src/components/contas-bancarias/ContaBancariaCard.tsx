@@ -51,6 +51,7 @@ interface Props {
   bancoIcon: LucideIcon;
   bancoColor: string;
   onDelete: (conta: ContaBancaria) => void;
+  onEdit: (conta: ContaBancaria) => void;
 }
 
 export function ContaBancariaCard({
@@ -60,6 +61,7 @@ export function ContaBancariaCard({
   bancoIcon: BancoIcon,
   bancoColor,
   onDelete,
+  onEdit,
 }: Props) {
   const [showMapping, setShowMapping] = useState(false);
   const [mapping, setMapping] = useState<MapeamentoExtrato>(() =>
@@ -117,7 +119,7 @@ export function ContaBancariaCard({
                   <RefreshCw className="h-4 w-4 mr-2" />
                   Sincronizar
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onEdit(conta)}>
                   <Edit className="h-4 w-4 mr-2" />
                   Editar
                 </DropdownMenuItem>
