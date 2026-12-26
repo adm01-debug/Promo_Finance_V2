@@ -343,6 +343,7 @@ export function useContasPagarLogic() {
     valor: number | null;
     status: string | null;
     aprovado_por: string | null;
+    fornecedor_id: string | null;
   };
   const snapshotSelecionadas = (): Map<string, ContaSelecionada> => {
     const selecionadas = new Map<string, ContaSelecionada>();
@@ -361,6 +362,7 @@ export function useContasPagarLogic() {
         valor: local.valor,
         status: local.status,
         aprovado_por: local.aprovado_por,
+        fornecedor_id: local.fornecedor_id ?? null,
       });
     }
     return selecionadas;

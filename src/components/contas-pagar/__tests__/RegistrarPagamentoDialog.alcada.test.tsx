@@ -12,18 +12,20 @@ import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const { mockUseConfig, mockFrom } = vi.hoisted(() => ({
+const { mockUseConfig, mockFrom, mockRpc, mockSolicitar } = vi.hoisted(() => ({
   mockUseConfig: vi.fn(),
   mockFrom: vi.fn(),
+  mockRpc: vi.fn(),
+  mockSolicitar: vi.fn(),
 }));
 
 vi.mock('@/hooks/useAprovacoes', () => ({
   useConfiguracaoAprovacao: (empresaId?: string) => mockUseConfig(empresaId),
-  useCriarSolicitacaoAprovacao: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useCriarSolicitacaoAprovacao: () => ({ mutate: mockSolicitar, isPending: false }),
 }));
 vi.mock('@/hooks/useContasBancarias', () => ({ useContasBancarias: () => ({ data: [] }) }));
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: mockFrom, auth: { getUser: vi.fn() } },
+  supabase: { from: mockFrom, rpc: mockRpc, auth: { getUser: vi.fn() } },
 }));
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
@@ -115,6 +117,68 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     );
 
     expect(mockUseConfig).toHaveBeenCalledWith('empresa-B');
+  });
+
+  describe('conta de fornecedor já aprovada: o banco diz se a aprovação ainda vale', () => {
+    const abrirAprovada = () => {
+      mockUseConfig.mockReturnValue({
+        data: { ativo: true, valor_minimo_aprovacao: 5000 },
+        isPending: false,
+        isError: false,
+      });
+      mockFrom.mockReturnValue({
+        select: vi.fn().mockReturnThis(),
+        eq: vi.fn().mockReturnThis(),
+        order: vi.fn().mockReturnThis(),
+        limit: vi.fn().mockReturnThis(),
+        maybeSingle: vi.fn().mockResolvedValue({ data: { status: 'aprovado' }, error: null }),
+      });
+      const Wrapper = wrapper();
+      render(
+        <Wrapper>
+          <RegistrarPagamentoDialog
+            conta={{ ...conta, valor: 3000, fornecedor_id: 'f1' }}
+            open
+            onOpenChange={() => {}}
+          />
+        </Wrapper>
+      );
+    };
+
+    it('ainda vale: Confirmar liberado', async () => {
+      mockRpc.mockResolvedValue({ data: { liberada: true }, error: null });
+      abrirAprovada();
+
+      expect(await screen.findByText('Pagamento Aprovado')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
+      expect(mockRpc).toHaveBeenCalledWith(
+        'situacao_aprovacao_conta',
+        expect.objectContaining({ p_conta_pagar_id: 'c1' })
+      );
+    });
+
+    it('a soma do dia passou do limite: explica e oferece novo pedido', async () => {
+      mockRpc.mockResolvedValue({ data: { liberada: false }, error: null });
+      abrirAprovada();
+
+      const pedir = await screen.findByRole('button', { name: /Solicitar Aprovação/ });
+      expect(screen.getByText('A aprovação não cobre mais este pagamento')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      await userEvent.click(pedir);
+      expect(mockSolicitar).toHaveBeenCalledWith(
+        expect.objectContaining({ contaPagarId: 'c1' }),
+        expect.anything()
+      );
+    });
+
+    it('consulta falhou: não paga nem pede de novo, só tenta outra vez', async () => {
+      mockRpc.mockResolvedValue({ data: null, error: { message: 'falhou' } });
+      abrirAprovada();
+
+      expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeEnabled();
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Solicitar Aprovação/ })).not.toBeInTheDocument();
+    });
   });
 
   describe('alcada nao lida bloqueia o pagamento', () => {

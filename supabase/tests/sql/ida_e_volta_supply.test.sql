@@ -18,6 +18,27 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
        gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena,
        gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3;
 
+-- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
+-- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
+-- superusuário, só para montar e conferir o cenário.
+CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', p::text, true),
+         set_config('request.jwt.claim.role', 'authenticated', true),
+         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
+         set_config('role', 'authenticated', true);
+$$;
+CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', 'service_role', true),
+         set_config('request.jwt.claims', '{"role":"service_role"}', true),
+         set_config('role', 'service_role', true);
+$$;
+CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+$$;
+GRANT SELECT ON _fx TO PUBLIC;
+
 INSERT INTO auth.users (id, email)
 SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora)) v(u);
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
@@ -31,16 +52,6 @@ SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (lanca), (analista), (dir
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'diretora_financeira' FROM _fx;
 
-CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', p::text, true),
-         set_config('request.jwt.claim.role', 'authenticated', true),
-         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
-$$;
-CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', '', true),
-         set_config('request.jwt.claim.role', 'service_role', true),
-         set_config('request.jwt.claims', '{"role":"service_role"}', true);
-$$;
 -- Envelope de registrar_pedido_pagamento (Supply): CNPJ só com dígitos.
 CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE sql AS $$
   SELECT jsonb_build_object(
@@ -50,33 +61,49 @@ CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parc
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'),
     'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)
 $$;
-CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb) RETURNS boolean LANGUAGE sql AS $$
-  SELECT public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados)
-$$;
+CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb) RETURNS boolean LANGUAGE plpgsql AS $$
+DECLARE v boolean;
+BEGIN
+  PERFORM pg_temp.como_servico();
+  v := public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados);
+  PERFORM pg_temp.dono();
+  RETURN v;
+END $$;
 CREATE FUNCTION pg_temp.conta(p_oc uuid, p_n int) RETURNS uuid LANGUAGE sql AS $$
   SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = p_n
 $$;
 CREATE FUNCTION pg_temp.aprovar(p_conta uuid, p_quem uuid) RETURNS text LANGUAGE plpgsql AS $$
-DECLARE v_sol uuid;
+DECLARE v_sol uuid; v text;
 BEGIN
   SELECT id INTO v_sol FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = p_conta AND status = 'pendente';
   IF v_sol IS NULL THEN
+    PERFORM pg_temp.como((SELECT lanca FROM _fx));
     INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por, status, solicitado_em)
     SELECT lanca, p_conta, lanca, 'pendente', clock_timestamp() FROM _fx RETURNING id INTO v_sol;
   END IF;
   PERFORM pg_temp.como(p_quem);
-  RETURN public.aprovar_solicitacao_pagamento(v_sol) ->> 'status';
+  v := public.aprovar_solicitacao_pagamento(v_sol) ->> 'status';
+  PERFORM pg_temp.dono();
+  RETURN v;
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
-CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text) RETURNS jsonb LANGUAGE sql AS $$
-  SELECT public.reservar_pix_fornecedor(lanca, empresa, p_conta, p_valor, p_idem, NULL, '_t', false) FROM _fx
-$$;
-CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
-DECLARE v_t uuid;
+CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v jsonb;
 BEGIN
+  PERFORM pg_temp.como_servico();
+  SELECT public.reservar_pix_fornecedor(lanca, empresa, p_conta, p_valor, p_idem, NULL, '_t', false) INTO v FROM _fx;
+  PERFORM pg_temp.dono();
+  RETURN v;
+END $$;
+CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v_t uuid; v jsonb;
+BEGIN
+  PERFORM pg_temp.como_servico();
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
-  RETURN public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
+  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
+  PERFORM pg_temp.dono();
+  RETURN v;
 END $$;
 
 -- 1. Ida: ordem fabricada de R$ 8.000 em duas parcelas ----------------------------------
@@ -103,14 +130,16 @@ SELECT is(pg_temp.reservar(pg_temp.conta(oc, 1), 4000, '_t1') ->> 'liberado', 'f
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc, 1), diretora), 'aprovado', 'diretora aprova') FROM _fx;
 
 -- 3. Chave PIX cadastrada, validada por vídeo e com mais de 24 h ------------------------------
+CREATE TEMP TABLE _k (fornecedor uuid, id uuid);
+GRANT ALL ON _k TO PUBLIC;
+INSERT INTO _k SELECT c.fornecedor_id FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.conta(oc, 1);
 SELECT pg_temp.como(lanca) FROM _fx;
-CREATE TEMP TABLE _k AS SELECT public.cadastrar_chave_pix_fornecedor(
-  (SELECT fornecedor_id FROM public.contas_pagar WHERE id = pg_temp.conta(oc, 1)), 'pix@fabricante.invalid', 'EMAIL', '33000167000101') AS id FROM _fx;
+UPDATE _k SET id = public.cadastrar_chave_pix_fornecedor(fornecedor, 'pix@fabricante.invalid', 'EMAIL', '33000167000101');
 SELECT pg_temp.como(analista) FROM _fx;
 SELECT lives_ok($$SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _k), 'gravacao-de-teste')$$, 'chave validada com a gravação');
+SELECT pg_temp.dono();
 UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);
 
-SELECT pg_temp.como_servico();
 SELECT is(pg_temp.reservar(pg_temp.conta(oc, 1), 4000, '_t1') ->> 'liberado', 'true', 'aprovada na alçada: PIX reservado') FROM _fx;
 SELECT is(pg_temp.reservar(pg_temp.conta(oc, 2), 4000, '_t2') ->> 'codigo', 'parcela_aguardando_gatilho',
           'saldo do fabricado espera a triagem') FROM _fx;
@@ -139,7 +168,6 @@ SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.p
 -- O PIX da ordem anterior saiu hoje para o mesmo fornecedor: por isso 4.000 + 900.
 SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena, 1), 900), 4900::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena, 1), analista), 'aprovado', 'R$ 4.900 no dia: analista aprova') FROM _fx;
-SELECT pg_temp.como_servico();
 SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena, 1), 900, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) ->> 'emitido' FROM _fx), 'true', 'e o Supply é avisado');
 

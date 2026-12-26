@@ -4,6 +4,7 @@ import {
   montarAprovacaoStatusMap,
   type RequerAprovacao,
 } from '@/hooks/useContasPagarLogic.calculos';
+import { exigeAprovacao } from '@/lib/alcadaPagamento';
 
 /**
  * Regressão: "Marcar como pago" em massa gravava status 'pago' em todos os
@@ -30,6 +31,18 @@ describe('separarBaixaEmMassa — alçada no "Marcar como pago" em massa', () =>
     expect(r.elegiveis).toEqual(['baixo']);
     expect(r.puladasAprovacao).toEqual(['alto']);
     expect(r.puladasStatus).toEqual([]);
+  });
+
+  it('pula conta de fornecedor sem aprovação, de qualquer valor', () => {
+    const daEmpresa: RequerAprovacao = (c) =>
+      exigeAprovacao(c, { ativo: true, valor_minimo_aprovacao: 5000 });
+    const r = separarBaixaEmMassa(
+      [{ ...conta('fornecedor', { valor: 50 }), fornecedor_id: 'f1' }, conta('sem-fornecedor')],
+      new Map(),
+      daEmpresa
+    );
+    expect(r.elegiveis).toEqual(['sem-fornecedor']);
+    expect(r.puladasAprovacao).toEqual(['fornecedor']);
   });
 
   it('título acima da alçada com solicitação aprovada passa', () => {

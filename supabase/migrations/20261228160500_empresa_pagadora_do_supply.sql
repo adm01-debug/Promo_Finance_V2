@@ -9,7 +9,8 @@
 --
 -- A empresa de teste continua como está, com as contas dela.
 
--- 1. Empresa, com os mesmos administradores da atual e a mesma faixa de aprovação.
+-- 1. Empresa, com quem já administra ou cuida do financeiro nas outras e a mesma faixa de
+-- aprovação. Usuário de teste (domínio reservado .invalid) fica só na empresa de teste.
 -- Em banco novo (sem a empresa de teste) nada é inserido.
 WITH base AS (
   SELECT id, user_id FROM public.empresas
@@ -26,10 +27,15 @@ nova AS (
 ),
 vinculos AS (
   INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
-  SELECT ue.user_id, n.id, ue.role, true
+  SELECT DISTINCT ON (ue.user_id) ue.user_id, n.id,
+         CASE WHEN ue.role = 'admin' THEN ue.role ELSE 'financeiro'::public.app_role END, true
     FROM nova n
-    CROSS JOIN base b
-    JOIN public.user_empresas ue ON ue.empresa_id = b.id AND ue.ativo AND ue.role = 'admin'
+    JOIN public.user_empresas ue ON ue.empresa_id <> n.id AND ue.ativo
+    JOIN public.empresas e ON e.id = ue.empresa_id AND e.ativo
+    JOIN auth.users u ON u.id = ue.user_id AND u.email NOT ILIKE '%.invalid'
+   WHERE ue.role IN ('admin', 'financeiro')
+      OR EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = ue.user_id AND p.ativo)
+   ORDER BY ue.user_id, (ue.role = 'admin') DESC
   ON CONFLICT (user_id, empresa_id) DO NOTHING
   RETURNING 1
 )
@@ -41,3 +47,30 @@ SELECT id, private.alcada_limite_analista(), 1, true FROM nova;
 ALTER TABLE public.fornecedores DROP CONSTRAINT IF EXISTS fornecedores_cnpj_key;
 CREATE UNIQUE INDEX IF NOT EXISTS fornecedores_empresa_cnpj_key
   ON public.fornecedores (COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid), cnpj);
+
+-- 3. Quem recebe papel de alçada enxerga as contas que vai aprovar: entra nas empresas que
+-- o administrador que deu o papel administra. Vínculo que alguém desligou não é religado.
+CREATE OR REPLACE FUNCTION private.papel_alcada_vincula_empresas()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+  SELECT NEW.user_id, adm.empresa_id, 'financeiro', true
+    FROM public.user_empresas adm
+    JOIN public.empresas e ON e.id = adm.empresa_id AND e.ativo
+    JOIN auth.users u ON u.id = NEW.user_id AND u.email NOT ILIKE '%.invalid'
+   WHERE adm.user_id = auth.uid() AND adm.ativo AND adm.role = 'admin'
+  ON CONFLICT (user_id, empresa_id) DO NOTHING;
+  RETURN NULL;
+END
+$function$;
+REVOKE ALL ON FUNCTION private.papel_alcada_vincula_empresas() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS trg_papel_alcada_vincula_empresas ON public.papeis_alcada_pagamento;
+CREATE TRIGGER trg_papel_alcada_vincula_empresas
+  AFTER INSERT OR UPDATE OF ativo ON public.papeis_alcada_pagamento
+  FOR EACH ROW WHEN (NEW.ativo)
+  EXECUTE FUNCTION private.papel_alcada_vincula_empresas();

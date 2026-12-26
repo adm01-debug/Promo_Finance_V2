@@ -9,7 +9,7 @@
 --     recente não libera
 --   * aprovação pela RPC libera e grava aprovado_por; o flag da RPC não vaza
 --   * aprovado_por fora da RPC é recusado (autoaprovação)
---   * estorno (pago -> parcial com valor_pago menor) passa
+--   * pagamento feito não se reduz direto na conta
 --   * chamada de serviço passa pela alçada; manutenção direta no banco, não
 --
 -- Requer ao menos 1 usuário em auth.users (FKs de aprovado_por e
@@ -36,25 +36,26 @@ SELECT
   gen_random_uuid() AS sol_pendente,
   gen_random_uuid() AS sol_rejeitada;
 
--- Simula o JWT do PostgREST: auth.uid() lê request.jwt.claim.sub/claims.
-CREATE FUNCTION pg_temp.como_usuario() RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', (SELECT u1::text FROM _fx), true),
-         set_config('request.jwt.claims',
-                    json_build_object('sub', (SELECT u1 FROM _fx), 'role', 'authenticated')::text,
-                    true);
+-- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
+-- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
+-- superusuário, só para montar e conferir o cenário.
+CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', p::text, true),
+         set_config('request.jwt.claim.role', 'authenticated', true),
+         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
+         set_config('role', 'authenticated', true);
 $$;
-
 CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
   SELECT set_config('request.jwt.claim.sub', '', true),
-         set_config('request.jwt.claims', '{"role":"service_role"}', true);
+         set_config('request.jwt.claim.role', 'service_role', true),
+         set_config('request.jwt.claims', '{"role":"service_role"}', true),
+         set_config('role', 'service_role', true);
 $$;
-
-CREATE FUNCTION pg_temp.como_aprovador() RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', (SELECT u2::text FROM _fx), true),
-         set_config('request.jwt.claims',
-                    json_build_object('sub', (SELECT u2 FROM _fx), 'role', 'authenticated')::text,
-                    true);
+CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
 $$;
+GRANT SELECT ON _fx TO PUBLIC;
 
 INSERT INTO auth.users (id, email)
 SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (u1), (u2)) v(u);
@@ -62,6 +63,10 @@ SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (u1), (u2)) v(u)
 -- Fixtures: empresa própria com alçada de 5.000 e quorum 1.
 INSERT INTO public.empresas (id, user_id, razao_social)
 SELECT empresa, u1, '_t alcada aprovacao' FROM _fx;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT u, empresa, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u) ON CONFLICT DO NOTHING;
+INSERT INTO public.user_roles (user_id, role, is_active)
+SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u) ON CONFLICT DO NOTHING;
 
 INSERT INTO public.configuracoes_aprovacao
   (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
@@ -96,7 +101,7 @@ SELECT ok(
 -- ---------------------------------------------------------------------------
 -- 2) Sem aprovação
 -- ---------------------------------------------------------------------------
-SELECT pg_temp.como_usuario();
+SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
@@ -145,9 +150,11 @@ SELECT throws_ok(
   'solicitação pendente não libera o pagamento'
 );
 
--- status 'aprovado' gravado direto na solicitação, sem assinatura da RPC
+-- status 'aprovado' gravado direto na solicitação por outra pessoa, sem assinatura da RPC
+SELECT pg_temp.como((SELECT u2 FROM _fx));
 UPDATE public.solicitacoes_aprovacao SET status = 'aprovado'
  WHERE id = (SELECT sol_pendente FROM _fx);
+SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
@@ -156,13 +163,14 @@ SELECT throws_ok(
   'solicitação marcada aprovada sem assinaturas (fora da RPC) não libera'
 );
 
+SELECT pg_temp.dono();
 UPDATE public.solicitacoes_aprovacao SET status = 'pendente'
  WHERE id = (SELECT sol_pendente FROM _fx);
 
 -- ---------------------------------------------------------------------------
 -- 4) Aprovação pela RPC
 -- ---------------------------------------------------------------------------
-SELECT pg_temp.como_aprovador();
+SELECT pg_temp.como((SELECT u2 FROM _fx));
 SELECT lives_ok(
   format($$SELECT public.aprovar_solicitacao_pagamento(%L)$$, (SELECT sol_pendente FROM _fx)),
   'RPC aprova a solicitação (grava aprovado_por pela guarda)'
@@ -173,7 +181,7 @@ SELECT is(
   (SELECT u2 FROM _fx),
   'RPC gravou aprovado_por na conta'
 );
-SELECT pg_temp.como_usuario();
+SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT ok(
   current_setting('app.aprovacao_rpc', true) IS DISTINCT FROM 'on',
@@ -196,8 +204,12 @@ SELECT throws_ok(
 -- ---------------------------------------------------------------------------
 -- 5) Rejeição mais recente revoga a aprovação antiga
 -- ---------------------------------------------------------------------------
-INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por, status, motivo_rejeicao, solicitado_em)
-SELECT sol_rejeitada, u1, conta_alta, u1, 'rejeitado', '_t recusada', now() FROM _fx;
+INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por)
+SELECT sol_rejeitada, u1, conta_alta, u1 FROM _fx;
+SELECT pg_temp.como((SELECT u2 FROM _fx));
+UPDATE public.solicitacoes_aprovacao SET status = 'rejeitado', motivo_rejeicao = '_t recusada'
+ WHERE id = (SELECT sol_rejeitada FROM _fx);
+SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
@@ -218,19 +230,20 @@ SELECT throws_ok(
   'chamada de serviço também passa pela alçada'
 );
 
-SELECT FROM set_config('request.jwt.claims', '', true);
+SELECT pg_temp.dono();
 SELECT lives_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
   'manutenção direta no banco (cron, migration) não é barrada'
 );
 
-SELECT pg_temp.como_usuario();
+SELECT pg_temp.como((SELECT u1 FROM _fx));
 
-SELECT lives_ok(
+SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'parcial', valor_pago = 5000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  'estorno (pago -> parcial com valor_pago menor) não é pagamento'
+  '42501', 'Pagamento feito não se edita na conta',
+  'pagamento feito não se reduz direto na conta: o estorno é pelo caixa'
 );
 
 SELECT lives_ok(
