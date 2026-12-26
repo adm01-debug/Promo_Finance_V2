@@ -11,6 +11,7 @@ import { DataPrefetcher } from '@/components/providers/DataPrefetcher';
 import { NavigationTracker } from '@/components/providers/NavigationTracker';
 import { RouteAnnouncer } from '@/components/accessibility/RouteAnnouncer';
 import { ErrorBoundary } from '@/components/error/ErrorBoundary';
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
@@ -107,10 +108,17 @@ function AppRoutes() {
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/contador/:token" element={<ContadorReadonly />} />
                   <Route path="/portal/:token" element={<PortalClientePublico />} />
-                  {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
-                  o `health` anônimo devolve o status agregado e o status por dependência
-                  (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}
-                  <Route path="/status" element={<StatusPage />} />
+                  {/* E013/SEG-26 (decisao D12, opcao A): o painel mostra status por
+                  dependencia (database, realtime, ASAAS, Bling) ? informacao interna,
+                  entao exige sessao e papel admin. O health anonimo da edge continua. */}
+                  <Route
+                    path="/status"
+                    element={
+                      <ProtectedRoute requiredRoles={['admin']}>
+                        <StatusPage />
+                      </ProtectedRoute>
+                    }
+                  />
                   {import.meta.env.DEV && (
                     <Route path="/design-system-debug" element={<DesignSystemDebug />} />
                   )}
