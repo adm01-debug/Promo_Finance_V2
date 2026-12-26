@@ -43,6 +43,9 @@ create index if not exists evento_publicacao_falha_aberta_idx
 -- deixa a chamada de 5 ambígua (ver o comentário do topo). Reaplicável: na 2ª
 -- vez o drop não acha nada.
 drop function if exists public.eventos_publicar(text, text, jsonb, jsonb, text);
+-- A 20261226240000 ja cria a de 6 argumentos; sem este segundo drop o
+-- `create or replace` abaixo falha com "cannot change return type".
+drop function if exists public.eventos_publicar(text, text, jsonb, jsonb, text, int);
 
 create or replace function public.eventos_publicar(
   p_tipo text,
