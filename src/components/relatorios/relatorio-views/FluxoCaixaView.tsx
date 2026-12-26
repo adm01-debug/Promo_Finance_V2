@@ -1,24 +1,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TrendingUp, TrendingDown, DollarSign } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { format } from 'date-fns';
 
 export function FluxoCaixaView({ data }: { data: Record<string, unknown> }) {
   const periodo = data.periodo as { inicio: string; fim: string } | undefined;
   const receitas = data.receitas as
-    | { previsto: number; realizado: number; pendente: number }
-    | undefined;
+    { previsto: number; realizado: number; pendente: number } | undefined;
   const despesas = data.despesas as
-    | { previsto: number; realizado: number; pendente: number }
-    | undefined;
+    { previsto: number; realizado: number; pendente: number } | undefined;
   const saldo = data.saldo as { previsto: number; realizado: number } | undefined;
 
   return (
     <div className="space-y-6">
       {periodo && (
         <div className="text-sm text-muted-foreground">
-          Período: {format(new Date(periodo.inicio), 'dd/MM/yyyy')} a{' '}
-          {format(new Date(periodo.fim), 'dd/MM/yyyy')}
+          Período: {format(parseDateOnly(periodo.inicio), 'dd/MM/yyyy')} a{' '}
+          {format(parseDateOnly(periodo.fim), 'dd/MM/yyyy')}
         </div>
       )}
       <div className="grid grid-cols-2 gap-4">

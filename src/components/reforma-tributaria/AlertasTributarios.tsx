@@ -140,7 +140,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
           <div className="flex flex-wrap gap-4 items-end">
             <div className="space-y-2 min-w-48">
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Todas as empresas">
                   <SelectValue placeholder="Todas as empresas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -157,7 +157,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
                 value={filtroPrioridade}
                 onValueChange={(v) => setFiltroPrioridade(v as PrioridadeAlerta | 'todas')}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Filtro: Todas prioridades">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -174,7 +174,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
                 value={filtroTipo}
                 onValueChange={(v) => setFiltroTipo(v as TipoAlerta | 'todos')}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Filtro: Todos tipos">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -354,6 +354,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
                               </Button>
                             )}
                             <Button
+                              aria-label="Resolver alerta"
                               size="sm"
                               variant="ghost"
                               onClick={() => resolverAlerta.mutate({ alertaId: alerta.id })}

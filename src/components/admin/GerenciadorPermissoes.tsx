@@ -360,7 +360,7 @@ export function GerenciadorPermissoes() {
                                   {isChecked ? (
                                     <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
                                   ) : (
-                                    <XCircle className="h-4 w-4 text-muted-foreground/50 shrink-0" />
+                                    <XCircle className="h-4 w-4 text-muted-foreground/80 shrink-0" />
                                   )}
                                 </label>
                               </TooltipTrigger>

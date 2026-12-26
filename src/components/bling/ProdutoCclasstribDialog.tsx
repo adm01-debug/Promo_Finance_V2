@@ -238,7 +238,7 @@ export function ProdutoCclasstribDialog({ produto, aberto, onFechar }: Props) {
                   setCclasstrib(escolhida.cclasstrib);
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Classificação tributária">
                   <SelectValue
                     placeholder={
                       opcoesFiltradas.length === 0

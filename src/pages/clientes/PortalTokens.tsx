@@ -26,7 +26,7 @@ export default function PortalTokensPage() {
         <PageHeader
           title="Portal de Tokens"
           subtitle="Visão consolidada administrativa para gestão de acessos self-service de clientes."
-          badge="Customer Access"
+          badge="Acesso do cliente"
           icon={Key}
           gradientFrom="from-blue-600"
           gradientVia="via-primary"
@@ -48,7 +48,7 @@ export default function PortalTokensPage() {
             </CardHeader>
             <CardContent>
               <Select onValueChange={setSelectedClienteId}>
-                <SelectTrigger className="w-full md:w-[400px]">
+                <SelectTrigger aria-label="Selecione um cliente" className="w-full md:w-[400px]">
                   <SelectValue placeholder="Selecione um cliente..." />
                 </SelectTrigger>
                 <SelectContent>

@@ -20,6 +20,7 @@ import { ptBR } from 'date-fns/locale';
 import { KeyRound, Check, X, Clock, Mail, Loader2, AlertCircle } from 'lucide-react';
 import { registrarEmissaoResetSenha } from '@/lib/seguranca/tokens-conta-api';
 import { RESET_TTL_MINUTOS } from '@/lib/seguranca/tokens-conta';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 interface PasswordResetRequest {
   id: string;
@@ -38,7 +39,7 @@ export function PasswordResetApprovals() {
   const [selectedRequest, setSelectedRequest] = useState<PasswordResetRequest | null>(null);
   const [rejectReason, setRejectReason] = useState('');
 
-  const { data: requests = [], isLoading } = useQuery({
+  const consulta = useQuery({
     queryKey: ['password-reset-requests'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -51,6 +52,7 @@ export function PasswordResetApprovals() {
       return data as PasswordResetRequest[];
     },
   });
+  const { data: requests = [], isLoading } = consulta;
 
   const approveMutation = useMutation({
     mutationFn: async (request: PasswordResetRequest) => {
@@ -126,6 +128,15 @@ export function PasswordResetApprovals() {
     }
     rejectMutation.mutate({ request: selectedRequest, reason: rejectReason });
   };
+
+  if (consulta.error) {
+    return (
+      <QueryErrorState
+        queries={consulta}
+        title="Não foi possível carregar os pedidos de reset de senha"
+      />
+    );
+  }
 
   if (isLoading) {
     return (

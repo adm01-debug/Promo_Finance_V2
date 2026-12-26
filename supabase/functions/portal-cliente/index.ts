@@ -160,7 +160,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     return new Response('ok', { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
-    return problem(req, 'METHOD_NOT_ALLOWED', 'M?todo n?o permitido');
+    return problem(req, 'METHOD_NOT_ALLOWED', 'Método não permitido');
   }
 
   const log = createLogger('portal-cliente', getRequestId(req));
@@ -187,10 +187,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       .maybeSingle();
     if (tokenErro) {
       log.error('falha_ao_buscar_token', { error_message: tokenErro.message });
-      return problem(req, 'INTERNAL', 'N?o foi poss?vel validar o link agora');
+      return problem(req, 'INTERNAL', 'Não foi possível validar o link agora');
     }
     const tokenRow = tokenData as TokenRow | null;
-    if (!tokenRow) return problem(req, 'NOT_FOUND', 'Link inv?lido');
+    if (!tokenRow) return problem(req, 'NOT_FOUND', 'Link inválido');
     if (tokenRow.ativo === false) return problem(req, 'FORBIDDEN', 'Link desativado');
     if (tokenRow.expires_at && new Date(tokenRow.expires_at).getTime() < Date.now()) {
       return problem(req, 'FORBIDDEN', 'Link expirado');
@@ -204,10 +204,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       .maybeSingle();
     if (clienteErro) {
       log.error('falha_ao_buscar_cliente', { error_message: clienteErro.message });
-      return problem(req, 'INTERNAL', 'N?o foi poss?vel carregar os dados agora');
+      return problem(req, 'INTERNAL', 'Não foi possível carregar os dados agora');
     }
     const cliente = clienteData as ClienteRow | null;
-    if (!cliente) return problem(req, 'NOT_FOUND', 'Cliente n?o encontrado');
+    if (!cliente) return problem(req, 'NOT_FOUND', 'Cliente não encontrado');
 
     const consulta = banco
       .from('contas_receber')
@@ -220,7 +220,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const { data: contasData, error: contasErro } = await consulta;
     if (contasErro) {
       log.error('falha_ao_buscar_contas', { error_message: contasErro.message });
-      return problem(req, 'INTERNAL', 'N?o foi poss?vel carregar as contas agora');
+      return problem(req, 'INTERNAL', 'Não foi possível carregar as contas agora');
     }
 
     const { contas, totais } = resumirContas(
