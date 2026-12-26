@@ -152,7 +152,7 @@ export function CentroCustosArvore({
             Controle orçamentário e análise de custos por departamento
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as 'cards' | 'tree')}>
             <TabsList className="h-9">
               <TabsTrigger value="tree" className="gap-1.5 px-3">

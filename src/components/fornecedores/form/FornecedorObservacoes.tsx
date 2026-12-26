@@ -44,7 +44,11 @@ export function FornecedorObservacoes({ form }: FornecedorObservacoesProps) {
               </p>
             </div>
             <FormControl>
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
+              <Switch
+                aria-label="Fornecedor ativo"
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
             </FormControl>
           </FormItem>
         )}

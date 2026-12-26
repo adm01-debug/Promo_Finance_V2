@@ -199,7 +199,7 @@ export function RelatoriosAgendados() {
           {relatorios.length === 0 ? (
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
-                <Calendar className="h-12 w-12 text-muted-foreground/50 mb-4" />
+                <Calendar className="h-12 w-12 text-muted-foreground/80 mb-4" />
                 <h3 className="text-lg font-medium mb-2">Nenhum relatório agendado</h3>
                 <p className="text-muted-foreground text-sm mb-4">
                   Configure relatórios para geração automática
@@ -238,7 +238,7 @@ export function RelatoriosAgendados() {
           {historico.length === 0 ? (
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
-                <History className="h-12 w-12 text-muted-foreground/50 mb-4" />
+                <History className="h-12 w-12 text-muted-foreground/80 mb-4" />
                 <h3 className="text-lg font-medium mb-2">Nenhum histórico</h3>
                 <p className="text-muted-foreground text-sm">
                   Os relatórios gerados aparecerão aqui

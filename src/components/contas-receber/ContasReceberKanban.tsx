@@ -99,7 +99,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
                   <span className="text-xl font-black tabular-nums tracking-tighter text-foreground">
                     {formatCurrency(total)}
                   </span>
-                  <span className="text-[8px] font-black text-muted-foreground/40 uppercase tracking-widest leading-none">
+                  <span className="text-[8px] font-black text-muted-foreground/80 uppercase tracking-widest leading-none">
                     Vol. líquido
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
                               </Badge>
                             )}
                           </div>
-                          <p className="text-[10px] font-semibold text-muted-foreground/60 truncate mt-1 leading-none">
+                          <p className="text-[10px] font-semibold text-muted-foreground/80 truncate mt-1 leading-none">
                             {conta.descricao}
                           </p>
 

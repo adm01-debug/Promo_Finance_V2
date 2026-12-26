@@ -8,7 +8,7 @@ export function CopyField({ label, value }: { label: string; value: string }) {
     <div>
       <label className="text-xs font-medium text-muted-foreground">{label}</label>
       <div className="flex gap-2 mt-1">
-        <Input readOnly value={value} className="font-mono text-xs" />
+        <Input aria-label={label} readOnly value={value} className="font-mono text-xs" />
         <Button
           size="icon"
           variant="outline"

@@ -120,7 +120,7 @@ export default function SinoNotificacoesFiltros() {
               <p className="text-xs text-muted-foreground">Assinaturas ativas</p>
               <p className="text-2xl font-bold">{totals.total}</p>
             </div>
-            <Filter className="h-8 w-8 text-muted-foreground/40" />
+            <Filter className="h-8 w-8 text-muted-foreground/80" />
           </CardContent>
         </Card>
         <Card>
@@ -129,7 +129,7 @@ export default function SinoNotificacoesFiltros() {
               <p className="text-xs text-muted-foreground">No app</p>
               <p className="text-2xl font-bold">{totals.inapp}</p>
             </div>
-            <Bell className="h-8 w-8 text-muted-foreground/40" />
+            <Bell className="h-8 w-8 text-muted-foreground/80" />
           </CardContent>
         </Card>
         <Card>
@@ -138,7 +138,7 @@ export default function SinoNotificacoesFiltros() {
               <p className="text-xs text-muted-foreground">Push</p>
               <p className="text-2xl font-bold">{totals.push}</p>
             </div>
-            <Smartphone className="h-8 w-8 text-muted-foreground/40" />
+            <Smartphone className="h-8 w-8 text-muted-foreground/80" />
           </CardContent>
         </Card>
         <Card>
@@ -147,7 +147,7 @@ export default function SinoNotificacoesFiltros() {
               <p className="text-xs text-muted-foreground">E-mail</p>
               <p className="text-2xl font-bold">{totals.email}</p>
             </div>
-            <Mail className="h-8 w-8 text-muted-foreground/40" />
+            <Mail className="h-8 w-8 text-muted-foreground/80" />
           </CardContent>
         </Card>
       </div>
