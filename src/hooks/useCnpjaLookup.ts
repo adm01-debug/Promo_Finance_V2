@@ -59,9 +59,9 @@ export function useCnpjaLookup() {
       const cnpj = typeof entrada === 'string' ? entrada : entrada.cnpj;
       const force = typeof entrada === 'string' ? false : !!entrada.force;
       const somenteCache = typeof entrada === 'string' ? false : !!entrada.somenteCache;
-      const cleaned = (cnpj || '').replace(/\D/g, '');
+      const cleaned = (cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
       if (cleaned.length !== 14) {
-        throw new Error('CNPJ deve conter 14 dígitos');
+        throw new Error('CNPJ deve conter 14 caracteres');
       }
 
       const corpo: { cnpj: string; force?: boolean; somenteCache?: boolean } = { cnpj: cleaned };

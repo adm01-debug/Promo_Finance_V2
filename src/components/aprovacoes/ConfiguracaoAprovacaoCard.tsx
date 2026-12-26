@@ -30,16 +30,17 @@ import {
 import { formatCurrency } from '@/lib/formatters';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export const ConfiguracaoAprovacaoCard = () => {
   // Sem a empresa, a leitura devolve a menor faixa entre TODAS as empresas
   // acessiveis: com acesso a A e B, editar a governanca de B alteraria as
   // faixas de A, porque o empresa_id que vai para a gravacao vem desta leitura.
   const { currentEmpresaId } = useAuth();
-  const { data: config, isLoading: loadingConfig } = useConfiguracaoAprovacaoEditavel(
-    currentEmpresaId ?? undefined
-  );
-  const { data: niveis, isLoading: loadingNiveis } = useFluxosNiveis(currentEmpresaId ?? undefined);
+  const configQuery = useConfiguracaoAprovacaoEditavel(currentEmpresaId ?? undefined);
+  const { data: config, isLoading: loadingConfig } = configQuery;
+  const niveisQuery = useFluxosNiveis(currentEmpresaId ?? undefined);
+  const { data: niveis, isLoading: loadingNiveis } = niveisQuery;
   const updateMutation = useUpdateConfiguracaoAprovacao();
   const criarNivelMutation = useCriarFluxoNivel(currentEmpresaId ?? undefined);
   const excluirNivelMutation = useExcluirFluxoNivel();
@@ -89,6 +90,18 @@ export const ConfiguracaoAprovacaoCard = () => {
       ativo,
     });
   };
+
+  // Sem isto a tela mostraria "Sistema Ativo" e R$ 5.000, os valores iniciais
+  // do formulário, como se fossem a configuração gravada.
+  const consultas = [configQuery, niveisQuery];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState
+        queries={consultas}
+        title="Não foi possível carregar as regras de aprovação"
+      />
+    );
+  }
 
   if (loadingConfig || loadingNiveis) {
     return (
@@ -142,7 +155,12 @@ export const ConfiguracaoAprovacaoCard = () => {
               </p>
             </div>
           </div>
-          <Switch checked={ativo} onCheckedChange={setAtivo} className="scale-125" />
+          <Switch
+            aria-label="Configuração ativa"
+            checked={ativo}
+            onCheckedChange={setAtivo}
+            className="scale-125"
+          />
         </div>
 
         <motion.div
@@ -238,6 +256,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                 <div className="space-y-1">
                   <Label className="text-[10px] uppercase font-bold">Nome</Label>
                   <Input
+                    aria-label="Nome"
                     value={novoNivel.nome}
                     onChange={(e) => setNovoNivel({ ...novoNivel, nome: e.target.value })}
                     placeholder="Diretoria"
@@ -246,6 +265,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                 <div className="space-y-1">
                   <Label className="text-[10px] uppercase font-bold">Descrição</Label>
                   <Input
+                    aria-label="Descrição"
                     value={novoNivel.descricao}
                     onChange={(e) => setNovoNivel({ ...novoNivel, descricao: e.target.value })}
                   />
@@ -253,6 +273,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                 <div className="space-y-1">
                   <Label className="text-[10px] uppercase font-bold">Valor mín.</Label>
                   <Input
+                    aria-label="Valor mín."
                     type="number"
                     value={novoNivel.valorMinimo}
                     onChange={(e) => setNovoNivel({ ...novoNivel, valorMinimo: e.target.value })}
@@ -262,6 +283,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                 <div className="space-y-1">
                   <Label className="text-[10px] uppercase font-bold">Aprovadores</Label>
                   <Input
+                    aria-label="Aprovadores"
                     type="number"
                     value={novoNivel.aprovadores}
                     onChange={(e) => setNovoNivel({ ...novoNivel, aprovadores: e.target.value })}
@@ -310,7 +332,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                   >
                     <div className="flex flex-col items-center gap-1">
                       <span className="text-xs font-bold text-muted-foreground">E{idx + 1}</span>
-                      <GripVertical className="h-4 w-4 text-muted-foreground/50" />
+                      <GripVertical className="h-4 w-4 text-muted-foreground/80" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
@@ -362,7 +384,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                 ))
               ) : (
                 <div className="text-center py-8 border-2 border-dashed rounded-xl bg-muted/20">
-                  <Users className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
+                  <Users className="h-8 w-8 mx-auto mb-2 text-muted-foreground/80" />
                   <p className="text-sm text-muted-foreground">
                     Apenas aprovação global configurada.
                   </p>

@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
+import type { QueryLike } from '@/components/ui/query-boundary';
 import type { ContaReceberWithRelations } from '@/components/contas-receber/row/rowConfig';
 export interface ContasReceberConteudoProps {
   headerActions: import('react/jsx-runtime').JSX.Element;
@@ -91,6 +92,8 @@ export interface ContasReceberConteudoProps {
   isLoading: boolean;
   /** Página anterior exibida enquanto a nova carrega (E-044). */
   isUpdating?: boolean;
+  listaQuery: QueryLike;
+  kpisQuery: QueryLike;
   pageSize: number;
   currentPage: number;
   totalPages: number;
@@ -153,7 +156,7 @@ export interface ContasReceberConteudoProps {
         icon: import('react/jsx-runtime').JSX.Element;
         variant: 'default';
         onClick: () => void;
-        confirm?: undefined;
+        confirm: { title: string; description: string; confirmLabel: string };
       }
     | {
         id: string;

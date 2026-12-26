@@ -95,6 +95,7 @@ function InfoTooltip({ content, className }: InfoTooltipProps) {
     <Tooltip>
       <TooltipTrigger asChild>
         <button
+          aria-label="Mais informações"
           type="button"
           className={cn(
             'inline-flex items-center justify-center h-4 w-4 rounded-full',

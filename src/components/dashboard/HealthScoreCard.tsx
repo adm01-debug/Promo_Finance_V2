@@ -121,7 +121,7 @@ export function HealthScoreCard({ empresaId }: Props) {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground">{d.label}</span>
-                  <span className="text-[10px] text-muted-foreground/70">{d.peso}%</span>
+                  <span className="text-[10px] text-muted-foreground/80">{d.peso}%</span>
                 </div>
                 <p className={`text-lg font-bold ${scoreColor(v)}`}>{v.toFixed(0)}</p>
                 <div className="h-1 bg-muted rounded-full overflow-hidden">

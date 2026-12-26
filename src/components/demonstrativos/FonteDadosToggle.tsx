@@ -52,7 +52,10 @@ export const FonteDadosToggle = ({ value, onChange, totalPartidas, hasContabilid
 
         <TooltipProvider>
           <Tooltip>
-            <TooltipTrigger className="hover:scale-110 transition-transform">
+            <TooltipTrigger
+              aria-label="Mais informações"
+              className="hover:scale-110 transition-transform"
+            >
               <Info className="h-4 w-4 text-muted-foreground" />
             </TooltipTrigger>
             <TooltipContent className="max-w-xs p-4 rounded-xl border-border/50 shadow-xl">

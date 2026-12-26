@@ -129,7 +129,7 @@ export function ScimUserJsonGenerator() {
             <span className="font-medium">active</span>
             <span className="text-xs text-muted-foreground ml-2">Status da conta no IdP</span>
           </div>
-          <Switch checked={active} onCheckedChange={setActive} />
+          <Switch aria-label="Conta ativa no IdP" checked={active} onCheckedChange={setActive} />
         </div>
 
         {errors.length > 0 && (

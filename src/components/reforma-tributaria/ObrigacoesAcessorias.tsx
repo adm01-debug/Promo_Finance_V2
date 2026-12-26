@@ -163,7 +163,7 @@ export function ObrigacoesAcessorias() {
         </div>
         <div className="flex gap-2">
           <Select value={filtroEsfera} onValueChange={(v: 'todas' | Esfera) => setFiltroEsfera(v)}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger aria-label="Filtro: Todas" className="w-[120px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -176,7 +176,7 @@ export function ObrigacoesAcessorias() {
             value={String(mesSelecionado)}
             onValueChange={(v) => setMesSelecionado(Number(v))}
           >
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger aria-label="Mês" className="w-[130px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -191,7 +191,7 @@ export function ObrigacoesAcessorias() {
             value={String(anoSelecionado)}
             onValueChange={(v) => setAnoSelecionado(Number(v))}
           >
-            <SelectTrigger className="w-[100px]">
+            <SelectTrigger aria-label="Ano" className="w-[100px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

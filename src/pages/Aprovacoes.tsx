@@ -6,6 +6,8 @@ import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes
 import { PasswordResetApprovals } from '@/components/aprovacoes/PasswordResetApprovals';
 import { AuditoriaResetSenha } from '@/components/aprovacoes/AuditoriaResetSenha';
 import { useAuth } from '@/hooks/useAuth';
+import { useSolicitacoesPendentes } from '@/hooks/useAprovacoes';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,6 +24,7 @@ const itemVariants = {
 
 const Aprovacoes = () => {
   const { isAdmin } = useAuth();
+  const pendentesQuery = useSolicitacoesPendentes();
 
   return (
     <motion.div
@@ -61,7 +64,13 @@ const Aprovacoes = () => {
       {/* Grid Principal */}
       <div className="grid gap-6 lg:grid-cols-2">
         <motion.div variants={itemVariants}>
-          <AprovacoesPendentes />
+          <QueryBoundary
+            queries={pendentesQuery}
+            renderWhileLoading
+            errorTitle="Não foi possível carregar as aprovações pendentes"
+          >
+            <AprovacoesPendentes />
+          </QueryBoundary>
         </motion.div>
         <motion.div variants={itemVariants}>
           <HistoricoAprovacoes />

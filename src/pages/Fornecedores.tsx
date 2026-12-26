@@ -32,6 +32,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { FornecedoresTableRow } from './fornecedores/FornecedoresTableRow';
 import { FornecedoresKPIs } from '@/components/fornecedores/FornecedoresKPIs';
 import { FornecedoresFiltersPanel } from '@/components/fornecedores/FornecedoresFiltersPanel';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -83,20 +84,18 @@ export default function Fornecedores() {
   const queryClient = useQueryClient();
 
   // Server-side paginated query with debounced search
-  const {
-    data: paginatedResult,
-    isLoading,
-    isPlaceholderData,
-  } = useFornecedoresPaginated({
+  const listaQuery = useFornecedoresPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
     status: statusFilter,
     estado: estadoFilter,
   });
+  const { data: paginatedResult, isLoading, isPlaceholderData } = listaQuery;
 
   // Get all data for KPIs
-  const { data: allFornecedores = [] } = useFornecedores();
+  const totaisQuery = useFornecedores();
+  const { data: allFornecedores = [] } = totaisQuery;
 
   const fornecedores = useMemo(() => paginatedResult?.data || [], [paginatedResult]);
   const totalCount = paginatedResult?.totalCount || 0;
@@ -193,7 +192,7 @@ export default function Fornecedores() {
       <PageHeader
         title="Fornecedores"
         subtitle="Gerencie sua base de fornecedores e otimize a cadeia de suprimentos."
-        badge="Supply Chain Management"
+        badge="Gestão de fornecedores"
         icon={Package}
         gradientFrom="from-warning"
         gradientVia="via-orange-500"
@@ -222,7 +221,13 @@ export default function Fornecedores() {
       />
 
       {/* KPI Cards */}
-      <FornecedoresKPIs total={totalFornecedores} ativos={fornecedoresAtivos} />
+      <QueryBoundary
+        queries={totaisQuery}
+        renderWhileLoading
+        errorTitle="Não foi possível carregar os totais de fornecedores"
+      >
+        <FornecedoresKPIs total={totalFornecedores} ativos={fornecedoresAtivos} />
+      </QueryBoundary>
 
       {/* Filters */}
       <FornecedoresFiltersPanel
@@ -253,84 +258,90 @@ export default function Fornecedores() {
 
       {/* Table */}
       <motion.div variants={itemVariants}>
-        <StandardTableCard
-          isLoading={isLoading}
-          isUpdating={isPlaceholderData}
-          pageSize={pageSize}
-          pagination={
-            filteredFornecedores.length > 0
-              ? {
-                  currentPage,
-                  totalPages,
-                  pageSize,
-                  totalItems: totalCount,
-                  onPageChange: setCurrentPage,
-                  onPageSizeChange: handlePageSizeChange,
-                }
-              : undefined
-          }
+        <QueryBoundary
+          queries={listaQuery}
+          renderWhileLoading
+          errorTitle="Não foi possível carregar os fornecedores"
         >
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent border-b border-line">
-                <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                  Fornecedor
-                </TableHead>
-                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                  Contato
-                </TableHead>
-                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                  Localização
-                </TableHead>
-                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                  Status
-                </TableHead>
-                <TableHead className="w-[80px] p-6"></TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody className="divide-y divide-line">
-              {fornecedores.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={5} className="p-0">
-                    <EmptyState
-                      icon={<Package className="h-8 w-8 text-muted-foreground" />}
-                      title={
-                        !filtroAtivo
-                          ? 'Nenhum fornecedor cadastrado'
-                          : 'Nenhum fornecedor encontrado'
-                      }
-                      description={
-                        !filtroAtivo
-                          ? 'Comece adicionando seu primeiro fornecedor'
-                          : 'Tente ajustar os filtros de busca'
-                      }
-                    />
-                  </TableCell>
+          <StandardTableCard
+            isLoading={isLoading}
+            isUpdating={isPlaceholderData}
+            pageSize={pageSize}
+            pagination={
+              filteredFornecedores.length > 0
+                ? {
+                    currentPage,
+                    totalPages,
+                    pageSize,
+                    totalItems: totalCount,
+                    onPageChange: setCurrentPage,
+                    onPageSizeChange: handlePageSizeChange,
+                  }
+                : undefined
+            }
+          >
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-transparent border-b border-line">
+                  <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 p-6">
+                    Fornecedor
+                  </TableHead>
+                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 p-6">
+                    Contato
+                  </TableHead>
+                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 p-6">
+                    Localização
+                  </TableHead>
+                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 p-6">
+                    Status
+                  </TableHead>
+                  <TableHead className="w-[80px] p-6"></TableHead>
                 </TableRow>
-              ) : (
-                fornecedores.map((fornecedor, index) => (
-                  <FornecedoresTableRow
-                    key={fornecedor.id}
-                    fornecedor={fornecedor as unknown as ExternalCliente}
-                    index={index}
-                    onView={(f) => {
-                      setViewingFornecedor(f);
-                      setDetailOpen(true);
-                    }}
-                    onEdit={(f) => {
-                      setEditingFornecedor(f);
-                      setFormOpen(true);
-                    }}
-                    onDelete={(f) => {
-                      setDeletingFornecedor(f);
-                      setDeleteDialogOpen(true);
-                    }}
-                  />
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </StandardTableCard>
+              </TableHeader>
+              <TableBody className="divide-y divide-line">
+                {fornecedores.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={5} className="p-0">
+                      <EmptyState
+                        icon={<Package className="h-8 w-8 text-muted-foreground" />}
+                        title={
+                          !filtroAtivo
+                            ? 'Nenhum fornecedor cadastrado'
+                            : 'Nenhum fornecedor encontrado'
+                        }
+                        description={
+                          !filtroAtivo
+                            ? 'Comece adicionando seu primeiro fornecedor'
+                            : 'Tente ajustar os filtros de busca'
+                        }
+                      />
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  fornecedores.map((fornecedor, index) => (
+                    <FornecedoresTableRow
+                      key={fornecedor.id}
+                      fornecedor={fornecedor as unknown as ExternalCliente}
+                      index={index}
+                      onView={(f) => {
+                        setViewingFornecedor(f);
+                        setDetailOpen(true);
+                      }}
+                      onEdit={(f) => {
+                        setEditingFornecedor(f);
+                        setFormOpen(true);
+                      }}
+                      onDelete={(f) => {
+                        setDeletingFornecedor(f);
+                        setDeleteDialogOpen(true);
+                      }}
+                    />
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </StandardTableCard>
+        </QueryBoundary>
       </motion.div>
 
       <FornecedorForm

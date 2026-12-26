@@ -27,7 +27,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, T
       <TabsPrimitive.List
         ref={ref}
         className={cn(
-          'inline-flex h-10 items-center justify-center text-muted-foreground',
+          'inline-flex h-10 max-w-full items-center justify-center overflow-x-auto overflow-y-hidden text-muted-foreground ![justify-content:safe_center]',
           variants[variant],
           className
         )}
@@ -287,6 +287,7 @@ const ScrollableTabs = ({ tabs, value, onValueChange, className }: ScrollableTab
   return (
     <div className={cn('relative', className)}>
       <button
+        aria-label="Rolar para a esquerda"
         onClick={() => scroll('left')}
         className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-1 bg-background/80 backdrop-blur-sm rounded-full shadow-sm hover:bg-background"
       >
@@ -318,6 +319,7 @@ const ScrollableTabs = ({ tabs, value, onValueChange, className }: ScrollableTab
       </div>
 
       <button
+        aria-label="Rolar para a direita"
         onClick={() => scroll('right')}
         className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-1 bg-background/80 backdrop-blur-sm rounded-full shadow-sm hover:bg-background"
       >

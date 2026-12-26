@@ -224,7 +224,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                             'h-3.5 w-3.5 transition-all',
                             isFavorite(item.path)
                               ? 'text-warning fill-warning'
-                              : 'text-muted-foreground/30 group-hover/item:text-warning'
+                              : 'text-muted-foreground/80 group-hover/item:text-warning'
                           )}
                         />
                       </Button>

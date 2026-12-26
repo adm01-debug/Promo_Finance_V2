@@ -168,7 +168,7 @@ export default function NfeRecebidasPage() {
                 setFiltros((f) => ({ ...f, status: v as NfeFiltros['status'] }))
               }
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Status manifestação">
                 <SelectValue placeholder="Status manifestação" />
               </SelectTrigger>
               <SelectContent>
@@ -189,7 +189,7 @@ export default function NfeRecebidasPage() {
                 }))
               }
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Vínculo financeiro">
                 <SelectValue placeholder="Vínculo financeiro" />
               </SelectTrigger>
               <SelectContent>
@@ -200,6 +200,7 @@ export default function NfeRecebidasPage() {
             </Select>
             <div className="flex gap-2">
               <Input
+                aria-label="Data inicial"
                 type="date"
                 value={filtros.dataInicio ?? ''}
                 onChange={(e) =>
@@ -207,6 +208,7 @@ export default function NfeRecebidasPage() {
                 }
               />
               <Input
+                aria-label="Data final"
                 type="date"
                 value={filtros.dataFim ?? ''}
                 onChange={(e) =>

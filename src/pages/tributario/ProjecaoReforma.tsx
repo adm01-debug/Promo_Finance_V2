@@ -102,6 +102,7 @@ export default function ProjecaoReforma() {
           <div className="space-y-2">
             <Label>Faturamento anual (R$)</Label>
             <Input
+              aria-label="Faturamento anual (R$)"
               type="number"
               value={params.faturamentoAnual}
               onChange={(e) => update('faturamentoAnual', Number(e.target.value))}
@@ -110,6 +111,7 @@ export default function ProjecaoReforma() {
           <div className="space-y-2">
             <Label>% Serviços</Label>
             <Input
+              aria-label="% Serviços"
               type="number"
               value={params.percentualServicos}
               onChange={(e) => {
@@ -121,11 +123,17 @@ export default function ProjecaoReforma() {
           </div>
           <div className="space-y-2">
             <Label>% Comércio/Indústria</Label>
-            <Input type="number" value={params.percentualComercio ?? 0} disabled />
+            <Input
+              aria-label="% Comércio/Indústria"
+              type="number"
+              value={params.percentualComercio ?? 0}
+              disabled
+            />
           </div>
           <div className="space-y-2">
             <Label>PIS+COFINS atual (%)</Label>
             <Input
+              aria-label="PIS+COFINS atual (%)"
               type="number"
               step="0.01"
               value={params.pisCofinsAtual ?? 0}
@@ -135,6 +143,7 @@ export default function ProjecaoReforma() {
           <div className="space-y-2">
             <Label>ICMS médio atual (%)</Label>
             <Input
+              aria-label="ICMS médio atual (%)"
               type="number"
               step="0.01"
               value={params.icmsAtual ?? 0}
@@ -144,6 +153,7 @@ export default function ProjecaoReforma() {
           <div className="space-y-2">
             <Label>ISS atual (%)</Label>
             <Input
+              aria-label="ISS atual (%)"
               type="number"
               step="0.01"
               value={params.issAtual ?? 0}
@@ -156,7 +166,7 @@ export default function ProjecaoReforma() {
               value={params.setor}
               onValueChange={(v) => update('setor', v as ParametrosProjecao['setor'])}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Setor">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

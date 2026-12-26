@@ -124,7 +124,7 @@ export function AnomaliasFiltersBar({
         value={filters.status}
         onValueChange={(v) => setFilters((f) => ({ ...f, status: v as AnomaliaFilters['status'] }))}
       >
-        <SelectTrigger className="w-36 h-9">
+        <SelectTrigger aria-label="Filtro: Todas" className="w-36 h-9">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

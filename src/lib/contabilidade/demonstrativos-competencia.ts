@@ -50,6 +50,7 @@ export interface DemonstrativosResult {
   cobertura: { totalLancamentos: number; totalPartidas: number };
   isLoading: boolean;
   error: Error | null;
+  refetch?: () => void;
 }
 
 export interface PartidaRow {

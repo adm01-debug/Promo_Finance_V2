@@ -31,16 +31,16 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
     <div className="space-y-6">
       {indicadores && (
         <motion.div variants={itemVariants}>
-          <h3 className="mb-4 flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <h3 className="mb-4 flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             <Target className="h-4 w-4 text-primary" />
-            Neural Matrix: Performance KPIs
+            Indicadores de desempenho
           </h3>
           <div className="grid gap-4 grid-cols-2 md:grid-cols-5">
             <Card className="relative group overflow-hidden border-line bg-card/5 backdrop-blur-xl transition-all hover:scale-105">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Clock className="h-5 w-5 text-primary mb-2 opacity-60" />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mb-1">
                   PMR
                 </p>
                 <p className="text-lg font-black tracking-tight">
@@ -53,7 +53,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
               <div className="absolute inset-0 bg-gradient-to-br from-streak/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Clock className="h-5 w-5 text-streak mb-2 opacity-60" />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mb-1">
                   PMP
                 </p>
                 <p className="text-lg font-black tracking-tight">
@@ -66,7 +66,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
               <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Activity className="h-5 w-5 text-secondary mb-2 opacity-60" />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mb-1">
                   Ciclo
                 </p>
                 <p className="text-lg font-black tracking-tight">{indicadores.ciclo_financeiro}</p>
@@ -77,7 +77,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
               <div className="absolute inset-0 bg-gradient-to-br from-success/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Wallet className="h-5 w-5 text-success mb-2 opacity-60" />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mb-1">
                   Liquidez
                 </p>
                 <p className="text-lg font-black tracking-tight">{indicadores.liquidez_corrente}</p>
@@ -88,7 +88,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <DollarSign className="h-5 w-5 text-blue-500 mb-2 opacity-60" />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mb-1">
                   Cobertura
                 </p>
                 <p className="text-lg font-black tracking-tight">
@@ -103,21 +103,21 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
       <motion.div variants={itemVariants}>
         <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group">
           <CardHeader className="pb-4 border-b border-line">
-            <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+            <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
               <Users className="h-4 w-4 text-primary" />
-              Delinquency Matrix: Risk Analysis
+              Inadimplência: análise de risco
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Taxa Atual
                 </span>
                 <p className="font-black text-2xl tracking-tighter">{inadimplencia?.taxa_atual}</p>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Tendência Neural
                 </span>
                 <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
                 </div>
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Exposição em Risco
                 </span>
                 <p className="font-black text-2xl tracking-tighter text-destructive shadow-destructive/20">
@@ -139,7 +139,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
 
             {inadimplencia?.clientes_risco?.length ? (
               <div className="pt-6 border-t border-line space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Entidades em Alerta Máximo:
                 </p>
                 <div className="flex flex-wrap gap-2">
