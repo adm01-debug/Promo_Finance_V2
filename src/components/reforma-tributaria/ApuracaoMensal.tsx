@@ -344,7 +344,6 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                         )}
                         {(ap.status === 'calculado' || ap.status === 'revisado') && (
                           <Button
-                            aria-label="Transmitir apuração"
                             size="sm"
                             variant="default"
                             onClick={(e) => {
