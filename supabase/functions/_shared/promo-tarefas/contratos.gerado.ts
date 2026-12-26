@@ -11,6 +11,17 @@ export interface EventoRegistrado {
   /** Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */
   chave_negocio?: string;
   schema: string;
+  /** Versao ainda aceita, com data para sair. Ver versionamento.ts. */
+  descontinuado?: Descontinuacao;
+}
+
+export interface Descontinuacao {
+  /** AAAA-MM-DD: desde quando os receptores avisam (cabecalho Deprecation). */
+  desde: string;
+  /** AAAA-MM-DD: data prometida para a saida (cabecalho Sunset). */
+  remover_apos: string;
+  /** Versao do mesmo tipo que substitui esta. */
+  substituto: number;
 }
 
 export interface Registro {
