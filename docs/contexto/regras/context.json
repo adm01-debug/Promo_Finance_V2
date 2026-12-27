@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6406240f15c5bae7850926a806e1e55a15d77dea",
+  "sha": "ee5939e98834114a9b83999e282e32324b7930d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 15:40 UTC",
-  "files_total": 5528,
-  "code_files": 4972,
-  "code_lines": 713204
+  "generated_at": "2026-12-27 16:32 UTC",
+  "files_total": 5539,
+  "code_files": 4982,
+  "code_lines": 715348
  },
  "version": "1.3.2",
- "facts_hash": "3eafbd6859c14289",
+ "facts_hash": "058538738bd2b916",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1905,
+   ".ts": 1908,
    ".tsx": 1528,
-   ".sql": 1385,
+   ".sql": 1392,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -28664,6 +28664,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
+     },
+     {
+      "name": "valor_assinado",
+      "type": "numeric(15,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+     },
+     {
+      "name": "fornecedor_assinado",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
      }
     ],
     "constraints": [
@@ -30548,7 +30562,7 @@
      },
      {
       "name": "papel",
-      "type": "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'coordenador_financeiro'))",
+      "type": "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
@@ -30583,10 +30597,11 @@
      }
     ],
     "constraints": [
-     "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)"
+     "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)",
+     "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira'))"
     ],
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
-    "comment": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
+    "comment": "Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até ",
     "origin": "migration"
    },
    "fornecedor_chaves_pix": {
@@ -34130,6 +34145,86 @@
     "comment": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
     "origin": "migration"
    },
+   "_c": {
+    "columns": [
+     {
+      "name": "nome",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     },
+     {
+      "name": "id",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     },
+     {
+      "name": "forn",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_f": {
+    "columns": [
+     {
+      "name": "nome",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     },
+     {
+      "name": "id",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     },
+     {
+      "name": "cnpj",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_fx": {
+    "columns": [
+     {
+      "name": "adm",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     },
+     {
+      "name": "nova",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_r": {
     "columns": [
      {
@@ -34149,6 +34244,28 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/devolucao_sinal.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_k": {
+    "columns": [
+     {
+      "name": "fornecedor",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
+     },
+     {
+      "name": "id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -42974,16 +43091,6 @@
     "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
-    "name": "Admins manage scim_tokens",
-    "table": "scim_tokens",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
-   },
-   {
     "name": "analises_credito_historico_leitura_financeiro",
     "table": "analises_credito_historico",
     "cmd": "SELECT",
@@ -43022,6 +43129,16 @@
     "using": "EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.id = devolucao_id)",
     "check": "",
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
+   },
+   {
+    "name": "Admins manage scim_tokens",
+    "table": "scim_tokens",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -46220,7 +46337,79 @@
     "function": "vincular_criador_empresa",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql"
+   },
+   {
+    "name": "trg_assinatura_grava_valor_visto",
+    "when": "BEFORE INSERT",
+    "table": "aprovacao_assinaturas",
+    "function": "assinatura_grava_valor_visto",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_reabre_alcada",
+    "when": "AFTER UPDATE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_reabre_alcada",
+    "condition": "OLD.status IN ('pendente', 'vencido', 'parcial') AND (NEW.valor > OLD.valor OR NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id)",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_registro_da_alcada",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_registro_da_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_campos_do_banco",
+    "when": "BEFORE UPDATE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_campos_do_banco",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_movimentacao_de_pagamento",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "movimentacoes",
+    "function": "movimentacao_de_pagamento",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_transferencia_so_pelo_servidor",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "asaas_transfers",
+    "function": "transferencia_so_pelo_servidor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_solicitacao_registro_da_alcada",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "solicitacoes_aprovacao",
+    "function": "solicitacao_registro_da_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_papel_alcada_vincula_empresas",
+    "when": "AFTER INSERT OR UPDATE OF ATIVO",
+    "table": "papeis_alcada_pagamento",
+    "function": "papel_alcada_vincula_empresas",
+    "condition": "NEW.ativo",
+    "each": "row",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -49759,10 +49948,10 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
@@ -50252,22 +50441,31 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "O fornecedor muda antes do pagamento, com nova aprovação",
+     "Pagamento maior que o saldo da conta",
+     "A data do pagamento não pode ser futura",
      "Pagamento a fornecedor exige aprovação na alçada",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
+     "NEW",
      "OLD",
      "aprovacao_assinaturas",
+     "asaas_transfers",
      "configuracoes_aprovacao",
+     "movimentacoes",
+     "s",
      "solicitacoes_aprovacao",
      "v_assinaturas",
+     "v_caixa",
      "v_limite",
+     "v_pix",
      "v_solicitacao_id",
      "v_uid"
     ]
@@ -50555,10 +50753,10 @@
     "args": "p_user_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'coordenador_financeiro' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'diretora_financeira' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
     "raises": [],
     "tables": [
      "papeis_alcada_pagamento"
@@ -50568,16 +50766,12 @@
     "args": "p_conta_pagar_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND private.aprovador_na_alcada(a.user_id, p_valor) )",
+    "body": "SELECT private.pagamento_na_alcada(p_conta_pagar_id, p_valor, NULL)",
     "raises": [],
-    "tables": [
-     "aprovacao_assinaturas",
-     "solicitacoes_aprovacao",
-     "ult"
-    ]
+    "tables": []
    },
    "normalizar_chave_pix": {
     "args": "p_chave text, p_tipo text",
@@ -50634,10 +50828,10 @@
     ]
    },
    "reservar_pix_fornecedor": {
-    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL, p_descricao text DEFAULT NULL, p_confirmar_duplicado boolean DEF …",
+    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -52946,10 +53140,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só o coordenador financeiro.'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
     "raises": [
      "alcada_insuficiente"
     ],
@@ -52978,12 +53172,216 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_usuario uuid := auth.uid(); v_papel public.app_role; BEGIN IF v_usuario IS NULL THEN RETURN NEW; END IF; IF public.has_role(v_usuario, 'admin'::public.app_role) THEN v_papel := 'admin'; ELSIF public.has_role(v_usuario, 'financeiro'::public.app_role) THEN v_papel := 'financeiro'; ELSE RETURN NEW; END IF; INSERT INTO public.user_empresas (user_id, empresa_id, role) VALUES (v_usuario, NEW.id, v_papel) ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "user_empresas"
+    ]
+   },
+   "sessao_da_api": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL OR COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> ''",
+    "raises": [],
+    "tables": []
+   },
+   "trava_fornecedor": {
+    "args": "p_fornecedor_id uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT pg_advisory_xact_lock(hashtextextended('alcada_fornecedor:' || COALESCE( (SELECT NULLIF(regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g'), '') FROM public.fornecedores f WHERE f.id = p_fornecedor_id), p_fornecedor_id::text), 0))",
+    "raises": [],
+    "tables": [
+     "fornecedores"
+    ]
+   },
+   "valor_para_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH conta AS ( SELECT c.id, c.fornecedor_id, c.data_vencimento, regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g') AS documento, COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia FROM public.contas_pagar c LEFT JOIN public.fornecedores f ON f.id = c.fornecedor_id WHERE c.id = p_conta_pagar_id ), mesmo_fornecedor AS ( SELECT f.id FROM conta k JOIN public.fornecedores f ON f.id = k.fornecedor_id OR (k.documento <> '' AND regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g') = k.documento) ), outras AS ( SELECT GREATEST(o.valor, COALESCE(o.valor_pago, 0), COALESCE(m.total, 0), COALESCE(t.total, 0)) AS valor, (o.deleted_at IS NULL AND o.status <> 'can …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "asaas_transfers",
+     "conta",
+     "contas_pagar",
+     "fornecedores",
+     "mesmo_fornecedor",
+     "movimentacoes",
+     "ordem",
+     "outras",
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "assinatura_grava_valor_visto": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "contas_pagar",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "pagamento_na_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado IS NOT DISTINCT FROM c.fornecedor_id AND private.aprovador_na_alcada( a.user_id, private.valor_para_alc …",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "c",
+     "contas_pagar",
+     "solicitacoes_aprovacao",
+     "ult"
+    ]
+   },
+   "situacao_aprovacao_conta": {
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; RETURN jsonb_build_object( 'liberada', CASE WHEN v_conta.fornecedor_id IS NOT NULL THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END, 'valor_na_alcada', private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia), 'limite_analista', private.alcada_limite_analista()); END",
+    "raises": [
+     "conta_pagar_inacessivel"
+    ],
+    "tables": [
+     "contas_pagar",
+     "v_conta"
+    ]
+   },
+   "contas_pagar_reabre_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.solicitacoes_aprovacao s SET status = 'rejeitado', aprovado_por = NULL, motivo_rejeicao = CASE WHEN NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id THEN 'O fornecedor da conta mudou depois do pedido de aprovação: peça nova aprovação.' ELSE format('O valor passou de R$ %s para R$ %s depois do pedido de aprovação: peça nova aprovação.', OLD.valor, NEW.valor) END WHERE s.conta_pagar_id = NEW.id AND s.status IN ('pendente', 'aprovado'); RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "contas_pagar_registro_da_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_com_pagamento boolean; BEGIN IF NOT private.sessao_da_api() THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; END IF; NEW.aprovado_por := NULL; IF (NEW.status IN ('pago', 'parcial') OR COALESCE(NEW.valor_pago, 0) > 0) AND (v_uid IS NOT NULL OR NEW.valor > 0 OR COALESCE(NEW.valor_pago, 0) > 0) THEN RAISE EXCEPTION 'Conta a pagar nasce em aberto' USING ERRCODE = '42501', HINT = 'Cadastre a conta, peça a aprovação quando for o caso e registre o pagamento.'; END IF; RETURN NEW; END IF; v_com_pagamento := OLD.status IN ('pago', 'parcial') OR COALESCE(OLD.valor_pago, 0) …",
+    "raises": [
+     "Conta a pagar nasce em aberto",
+     "Conta com pagamento não é excluída",
+     "Quem lançou a conta não muda",
+     "Conta de fornecedor não fica sem fornecedor",
+     "O fornecedor de conta com pagamento não muda",
+     "Conta paga não aumenta de valor"
+    ],
+    "tables": [
+     "OLD",
+     "asaas_transfers",
+     "movimentacoes"
+    ]
+   },
+   "contas_pagar_campos_do_banco": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') AND (NEW.valor_ajuste_conciliacao IS DISTINCT FROM OLD.valor_ajuste_conciliacao OR COALESCE(NEW.valor_pago, 0) < COALESCE(OLD.valor_pago, 0) OR (OLD.status IN ('pago', 'parcial') AND NEW.status IN ('pendente', 'vencido')) OR (OLD.status = 'pago' AND NEW.status = 'parcial') OR (NEW.data_pagamento IS DISTINCT FROM OLD.data_pagamento AND OLD.data_pagamento IS NOT NULL AND (OLD.status IN ('pago', 'parcial') OR COALESCE(OLD.valor_pago, 0) > 0))) THEN RAISE EXCEPTION 'Pagamento feito não se edita na conta' USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.'; END IF; RETURN NE …",
+    "raises": [
+     "Pagamento feito não se edita na conta"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "movimentacao_de_pagamento": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user NOT IN ('anon', 'authenticated', 'service_role') THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP <> 'INSERT' AND OLD.conta_pagar_id IS NOT NULL AND OLD.tipo = 'saida' THEN IF TG_OP = 'DELETE' THEN RAISE EXCEPTION 'Lançamento de pagamento não se altera' USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.'; END IF; IF NEW.valor IS DISTINCT FROM OLD.valor OR NEW.data_movimentacao IS DISTINCT FROM OLD.data_movimentacao OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.origem IS DISTINCT FROM OLD.origem OR (OLD.origem = 'conciliacao' AND …",
+    "raises": [
+     "Lançamento de pagamento não se altera",
+     "Lançamento de pagamento não se altera"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "transferencia_so_pelo_servidor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_de_conta boolean := false; BEGIN IF TG_OP <> 'INSERT' THEN v_de_conta := OLD.conta_pagar_id IS NOT NULL; END IF; IF TG_OP <> 'DELETE' THEN v_de_conta := v_de_conta OR NEW.conta_pagar_id IS NOT NULL; END IF; IF v_de_conta AND current_user IN ('anon', 'authenticated') THEN RAISE EXCEPTION 'Transferência de pagamento só é gravada pelo servidor' USING ERRCODE = '42501'; END IF; IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END",
+    "raises": [
+     "Transferência de pagamento só é gravada pelo servidor"
+    ],
+    "tables": []
+   },
+   "solicitacao_registro_da_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "Quem pediu, quando pediu e a conta do pedido não mudam"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "papel_alcada_vincula_empresas": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT NEW.user_id, adm.empresa_id, 'financeiro', true FROM public.user_empresas adm JOIN public.empresas e ON e.id = adm.empresa_id AND e.ativo JOIN auth.users u ON u.id = NEW.user_id AND u.email NOT ILIKE '%.invalid' WHERE adm.user_id = auth.uid() AND adm.ativo AND adm.role = 'admin' ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "auth",
+     "empresas",
      "user_empresas"
     ]
    },
@@ -53087,14 +53485,14 @@
     "raises": [],
     "tables": []
    },
-   "como_usuario": {
-    "args": "p_uid uuid",
+   "como": {
+    "args": "p uuid",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', p::text, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true), set_config('role', 'authenticated', true);",
     "raises": [],
     "tables": []
    },
@@ -53102,12 +53500,207 @@
     "args": "",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true), set_config('role', 'service_role', true);",
     "raises": [],
     "tables": []
+   },
+   "dono": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);",
+    "raises": [],
+    "tables": []
+   },
+   "conta": {
+    "args": "p_oc uuid, p_n int",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = p_n",
+    "raises": [],
+    "tables": [
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "pede": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('lanca', format('INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por) VALUES (%L, %L, %L)', lanca, pg_temp.id(p_nome), lanca)) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "aprova": {
+    "args": "p_quem text, p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome)))",
+    "raises": [],
+    "tables": []
+   },
+   "paga": {
+    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
+   "api": {
+    "args": "p_quem text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_uid text := CASE p_quem WHEN 'servico' THEN '' ELSE (SELECT to_jsonb(f) ->> p_quem FROM _fx f) END; v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END; v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true), set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true); EXECUTE format('SET LOCAL ROLE %I', v_role); EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true) …",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "forn": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_f",
+     "fornecedores",
+     "v"
+    ]
+   },
+   "id": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT id FROM _c WHERE nome = p_nome",
+    "raises": [],
+    "tables": [
+     "_c"
+    ]
+   },
+   "sol": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT id FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.id(p_nome) ORDER BY solicitado_em DESC, created_at DESC, id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "muda": {
+    "args": "p_quem text, p_nome text, p_set text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('UPDATE public.contas_pagar SET %s WHERE id = %L', p_set, pg_temp.id(p_nome)))",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "aprovada": {
+    "args": "p_nome text, p_valor numeric, p_forn text, p_venc date, p_por text DEFAULT 'analista'",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM pg_temp.conta(p_nome, p_valor, p_forn, p_venc); PERFORM pg_temp.pede(p_nome); RETURN pg_temp.aprova(p_por, p_nome); END",
+    "raises": [],
+    "tables": []
+   },
+   "paga_no_caixa": {
+    "args": "p_nome text, p_valor numeric, p_dia date",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia)); END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "anexos_financeiros",
+     "storage"
+    ]
+   },
+   "status": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "caixa": {
+    "args": "p_nome text, p_acao text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome)))",
+    "raises": [],
+    "tables": []
+   },
+   "concilia": {
+    "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, saldo) SELECT v, banco, hoje, '_t', p_saiu, 'despesa', 0 FROM _b, _fx; RETURN pg_temp.api('servico', format('SELECT public.confirmar_conciliacao_manual(%L::uuid, %L::uuid, %L::uuid, NULL::uuid, %s::numeric)', v, (SELECT lanca FROM _fx), pg_temp.id(p_nome), p_ajuste)); END",
+    "raises": [],
+    "tables": [
+     "_b",
+     "_fx",
+     "transacoes_bancarias"
+    ]
    },
    "oc_com_coleta": {
     "args": "p_oc uuid, p_numero text",
@@ -53133,44 +53726,6 @@
     "raises": [],
     "tables": []
    },
-   "como": {
-    "args": "p_user uuid",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
-    "raises": [],
-    "tables": []
-   },
-   "conta": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/tests/sql/devolucao_sinal.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT (j->>'conta_pagar_id')::uuid FROM _r WHERE n = 'd'",
-    "raises": [],
-    "tables": [
-     "_r"
-    ]
-   },
-   "paga": {
-    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "movimentacoes"
-    ]
-   },
    "existe": {
     "args": "p_nome text",
     "returns": "boolean",
@@ -53183,6 +53738,59 @@
     "tables": [
      "pg_namespace",
      "pg_proc"
+    ]
+   },
+   "pedido": {
+    "args": "p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)",
+    "raises": [],
+    "tables": []
+   },
+   "aprovar": {
+    "args": "p_conta uuid, p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_sol uuid; v text; BEGIN SELECT id INTO v_sol FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = p_conta AND status = 'pendente'; IF v_sol IS NULL THEN PERFORM pg_temp.como((SELECT lanca FROM _fx)); INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por, status, solicitado_em) SELECT lanca, p_conta, lanca, 'pendente', clock_timestamp() FROM _fx RETURNING id INTO v_sol; END IF; PERFORM pg_temp.como(p_quem); v := public.aprovar_solicitacao_pagamento(v_sol) ->> 'status'; PERFORM pg_temp.dono(); RETURN v; EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao",
+     "v_sol"
+    ]
+   },
+   "reservar": {
+    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v jsonb; BEGIN PERFORM pg_temp.como_servico(); v := public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "confirmar": {
+    "args": "p_conta uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.como_servico(); UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t; v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days'); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "v_t"
     ]
    },
    "registra": {
@@ -53246,6 +53854,17 @@
     "raises": [],
     "tables": []
    },
+   "como_usuario": {
+    "args": "p_uid uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
    "migration_aplicada": {
     "args": "versao text",
     "returns": "boolean",
@@ -53283,19 +53902,6 @@
     "raises": [],
     "tables": [
      "tarefa_colunas"
-    ]
-   },
-   "reservar": {
-    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
-    "returns": "jsonb",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar);",
-    "raises": [],
-    "tables": [
-     "_fx"
     ]
    },
    "purge_old_rows": {
@@ -61051,6 +61657,14 @@
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
    },
    {
+    "name": "fornecedores_empresa_cnpj_key",
+    "table": "fornecedores",
+    "columns": "COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -63169,11 +63783,17 @@
    "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
    "supabase/migrations/20261228110000_g35_isencao_acesso_auditoria.sql",
    "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+   "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql",
+   "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+   "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+   "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+   "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
@@ -63185,6 +63805,7 @@
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
    "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
    "supabase/tests/sql/has_any_role_is_active.test.sql",
+   "supabase/tests/sql/ida_e_volta_supply.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -76275,6 +76896,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.vincular_criador_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.sessao_da_api",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.trava_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.valor_para_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.valor_para_alcada",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.assinatura_grava_valor_visto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_na_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "situacao_aprovacao_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "situacao_aprovacao_conta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_reabre_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_registro_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_campos_do_banco",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.movimentacao_de_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.transferencia_so_pelo_servidor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.solicitacao_registro_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.papel_alcada_vincula_empresas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -77621,6 +78370,30 @@
     "privs": "select",
     "object": "_fx",
     "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_diretora_financeira.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_c",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_diretora_financeira.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
    },
@@ -77650,11 +78423,19 @@
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "pg_temp.como",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/tests/sql/devolucao_sinal.test.sql"
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_k",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
    },
    {
     "kind": "grant",
@@ -77679,6 +78460,14 @@
     "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    }
   ],
   "raises": [
@@ -79048,56 +79837,6 @@
     "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento a fornecedor exige aprovação na alçada",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
     "function": "saldo_aberto_titulo",
     "msg": "permission denied: titulo fora das empresas do usuario",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
@@ -79323,9 +80062,134 @@
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
    },
    {
+    "function": "situacao_aprovacao_conta",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta a pagar nasce em aberto",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta com pagamento não é excluída",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Quem lançou a conta não muda",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta de fornecedor não fica sem fornecedor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "O fornecedor de conta com pagamento não muda",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta paga não aumenta de valor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_campos_do_banco",
+    "msg": "Pagamento feito não se edita na conta",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "movimentacao_de_pagamento",
+    "msg": "Lançamento de pagamento não se altera",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "movimentacao_de_pagamento",
+    "msg": "Lançamento de pagamento não se altera",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "transferencia_so_pelo_servidor",
+    "msg": "Transferência de pagamento só é gravada pelo servidor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
    },
    {
     "function": "acesso_pode",
@@ -79706,7 +80570,7 @@
    "column:contas_receber.origem": "Sistema que originou o título (ex.: promo_champions). Nulo = lançado à mão no Financeiro.",
    "column:contas_receber.pedido_numero": "Número do pedido no sistema de origem, para o financeiro achar a venda.",
    "table:vendas_recebidas": "Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber.",
-   "table:papeis_alcada_pagamento": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
+   "table:papeis_alcada_pagamento": "Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até ",
    "table:fornecedor_chaves_pix": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
    "column:fornecedor_chaves_pix.video_validacao_ref": "Link ou caminho do arquivo da videochamada gravada com o fornecedor.",
    "table:pagamento_solicitado_parcelas": "RB-009: cada parcela de um pagamento.solicitado do Supply e a conta a pagar criada para ela. ",
@@ -79734,6 +80598,8 @@
    "column:analises_credito.modo_fiscal": "remessa_e_venda_apos_entrega | venda_na_saida. Definido por pedido pelo Financeiro com o vendedor.",
    "column:analises_credito.modo_fiscal_alinhado": "O analista confirmou que combinou o modo fiscal com o vendedor.",
    "column:analises_credito.aprovacao_comercial": "Aprovação do Coordenador Comercial para margem abaixo de 2x, com o motivo. Informa a decisão; não a substitui.",
+   "column:aprovacao_assinaturas.valor_assinado": "Valor da conta no momento da assinatura, gravado pelo banco. Conta que passa deste valor exige nova aprovação.",
+   "column:aprovacao_assinaturas.fornecedor_assinado": "Fornecedor da conta no momento da assinatura. Troca de fornecedor exige nova aprovação.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -80402,7 +81268,7 @@
      "registrar_auditoria_config",
      "registrar_devolucao_sinal"
     ],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -80756,7 +81622,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "/asaas",
@@ -81329,9 +82195,10 @@
      "aprovar_solicitacao_pagamento",
      "log_audit",
      "registrar_auditoria_config",
-     "registrar_pagamento_titulo"
+     "registrar_pagamento_titulo",
+     "situacao_aprovacao_conta"
     ],
-    "deps_count": 174
+    "deps_count": 176
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -81840,7 +82707,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "/portal/:token",
@@ -89910,6 +90777,10 @@
     "file": "src/hooks/useSincronizarAnomaliaBitrix.ts"
    },
    {
+    "name": "useSituacaoAprovacaoConta",
+    "file": "src/hooks/useSituacaoAprovacaoConta.ts"
+   },
+   {
     "name": "useSituacaoCadastral",
     "file": "src/hooks/useSituacaoCadastral.ts"
    },
@@ -91329,7 +92200,7 @@
   {
    "module": "src/components",
    "files": 1295,
-   "lines": 213065,
+   "lines": 213183,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -91627,8 +92498,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 500,
-   "lines": 71385,
+   "files": 501,
+   "lines": 71439,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -92017,8 +92888,8 @@
   },
   {
    "module": "src/lib",
-   "files": 632,
-   "lines": 87758,
+   "files": 634,
+   "lines": 87821,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -92057,6 +92928,7 @@
    ],
    "exports": [
     "adaptive-chunk.ts: AdaptiveChunkOptions, BatchReport, AdaptiveAdjustment, AdaptiveChunkController, createAdaptiveChunkController",
+    "alcadaPagamento.ts: ContaDaAlcada, exigeAprovacao, mensagemErroAprovacao",
     "anomalia-routes.ts: getEntidadeUrl, ANOMALIA_DRAWER_EVENT, dispatchOpenAnomaliaDrawer, getEntidadeListInfo",
     "audit-diff.ts: DiffKind, DiffField, DiffResult, computeDiff, CampoChave, extractCamposChave",
     "audit-logger.ts: AuditActionType, AuditValue, logUserAction",
@@ -92094,16 +92966,15 @@
     "lancamentos-csv-importer.ts: ParsedPartida, ParsedLancamento, CsvLancParseResult, parseLancamentosCsv, downloadLancamentosCsvTemplate",
     "logger.ts: logger",
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
-    "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
-    "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask"
+    "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida"
    ],
    "docs": [
+    "alcadaPagamento.ts: Quando um pagamento precisa de aprovação. O banco decide de verdade (`private.contas_pagar_alcada_aprovacao`); aqui a tela só oferece o caminho certo.",
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
     "audit-diff.ts: Utilitário puro para diff de registros de auditoria. Compara apenas o 1º nível das chaves; objetos/arrays aninhados são serializados como JSON para a comparação textual.",
     "audit-priority.ts: Audit Log Priority Classification Classifica a criticidade de um registro de auditoria com base na `action` e em padrões encontrados em `details` / `table_name`. Uso típico: const p = classifyAuditPriority({ action, details, table_name }); toastFor(p)(`${log.action}`, { description: log.details });",
     "auth-cleanup.ts: Revogação local reforçada após logout. Limpa storages, cookies não-HttpOnly, caches do Service Worker e bancos IndexedDB de runtime para garantir que nenhuma área protegida permaneça acessível depois do `signOut`. Cada etapa roda em try/catch isolado — uma falha nunca bloqueia o restante do fluxo de …",
-    "barcode-parser.ts: Parser de código de barras de boletos brasileiros Suporta: - Código de barras (44 dígitos) - Linha digitável (47 dígitos para boletos bancários, 48 para convênio/concessionárias)",
-    "brazilian-validators.ts: Barrel: API pública histórica após modularização. Implementação em src/lib/brazilian-validators/*."
+    "barcode-parser.ts: Parser de código de barras de boletos brasileiros Suporta: - Código de barras (44 dígitos) - Linha digitável (47 dígitos para boletos bancários, 48 para convênio/concessionárias)"
    ],
    "deps": [
     "@sentry/react",
@@ -92145,6 +93016,7 @@
    ],
    "file_list": [
     "src/lib/adaptive-chunk.ts",
+    "src/lib/alcadaPagamento.ts",
     "src/lib/anomalia-routes.ts",
     "src/lib/audit-diff.ts",
     "src/lib/audit-logger.ts",
@@ -92222,8 +93094,7 @@
     "src/lib/sharedFiltersExport.ts",
     "src/lib/sound-feedback.ts",
     "src/lib/sped-ecf-checklist-pdf.ts",
-    "src/lib/sped-generator.ts",
-    "src/lib/sped-validacoes-categorias.ts"
+    "src/lib/sped-generator.ts"
    ]
   },
   {
@@ -92904,8 +93775,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1278,
-   "lines": 114437,
+   "files": 1282,
+   "lines": 115539,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -93027,8 +93898,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 27,
-   "lines": 6218,
+   "files": 30,
+   "lines": 7025,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -93043,6 +93914,8 @@
     "supabase/tests/test_harness.js",
     "supabase/tests/test_harness_v2.js",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+    "supabase/tests/sql/alcada_pela_api.test.sql",
     "supabase/tests/sql/arquivar_linha_removida.test.sql",
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
@@ -93054,6 +93927,7 @@
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
     "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
     "supabase/tests/sql/has_any_role_is_active.test.sql",
+    "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
     "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -98671,6 +99545,9 @@
    "silenciar_alerta_erro_frontend": [
     "src/hooks/useFrontendErrorLogs.ts"
    ],
+   "situacao_aprovacao_conta": [
+    "src/hooks/useSituacaoAprovacaoConta.ts"
+   ],
    "tarefas_api_atualizar": [
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
    ],
@@ -99295,7 +100172,11 @@
    "t"
   ],
   "tables_only_in_schema": [
+   "_c",
    "_contas",
+   "_f",
+   "_fx",
+   "_k",
    "_r",
    "_rep",
    "acesso_auditoria",
@@ -101939,6 +102820,11 @@
     "values": "aprovar | reprovar | dados | modo_fiscal"
    },
    {
+    "file": "src/components/clientes/analiseCredito.utils.ts",
+    "name": "PERCENTUAIS_SINAL",
+    "values": "30, 50, 100"
+   },
+   {
     "file": "src/components/conciliacao/ImportarExtratoDialog.types.ts",
     "name": "Step",
     "values": "upload | processing | preview | error | open-finance-loading"
@@ -102341,7 +103227,7 @@
    {
     "file": "src/hooks/usePapeisAlcadaPagamento.ts",
     "name": "PapelAlcada",
-    "values": "analista_financeiro | coordenador_financeiro"
+    "values": "analista_financeiro | diretora_financeira"
    },
    {
     "file": "src/hooks/usePerDcomp.ts",
@@ -109283,6 +110169,14 @@
    {
     "file": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
     "value": "financeiro"
+   },
+   {
+    "file": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+    "value": "financeiro"
    }
   ],
   "comments": [
@@ -109693,6 +110587,10 @@
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "text": "Show \"Request Approval\" button if approval is required but not granted */}"
+   },
+   {
+    "file": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+    "text": "* Aprovada antes, mas a soma do dia passou do limite de quem assinou. */"
    },
    {
     "file": "src/components/contas-receber/BaixaAutomaticaDialog.refs.ts",
@@ -128210,7 +129108,7 @@
    {
     "table": "papeis_alcada_pagamento",
     "column": "papel",
-    "rule": "obrigatório; CHECK papel IN ('analista_financeiro', 'coordenador_financeiro')"
+    "rule": "obrigatório"
    },
    {
     "table": "papeis_alcada_pagamento",
@@ -128236,6 +129134,11 @@
     "table": "papeis_alcada_pagamento",
     "column": "(tabela)",
     "rule": "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "(tabela)",
+    "rule": "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira'))"
    },
    {
     "table": "fornecedor_chaves_pix",
@@ -129966,6 +130869,26 @@
     "table": "chave_mestra_alvo",
     "column": "(tabela)",
     "rule": "constraint chave_mestra_alvo_tabela_qualificada check (tabela ~ '^[a-z_][a-z0-9_]*\\.[a-z_][a-z0-9_]*$')"
+   },
+   {
+    "table": "_c",
+    "column": "nome",
+    "rule": "PK"
+   },
+   {
+    "table": "_c",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_f",
+    "column": "nome",
+    "rule": "PK"
+   },
+   {
+    "table": "_f",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
    },
    {
     "table": "_r",
@@ -150841,13 +151764,13 @@
     "file": "src/hooks/useContasPagarLogic.calculos.ts",
     "name": "calcularPrioridadeAprovacao",
     "params": "conta: ContaPagarType",
-    "body": "const precisaAprovacao = requerAprovacao(conta.valor); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHo …"
+    "body": "const precisaAprovacao = requerAprovacao(conta); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHours(0, …"
    },
    {
     "file": "src/hooks/useContasPagarLogic.calculos.ts",
     "name": "calcularStatusAprovacao",
     "params": "conta: ContaAprovacao, aprovacaoStatusMap: AprovacaoStatusMap, requerAprovacao: RequerAprovacao",
-    "body": "const precisaAprovacao = requerAprovacao(conta.valor); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatu …"
+    "body": "const precisaAprovacao = requerAprovacao(conta); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatus === …"
    },
    {
     "file": "src/hooks/useContasReceberLogic.calculos.ts",
@@ -154260,6 +155183,14 @@
    {
     "file": "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "line": "'liberada_em', v_chave.cadastrada_em + interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "line": "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -159111,7 +160042,27 @@
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "conta de fornecedor abaixo da faixa também pede aprovação"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
     "name": "registro legado sem empresa_id cai no filtro global"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "conta de fornecedor já aprovada: o banco diz se a aprovação ainda vale"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "ainda vale: Confirmar liberado"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "a soma do dia passou do limite: explica e oferece novo pedido"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "consulta falhou: não paga nem pede de novo, só tenta outra vez"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
@@ -165875,6 +166826,10 @@
    },
    {
     "file": "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
+    "name": "pula conta de fornecedor sem aprovação, de qualquer valor"
+   },
+   {
+    "file": "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
     "name": "título acima da alçada com solicitação aprovada passa"
    },
    {
@@ -168524,6 +169479,34 @@
    {
     "file": "src/lib/__tests__/adaptive-chunk.test.ts",
     "name": "nunca cresce acima de max nem reduz abaixo de min"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "exigeAprovacao"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "conta de fornecedor exige sempre, mesmo abaixo da faixa ou sem faixa"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "parcela quitada por crédito (valor zero) não exige"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "conta sem fornecedor segue a faixa da empresa"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "mensagemErroAprovacao"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "explica a recusa por alçada e por ter lançado a conta"
+   },
+   {
+    "file": "src/lib/__tests__/alcadaPagamento.test.ts",
+    "name": "mantém a mensagem dos outros erros"
    },
    {
     "file": "src/lib/__tests__/anomalia-routes.test.ts",
@@ -190024,6 +191007,10 @@
    {
     "file": "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -198548,16 +199535,6 @@
     "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
    },
    {
-    "name": "Admins manage scim_tokens",
-    "table": "scim_tokens",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
-   },
-   {
     "name": "analises_credito_historico_leitura_financeiro",
     "table": "analises_credito_historico",
     "cmd": "SELECT",
@@ -198596,6 +199573,16 @@
     "using": "EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.id = devolucao_id)",
     "check": "",
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
+   },
+   {
+    "name": "Admins manage scim_tokens",
+    "table": "scim_tokens",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -201794,7 +202781,79 @@
     "function": "vincular_criador_empresa",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql"
+   },
+   {
+    "name": "trg_assinatura_grava_valor_visto",
+    "when": "BEFORE INSERT",
+    "table": "aprovacao_assinaturas",
+    "function": "assinatura_grava_valor_visto",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_reabre_alcada",
+    "when": "AFTER UPDATE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_reabre_alcada",
+    "condition": "OLD.status IN ('pendente', 'vencido', 'parcial') AND (NEW.valor > OLD.valor OR NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id)",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_registro_da_alcada",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_registro_da_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_contas_pagar_campos_do_banco",
+    "when": "BEFORE UPDATE",
+    "table": "contas_pagar",
+    "function": "contas_pagar_campos_do_banco",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_movimentacao_de_pagamento",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "movimentacoes",
+    "function": "movimentacao_de_pagamento",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_transferencia_so_pelo_servidor",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "asaas_transfers",
+    "function": "transferencia_so_pelo_servidor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_solicitacao_registro_da_alcada",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "solicitacoes_aprovacao",
+    "function": "solicitacao_registro_da_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "name": "trg_papel_alcada_vincula_empresas",
+    "when": "AFTER INSERT OR UPDATE OF ATIVO",
+    "table": "papeis_alcada_pagamento",
+    "function": "papel_alcada_vincula_empresas",
+    "condition": "NEW.ativo",
+    "each": "row",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -205333,10 +206392,10 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
@@ -205826,22 +206885,31 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "O fornecedor muda antes do pagamento, com nova aprovação",
+     "Pagamento maior que o saldo da conta",
+     "A data do pagamento não pode ser futura",
      "Pagamento a fornecedor exige aprovação na alçada",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
+     "NEW",
      "OLD",
      "aprovacao_assinaturas",
+     "asaas_transfers",
      "configuracoes_aprovacao",
+     "movimentacoes",
+     "s",
      "solicitacoes_aprovacao",
      "v_assinaturas",
+     "v_caixa",
      "v_limite",
+     "v_pix",
      "v_solicitacao_id",
      "v_uid"
     ]
@@ -206129,10 +207197,10 @@
     "args": "p_user_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'coordenador_financeiro' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'diretora_financeira' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
     "raises": [],
     "tables": [
      "papeis_alcada_pagamento"
@@ -206142,16 +207210,12 @@
     "args": "p_conta_pagar_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND private.aprovador_na_alcada(a.user_id, p_valor) )",
+    "body": "SELECT private.pagamento_na_alcada(p_conta_pagar_id, p_valor, NULL)",
     "raises": [],
-    "tables": [
-     "aprovacao_assinaturas",
-     "solicitacoes_aprovacao",
-     "ult"
-    ]
+    "tables": []
    },
    "normalizar_chave_pix": {
     "args": "p_chave text, p_tipo text",
@@ -206208,10 +207272,10 @@
     ]
    },
    "reservar_pix_fornecedor": {
-    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL, p_descricao text DEFAULT NULL, p_confirmar_duplicado boolean DEF …",
+    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -208520,10 +209584,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só o coordenador financeiro.'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
     "raises": [
      "alcada_insuficiente"
     ],
@@ -208552,12 +209616,216 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_usuario uuid := auth.uid(); v_papel public.app_role; BEGIN IF v_usuario IS NULL THEN RETURN NEW; END IF; IF public.has_role(v_usuario, 'admin'::public.app_role) THEN v_papel := 'admin'; ELSIF public.has_role(v_usuario, 'financeiro'::public.app_role) THEN v_papel := 'financeiro'; ELSE RETURN NEW; END IF; INSERT INTO public.user_empresas (user_id, empresa_id, role) VALUES (v_usuario, NEW.id, v_papel) ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "user_empresas"
+    ]
+   },
+   "sessao_da_api": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL OR COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') <> ''",
+    "raises": [],
+    "tables": []
+   },
+   "trava_fornecedor": {
+    "args": "p_fornecedor_id uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT pg_advisory_xact_lock(hashtextextended('alcada_fornecedor:' || COALESCE( (SELECT NULLIF(regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g'), '') FROM public.fornecedores f WHERE f.id = p_fornecedor_id), p_fornecedor_id::text), 0))",
+    "raises": [],
+    "tables": [
+     "fornecedores"
+    ]
+   },
+   "valor_para_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH conta AS ( SELECT c.id, c.fornecedor_id, c.data_vencimento, regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g') AS documento, COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia FROM public.contas_pagar c LEFT JOIN public.fornecedores f ON f.id = c.fornecedor_id WHERE c.id = p_conta_pagar_id ), mesmo_fornecedor AS ( SELECT f.id FROM conta k JOIN public.fornecedores f ON f.id = k.fornecedor_id OR (k.documento <> '' AND regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\\D', '', 'g') = k.documento) ), outras AS ( SELECT GREATEST(o.valor, COALESCE(o.valor_pago, 0), COALESCE(m.total, 0), COALESCE(t.total, 0)) AS valor, (o.deleted_at IS NULL AND o.status <> 'can …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "asaas_transfers",
+     "conta",
+     "contas_pagar",
+     "fornecedores",
+     "mesmo_fornecedor",
+     "movimentacoes",
+     "ordem",
+     "outras",
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "assinatura_grava_valor_visto": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "contas_pagar",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "pagamento_na_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado IS NOT DISTINCT FROM c.fornecedor_id AND private.aprovador_na_alcada( a.user_id, private.valor_para_alc …",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "c",
+     "contas_pagar",
+     "solicitacoes_aprovacao",
+     "ult"
+    ]
+   },
+   "situacao_aprovacao_conta": {
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; RETURN jsonb_build_object( 'liberada', CASE WHEN v_conta.fornecedor_id IS NOT NULL THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END, 'valor_na_alcada', private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia), 'limite_analista', private.alcada_limite_analista()); END",
+    "raises": [
+     "conta_pagar_inacessivel"
+    ],
+    "tables": [
+     "contas_pagar",
+     "v_conta"
+    ]
+   },
+   "contas_pagar_reabre_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.solicitacoes_aprovacao s SET status = 'rejeitado', aprovado_por = NULL, motivo_rejeicao = CASE WHEN NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id THEN 'O fornecedor da conta mudou depois do pedido de aprovação: peça nova aprovação.' ELSE format('O valor passou de R$ %s para R$ %s depois do pedido de aprovação: peça nova aprovação.', OLD.valor, NEW.valor) END WHERE s.conta_pagar_id = NEW.id AND s.status IN ('pendente', 'aprovado'); RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "OLD",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "contas_pagar_registro_da_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_com_pagamento boolean; BEGIN IF NOT private.sessao_da_api() THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; END IF; NEW.aprovado_por := NULL; IF (NEW.status IN ('pago', 'parcial') OR COALESCE(NEW.valor_pago, 0) > 0) AND (v_uid IS NOT NULL OR NEW.valor > 0 OR COALESCE(NEW.valor_pago, 0) > 0) THEN RAISE EXCEPTION 'Conta a pagar nasce em aberto' USING ERRCODE = '42501', HINT = 'Cadastre a conta, peça a aprovação quando for o caso e registre o pagamento.'; END IF; RETURN NEW; END IF; v_com_pagamento := OLD.status IN ('pago', 'parcial') OR COALESCE(OLD.valor_pago, 0) …",
+    "raises": [
+     "Conta a pagar nasce em aberto",
+     "Conta com pagamento não é excluída",
+     "Quem lançou a conta não muda",
+     "Conta de fornecedor não fica sem fornecedor",
+     "O fornecedor de conta com pagamento não muda",
+     "Conta paga não aumenta de valor"
+    ],
+    "tables": [
+     "OLD",
+     "asaas_transfers",
+     "movimentacoes"
+    ]
+   },
+   "contas_pagar_campos_do_banco": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') AND (NEW.valor_ajuste_conciliacao IS DISTINCT FROM OLD.valor_ajuste_conciliacao OR COALESCE(NEW.valor_pago, 0) < COALESCE(OLD.valor_pago, 0) OR (OLD.status IN ('pago', 'parcial') AND NEW.status IN ('pendente', 'vencido')) OR (OLD.status = 'pago' AND NEW.status = 'parcial') OR (NEW.data_pagamento IS DISTINCT FROM OLD.data_pagamento AND OLD.data_pagamento IS NOT NULL AND (OLD.status IN ('pago', 'parcial') OR COALESCE(OLD.valor_pago, 0) > 0))) THEN RAISE EXCEPTION 'Pagamento feito não se edita na conta' USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.'; END IF; RETURN NE …",
+    "raises": [
+     "Pagamento feito não se edita na conta"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "movimentacao_de_pagamento": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user NOT IN ('anon', 'authenticated', 'service_role') THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP <> 'INSERT' AND OLD.conta_pagar_id IS NOT NULL AND OLD.tipo = 'saida' THEN IF TG_OP = 'DELETE' THEN RAISE EXCEPTION 'Lançamento de pagamento não se altera' USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.'; END IF; IF NEW.valor IS DISTINCT FROM OLD.valor OR NEW.data_movimentacao IS DISTINCT FROM OLD.data_movimentacao OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.tipo IS DISTINCT FROM OLD.tipo OR NEW.origem IS DISTINCT FROM OLD.origem OR (OLD.origem = 'conciliacao' AND …",
+    "raises": [
+     "Lançamento de pagamento não se altera",
+     "Lançamento de pagamento não se altera"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "transferencia_so_pelo_servidor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_de_conta boolean := false; BEGIN IF TG_OP <> 'INSERT' THEN v_de_conta := OLD.conta_pagar_id IS NOT NULL; END IF; IF TG_OP <> 'DELETE' THEN v_de_conta := v_de_conta OR NEW.conta_pagar_id IS NOT NULL; END IF; IF v_de_conta AND current_user IN ('anon', 'authenticated') THEN RAISE EXCEPTION 'Transferência de pagamento só é gravada pelo servidor' USING ERRCODE = '42501'; END IF; IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END",
+    "raises": [
+     "Transferência de pagamento só é gravada pelo servidor"
+    ],
+    "tables": []
+   },
+   "solicitacao_registro_da_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "raises": [
+     "Quem pediu, quando pediu e a conta do pedido não mudam"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "papel_alcada_vincula_empresas": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT NEW.user_id, adm.empresa_id, 'financeiro', true FROM public.user_empresas adm JOIN public.empresas e ON e.id = adm.empresa_id AND e.ativo JOIN auth.users u ON u.id = NEW.user_id AND u.email NOT ILIKE '%.invalid' WHERE adm.user_id = auth.uid() AND adm.ativo AND adm.role = 'admin' ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "auth",
+     "empresas",
      "user_empresas"
     ]
    },
@@ -208661,14 +209929,14 @@
     "raises": [],
     "tables": []
    },
-   "como_usuario": {
-    "args": "p_uid uuid",
+   "como": {
+    "args": "p uuid",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', p::text, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true), set_config('role', 'authenticated', true);",
     "raises": [],
     "tables": []
    },
@@ -208676,12 +209944,207 @@
     "args": "",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true);",
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true), set_config('role', 'service_role', true);",
     "raises": [],
     "tables": []
+   },
+   "dono": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);",
+    "raises": [],
+    "tables": []
+   },
+   "conta": {
+    "args": "p_oc uuid, p_n int",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = p_n",
+    "raises": [],
+    "tables": [
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "pede": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('lanca', format('INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por) VALUES (%L, %L, %L)', lanca, pg_temp.id(p_nome), lanca)) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "aprova": {
+    "args": "p_quem text, p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome)))",
+    "raises": [],
+    "tables": []
+   },
+   "paga": {
+    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
+   "api": {
+    "args": "p_quem text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_uid text := CASE p_quem WHEN 'servico' THEN '' ELSE (SELECT to_jsonb(f) ->> p_quem FROM _fx f) END; v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END; v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true), set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true); EXECUTE format('SET LOCAL ROLE %I', v_role); EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true) …",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "forn": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_f",
+     "fornecedores",
+     "v"
+    ]
+   },
+   "id": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT id FROM _c WHERE nome = p_nome",
+    "raises": [],
+    "tables": [
+     "_c"
+    ]
+   },
+   "sol": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT id FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.id(p_nome) ORDER BY solicitado_em DESC, created_at DESC, id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "muda": {
+    "args": "p_quem text, p_nome text, p_set text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('UPDATE public.contas_pagar SET %s WHERE id = %L', p_set, pg_temp.id(p_nome)))",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "aprovada": {
+    "args": "p_nome text, p_valor numeric, p_forn text, p_venc date, p_por text DEFAULT 'analista'",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM pg_temp.conta(p_nome, p_valor, p_forn, p_venc); PERFORM pg_temp.pede(p_nome); RETURN pg_temp.aprova(p_por, p_nome); END",
+    "raises": [],
+    "tables": []
+   },
+   "paga_no_caixa": {
+    "args": "p_nome text, p_valor numeric, p_dia date",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia)); END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "anexos_financeiros",
+     "storage"
+    ]
+   },
+   "status": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "caixa": {
+    "args": "p_nome text, p_acao text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome)))",
+    "raises": [],
+    "tables": []
+   },
+   "concilia": {
+    "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, saldo) SELECT v, banco, hoje, '_t', p_saiu, 'despesa', 0 FROM _b, _fx; RETURN pg_temp.api('servico', format('SELECT public.confirmar_conciliacao_manual(%L::uuid, %L::uuid, %L::uuid, NULL::uuid, %s::numeric)', v, (SELECT lanca FROM _fx), pg_temp.id(p_nome), p_ajuste)); END",
+    "raises": [],
+    "tables": [
+     "_b",
+     "_fx",
+     "transacoes_bancarias"
+    ]
    },
    "oc_com_coleta": {
     "args": "p_oc uuid, p_numero text",
@@ -208707,44 +210170,6 @@
     "raises": [],
     "tables": []
    },
-   "como": {
-    "args": "p_user uuid",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
-    "raises": [],
-    "tables": []
-   },
-   "conta": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/tests/sql/devolucao_sinal.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT (j->>'conta_pagar_id')::uuid FROM _r WHERE n = 'd'",
-    "raises": [],
-    "tables": [
-     "_r"
-    ]
-   },
-   "paga": {
-    "args": "p_conta uuid, p_valor numeric, p_origem text DEFAULT 'manual'",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, conta_pagar_id, origem) SELECT empresa, 'saida', p_valor, CURRENT_DATE, p_conta, p_origem FROM _fx;",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "movimentacoes"
-    ]
-   },
    "existe": {
     "args": "p_nome text",
     "returns": "boolean",
@@ -208757,6 +210182,59 @@
     "tables": [
      "pg_namespace",
      "pg_proc"
+    ]
+   },
+   "pedido": {
+    "args": "p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'), 'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)",
+    "raises": [],
+    "tables": []
+   },
+   "aprovar": {
+    "args": "p_conta uuid, p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_sol uuid; v text; BEGIN SELECT id INTO v_sol FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = p_conta AND status = 'pendente'; IF v_sol IS NULL THEN PERFORM pg_temp.como((SELECT lanca FROM _fx)); INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por, status, solicitado_em) SELECT lanca, p_conta, lanca, 'pendente', clock_timestamp() FROM _fx RETURNING id INTO v_sol; END IF; PERFORM pg_temp.como(p_quem); v := public.aprovar_solicitacao_pagamento(v_sol) ->> 'status'; PERFORM pg_temp.dono(); RETURN v; EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao",
+     "v_sol"
+    ]
+   },
+   "reservar": {
+    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v jsonb; BEGIN PERFORM pg_temp.como_servico(); v := public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "confirmar": {
+    "args": "p_conta uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.como_servico(); UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t; v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days'); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "v_t"
     ]
    },
    "registra": {
@@ -208820,6 +210298,17 @@
     "raises": [],
     "tables": []
    },
+   "como_usuario": {
+    "args": "p_uid uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_uid::text, true), set_config('request.jwt.claims', json_build_object('sub', p_uid, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
    "migration_aplicada": {
     "args": "versao text",
     "returns": "boolean",
@@ -208857,19 +210346,6 @@
     "raises": [],
     "tables": [
      "tarefa_colunas"
-    ]
-   },
-   "reservar": {
-    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
-    "returns": "jsonb",
-    "lang": "sql",
-    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar);",
-    "raises": [],
-    "tables": [
-     "_fx"
     ]
    },
    "purge_old_rows": {
@@ -210582,56 +212058,6 @@
     "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento a fornecedor exige aprovação na alçada",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql"
-   },
-   {
     "function": "saldo_aberto_titulo",
     "msg": "permission denied: titulo fora das empresas do usuario",
     "src": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql"
@@ -210857,9 +212283,134 @@
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
    },
    {
+    "function": "situacao_aprovacao_conta",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta a pagar nasce em aberto",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta com pagamento não é excluída",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Quem lançou a conta não muda",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta de fornecedor não fica sem fornecedor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "O fornecedor de conta com pagamento não muda",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_registro_da_alcada",
+    "msg": "Conta paga não aumenta de valor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "contas_pagar_campos_do_banco",
+    "msg": "Pagamento feito não se edita na conta",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "movimentacao_de_pagamento",
+    "msg": "Lançamento de pagamento não se altera",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "movimentacao_de_pagamento",
+    "msg": "Lançamento de pagamento não se altera",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "transferencia_so_pelo_servidor",
+    "msg": "Transferência de pagamento só é gravada pelo servidor",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
    },
    {
     "function": "acesso_pode",
@@ -216411,7 +217962,7 @@
    [
     "papeis_alcada_pagamento",
     "papel",
-    "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'coordenador_financeiro'))"
+    "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check"
    ],
    [
     "acesso_papeis",
@@ -216446,7 +217997,35 @@
    "tarefas_pode_ver_quadro"
   ],
   "matrix": {
+   "_c": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "_contas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_f": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_fx": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_k": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -221877,14 +223456,20 @@
    "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
    "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
    "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+   "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+   "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+   "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
+   "supabase/tests/sql/devolucao_sinal.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
+   "supabase/tests/sql/ida_e_volta_supply.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -221916,6 +223501,7 @@
    "arquivar_competencia_financeira",
    "arquivar_linha_removida",
    "assinatura_devolucao_na_alcada",
+   "assinatura_grava_valor_visto",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
    "audit_trigger_generic",
@@ -221959,6 +223545,8 @@
    "contas_pagar_alcada_aprovacao",
    "contas_pagar_exige_parcela_liberada",
    "contas_pagar_protege_devolucao",
+   "contas_pagar_reabre_alcada",
+   "contas_pagar_registro_da_alcada",
    "contas_pagar_transicao_status",
    "contas_receber_transicao_status",
    "definir_empresa_padrao",
@@ -222107,6 +223695,8 @@
    "outbox_alimenta_tarefas",
    "pagamento_fornecedor_aprovado",
    "pagamento_manual_exige_comprovante",
+   "pagamento_na_alcada",
+   "papel_alcada_vincula_empresas",
    "pode_ver_dado_sensivel",
    "processar_evento_recebido",
    "processar_fila_cobrancas",
@@ -222158,8 +223748,10 @@
    "set_empresa_id_from_profile",
    "silenciar_alerta_erro_frontend",
    "sincroniza_empresa_dos_anexos",
+   "situacao_aprovacao_conta",
    "snapshot_table_bloat",
    "solicitacao_aprovacao_visivel",
+   "solicitacao_registro_da_alcada",
    "status_token_reset_senha",
    "sync_regime_tributario_empresa",
    "tarefas_abrir_papel_vago",
@@ -222216,6 +223808,7 @@
    "tarefas_varrer_atrasos",
    "toggle_cron_job",
    "transferencia_falha_abre_nao_realizado",
+   "trava_fornecedor",
    "trigger_bitrix24_sync",
    "trigger_log_receber_status_change",
    "trigger_whatsapp_ai_analysis",
@@ -222224,6 +223817,7 @@
    "validar_chave_pix_fornecedor",
    "validar_duplicidade_avancada",
    "validar_duplicidade_financeira",
+   "valor_para_alcada",
    "vincular_criador_empresa",
    "watch_cron_failures",
    "webhook_claim",
@@ -235078,6 +236672,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.vincular_criador_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.sessao_da_api",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.trava_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.valor_para_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.valor_para_alcada",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.assinatura_grava_valor_visto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_na_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "situacao_aprovacao_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "situacao_aprovacao_conta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_reabre_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_registro_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_campos_do_banco",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.movimentacao_de_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.transferencia_so_pelo_servidor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.solicitacao_registro_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.papel_alcada_vincula_empresas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -236424,6 +238146,30 @@
     "privs": "select",
     "object": "_fx",
     "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_diretora_financeira.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_c",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/alcada_diretora_financeira.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql"
    },
@@ -236453,11 +238199,19 @@
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "pg_temp.como",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/tests/sql/devolucao_sinal.test.sql"
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_k",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
    },
    {
     "kind": "grant",
@@ -236482,6 +238236,14 @@
     "objkind": "table",
     "roles": "anon, authenticated",
     "src": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    }
   ],
   "guards": [
@@ -238176,7 +239938,7 @@
    "devolucoes_sinal"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.43,
+  "tenant_cov": 0.42,
   "soft_delete": [
    [
     "clientes",
@@ -239585,7 +241347,11 @@
    "chave_mestra_alvo": [
     "criado_em"
    ],
+   "_c": [],
+   "_f": [],
+   "_fx": [],
    "_r": [],
+   "_k": [],
    "_contas": [],
    "frontend_error_logs_2026_01": [
     "created_at"
@@ -239832,6 +241598,10 @@
    [
     "acesso_usuario",
     "email"
+   ],
+   [
+    "_f",
+    "cnpj"
    ]
   ],
   "money_float": [
@@ -240636,6 +242406,11 @@
     "asaas_payment_links",
     "valor",
     "NUMERIC(14,2)"
+   ],
+   [
+    "aprovacao_assinaturas",
+    "valor_assinado",
+    "numeric(15,2)"
    ],
    [
     "analises_credito",
@@ -241800,7 +243575,7 @@
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "312/335 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "316/339 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -253496,7 +255271,7 @@
   },
   "src/components/clientes/DialogoAnaliseCredito.tsx": {
    "path": "src/components/clientes/DialogoAnaliseCredito.tsx",
-   "lines": 382,
+   "lines": 373,
    "exports": [
     "type ModoDialogo",
     "interface DialogoState",
@@ -253547,13 +255322,19 @@
   },
   "src/components/clientes/analiseCredito.utils.ts": {
    "path": "src/components/clientes/analiseCredito.utils.ts",
-   "lines": 28,
+   "lines": 23,
    "exports": [
     "const formatBRL",
     "const formatData",
     "const formatPercentual",
     "function parseValorBRL",
-    "function parsePercentual"
+    "const PERCENTUAIS_SINAL"
+   ],
+   "enums": [
+    {
+     "name": "PERCENTUAIS_SINAL",
+     "values": "30, 50, 100"
+    }
    ],
    "rule_comments": [
     "gravar um limite mil vezes menor."
@@ -253568,7 +255349,7 @@
   },
   "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx": {
    "path": "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
-   "lines": 157,
+   "lines": 156,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -259374,7 +261155,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 503,
+   "lines": 526,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -259436,7 +261217,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
-   "lines": 34,
+   "lines": 36,
    "exports": [
     "interface ContaPagar",
     "interface RegistrarPagamentoDialogProps",
@@ -259452,16 +261233,24 @@
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx": {
    "path": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-   "lines": 156,
+   "lines": 244,
    "is_test": true,
    "rule_comments": [
     "limite de 5.000 em A e 50.000 em B, um titulo de 10.000 de A seria pago sem"
    ],
    "doc": "Revisao da PR #400 (Codex P2): a alcada consultada tem que ser a da empresa do TITULO. Com o dialogo aberto num titulo da empresa A e a empresa atual trocada para B em outra aba (listener de `storage` em useGlobalFinancialFilter), a consulta passava a usar a alcada de B: com limite de 5.000 em A e 5 …",
+   "temporal": [
+    "await screen.findByText('Solicitar Aprovação', {}, { timeout: 5000 })"
+   ],
    "tests": [
     "RegistrarPagamentoDialog — empresa da alcada",
     "consulta a alcada da empresa do titulo, nao a do filtro global",
+    "conta de fornecedor abaixo da faixa também pede aprovação",
     "registro legado sem empresa_id cai no filtro global",
+    "conta de fornecedor já aprovada: o banco diz se a aprovação ainda vale",
+    "ainda vale: Confirmar liberado",
+    "a soma do dia passou do limite: explica e oferece novo pedido",
+    "consulta falhou: não paga nem pede de novo, só tenta outra vez",
     "alcada nao lida bloqueia o pagamento",
     "carregando: nao oferece Confirmar nem Solicitar, e avisa que esta verificando",
     "erro: oferece nova tentativa e refaz a consulta da alcada",
@@ -259485,12 +261274,15 @@
   },
   "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx": {
    "path": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-   "lines": 64,
+   "lines": 84,
    "exports": [
     "function PagamentoApprovalAlert"
    ],
    "errors": [
     ";\nimport { formatCurrency } from "
+   ],
+   "rule_comments": [
+    "* Aprovada antes, mas a soma do dia passou do limite de quem assinou. */"
    ]
   },
   "src/components/contas-pagar/registrar-pagamento/PagamentoSummary.tsx": {
@@ -273867,7 +275659,7 @@
   },
   "src/hooks/useAprovacoes.ts": {
    "path": "src/hooks/useAprovacoes.ts",
-   "lines": 560,
+   "lines": 561,
    "exports": [
     "interface ConfiguracaoAprovacao",
     "interface SolicitacaoAprovacao",
@@ -276904,7 +278696,7 @@
   },
   "src/hooks/useContasPagarLogic.calculos.ts": {
    "path": "src/hooks/useContasPagarLogic.calculos.ts",
-   "lines": 366,
+   "lines": 370,
    "exports": [
     "type AprovacaoStatusMap",
     "type RequerAprovacao",
@@ -277022,12 +278814,12 @@
     {
      "name": "calcularPrioridadeAprovacao",
      "params": "conta: ContaPagarType",
-     "body": "const precisaAprovacao = requerAprovacao(conta.valor); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHo …"
+     "body": "const precisaAprovacao = requerAprovacao(conta); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHours(0, …"
     },
     {
      "name": "calcularStatusAprovacao",
      "params": "conta: ContaAprovacao, aprovacaoStatusMap: AprovacaoStatusMap, requerAprovacao: RequerAprovacao",
-     "body": "const precisaAprovacao = requerAprovacao(conta.valor); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatu …"
+     "body": "const precisaAprovacao = requerAprovacao(conta); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatus === …"
     }
    ],
    "temporal": [
@@ -282345,7 +284137,7 @@
    "enums": [
     {
      "name": "PapelAlcada",
-     "values": "analista_financeiro | coordenador_financeiro"
+     "values": "analista_financeiro | diretora_financeira"
     }
    ],
    "hooks": [
@@ -285481,6 +287273,20 @@
     "useSincronizarAnomaliaBitrix"
    ]
   },
+  "src/hooks/useSituacaoAprovacaoConta.ts": {
+   "path": "src/hooks/useSituacaoAprovacaoConta.ts",
+   "lines": 36,
+   "exports": [
+    "interface SituacaoAprovacaoConta",
+    "function useSituacaoAprovacaoConta"
+   ],
+   "rpc": [
+    "situacao_aprovacao_conta"
+   ],
+   "hooks": [
+    "useSituacaoAprovacaoConta"
+   ]
+  },
   "src/hooks/useSituacaoCadastral.ts": {
    "path": "src/hooks/useSituacaoCadastral.ts",
    "lines": 36,
@@ -288010,7 +289816,7 @@
   },
   "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts": {
    "path": "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
-   "lines": 83,
+   "lines": 96,
    "is_test": true,
    "rule_comments": [
     "exige (aprovacaoBloqueada). O lote agora passa pela mesma regra da lista",
@@ -288019,6 +289825,7 @@
    "tests": [
     "separarBaixaEmMassa — alçada no ",
     "pula título acima da alçada sem aprovação",
+    "pula conta de fornecedor sem aprovação, de qualquer valor",
     "título acima da alçada com solicitação aprovada passa",
     "solicitação pendente ou rejeitada mais recente revoga aprovado_por legado",
     "pula título pago ou cancelado (fora do aberto), mesmo abaixo da alçada",
@@ -290790,6 +292597,16 @@
     "* Tamanho máximo (nunca cresce acima disso). Default: 50. */"
    ]
   },
+  "src/lib/alcadaPagamento.ts": {
+   "path": "src/lib/alcadaPagamento.ts",
+   "lines": 30,
+   "exports": [
+    "interface ContaDaAlcada",
+    "function exigeAprovacao",
+    "function mensagemErroAprovacao"
+   ],
+   "doc": "Quando um pagamento precisa de aprovação. O banco decide de verdade (`private.contas_pagar_alcada_aprovacao`); aqui a tela só oferece o caminho certo."
+  },
   "src/lib/anomalia-routes.ts": {
    "path": "src/lib/anomalia-routes.ts",
    "lines": 54,
@@ -293487,6 +295304,20 @@
     "reduz agressivo quando taxa de falhas excede threshold",
     "mantém tamanho na zona morta (entre alvo e tolerance*alvo)",
     "nunca cresce acima de max nem reduz abaixo de min"
+   ]
+  },
+  "src/lib/__tests__/alcadaPagamento.test.ts": {
+   "path": "src/lib/__tests__/alcadaPagamento.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "exigeAprovacao",
+    "conta de fornecedor exige sempre, mesmo abaixo da faixa ou sem faixa",
+    "parcela quitada por crédito (valor zero) não exige",
+    "conta sem fornecedor segue a faixa da empresa",
+    "mensagemErroAprovacao",
+    "explica a recusa por alçada e por ter lançado a conta",
+    "mantém a mensagem dos outros erros"
    ]
   },
   "src/lib/__tests__/anomalia-routes.test.ts": {
@@ -341253,6 +343084,35 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql": {
+   "path": "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql",
+   "lines": 13
+  },
+  "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql": {
+   "path": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+   "lines": 52,
+   "role_checks": [
+    "admin",
+    "financeiro"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql": {
+   "path": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+   "lines": 960,
+   "temporal": [
+    "'liberada_em', v_chave.cadastrada_em + interval '24 hours');",
+    "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql": {
+   "path": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+   "lines": 77
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -341351,13 +343211,28 @@
   },
   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql": {
    "path": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-   "lines": 224,
+   "lines": 258,
    "is_test": true,
-   "rule_comments": [
-    "estorno (pago -> parcial com valor_pago menor) passa"
-   ],
    "temporal": [
     "SELECT sol_pendente, u1, conta_alta, u1, 'pendente', now() - interval '1 hour' FROM _fx;"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/alcada_diretora_financeira.test.sql": {
+   "path": "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+   "lines": 245,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/alcada_pela_api.test.sql": {
+   "path": "supabase/tests/sql/alcada_pela_api.test.sql",
+   "lines": 283,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
    ],
    "uses_service_role": true
   },
@@ -341393,8 +343268,9 @@
   },
   "supabase/tests/sql/devolucao_sinal.test.sql": {
    "path": "supabase/tests/sql/devolucao_sinal.test.sql",
-   "lines": 125,
-   "is_test": true
+   "lines": 149,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql": {
    "path": "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
@@ -341427,6 +343303,19 @@
    "side_effects": [
     "asaas"
    ]
+  },
+  "supabase/tests/sql/ida_e_volta_supply.test.sql": {
+   "path": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+   "lines": 184,
+   "is_test": true,
+   "temporal": [
+    "'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');",
+    "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
   },
   "supabase/tests/sql/infra.test.sql": {
    "path": "supabase/tests/sql/infra.test.sql",
@@ -341544,7 +343433,7 @@
   },
   "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
    "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-   "lines": 239,
+   "lines": 276,
    "is_test": true,
    "temporal": [
     "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours'"
@@ -341556,10 +343445,62 @@
   }
  },
  "git": {
-  "sha": "6406240f15c5bae7850926a806e1e55a15d77dea",
+  "sha": "ee5939e98834114a9b83999e282e32324b7930d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ee5939e",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: verificações de interface e automação só quando a PR as alcança (#1429)",
+    "files": [
+     ".github/actions/escopo/action.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/dependency-review.yml",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
+   {
+    "sha": "ceb567f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)",
+    "files": [
+     "docs/contratos/decisao-do-pedido.md",
+     "src/components/clientes/DialogoAnaliseCredito.tsx",
+     "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
+     "src/components/clientes/analiseCredito.utils.ts",
+     "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
+     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+     "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
+     "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
+     "src/hooks/useAprovacoes.ts",
+     "src/hooks/useContasPagarLogic.calculos.ts",
+     "src/hooks/useContasPagarLogic.ts",
+     "src/hooks/usePapeisAlcadaPagamento.ts",
+     "src/hooks/useSituacaoAprovacaoConta.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/alcadaPagamento.test.ts",
+     "src/lib/alcadaPagamento.ts",
+     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+     "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql",
+     "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+     "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+     "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+     "supabase/tests/sql/alcada_pela_api.test.sql",
+     "supabase/tests/sql/devolucao_sinal.test.sql",
+     "supabase/tests/sql/ida_e_volta_supply.test.sql",
+     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+    ]
+   },
    {
     "sha": "6406240",
     "date": "2026-12-27",
@@ -341957,63 +343898,25 @@
     "files": [
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "4d94ab6",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): recupera o painel do funil de tarefas e a navegacao 7d (N-157) (#1362)",
-    "files": [
-     "docs/BRANCHES_OBSOLETAS_AUDITORIA.md",
-     "src/components/admin/telemetry/FunilTarefasPanel.tsx",
-     "src/components/admin/telemetry/PerformanceMetrics.tsx",
-     "src/components/admin/telemetry/__tests__/FunilTarefasPanel.test.tsx",
-     "src/components/admin/telemetry/__tests__/PerformanceMetrics.test.tsx",
-     "src/components/admin/telemetry/formatar-duracao.ts",
-     "src/components/aprovacoes/AprovacoesPendentes.tsx",
-     "src/components/contas-pagar/ContaPagarForm.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/providers/NavigationTracker.tsx",
-     "src/components/providers/__tests__/NavigationTracker.test.tsx",
-     "src/hooks/__tests__/useFunilFormulario.test.tsx",
-     "src/hooks/__tests__/useSmartBack.navEvent.test.tsx",
-     "src/hooks/useFunilFormulario.ts",
-     "src/hooks/useSmartBack.ts",
-     "src/hooks/useViews.ts",
-     "src/lib/__tests__/task-funnel.test.ts",
-     "src/lib/__tests__/telemetry.test.ts",
-     "src/lib/task-funnel.ts",
-     "src/lib/telemetry.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Conciliacao.tsx",
-     "supabase/functions/asaas-proxy/index.test.ts",
-     "supabase/migrations/20261226235000_vw_navegacao_7d.sql"
-    ]
-   },
-   {
-    "sha": "c68ff34",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat: cancelamento com sinal pago devolve tudo, com trilha (#1407)",
-    "files": [
-     "docs/MATRIZ_PAPEIS.md",
-     "docs/contratos/devolucao-sinal.md",
-     "src/components/devolucoes/DevolucoesSinalPanel.tsx",
-     "src/components/devolucoes/__tests__/DevolucoesSinalPanel.test.tsx",
-     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-     "src/hooks/__tests__/useDevolucoesSinal.test.ts",
-     "src/hooks/useDevolucoesSinal.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/navigation.ts",
-     "src/pages/DevolucoesSinal.tsx",
-     "src/routes/financeiroPages.ts",
-     "src/routes/financeiroRoutes.tsx",
-     "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
-     "supabase/tests/sql/devolucao_sinal.test.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/clientes/DialogoAnaliseCredito.tsx",
+    3
+   ],
+   [
+    "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
+    3
+   ],
+   [
+    "docs/contratos/decisao-do-pedido.md",
+    2
+   ],
+   [
+    "src/components/clientes/analiseCredito.utils.ts",
+    2
+   ],
    [
     "supabase/functions/gerar-pdf-tributario/index.ts",
     2
@@ -342047,14 +343950,6 @@
     2
    ],
    [
-    "src/components/clientes/DialogoAnaliseCredito.tsx",
-    2
-   ],
-   [
-    "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
-    2
-   ],
-   [
     "src/hooks/useAnalisesCredito.ts",
     2
    ],
@@ -342079,19 +343974,11 @@
     2
    ],
    [
-    "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    ".github/actions/escopo/action.yml",
     1
    ],
    [
-    "src/components/tributario/onboarding/StepConvidarContador.tsx",
-    1
-   ],
-   [
-    "src/lib/csv-importer.ts",
-    1
-   ],
-   [
-    "src/pages/tributario/HistoricoFinanceiro.tsx",
+    ".github/workflows/automation-local.yml",
     1
    ]
   ]

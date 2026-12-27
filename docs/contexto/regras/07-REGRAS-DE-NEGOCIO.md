@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6406240f15` · branch `main` · 2026-12-27 15:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee5939e988` · branch `main` · 2026-12-27 16:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
 | `feedback_conciliacao_ia` | `acao` | obrigatório |
-| … +2861 linhas — lista completa em `context.json` | | |
+| … +2866 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +33 linhas — lista completa em `context.json` | | | | |
+| … +41 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1202,16 +1202,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `arquivar_competencia_financeira` | Somente administrador ou financeiro pode arquivar. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Tabela não permitida. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Mês não encontrado. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | alcada_insuficiente | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `contas_pagar_alcada_aprovacao` | Pagamento a fornecedor exige aprovação na alçada | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
-| `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql` |
 | `saldo_aberto_titulo` | permission denied: titulo fora das empresas do usuario | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
 | `r2top5_limpa_tentativas` | permission denied: can only clear own login attempts | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
 | `r2top5_registra_tentativa_falha` | r2top5_registra_tentativa_falha: limite de requisicoes | `supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql` |
@@ -1229,7 +1219,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_painel_destino_salvar` | barramento: somente admin | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
 | `eventos_painel_destino_ativar` | barramento: somente admin | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
 | `eventos_painel_resumo` | barramento: somente admin | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
-| … +85 linhas — lista completa em `context.json` | | |
+| `eventos_painel_fila` | barramento: somente admin | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
+| `eventos_painel_fila` | barramento: status inválido (%) | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
+| `eventos_painel_destinos` | barramento: somente admin | `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql` |
+| `analises_credito_exige_campos` | sinal_obrigatorio | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | modo_fiscal_obrigatorio | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | modo_fiscal_sem_alinhamento | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | motivo_recusa_obrigatorio | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | parecer_obrigatorio | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | sinal_ja_decidido | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| `analises_credito_exige_campos` | modo_fiscal_so_por_alteracao_registrada | `supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql` |
+| … +100 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1727,6 +1727,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TIPOS_ALERTA | 'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED', 'ORDER_CANCELLED', | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
 | CANAIS | 'whatsapp', 'email', 'slack', 'sms', 'bitrix24', 'n8n' | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
 | ModoDialogo | aprovar \| reprovar \| dados \| modo_fiscal | `src/components/clientes/DialogoAnaliseCredito.tsx` |
+| PERCENTUAIS_SINAL | 30, 50, 100 | `src/components/clientes/analiseCredito.utils.ts` |
 | Step | upload \| processing \| preview \| error \| open-finance-loading | `src/components/conciliacao/ImportarExtratoDialog.types.ts` |
 | DatePreset | all \| today \| last7 \| last30 \| mes \| ano \| custom | `src/components/contabilidade/LancamentosTab.types.ts` |
 | TipoEvento | conta_pagar \| conta_receber \| movimentacao | `src/components/contabilidade/contabilizacao-automatica/types.ts` |
@@ -1807,7 +1808,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CHAVE_QUERY_NOTAS | 'notas-fiscais-locais' | `src/hooks/useNotasFiscaisLocais.ts` |
 | OBS_BANCO_KEY | 'obs-banco' | `src/hooks/useObservabilidadeBanco.ts` |
 | FrequenciaPagamento | semanal \| quinzenal \| mensal \| bimestral \| trimestral \| semestral \| anual | `src/hooks/usePagamentosRecorrentes.ts` |
-| PapelAlcada | analista_financeiro \| coordenador_financeiro | `src/hooks/usePapeisAlcadaPagamento.ts` |
+| PapelAlcada | analista_financeiro \| diretora_financeira | `src/hooks/usePapeisAlcadaPagamento.ts` |
 | TipoPedido | per \| dcomp | `src/hooks/usePerDcomp.ts` |
 | StatusPedido | rascunho \| aguardando_transmissao \| transmitido \| em_analise \| deferido \| indeferido \| cancelado | `src/hooks/usePerDcomp.ts` |
 | TipoCreditoOrigem | saldo_negativo \| pagamento_indevido \| retencao \| ressarcimento \| exportacao | `src/hooks/usePerDcomp.ts` |
@@ -1974,8 +1975,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Periodicidade | mensal \| trimestral \| anual \| marco | `src/lib/tributario/obrigacoes/types.ts` |
 | Orgao | RFB \| SEFAZ \| CAIXA \| MTE | `src/lib/tributario/obrigacoes/types.ts` |
 | AjusteDiaNaoUtil | antecipa \| posterga | `src/lib/tributario/obrigacoes/types.ts` |
-| BaseMulta | faturamento \| tributos_declarados \| fixa | `src/lib/tributario/obrigacoes/types.ts` |
-| … +78 linhas — lista completa em `context.json` | | |
+| … +79 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3466,11 +3466,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **calcularPrioridadeAprovacao(conta: ContaPagarType)** — `src/hooks/useContasPagarLogic.calculos.ts`
   ```
-  const precisaAprovacao = requerAprovacao(conta.valor); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHo …
+  const precisaAprovacao = requerAprovacao(conta); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = parseDateOnly(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHours(0, …
   ```
 - **calcularStatusAprovacao(conta: ContaAprovacao, aprovacaoStatusMap: AprovacaoStatusMap, requerAprovacao: RequerAprovacao)** — `src/hooks/useContasPagarLogic.calculos.ts`
   ```
-  const precisaAprovacao = requerAprovacao(conta.valor); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatu …
+  const precisaAprovacao = requerAprovacao(conta); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatus === …
   ```
 - **calcularKpisContasReceber(allContas: ContaReceberKpi[])** — `src/hooks/useContasReceberLogic.calculos.ts`
   ```
@@ -5779,7 +5779,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +43 linhas — lista completa em `context.json` | |
+| … +45 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6331,8 +6331,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 | `admin` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
+| `admin` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
+| `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8048 testes em 841 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8061 testes em 842 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6498,6 +6500,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/sync-catalogo-cclasstrib/__tests__/montar_test.ts` | 14 | normalizarData — aceita ISO valida e cai para hoje em Brasilia no resto · fracaoReducao — pontos percentuais viram fracao 0-1 · mapearCst — junta CST pelas situacoes e descarta codigo em duas situacoes · mapearCst — terceira ocorrencia nao ressuscita codigo ambiguo … |
 | `supabase/functions/sync-fundamentacao-legal/__tests__/montar_test.ts` | 14 | payload fora do contrato vira lista vazia · linha valida vai para a tabela com vigencia e versao da base · codigo fora do formato e descartado, nao gravado · pontuacao no codigo e normalizada antes da checagem de tamanho … |
 | `scripts/security/test-migration-ddl-silenciado.test.mjs` | 13 | migration nova com EXCEPTION ... THEN NULL em volta de CREATE INDEX reprova · migration nova com DDL dentro de DO $$ IF EXISTS (...) THEN reprova · DDL nu com IF NOT EXISTS aprova · DO $$ que só suspende trigger (caso legítimo de 20261117232000) aprova … |
+| `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 13 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · conta de fornecedor abaixo da faixa também pede aprovação · registro legado sem empresa_id cai no filtro global … |
 | `src/components/reforma-tributaria/__tests__/AnimatedCounter.test.tsx` | 13 | AnimatedCounter · Renderização inicial · renderiza com classe tabular-nums · renderiza prefix … |
 | `src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx` | 13 | NotasFiscaisOCRLista · lista as notas da empresa filtrando por empresa_id · não consulta sem empresa ativa · mostra estado vazio … |
 | `src/components/ui/__tests__/badge.test.tsx` | 13 | Badge · renders with children · renders default variant with bg-acc-strong (Vela) · renders secondary variant … |
@@ -6635,8 +6638,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
-| `src/routes/__tests__/layoutRoutes.test.tsx` | 9 | LayoutProtegido (E-066) · rota fria mostra o esqueleto dentro do shell, nao o PageLoading de tela cheia · navegar entre rotas (inclusive fria) nao remonta o layout · defeito em uma tela preserva o menu e some ao trocar de rota … |
-| … +541 linhas — lista completa em `context.json` | | |
+| … +542 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6954,7 +6956,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_email` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_n8n_webhook` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +70 linhas — lista completa em `context.json` | |
+| … +71 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7062,6 +7064,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | As listas sao normalizadas para o shape minimo nao-nulo que ele consome. | `src/components/contas-pagar/ContaPagarForm.tsx` |
 | Delta apenas com dado real do mês anterior (sem simulação decorativa) | `src/components/contas-pagar/ContasPagarKPIs.tsx` |
 | Show "Request Approval" button if approval is required but not granted */} | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
+| * Aprovada antes, mas a soma do dia passou do limite de quem assinou. */ | `src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx` |
 | arquivo não pode voltar ao lote — o título dele já saiu das candidatas e | `src/components/contas-receber/BaixaAutomaticaDialog.refs.ts` |
 | Valor e vencimento sozinhos não dizem quem pagou: os títulos são | `src/components/contas-receber/BaixaAutomaticaDialog.tsx` |
 | vencimento — a confiança exibida precisa dizer isso. | `src/components/contas-receber/BaixaAutomaticaDialog.tsx` |
@@ -7259,5 +7262,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
-| … +931 linhas — lista completa em `context.json` | |
+| … +932 linhas — lista completa em `context.json` | |

@@ -454,8 +454,8 @@
    "flags": [],
    "papeis": [
     "button",
-    "coordenador_financeiro",
-    "dialog"
+    "dialog",
+    "diretora_financeira"
    ],
    "arquivos_puxados": 43
   },
@@ -2477,7 +2477,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -5479,6 +5479,7 @@
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
+    "useSituacaoAprovacaoConta",
     "useSmartBack",
     "useSoundFeedback",
     "useSpring",
@@ -5562,6 +5563,7 @@
     "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
+    "useSituacaoAprovacaoConta",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
@@ -5620,7 +5622,8 @@
     "aprovar_solicitacao_pagamento",
     "log_audit",
     "registrar_auditoria_config",
-    "registrar_pagamento_titulo"
+    "registrar_pagamento_titulo",
+    "situacao_aprovacao_conta"
    ],
    "edges": [
     "asaas-proxy",
@@ -5640,7 +5643,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
@@ -6849,7 +6852,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -8486,7 +8489,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "protegida": false,

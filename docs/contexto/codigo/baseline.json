@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6406240f15c5bae7850926a806e1e55a15d77dea",
+  "commit": "ee5939e98834114a9b83999e282e32324b7930d3",
   "branch": "main",
-  "data_commit": "2026-12-27T14:55:53Z",
+  "data_commit": "2026-12-27T15:44:34Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee5939e",
+    "data": "2026-12-27",
+    "assunto": "ci: verificações de interface e automação só quando a PR as alcança (#1429)"
+   },
+   {
+    "sha": "ceb567f",
+    "data": "2026-12-27",
+    "assunto": "feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)"
+   },
    {
     "sha": "6406240",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "6a70fd6",
     "data": "2026-12-26",
     "assunto": "fix(ferramentas): auxiliar de busca aponta para programa que existe (#1413)"
-   },
-   {
-    "sha": "acc0e0a",
-    "data": "2026-12-26",
-    "assunto": "fix: auditoria de overlays envia codigo_rejeicao no insert (#1412)"
-   },
-   {
-    "sha": "0a5f575",
-    "data": "2026-12-26",
-    "assunto": "fix: isenta acesso_auditoria do expurgo e destrava o Gate #35 (#1411)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 997,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 166
+    "mudancas": 168
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/components/ui",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5495,
-  "arquivos_codigo": 3586,
-  "linhas_codigo": 601230,
+  "arquivos_total": 5506,
+  "arquivos_codigo": 3589,
+  "linhas_codigo": 601472,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 145,
   "componentes": 1110,
-  "hooks": 356,
+  "hooks": 357,
   "edge_functions": 126,
   "tabelas": 374,
-  "migrations": 1278,
+  "migrations": 1282,
   "cron_jobs": 42,
-  "testes": 1085,
+  "testes": 1089,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 273
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1295,
-   "linhas": 211770
+   "linhas": 211888
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 500,
-   "linhas": 70885
+   "arquivos": 501,
+   "linhas": 70938
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -736,11 +736,11 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22603
+   "linhas": 22613
   },
   "src/lib": {
-   "arquivos": 632,
-   "linhas": 87126
+   "arquivos": 634,
+   "linhas": 87187
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -786,7 +786,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22467
+   "linhas": 22477
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 369,
+ "total": 370,
  "por_camada": {
   "config": 2,
   "contexts": 2,
   "integrations": 3,
-  "lib": 347,
+  "lib": 348,
   "python": 15
  },
  "arquivos": [
@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 386,
+   "usado_por": 387,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -915,7 +915,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 22467,
+   "linhas": 22477,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -974,6 +974,32 @@
     "hooks"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/alcadaPagamento.ts",
+   "camada": "lib",
+   "exports": [
+    "ContaDaAlcada",
+    "exigeAprovacao",
+    "mensagemErroAprovacao"
+   ],
+   "export_default": null,
+   "linhas": 29,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/contas-pagar",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

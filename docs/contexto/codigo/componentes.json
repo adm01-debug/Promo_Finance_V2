@@ -3481,7 +3481,7 @@
     "ModoDialogo"
    ],
    "export_default": null,
-   "linhas": 381,
+   "linhas": 372,
    "dominio": "components/clientes",
    "hooks_locais": [
     "useAuth"
@@ -6453,7 +6453,7 @@
     "PagamentoApprovalAlert"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 83,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6481,12 +6481,13 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 502,
+   "linhas": 525,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",
     "useContasBancarias",
-    "useCriarSolicitacaoAprovacao"
+    "useCriarSolicitacaoAprovacao",
+    "useSituacaoAprovacaoConta"
    ],
    "tabelas": [
     "solicitacoes_aprovacao"

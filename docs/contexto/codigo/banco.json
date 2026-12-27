@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1278,
+ "migrations": 1282,
  "seeds": [],
  "avisos": [
   "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -606,6 +606,7 @@
   "set_updated_at",
   "silenciar_alerta_erro_frontend",
   "sincronizar_conta_partida",
+  "situacao_aprovacao_conta",
   "snapshot_table_bloat",
   "solicitacao_aprovacao_visivel",
   "status_token_reset_senha",
@@ -897,6 +898,13 @@
    "funcao": "private"
   },
   {
+   "nome": "trg_assinatura_grava_valor_visto",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "aprovacao_assinaturas",
+   "funcao": "private"
+  },
+  {
    "nome": "update_apuracoes_irpj_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1033,6 +1041,13 @@
    "nome": "trg_transferencia_falha_nao_realizado",
    "quando": "after",
    "evento": "update of status",
+   "tabela": "asaas_transfers",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_transferencia_so_pelo_servidor",
+   "quando": "before",
+   "evento": "insert or update or delete",
    "tabela": "asaas_transfers",
    "funcao": "private"
   },
@@ -1338,9 +1353,30 @@
    "funcao": "private"
   },
   {
+   "nome": "trg_contas_pagar_campos_do_banco",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_contas_pagar_protege_devolucao",
    "quando": "before",
    "evento": "update or delete",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_contas_pagar_reabre_alcada",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_contas_pagar_registro_da_alcada",
+   "quando": "before",
+   "evento": "insert or update or delete",
    "tabela": "contas_pagar",
    "funcao": "private"
   },
@@ -1982,6 +2018,13 @@
    "funcao": "contabilizar_movimentacao"
   },
   {
+   "nome": "trg_movimentacao_de_pagamento",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "movimentacoes",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_saldo_movimentacao",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -2148,6 +2191,13 @@
    "evento": "update",
    "tabela": "pagamentos_recorrentes",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_papel_alcada_vincula_empresas",
+   "quando": "after",
+   "evento": "insert or update of ativo",
+   "tabela": "papeis_alcada_pagamento",
+   "funcao": "private"
   },
   {
    "nome": "trg_audit_partidas_contabeis",
@@ -2659,6 +2709,13 @@
    "evento": "update",
    "tabela": "simulacoes",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trg_solicitacao_registro_da_alcada",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "solicitacoes_aprovacao",
+   "funcao": "private"
   },
   {
    "nome": "trg_solicitacoes_lgpd_set_empresa",
@@ -8328,6 +8385,13 @@
      "default": "now()",
      "ref": null
     },
+    "fornecedor_assinado": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -8348,6 +8412,13 @@
      "pk": false,
      "default": null,
      "ref": "auth"
+    },
+    "valor_assinado": {
+     "tipo": "numeric(15,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -8384,9 +8455,11 @@
    "criada_em": "20261120235900_quorum_aprovacao_assinaturas.sql",
    "colunas_types": {
     "assinado_em": "string",
+    "fornecedor_assinado": "string | null",
     "id": "string",
     "solicitacao_id": "string",
-    "user_id": "string"
+    "user_id": "string",
+    "valor_assinado": "number | null"
    },
    "drift": {
     "so_na_migration": [],
@@ -8395,7 +8468,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "trg_assinatura_devolucao_na_alcada"
+    "trg_assinatura_devolucao_na_alcada",
+    "trg_assinatura_grava_valor_visto"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -11036,7 +11110,8 @@
    "triggers": [
     "audit_asaas_transfers",
     "set_updated_at_750f942dec954ad99332",
-    "trg_transferencia_falha_nao_realizado"
+    "trg_transferencia_falha_nao_realizado",
+    "trg_transferencia_so_pelo_servidor"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -18294,7 +18369,10 @@
     "trg_audit_contas_pagar",
     "trg_auditoria_contas_pagar",
     "trg_conta_paga_resolve_nao_realizado",
+    "trg_contas_pagar_campos_do_banco",
     "trg_contas_pagar_protege_devolucao",
+    "trg_contas_pagar_reabre_alcada",
+    "trg_contas_pagar_registro_da_alcada",
     "trg_contas_pagar_transicao_status",
     "trg_devolucao_acompanha_pagamento",
     "trg_registrar_bloqueio_duplicidade_pagar",
@@ -28383,6 +28461,11 @@
    ],
    "indices": [
     {
+     "nome": "fornecedores_empresa_cnpj_key",
+     "colunas": "COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid",
+     "unico": true
+    },
+    {
      "nome": "idx_fornecedores_ativo",
      "colunas": "ativo",
      "unico": false
@@ -33450,6 +33533,7 @@
     "trg_anexos_sync_empresa",
     "trg_auditoria_movimentacoes",
     "trg_contabilizar_movimentacao",
+    "trg_movimentacao_de_pagamento",
     "trg_saldo_movimentacao",
     "update_movimentacoes_updated_at"
    ],
@@ -38432,7 +38516,9 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_papel_alcada_vincula_empresas"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -48572,7 +48658,9 @@
    },
    "usada_no_front": 8,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_solicitacao_registro_da_alcada"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -58038,6 +58126,11 @@
   },
   {
    "nome": "silenciar_alerta_erro_frontend",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "situacao_aprovacao_conta",
    "definida": true,
    "usada_em": 1
   },

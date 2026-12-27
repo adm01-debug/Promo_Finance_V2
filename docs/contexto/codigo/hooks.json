@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 356,
+ "total": 357,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1869,7 +1869,7 @@
     "useUpdateFluxoNivel",
     "useVerificarAprovacaoNecessaria"
    ],
-   "linhas": 559,
+   "linhas": 560,
    "dominio": "hooks",
    "tabelas": [
     "aprovacao_comentarios",
@@ -3627,7 +3627,7 @@
   {
    "arquivo": "src/hooks/useContasPagarLogic.calculos.ts",
    "hooks_exportados": [],
-   "linhas": 365,
+   "linhas": 369,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8195,6 +8195,28 @@
     "src/components/insights-ia/anomalia/AnomaliaHeader.tsx",
     "src/components/insights-ia/anomalia/ReabrirAnomaliaDialog.tsx",
     "src/components/insights-ia/anomalia/ReabrirAnomaliasLoteDialog.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSituacaoAprovacaoConta.ts",
+   "hooks_exportados": [
+    "useSituacaoAprovacaoConta"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "situacao_aprovacao_conta"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
    ],
    "coberto_por_testes": 0
   },

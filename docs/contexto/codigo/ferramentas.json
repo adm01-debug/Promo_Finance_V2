@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3434)",
-   "SQL (1385)",
+   "TypeScript (3437)",
+   "SQL (1392)",
    "Markdown (273)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
-   "YAML (31)",
+   "YAML (32)",
    "Shell (30)"
   ],
   "linguagem_principal": "TypeScript",
@@ -2657,7 +2657,7 @@
     "ocorrencias": 1
    },
    {
-    "papel": "coordenador_financeiro",
+    "papel": "diretora_financeira",
     "ocorrencias": 1
    },
    {
