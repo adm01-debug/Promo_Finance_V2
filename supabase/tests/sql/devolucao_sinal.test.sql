@@ -17,14 +17,35 @@ GRANT SELECT ON _fx TO authenticated;
 CREATE TEMP TABLE _r (n text PRIMARY KEY, j jsonb);
 GRANT ALL ON _r TO authenticated;
 
+-- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
+-- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
+-- superusuário, só para montar e conferir o cenário.
+CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', p::text, true),
+         set_config('request.jwt.claim.role', 'authenticated', true),
+         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
+         set_config('role', 'authenticated', true);
+$$;
+CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', 'service_role', true),
+         set_config('request.jwt.claims', '{"role":"service_role"}', true),
+         set_config('role', 'service_role', true);
+$$;
+CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+$$;
+
 INSERT INTO auth.users (id, email)
 SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (fin), (coord), (analista), (leitor), (estranho)) v(u);
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, fin, '_t Promo', '12345678000199' FROM _fx
 UNION ALL SELECT outra, estranho, '_t Outra', '98765432000199' FROM _fx;
-INSERT INTO public.user_empresas (user_id, empresa_id, ativo)
-SELECT u, empresa, true FROM _fx, LATERAL (VALUES (fin), (coord), (analista), (leitor)) v(u)
-UNION ALL SELECT estranho, outra, true FROM _fx;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT u, empresa, r::public.app_role, true
+  FROM _fx, LATERAL (VALUES (fin, 'financeiro'), (coord, 'financeiro'), (analista, 'financeiro'), (leitor, 'visualizador')) v(u, r)
+UNION ALL SELECT estranho, outra, 'financeiro', true FROM _fx;
 INSERT INTO public.user_roles (user_id, role)
 SELECT u, 'financeiro' FROM _fx, LATERAL (VALUES (fin), (coord), (analista), (estranho)) v(u)
 ON CONFLICT DO NOTHING;
@@ -41,14 +62,8 @@ DO $$ BEGIN
   END IF;
 END $$;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
-SELECT coord, 'coordenador_financeiro' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
+SELECT coord, 'diretora_financeira' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
 
-CREATE FUNCTION pg_temp.como(p_user uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', p_user::text, true),
-         set_config('request.jwt.claim.role', 'authenticated', true),
-         set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
-$$;
-GRANT EXECUTE ON FUNCTION pg_temp.como(uuid) TO authenticated;
 
 SELECT pg_temp.como((SELECT fin FROM _fx));
 INSERT INTO public.contas_receber
@@ -69,9 +84,7 @@ SELECT throws_ok($$ SELECT public.registrar_devolucao_sinal((SELECT sinal FROM _
 SELECT throws_ok($$ SELECT public.registrar_devolucao_sinal((SELECT nao_pago FROM _fx), 'x') $$, '23514', 'nada_a_devolver', 'pedido sem recebimento não gera devolução');
 
 -- Devolve tudo o que entrou do pedido
-SET LOCAL ROLE authenticated;
 INSERT INTO _r SELECT 'd', public.registrar_devolucao_sinal((SELECT parcial FROM _fx), 'cliente cancelou');
-RESET ROLE;
 SELECT is((SELECT (j->>'valor')::numeric FROM _r), 6500.50, 'soma tudo o que entrou do pedido, partindo de qualquer título');
 SELECT is((SELECT (j->>'titulos_em_aberto')::int FROM _r), 2, 'avisa os títulos do pedido ainda em cobrança');
 SELECT is((SELECT count(*)::int FROM public.devolucoes_sinal_titulos), 2, 'só os títulos com dinheiro recebido entram');
@@ -80,7 +93,9 @@ SELECT throws_ok($$ SELECT public.registrar_devolucao_sinal((SELECT sinal FROM _
 SELECT is((public.registrar_devolucao_sinal((SELECT avulso FROM _fx), 'x')->>'valor')::numeric, 300::numeric, 'título recebido sem valor_recebido usa o valor do título');
 
 -- A conta não encolhe nem some
+SELECT pg_temp.dono();
 CREATE FUNCTION pg_temp.conta() RETURNS uuid LANGUAGE sql AS $$ SELECT (j->>'conta_pagar_id')::uuid FROM _r WHERE n = 'd' $$;
+SELECT pg_temp.como((SELECT fin FROM _fx));
 SELECT throws_ok($$ UPDATE public.contas_pagar SET valor = 6000 WHERE id = pg_temp.conta() $$, '42501', 'devolucao_integral_nao_muda', 'não muda o valor');
 SELECT throws_ok($$ UPDATE public.contas_pagar SET desconto = 10 WHERE id = pg_temp.conta() $$, '42501', 'devolucao_integral_nao_muda', 'não aceita desconto');
 SELECT throws_ok($$ UPDATE public.contas_pagar SET status = 'cancelado' WHERE id = pg_temp.conta() $$, '42501', 'devolucao_integral_nao_muda', 'não se cancela por fora');
@@ -88,9 +103,19 @@ SELECT throws_ok($$ UPDATE public.contas_pagar SET deleted_at = now() WHERE id =
 SELECT throws_ok($$ DELETE FROM public.contas_pagar WHERE id = pg_temp.conta() $$, '42501', 'devolucao_nao_se_exclui', 'não se apaga');
 
 -- Pagar exige aprovação de quem tem alçada
-CREATE FUNCTION pg_temp.paga(p numeric) RETURNS void LANGUAGE sql AS $$
-  INSERT INTO public.movimentacoes (empresa_id, descricao, tipo, valor, data_movimentacao, conta_pagar_id, origem)
-  SELECT empresa, '_t', 'saida', p, CURRENT_DATE, pg_temp.conta(), 'conciliacao' FROM _fx $$;
+SELECT pg_temp.dono();
+INSERT INTO storage.buckets (id, name) VALUES ('financeiro', 'financeiro') ON CONFLICT DO NOTHING;
+CREATE FUNCTION pg_temp.paga(p numeric) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; v_conta uuid := pg_temp.conta();
+BEGIN
+  PERFORM pg_temp.dono();
+  INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v);
+  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at)
+  SELECT 'contas_pagar', v_conta, empresa, fin, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
+  PERFORM pg_temp.como((SELECT fin FROM _fx));
+  PERFORM public.registrar_pagamento_titulo(v_conta, p, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+END $$;
+SELECT pg_temp.como((SELECT fin FROM _fx));
 SELECT throws_ok($$ SELECT pg_temp.paga(6500.50) $$, '42501', NULL, 'sem aprovação não paga');
 INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, solicitado_por, user_id)
 SELECT pg_temp.conta(), fin, fin FROM _fx;
@@ -114,11 +139,10 @@ SELECT lives_ok($$ SELECT public.registrar_devolucao_sinal((SELECT outro_pedido 
 SELECT is((SELECT array_agg(acao ORDER BY criado_em) FROM public.devolucoes_sinal_historico WHERE devolucao_id = (SELECT (j->>'devolucao_id')::uuid FROM _r WHERE n = 'e')), ARRAY['registrada', 'anulada'], 'a trilha guarda os dois passos');
 
 -- Leitura e escrita direta
-SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ DELETE FROM public.devolucoes_sinal_historico $$, '42501', NULL, 'trilha não se apaga');
 SELECT pg_temp.como((SELECT estranho FROM _fx));
 SELECT is((SELECT count(*)::int FROM public.devolucoes_sinal) + (SELECT count(*)::int FROM public.devolucoes_sinal_historico), 0, 'outra empresa não vê devolução nem trilha');
-RESET ROLE;
+SELECT pg_temp.dono();
 
 SELECT * FROM finish();
 ROLLBACK;
