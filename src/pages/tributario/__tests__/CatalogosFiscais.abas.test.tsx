@@ -18,7 +18,12 @@ vi.mock('@/components/tributario/beneficios/BeneficiosFiscaisTab', () => ({
   BeneficiosFiscaisTab: () => <div>conteudo-beneficios</div>,
 }));
 vi.mock('@/components/layout/PageHeader', () => ({
-  PageHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
+  PageHeader: ({ title, actions }: { title: string; actions?: React.ReactNode }) => (
+    <>
+      <h1>{title}</h1>
+      {actions}
+    </>
+  ),
   PageBackground: () => null,
 }));
 
@@ -43,7 +48,10 @@ describe('CatalogosFiscais: abas', () => {
     render(<CatalogosFiscais />);
     expect(screen.queryByText('conteudo-beneficios')).not.toBeInTheDocument();
 
+    expect(screen.getByRole('button', { name: /Revalidar/ })).toBeInTheDocument();
+
     await user.click(screen.getByRole('tab', { name: 'Benefícios fiscais' }));
+    expect(screen.queryByRole('button', { name: /Revalidar/ })).not.toBeInTheDocument();
     expect(screen.getByText('conteudo-beneficios')).toBeInTheDocument();
     expect(screen.queryByText('conteudo-benchmarks')).not.toBeInTheDocument();
 

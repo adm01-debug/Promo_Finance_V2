@@ -2,6 +2,8 @@ import { assertEquals } from 'jsr:@std/assert@1';
 import {
   avaliarAlertas,
   bloqueioParaAprovarComLimite,
+  comDeclaracao,
+  conflitoComVendedor,
   destinoDoLimiteVinculo,
   escolherCadastroDoCnpj,
   filtroCnpjCliente,
@@ -319,3 +321,36 @@ Deno.test(
     );
   }
 );
+
+Deno.test('quem vendeu não decide: compara e-mail sem caixa nem espaço', () => {
+  const conflito = (emailVendedor: string | null, emails: Array<string | null>, declarou = false) =>
+    conflitoComVendedor({
+      emailVendedor,
+      emailsDeQuemDecide: emails,
+      declarouNaoVender: declarou,
+    });
+  assertEquals(conflito('Ana@Promo.com ', ['ana@promo.com']), 'vendedor_nao_decide');
+  // Declarar não ajuda quem é o vendedor.
+  assertEquals(conflito('ana@promo.com', ['ana@promo.com'], true), 'vendedor_nao_decide');
+  // O e-mail do cadastro de acesso também conta.
+  assertEquals(conflito('ana@promo.com', ['outra@x.com', 'ANA@promo.com']), 'vendedor_nao_decide');
+  assertEquals(conflito('ana@promo.com', ['bia@promo.com']), null);
+});
+
+Deno.test('sem vendedor no pedido, ou sem e-mail de quem decide, exige declaração', () => {
+  for (const vendedor of [null, '', '  ']) {
+    const base = { emailVendedor: vendedor, emailsDeQuemDecide: ['bia@promo.com'] };
+    assertEquals(conflitoComVendedor(base), 'vendedor_nao_identificado');
+    assertEquals(conflitoComVendedor({ ...base, declarouNaoVender: true }), null);
+  }
+  assertEquals(
+    conflitoComVendedor({ emailVendedor: 'ana@promo.com', emailsDeQuemDecide: [null] }),
+    'vendedor_nao_identificado'
+  );
+});
+
+Deno.test('a declaração fica escrita junto do parecer', () => {
+  assertEquals(comDeclaracao('ok', false), 'ok');
+  assertEquals(comDeclaracao(null, false), null);
+  assertEquals(comDeclaracao('ok', true)?.startsWith('ok\n[Vendedor não identificado'), true);
+});

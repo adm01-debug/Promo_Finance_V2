@@ -18,6 +18,7 @@ const { resumo } = vi.hoisted(() => ({
     carregadoEm: '2026-12-14T08:20:06Z' as string | null,
     isLoading: false,
     isError: false,
+    refetch: vi.fn(),
   },
 }));
 
@@ -77,6 +78,8 @@ describe('AliquotasReferenciaTab', () => {
 
   it('mostra erro de leitura sem esconder o cronograma do motor', () => {
     Object.assign(resumo, {
+      fonte: null,
+      carregadoEm: null,
       cbs: null,
       ibsUf: null,
       ibsMun: null,
@@ -91,5 +94,11 @@ describe('AliquotasReferenciaTab', () => {
       screen.getByText(/Não foi possível ler o catálogo de alíquotas de referência/)
     ).toBeInTheDocument();
     expect(screen.getByText('0,9%')).toBeInTheDocument();
+    expect(screen.getAllByText('Não lida').length).toBe(4);
+    expect(screen.queryByText('Sem referência')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma alíquota de referência/)).not.toBeInTheDocument();
+
+    screen.getByRole('button', { name: 'Tentar de novo' }).click();
+    expect(resumo.refetch).toHaveBeenCalledTimes(1);
   });
 });
