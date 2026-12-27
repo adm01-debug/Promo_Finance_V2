@@ -82,6 +82,90 @@ CREATE TRIGGER trg_movimentacao_desfeita_protegida
   BEFORE INSERT OR UPDATE OR DELETE ON public.movimentacoes
   FOR EACH ROW EXECUTE FUNCTION private.movimentacao_desfeita_protegida();
 
+-- O dia do lançamento em Brasília. A tela grava só a data (meia-noite UTC): esse já é o dia.
+CREATE OR REPLACE FUNCTION private.dia_do_lancamento(p timestamptz)
+RETURNS date
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $function$
+  SELECT CASE WHEN (p AT TIME ZONE 'UTC')::time = '00:00' THEN (p AT TIME ZONE 'UTC')::date
+              ELSE (p AT TIME ZONE 'America/Sao_Paulo')::date END
+$function$;
+REVOKE ALL ON FUNCTION private.dia_do_lancamento(timestamptz) FROM PUBLIC, anon, authenticated;
+
+-- Soma do dia: a da 20261229100000, contando também o pagamento que outra conta desfez.
+CREATE OR REPLACE FUNCTION private.valor_para_alcada(
+  p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL)
+RETURNS numeric
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  WITH conta AS (
+    SELECT c.id, c.data_vencimento,
+           private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves,
+           COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia
+      FROM public.contas_pagar c
+     WHERE c.id = p_conta_pagar_id
+  ),
+  -- Só as contas que vencem no mesmo dia ou de que saiu dinheiro no dia do pagamento.
+  candidatas AS (
+    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento = k.data_vencimento
+    UNION
+    SELECT o.id FROM conta k JOIN public.contas_pagar o
+        ON (COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial'))
+       AND COALESCE(o.data_pagamento, (o.updated_at AT TIME ZONE 'America/Sao_Paulo')::date) = k.dia
+    UNION
+    SELECT COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) FROM conta k JOIN public.movimentacoes x
+        ON x.data_movimentacao >= k.dia - 1 AND x.data_movimentacao < k.dia + 2
+       AND private.dia_do_lancamento(x.data_movimentacao) = k.dia AND x.tipo = 'saida'
+       AND COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) IS NOT NULL
+    UNION
+    SELECT x.conta_pagar_id FROM conta k JOIN public.asaas_transfers x
+        ON (x.created_at AT TIME ZONE 'America/Sao_Paulo')::date = k.dia AND x.conta_pagar_id IS NOT NULL
+  ),
+  outras AS (
+    SELECT GREATEST(o.valor, COALESCE(o.valor_pago, 0), COALESCE(m.total, 0), COALESCE(t.total, 0)) AS valor,
+           (o.deleted_at IS NULL AND o.status <> 'cancelado') AS em_uso,
+           (o.data_vencimento = k.data_vencimento) AS vence_no_dia,
+           (COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial')
+            OR COALESCE(m.total, 0) > 0 OR COALESCE(t.total, 0) > 0) AS saiu_dinheiro,
+           (COALESCE(m.no_dia, false) OR COALESCE(t.no_dia, false)
+            OR ((COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial'))
+                AND COALESCE(o.data_pagamento, (o.updated_at AT TIME ZONE 'America/Sao_Paulo')::date) = k.dia)
+           ) AS saiu_no_dia
+      FROM conta k
+      JOIN public.contas_pagar o
+        ON o.id <> k.id AND o.id IN (SELECT id FROM candidatas)
+       AND private.chaves_do_recebedor(o.fornecedor_id, o.fornecedor_nome, o.fornecedor_documento, o.categoria_id) && k.chaves
+      LEFT JOIN LATERAL (
+        SELECT GREATEST(sum(x.valor) FILTER (WHERE x.deleted_at IS NULL), max(x.valor)) AS total,
+               bool_or(private.dia_do_lancamento(x.data_movimentacao) = k.dia) AS no_dia
+          FROM public.movimentacoes x
+         WHERE (x.conta_pagar_id = o.id OR x.conta_pagar_desfeita_id = o.id) AND x.tipo = 'saida'
+           AND (x.deleted_at IS NULL OR x.origem IS DISTINCT FROM 'conciliacao')) m ON true
+      LEFT JOIN LATERAL (
+        SELECT sum(x.valor) AS total,
+               bool_or((x.created_at AT TIME ZONE 'America/Sao_Paulo')::date = k.dia) AS no_dia
+          FROM public.asaas_transfers x
+         WHERE x.conta_pagar_id = o.id AND COALESCE(x.status, '') NOT IN ('FAILED', 'CANCELLED')) t ON true
+  ),
+  ordem AS (
+    SELECT COALESCE(sum(p.valor_solicitado), 0) AS total
+      FROM public.pagamento_solicitado_parcelas p
+     WHERE p.supply_pedido_compra_id = (
+             SELECT x.supply_pedido_compra_id
+               FROM public.pagamento_solicitado_parcelas x
+              WHERE x.conta_pagar_id = p_conta_pagar_id
+              LIMIT 1)
+  )
+  SELECT GREATEST(
+    p_valor + (SELECT COALESCE(sum(valor), 0) FROM outras
+                WHERE saiu_no_dia OR (vence_no_dia AND (em_uso OR saiu_dinheiro))),
+    (SELECT total FROM ordem))
+$function$;
+
 -- Por que este pagamento não se desfaz por aqui, e qual é o caminho certo. Nulo = pode.
 CREATE OR REPLACE FUNCTION private.impedimento_desfazer(p_movimentacao_id uuid)
 RETURNS jsonb
@@ -103,8 +187,8 @@ AS $function$
           'O dinheiro saiu por PIX. Peça a devolução a quem recebeu e registre a entrada quando ela chegar.', NULL),
       (6, EXISTS (SELECT 1 FROM public.fechamentos_tributarios f
                    WHERE f.empresa_id = m.empresa_id AND f.status = 'fechado'
-                     AND f.ano = extract(year FROM m.data_movimentacao)::int
-                     AND f.mes = extract(month FROM m.data_movimentacao)::int), 'mes_fechado',
+                     AND f.ano = extract(year FROM private.dia_do_lancamento(m.data_movimentacao))::int
+                     AND f.mes = extract(month FROM private.dia_do_lancamento(m.data_movimentacao))::int), 'mes_fechado',
           'O mês do pagamento está fechado. Reabra em Tributário > Fechamento Mensal.', '/tributario/fechamento-mensal'),
       (7, m.origem IS DISTINCT FROM 'manual', 'nao_manual', 'Só pagamento registrado à mão se desfaz por aqui.', NULL)
     ) x(ordem, vale, codigo, motivo, rota)
@@ -184,7 +268,7 @@ BEGIN
     RAISE EXCEPTION 'Quem registrou o pagamento não confirma' USING ERRCODE = '42501';
   END IF;
   -- Desfazer pede a mesma alçada de pagar. Sem saber quem registrou, só a Diretora Financeira.
-  v_alcada := private.valor_para_alcada(p.conta_pagar_id, p.valor, m.data_movimentacao::date);
+  v_alcada := private.valor_para_alcada(p.conta_pagar_id, p.valor, private.dia_do_lancamento(m.data_movimentacao));
   IF m.created_by IS NULL THEN
     v_alcada := GREATEST(v_alcada, private.alcada_limite_analista() + 0.01);
   END IF;
@@ -566,6 +650,10 @@ CREATE INDEX IF NOT EXISTS singu_chaves_pix_empresa ON private.singu_chaves_pix 
 ALTER TABLE private.singu_chaves_pix ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON private.singu_chaves_pix FROM PUBLIC, anon, authenticated, service_role;
 ALTER TABLE public.fornecedor_chaves_pix ADD COLUMN IF NOT EXISTS singu_chave_pix_id uuid;
+-- O CNPJ novo tem letras; os dois últimos continuam números.
+ALTER TABLE public.fornecedor_chaves_pix DROP CONSTRAINT IF EXISTS fornecedor_chaves_pix_titular_documento_check;
+ALTER TABLE public.fornecedor_chaves_pix ADD CONSTRAINT fornecedor_chaves_pix_titular_documento_check
+  CHECK (titular_documento ~ '^[0-9]{11}$|^[0-9A-Z]{12}[0-9]{2}$');
 COMMENT ON COLUMN public.fornecedor_chaves_pix.singu_chave_pix_id IS 'Chave que veio validada do Singu.';
 
 CREATE OR REPLACE FUNCTION private.uuid_ou_nulo(p text)
@@ -657,7 +745,21 @@ BEGIN
 END
 $function$;
 
--- Põe em cada fornecedor ligado a chave validada mais nova que não foi bloqueada.
+-- A mesma chave escrita de outro jeito: pontuação, maiúsculas, 55 na frente do telefone.
+CREATE OR REPLACE FUNCTION private.chave_pix_comparavel(p_chave text, p_tipo text)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $function$
+  SELECT upper(p_tipo) || ':' || CASE
+    WHEN upper(p_tipo) IN ('CPF', 'CNPJ') THEN private.documento_normalizado(p_chave)
+    WHEN upper(p_tipo) = 'PHONE' THEN regexp_replace(regexp_replace(p_chave, '[^0-9]', '', 'g'), '^55([0-9]{10,11})$', '\1')
+    ELSE lower(btrim(p_chave)) END
+$function$;
+
+-- Põe em cada fornecedor ligado a chave validada mais nova. Se ela foi bloqueada, nenhuma:
+-- a anterior não volta, e o fornecedor espera nova validação.
 CREATE OR REPLACE FUNCTION private.aplica_chave_pix_singu(p_singu_empresa_id uuid)
 RETURNS integer
 LANGUAGE plpgsql
@@ -672,18 +774,31 @@ DECLARE
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtextextended('singu_pix:' || p_singu_empresa_id, 0));
   SELECT * INTO k FROM private.singu_chaves_pix x
-   WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL AND x.bloqueada_em IS NULL
+   WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL
    ORDER BY x.validada_em DESC, x.singu_chave_pix_id LIMIT 1;
+  IF k.bloqueada_em IS NOT NULL OR EXISTS (
+       SELECT 1 FROM private.singu_chaves_pix b
+        WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em >= k.validada_em
+          AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(k.chave_pix, k.tipo_chave)) THEN
+    k := NULL;
+  END IF;
   FOR f IN SELECT x.id, x.empresa_id FROM public.fornecedores x
             WHERE x.singu_empresa_id = p_singu_empresa_id AND x.empresa_id IS NOT NULL ORDER BY x.id FOR UPDATE LOOP
     UPDATE public.fornecedor_chaves_pix c
        SET status = 'revogada', revogada_em = now(),
            motivo_revogacao = COALESCE((SELECT 'Bloqueada no Singu: ' || COALESCE(b.motivo_bloqueio, 'sem motivo') FROM private.singu_chaves_pix b
-                                         WHERE b.singu_chave_pix_id = c.singu_chave_pix_id AND b.bloqueada_em IS NOT NULL),
+                                         WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em IS NOT NULL
+                                           AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(c.chave_pix, c.tipo_chave)
+                                         ORDER BY b.bloqueada_em DESC LIMIT 1),
                                        'Substituída pela chave validada no Singu')
      WHERE c.fornecedor_id = f.id AND c.status <> 'revogada'
        AND ((c.singu_chave_pix_id IS NOT NULL AND c.singu_chave_pix_id IS DISTINCT FROM k.singu_chave_pix_id)
-            OR (c.singu_chave_pix_id IS NULL AND k.singu_chave_pix_id IS NOT NULL));
+            OR (c.singu_chave_pix_id IS NULL AND k.singu_chave_pix_id IS NOT NULL)
+            -- Cadastrada aqui, antes do vínculo, e bloqueada lá: é a mesma chave.
+            OR (c.singu_chave_pix_id IS NULL AND EXISTS (
+                  SELECT 1 FROM private.singu_chaves_pix b
+                   WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em IS NOT NULL
+                     AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(c.chave_pix, c.tipo_chave))));
     IF k.singu_chave_pix_id IS NOT NULL AND NOT EXISTS (
          SELECT 1 FROM public.fornecedor_chaves_pix c
           WHERE c.fornecedor_id = f.id AND c.singu_chave_pix_id = k.singu_chave_pix_id AND c.status <> 'revogada') THEN
@@ -719,19 +834,19 @@ BEGIN
   v_chave := private.uuid_ou_nulo(e.ids ->> 'singu_chave_pix_id');
   v_empresa := private.uuid_ou_nulo(e.ids ->> 'singu_fornecedor_id');
   v_bloqueio := e.tipo = 'fornecedor.chave_pix.bloqueada';
-  v_titular := regexp_replace(COALESCE(e.dados ->> 'titular_documento', ''), '[^0-9]', '', 'g');
+  v_titular := private.documento_normalizado(e.dados ->> 'titular_documento');
   IF v_chave IS NULL OR v_empresa IS NULL OR NULLIF(btrim(e.dados ->> 'chave_pix'), '') IS NULL
      OR COALESCE(e.dados ->> 'tipo_chave', '') NOT IN ('CPF', 'CNPJ', 'EMAIL', 'PHONE', 'EVP') THEN
     RAISE EXCEPTION '% incompleto: fornecedor, chave ou tipo', e.tipo;
   END IF;
-  IF NOT v_bloqueio AND (length(v_titular) NOT IN (11, 14) OR NULLIF(btrim(e.dados ->> 'video_validacao_ref'), '') IS NULL
+  IF NOT v_bloqueio AND (COALESCE(v_titular, '') !~ '^[0-9]{11}$|^[0-9A-Z]{12}[0-9]{2}$' OR NULLIF(btrim(e.dados ->> 'video_validacao_ref'), '') IS NULL
                          OR NULLIF(e.dados ->> 'validada_em', '') IS NULL OR e.dados ->> 'status' <> 'validada') THEN
     RAISE EXCEPTION 'fornecedor.chave_pix.validada sem titular, gravação ou data da validação';
   END IF;
   INSERT INTO private.singu_chaves_pix AS s
     (singu_chave_pix_id, singu_empresa_id, tipo_chave, chave_pix, titular_documento, video_validacao_ref,
      cadastrada_por, cadastrada_em, validada_por, validada_em, bloqueada_em, motivo_bloqueio)
-  VALUES (v_chave, v_empresa, e.dados ->> 'tipo_chave', btrim(e.dados ->> 'chave_pix'), NULLIF(v_titular, ''),
+  VALUES (v_chave, v_empresa, e.dados ->> 'tipo_chave', btrim(e.dados ->> 'chave_pix'), v_titular,
           NULLIF(btrim(e.dados ->> 'video_validacao_ref'), ''), private.uuid_ou_nulo(e.dados ->> 'cadastrada_por'),
           NULLIF(e.dados ->> 'cadastrada_em', '')::timestamptz, private.uuid_ou_nulo(e.dados ->> 'validada_por'),
           CASE WHEN NOT v_bloqueio THEN (e.dados ->> 'validada_em')::timestamptz END,
@@ -816,7 +931,7 @@ CREATE TRIGGER trg_chave_pix_do_singu BEFORE INSERT ON public.fornecedor_chaves_
   FOR EACH ROW EXECUTE FUNCTION private.chave_pix_do_singu();
 
 REVOKE ALL ON FUNCTION private.uuid_ou_nulo(text), private.singu_empresa(uuid), private.singu_chave_pix(uuid),
-  private.aplica_chave_pix_singu(uuid), private.fornecedor_recebe_chave_singu(),
+  private.chave_pix_comparavel(text, text), private.aplica_chave_pix_singu(uuid), private.fornecedor_recebe_chave_singu(),
   private.fornecedor_do_singu_nao_se_edita(), private.chave_pix_do_singu() FROM PUBLIC, anon, authenticated;
 
 -- Tratador único da entrada: o da 20261228170000 com os quatro eventos do Singu.
