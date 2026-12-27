@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(59);
+SELECT plan(68);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -197,6 +197,22 @@ SELECT pg_temp.pedido('X', 100);
 SELECT is((SELECT k.liberacao_status || ' ' || array_to_string(ARRAY(SELECT x FROM unnest(k.pendencias) x WHERE x LIKE 'encerramento%'), ',') || ' ' || pg_temp.valor('X')
              FROM public.pagamento_solicitado_parcelas k WHERE k.supply_pedido_compra_id = pg_temp.oc('X') AND k.parcela = 2),
           'aguardando_gatilho encerramento_com_outra_quantidade 500.00 pendente', 'pedido de outra quantidade entra, o valor não muda e o saldo fica retido, com o motivo');
+-- 8. O Supply reenvia o pedido com outra quantidade -----------------------------------------
+SELECT pg_temp.pedido('R1', 100), pg_temp.triagem('R1', 'r1', 60, 'total');
+SELECT pg_temp.pedido('R1', 60), pg_temp.triagem('R1', 'r1', 60, 'total', 2);
+SELECT is(pg_temp.saldo('R1'), 'aguardando_gatilho compra_incompleta', 'reenviado dizendo 60: vale a quantidade do pedido que criou as parcelas');
+SELECT matches(pg_temp.paga('R1'), 'aguardando o gatilho', 'e o saldo não é pago');
+SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('R1') AND 'quantidade_mudou_no_supply' = ANY (pendencias)), 2, 'as parcelas avisam que a quantidade mudou no Supply');
+SELECT pg_temp.pedido('R2', NULL), pg_temp.receber('pagamento.solicitado', o, jsonb_build_object('compra', jsonb_build_object('id', o, 'quantidade_total', 60), 'parcelas', '[]'::jsonb), now() + interval '1 min') FROM pg_temp.oc('R2') o;
+SELECT pg_temp.triagem('R2', 'r2', 60, 'total', 2);
+SELECT is(pg_temp.saldo('R2'), 'aguardando_gatilho quantidade_da_compra_nao_informada', 'pedido recusado com erro não informa quantidade');
+SELECT is(pg_temp.encerra('R3', 1000, 100), 'ok', 'encerramento errado, antes do pedido');
+SELECT pg_temp.pedido('R3', 100), pg_temp.triagem('R3', 'r3', 98, 'total');
+SELECT is(pg_temp.encerra('R3', 100, 98), 'ok', 'o certo substitui o errado, que ainda não tinha mexido em valor');
+SELECT is(pg_temp.saldo('R3') || ' ' || pg_temp.valor('R3'), 'liberada 480.00 pendente', 'e o saldo sai pelo valor certo');
+SELECT pg_temp.pedido('R4', 100), pg_temp.triagem('R4', 'r4', 98, 'parcial'), pg_temp.encerra('R4', 100, 98), pg_temp.pedido('R4', 98), pg_temp.triagem('R4', 'r4', 98, 'parcial', 2);
+SELECT is(pg_temp.saldo('R4') || ' ' || pg_temp.valor('R4'), 'liberada 480.00 pendente', 'encerrada e aplicada: o pedido reenviado não prende o saldo');
+SELECT matches(pg_temp.encerra('R4', 100, 90), 'compra já encerrada com 98', 'depois de aplicado, outro encerramento continua recusado');
 SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ UPDATE public.compras_encerradas SET valor_a_recuperar = 0 $$, '42501', NULL, 'ninguém altera o encerramento pela API');
 RESET ROLE;
