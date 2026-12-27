@@ -246,24 +246,6 @@ export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
     'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
   ),
   allowInlineTenant(
-    'asaas_config',
-    'asaas_config_insert_admin',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
-    'asaas_config',
-    'asaas_config_select_financeiro',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
-    'asaas_config',
-    'asaas_config_update_admin',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
     'lancamentos_contabeis',
     'Lancamentos scoped by empresa',
     ['user_empresas'],
@@ -835,7 +817,10 @@ export function evaluateWriteWithoutRolePolicies(
 
   const violacoes = [];
   for (const [tableName, policies] of byTable) {
-    const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
+    // A irmã com papel que é RESTRICTIVE vale junto com as outras: nenhuma permissiva a anula.
+    const comPapel = policies.filter(
+      (row) => !isRestrictive(row) && isTruthyFlag(row.temPapel ?? row.tem_papel)
+    );
     if (comPapel.length === 0) continue;
     for (const frouxa of policies) {
       // RESTRICTIVE so restringe: uma irmã `false` (ex.: _sem_delete) bloqueia a
@@ -864,7 +849,11 @@ function nomePolicy(row) {
 }
 
 function isRestrictive(row) {
-  return String(row.permissive ?? '').trim().toUpperCase() === 'RESTRICTIVE';
+  return (
+    String(row.permissive ?? '')
+      .trim()
+      .toUpperCase() === 'RESTRICTIVE'
+  );
 }
 
 function isTruthyFlag(value) {

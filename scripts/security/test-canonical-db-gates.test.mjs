@@ -711,6 +711,29 @@ test('evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel', () =>
   assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 3);
 });
 
+test('evaluateWriteWithoutRolePolicies: irmã RESTRICTIVE com papel não é anulada', () => {
+  const frouxa = {
+    tablename: 'acoes_recomendadas',
+    policyname: 'Empresa-based access',
+    cmd: 'ALL',
+    permissive: 'PERMISSIVE',
+    tem_papel: false,
+  };
+  const comPapel = {
+    tablename: 'acoes_recomendadas',
+    policyname: 'so_leitura_nao_apaga',
+    cmd: 'DELETE',
+    permissive: 'RESTRICTIVE',
+    tem_papel: true,
+  };
+  assert.equal(evaluateWriteWithoutRolePolicies([frouxa, comPapel], []).checked, 2);
+  // A mesma irmã, permissiva, continua reprovando.
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies([frouxa, { ...comPapel, permissive: 'PERMISSIVE' }], []),
+    /so_leitura_nao_apaga/
+  );
+});
+
 test('evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova quando ela sai dela', () => {
   const rows = [
     {
