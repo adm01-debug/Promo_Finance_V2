@@ -1,6 +1,7 @@
 // COMPONENTE: LISTA DE OPERAÇÕES TRIBUTÁVEIS
 // Visualização de operações com CBS/IBS/IS
 
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +18,6 @@ import {
 import { FileText, Search, Download } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { useOperacoesTributaveis, type OperacaoTributavel } from '@/hooks/useOperacoesTributaveis';
-import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
 import { exportToCSV, type ExportColumn } from '@/lib/export-utils';
 import { toast } from 'sonner';
@@ -54,9 +54,10 @@ interface OperacoesListaProps {
 }
 
 export function OperacoesLista({ empresaId: empresaIdProp }: OperacoesListaProps = {}) {
-  const { data: empresas } = useAllEmpresas();
   // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
-  const empresaId = empresaIdProp || empresas?.[0]?.id;
+  // Filtro em "Todas": vale a empresa que a pessoa está usando, nunca a primeira da lista.
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const empresaId = empresaIdProp || empresaEmUso?.id;
   const { operacoes } = useOperacoesTributaveis(empresaId);
   const [busca, setBusca] = useState('');
 

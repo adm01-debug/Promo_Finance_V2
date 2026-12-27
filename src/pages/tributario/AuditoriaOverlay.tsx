@@ -33,6 +33,8 @@ import {
 } from '@/components/ui/table';
 import { AlertTriangle, CheckCircle2, RefreshCw, ShieldAlert, Upload, Undo2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { QueryErrorState } from '@/components/ui/query-boundary';
+import { useAuth } from '@/hooks/useAuth';
 import { useCatalogosFiscais } from '@/hooks/useCatalogosFiscais';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import {
@@ -68,6 +70,9 @@ export default function AuditoriaOverlay() {
   const [busca, setBusca] = useState('');
 
   const { currentEmpresaId: empresaId } = useEmpresaScope();
+  // Mesmo critério da RLS e da Edge Function: sem o papel o histórico vem vazio.
+  const { role } = useAuth();
+  const podeGerir = role === 'admin' || role === 'financeiro';
   const catalogos = useCatalogosFiscais();
   const registros = useOverlayRejeicoesAuditoria({ catalogo, situacao, busca, empresaId });
   const registrar = useRegistrarRejeicoesOverlay();
@@ -160,18 +165,30 @@ export default function AuditoriaOverlay() {
                 />
                 Reanalisar
               </Button>
-              <Button
-                size="sm"
-                onClick={handleRegistrar}
-                disabled={detectadas.length === 0 || !empresaId || registrar.isPending}
-              >
-                <Upload className="mr-2 h-4 w-4" />
-                Registrar na auditoria
-              </Button>
+              {podeGerir && (
+                <Button
+                  size="sm"
+                  onClick={handleRegistrar}
+                  disabled={
+                    catalogos.isError ||
+                    detectadas.length === 0 ||
+                    !empresaId ||
+                    registrar.isPending
+                  }
+                >
+                  <Upload className="mr-2 h-4 w-4" />
+                  Registrar na auditoria
+                </Button>
+              )}
             </div>
           </CardHeader>
           <CardContent>
-            {catalogos.isLoading ? (
+            {catalogos.isError ? (
+              <QueryErrorState
+                queries={catalogos}
+                title="Não foi possível analisar os catálogos fiscais"
+              />
+            ) : catalogos.isLoading ? (
               <Skeleton className="h-24 w-full" />
             ) : detectadas.length === 0 ? (
               <Alert>
@@ -191,7 +208,7 @@ export default function AuditoriaOverlay() {
                 />
               </div>
             )}
-            {resumo.porMotivo.length > 0 && (
+            {!catalogos.isError && resumo.porMotivo.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {resumo.porMotivo.map((m) => (
                   <Badge key={m.motivo} variant="outline">
@@ -250,7 +267,11 @@ export default function AuditoriaOverlay() {
             </div>
           </CardHeader>
           <CardContent>
-            {registros.isLoading ? (
+            {!podeGerir ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                O histórico de rejeições é visível apenas para administradores e financeiro.
+              </p>
+            ) : registros.isLoading ? (
               <Skeleton className="h-40 w-full" />
             ) : registros.isError ? (
               <Alert variant="error">

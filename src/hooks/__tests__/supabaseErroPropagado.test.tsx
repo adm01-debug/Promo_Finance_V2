@@ -32,6 +32,8 @@ beforeEach(() => {
       'gte',
       'lte',
       'or',
+      'not',
+      'range',
       'order',
       'limit',
       'maybeSingle',

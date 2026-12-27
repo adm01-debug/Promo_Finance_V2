@@ -25,6 +25,8 @@ import { erros } from '../_shared/http-errors.ts';
 import {
   avaliarAlertas,
   bloqueioParaAprovarComLimite,
+  comDeclaracao,
+  conflitoComVendedor,
   destinoDoLimiteVinculo,
   escolherCadastroDoCnpj,
   filtroCnpjCliente,
@@ -73,6 +75,7 @@ interface Analise {
   cliente_id: string | null;
   empresa_id: string | null;
   valor_pedido: number | null;
+  vendedor_email: string | null;
   dados_cnpja: unknown;
   dados_escavador: unknown;
   dados_consulta_financeira: unknown;
@@ -93,7 +96,7 @@ interface Analise {
 }
 
 const CAMPOS_ANALISE =
-  'id, referencia_externa, status, cnpj, cliente_id, empresa_id, valor_pedido, dados_cnpja, dados_escavador, dados_consulta_financeira, limite_aprovado, limite_aplicado_em, parcelas_max, parecer, decidido_por, decidido_em, callback_status, cliente_novo, sinal_percentual, modo_fiscal, modo_fiscal_alinhado, modo_fiscal_versao, modo_fiscal_callback_status, motivo_recusa';
+  'id, referencia_externa, status, cnpj, cliente_id, empresa_id, valor_pedido, vendedor_email, dados_cnpja, dados_escavador, dados_consulta_financeira, limite_aprovado, limite_aplicado_em, parcelas_max, parecer, decidido_por, decidido_em, callback_status, cliente_novo, sinal_percentual, modo_fiscal, modo_fiscal_alinhado, modo_fiscal_versao, modo_fiscal_callback_status, motivo_recusa';
 
 /** IDs das empresas ativas do usuário (mesma regra da policy da tabela). */
 async function empresasAcessiveis(
@@ -107,6 +110,20 @@ async function empresasAcessiveis(
     .eq('ativo', true);
   if (error) throw error;
   return (data ?? []).map((linha) => (linha as { empresa_id: string }).empresa_id);
+}
+
+/** E-mails de quem decide: o da conta e o do cadastro de acesso vindo do DP. */
+async function emailsDeQuemDecide(
+  admin: ReturnType<typeof clientDeServico>,
+  usuario: { userId: string; email: string | null }
+): Promise<Array<string | null>> {
+  const { data, error } = await admin
+    .from('acesso_usuario')
+    .select('email')
+    .or(`auth_user_id.eq.${usuario.userId},user_id.eq.${usuario.userId}`);
+  // Sem conseguir conferir, não decide: falha aqui não pode virar "não é o vendedor".
+  if (error) throw error;
+  return [usuario.email, ...(data ?? []).map((l) => (l as { email: string | null }).email)];
 }
 
 function avisarDecisao(
@@ -635,13 +652,30 @@ Deno.serve(
         return responder(req, 200, { analise: atualizada });
       }
 
+      // Quem vendeu não decide o próprio crédito, nem muda o modo fiscal dele.
+      if (input.action === 'decidir' || input.action === 'alterar_modo_fiscal') {
+        const conflito = conflitoComVendedor({
+          emailVendedor: analise.vendedor_email,
+          emailsDeQuemDecide: await emailsDeQuemDecide(admin, guard.dados),
+          declarouNaoVender: input.declaro_nao_ser_vendedor,
+        });
+        if (conflito) {
+          logger.warn('decisao_recusada_vendedor', {
+            context: { analise_id: analise.id, motivo: conflito },
+          });
+          return responder(req, conflito === 'vendedor_nao_decide' ? 403 : 409, {
+            error: conflito,
+          });
+        }
+      }
+
       if (input.action === 'alterar_modo_fiscal') {
         const { data: alterada, error: erroAlterar } = await admin.rpc(
           'alterar_modo_fiscal_pedido',
           {
             p_analise_id: analise.id,
             p_modo_fiscal: input.modo_fiscal,
-            p_motivo: input.motivo,
+            p_motivo: comDeclaracao(input.motivo, input.declaro_nao_ser_vendedor === true),
             p_usuario_id: guard.dados.userId,
           }
         );
@@ -669,10 +703,11 @@ Deno.serve(
       }
       const limite = input.decisao === 'aprovado' ? (input.limite_aprovado ?? null) : null;
       const parcelas = input.decisao === 'aprovado' ? (input.parcelas_max ?? null) : null;
-      const parecer = input.parecer ?? null;
       const decididoEm = new Date().toISOString();
       const aprovando = input.decisao === 'aprovado';
 
+      // A declaração não vale como explicação da recusa: a pendência olha só o que foi escrito.
+      const parecer = comDeclaracao(input.parecer ?? null, input.declaro_nao_ser_vendedor === true);
       const pendencia = pendenciaDaDecisao({
         decisao: input.decisao,
         clienteNovo: analise.cliente_novo,
@@ -680,7 +715,7 @@ Deno.serve(
         modoFiscal: input.modo_fiscal,
         modoFiscalAlinhado: input.modo_fiscal_alinhado,
         motivoRecusa: input.motivo_recusa,
-        parecer,
+        parecer: input.parecer,
       });
       if (pendencia) return responder(req, 409, { error: pendencia });
 

@@ -82,6 +82,51 @@ describe('calcularSimplesNacional', () => {
   });
 });
 
+describe('calcularSimplesNacional — parcelas fora do DAS', () => {
+  const total = (r: ReturnType<typeof calcularSimplesNacional>, nome: string) =>
+    r.tributos.find((t) => t.nome === nome)?.valor ?? 0;
+
+  it('Anexo IV soma a CPP patronal (20% + RAT) ao total', () => {
+    const r = calcularSimplesNacional({
+      receitas: { receitaBrutaAnual: 3_000_000, percentualServicos: 100 },
+      anexo: 'IV',
+      rbt12: 3_000_000,
+      folha12m: 1_500_000,
+      folha: { folhaAnual: 1_500_000, aliquotaRat: 0.02 },
+    });
+    expect(total(r, 'CPP')).toBeCloseTo(330_000, 2);
+    expect(r.totalAPagar).toBeCloseTo(total(r, 'DAS') + 330_000, 2);
+    expect(total(r, 'ICMS')).toBe(0);
+  });
+
+  it('acima do sublimite soma ICMS e ISS com as alíquotas e créditos informados', () => {
+    const r = calcularSimplesNacional({
+      receitas: { receitaBrutaAnual: 4_200_000, percentualServicos: 50 },
+      anexo: 'I',
+      rbt12: 4_200_000,
+      folha12m: 0,
+      estadualMunicipal: { aliquotaIcms: 0.12, aliquotaIss: 0.03, creditoIcmsCompras: 52_000 },
+    });
+    expect(total(r, 'ICMS')).toBeCloseTo(2_100_000 * 0.12 - 52_000, 2);
+    expect(total(r, 'ISS')).toBeCloseTo(63_000, 2);
+    expect(r.totalAPagar).toBeCloseTo(total(r, 'DAS') + 200_000 + 63_000, 2);
+  });
+
+  it('Anexo IV acima do sublimite mantém o DAS da 6ª faixa e soma ISS e CPP por fora', () => {
+    const r = calcularSimplesNacional({
+      receitas: { receitaBrutaAnual: 4_000_000, percentualServicos: 100 },
+      anexo: 'IV',
+      rbt12: 4_000_000,
+      folha12m: 800_000,
+    });
+    // 6ª faixa: 4mi × 33% − 828k = 492k, repartidos só entre IRPJ, CSLL, Cofins e PIS
+    expect(total(r, 'DAS')).toBeCloseTo(492_000, 2);
+    expect(total(r, 'ISS')).toBeCloseTo(200_000, 2);
+    expect(total(r, 'CPP')).toBeCloseTo(176_000, 2);
+    expect(r.totalAPagar).toBeCloseTo(868_000, 2);
+  });
+});
+
 describe('calcularReformaTributaria', () => {
   const base = {
     receitas: { receitaBrutaAnual: 1_000_000, percentualServicos: 50 },
@@ -94,6 +139,17 @@ describe('calcularReformaTributaria', () => {
     expect(r.tributos.find((t) => t.nome === 'ISS residual')!.valor).toBe(0);
     // CBS = REF_CBS_2027 (sem o -0.1 de transição, 2033 é pleno) + IBS = REF_IBS
     expect(r.cargaEfetiva).toBeCloseTo(REF_CBS_2027 + REF_IBS, 1);
+  });
+
+  it('ICMS e ISS residuais usam as alíquotas informadas', () => {
+    const r = calcularReformaTributaria({
+      ...base,
+      anoReferencia: 2026,
+      aliquotaIcms: 0.12,
+      aliquotaIss: 0.02,
+    });
+    expect(r.tributos.find((t) => t.nome === 'ICMS residual')!.valor).toBeCloseTo(60_000, 2);
+    expect(r.tributos.find((t) => t.nome === 'ISS residual')!.valor).toBeCloseTo(10_000, 2);
   });
 
   it('2026: alíquotas teste 0,9% + 0,1%', () => {

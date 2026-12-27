@@ -1,3 +1,4 @@
+import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 import { Unlink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,7 +30,7 @@ import {
   type ModoFiscal,
   type MotivoRecusa,
 } from '@/hooks/useAnalisesCredito';
-import { formatBRL, parsePercentual, parseValorBRL } from './analiseCredito.utils';
+import { formatBRL, PERCENTUAIS_SINAL, parseValorBRL } from './analiseCredito.utils';
 import { AvisoMargem } from './AvisoMargem';
 
 export type ModoDialogo = 'aprovar' | 'reprovar' | 'dados' | 'modo_fiscal';
@@ -105,6 +106,12 @@ export function DialogoAnalise({
   const [modoFiscal, setModoFiscal] = useState<ModoFiscal | ''>('');
   const [alinhado, setAlinhado] = useState(false);
   const [motivoRecusa, setMotivoRecusa] = useState<MotivoRecusa | ''>('');
+  const { user } = useAuth();
+  const vendedor = analise.vendedor_email?.trim().toLowerCase() ?? '';
+  const decide = modo !== 'dados';
+  const vendeu = decide && !!vendedor && vendedor === user?.email?.trim().toLowerCase();
+  const semVendedor = decide && !vendedor;
+  const [naoVendi, setNaoVendi] = useState(false);
   const [cnpj, setCnpj] = useState<string>(analise.cnpj ?? '');
   const [escavador, setEscavador] = useState<string>(analise.dados_escavador?.resumo ?? '');
   const [consulta, setConsulta] = useState<string>(analise.dados_consulta_financeira?.resumo ?? '');
@@ -112,9 +119,6 @@ export function DialogoAnalise({
   // Texto digitado que não vira valor bloqueia a aprovação (ex.: "1.500,00" mal colado).
   const limiteInvalido =
     modo === 'aprovar' && limite.trim() !== '' && parseValorBRL(limite) === null;
-
-  const sinalInvalido =
-    modo === 'aprovar' && sinal.trim() !== '' && parsePercentual(sinal) === null;
 
   const titulo = {
     aprovar: 'Aprovar crédito',
@@ -124,12 +128,7 @@ export function DialogoAnalise({
   }[modo];
 
   const incompleto = {
-    aprovar:
-      limiteInvalido ||
-      sinalInvalido ||
-      (analise.cliente_novo && !sinal.trim()) ||
-      !modoFiscal ||
-      !alinhado,
+    aprovar: limiteInvalido || (analise.cliente_novo && !sinal) || !modoFiscal || !alinhado,
     reprovar: !motivoRecusa || !parecer.trim(),
     dados: false,
     modo_fiscal: !modoFiscal || modoFiscal === analise.modo_fiscal || !parecer.trim(),
@@ -151,7 +150,12 @@ export function DialogoAnalise({
     }
     if (modo === 'modo_fiscal') {
       if (modoFiscal) {
-        onAlterarModoFiscal({ analiseId: analise.id, modoFiscal, motivo: parecer.trim() });
+        onAlterarModoFiscal({
+          analiseId: analise.id,
+          modoFiscal,
+          motivo: parecer.trim(),
+          declaroNaoSerVendedor: semVendedor && naoVendi,
+        });
       }
       return;
     }
@@ -163,10 +167,11 @@ export function DialogoAnalise({
       parcelasMax:
         modo === 'aprovar' && Number.isInteger(parcelasNum) && parcelasNum > 0 ? parcelasNum : null,
       parecer: parecer.trim() || null,
-      sinalPercentual: parsePercentual(sinal),
+      sinalPercentual: sinal ? Number(sinal) : null,
       modoFiscal: modoFiscal || null,
       modoFiscalAlinhado: alinhado,
       motivoRecusa: motivoRecusa || null,
+      declaroNaoSerVendedor: semVendedor && naoVendi,
     });
   };
 
@@ -264,21 +269,20 @@ export function DialogoAnalise({
           <div className="space-y-3">
             <div className="space-y-1">
               <Label htmlFor="credito-sinal">
-                Sinal (%) {analise.cliente_novo ? '— cliente novo, obrigatório' : '(opcional)'}
+                Sinal {analise.cliente_novo ? '— cliente novo, obrigatório' : '(opcional)'}
               </Label>
-              <Input
-                id="credito-sinal"
-                inputMode="decimal"
-                value={sinal}
-                onChange={(e) => setSinal(e.target.value)}
-                aria-invalid={sinalInvalido}
-                placeholder="Definido caso a caso"
-              />
-              {sinalInvalido && (
-                <p className="text-xs text-destructive">
-                  Informe um percentual maior que 0 e até 100.
-                </p>
-              )}
+              <Select value={sinal} onValueChange={setSinal}>
+                <SelectTrigger id="credito-sinal">
+                  <SelectValue placeholder="Escolha caso a caso" />
+                </SelectTrigger>
+                <SelectContent>
+                  {PERCENTUAIS_SINAL.map((percentual) => (
+                    <SelectItem key={percentual} value={String(percentual)}>
+                      {percentual}% antecipado
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <SeletorModoFiscal valor={modoFiscal} onMudar={setModoFiscal} />
             <div className="flex items-center gap-2">
@@ -332,13 +336,31 @@ export function DialogoAnalise({
           </div>
         )}
 
+        {vendeu && (
+          <p role="alert" className="text-sm text-destructive">
+            Você vendeu este pedido: outra pessoa do Financeiro precisa decidir.
+          </p>
+        )}
+        {semVendedor && (
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="credito-nao-vendi"
+              checked={naoVendi}
+              onChange={(e) => setNaoVendi(e.target.checked)}
+            />
+            <Label htmlFor="credito-nao-vendi">
+              O pedido chegou sem o vendedor: confirmo que não fui eu que vendi
+            </Label>
+          </div>
+        )}
+
         <DialogFooter>
           <Button variant="outline" onClick={onFechar} disabled={ocupado}>
             Cancelar
           </Button>
           <Button
             onClick={confirmar}
-            disabled={ocupado || incompleto}
+            disabled={ocupado || incompleto || vendeu || (semVendedor && !naoVendi)}
             variant={modo === 'reprovar' ? 'destructive' : 'default'}
           >
             {ocupado ? 'Enviando…' : titulo}

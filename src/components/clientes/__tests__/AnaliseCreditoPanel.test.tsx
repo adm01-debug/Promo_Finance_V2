@@ -4,6 +4,8 @@ import type { AnaliseCredito } from '@/hooks/useAnalisesCredito';
 
 const mocks = vi.hoisted(() => ({ decidir: vi.fn(), analises: [] as unknown[] }));
 
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { email: 'bia@promo.com' } }) }));
+
 vi.mock('@/hooks/useAnalisesCredito', async (original) => ({
   ...(await original<typeof import('@/hooks/useAnalisesCredito')>()),
   useAnalisesCredito: () => ({
@@ -50,6 +52,7 @@ const analise = (extra: Partial<AnaliseCredito> = {}): AnaliseCredito =>
     pedido_numero: 'PED-1',
     valor_pedido: 1000,
     cliente_empresa: 'Cliente Teste',
+    vendedor_email: 'ana@promo.com',
     cnpj: '11222333000181',
     status: 'pendente',
     alertas: [],
@@ -70,23 +73,22 @@ describe('AnaliseCreditoPanel — decisão do pedido', () => {
     render(<AnaliseCreditoPanel />);
     fireEvent.click(screen.getByRole('button', { name: /Aprovar/ }));
 
-    const sinal = screen.getByLabelText(/Sinal \(%\)/) as HTMLInputElement;
+    const [sinal, modoFiscal] = screen.getAllByTestId('seletor') as HTMLSelectElement[];
     expect(sinal.value).toBe('');
-    expect((screen.getByTestId('seletor') as HTMLSelectElement).value).toBe('');
+    expect([...sinal.options].map((o) => o.value)).toEqual(['', '30', '50', '100']);
+    expect(modoFiscal.value).toBe('');
     expect(confirmar()).toBeDisabled();
 
-    fireEvent.change(screen.getByTestId('seletor'), { target: { value: 'venda_na_saida' } });
+    fireEvent.change(modoFiscal, { target: { value: 'venda_na_saida' } });
     fireEvent.click(screen.getByLabelText(/Combinei o modo fiscal/));
     expect(confirmar()).toBeDisabled();
-    fireEvent.change(sinal, { target: { value: '120' } });
-    expect(confirmar()).toBeDisabled();
-    fireEvent.change(sinal, { target: { value: '33,5' } });
+    fireEvent.change(sinal, { target: { value: '50' } });
     fireEvent.click(confirmar());
 
     expect(mocks.decidir).toHaveBeenCalledWith(
       expect.objectContaining({
         decisao: 'aprovado',
-        sinalPercentual: 33.5,
+        sinalPercentual: 50,
         modoFiscal: 'venda_na_saida',
         modoFiscalAlinhado: true,
       }),
@@ -117,6 +119,36 @@ describe('AnaliseCreditoPanel — decisão do pedido', () => {
         motivoRecusa: 'margem',
         parecer: 'margem baixa',
       }),
+      expect.anything()
+    );
+  });
+
+  const preencherRecusa = () => {
+    fireEvent.click(screen.getByRole('button', { name: /Reprovar/ }));
+    fireEvent.change(screen.getByLabelText(/Parecer/), { target: { value: 'margem baixa' } });
+    fireEvent.change(screen.getByTestId('seletor'), { target: { value: 'margem' } });
+    return screen.getByRole('button', { name: 'Reprovar crédito' });
+  };
+
+  it('quem vendeu o pedido não consegue decidir', () => {
+    mocks.analises = [analise({ vendedor_email: 'BIA@promo.com' })];
+    render(<AnaliseCreditoPanel />);
+    const recusar = preencherRecusa();
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Você vendeu este pedido');
+    expect(recusar).toBeDisabled();
+  });
+
+  it('pedido sem vendedor: só decide depois de confirmar que não vendeu', () => {
+    mocks.analises = [analise({ vendedor_email: null })];
+    render(<AnaliseCreditoPanel />);
+    const recusar = preencherRecusa();
+
+    expect(recusar).toBeDisabled();
+    fireEvent.click(screen.getByLabelText(/confirmo que não fui eu que vendi/));
+    fireEvent.click(recusar);
+    expect(mocks.decidir).toHaveBeenCalledWith(
+      expect.objectContaining({ decisao: 'reprovado', declaroNaoSerVendedor: true }),
       expect.anything()
     );
   });

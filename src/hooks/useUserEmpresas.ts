@@ -17,6 +17,8 @@ interface EmpresaSummary {
   razao_social: string;
   nome_fantasia: string | null;
   cnpj: string;
+  /** Falso = empresa desativada; ausente quando a RLS esconde a empresa. */
+  ativo?: boolean | null;
 }
 
 interface UserEmpresaQueryRow {
@@ -98,7 +100,7 @@ export function useUserEmpresas() {
       const { data, error } = await supabase
         .from('user_empresas')
         .select(
-          'id, empresa_id, role, is_default, provisioned_via, ativo, empresa:empresas(id,razao_social,nome_fantasia,cnpj)'
+          'id, empresa_id, role, is_default, provisioned_via, ativo, empresa:empresas(id,razao_social,nome_fantasia,cnpj,ativo)'
         )
         .eq('user_id', user.id)
         .eq('ativo', true)
