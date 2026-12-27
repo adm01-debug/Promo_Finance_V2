@@ -1,0 +1,16 @@
+{
+  "event": "credito.solicitado",
+  "correlation_key": "cred-1",
+  "payload": {
+    "pedido_id": "ped-1",
+    "pedido_numero": "PED-1001",
+    "valor_total": 12500.5,
+    "cliente": {
+      "nome": "Cliente Exemplo",
+      "email": "compras@exemplo.com"
+    },
+    "vendedor_email": "vendedor@exemplo.com",
+    "origem": "promo_champions",
+    "solicitado_em": "2026-12-01T12:00:00Z"
+  }
+}

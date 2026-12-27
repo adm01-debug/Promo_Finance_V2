@@ -1,7 +1,6 @@
 // Edge: copilot-tributario — chat IA streaming SSE com tool calling
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
@@ -11,24 +10,12 @@ import { problem } from '../_shared/http-errors.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { withTimeout } from '../_shared/resilience.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { RequestSchema } from './schema.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
 // fetch resolve, antes de o stream começar a fluir (não corta a resposta).
 const AI_FETCH_TIMEOUT_MS = 15000;
-const CopilotTributarioBodySchema = z.object({
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(['system', 'user', 'assistant']),
-        content: z.string().max(20000),
-      })
-    )
-    .min(1)
-    .max(50),
-  empresa_id: z.string().uuid().optional(),
-});
-
 const SYSTEM_PROMPT = `Você é o **Copilot Tributário Lovable**, especialista sênior em:
 - Reforma Tributária brasileira (EC 132/23, LC 214/25)
 - Novos tributos: CBS (Contribuição sobre Bens e Serviços), IBS (Imposto sobre Bens e Serviços), IS (Imposto Seletivo)
@@ -106,7 +93,7 @@ Deno.serve(
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(CopilotTributarioBodySchema, rawBody, req);
+      const validation = await validateContract(RequestSchema, rawBody, req);
       if (!validation.success) return validation.response;
       const messages = validation.data.messages;
 

@@ -56,6 +56,7 @@ divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 | `/bling`                          | `admin`, `financeiro` | `financeiroRoutes.tsx` |
 | `/tesouraria`                     | `admin`, `financeiro` | `financeiroRoutes.tsx` |
 | `/clientes/analise-credito`       | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/devolucoes-sinal`               | `admin`, `financeiro` | `financeiroRoutes.tsx` |
 | `/contabilidade`                  | `admin`, `financeiro` | `contabilRoutes.tsx`   |
 
 Todas as demais rotas (`/contas-pagar`, `/conciliacao`, `/configuracoes`, …) exigem só

@@ -17,10 +17,44 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const DIR_MIGRATIONS = "supabase/migrations";
+
+/**
+ * Modelos SQL do kit promo-tarefas, copiados pelo vendor-sync e travados por hash
+ * em `.promo-tarefas.lock` (`scripts/check-promo-tarefas.mjs` reprova edição local).
+ * São escritos para reaplicação: usam `DO $$ IF NOT EXISTS ... THEN ALTER TABLE` e
+ * `EXCEPTION ... THEN NULL` de propósito, e a suíte de banco do kit cobre isso.
+ * A migration de adoção leva o modelo como CÓPIA LITERAL; só esse trecho, byte a
+ * byte igual ao arquivo travado, fica fora da regra. Tudo o que o Finance escreve
+ * em volta continua valendo.
+ */
+export const DIR_MODELOS_KIT = "supabase/promo-tarefas";
+
+/** Conteúdo dos modelos do kit presentes no repositório. */
+export function lerModelosDoKit({ dir = DIR_MODELOS_KIT, ler = (a) => readFileSync(a, "utf8") } = {}) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((nome) => nome.endsWith(".sql"))
+    .sort()
+    .map((nome) => String(ler(`${dir}/${nome}`)).replace(/\r\n/g, "\n"))
+    .filter((texto) => texto.trim().length > 0);
+}
+
+/**
+ * Tira da migration cada cópia literal e inteira de um modelo do kit.
+ * @param {string} sql
+ * @param {string[]} modelos
+ */
+export function semCopiaLiteralDoKit(sql, modelos = []) {
+  let texto = String(sql).replace(/\r\n/g, "\n");
+  for (const modelo of modelos) {
+    if (modelo) texto = texto.split(modelo).join("\n-- [copia literal de modelo do kit]\n");
+  }
+  return texto;
+}
 
 /** DDL que, quando silenciado, faz a migration "passar" sem criar nada. */
 export const DDL_SILENCIAVEL = Object.freeze([
@@ -97,10 +131,10 @@ export function runGit(args) {
  * @param {string[]} arquivos caminhos relativos
  * @param {{ler?: (arquivo: string) => string}} [opcoes]
  */
-export function avaliarMigrations(arquivos, { ler = (a) => readFileSync(a, "utf8") } = {}) {
+export function avaliarMigrations(arquivos, { ler = (a) => readFileSync(a, "utf8"), modelosKit = [] } = {}) {
   const violacoes = [];
   for (const arquivo of arquivos) {
-    for (const achado of motivosDdlSilenciado(ler(arquivo))) {
+    for (const achado of motivosDdlSilenciado(semCopiaLiteralDoKit(ler(arquivo), modelosKit))) {
       violacoes.push({ arquivo, ...achado });
     }
   }
@@ -125,10 +159,10 @@ if (executadoDiretamente()) {
     console.error(`::error::Não foi possível comparar com ${base}: ${erro.message}`);
     process.exit(1);
   }
-  const violacoes = avaliarMigrations(arquivos);
+  const violacoes = avaliarMigrations(arquivos, { modelosKit: lerModelosDoKit() });
   for (const v of violacoes) {
     console.error(
-      `::error file=${v.arquivo},line=${v.linha}::${v.motivo}. Escreva o DDL nu, sem DO/IF e sem EXCEPTION: veja supabase/migrations/20261117204500_indices_financeiros_ausentes.sql.`,
+      `::error file=${v.arquivo}::${v.motivo}. Escreva o DDL nu, sem DO/IF e sem EXCEPTION: veja supabase/migrations/20261117204500_indices_financeiros_ausentes.sql.`,
     );
   }
   if (violacoes.length > 0) {

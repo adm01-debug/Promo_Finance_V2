@@ -26,6 +26,8 @@ export interface FixtureCompat {
   v2: unknown;
   /** Linhas que o banco falso devolve por tabela (GET). */
   linhas?: Record<string, unknown>;
+  /** O que o banco falso devolve ao gravar (`insert().select()`), por tabela. */
+  retornos?: Record<string, unknown>;
   /** Efeitos que a v1 tem de produzir, como "PATCH asaas_payments". */
   efeitos?: string[];
 }
@@ -55,8 +57,9 @@ function json(corpo: unknown, status = 200): Response {
 export async function executarComBancoFalso(
   handler: (req: Request) => Promise<Response>,
   req: Request,
-  linhas: Record<string, unknown> = {}
-): Promise<{ status: number; corpo: unknown; chamadas: ChamadaDb[] }> {
+  linhas: Record<string, unknown> = {},
+  retornos: Record<string, unknown> = {}
+): Promise<{ status: number; corpo: unknown; chamadas: ChamadaDb[]; headers: Headers }> {
   const chamadas: ChamadaDb[] = [];
   const original = globalThis.fetch;
   globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => {
@@ -92,7 +95,7 @@ export async function executarComBancoFalso(
     }
     if (recurso.startsWith('rpc/')) return json(null);
     if (metodo === 'GET') return json(linhas[recurso] ?? null);
-    return json(null, 201);
+    return json(retornos[recurso] ?? null, 201);
   };
   try {
     const res = await handler(req);
@@ -100,6 +103,7 @@ export async function executarComBancoFalso(
       status: res.status,
       corpo: await res.json().catch(() => null),
       chamadas,
+      headers: res.headers,
     };
   } finally {
     globalThis.fetch = original;
@@ -140,7 +144,12 @@ export function normalizar(chamadas: ChamadaDb[]): ChamadaDb[] {
     }
     return v;
   };
-  return chamadas.map((c) => ({ ...c, corpo: limpar(c.corpo) }));
+  return (
+    chamadas
+      // Telemetria: carrega request_id e duração, diferentes a cada execução.
+      .filter((c) => c.recurso !== 'edge_function_logs')
+      .map((c) => ({ ...c, corpo: limpar(c.corpo) }))
+  );
 }
 
 /** Registra o teste de compat de uma função a partir das fixtures dela. */
@@ -149,6 +158,12 @@ export function registrarTesteCompat(opcoes: {
   handler: (req: Request) => Promise<Response>;
   base: URL;
   env: Record<string, string>;
+  /** Headers que dependem do corpo enviado (HMAC). */
+  autenticar?: (corpoBruto: string) => Promise<Record<string, string>>;
+  /** Status de sucesso da função (padrão 200). */
+  sucesso?: number;
+  /** `false` quando a idempotência é por chave única da tabela, sem `webhook_claim`. */
+  exigeClaim?: boolean;
 }): void {
   Deno.test({
     name: `${opcoes.funcao}: fixture v1 congelada tem o mesmo efeito da v2 (E-174)`,
@@ -167,32 +182,49 @@ export function registrarTesteCompat(opcoes: {
         const fixtures = await lerFixtures(opcoes.base);
         assert(fixtures.length > 0, `${opcoes.funcao}: nenhuma fixture em __contracts__/v1`);
         for (const [nome, fx] of fixtures) {
-          const monta = (corpo: unknown, extra: Record<string, string>) =>
-            new Request(`http://localhost/${opcoes.funcao}`, {
+          const monta = async (corpo: unknown, extra: Record<string, string>) => {
+            const bruto = JSON.stringify(corpo);
+            return new Request(`http://localhost/${opcoes.funcao}`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 ...fx.headers,
+                ...(await opcoes.autenticar?.(bruto)),
                 ...extra,
               },
-              body: JSON.stringify(corpo),
+              body: bruto,
             });
-          const v1 = await executarComBancoFalso(opcoes.handler, monta(fx.v1, {}), fx.linhas);
+          };
+          const sucesso = opcoes.sucesso ?? 200;
+          const v1 = await executarComBancoFalso(
+            opcoes.handler,
+            await monta(fx.v1, {}),
+            fx.linhas,
+            fx.retornos
+          );
           const v2 = await executarComBancoFalso(
             opcoes.handler,
-            monta(fx.v2, { 'x-contract-version': 'v2' }),
-            fx.linhas
+            await monta(fx.v2, { 'x-contract-version': 'v2' }),
+            fx.linhas,
+            fx.retornos
           );
           assertEquals(
             v1.status,
-            200,
+            sucesso,
             `${nome}: v1 deixou de ser aceita (${JSON.stringify(v1.corpo)})`
           );
-          assertEquals(v2.status, 200, `${nome}: v2 recusada (${JSON.stringify(v2.corpo)})`);
-          assert(
-            v1.chamadas.some((c) => c.recurso === 'rpc/webhook_claim'),
-            `${nome}: v1 não passou pela idempotência`
-          );
+          assertEquals(v2.status, sucesso, `${nome}: v2 recusada (${JSON.stringify(v2.corpo)})`);
+          // Durante a descontinuação a v1 avisa; a v2 não.
+          assertEquals(v1.headers.get('x-contract-version'), 'v1', `${nome}: versão na resposta`);
+          assert(v1.headers.has('deprecation'), `${nome}: v1 sem aviso de descontinuação`);
+          assertEquals(v2.headers.get('x-contract-version'), 'v2', `${nome}: versão na resposta`);
+          assertEquals(v2.headers.has('deprecation'), false, `${nome}: v2 marcada como antiga`);
+          if (opcoes.exigeClaim ?? true) {
+            assert(
+              v1.chamadas.some((c) => c.recurso === 'rpc/webhook_claim'),
+              `${nome}: v1 não passou pela idempotência`
+            );
+          }
           for (const efeito of fx.efeitos ?? []) {
             assert(
               v1.chamadas.some((c) => `${c.metodo} ${c.recurso}` === efeito),

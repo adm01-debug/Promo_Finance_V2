@@ -331,6 +331,23 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     },
     sucesso: [200],
   },
+  'credito-solicitacao': {
+    schema: async () => (await import('../../credito-solicitacao/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../credito-solicitacao/index.ts');
+      const banco = fakeSupabase();
+      return {
+        handler: createHandler({
+          supabase: () => banco.client,
+          env: fakeEnv({ CHAMPIONS_CREDITO_WEBHOOK_SECRET: SEGREDO }).get,
+        }),
+        autenticar: async (corpo) => ({
+          'x-webhook-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
+        }),
+      };
+    },
+    sucesso: [200],
+  },
   'receber-venda-aprovada': {
     schema: async () => (await import('../../receber-venda-aprovada/schema.ts')).RequestSchema,
     montar: async () => {

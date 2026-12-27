@@ -85,10 +85,10 @@ describe('useBarramento — nunca toca a tabela direto', () => {
     });
     expect(mockFrom).not.toHaveBeenCalled();
     expect(mockRpc.mock.calls.map((c) => c[0])).toEqual([
-      'eventos_reenfileirar',
-      'eventos_reprocessar_entrada',
-      'eventos_destino_salvar',
-      'eventos_destino_ativar',
+      'eventos_painel_reenfileirar',
+      'eventos_painel_reprocessar_entrada',
+      'eventos_painel_destino_salvar',
+      'eventos_painel_destino_ativar',
     ]);
   });
 });
@@ -171,7 +171,7 @@ describe('useBarramento — defaults e chaves de cache', () => {
       tipos: ['pagamento.solicitado'],
       segredo_env: 'PROMO_EVENTOS_D1',
     });
-    expect(mockRpc).toHaveBeenCalledWith('eventos_destino_salvar', {
+    expect(mockRpc).toHaveBeenCalledWith('eventos_painel_destino_salvar', {
       p_nome: ' d1 ',
       p_url: 'https://a.b',
       p_tipos: ['pagamento.solicitado'],

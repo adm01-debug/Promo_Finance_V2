@@ -24,6 +24,12 @@ import {
   WhatsappWebhookSchema,
   WhatsappWebhookV2Schema,
 } from './validation.ts';
+import { CreditoSolicitacaoSchema, CreditoSolicitacaoV2Schema } from './credito/schemas.ts';
+import { VendaAprovadaSchema, VendaAprovadaV2Schema } from './venda/schemas.ts';
+import {
+  RequestSchema as N8nCallbackSchema,
+  RequestSchemaV2 as N8nCallbackV2Schema,
+} from '../n8n-callback/schema.ts';
 import { type JsonSchema, zodParaJsonSchema } from './zod-json-schema.ts';
 
 const CONTRATOS: Record<string, ZodTypeAny> = {
@@ -33,6 +39,12 @@ const CONTRATOS: Record<string, ZodTypeAny> = {
   'bitrix24-webhook.v2': Bitrix24WebhookV2Schema,
   'bling-webhook.v1': BlingWebhookSchema,
   'bling-webhook.v2': BlingWebhookV2Schema,
+  'credito-solicitacao.v1': CreditoSolicitacaoSchema,
+  'credito-solicitacao.v2': CreditoSolicitacaoV2Schema,
+  'n8n-callback.v1': N8nCallbackSchema,
+  'n8n-callback.v2': N8nCallbackV2Schema,
+  'receber-venda-aprovada.v1': VendaAprovadaSchema,
+  'receber-venda-aprovada.v2': VendaAprovadaV2Schema,
   'whatsapp-webhook.v1': WhatsappWebhookSchema,
   'whatsapp-webhook.v2': WhatsappWebhookV2Schema,
 };

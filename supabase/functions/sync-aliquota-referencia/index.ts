@@ -8,6 +8,8 @@
 // Fonte: https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora/dados-abertos
 // (`/aliquota-uniao`, `/aliquota-uf?codigoUf=`, `/aliquota-municipio?codigoMunicipio=`,
 // todas com `data=AAAA-MM-DD`; `/ufs` traduz codigo IBGE da UF em sigla).
+import { RequestSchema } from './schema.ts';
+
 //
 // Duas limitacoes da fonte estao no desenho, nao no acaso:
 //   1. o piloto bloqueia por taxa depois de ~30 requisicoes seguidas e responde
@@ -29,7 +31,6 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { validatePayload } from '../_shared/validation.ts';
-import { z } from '../_shared/zod.ts';
 import {
   buscarDadosAbertos,
   erroHttp,
@@ -234,11 +235,7 @@ export const handler = async (req: Request) => {
   try {
     const url = new URL(req.url);
     const params = validatePayload(
-      z.object({
-        data: z.string().trim().optional(),
-        escopo: z.enum(['uf', 'municipio', 'todos']).optional(),
-        limite: z.coerce.number().int().positive().max(200).optional(),
-      }),
+      RequestSchema,
       {
         data: url.searchParams.get('data') ?? undefined,
         escopo: url.searchParams.get('escopo') ?? undefined,

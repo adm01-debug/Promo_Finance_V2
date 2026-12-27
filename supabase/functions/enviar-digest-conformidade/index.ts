@@ -19,8 +19,6 @@
 import { empresasDoUsuario, exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeaders } from '../_shared/cors.ts';
-import { z } from '../_shared/zod.ts';
-
 import { construirDigest, type AlertaDigest } from '../_shared/obrigacoes/digest.ts';
 import { hashAlertas, planejarEnvios } from '../_shared/obrigacoes/preferencias-digest.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
@@ -28,6 +26,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { RequestSchema } from './schema.ts';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
@@ -39,27 +38,6 @@ const PREFIXO_ALERTA = 'conformidade';
 const STATUS_NOTIFICADO = 'notificado';
 /** Fuso de referência das preferências (horário comercial brasileiro). */
 const FUSO = 'America/Sao_Paulo';
-
-const BodySchema = z.object({
-  /** Restringe o digest a uma empresa. */
-  empresaId: z.string().uuid().optional(),
-  /** Destinatários explícitos; se ausente, usa as preferências dos usuários. */
-  destinatarios: z.array(z.string().email()).max(50).optional(),
-  /** Ignora as preferências e envia um digest único aos administradores. */
-  forcarGlobal: z.boolean().default(false),
-  /** Competência exibida no cabeçalho (AAAA-MM). */
-  competencia: z
-    .string()
-    .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
-    .optional(),
-  /** Severidade mínima incluída no digest. */
-  severidadeMinima: z.enum(['baixa', 'media', 'alta', 'critica']).default('media'),
-  /** Quando true, não envia e não marca alertas — apenas devolve a prévia. */
-  dryRun: z.boolean().default(false),
-  /** Teto de alertas por execução (proteção contra payloads gigantes). */
-  limite: z.number().int().min(1).max(500).default(200),
-});
-
 const PESO: Record<string, number> = { critica: 0, alta: 1, media: 2, baixa: 3 };
 
 const json = (body: unknown, status = 200) =>
@@ -131,7 +109,7 @@ Deno.serve(
 
       // ---- Entrada -----------------------------------------------------------
       const raw = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
-      const parsed = BodySchema.safeParse(raw ?? {});
+      const parsed = RequestSchema.safeParse(raw ?? {});
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
       const { empresaId, competencia, severidadeMinima, dryRun, limite, forcarGlobal } =

@@ -180,15 +180,22 @@ export const handler = async (req: Request) => {
       });
     // E-157: envelope canônico. O 400 de entrada vira 422 (VALIDATION_ERROR);
     // os demais status seguem o código equivalente de `_shared/http-errors.ts`.
-    const err = (msg: string, status = 400) =>
-      problem(
+    // `campos`: chaves de `data` que a mensagem cobra; `fields` lista as que faltam.
+    const err = (msg: string, status = 400, campos: string[] = []) => {
+      const vazios = campos.filter((c) => data?.[c] === undefined || !data[c]);
+      return problem(
         req,
         CODIGO_POR_STATUS[status] ?? 'INTERNAL',
         msg,
-        undefined,
+        (vazios.length > 0 ? vazios : campos).map((c) => ({
+          path: `data.${c}`,
+          message: msg,
+          code: 'custom',
+        })),
         undefined,
         CODIGO_POR_STATUS[status] ? undefined : status
       );
+    };
     const checkErrors = (result: any) => {
       if (result.errors) {
         log.error(`Erro ASAAS ${action}:`, {
@@ -247,7 +254,11 @@ export const handler = async (req: Request) => {
       // ===== CLIENTES =====
       case 'criar_cliente': {
         if (!data?.empresa_id || !data?.nome || !data?.cpf_cnpj)
-          return err('empresa_id, nome e cpf_cnpj são obrigatórios');
+          return err('empresa_id, nome e cpf_cnpj são obrigatórios', 400, [
+            'empresa_id',
+            'nome',
+            'cpf_cnpj',
+          ]);
         const vinculoErrCriarCliente = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrCriarCliente) return vinculoErrCriarCliente;
 
@@ -291,7 +302,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'editar_cliente': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrEditarCliente = await exigirEmpresaDoRecurso(
           await empresaDoClienteAsaas(data.asaas_id)
         );
@@ -321,7 +332,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'excluir_cliente': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrExcluirCliente = await exigirEmpresaDoRecurso(
           await empresaDoClienteAsaas(data.asaas_id)
         );
@@ -364,7 +375,11 @@ export const handler = async (req: Request) => {
       // ===== COBRANÇAS =====
       case 'criar_cobranca': {
         if (!data?.empresa_id || !data?.asaas_customer_id || !data?.valor || !data?.data_vencimento)
-          return err('empresa_id, asaas_customer_id, valor e data_vencimento são obrigatórios');
+          return err(
+            'empresa_id, asaas_customer_id, valor e data_vencimento são obrigatórios',
+            400,
+            ['empresa_id', 'asaas_customer_id', 'valor', 'data_vencimento']
+          );
         const vinculoErrCriarCobranca = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrCriarCobranca) return vinculoErrCriarCobranca;
         // `asaas_customer_id` que chega da tela é o id do provedor (`cus_...`,
@@ -536,7 +551,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'consultar_cobranca': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrConsultar = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -546,7 +561,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'cancelar_cobranca': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrCancelar = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -564,7 +579,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'estornar_cobranca': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrEstornar = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -589,7 +604,10 @@ export const handler = async (req: Request) => {
 
       case 'segunda_via_boleto': {
         if (!data?.asaas_id || !data?.nova_data_vencimento)
-          return err('asaas_id e nova_data_vencimento são obrigatórios');
+          return err('asaas_id e nova_data_vencimento são obrigatórios', 400, [
+            'asaas_id',
+            'nova_data_vencimento',
+          ]);
         const vinculoErrSegundaVia = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -619,7 +637,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'pix_qrcode': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrPixQr = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -629,7 +647,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'boleto_linha_digitavel': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrLinhaDigitavel = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -640,7 +658,11 @@ export const handler = async (req: Request) => {
 
       case 'criar_assinatura': {
         if (!data?.asaas_customer_id || !data?.valor || !data?.ciclo)
-          return err('asaas_customer_id, valor e ciclo são obrigatórios');
+          return err('asaas_customer_id, valor e ciclo são obrigatórios', 400, [
+            'asaas_customer_id',
+            'valor',
+            'ciclo',
+          ]);
 
         const vinculoErrCriarAssinatura = await exigirEmpresaDoRecurso(
           await empresaDoClienteAsaas(data.asaas_customer_id)
@@ -719,7 +741,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'cancelar_assinatura': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const assinaturaCancelar = await asaasFetch(
           `/subscriptions/${data.asaas_id}`,
           ASAAS_API_KEY
@@ -751,7 +773,12 @@ export const handler = async (req: Request) => {
         // chave devolve a reserva existente sem chamar o Asaas (duplo clique,
         // retry de rede, reprocessamento de fila).
         if (!data?.valor || !data?.idempotency_key || !data?.empresa_id || !data?.conta_pagar_id)
-          return err('empresa_id, conta_pagar_id, valor e idempotency_key são obrigatórios');
+          return err('empresa_id, conta_pagar_id, valor e idempotency_key são obrigatórios', 400, [
+            'empresa_id',
+            'conta_pagar_id',
+            'valor',
+            'idempotency_key',
+          ]);
         const vinculoErrPix = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrPix) return vinculoErrPix;
 
@@ -856,7 +883,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'sincronizar_transferencia': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrSincTransferencia = await exigirEmpresaDoRecurso(
           await empresaDaTransferencia(data.asaas_id)
         );
@@ -931,7 +958,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'listar_notificacoes_cobranca': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrNotificacoesCobranca = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -941,8 +968,9 @@ export const handler = async (req: Request) => {
       }
 
       case 'criar_link_pagamento': {
-        if (!data?.nome || !data?.valor) return err('nome e valor são obrigatórios');
-        if (!data?.empresa_id) return err('empresa_id é obrigatório');
+        if (!data?.nome || !data?.valor)
+          return err('nome e valor são obrigatórios', 400, ['nome', 'valor']);
+        if (!data?.empresa_id) return err('empresa_id é obrigatório', 400, ['empresa_id']);
         const vinculoErrCriarLink = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrCriarLink) return vinculoErrCriarLink;
         const linkPayload: any = {
@@ -1021,7 +1049,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'excluir_link_pagamento': {
-        if (!data?.id) return err('id é obrigatório');
+        if (!data?.id) return err('id é obrigatório', 400, ['id']);
         const empresaLinkExcluir = await empresaDoLinkPagamento(data.id);
         const vinculoErrExcluirLink = await exigirEmpresaDoRecurso(empresaLinkExcluir);
         if (vinculoErrExcluirLink) return vinculoErrExcluirLink;
@@ -1037,7 +1065,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'solicitar_antecipacao': {
-        if (!data?.payment_id) return err('payment_id é obrigatório');
+        if (!data?.payment_id) return err('payment_id é obrigatório', 400, ['payment_id']);
         const vinculoErrSolicitarAntecipacao = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.payment_id)
         );
@@ -1055,7 +1083,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'simular_antecipacao': {
-        if (!data?.payment_id) return err('payment_id é obrigatório');
+        if (!data?.payment_id) return err('payment_id é obrigatório', 400, ['payment_id']);
         const vinculoErrSimularAntecipacao = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.payment_id)
         );
@@ -1108,7 +1136,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'obter_comprovante': {
-        if (!data?.asaas_id) return err('asaas_id é obrigatório');
+        if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
         const vinculoErrObterComprovante = await exigirEmpresaDoRecurso(
           await empresaDoPagamento(data.asaas_id)
         );
@@ -1121,7 +1149,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'sincronizar_pagamento': {
-        if (!data?.payment_id) return err('payment_id é obrigatório');
+        if (!data?.payment_id) return err('payment_id é obrigatório', 400, ['payment_id']);
         const { data: localPayment, error: fetchErr } = await supabase
           .from('asaas_payments')
           .select('*')
@@ -1365,7 +1393,7 @@ export const handler = async (req: Request) => {
       }
 
       case 'analisar_risco_cliente': {
-        if (!data?.cliente_id) return err('cliente_id é obrigatório');
+        if (!data?.cliente_id) return err('cliente_id é obrigatório', 400, ['cliente_id']);
 
         const { data: cliente, error: clienteError } = await supabase
           .from('clientes')
@@ -1437,10 +1465,13 @@ export const handler = async (req: Request) => {
       }
 
       case 'gerar_sugestoes_conciliacao': {
-        if (!data?.empresa_id) return err('empresa_id é obrigatório');
-        if (!data?.transaction_id) return err('transaction_id é obrigatório');
-        if (!data?.transaction_date) return err('transaction_date é obrigatório');
-        if (typeof data?.transaction_value !== 'number') return err('transaction_value inválido');
+        if (!data?.empresa_id) return err('empresa_id é obrigatório', 400, ['empresa_id']);
+        if (!data?.transaction_id)
+          return err('transaction_id é obrigatório', 400, ['transaction_id']);
+        if (!data?.transaction_date)
+          return err('transaction_date é obrigatório', 400, ['transaction_date']);
+        if (typeof data?.transaction_value !== 'number')
+          return err('transaction_value inválido', 400, ['transaction_value']);
         const vinculoErrGerarSugestoes = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrGerarSugestoes) return vinculoErrGerarSugestoes;
 
@@ -1456,8 +1487,8 @@ export const handler = async (req: Request) => {
       }
 
       case 'aceitar_sugestao_conciliacao': {
-        if (!data?.suggestion_id) return err('suggestion_id é obrigatório');
-        if (!data?.conta_id) return err('conta_id é obrigatório');
+        if (!data?.suggestion_id) return err('suggestion_id é obrigatório', 400, ['suggestion_id']);
+        if (!data?.conta_id) return err('conta_id é obrigatório', 400, ['conta_id']);
 
         const { data: contaParaConciliar } = await supabase
           .from('contas_receber')
@@ -1490,7 +1521,9 @@ export const handler = async (req: Request) => {
       }
 
       default:
-        return err(`Ação desconhecida: ${action}`);
+        return problem(req, 'VALIDATION_ERROR', `Ação desconhecida: ${action}`, [
+          { path: 'action', message: 'Ação desconhecida', code: 'invalid_enum_value' },
+        ]);
     }
 
     return ok(result);

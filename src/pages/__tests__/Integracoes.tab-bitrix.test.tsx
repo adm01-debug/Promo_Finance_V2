@@ -22,7 +22,6 @@ vi.mock('@/components/integracoes/BitrixEstagiosPanel', () => ({
   BitrixEstagiosPanel: () => null,
 }));
 vi.mock('@/components/integracoes/WebhookReplayPanel', () => ({ WebhookReplayPanel: () => null }));
-vi.mock('@/components/api/DocumentacaoAPI', () => ({ DocumentacaoAPI: () => null }));
 vi.mock('@/components/admin/WebhookSimulator', () => ({ WebhookSimulator: () => null }));
 
 import Integracoes from '../Integracoes';

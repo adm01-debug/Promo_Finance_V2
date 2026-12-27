@@ -241,7 +241,8 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         return problem(
           req,
           'VALIDATION_ERROR',
-          'Parâmetro "tabela" inválido. Use: clientes ou fornecedores'
+          'Parâmetro "tabela" inválido. Use: clientes ou fornecedores',
+          [{ path: 'tabela', message: 'Use clientes ou fornecedores', code: 'invalid_enum_value' }]
         );
       }
 

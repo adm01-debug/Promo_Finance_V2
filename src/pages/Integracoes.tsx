@@ -28,7 +28,6 @@ import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPane
 import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
 import { BitrixConexaoCard } from '@/components/integracoes/BitrixConexaoStatus';
 import { BitrixEstagiosPanel } from '@/components/integracoes/BitrixEstagiosPanel';
-import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { ENDPOINTS_API } from '@/components/api/endpoints-api';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
@@ -38,7 +37,6 @@ import { Link } from 'react-router-dom';
 const INTEGRACOES_TABS = [
   'open-finance',
   'whatsapp',
-  'api-docs',
   'bitrix',
   'credentials',
   'simulation',
@@ -97,7 +95,7 @@ export default function Integracoes() {
    * ("Ativas: 4", "Em Configuração: 2", "Endpoints API: 54",
    * "Requisições/24h: 12.4k") sem nenhuma fonte — nem batiam com a lista de
    * conectores logo abaixo (3 ativos, 1 em configuração). Agora as contagens
-   * derivam da lista, os endpoints vêm de DocumentacaoAPI, e o tráfego por
+   * derivam da lista, os endpoints v.m de ENDPOINTS_API, e o tr.fego por
    * integração aparece como não instrumentado em vez de ser inventado.
    */
   const conectoresAtivos = integrations.filter((int) => int.status === 'ativo').length;
@@ -252,9 +250,6 @@ export default function Integracoes() {
             <TabsTrigger value="whatsapp" className="gap-2 rounded-lg">
               <Phone className="h-4 w-4" /> WhatsApp Config
             </TabsTrigger>
-            <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
-              <Code2 className="h-4 w-4" /> API & Webhooks
-            </TabsTrigger>
             <TabsTrigger value="bitrix" className="gap-2 rounded-lg">
               <Workflow className="h-4 w-4" /> Bitrix24
             </TabsTrigger>
@@ -275,10 +270,6 @@ export default function Integracoes() {
 
           <TabsContent value="whatsapp" className="space-y-6">
             <WhatsAppConfigPanel />
-          </TabsContent>
-
-          <TabsContent value="api-docs" className="space-y-6">
-            <DocumentacaoAPI />
           </TabsContent>
 
           <TabsContent value="bitrix" className="space-y-6">

@@ -10,12 +10,11 @@ import {
   prefixosCnaeCandidatos,
   regimeParaBenchmark,
 } from '../_shared/cnae.ts';
-import { z } from '../_shared/zod.ts';
+import { RequestSchema } from './schema.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
-const ReqBodySchema = z.object({ empresa_id: z.string().uuid() });
 interface Benchmark {
   regime: string;
   p25: number;
@@ -52,7 +51,7 @@ Deno.serve(
     if (!guard.ok) return guard.resposta;
 
     try {
-      const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'empresa_id inválido', parsed.error);
       const empresaId = parsed.data.empresa_id;

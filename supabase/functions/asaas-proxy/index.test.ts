@@ -401,3 +401,135 @@ Deno.test({
     );
   },
 });
+// ---------------------------------------------------------------- isolamento
+// SEG-23: as guardas de tenant existem, mas nenhum teste provava que empresa de
+// terceiro recebe 403 — só o caminho da própria empresa. Um erro de digitação em
+// `includes` vs `some` passaria batido e liberaria dados de outra empresa.
+
+type ChamadaAsaas = { url: string; body: Record<string, unknown> | null };
+
+function montarFetchIsolamento(opcoes: { empresasDoUsuario: string[]; pagamentoEmpresa?: string }) {
+  const chamadasAsaas: ChamadaAsaas[] = [];
+
+  const fetchMock = async (url: string | URL | Request, init?: RequestInit) => {
+    const urlStr = url.toString();
+
+    if (urlStr.includes('/auth/v1/user')) {
+      return new Response(JSON.stringify({ user: { id: 'test-user' } }), { status: 200 });
+    }
+    if (urlStr.includes('/rest/v1/user_empresas')) {
+      return new Response(
+        JSON.stringify(opcoes.empresasDoUsuario.map((empresa_id) => ({ empresa_id }))),
+        { status: 200 }
+      );
+    }
+    if (urlStr.includes('/rest/v1/user_roles')) {
+      return new Response(JSON.stringify([{ role: 'admin' }]), { status: 200 });
+    }
+    if (urlStr.includes('/rest/v1/asaas_payments')) {
+      const empresa_id = opcoes.pagamentoEmpresa;
+      return new Response(JSON.stringify(empresa_id ? [{ empresa_id }] : []), { status: 200 });
+    }
+    if (urlStr.startsWith('https://api.asaas.com/')) {
+      chamadasAsaas.push({
+        url: urlStr,
+        body: init?.body ? JSON.parse(String(init.body)) : null,
+      });
+      return new Response(JSON.stringify({ id: 'nao_deveria_existir' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify({ error: 'Not found' }), { status: 404 });
+  };
+
+  return { fetchMock, chamadasAsaas };
+}
+
+async function comFetchIsolamento(
+  opcoes: Parameters<typeof montarFetchIsolamento>[0],
+  corpo: (chamadasAsaas: ChamadaAsaas[]) => Promise<void>
+) {
+  setupMockEnv();
+  const originalFetch = globalThis.fetch;
+  const { fetchMock, chamadasAsaas } = montarFetchIsolamento(opcoes);
+  globalThis.fetch = fetchMock as typeof globalThis.fetch;
+  try {
+    await corpo(chamadasAsaas);
+  } finally {
+    globalThis.fetch = originalFetch;
+    restoreEnv();
+  }
+}
+
+function requisicaoAutenticada(action: string, data: Record<string, unknown>) {
+  return new Request('http://localhost/asaas-proxy', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer some-token' },
+    body: JSON.stringify({ action, data }),
+  });
+}
+
+Deno.test({
+  name: 'Asaas Proxy: criar_cliente para empresa de terceiro responde 403 e não chama a API',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    await comFetchIsolamento({ empresasDoUsuario: ['emp-1'] }, async (chamadasAsaas) => {
+      const response = await handler(
+        requisicaoAutenticada('criar_cliente', {
+          empresa_id: 'emp-2',
+          nome: 'Cliente da outra empresa',
+          cpf_cnpj: '11222333000181',
+        })
+      );
+
+      assertEquals(response.status, 403);
+      const body = await response.json();
+      assertEquals(body.error, 'sem_permissao_empresa');
+      // O id da empresa alheia não volta no corpo: o cliente não descobre
+      // quais tenants existem no sistema.
+      assertEquals(JSON.stringify(body).includes('emp-2'), false);
+      assertEquals(chamadasAsaas.length, 0);
+    });
+  },
+});
+
+Deno.test({
+  name: 'Asaas Proxy: cobrança de empresa de terceiro responde 403 mesmo com empresa_id omitido',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    await comFetchIsolamento(
+      { empresasDoUsuario: ['emp-1'], pagamentoEmpresa: 'emp-2' },
+      async (chamadasAsaas) => {
+        const response = await handler(
+          requisicaoAutenticada('consultar_cobranca', { asaas_id: 'pay_da_outra_empresa' })
+        );
+
+        assertEquals(response.status, 403);
+        const body = await response.json();
+        assertEquals(body.error, 'sem_permissao_empresa');
+        // A cobrança alheia existe, mas a resposta é a mesma de inexistente:
+        // não confirmar a existência de recursos de outro tenant.
+        assertEquals(chamadasAsaas.length, 0);
+      }
+    );
+  },
+});
+
+Deno.test({
+  name: 'Asaas Proxy: usuário multiempresa sem empresa_id não recebe dados de nenhuma empresa',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    await comFetchIsolamento({ empresasDoUsuario: ['emp-1', 'emp-2'] }, async (chamadasAsaas) => {
+      const response = await handler(requisicaoAutenticada('listar_clientes', {}));
+
+      assertEquals(response.status, 400);
+      const body = await response.json();
+      assertEquals(body.error, 'empresa_obrigatoria');
+      assertEquals(chamadasAsaas.length, 0);
+    });
+  },
+});

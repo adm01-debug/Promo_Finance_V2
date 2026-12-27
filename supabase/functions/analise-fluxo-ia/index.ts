@@ -11,23 +11,11 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('analise-fluxo-ia');
-
-const DadosFluxoSchema = z.object({
-  saldo_atual: z.number(),
-  saldo_final: z.number(),
-  total_receitas: z.number(),
-  total_despesas: z.number(),
-  dias_projecao: z.number().int(),
-  dias_cobertura: z.number(),
-  dias_negativos: z.number().int(),
-  probabilidade_ruptura: z.number().min(0).max(100),
-  cenario: z.string(),
-  variacao_saldo: z.number(),
-  margem_operacional: z.number(),
-});
-
-type DadosFluxo = z.infer<typeof DadosFluxoSchema>;
+type DadosFluxo = z.infer<typeof RequestSchema>;
 
 interface Insight {
   tipo: 'alerta' | 'oportunidade' | 'recomendacao';
@@ -63,8 +51,10 @@ export const handler = async (req: Request): Promise<Response> => {
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
     }
 
-    const body = await req.json();
-    const validation = await validateContract(DadosFluxoSchema, body, req);
+    const corpo = await parseJsonBody(req, 'analise-fluxo-ia');
+    if (!corpo.success) return corpo.response;
+    const body = corpo.data;
+    const validation = await validateContract(RequestSchema, body, req);
 
     if (!validation.success) {
       return validation.response;

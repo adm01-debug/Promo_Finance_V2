@@ -31,6 +31,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/contas-pagar': { label: 'Contas a Pagar' },
   '/contas-pagar/bloqueios': { label: 'Cofre de Integridade', parent: '/contas-pagar' },
   '/contas-receber': { label: 'Contas a Receber' },
+  '/devolucoes-sinal': { label: 'Devoluções de Sinal', requiredRoles: ['admin', 'financeiro'] },
   '/notas-fiscais': { label: 'Notas Fiscais' },
   '/fluxo-caixa': { label: 'Fluxo de Caixa' },
   '/relatorios': { label: 'Relatórios & BI' },
@@ -223,7 +224,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/bling': { label: 'Bling', parent: '/integracoes', requiredRoles: ['admin', 'financeiro'] },
   '/integracoes': { label: 'Integrações', requiredRoles: ['admin'] },
-  '/status': { label: 'Status do Sistema' },
+  '/status': { label: 'Status do Sistema', requiredRoles: ['admin'] },
   '/style-guide': { label: 'Guia de Estilo' },
 };
 

@@ -1,13 +1,13 @@
 // Edge: exportar-sped-contribuicoes — gera TXT EFD-Contribuições preliminar
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validatePayload } from '../_shared/validation.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { buildEfdContribuicoesLinhas } from './layout.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 import { problem } from '../_shared/http-errors.ts';
 
 /** FIN-11: arquivo de obrigação legal — o link serve para baixar agora, não para circular. */
@@ -55,7 +55,7 @@ Deno.serve(
 
       const body = await req.json().catch(() => ({}));
       const __contract = validatePayload(
-        z.object({ empresa_id: z.string().uuid(), periodo: z.string().regex(/^\d{4}-\d{2}$/) }),
+        RequestSchema,
         (typeof body === 'object' ? body : {}) as unknown,
         'exportar-sped-contribuicoes',
         req

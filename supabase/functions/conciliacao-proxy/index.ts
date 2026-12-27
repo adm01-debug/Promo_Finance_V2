@@ -5,7 +5,7 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.4
 import { auditedRpc, beginAudit, finalizeAudit, withCorrelation } from '../_shared/proxy-audit.ts';
 import { VALIDATION_ERROR_CODE, normalizeValidationFields } from '../_shared/contract-response.ts';
 import { ConciliacaoProxySchema, validatePayload } from '../_shared/validation.ts';
-import type { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import type { z } from '../_shared/zod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 
@@ -115,7 +115,15 @@ export function createHandler(deps: HandlerDeps) {
         );
         return json(200, { ok: true }, { action: 'desfazer' });
       }
-      return json(400, { error: 'Ação desconhecida' }, { reason: 'unknown_action' });
+      return json(
+        422,
+        {
+          code: VALIDATION_ERROR_CODE,
+          message: 'Ação desconhecida',
+          fields: [{ path: 'action', message: 'Ação desconhecida', code: 'invalid_enum_value' }],
+        },
+        { reason: 'unknown_action' }
+      );
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       return json(400, { error: msg }, { reason: 'rpc_error' });
