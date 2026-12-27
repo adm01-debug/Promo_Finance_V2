@@ -61,6 +61,9 @@ SELECT is(pg_temp.api('ver', format('SELECT 1 FROM public.anexos_financeiros WHE
 SELECT ok(NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'UPDATE') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'INSERT') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'DELETE')
       AND has_table_privilege('service_role', 'public.asaas_transfers', 'UPDATE'), 'transferência do Asaas: só o servidor grava');
 
+-- No projeto real o usuário logado já tem estas permissões; em banco montado do zero, não.
+DO $$ BEGIN IF NOT has_table_privilege('authenticated', 'storage.objects', 'UPDATE') OR NOT has_schema_privilege('authenticated', 'storage', 'USAGE') THEN
+  GRANT USAGE ON SCHEMA storage TO authenticated; GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated; END IF; END $$;
 INSERT INTO storage.objects (bucket_id, name) SELECT 'comprovantes-financeiro', e || '/2026/c.pdf' FROM _fx;
 SELECT is(pg_temp.api('fin', 'SELECT 1 FROM storage.objects WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 1', 'comprovante oficial do PIX: a empresa lê');
 SELECT is(pg_temp.api('adm', 'UPDATE storage.objects SET name = name WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 0', 'ninguém troca pela tela');
