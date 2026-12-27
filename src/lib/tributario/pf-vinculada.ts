@@ -7,6 +7,9 @@
 //      total anual entre R$ 600.000 e R$ 1.200.000, e 10% acima disso, com o IR já pago no ano
 //      (IRPF + IRRF) abatido; a diferença é recolhida como complemento na DAA.
 //
+// O IRRF sobre dividendos é antecipação do IRPFM, não imposto definitivo: o que exceder o
+// mínimo devido no ano é restituído no ajuste. Muda o caixa, não a carga anual.
+//
 // Observação importante: este módulo é a fonte de verdade para a simulação ANUAL do sócio.
 // O módulo `irpfm.ts` mantém a visão mensal legada de distribuição de dividendos.
 
@@ -24,10 +27,22 @@ export const PF_IRPFM_ALIQUOTA_MAXIMA = 0.1;
 export const PF_IRPF_ISENCAO_MENSAL = 5_000;
 /** Limite superior do desconto redutor da isenção ampliada. */
 export const PF_IRPF_LIMITE_REDUTOR_MENSAL = 7_350;
-/** Teto mensal aproximado da contribuição previdenciária do contribuinte individual (2026). */
-export const PF_INSS_TETO_MENSAL = 908;
+/** Teto mensal do INSS do pró-labore em 2026: 11% do teto previdenciário de R$ 8.475,55. */
+export const PF_INSS_TETO_MENSAL = 932.31;
+/** Desconto simplificado mensal do IRPF (2026): substitui as deduções quando maior. */
+export const PF_IRPF_DESCONTO_SIMPLIFICADO_MENSAL = 607.2;
+/** Tabela progressiva mensal do IRPF (2026), aplicada sobre a base de cálculo. */
+const PF_IRPF_TABELA_MENSAL = [
+  { ate: 2_428.8, aliquota: 0, deducao: 0 },
+  { ate: 2_826.65, aliquota: 0.075, deducao: 182.16 },
+  { ate: 3_751.05, aliquota: 0.15, deducao: 394.16 },
+  { ate: 4_664.68, aliquota: 0.225, deducao: 675.49 },
+  { ate: Infinity, aliquota: 0.275, deducao: 908.73 },
+];
 /** Alíquota conservadora aplicada a "outras rendas" (ganho de capital padrão). */
 export const PF_ALIQUOTA_OUTRAS_RENDAS = 0.15;
+/** Salário mínimo de 2026 (Decreto 12.797/2025): piso do pró-labore recomendado. */
+export const PF_SALARIO_MINIMO_2026 = 1_621;
 
 export type SeveridadeAlertaPF = 'alta' | 'media' | 'baixa';
 
@@ -41,7 +56,11 @@ export interface ParametrosSimulacaoPF {
   /** Pró-labore bruto mensal (R$). */
   proLaboreMensal: number;
   /** Dividendos distribuídos por mês pela mesma fonte pagadora (R$). */
-  dividendosMensais: number;
+  dividendosMensais?: number;
+  /** Dividendos mês a mês (R$); quando informado, substitui `dividendosMensais`. */
+  dividendosPorMes?: number[];
+  /** IRRF efetivamente retido em cada mês (R$); 0 ou ausente = retenção pela regra. */
+  irrfRetidoPorMes?: number[];
   /** Demais rendimentos anuais do sócio (aluguéis, ganho de capital etc.). */
   outrasRendasAnuais?: number;
 }
@@ -56,6 +75,8 @@ export interface DetalheIRPFM {
   irJaPago: number;
   /** Complemento a recolher na Declaração de Ajuste Anual. */
   complementarDaa: number;
+  /** IRRF retido acima do mínimo devido, restituído na Declaração de Ajuste Anual. */
+  restituivel: number;
 }
 
 export interface ResultadoSimulacaoPF {
@@ -84,26 +105,42 @@ function sanitizar(valor: number | undefined | null): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
+/** IRRF de 10% sobre o valor integral quando o pagamento do mês supera o limite. */
+export function calcularIrrfDividendosMes(dividendosMes: number): number {
+  const valor = sanitizar(dividendosMes);
+  return valor > PF_LIMITE_IRRF_DIVIDENDOS_MENSAL ? valor * PF_ALIQUOTA_IRRF_DIVIDENDOS : 0;
+}
+
+function dividendosDosMeses(params: ParametrosSimulacaoPF): number[] {
+  const meses =
+    params.dividendosPorMes ?? Array<number>(12).fill(sanitizar(params.dividendosMensais));
+  return meses.map(sanitizar);
+}
+
+/** INSS de 11% retido do pró-labore, limitado ao teto. */
+function calcularInssMensal(proLaboreMensal: number): number {
+  return Math.min(proLaboreMensal * 0.11, PF_INSS_TETO_MENSAL);
+}
+
 /**
- * IRPF mensal sobre o pró-labore conforme a tabela vigente a partir de 2026.
+ * IRPF mensal sobre o pró-labore bruto conforme as regras vigentes a partir de 2026.
  *
- * Até R$ 5.000 há isenção integral. Entre R$ 5.000 e R$ 7.350 aplica-se um redutor
- * decrescente e linear que zera na fronteira superior, evitando salto de carga.
+ * A tabela incide sobre o bruto menos o maior entre o desconto simplificado e o INSS.
+ * A redução da Lei 15.270/2025 é medida pelo rendimento bruto: zera o imposto até
+ * R$ 5.000, decresce até R$ 7.350 e não existe acima disso.
  */
-export function calcularIrpfMensal(baseMensal: number): number {
-  const base = sanitizar(baseMensal);
-  if (base <= PF_IRPF_ISENCAO_MENSAL) return 0;
+export function calcularIrpfMensal(rendimentoBrutoMensal: number): number {
+  const bruto = sanitizar(rendimentoBrutoMensal);
+  const base = bruto - Math.max(PF_IRPF_DESCONTO_SIMPLIFICADO_MENSAL, calcularInssMensal(bruto));
+  const faixa = PF_IRPF_TABELA_MENSAL.find((f) => base <= f.ate)!;
+  const imposto = base * faixa.aliquota - faixa.deducao;
 
-  const bruto = base * 0.275 - 908.73;
+  let reducao = 0;
+  if (bruto <= PF_IRPF_ISENCAO_MENSAL) reducao = 312.89;
+  else if (bruto <= PF_IRPF_LIMITE_REDUTOR_MENSAL) reducao = 978.62 - 0.133145 * bruto;
 
-  if (base <= PF_IRPF_LIMITE_REDUTOR_MENSAL) {
-    const amplitude = PF_IRPF_LIMITE_REDUTOR_MENSAL - PF_IRPF_ISENCAO_MENSAL;
-    const progresso = (base - PF_IRPF_ISENCAO_MENSAL) / amplitude;
-    const reducao = Math.max(0, 312.89 * (1 - progresso));
-    return Math.max(0, bruto - reducao);
-  }
-
-  return Math.max(0, bruto);
+  // Em centavos: em R$ 5.000 o resíduo de ponto flutuante viraria imposto.
+  return Math.max(0, Math.round((imposto - reducao) * 100) / 100);
 }
 
 /**
@@ -148,7 +185,7 @@ export function gerarAlertasPF(
       tipo: 'IRRF_10',
       severidade: 'media',
       mensagem:
-        'Dividendos acima de R$ 50.000/mês da mesma fonte pagadora sofrem IRRF de 10% na distribuição.',
+        'Dividendos acima de R$ 50.000/mês da mesma fonte pagadora sofrem IRRF de 10% na distribuição (antecipação: o excedente ao imposto mínimo é restituído no ajuste).',
     });
   }
 
@@ -172,31 +209,33 @@ export function gerarAlertasPF(
  */
 export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSimulacaoPF {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
-  const dividendosMensais = sanitizar(params.dividendosMensais);
+  const meses = dividendosDosMeses(params);
   const outrasRendasAnuais = sanitizar(params.outrasRendasAnuais);
 
   const proLaboreAnual = proLaboreMensal * 12;
-  const dividendosAnuais = dividendosMensais * 12;
+  const dividendosAnuais = meses.reduce((a, d) => a + d, 0);
   const rendaTotalAnual = proLaboreAnual + dividendosAnuais + outrasRendasAnuais;
 
-  // IRRF 10% incide sobre o valor integral quando o pagamento mensal supera o limite.
-  const irrfDividendosMensal =
-    dividendosMensais > PF_LIMITE_IRRF_DIVIDENDOS_MENSAL
-      ? dividendosMensais * PF_ALIQUOTA_IRRF_DIVIDENDOS
-      : 0;
-  const irrfDividendos = irrfDividendosMensal * 12;
+  const irrfDividendos = meses.reduce(
+    (a, d, i) => a + (sanitizar(params.irrfRetidoPorMes?.[i]) || calcularIrrfDividendosMes(d)),
+    0
+  );
 
   const irpfProLabore = calcularIrpfMensal(proLaboreMensal) * 12;
   const outrasRendasTributadas = outrasRendasAnuais * PF_ALIQUOTA_OUTRAS_RENDAS;
-  const inss = Math.min(proLaboreMensal * 0.11, PF_INSS_TETO_MENSAL) * 12;
+  const inss = calcularInssMensal(proLaboreMensal) * 12;
 
   const aliquotaMinima = calcularAliquotaIrpfm(rendaTotalAnual);
   const impostoMinimo = rendaTotalAnual * aliquotaMinima;
   const irJaPago = irpfProLabore + irrfDividendos;
-  const complementarDaa = Math.max(0, impostoMinimo - irJaPago);
+  // O que o IRPF do pró-labore não cobre do mínimo é o custo definitivo sobre a renda.
+  const irpfmDevido = Math.max(0, impostoMinimo - irpfProLabore);
+  const complementarDaa = Math.max(0, irpfmDevido - irrfDividendos);
+  // Em centavos: resíduo de ponto flutuante apareceria na tela como "-R$ 0,00".
+  const restituivel = Math.max(0, Math.round((irrfDividendos - irpfmDevido) * 100) / 100);
 
-  const totalTributadoAnual =
-    irpfProLabore + irrfDividendos + complementarDaa + outrasRendasTributadas + inss;
+  // Carga líquida de restituição: não depende do IRRF retido.
+  const totalTributadoAnual = irpfProLabore + irpfmDevido + outrasRendasTributadas + inss;
 
   return {
     rendaTotalAnual,
@@ -216,40 +255,75 @@ export function simularPessoaFisica(params: ParametrosSimulacaoPF): ResultadoSim
       impostoMinimo,
       irJaPago,
       complementarDaa,
+      restituivel,
     },
 
     totalTributadoAnual,
     percentualDaRenda: rendaTotalAnual > 0 ? (totalTributadoAnual / rendaTotalAnual) * 100 : 0,
     rendaLiquidaAnual: rendaTotalAnual - totalTributadoAnual,
 
-    alertas: gerarAlertasPF(proLaboreMensal, dividendosMensais, rendaTotalAnual),
+    alertas: gerarAlertasPF(proLaboreMensal, Math.max(0, ...meses), rendaTotalAnual),
     baseLegal: 'Lei 15.270/2025',
+  };
+}
+
+/**
+ * Cenário com outro pró-labore, mantendo a remuneração bruta anual e a distribuição dos
+ * dividendos entre os meses. O IRRF do cenário é o da regra, não o informado (afeta só o
+ * caixa, não a carga anual).
+ */
+export function redistribuirProLabore(
+  params: ParametrosSimulacaoPF,
+  proLaboreMensal: number
+): ParametrosSimulacaoPF {
+  const meses = dividendosDosMeses(params);
+  const total = meses.reduce((a, d) => a + d, 0);
+  const novoPl = sanitizar(proLaboreMensal);
+  const novoTotal = Math.max(0, total + (sanitizar(params.proLaboreMensal) - novoPl) * 12);
+  const centavos = (v: number) => Math.round(v * 100) / 100;
+  return {
+    proLaboreMensal: novoPl,
+    dividendosPorMes:
+      total > 0
+        ? meses.map((d) => centavos((d * novoTotal) / total))
+        : Array<number>(12).fill(centavos(novoTotal / 12)),
+    outrasRendasAnuais: params.outrasRendasAnuais,
   };
 }
 
 /**
  * Varre combinações de pró-labore para encontrar o ponto de menor carga total do sócio,
  * mantendo constante a remuneração bruta (pró-labore + dividendos).
+ *
+ * Abaixo do salário mínimo só permanece o próprio pró-labore atual (quando nada é melhor).
+ * Zerar o pró-labore traz risco previdenciário.
  */
 export function otimizarProLabore(
   params: ParametrosSimulacaoPF,
   passo = 1_000
-): { melhorProLaboreMensal: number; melhorCarga: number; cargaAtual: number; economia: number } {
+): {
+  melhorProLaboreMensal: number;
+  melhorCarga: number;
+  cargaAtual: number;
+  economia: number;
+} {
   const proLaboreMensal = sanitizar(params.proLaboreMensal);
-  const dividendosMensais = sanitizar(params.dividendosMensais);
-  const remuneracaoMensal = proLaboreMensal + dividendosMensais;
+  const base = { ...params, irrfRetidoPorMes: undefined };
+  const remuneracaoMensal =
+    proLaboreMensal + dividendosDosMeses(params).reduce((a, d) => a + d, 0) / 12;
 
-  const atual = simularPessoaFisica(params);
+  const atual = simularPessoaFisica(base);
   let melhorProLaboreMensal = proLaboreMensal;
   let melhorCarga = atual.totalTributadoAnual;
 
   const incremento = Math.max(500, passo);
-  for (let pl = 0; pl <= remuneracaoMensal; pl += incremento) {
-    const cenario = simularPessoaFisica({
-      proLaboreMensal: pl,
-      dividendosMensais: remuneracaoMensal - pl,
-      outrasRendasAnuais: params.outrasRendasAnuais,
-    });
+  // Testa o salário mínimo e depois os múltiplos do passo acima dele.
+  for (
+    let pl = PF_SALARIO_MINIMO_2026;
+    pl <= remuneracaoMensal;
+    pl = (Math.floor(pl / incremento) + 1) * incremento
+  ) {
+    const cenario = simularPessoaFisica(redistribuirProLabore(base, pl));
     if (cenario.totalTributadoAnual < melhorCarga - 0.01) {
       melhorCarga = cenario.totalTributadoAnual;
       melhorProLaboreMensal = pl;

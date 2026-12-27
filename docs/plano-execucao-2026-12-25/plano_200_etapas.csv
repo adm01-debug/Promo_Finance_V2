@@ -4,16 +4,16 @@ E002,Confirmar os acessos e as ferramentas dos executores e ler as restrições 
 E003,Listar os nomes dos secrets das Edge Functions em produção,Preparação,INT-08 CI-16 INT-03 IA-01,verificação (somente leitura),R0,P,E002,,,não,pendente,,,,
 E004,Medir a defasagem entre as Edge Functions implantadas e a `main`,Preparação,OBS-01 CP-14 SEG-39,verificação (somente leitura),R0,P,E002,,,não,pendente,,,,
 E005,Medir a defasagem entre o ledger de migrations de produção e a `main`,Preparação,BD-08 BD-05,verificação (somente leitura),R0,P,,,,não,pendente,,,,
-E006,Documentação deixa de anunciar Open Finance e emissão de NF-e como funcionando,Onda 1,CX-07 NF-02,documentação,R0,P,,E007 E008 E009,,não,pendente,,,,
-E007,"Apuração mensal: botão Transmitir fica desabilitado, com aviso",Onda 1,FIS-21,código-front,R1,P,,E006 E008 E009,,não,pendente,,,,
-E008,"Exportação SPED sem processamento simulado e sem ""sucesso"" para arquivo que não pode ser transmitido",Onda 1,FIS-14 FIS-20,código-front,R1,P,,E006 E007 E009,,não,pendente,,,,
-E009,Aviso de modo offline sem promessa de sincronização que não existe,Onda 1,UX-04,código-front,R1,P,E001,E007 E008 E010,,não,pendente,,,,
-E010,Erro em uma tela deixa de derrubar o sistema inteiro (barreira de erro por grupo de rotas),Onda 1,UX-02,código-front,R1,M,,E007 E008 E009,,não,pendente,,,,
-E011,Botões de ajuda passam a usar o e-mail real de suporte,Onda 1,UX-02,código-front,R1,P,E010,E009 E012 E013,D13,não,pendente,,,,
+E006,Documentação deixa de anunciar Open Finance e emissão de NF-e como funcionando,Onda 1,CX-07 NF-02,documentação,R0,P,,E007 E008 E009,,não,concluido,copilot,#1388,,2026-12-25
+E007,"Apuração mensal: botão Transmitir fica desabilitado, com aviso",Onda 1,FIS-21,código-front,R1,P,,E006 E008 E009,,não,concluido,copilot,#1388,,2026-12-25
+E008,"Exportação SPED sem processamento simulado e sem ""sucesso"" para arquivo que não pode ser transmitido",Onda 1,FIS-14 FIS-20,código-front,R1,P,,E006 E007 E009,,não,concluido,copilot,#1388,,2026-12-25
+E009,Aviso de modo offline sem promessa de sincronização que não existe,Onda 1,UX-04,código-front,R1,P,E001,E007 E008 E010,,não,concluido,copilot,#1366,,2026-12-25
+E010,Erro em uma tela deixa de derrubar o sistema inteiro (barreira de erro por grupo de rotas),Onda 1,UX-02,código-front,R1,M,,E007 E008 E009,,não,concluido,copilot,#1388,,2026-12-25
+E011,Botões de ajuda passam a usar o e-mail real de suporte,Onda 1,UX-02,código-front,R1,P,E010,E009 E012 E013,D13,não,concluido,copilot,#1390,,2026-12-25
 E012,Portal do cliente: confirmar que o link enviado abre em produção,Onda 1,CP-14,verificação (somente leitura),R0,P,E004,E009 E011 E014,,não,pendente,,,,
-E013,Página /status só para administrador logado,Onda 1,SEG-26,código-front,R1,P,,E011 E014 E015,D12,não,pendente,,,,
-E014,Retirar a tela que documenta uma API pública que não existe,Onda 1,INT-17,código-front,R1,P,,E012 E013 E015,D11,não,pendente,,,,
-E015,Resolver achado de auditoria e justificar divergência passam a ficar gravados,Onda 1,UX-01,código-front,R1,M,,E012 E013 E014,,não,pendente,,,,
+E013,Página /status só para administrador logado,Onda 1,SEG-26,código-front,R1,P,,E011 E014 E015,D12,não,concluido,copilot,#1390,,2026-12-25
+E014,Retirar a tela que documenta uma API pública que não existe,Onda 1,INT-17,código-front,R1,P,,E012 E013 E015,D11,não,concluido,copilot,#1388,,2026-12-25
+E015,Resolver achado de auditoria e justificar divergência passam a ficar gravados,Onda 1,UX-01,código-front,R1,M,,E012 E013 E014,,não,concluido,copilot,#1389,,2026-12-25
 E016,Verificação da Onda 1 em produção,Onda 1,CX-07 NF-02 FIS-21 FIS-14 FIS-20 UX-04 UX-02 CP-14 SEG-26 INT-17 UX-01,verificação (somente leitura),R0,P,E006 E007 E008 E009 E010 E011 E012 E013 E014 E015,,,não,pendente,,,,
 E017,"Split payment deixa de gravar ""processado"" com protocolo fabricado",Onda 2,FIS-04,código-front,R1,P,,E018 E019 E020,,não,pendente,,,,
 E018,"Notas fiscais ganham a direção (entrada ou saída), com as notas existentes preenchidas",Onda 2,FIS-03,banco-DDL,R3,M,E005,E017 E020 E021,,sim,pendente,,,,

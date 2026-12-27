@@ -27,12 +27,19 @@ import {
 } from './expert-actions/query-actions';
 import type { ExpertAction, ActionResult } from './expert-actions/types';
 
+/** Ação que grava numa empresa: a tela pergunta qual antes de executar. */
+export const acaoPedeEmpresa = (action: ExpertAction): boolean =>
+  action.type === 'criar_conta_pagar' || action.type === 'criar_conta_receber';
+
 export function useExpertActions() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { ids: empresaIds } = useEmpresaScope();
 
-  const executeAction = async (action: ExpertAction): Promise<ActionResult> => {
+  const executeAction = async (
+    action: ExpertAction,
+    empresaId: string | null = null
+  ): Promise<ActionResult> => {
     try {
       switch (action.type) {
         case 'criar_alerta':
@@ -49,9 +56,9 @@ export function useExpertActions() {
         case 'consultar_saldos':
           return await consultarSaldos();
         case 'criar_conta_pagar':
-          return await criarContaPagar(action, queryClient);
+          return await criarContaPagar(action, queryClient, empresaId);
         case 'criar_conta_receber':
-          return await criarContaReceber(action, queryClient);
+          return await criarContaReceber(action, queryClient, empresaId);
         case 'consultar_cliente':
           return await consultarCliente(action.cliente_nome || '');
         case 'consultar_fornecedor':
