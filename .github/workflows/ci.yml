@@ -3,8 +3,13 @@ name: CI Pipeline
 on:
   push:
     branches: [main]
+  # PR em rascunho nao roda o E2E financeiro nem o CodeQL; os dois rodam ao sair do rascunho.
+  # O `${{ '' }}` no nome e de proposito: job pulado e publicado com o nome cru, entao o check
+  # obrigatorio fica AUSENTE e a PR nao entra sem ele. Sem o sufixo, contaria como verde.
+  # Os outros E2E seguem rodando no rascunho: eles pulam para o Dependabot, e com o nome cru a
+  # PR dele ficaria presa para sempre.
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
   # Permite rodar o pipeline sob demanda — em especial a quarentena E2E, que
   # saiu do gatilho de PR e passou a depender de push em main ou deste dispatch.
@@ -1000,7 +1005,8 @@ jobs:
   # não recebe secrets.
   # ---------------------------------------------------------------------------
   e2e-financeiro:
-    name: E2E Financeiro (offline)
+    name: E2E Financeiro (offline)${{ '' }}
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04 # Playwright 1.58 não instala chromium no ubuntu-26.04 (ubuntu-latest)
     timeout-minutes: 20
 

@@ -12,7 +12,7 @@ on:
       - 'supabase/functions/**'
       - '.github/workflows/codeql.yml'
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     # Sem filtro paths: — precisa sempre disparar para satisfazer gate obrigatório.
     # O job detecta internamente (antes do init do CodeQL) se há arquivo sob
@@ -33,7 +33,9 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze TypeScript
+    # Rascunho nao roda; ver a explicacao do `${{ '' }}` no ci.yml.
+    name: Analyze TypeScript${{ '' }}
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

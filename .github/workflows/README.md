@@ -35,6 +35,10 @@ Referência viva dos workflows ativos. Atualizada em 2026-09-27.
 | `Supabase DB Linter`                  | `supabase-linter` job do `supabase-linter.yml` | RLS, GRANTs, policies                                          |
 | `Unit tests (offline, deterministic)` | `unit-tests` do `deno-tests.yml`               | lógica Deno isolada                                            |
 
+**PR em rascunho** não roda `E2E Financeiro (offline)` nem `Analyze TypeScript`; os dois rodam ao sair do rascunho.
+O nome deles termina em `${{ '' }}` de propósito: job pulado é publicado com o nome cru, então o obrigatório fica
+ausente e a PR não entra sem ele.
+
 ### Secrets necessários
 
 | Secret                          | Usado por                                             | Onde definir             |
