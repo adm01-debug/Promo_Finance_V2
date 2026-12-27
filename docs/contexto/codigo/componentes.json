@@ -12996,7 +12996,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 617,
+   "usado_por": 618,
    "orfao": false
   },
   {
@@ -13233,7 +13233,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -16113,7 +16113,7 @@
     "Expert"
    ],
    "export_default": "Expert",
-   "linhas": 417,
+   "linhas": 439,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm",
@@ -16123,6 +16123,7 @@
     "useExpertContext",
     "useExpertConversations",
     "useExpertMessages",
+    "usePerguntarEmpresa",
     "useQueuedMessage",
     "useSaveMessage",
     "useUpdateConversation",

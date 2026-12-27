@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1276,
+ "migrations": 1277,
  "seeds": [],
  "avisos": [
   "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -22924,7 +22924,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 15,
+   "usada_no_front": 14,
    "usada_em_edges": [
     "asaas-webhook",
     "calcular-health-score-operacional",

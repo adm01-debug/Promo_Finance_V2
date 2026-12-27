@@ -11,7 +11,7 @@
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (315)",
+   "src/hooks (316)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (728)",
+   "co-localizado (__tests__) (729)",
    "outro (166)",
    "co-localizado (*.test) (120)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)",
+   "fix: assistente pergunta em qual empresa criar a conta (#1434)",
    "fix: quem vendeu o pedido não decide o próprio crédito (#1435)",
    "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)",
-   "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)",
-   "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)",
-   "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)"
+   "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

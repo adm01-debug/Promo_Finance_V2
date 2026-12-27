@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 355,
+ "total": 356,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -676,7 +676,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_arquivos": [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
@@ -701,13 +701,13 @@
     "src/hooks/useNfeEventos.ts",
     "src/hooks/useNfeRecebidas.ts",
     "src/hooks/useNotasFiscaisLocais.ts",
+    "src/hooks/usePerguntarEmpresa.tsx",
     "src/hooks/useRealtimeAlertas.ts",
     "src/hooks/useRegrasAlerta.ts",
     "src/hooks/useScoringClientes.ts",
     "src/pages/OrcamentoEvento.tsx",
     "src/pages/Orcamentos.tsx",
-    "src/pages/tributario/AuditoriaOverlay.tsx",
-    "src/pages/tributario/ObrigacoesAcessorias.tsx"
+    "src/pages/tributario/AuditoriaOverlay.tsx"
    ],
    "coberto_por_testes": 7
   },
@@ -4489,7 +4489,7 @@
    "hooks_exportados": [
     "useExpertActions"
    ],
-   "linhas": 100,
+   "linhas": 107,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -6591,6 +6591,27 @@
     "src/components/reforma-tributaria/per-dcomp/PerDcompTable.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/usePerguntarEmpresa.tsx",
+   "hooks_exportados": [
+    "usePerguntarEmpresa"
+   ],
+   "linhas": 72,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEmpresaScope"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Expert.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",

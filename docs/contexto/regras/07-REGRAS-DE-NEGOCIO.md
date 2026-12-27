@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fec684b735` · branch `main` · 2026-12-27 12:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84031d2a28` · branch `main` · 2026-12-27 12:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1446,7 +1446,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `consultar_vencimentos` | compara | `src/hooks/useExpertActions.ts` |
 | `type` | `cpf` | compara, escreve | `src/lib/brazilian-validators/pix.ts`<br>`src/lib/masks.ts` |
 | `type` | `criar_alerta` | compara | `src/components/expert/ExpertChatMessages.tsx`<br>`src/hooks/useExpertActions.ts` |
-| `type` | `criar_conta_pagar` | compara | `src/hooks/useExpertActions.ts` |
+| `type` | `criar_conta_pagar` | compara | `src/hooks/useExpertActions.ts`<br>`src/pages/Expert.tsx` |
 | `type` | `criar_conta_receber` | compara | `src/hooks/useExpertActions.ts` |
 | `type` | `critical` | compara, escreve | `src/components/audit/AuditSecurityAlerts.tsx`<br>`src/pages/AuditLogs.tsx`<br>`src/pages/AuditLogsFiltros.tsx` |
 | `type` | `date` | escreve | `src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx` |
@@ -5300,6 +5300,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `AMOSTRA` | `500` | `src/hooks/useValidacoesIpGeo.ts` |
 | `LIMITE_LINHAS` | `50` | `src/hooks/useVigiaSaude.ts` |
 | `TETO_LINHAS` | `500` | `src/hooks/admin/useBarramento.ts` |
+| `MSG_FALTA_EMPRESA` | `'Escolha a empresa da conta.'` | `src/hooks/expert-actions/financial-actions.ts` |
 | `PAGINA_CONTAS_PAGAR` | `1000` | `src/hooks/financial/useContasPagar.ts` |
 | `MAX_PAGINAS_CONTAS_PAGAR` | `10` | `src/hooks/financial/useContasPagar.ts` |
 | `PAGINA_CONTAS_RECEBER` | `1000` | `src/hooks/financial/useContasReceber.ts` |
@@ -5472,8 +5473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_IRPJ_CSLL_COMBINADA` | `0.34` | `src/lib/tributario/elisao/types.ts` |
 | `ALIQUOTA_IRPJ_BASICA` | `0.15` | `src/lib/tributario/elisao/types.ts` |
 | `REDUCAO_IRPJ_REGIONAL` | `0.75` | `src/lib/tributario/elisao/types.ts` |
-| `CUSTO_OPORTUNIDADE_ANUAL` | `0.12` | `src/lib/tributario/elisao/types.ts` |
-| … +245 linhas — lista completa em `context.json` | | |
+| … +246 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5876,7 +5876,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 200 | `src/hooks/useWhatsAppCobrancaHistory.ts` |
 | 100 | `src/hooks/bling/useSyncLogs.ts` |
 | 50 | `src/hooks/bling/useSyncLogs.ts` |
-| 1 | `src/hooks/expert-actions/financial-actions.ts` |
 | 200 | `src/hooks/financial/useClientesFornecedores.ts` |
 | 1000 | `src/hooks/financial/useContasPagar.ts` |
 | 1000 | `src/hooks/financial/useContasReceber.ts` |
@@ -6331,7 +6330,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (8028 testes em 833 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8034 testes em 834 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6635,7 +6634,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
-| … +533 linhas — lista completa em `context.json` | | |
+| … +534 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

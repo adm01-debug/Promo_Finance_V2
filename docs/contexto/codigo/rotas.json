@@ -7050,6 +7050,7 @@
     "useMotionValue",
     "useMutation",
     "useNavigate",
+    "usePerguntarEmpresa",
     "useQuery",
     "useQueryClient",
     "useQueuedMessage",
@@ -7074,6 +7075,7 @@
     "useExpertContext",
     "useExpertConversations",
     "useExpertMessages",
+    "usePerguntarEmpresa",
     "useQueuedMessage",
     "useSaveMessage",
     "useTemVinculoAtivo",
@@ -7117,7 +7119,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,

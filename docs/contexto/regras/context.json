@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fec684b735027ccb45b6b57deb9b13da18bc6b7c",
+  "sha": "84031d2a28f2ef8875e645e8d9a493d8bf47b343",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 12:10 UTC",
-  "files_total": 5521,
-  "code_files": 4966,
-  "code_lines": 712512
+  "generated_at": "2026-12-27 12:11 UTC",
+  "files_total": 5524,
+  "code_files": 4969,
+  "code_lines": 712697
  },
  "version": "1.3.2",
- "facts_hash": "065d22e306a0084c",
+ "facts_hash": "accb76611a9b86ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,8 +385,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1905,
-   ".tsx": 1524,
-   ".sql": 1383,
+   ".tsx": 1526,
+   ".sql": 1384,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -40124,16 +40124,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Admins manage scim_tokens",
-    "table": "scim_tokens",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role))))",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "security_alerts_admin_all",
     "table": "security_alerts",
     "cmd": "ALL",
@@ -42982,6 +42972,16 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
+   },
+   {
+    "name": "Admins manage scim_tokens",
+    "table": "scim_tokens",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
    },
    {
     "name": "analises_credito_historico_leitura_financeiro",
@@ -63140,6 +63140,7 @@
    "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql",
    "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
    "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
+   "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql",
    "supabase/migrations/20261226235000_vw_navegacao_7d.sql",
    "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
    "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
@@ -81525,7 +81526,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "/financeiro",
@@ -89362,6 +89363,10 @@
     "file": "src/hooks/usePerDcomp.ts"
    },
    {
+    "name": "usePerguntarEmpresa",
+    "file": "src/hooks/usePerguntarEmpresa.tsx"
+   },
+   {
     "name": "usePermissions",
     "file": "src/hooks/usePermissions.ts"
    },
@@ -91587,8 +91592,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 494,
-   "lines": 70948,
+   "files": 496,
+   "lines": 71095,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -91846,6 +91851,7 @@
     "@tanstack/react-query",
     "@tanstack/react-virtual",
     "@testing-library/react",
+    "@testing-library/user-event",
     "date-fns",
     "lucide-react",
     "node:fs",
@@ -92188,7 +92194,7 @@
   {
    "module": "src/pages",
    "files": 332,
-   "lines": 55086,
+   "lines": 55111,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -92863,8 +92869,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1276,
-   "lines": 114372,
+   "files": 1277,
+   "lines": 114385,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -94118,7 +94124,6 @@
     "select": [
      "src/components/contabilidade/sped-contabil/useSpedContabilState.ts",
      "src/components/relatorios/RelatorioDrillDown.tsx",
-     "src/hooks/expert-actions/financial-actions.ts",
      "src/hooks/financial/useEmpresasConfig.ts",
      "src/hooks/useAuditoriaIA.ts",
      "src/hooks/useBoletos.ts",
@@ -130600,6 +130605,11 @@
     "value": "500"
    },
    {
+    "file": "src/hooks/expert-actions/financial-actions.ts",
+    "name": "MSG_FALTA_EMPRESA",
+    "value": "'Escolha a empresa da conta.'"
+   },
+   {
     "file": "src/hooks/financial/useContasPagar.ts",
     "name": "PAGINA_CONTAS_PAGAR",
     "value": "1000"
@@ -141677,6 +141687,18 @@
    {
     "file": "src/hooks/useExpertActions.ts",
     "field": "type",
+    "value": "criar_conta_pagar",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useExpertActions.ts",
+    "field": "type",
+    "value": "criar_conta_receber",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useExpertActions.ts",
+    "field": "type",
     "value": "criar_alerta",
     "kind": "compara"
    },
@@ -145645,6 +145667,12 @@
     "field": "role",
     "value": "assistant",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/Expert.tsx",
+    "field": "type",
+    "value": "criar_conta_pagar",
+    "kind": "compara"
    },
    {
     "file": "src/pages/Financeiro.tsx",
@@ -167305,6 +167333,22 @@
     "name": "testar: pede desafio, assina no dispositivo e o servidor verifica"
    },
    {
+    "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    "name": "usePerguntarEmpresa"
+   },
+   {
+    "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    "name": "com mais de uma empresa, pergunta e usa a escolhida"
+   },
+   {
+    "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    "name": "fechar sem escolher não escolhe por ninguém"
+   },
+   {
+    "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    "name": "com uma só, não pergunta"
+   },
+   {
     "file": "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
     "name": "usePreferenciasSistema — estados de leitura"
    },
@@ -168023,6 +168067,14 @@
    {
     "file": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
     "name": "grava user_id do autor (e não created_by)"
+   },
+   {
+    "file": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
+    "name": "empresa da conta"
+   },
+   {
+    "file": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
+    "name": "%s sem empresa escolhida não grava nem procura uma"
    },
    {
     "file": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
@@ -195541,16 +195593,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Admins manage scim_tokens",
-    "table": "scim_tokens",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role))))",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "security_alerts_admin_all",
     "table": "security_alerts",
     "cmd": "ALL",
@@ -198399,6 +198441,16 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "src": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
+   },
+   {
+    "name": "Admins manage scim_tokens",
+    "table": "scim_tokens",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
    },
    {
     "name": "analises_credito_historico_leitura_financeiro",
@@ -211458,10 +211510,6 @@
     "limit": "50"
    },
    {
-    "file": "src/hooks/expert-actions/financial-actions.ts",
-    "limit": "1"
-   },
-   {
     "file": "src/hooks/financial/useClientesFornecedores.ts",
     "limit": "200"
    },
@@ -213375,13 +213423,14 @@
      "alertas-orcamento": [
       "escreve:src/hooks/useDashboardConfig.ts"
      ],
-     "consultar_saldos": [
-      "compara:src/hooks/useExpertActions.ts"
-     ],
      "criar_conta_pagar": [
-      "compara:src/hooks/useExpertActions.ts"
+      "compara:src/hooks/useExpertActions.ts",
+      "compara:src/pages/Expert.tsx"
      ],
      "criar_conta_receber": [
+      "compara:src/hooks/useExpertActions.ts"
+     ],
+     "consultar_saldos": [
       "compara:src/hooks/useExpertActions.ts"
      ],
      "consultar_cliente": [
@@ -220177,16 +220226,16 @@
    "scim_tokens": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role …"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "INSERT": [
-     "authenticated: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role …"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "UPDATE": [
-     "authenticated: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role …"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "DELETE": [
-     "authenticated: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = (SELECT auth.uid())) AND (user_roles.role = 'admin'::app_role …"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ]
    },
    "security_alerts": {
@@ -278523,11 +278572,22 @@
   },
   "src/hooks/useExpertActions.ts": {
    "path": "src/hooks/useExpertActions.ts",
-   "lines": 101,
+   "lines": 108,
    "exports": [
+    "const acaoPedeEmpresa",
     "function useExpertActions"
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "criar_conta_pagar",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "criar_conta_receber",
+     "kind": "compara"
+    },
     {
      "field": "type",
      "value": "criar_alerta",
@@ -282409,6 +282469,16 @@
    ],
    "percents": [
     "// Aproximação da SELIC mensal (0.9% ao mês)"
+   ]
+  },
+  "src/hooks/usePerguntarEmpresa.tsx": {
+   "path": "src/hooks/usePerguntarEmpresa.tsx",
+   "lines": 73,
+   "exports": [
+    "function usePerguntarEmpresa"
+   ],
+   "hooks": [
+    "usePerguntarEmpresa"
    ]
   },
   "src/hooks/usePermissions.ts": {
@@ -288647,6 +288717,17 @@
     "testar: pede desafio, assina no dispositivo e o servidor verifica"
    ]
   },
+  "src/hooks/__tests__/usePerguntarEmpresa.test.tsx": {
+   "path": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "usePerguntarEmpresa",
+    "com mais de uma empresa, pergunta e usa a escolhida",
+    "fechar sem escolher não escolhe por ninguém",
+    "com uma só, não pergunta"
+   ]
+  },
   "src/hooks/__tests__/usePreferenciasSistema.test.tsx": {
    "path": "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
    "lines": 270,
@@ -289342,7 +289423,7 @@
   },
   "src/hooks/expert-actions/financial-actions.ts": {
    "path": "src/hooks/expert-actions/financial-actions.ts",
-   "lines": 300,
+   "lines": 289,
    "exports": [
     "function criarAlerta",
     "function listarAprovacoes",
@@ -289368,16 +289449,8 @@
      "op": "select"
     },
     {
-     "table": "empresas",
-     "op": "select"
-    },
-    {
      "table": "contas_pagar",
      "op": "insert"
-    },
-    {
-     "table": "empresas",
-     "op": "select"
     },
     {
      "table": "contas_receber",
@@ -289409,10 +289482,6 @@
      "id",
      "status"
     ],
-    "empresas": [
-     "ativo",
-     "id"
-    ],
     "contas_receber": [
      "id"
     ],
@@ -289424,6 +289493,12 @@
    },
    "rpc": [
     "aprovar_solicitacao_pagamento"
+   ],
+   "params": [
+    {
+     "name": "MSG_FALTA_EMPRESA",
+     "value": "'Escolha a empresa da conta.'"
+    }
    ],
    "status_values": [
     {
@@ -289463,9 +289538,6 @@
      "params": "_contaId: string",
      "body": "return { success: false, message: BOLETO_EXPERT_INDISPONIVEL };"
     }
-   ],
-   "pagination": [
-    "1"
    ]
   },
   "src/hooks/expert-actions/query-actions.ts": {
@@ -289741,7 +289813,7 @@
   },
   "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts": {
    "path": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
-   "lines": 113,
+   "lines": 128,
    "is_test": true,
    "doc": "Testes — payloads do EXPERT após a migration 20261113163037. Antes, criarContaPagar/criarContaReceber descartavam o autor e a data de emissão, e agendarCobranca guardava a etapa anterior só em `metadata`. Com as colunas criadas, os valores voltam a ser gravados — autoria em `user_id` (coluna já exis …",
    "tests": [
@@ -289749,6 +289821,8 @@
     "grava user_id do autor e data_emissao",
     "criarContaReceber",
     "grava user_id do autor (e não created_by)",
+    "empresa da conta",
+    "%s sem empresa escolhida não grava nem procura uma",
     "agendarCobranca",
     "grava etapa_anterior e etapa_nova em colunas próprias"
    ]
@@ -309834,7 +309908,7 @@
   },
   "src/pages/Expert.tsx": {
    "path": "src/pages/Expert.tsx",
-   "lines": 418,
+   "lines": 440,
    "exports": [
     "function Expert"
    ],
@@ -309863,6 +309937,11 @@
      "field": "role",
      "value": "assistant",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "criar_conta_pagar",
+     "kind": "compara"
     }
    ],
    "temporal": [
@@ -310745,7 +310824,7 @@
   },
   "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx": {
    "path": "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx",
-   "lines": 95,
+   "lines": 98,
    "is_test": true,
    "doc": "E-117 - Expert: excluir conversa do histórico pede confirmação; a mutação só roda ao confirmar. Filhos visuais e hooks de dados mockados - o alvo é a página ligar a lixeira do painel ao useConfirm.",
    "tests": [
@@ -340947,6 +341026,10 @@
    "path": "supabase/migrations/20261226233700_n8n_configs_so_admin.sql",
    "lines": 18
   },
+  "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql": {
+   "path": "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql",
+   "lines": 13
+  },
   "supabase/migrations/20261226235000_vw_navegacao_7d.sql": {
    "path": "supabase/migrations/20261226235000_vw_navegacao_7d.sql",
    "lines": 41,
@@ -341293,10 +341376,34 @@
   }
  },
  "git": {
-  "sha": "fec684b735027ccb45b6b57deb9b13da18bc6b7c",
+  "sha": "84031d2a28f2ef8875e645e8d9a493d8bf47b343",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "84031d2",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)",
+    "files": [
+     "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
+    ]
+   },
+   {
+    "sha": "ebcd433",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: assistente pergunta em qual empresa criar a conta (#1434)",
+    "files": [
+     "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+     "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
+     "src/hooks/expert-actions/financial-actions.ts",
+     "src/hooks/useExpertActions.ts",
+     "src/hooks/usePerguntarEmpresa.tsx",
+     "src/pages/Expert.tsx",
+     "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx"
+    ]
+   },
    {
     "sha": "fec684b",
     "date": "2026-12-27",
@@ -342282,31 +342389,6 @@
      "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
      "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
      "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
-    ]
-   },
-   {
-    "sha": "28a863c",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(cadastro): componente SeloCnpj unifica o selo de situacao cadastral (#1369)",
-    "files": [
-     "src/components/clientes/ClienteFormFields.tsx",
-     "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
-     "src/components/shared/SeloCnpj.tsx",
-     "src/components/shared/__tests__/SeloCnpj.test.tsx"
-    ]
-   },
-   {
-    "sha": "a480cfc",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(sentry): impede que dado de pessoa e financeiro saiam para o Sentry (#1377)",
-    "files": [
-     "src/lib/__tests__/error-tracking.test.ts",
-     "src/lib/__tests__/sentryItens.test.ts",
-     "src/lib/__tests__/sentryPrivacidade.test.ts",
-     "src/lib/error-tracking.ts",
-     "src/lib/sentryPrivacidade.ts"
     ]
    }
   ],
