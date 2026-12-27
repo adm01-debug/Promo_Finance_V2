@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { useExpertContext } from '@/hooks/useExpertContext';
-import { useExpertActions, ExpertAction } from '@/hooks/useExpertActions';
+import { acaoPedeEmpresa, useExpertActions, ExpertAction } from '@/hooks/useExpertActions';
+import { usePerguntarEmpresa } from '@/hooks/usePerguntarEmpresa';
 import {
   useExpertConversations,
   useExpertMessages,
@@ -28,6 +29,7 @@ import { ClearFiltersButton } from '@/components/filters/ClearFiltersButton';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueuedMessage } from '@/hooks/useQueuedMessage';
 import { useConfirm } from '@/hooks/useConfirm';
+import { formatCurrency } from '@/lib/formatters';
 import {
   EXPERT_CHAT_URL,
   filtrarConversasExpert,
@@ -63,6 +65,7 @@ export default function Expert() {
   const updateConversation = useUpdateConversation();
   const deleteConversation = useDeleteConversation();
   const { confirmar, confirmDialog } = useConfirm();
+  const { perguntarEmpresa, empresaDialog } = usePerguntarEmpresa();
   const saveMessage = useSaveMessage();
   const updateMessageActions = useUpdateMessageActions();
 
@@ -97,8 +100,26 @@ export default function Expert() {
   };
 
   const handleExecuteActions = async (messageId: string, actions: ExpertAction[]) => {
+    // Pergunta tudo antes de executar: desistir no meio não deixa metade gravada.
+    const empresas = new Map<ExpertAction, string>();
+    for (const action of actions) {
+      if (!acaoPedeEmpresa(action)) continue;
+      const conta = action.type === 'criar_conta_pagar' ? 'Conta a pagar' : 'Conta a receber';
+      const empresaId = await perguntarEmpresa(
+        `${conta}: ${action.descricao || 'sem descrição'}, ${formatCurrency(action.valor || 0)}`
+      );
+      if (!empresaId) {
+        toast.info('Nada foi criado: faltou escolher a empresa.');
+        return;
+      }
+      empresas.set(action, empresaId);
+    }
+
     setExecutingActions(messageId);
-    for (const action of actions) await executeAction(action);
+    for (const action of actions) {
+      const resultado = await executeAction(action, empresas.get(action) ?? null);
+      if (!resultado.success) toast.error(resultado.message);
+    }
     setMessages((prev) =>
       prev.map((m) => (m.id === messageId ? { ...m, actionsExecuted: true } : m))
     );
@@ -412,6 +433,7 @@ export default function Expert() {
         />
       </Card>
       {confirmDialog}
+      {empresaDialog}
     </div>
   );
 }
