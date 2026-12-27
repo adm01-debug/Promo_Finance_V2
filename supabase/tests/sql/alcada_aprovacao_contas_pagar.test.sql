@@ -68,14 +68,17 @@ SELECT u, empresa, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u)
 INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u) ON CONFLICT DO NOTHING;
 
+-- Acima de R$ 5.000 quem aprova é a Diretora Financeira, com ou sem fornecedor cadastrado.
+INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT u2, 'diretora_financeira' FROM _fx;
+
 INSERT INTO public.configuracoes_aprovacao
   (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
 SELECT empresa, 'pagamento', 0, 5000, 1, true FROM _fx;
 
-INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, user_id)
-SELECT conta_alta, '_t conta alta', 10000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx
+INSERT INTO public.contas_pagar (id, fornecedor_nome, descricao, valor, data_vencimento, status, empresa_id, user_id)
+SELECT conta_alta, '_t alta', '_t conta alta', 10000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx
 UNION ALL
-SELECT conta_baixa, '_t conta baixa', 1000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx;
+SELECT conta_baixa, '_t baixa', '_t conta baixa', 1000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx;
 
 -- ---------------------------------------------------------------------------
 -- 1) Estrutura

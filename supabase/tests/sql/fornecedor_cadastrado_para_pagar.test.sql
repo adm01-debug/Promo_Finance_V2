@@ -1,0 +1,204 @@
+-- ============================================================
+-- pgTAP: conta a pagar exige fornecedor cadastrado para pagar
+-- (migration 20261229100000_fornecedor_cadastrado_para_pagar.sql)
+--
+-- Cada passo roda como a API roda: papel `authenticated` (ou `service_role`), com a
+-- RLS e as permissões valendo. Superusuário só monta e confere o cenário.
+--   psql "$DATABASE_URL" -f supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql
+-- Postgres descartável com o esquema de produção, dentro de BEGIN/ROLLBACK.
+-- ============================================================
+BEGIN;
+CREATE EXTENSION IF NOT EXISTS pgtap;
+SELECT plan(58);
+
+CREATE TEMP TABLE _fx AS
+SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
+       gen_random_uuid() AS adm, gen_random_uuid() AS leitor, gen_random_uuid() AS estranho,
+       gen_random_uuid() AS empresa, gen_random_uuid() AS outra, gen_random_uuid() AS forn,
+       gen_random_uuid() AS imposto, gen_random_uuid() AS servico, gen_random_uuid() AS receita,
+       gen_random_uuid() AS singu_a, gen_random_uuid() AS singu_b;
+INSERT INTO auth.users (id, email)
+SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora), (adm), (leitor), (estranho)) v(u);
+INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
+SELECT empresa, lanca, '_t forn', '11444777000161' FROM _fx UNION ALL SELECT outra, estranho, '_t outra', '11222333000181' FROM _fx;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT u, e, r::public.app_role, true
+  FROM _fx, LATERAL (VALUES (lanca, empresa, 'financeiro'), (analista, empresa, 'financeiro'), (diretora, empresa, 'financeiro'),
+                            (adm, empresa, 'admin'), (leitor, empresa, 'visualizador'), (estranho, outra, 'financeiro')) v(u, e, r)
+ON CONFLICT (user_id, empresa_id) DO UPDATE SET role = EXCLUDED.role, ativo = true;
+-- O primeiro usuário de um banco vazio nasce administrador: aqui cada um tem só o papel do teste.
+DELETE FROM public.user_roles WHERE user_id IN (SELECT u FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora), (adm), (leitor), (estranho)) v(u));
+INSERT INTO public.user_roles (user_id, role, is_active)
+SELECT u, r::public.app_role, true
+  FROM _fx, LATERAL (VALUES (lanca, 'financeiro'), (analista, 'financeiro'), (diretora, 'financeiro'), (adm, 'admin'),
+                            (leitor, 'visualizador'), (estranho, 'financeiro')) v(u, r) ON CONFLICT DO NOTHING;
+UPDATE public.user_empresas SET ativo = false WHERE user_id = (SELECT estranho FROM _fx) AND empresa_id <> (SELECT outra FROM _fx);
+INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
+SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'diretora_financeira' FROM _fx;
+INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn, 'Tintas Boa Vista Ltda', '33000167000101', empresa FROM _fx;
+INSERT INTO public.categorias (id, nome, tipo, empresa_id)
+SELECT imposto, '_t Impostos', 'despesa', empresa FROM _fx UNION ALL SELECT servico, '_t Serviços', 'despesa', empresa FROM _fx
+UNION ALL SELECT receita, '_t Vendas', 'receita', empresa FROM _fx;
+
+-- Um comando como a API executa. Devolve "ok <linhas>" ou a mensagem da recusa.
+CREATE FUNCTION pg_temp.api(p_quem text, p_sql text) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE
+  v_uid  text := CASE p_quem WHEN 'servico' THEN '' ELSE (SELECT to_jsonb(f) ->> p_quem FROM _fx f) END;
+  v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END;
+  v_n int;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
+          set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true);
+  EXECUTE format('SET LOCAL ROLE %I', v_role);
+  EXECUTE p_sql;
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+  RETURN 'ok ' || v_n;
+EXCEPTION WHEN OTHERS THEN
+  RETURN SQLERRM;
+END $$;
+
+CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
+CREATE FUNCTION pg_temp.id(p_nome text) RETURNS uuid LANGUAGE sql AS $$ SELECT id FROM _c WHERE nome = p_nome $$;
+-- Conta nova pela API: nome e documento digitados, ou o fornecedor cadastrado.
+CREATE FUNCTION pg_temp.conta(p_nome text, p_valor numeric, p_quem_recebe text, p_doc text, p_venc date, p_cat uuid DEFAULT NULL, p_forn uuid DEFAULT NULL)
+RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v uuid;
+BEGIN
+  INSERT INTO _c (nome) VALUES (p_nome) RETURNING id INTO v;
+  RETURN pg_temp.api('lanca', format(
+    'INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_nome, fornecedor_documento, categoria_id, fornecedor_id, numero_documento)
+     VALUES (%L, %L, %s, %L, ''pendente'', %L, %L, %L, %L, %L, %L)',
+    v, '_t ' || p_nome, p_valor, p_venc, (SELECT empresa FROM _fx), p_quem_recebe, p_doc, p_cat, p_forn, p_nome));
+END $$;
+CREATE FUNCTION pg_temp.muda(p_quem text, p_nome text, p_set text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api(p_quem, format('UPDATE public.contas_pagar SET %s WHERE id = %L', p_set, pg_temp.id(p_nome))) $$;
+CREATE FUNCTION pg_temp.paga(p_nome text, p_quem text DEFAULT 'lanca') RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.muda(p_quem, p_nome, 'status = ''pago'', valor_pago = valor') $$;
+CREATE FUNCTION pg_temp.pede(p_nome text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api('lanca', format('INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por) SELECT %L, %L, %L', pg_temp.id(p_nome), lanca, lanca)) FROM _fx $$;
+CREATE FUNCTION pg_temp.sol(p_nome text) RETURNS uuid LANGUAGE sql AS $$
+  SELECT id FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.id(p_nome) ORDER BY solicitado_em DESC, created_at DESC, id DESC LIMIT 1 $$;
+CREATE FUNCTION pg_temp.aprova(p_quem text, p_nome text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome))) $$;
+CREATE FUNCTION pg_temp.regra(p_quem text, p_tipo text, p_ligado boolean, p_cat uuid) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api(p_quem, format('SELECT public.definir_exigencia_fornecedor(%L, %L, %L, ''_t motivo'')', p_tipo, p_ligado, p_cat)) $$;
+-- Valor devolvido por uma função chamada como a API chama.
+CREATE TEMP TABLE _v (j jsonb); GRANT ALL ON _v TO authenticated;
+CREATE FUNCTION pg_temp.valor(p_quem text, p_sql text) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE r text; j jsonb;
+BEGIN
+  DELETE FROM _v; r := pg_temp.api(p_quem, 'INSERT INTO _v SELECT to_jsonb(' || p_sql || ')');
+  IF r <> 'ok 1' THEN RETURN to_jsonb(r); END IF;
+  SELECT _v.j INTO j FROM _v; RETURN j;
+END $$;
+\set recusa '''Pagamento acima da alçada exige aprovação'''
+
+-- 1. Dividir o pagamento em contas sem cadastro não escapa da alçada ------------------------------
+SELECT pg_temp.conta('a1', 4900, 'Gráfica São José Ltda', NULL, '2031-01-10');
+SELECT pg_temp.conta('a2', 4900, 'GRAFICA SAO JOSE', NULL, '2031-01-11');
+SELECT is(pg_temp.paga('a1'), 'ok 1', 'a primeira, de R$ 4.900, é paga');
+SELECT is(pg_temp.paga('a2'), :recusa, 'a segunda soma com ela, pelo nome digitado');
+SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - 'limite_analista',
+          '{"exige": true, "liberada": false, "valor_na_alcada": 9800, "cadastro": "avisar"}'::jsonb, 'a tela recebe o motivo');
+SELECT is(pg_temp.pede('a2'), 'ok 1', 'pedido de aprovação');
+SELECT is(pg_temp.aprova('analista', 'a2'), 'alcada_insuficiente', 'o analista não aprova a soma');
+SELECT is(pg_temp.aprova('diretora', 'a2'), 'ok 1', 'a diretora aprova');
+SELECT is(pg_temp.paga('a2'), 'ok 1', 'e a conta é paga');
+
+SELECT pg_temp.conta('b1', 3000, 'Nome Um', '12.345.678/0001-95', '2031-01-12');
+SELECT pg_temp.conta('b2', 3000, 'Nome Dois', '12345678000195', '2031-01-13');
+SELECT is(pg_temp.paga('b1'), 'ok 1', 'documento digitado, primeira conta');
+SELECT is(pg_temp.paga('b2'), :recusa, 'mesmo documento com outro nome também soma');
+SELECT pg_temp.conta('c1', 3000, 'Tintas Boa Vista', NULL, '2031-01-14');
+SELECT pg_temp.conta('c2', 3000, NULL, NULL, '2031-01-14', NULL, forn) FROM _fx;
+SELECT is(pg_temp.paga('c1'), :recusa, 'digitada soma com a do fornecedor cadastrado de mesmo nome');
+SELECT pg_temp.pede('c2');
+SELECT is(pg_temp.aprova('analista', 'c2'), 'alcada_insuficiente', 'e a do cadastrado soma com a digitada');
+SELECT pg_temp.conta('d1', 3000, 'Oficina Norte', NULL, '2031-01-15');
+SELECT pg_temp.conta('d2', 3000, 'Oficina Sul', NULL, '2031-01-15');
+SELECT is(pg_temp.paga('d1'), 'ok 1', 'nomes diferentes não somam');
+SELECT is(pg_temp.paga('d2'), 'ok 1', 'cada um na sua');
+SELECT pg_temp.conta('n1', 3000, NULL, NULL, '2031-01-16');
+SELECT pg_temp.conta('n2', 3000, NULL, NULL, '2031-01-16');
+SELECT is(pg_temp.paga('n1'), :recusa, 'contas sem nome nem documento somam entre si');
+SELECT pg_temp.conta('g1', 8000, 'Locadora Oeste', NULL, '2031-01-17');
+SELECT pg_temp.pede('g1');
+SELECT is(pg_temp.aprova('analista', 'g1'), 'alcada_insuficiente', 'R$ 8.000 sem cadastro: o analista não aprova');
+SELECT is(pg_temp.aprova('diretora', 'g1'), 'ok 1', 'a diretora aprova');
+SELECT is(pg_temp.paga('g1', 'servico'), 'ok 1', 'e a chave de serviço segue a mesma regra');
+
+-- 2. Quem recebe não troca depois da aprovação nem do pagamento --------------------------------------
+SELECT pg_temp.conta('h1', 7000, 'Marcenaria Leste', NULL, '2031-01-18');
+SELECT pg_temp.pede('h1');
+SELECT pg_temp.aprova('diretora', 'h1');
+SELECT is(pg_temp.muda('lanca', 'h1', 'fornecedor_nome = ''Outra Pessoa'', status = ''pago'', valor_pago = valor'),
+          'O fornecedor muda antes do pagamento, com nova aprovação', 'trocar o nome e pagar junto é recusado');
+SELECT is(pg_temp.muda('lanca', 'h1', 'fornecedor_nome = ''Outra Pessoa'''), 'ok 1', 'trocar antes de pagar é permitido');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('h1')), 'rejeitado', 'e pede nova aprovação');
+SELECT is(pg_temp.paga('h1'), :recusa, 'a aprovação anterior não vale');
+SELECT is(pg_temp.muda('lanca', 'a1', 'fornecedor_nome = ''Outro Nome'''), 'O fornecedor de conta com pagamento não muda', 'nome de conta paga não muda');
+SELECT is(pg_temp.muda('lanca', 'a1', 'fornecedor_documento = ''11222333000181'''), 'O fornecedor de conta com pagamento não muda', 'nem o documento');
+SELECT is(pg_temp.muda('lanca', 'a1', 'fornecedor_nome = ''GRÁFICA SÃO JOSÉ'''), 'ok 1', 'corrigir só acento ou caixa é permitido');
+
+-- 3. O administrador cuida da lista de categorias -------------------------------------------------------
+SELECT is(pg_temp.regra('lanca', 'isencao', true, imposto), 'Só o administrador muda esta regra', 'financeiro não muda a lista') FROM _fx;
+SELECT is(pg_temp.regra('servico', 'bloqueio', true, NULL), 'permission denied for function definir_exigencia_fornecedor', 'nem a chave de serviço');
+SELECT is(pg_temp.regra('adm', 'isencao', true, receita), 'Categoria de despesa não encontrada', 'categoria de receita não entra') FROM _fx;
+SELECT is(pg_temp.regra('adm', 'isencao', true, NULL), 'Informe a categoria para a isenção, e nenhuma para o bloqueio', 'isenção sem categoria é recusada');
+SELECT is(pg_temp.regra('adm', 'isencao', true, imposto), 'ok 1', 'administrador dispensa a categoria') FROM _fx;
+SELECT is(pg_temp.regra('adm', 'isencao', true, imposto), 'ok 1', 'repetir não dá erro') FROM _fx;
+SELECT is((SELECT jsonb_agg(jsonb_build_object('quem', r.alterado_por = f.adm, 'quando', r.alterado_em IS NOT NULL, 'ligado', r.ligado, 'motivo', r.motivo))
+             FROM public.exigencia_fornecedor_registro r, _fx f WHERE r.categoria_id = f.imposto),
+          '[{"quem": true, "quando": true, "ligado": true, "motivo": "_t motivo"}]'::jsonb, 'uma linha, com quem mudou e quando');
+SELECT is(pg_temp.api('adm', 'UPDATE public.exigencia_fornecedor_registro SET alterado_por = NULL'), 'permission denied for table exigencia_fornecedor_registro', 'o histórico não se altera');
+SELECT is(pg_temp.api('adm', 'DELETE FROM public.exigencia_fornecedor_registro'), 'permission denied for table exigencia_fornecedor_registro', 'nem se apaga');
+SELECT is(pg_temp.api('servico', 'INSERT INTO public.exigencia_fornecedor_registro (tipo, ligado) VALUES (''bloqueio'', true)'), 'permission denied for table exigencia_fornecedor_registro', 'nem pela chave de serviço');
+SELECT is(pg_temp.api('lanca', format('SELECT 1 FROM public.exigencia_fornecedor_registro WHERE categoria_id = %L', imposto)), 'ok 1', 'o financeiro lê a lista') FROM _fx;
+SELECT is(pg_temp.api('leitor', 'SELECT 1 FROM public.exigencia_fornecedor_registro'), 'ok 0', 'quem só visualiza não lê');
+
+-- 4. Aviso e dispensa -----------------------------------------------------------------------------------------
+SELECT is((SELECT jsonb_agg(jsonb_build_object('s', p.situacao, 'v', p.valor_pago, 'n', p.fornecedor_nome, 'q', p.pago_por = f.lanca))
+             FROM public.pagamentos_sem_cadastro p, _fx f WHERE p.conta_pagar_id = pg_temp.id('a1')),
+          '[{"s": "avisado", "v": 4900, "n": "Gráfica São José Ltda", "q": true}]'::jsonb, 'pagamento sem cadastro fica registrado, com quem pagou');
+SELECT pg_temp.conta('t1', 3000, 'Receita Federal', NULL, '2031-02-01', imposto) FROM _fx;
+SELECT pg_temp.conta('t2', 3000, 'Receita Federal', NULL, '2031-02-02', imposto) FROM _fx;
+SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('t1'))) ->> 'cadastro', 'isento', 'tributo não pede cadastro');
+SELECT is(pg_temp.paga('t1'), 'ok 1', 'e é pago');
+SELECT is((SELECT situacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('t1')), 'isento', 'registrado como dispensado');
+SELECT is(pg_temp.paga('t2'), :recusa, 'dispensa do cadastro não dispensa a soma do dia nem a alçada');
+SELECT is(pg_temp.api('lanca', 'DELETE FROM public.pagamentos_sem_cadastro'), 'permission denied for table pagamentos_sem_cadastro', 'o registro de pagamentos não se apaga');
+SELECT is(pg_temp.api('estranho', 'SELECT 1 FROM public.pagamentos_sem_cadastro'), 'ok 0', 'outra empresa não vê');
+
+-- 5. Bloqueio: nasce desligado -----------------------------------------------------------------------------------
+SELECT pg_temp.conta('k1', 100, 'Papelaria Central', NULL, '2031-03-01', servico) FROM _fx;
+SELECT is(pg_temp.regra('adm', 'bloqueio', true, NULL), 'ok 1', 'administrador liga o bloqueio');
+SELECT is(pg_temp.paga('k1'), 'Pagamento exige fornecedor cadastrado', 'sem cadastro não paga');
+SELECT is(pg_temp.paga('k1', 'servico'), 'Pagamento exige fornecedor cadastrado', 'nem pela chave de serviço');
+SELECT pg_temp.conta('t3', 50, 'Prefeitura', NULL, '2031-03-02', imposto) FROM _fx;
+SELECT is(pg_temp.paga('t3'), 'ok 1', 'categoria dispensada segue pagando');
+SELECT is(pg_temp.muda('lanca', 'k1', format('fornecedor_id = %L', forn)), 'ok 1', 'escolhido o fornecedor') FROM _fx;
+SELECT pg_temp.pede('k1');
+SELECT pg_temp.aprova('diretora', 'k1');
+SELECT is(pg_temp.paga('k1'), 'ok 1', 'e aprovado, paga');
+SELECT is((SELECT count(*)::int FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('k1')), 0, 'sem registro de aviso');
+SELECT pg_temp.regra('adm', 'bloqueio', false, NULL);
+
+-- 6. Fornecedor que veio do Singu -------------------------------------------------------------------------------------
+SELECT is(pg_temp.valor('lanca', format('public.buscar_fornecedor_do_singu(%L, ''tintas'')', empresa)), '{"recebido": false, "itens": []}'::jsonb, 'a tela sabe que a lista do Singu não chegou') FROM _fx;
+INSERT INTO public.espelho_empresas (empresa_id, source_id, papel, nome, cnpj_cpf, cidade, estado)
+SELECT outra, singu_a, 'fornecedor', 'Tintas Boa Vista', '33.000.167/0001-01', 'Campinas', 'SP' FROM _fx
+UNION ALL SELECT outra, singu_b, 'fornecedor', 'Embalagens Aurora', '60746948000112', 'Santos', 'SP' FROM _fx
+UNION ALL SELECT outra, gen_random_uuid(), 'cliente', 'Embalagens Cliente', NULL, NULL, NULL FROM _fx;
+SELECT is(pg_temp.valor('lanca', format('public.buscar_fornecedor_do_singu(%L, ''EMBALAGENS'')', empresa)) #>> '{itens,0,nome}', 'Embalagens Aurora', 'busca por nome traz só fornecedor') FROM _fx;
+SELECT is(jsonb_array_length(pg_temp.valor('lanca', format('public.buscar_fornecedor_do_singu(%L, ''60.746'')', empresa)) -> 'itens'), 1, 'busca por CNPJ') FROM _fx;
+SELECT is(pg_temp.valor('estranho', format('public.buscar_fornecedor_do_singu(%L, ''tintas'')', empresa)), '"sem_permissao"'::jsonb, 'só na empresa da pessoa') FROM _fx;
+SELECT is((pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, %L)', empresa, singu_a)) #>> '{}')::uuid, forn, 'mesmo CNPJ: usa o que já existe, sem duplicar') FROM _fx;
+SELECT is((SELECT f.singu_empresa_id FROM public.fornecedores f, _fx WHERE f.id = forn), (SELECT singu_a FROM _fx), 'e guarda o vínculo com o Singu');
+SELECT is(pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, %L)', empresa, singu_b)),
+          pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, %L)', empresa, singu_b)), 'escolher de novo devolve o mesmo') FROM _fx;
+SELECT is((SELECT count(*)::int FROM public.fornecedores f, _fx WHERE f.singu_empresa_id = singu_b), 1, 'uma referência só');
+
+SELECT * FROM finish();
+ROLLBACK;
