@@ -9,6 +9,9 @@ import type { ReactNode } from 'react';
 
 const mocks = vi.hoisted(() => ({ aprovar: vi.fn() }));
 
+vi.mock('@/hooks/useSituacaoAprovacaoConta', () => ({
+  useSituacaoAprovacaoConta: () => ({ data: undefined }),
+}));
 vi.mock('framer-motion', () => ({
   motion: new Proxy(
     {},

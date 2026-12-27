@@ -168,6 +168,19 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       );
     });
 
+    it('quem pediu não paga: botão travado e o motivo na tela', async () => {
+      mockRpc.mockResolvedValue({
+        data: situacao({ exige: true, liberada: true, eu_pedi: true }),
+        error: null,
+      });
+      abrirAprovada();
+
+      expect(await screen.findByTestId('quem-assina')).toHaveTextContent(
+        'outra pessoa aprova e paga'
+      );
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeDisabled();
+    });
+
     it('a soma do dia passou do limite: explica e oferece novo pedido', async () => {
       mockRpc.mockResolvedValue({ data: situacao({ exige: true, liberada: false }), error: null });
       abrirAprovada();
