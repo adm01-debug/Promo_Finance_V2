@@ -9,6 +9,7 @@ SELECT plan(57);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS ope, gen_random_uuid() AS ver, gen_random_uuid() AS con, gen_random_uuid() AS e;
 INSERT INTO auth.users (id, email) SELECT u, u || '@teste.invalid' FROM _fx, LATERAL (VALUES (adm), (fin), (ope), (ver), (con)) v(u);
+INSERT INTO public.profiles (id, user_id) SELECT u, u FROM _fx, LATERAL (VALUES (adm), (fin), (ope), (ver), (con)) v(u) ON CONFLICT DO NOTHING;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT e, adm, '_t', '11444777000161' FROM _fx;
 DELETE FROM public.user_empresas WHERE empresa_id = (SELECT e FROM _fx);
 INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT u, e, r::public.app_role, true FROM _fx, LATERAL (VALUES (adm, 'admin'), (fin, 'financeiro'), (ope, 'operacional'), (ver, 'visualizador'), (con, 'contador')) v(u, r);
