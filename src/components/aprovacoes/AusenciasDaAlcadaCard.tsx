@@ -131,6 +131,7 @@ export function AusenciasDaAlcadaCard() {
             <span>
               {a.minha ? 'Você' : a.nome}: de {formatDate(a.inicio)} a {formatDate(a.fim)}
               {a.motivo && `, ${a.motivo}`}
+              {a.registrou && `. Marcado por ${a.registrou}`}
             </span>
             {(a.minha || data.titular) && (
               <Button
@@ -139,7 +140,11 @@ export function AusenciasDaAlcadaCard() {
                 disabled={encerrar.isPending}
                 onClick={() => encerrar.mutate(a.id)}
               >
-                {a.inicio <= hoje ? 'Já voltou' : 'Cancelar'}
+                {a.minha && a.registrou
+                  ? 'Estou em serviço'
+                  : a.inicio <= hoje
+                    ? 'Já voltou'
+                    : 'Cancelar'}
               </Button>
             )}
           </div>

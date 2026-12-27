@@ -16,7 +16,9 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(33);
+SELECT plan(34);
+-- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
+CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -218,16 +220,16 @@ SELECT throws_ok(
   '42501', 'alcada_insuficiente', 'analista não aprova pagamento acima de 5.000');
 
 -- Aprovação forjada só pelo analista (fora da RPC) também não libera.
-UPDATE public.solicitacoes_aprovacao SET status = 'aprovado', aprovado_por = (SELECT analista FROM _fx)
- WHERE id = (SELECT sol_alta FROM _fx);
+SELECT throws_ok(
+  $$ UPDATE public.solicitacoes_aprovacao SET status = 'aprovado', aprovado_por = (SELECT analista FROM _fx)
+      WHERE id = (SELECT sol_alta FROM _fx) $$,
+  '42501', 'O pagamento é aprovado pela tela de aprovações', 'aprovação não se grava fora da função');
 INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
 SELECT sol_alta, analista FROM _fx;
 SELECT is(pg_temp.reservar((SELECT conta_alta FROM _fx), 8000, 'k11') ->> 'codigo',
           'sem_aprovacao_na_alcada', 'acima de 5.000 aprovado só pelo analista: recusa');
 
 -- 13. Acima de R$ 5.000 aprovado pelo coordenador: paga ---------------------
-UPDATE public.solicitacoes_aprovacao SET status = 'pendente', aprovado_por = NULL
- WHERE id = (SELECT sol_alta FROM _fx);
 DELETE FROM public.aprovacao_assinaturas WHERE solicitacao_id = (SELECT sol_alta FROM _fx);
 SELECT pg_temp.como((SELECT coordenador FROM _fx));
 SELECT is(public.aprovar_solicitacao_pagamento((SELECT sol_alta FROM _fx)) ->> 'status',

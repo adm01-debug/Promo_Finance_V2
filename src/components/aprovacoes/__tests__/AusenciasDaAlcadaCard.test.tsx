@@ -107,6 +107,16 @@ describe('AusenciasDaAlcadaCard', () => {
     expect(await screen.findByText(/^Beto: de/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Já voltou' })).not.toBeInTheDocument();
   });
+
+  it('quem foi marcado como fora por outra pessoa vê quem marcou e desmente', async () => {
+    banco.ausencias = [{ ...foraBeto, id: 'a9', user_id: 'u1', registrada_por: 'u2' }];
+    tela();
+    expect(await screen.findByText(/^Você: de .*Marcado por Beto$/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Estou em serviço' }));
+    await waitFor(() =>
+      expect(banco.chamadas).toEqual([['encerrar_ausencia_alcada', { p_id: 'a9' }]])
+    );
+  });
 });
 
 describe('LiberadosPelaDuplaCard', () => {
