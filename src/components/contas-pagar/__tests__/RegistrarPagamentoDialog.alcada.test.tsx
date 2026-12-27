@@ -220,6 +220,19 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
     });
 
+    it.each([
+      ['avisar', /até R\$ 5\.000 aprova o analista/],
+      ['isento', /categoria desta conta mudou depois do lançamento/],
+    ] as const)(
+      'abaixo do limite, situação %s: diz por que pede aprovação',
+      async (cadastro, texto) => {
+        abrirSemCadastro({ cadastro, exige: true, liberada: false, valor_na_alcada: 900 });
+
+        expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeEnabled();
+        expect(screen.getByText(texto)).toBeInTheDocument();
+      }
+    );
+
     it('com o bloqueio ligado, não paga', async () => {
       abrirSemCadastro({ cadastro: 'bloquear' });
 

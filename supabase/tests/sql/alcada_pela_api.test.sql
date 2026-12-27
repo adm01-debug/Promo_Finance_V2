@@ -187,7 +187,9 @@ SELECT is(pg_temp.paga_no_caixa('m1', 50000, (SELECT hoje FROM _fx)), 'Pagamento
 SELECT is(pg_temp.paga('m1'), 'ok 1', 'aceita os R$ 100');
 SELECT pg_temp.conta('m2', 100, NULL, '2031-05-02');
 SELECT is(pg_temp.muda('lanca', 'm2', 'status = ''pago'', valor_pago = 50000'), 'Pagamento maior que o saldo da conta', 'conta sem fornecedor também respeita o saldo');
-SELECT is(pg_temp.paga('m2'), 'ok 1', 'e abaixo da faixa segue sem aprovação');
+SELECT pg_temp.pede('m2');
+SELECT pg_temp.aprova('analista', 'm2');
+SELECT is(pg_temp.paga('m2'), 'ok 1', 'e abaixo do limite basta o analista');
 SELECT is(pg_temp.muda('lanca', 'm2', 'valor = 9000'), 'Conta paga não aumenta de valor', 'conta paga não aumenta de valor');
 
 -- 7. Conta não nasce paga ----------------------------------------------------------------------------------
@@ -251,7 +253,7 @@ SELECT is(pg_temp.status('e1'), 'pago', 'conta conciliada fica paga');
 SELECT pg_temp.aprovada('e2', 100, 'Q', '2031-10-02');
 SELECT is(pg_temp.concilia('e2', 95, 5), 'ok 1', 'desconto do fornecedor cabe na mesma aprovação');
 SELECT pg_temp.conta('e3', 100, NULL, '2031-10-03');
-SELECT is(pg_temp.concilia('e3', 105, 5), 'ok 1', 'conta sem fornecedor aceita juros pela conciliação');
+SELECT is(pg_temp.concilia('e3', 105, 5), :recusa, 'conta sem fornecedor cadastrado segue a mesma regra na conciliação');
 
 -- 10. Quem recebe o papel enxerga as contas de todas as empresas do administrador ------------------------------------
 CREATE TEMP TABLE _g AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS nova, gen_random_uuid() AS prova,

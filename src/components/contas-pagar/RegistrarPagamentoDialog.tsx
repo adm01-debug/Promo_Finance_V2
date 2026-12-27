@@ -360,6 +360,7 @@ export function RegistrarPagamentoDialog({
               motivoRejeicao={solicitacaoPendente?.motivo_rejeicao}
               valorMinimoAprovacao={configAprovacao?.valor_minimo_aprovacao}
               aFornecedor={!!conta.fornecedor_id}
+              cadastro={situacao.data?.cadastro}
               somaDoDia={situacao.data?.valor_na_alcada}
               limiteAnalista={situacao.data?.limite_analista}
             />
