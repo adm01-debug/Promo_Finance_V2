@@ -10,6 +10,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
+vi.mock('@/hooks/useEmpresaEmUso', () => ({
+  useEmpresaEmUso: () => ({ empresa: null, opcoes: [], temEscolha: false }),
+}));
+vi.mock('@/components/empresa/EscolhaDaEmpresa', () => ({ EscolhaDaEmpresa: () => null }));
 vi.mock('@/components/integracoes/OpenFinancePanel', () => ({ OpenFinancePanel: () => null }));
 vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({
   WhatsAppConfigPanel: () => null,

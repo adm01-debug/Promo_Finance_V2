@@ -13,7 +13,8 @@ import { useAsaasAuditTrail } from '@/hooks/useAsaasFilaAuditoria';
 import { useAuth } from '@/hooks/useAuth';
 import { type AsaasPayment } from '@/hooks/useAsaas.types';
 import { useUrlTab } from '@/hooks/useUrlTab';
-import { useAllEmpresas } from '@/hooks/useEmpresas';
+import { useEmpresaEmUso, type EmpresaEmUso } from '@/hooks/useEmpresaEmUso';
+import { EscolhaDaEmpresa } from '@/components/empresa/EscolhaDaEmpresa';
 import { supabase } from '@/integrations/supabase/client';
 import { NovaCobrancaDialog } from '@/components/asaas/NovaCobrancaDialog';
 import { TransferenciaPixDialog } from '@/components/asaas/TransferenciaPixDialog';
@@ -58,10 +59,47 @@ const ASAAS_TABS = [
 ] as const;
 
 export default function Asaas() {
+  const { empresa, opcoes, isLoading } = useEmpresaEmUso();
+
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-24" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (!empresa) {
+    return (
+      <div className="space-y-6">
+        <EscolhaDaEmpresa />
+        <EmptyState
+          icon={CreditCard}
+          title={opcoes.length > 0 ? 'Escolha a empresa' : 'Nenhuma empresa cadastrada'}
+          description={
+            opcoes.length > 0
+              ? 'As cobranças ASAAS são de cada empresa. Escolha acima qual você quer ver.'
+              : 'Cadastre uma empresa antes de emitir cobranças ASAAS'
+          }
+        />
+      </div>
+    );
+  }
+
+  // A chave remonta tudo ao trocar de empresa: saldo consultado, cliente e título escolhidos
+  // não podem passar de uma para a outra.
+  return <AsaasDaEmpresa key={empresa.id} empresa={empresa} />;
+}
+
+function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
   const abrirDownload = useAbrirDownload();
   const [tab, setTab] = useUrlTab('cobrancas', ASAAS_TABS);
-  const { data: empresas, isLoading: loadingEmpresas } = useAllEmpresas();
-  const empresaId = empresas?.[0]?.id;
+  const empresaId = empresa.id;
   const { isAdmin } = useAuth();
   const {
     payments,
@@ -180,32 +218,11 @@ export default function Asaas() {
     }
   };
 
-  if (loadingEmpresas) {
-    return (
-      <div className="space-y-6">
-        <Skeleton className="h-8 w-64" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-24" />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (!empresaId) {
-    return (
-      <EmptyState
-        icon={CreditCard}
-        title="Nenhuma empresa cadastrada"
-        description="Cadastre uma empresa antes de emitir cobranças ASAAS"
-      />
-    );
-  }
-
   return (
     <>
       <div className="space-y-6">
+        <EscolhaDaEmpresa />
+
         <AsaasHeader
           saldo={saldo}
           loadingSaldo={loadingSaldo}
@@ -263,10 +280,7 @@ export default function Asaas() {
           </TabsContent>
 
           <TabsContent value="auditoria">
-            <AsaasAuditoriaPanel
-              empresaId={empresaId}
-              empresaNome={empresas?.[0]?.nome_fantasia ?? empresas?.[0]?.razao_social}
-            />
+            <AsaasAuditoriaPanel empresaId={empresaId} empresaNome={empresa.nome} />
           </TabsContent>
 
           <TabsContent value="config">
@@ -399,8 +413,8 @@ export default function Asaas() {
         />
         <BoletoPreviewDialog
           payment={selectedBoletoPreview}
-          empresaNome={empresas?.[0]?.razao_social}
-          empresaCnpj={empresas?.[0]?.cnpj}
+          empresaNome={empresa.nome}
+          empresaCnpj={empresa.cnpj}
           onClose={() => setSelectedBoletoPreview(null)}
         />
         {/* Dialog de Antecipação */}
