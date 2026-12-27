@@ -12,6 +12,13 @@ const { mockUseCreditos, mockEmpresas, mockExportCSV, mockToastError } = vi.hois
   mockEmpresas: { data: [] as { id: string; nome: string }[] },
 }));
 
+vi.mock('@/hooks/useEmpresaEmUso', () => ({
+  useEmpresaEmUso: () => ({
+    empresa: mockEmpresas.data[0] ?? null,
+    opcoes: [],
+    temEscolha: false,
+  }),
+}));
 vi.mock('@/hooks/useCreditosTributarios', () => ({
   useCreditosTributarios: mockUseCreditos,
 }));
