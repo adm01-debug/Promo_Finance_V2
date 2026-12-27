@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(34);
+SELECT plan(37);
 -- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
 INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
@@ -210,6 +210,13 @@ SELECT is((SELECT metadata ->> 'duplicidade_confirmada' FROM public.asaas_transf
 UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key IN ('k7', 'k9');
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k10') ->> 'liberado',
           'true', 'PIX anterior que falhou não bloqueia');
+
+-- Parte paga à mão e parte por PIX: o que está a caminho soma com o que já foi pago.
+UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key = 'k10';
+UPDATE public.contas_pagar SET valor_pago = 1500, status = 'parcial' WHERE id = (SELECT conta_baixa FROM _fx);
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1500, 'm1', NULL, true) ->> 'liberado', 'true', 'R$ 1.500 à mão e R$ 1.500 por PIX, de R$ 4.000');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1500, 'm2', NULL, true) ->> 'codigo', 'valor_invalido', 'outro PIX de R$ 1.500 passaria do valor da conta');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1000, 'm3', NULL, true) ->> 'liberado', 'true', 'o que falta, R$ 1.000, sai');
 
 -- 12. Acima de R$ 5.000: analista não aprova --------------------------------
 SELECT pg_temp.como((SELECT solicitante FROM _fx));
