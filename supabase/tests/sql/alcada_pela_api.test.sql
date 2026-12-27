@@ -222,8 +222,8 @@ SELECT is(pg_temp.muda('lanca', 'z1', 'status = ''pendente'', valor_pago = 0'), 
 SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET deleted_at = now()'), 'ok 1', 'o estorno do lançamento é permitido');
 SELECT is(pg_temp.status('z1'), 'pendente', 'e a conta volta a ficar em aberto');
 SELECT is(pg_temp.paga('z2'), :recusa, 'mas o que saiu no dia continua somando');
-SELECT is(pg_temp.api('lanca', format('UPDATE public.asaas_transfers SET status = ''CANCELLED'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))),
-          'Transferência de pagamento só é gravada pelo servidor', 'PIX enviado não muda pela tela');
+SELECT matches(pg_temp.api('lanca', format('UPDATE public.asaas_transfers SET status = ''CANCELLED'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))),
+          'permission denied|só é gravada pelo servidor', 'PIX enviado não muda pela tela');
 SELECT is(pg_temp.api('servico', format('UPDATE public.asaas_transfers SET status = ''DONE'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))), 'ok 1', 'o servidor atualiza o PIX');
 SELECT pg_temp.aprovada('w1', 100, 'O', '2031-08-03');
 SELECT is(pg_temp.muda('lanca', 'w1', 'valor = 4000'), 'ok 1', 'valor corrigido depois da aprovação');

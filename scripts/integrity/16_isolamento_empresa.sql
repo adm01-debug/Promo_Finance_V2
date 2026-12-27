@@ -43,6 +43,9 @@
 -- logs_baixa_automatica, scim_tokens e user_filter_presets.
 -- logs_baixa_automatica, scim_tokens e user_filter_presets — todas ja triadas
 -- acima como corretas por desenho.
+--
+-- 2026-12-27: caiu de 6 para 4 porque 20261229160000_escopo_de_empresa_nas_regras.sql
+-- soma empresa_acessivel(empresa_id) em kpis_operacionais e user_filter_presets.
 \pset format unaligned
 \pset tuples_only on
 \pset fieldsep '\t'
@@ -75,8 +78,8 @@ fora_do_predicado AS (
 SELECT
   'rls.empresa_id_fora_do_predicado_unico'::text AS check,
   count(*)::text AS actual,
-  '6'::text AS expected,
-  CASE WHEN count(*) = 6 THEN 'pass' ELSE 'fail' END AS veredito,
+  '4'::text AS expected,
+  CASE WHEN count(*) = 4 THEN 'pass' ELSE 'fail' END AS veredito,
   COALESCE(
     string_agg(table_name, ', ' ORDER BY table_name),
     'nenhuma tabela fora do predicado'
