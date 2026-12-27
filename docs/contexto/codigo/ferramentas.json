@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3450)",
-   "SQL (1399)",
-   "Markdown (274)",
+   "TypeScript (3460)",
+   "SQL (1403)",
+   "Markdown (275)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
@@ -1477,15 +1477,15 @@
    "arquivos_md": 4
   },
   {
+   "pasta": "docs/contratos",
+   "arquivos_md": 4
+  },
+  {
    "pasta": "docs/migracao",
    "arquivos_md": 4
   },
   {
    "pasta": "docs/adr",
-   "arquivos_md": 3
-  },
-  {
-   "pasta": "docs/contratos",
    "arquivos_md": 3
   },
   {
@@ -1535,6 +1535,7 @@
    "APP_BASE_URL",
    "APP_PUBLIC_URL",
    "ASAAS_API_KEY",
+   "ASAAS_EMPRESA_ID",
    "ASAAS_WEBHOOK_TOKEN",
    "BITRIX24_ACCESS_TOKEN",
    "BITRIX24_CLIENT_ID",
@@ -1608,7 +1609,6 @@
    "ALLOWED_ORIGINS",
    "APP_BASE_URL",
    "APP_PUBLIC_URL",
-   "ASAAS_API_KEY",
    "ASAAS_WEBHOOK_TOKEN",
    "BITRIX24_ACCESS_TOKEN",
    "BITRIX24_CLIENT_ID",
@@ -1792,11 +1792,11 @@
   ],
   "hosts_externos": [
    {
-    "host": "api.resend.com",
-    "arquivos": 16
+    "host": "test.supabase.co",
+    "arquivos": 17
    },
    {
-    "host": "test.supabase.co",
+    "host": "api.resend.com",
     "arquivos": 16
    },
    {
@@ -1810,6 +1810,10 @@
    {
     "host": "exemplo.com",
     "arquivos": 9
+   },
+   {
+    "host": "api.asaas.com",
+    "arquivos": 7
    },
    {
     "host": "api.supabase.com",
@@ -1826,10 +1830,6 @@
    {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
     "arquivos": 6
-   },
-   {
-    "host": "api.asaas.com",
-    "arquivos": 5
    },
    {
     "host": "app.zappweb.app.br",
@@ -2534,7 +2534,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 55
+    "ocorrencias": 57
    },
    {
     "papel": "alert",
@@ -2550,7 +2550,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 20
+    "ocorrencias": 21
    },
    {
     "papel": "system",
@@ -2573,10 +2573,6 @@
     "ocorrencias": 7
    },
    {
-    "papel": "dialog",
-    "ocorrencias": 6
-   },
-   {
     "papel": "AMBOS",
     "ocorrencias": 5
    },
@@ -2587,6 +2583,10 @@
    {
     "papel": "progressbar",
     "ocorrencias": 5
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 4
    },
    {
     "papel": "group",
@@ -2629,11 +2629,19 @@
     "ocorrencias": 3
    },
    {
+    "papel": "diretora_financeira",
+    "ocorrencias": 3
+   },
+   {
     "papel": "manager",
     "ocorrencias": 3
    },
    {
     "papel": "RESPONSAVEL",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "analista_financeiro",
     "ocorrencias": 2
    },
    {
@@ -2658,10 +2666,6 @@
    },
    {
     "papel": "contador",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "diretora_financeira",
     "ocorrencias": 1
    },
    {

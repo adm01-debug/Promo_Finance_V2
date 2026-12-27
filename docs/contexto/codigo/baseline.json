@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa45a84cc7bb3f749021e2c92524e3048ef6503b",
+  "commit": "1f56842ed2ed6fd7e8bf4066aee06c59902ca1ff",
   "branch": "main",
-  "data_commit": "2026-12-27T13:49:44-03:00",
+  "data_commit": "2026-12-27T19:53:35Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1f56842",
+    "data": "2026-12-27",
+    "assunto": "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)"
+   },
+   {
+    "sha": "ab13161",
+    "data": "2026-12-27",
+    "assunto": "fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)"
+   },
+   {
+    "sha": "d9c2f35",
+    "data": "2026-12-27",
+    "assunto": "fix(asaas): cada empresa usa a própria conta (#1443)"
+   },
+   {
+    "sha": "3396f47",
+    "data": "2026-12-27",
+    "assunto": "feat: liga o cancelamento de transferência entre contas (#1421)"
+   },
    {
     "sha": "aa45a84",
     "data": "2026-12-27",
@@ -111,37 +131,17 @@
     "sha": "36b4287",
     "data": "2026-12-26",
     "assunto": "feat: mostra o fluxo de caixa realizado dia a dia (#1426)"
-   },
-   {
-    "sha": "4825c45",
-    "data": "2026-12-26",
-    "assunto": "feat: liga a edição de meta e corrige a criação recusada por falta de empresa (#1424)"
-   },
-   {
-    "sha": "34f9194",
-    "data": "2026-12-26",
-    "assunto": "fix: glossário busca e exibe a sigla do verbete (#1419)"
-   },
-   {
-    "sha": "4f5a5ac",
-    "data": "2026-12-26",
-    "assunto": "fix: catálogos fiscais informam a origem piloto, permitem nova tentativa e exigem UF no benefício (#1423)"
-   },
-   {
-    "sha": "46ab7a6",
-    "data": "2026-12-26",
-    "assunto": "feat: liga a edição de conta bancária (o item \"Editar\" não fazia nada) (#1415)"
    }
   ],
-  "arquivos_mudados_7d": 1229,
+  "arquivos_mudados_7d": 1258,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 277
+    "mudancas": 269
    },
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 265
+    "mudancas": 258
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 184
+    "mudancas": 182
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 178
+    "mudancas": 174
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 170
+    "mudancas": 157
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -169,23 +169,23 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 146
-   },
-   {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 143
+    "mudancas": 145
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 135
+    "mudancas": 138
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 137
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 95
+    "mudancas": 84
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/components/dashboard",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 62
+    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,18 +207,18 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 10
    },
    {
@@ -230,27 +230,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
@@ -258,28 +246,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Cobrancas.tsx",
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/copilot-global/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/decidir-regime/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "deno.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
@@ -290,11 +258,43 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "package.json",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/generate-env-manifest.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useConciliacaoTributaria.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Cobrancas.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Configuracoes.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
    }
   ],
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5527,
-  "arquivos_codigo": 3602,
-  "linhas_codigo": 604548,
+  "arquivos_total": 5542,
+  "arquivos_codigo": 3612,
+  "linhas_codigo": 605559,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 146,
-  "componentes": 1111,
-  "hooks": 358,
+  "componentes": 1112,
+  "hooks": 359,
   "edge_functions": 126,
-  "tabelas": 375,
-  "migrations": 1286,
+  "tabelas": 376,
+  "migrations": 1288,
   "cron_jobs": 42,
-  "testes": 1097,
+  "testes": 1106,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 274
+  "docs_md": 275
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -592,7 +592,7 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "arquivos": 1,
-   "linhas": 376
+   "linhas": 374
   },
   "scripts/generate-env-manifest.unit.mjs": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1295,
-   "linhas": 211939
+   "arquivos": 1300,
+   "linhas": 212196
   },
   "src/config": {
    "arquivos": 3,
@@ -724,11 +724,11 @@
   },
   "src/contexts": {
    "arquivos": 8,
-   "linhas": 1206
+   "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 503,
-   "linhas": 71269
+   "arquivos": 504,
+   "linhas": 71338
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 335,
-   "linhas": 54811
+   "arquivos": 336,
+   "linhas": 55133
   },
   "src/routes": {
    "arquivos": 20,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 530,
-   "linhas": 87922
+   "arquivos": 533,
+   "linhas": 88288
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -798,7 +798,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1551
+   "linhas": 1614
   },
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
@@ -886,7 +886,7 @@
   }
  ],
  "qualidade": {
-  "any": 418,
+  "any": 419,
   "console_log": 259,
   "ts_ignore": 2,
   "eslint_disable": 1,

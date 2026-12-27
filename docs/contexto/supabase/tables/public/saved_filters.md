@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -64,8 +64,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
-| WITH CHECK | `(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 
 ### `saved_filters_owner_all`
 
@@ -86,6 +86,16 @@
 | roles | authenticated |
 | USING | `((user_id = ( SELECT auth.uid() AS uid)) OR (is_shared AND (empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (saved_filters.shared_with_roles)))))))` |
 | WITH CHECK |  |
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 
 
 ## Triggers

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1111,
+ "total": 1112,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -561,6 +561,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AvisoFaixaSemAprovador.tsx",
+   "exports": [
+    "AvisoFaixaSemAprovador"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAuth",
+    "usePapeisAlcadaPagamento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6437,7 +6454,7 @@
     "PagarViaPixDialog"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 169,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useAsaas"
@@ -9819,7 +9836,7 @@
     "PixDashboardRealtime"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 297,
    "dominio": "components/pix-hub",
    "hooks_locais": [
     "useEmpresas",
@@ -11680,9 +11697,10 @@
     "FluxoInterEmpresas"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 256,
    "dominio": "components/tesouraria",
    "hooks_locais": [
+    "useCancelTransferencia",
     "useContasBancarias",
     "useEmpresas"
    ],
@@ -12897,7 +12915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -12984,7 +13002,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 618,
+   "usado_por": 619,
    "orfao": false
   },
   {
@@ -13115,12 +13133,14 @@
     "LogoutConfirmDialog"
    ],
    "export_default": "ConfirmDialog",
-   "linhas": 332,
+   "linhas": 276,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolveFoco"
+   ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -13131,9 +13151,11 @@
     "DeleteConfirmationDialog"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 222,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDevolveFoco"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 9,
@@ -14242,7 +14264,7 @@
     "EmpresaScopeProvider"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 257,
    "dominio": "contexts",
    "hooks_locais": [
     "useUserEmpresas"
@@ -14390,7 +14412,7 @@
     "AlcadaPagamentoAdmin"
    ],
    "export_default": "AlcadaPagamentoAdmin",
-   "linhas": 223,
+   "linhas": 226,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAtribuirPapelAlcada",
@@ -16182,7 +16204,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 7,
+   "linhas": 13,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

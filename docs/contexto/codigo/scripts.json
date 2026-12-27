@@ -627,7 +627,7 @@
   {
    "arquivo": "scripts/generate-env-manifest.mjs",
    "descricao": "* scripts/generate-env-manifest.mjs",
-   "linhas": 376,
+   "linhas": 374,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -961,7 +961,7 @@
   {
    "arquivo": "scripts/integrity/16_isolamento_empresa.sql",
    "descricao": null,
-   "linhas": 84,
+   "linhas": 87,
    "env": [],
    "npm_scripts": [],
    "workflows": [

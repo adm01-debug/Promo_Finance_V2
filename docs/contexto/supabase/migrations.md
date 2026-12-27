@@ -1290,3 +1290,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229110000 | [nota_credito_e_meta_com_data_de_alteracao](migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql) | 4 |
 | 20261229110100 | [duplicidade_diz_qual_conta](migrations/20261229110100_duplicidade_diz_qual_conta.sql) | 4 |
 | 20261229110200 | [codigo_de_barras_na_conta_a_pagar](migrations/20261229110200_codigo_de_barras_na_conta_a_pagar.sql) | 2 |
+| 20261229160000 | [escopo_de_empresa_nas_regras](migrations/20261229160000_escopo_de_empresa_nas_regras.sql) | 36 |
+| 20261229160050 | [papeis_so_de_leitura](migrations/20261229160050_papeis_so_de_leitura.sql) | 10 |

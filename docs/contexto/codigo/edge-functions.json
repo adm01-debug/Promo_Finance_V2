@@ -96,6 +96,8 @@
   "supabase/functions/_shared/app-url.ts",
   "supabase/functions/_shared/asaas-config.ts",
   "supabase/functions/_shared/asaas-config_test.ts",
+  "supabase/functions/_shared/asaas-conta.ts",
+  "supabase/functions/_shared/asaas-conta_test.ts",
   "supabase/functions/_shared/auth-guard.ts",
   "supabase/functions/_shared/auth-guard_test.ts",
   "supabase/functions/_shared/bitrix-estagios.ts",
@@ -461,7 +463,7 @@
    "nome": "asaas-proxy",
    "entrada": "supabase/functions/asaas-proxy/index.ts",
    "arquivos": 5,
-   "linhas": 1633,
+   "linhas": 1696,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -478,6 +480,7 @@
     "asaas_transfers",
     "clientes",
     "contas_receber",
+    "empresas",
     "user_empresas",
     "user_roles"
    ],
@@ -486,7 +489,6 @@
     "reservar_pix_fornecedor"
    ],
    "env": [
-    "ASAAS_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -502,6 +504,7 @@
    ],
    "usa_shared": [
     "asaas-config.ts",
+    "asaas-conta.ts",
     "auth-guard.ts",
     "comprovante-transferencia.ts",
     "cors.ts",
@@ -522,13 +525,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "asaas-webhook",
    "entrada": "supabase/functions/asaas-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 430,
+   "linhas": 434,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -548,6 +551,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "asaas-conta.ts",
     "auth-guard.ts",
     "comprovante-transferencia.ts",
     "cors.ts",

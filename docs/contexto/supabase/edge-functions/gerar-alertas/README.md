@@ -4,9 +4,9 @@
 |---|---|
 | nome | gerar-alertas |
 | status | ACTIVE |
-| versão | 180 |
+| versão | 181 |
 | verify_jwt | não |
-| entrypoint | file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-alertas/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-alertas/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-alertas |
 | fonte no repo | `supabase/functions/gerar-alertas/` |

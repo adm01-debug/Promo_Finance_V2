@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1286,
+ "migrations": 1288,
  "seeds": [],
  "avisos": [
-  "242 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -8445,6 +8445,12 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -8544,6 +8550,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can insert their own comments",
@@ -14387,6 +14399,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can delete budgets",
@@ -23022,6 +23040,7 @@
    },
    "usada_no_front": 14,
    "usada_em_edges": [
+    "asaas-proxy",
     "asaas-webhook",
     "calcular-health-score-operacional",
     "comparar-benchmark-setorial",
@@ -25738,6 +25757,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can create own conversations",
      "comando": "insert",
      "para": "public",
@@ -25775,6 +25800,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_expert_conversations_empresa_id",
+     "colunas": "empresa_id",
+     "unico": false
+    },
     {
      "nome": "idx_expert_conversations_user_id",
      "colunas": "user_id",
@@ -26164,6 +26194,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can manage their own extrato_bancario",
@@ -30597,6 +30633,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can view boleto history",
      "comando": "select",
      "para": "public",
@@ -32066,6 +32108,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can manage their own operational KPIs",
      "comando": "all",
      "para": "public",
@@ -32612,6 +32660,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can view their write-off logs",
@@ -42169,6 +42223,19 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "public": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "push_subscriptions": {
    "colunas": {
     "ativo": {
@@ -46435,6 +46502,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "users delete own subscriptions",
      "comando": "delete",
      "para": "public",
@@ -46644,6 +46717,12 @@
      "comando": "update",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -48642,6 +48721,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Solicitações visíveis ao solicitante ou financeiro+",
      "comando": "select",
      "para": "authenticated",
@@ -48830,6 +48915,12 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "solicitacoes_lgpd_admin_all",
@@ -50390,6 +50481,24 @@
     {
      "nome": "bloqueia_insert_direto_financeiro",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "comprovante_pix_so_servidor_apaga",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "comprovante_pix_so_servidor_insere",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "comprovante_pix_so_servidor_muda",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "restrictive"
     },
@@ -55231,6 +55340,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "Users can manage their own filter presets",
      "comando": "all",

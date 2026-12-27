@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -54,6 +54,16 @@
 | roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) = user_id)` |
 | WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1    FROM contas_receber x   WHERE (x.id = logs_baixa_automatica.conta_receber_id))))` |
+| WITH CHECK | `((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1    FROM contas_receber x   WHERE (x.id = logs_baixa_automatica.conta_receber_id))))` |
 
 
 ## Triggers

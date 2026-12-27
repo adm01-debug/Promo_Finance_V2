@@ -276,6 +276,11 @@
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/admin/AvisoFaixaSemAprovador.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/usePapeisAlcadaPagamento.ts"
+  ],
   "src/components/admin/BackfillEmpresaSection.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
@@ -6930,10 +6935,13 @@
   ],
   "src/components/tesouraria/FluxoInterEmpresas.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useFinancialData.ts",
+   "src/hooks/useFinancialOperations.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
@@ -7627,7 +7635,7 @@
   ],
   "src/components/ui/confirm-dialog.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/unsaved-guard.ts",
+   "src/components/ui/use-devolve-foco.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/confirmation-dialog.hooks.tsx": [
@@ -7635,7 +7643,7 @@
   ],
   "src/components/ui/confirmation-dialog.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/unsaved-guard.ts",
+   "src/components/ui/use-devolve-foco.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/context-menu.tsx": [
@@ -9439,6 +9447,7 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/brazilian-validators/cnpj.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useUsuarioTarefasId.ts": [
@@ -11392,6 +11401,7 @@
    "src/pages/fornecedores/FornecedoresTableRow.tsx"
   ],
   "src/pages/Index.tsx": [
+   "src/components/admin/AvisoFaixaSemAprovador.tsx",
    "src/components/dashboard/DashboardExecutivo.tsx"
   ],
   "src/pages/Integracoes.tsx": [
@@ -11719,6 +11729,7 @@
    "src/hooks/useFrontendErrorLogs.ts"
   ],
   "src/pages/admin/AlcadaPagamentoAdmin.tsx": [
+   "src/components/admin/AvisoFaixaSemAprovador.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -13580,6 +13591,7 @@
   ],
   "supabase/functions/asaas-proxy/index.ts": [
    "supabase/functions/_shared/asaas-config.ts",
+   "supabase/functions/_shared/asaas-conta.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/comprovante-transferencia.ts",
    "supabase/functions/_shared/cors.ts",
@@ -13597,6 +13609,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/asaas-webhook/index.ts": [
+   "supabase/functions/_shared/asaas-conta.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/comprovante-transferencia.ts",
    "supabase/functions/_shared/cors.ts",

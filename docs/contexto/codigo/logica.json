@@ -794,7 +794,7 @@
     "pages",
     "pages/tributario"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -1552,9 +1552,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/tributario",
+    "hooks",
     "lib/brazilian-validators"
    ],
    "coberto_por_testes": 0,
@@ -2913,7 +2914,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -11280,7 +11281,7 @@
    "papeis": [
     "dialog"
    ],
-   "usado_por": 20,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/command-palette",
     "components/contas-pagar",

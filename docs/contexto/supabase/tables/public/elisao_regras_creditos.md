@@ -68,7 +68,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((( SELECT auth.uid() AS uid) IS NOT NULL) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 
 ### `regras_creditos_admin`

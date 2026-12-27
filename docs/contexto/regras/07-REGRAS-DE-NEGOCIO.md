@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa45a84cc7` · branch `main` · 2026-12-27 19:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f56842ed2` · branch `main` · 2026-12-27 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +586 linhas — lista completa em `context.json` | | | | | | |
+| … +602 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -601,6 +601,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `expert_conversations` | `titulo` | obrigatório |
 | `expert_conversations` | `created_at` | default now() |
 | `expert_conversations` | `updated_at` | default now() |
+| `expert_conversations` | `empresa_id` | FK → empresas.id |
 | `expert_messages` | `id` | PK; default gen_random_uuid() |
 | `expert_messages` | `conversation_id` | FK → expert_conversations.id ON DELETE CASCADE |
 | `expert_messages` | `role` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| `feedback_conciliacao_ia` | `user_id` | FK → users.id |
-| … +2881 linhas — lista completa em `context.json` | | |
+| … +2891 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1560,14 +1560,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `bloqueado` | compara, escreve | `src/hooks/useSpedContabil.ts`<br>`supabase/functions/log-sped-bitrix24/index.ts` |
 | `status` | `calculado` | compara, escreve | `src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useIRPJCSLL.ts` |
 | `status` | `cancelada` | compara, filtra | `src/components/conciliacao/SessoesConciliacaoHistorico.tsx`<br>`src/components/nfe/NFePreview.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useNotasFiscaisLocais.ts`<br>`src/pages/NotasFiscais.tsx` |
-| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +33 |
+| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +35 |
 | `status` | `cancelled` | escreve | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `status` | `compensado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx` |
 | `status` | `complete` | compara, escreve | `src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/expert/DocumentAnalyzer.tsx` |
 | `status` | `completed` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>`supabase/functions/asaas-proxy/index.ts`<br>`supabase/functions/detectar-anomalias-financeiras/index.ts`<br>`supabase/functions/webhook-simulator/index.ts` |
 | `status` | `completo` | compara, escreve | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/WorkflowVisualizer.tsx` |
 | `status` | `conciliada` | compara | `src/components/conciliacao/ConciliacaoExport.tsx` |
-| `status` | `concluido` | compara | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/dashboard/PlanosAcaoPanel.tsx`<br>`src/components/reforma-tributaria/CronogramaTransicao.tsx` |
+| `status` | `concluido` | compara, filtra | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/dashboard/PlanosAcaoPanel.tsx`<br>`src/components/reforma-tributaria/CronogramaTransicao.tsx`<br>… +1 |
 | `status` | `configurando` | compara, escreve | `src/pages/Integracoes.tsx` |
 | `status` | `confirmada` | compara, escreve, filtra | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/atalhos.ts`<br>`src/components/admin/anomalias-review-queue/conflito.ts`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>… +2 |
 | `status` | `confirmado` | compara, escreve | `src/components/contabilidade/LancamentosTabConteudo.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
@@ -6142,6 +6142,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não foi possível copiar | `src/components/admin/AnomaliaDrillDownDrawer.tsx` |
 | Sem histórico para exportar | `src/components/admin/AnomaliaHistoricoSection.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/admin/AutomacoesTab.tsx` |
+| ; import { useAuth } from  | `src/components/admin/AvisoFaixaSemAprovador.tsx` |
 | Erro ao carregar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
 | Erro ao salvar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
 | Limpeza falhou: ${l.error_message ??  | `src/components/admin/ManutencaoBancoPanel.tsx` |
@@ -6275,8 +6276,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
-| … +1053 linhas — lista completa em `context.json` | |
+| … +1055 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6366,7 +6366,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8125 testes em 848 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8153 testes em 853 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6578,6 +6578,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts` | 12 | criarRegraCreditoSchema · aceita regra mínima e converte vazios em null · código: obrigatório, formato e unicidade (sem diferenciar caixa) · alíquota deve estar entre 0 e 100 e aceita vírgula … |
 | `src/pages/__tests__/ResetPassword.test.tsx` | 12 | ResetPassword (E-034) · usuário logado por senha (sem link de recuperação) vê  · sessão recente com amr %s (ex.: login SSO por magic link) vê  · evento PASSWORD_RECOVERY libera o formulário … |
 | `src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx` | 12 | RegrasCreditosTab · lista as regras com NCM, CST, alíquota e status · busca filtra a lista · mostra estado de carregamento, erro e vazio … |
+| `supabase/functions/asaas-webhook/index.test.ts` | 12 | Asaas Webhook: v1 inválido retorna 422 com header de versão · Asaas Webhook: v2 JSON malformado retorna 422 · Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber · Asaas Webhook: E-169 chave extra do payload real não vira 422 … |
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `supabase/functions/observabilidade-banco/index.test.ts` | 12 | sem papel admin: 403 e nenhum acesso ao repositório · GET é recusado com 405 · capturar_baseline devolve linhas capturadas · executar_rpc fora da lista permitida: 422 sem executar … |
 | `supabase/functions/upload-anexo/index.test.ts` | 12 | upload-anexo: 405 fora de POST · upload-anexo: anônimo não chega ao Zod nem ao banco · upload-anexo: corpo que não é multipart vira 422 (antes 500) · upload-anexo: ${nome} → ${status} ${codigo} … |
@@ -6608,7 +6609,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/_shared/carga-tributaria.test.ts` | 11 | carga: soma receita e tributo e devolve o percentual com uma decimal · carga: tributo zero com receita positiva devolve null, nao 0% · carga: receita zero devolve null em vez de dividir por zero · carga: lista vazia devolve null … |
 | `supabase/functions/_shared/nfe/__tests__/ibscbs_test.ts` | 11 | procNFe completo extrai item com CST, cClassTrib e CBS destacada · procNFe completo extrai o grupo IS do item · procNFe completo extrai os totais do grupo · resNFe (resumo) nao produz grupo IBS/CBS nem credito … |
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
-| `supabase/functions/asaas-webhook/index.test.ts` | 11 | Asaas Webhook: v1 inválido retorna 422 com header de versão · Asaas Webhook: v2 JSON malformado retorna 422 · Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber · Asaas Webhook: E-169 chave extra do payload real não vira 422 … |
 | `src/__tests__/validators.test.ts` | 10 | Validators · validateCPF · should return true for valid CPF · should return false for invalid CPF … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.dados.test.tsx` | 10 | PrevisaoInadimplencia — escala do score e atraso no historico · score 250 (escala 0-1000) pontua risco, e nao passa por cliente bom · score nulo e exibido como nao calculado, sem inventar 100 · titulo sem cadastro de cliente NAO derruba a previsao dos demais … |
 | `src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx` | 10 | ReguaEtapasEditor · lista as etapas com deslocamento, template e canal · mostra a linha do tempo e o histórico · ativa/desativa a etapa pelo switch … |
@@ -6670,7 +6670,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
-| … +548 linhas — lista completa em `context.json` | | |
+| … +553 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6875,6 +6875,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/functions/stress_test.ts` |
 | `asaas` | `supabase/functions/_shared/asaas-config.ts` |
 | `asaas` | `supabase/functions/_shared/asaas-config_test.ts` |
+| `asaas` | `supabase/functions/_shared/asaas-conta_test.ts` |
 | `asaas` | `supabase/functions/_shared/compat-harness.ts` |
 | `asaas` | `supabase/functions/_shared/comprovante-transferencia.ts` |
 | `asaas` | `supabase/functions/_shared/comprovante-transferencia_test.ts` |
@@ -6987,8 +6988,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_bitrix24_task` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_email` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_n8n_webhook` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +71 linhas — lista completa em `context.json` | |
+| … +74 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7158,8 +7158,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Apenas os ajustes de severidade crítica que motivaram o bloqueio. */ | `src/components/tributario/simulacao/ConfirmarSalvamentoAjustesDialog.tsx` |
 | Aplicável apenas ao Lucro Real (Lei 9.430/96 — opção irretratável no ano). | `src/components/tributario/simulacao/PeriodicidadeComparativoCard.tsx` |
 | Período de Vencimento */} | `src/components/ui/advanced-filters.tsx` |
-| Radix ou gerenciador ausente) não pode fechar os de baixo junto. | `src/components/ui/confirm-dialog.tsx` |
-| Radix ou gerenciador ausente) não pode fechar os de baixo junto. | `src/components/ui/confirmation-dialog.tsx` |
 | INPUT WITH VALIDATION | `src/components/ui/input.tsx` |
 | Confetti color palette (hex required by canvas-confetti library) | `src/components/ui/micro-interactions.helpers.ts` |
 | * O mínimo de um resultado do TanStack Query que o boundary lê | `src/components/ui/query-boundary.tsx` |
@@ -7294,4 +7292,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| … +948 linhas — lista completa em `context.json` | |
+| Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
+| * Limite padrão de conexões simultâneas contra o backend. */ | `src/hooks/useLancamentosContabeis.ts` |
+| … +946 linhas — lista completa em `context.json` | |

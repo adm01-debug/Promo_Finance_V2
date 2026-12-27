@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -62,6 +62,16 @@
 
 
 ## Policies (RLS)
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((conta_pagar_id IS NULL) OR (EXISTS ( SELECT 1    FROM contas_pagar x   WHERE (x.id = solicitacoes_aprovacao.conta_pagar_id))))` |
+| WITH CHECK | `((conta_pagar_id IS NULL) OR (EXISTS ( SELECT 1    FROM contas_pagar x   WHERE (x.id = solicitacoes_aprovacao.conta_pagar_id))))` |
 
 ### `solicitacoes_aprovacao_delete`
 

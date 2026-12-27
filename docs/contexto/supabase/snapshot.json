@@ -302,22 +302,22 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_FAILED"
+        "status": "RUNNING_MIGRATIONS"
       }
     ],
     "custom_hostname": null,
     "edge_functions": [
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/aceitar-convite/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/aceitar-convite/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "aceitar-convite",
         "slug": "aceitar-convite",
         "status": "ACTIVE",
-        "updated_at": 1797212074729,
+        "updated_at": 1798402874482,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -327,9 +327,9 @@
         "name": "analise-fluxo-ia",
         "slug": "analise-fluxo-ia",
         "status": "ACTIVE",
-        "updated_at": 1798200883337,
+        "updated_at": 1798402876057,
         "verify_jwt": false,
-        "version": 185
+        "version": 186
       },
       {
         "created_at": 1787655368587,
@@ -363,9 +363,9 @@
         "name": "api-keys-manage",
         "slug": "api-keys-manage",
         "status": "ACTIVE",
-        "updated_at": 1796105347774,
+        "updated_at": 1798402877586,
         "verify_jwt": false,
-        "version": 166
+        "version": 167
       },
       {
         "created_at": 1785325583131,
@@ -435,9 +435,9 @@
         "name": "bling-proxy",
         "slug": "bling-proxy",
         "status": "ACTIVE",
-        "updated_at": 1797444641540,
+        "updated_at": 1798402879156,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -483,9 +483,9 @@
         "name": "calculo-iva",
         "slug": "calculo-iva",
         "status": "ACTIVE",
-        "updated_at": 1797444646341,
+        "updated_at": 1798402880679,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -495,9 +495,9 @@
         "name": "categorizar-despesa",
         "slug": "categorizar-despesa",
         "status": "ACTIVE",
-        "updated_at": 1798200890818,
+        "updated_at": 1798402882271,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -507,9 +507,9 @@
         "name": "ci-security-gate-log",
         "slug": "ci-security-gate-log",
         "status": "ACTIVE",
-        "updated_at": 1796105379570,
+        "updated_at": 1798402883756,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -531,9 +531,9 @@
         "name": "comparar-benchmark-setorial",
         "slug": "comparar-benchmark-setorial",
         "status": "ACTIVE",
-        "updated_at": 1796105384598,
+        "updated_at": 1798402886411,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -555,9 +555,9 @@
         "name": "conciliacao-ia",
         "slug": "conciliacao-ia",
         "status": "ACTIVE",
-        "updated_at": 1798200894240,
+        "updated_at": 1798402888081,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -567,9 +567,9 @@
         "name": "conciliacao-proxy",
         "slug": "conciliacao-proxy",
         "status": "ACTIVE",
-        "updated_at": 1797444652671,
+        "updated_at": 1798402889660,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -579,9 +579,9 @@
         "name": "consulta-tributaria",
         "slug": "consulta-tributaria",
         "status": "ACTIVE",
-        "updated_at": 1796105395558,
+        "updated_at": 1798402891235,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -603,9 +603,9 @@
         "name": "convidar-contador",
         "slug": "convidar-contador",
         "status": "ACTIVE",
-        "updated_at": 1798200895963,
+        "updated_at": 1798402855958,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1789217313886,
@@ -627,9 +627,9 @@
         "name": "copilot-global",
         "slug": "copilot-global",
         "status": "ACTIVE",
-        "updated_at": 1798200897486,
+        "updated_at": 1798402893079,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -639,9 +639,9 @@
         "name": "copilot-tributario",
         "slug": "copilot-tributario",
         "status": "ACTIVE",
-        "updated_at": 1798200899357,
+        "updated_at": 1798402894686,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1796096211970,
@@ -651,9 +651,9 @@
         "name": "credito-analise",
         "slug": "credito-analise",
         "status": "ACTIVE",
-        "updated_at": 1797444658476,
+        "updated_at": 1798402854385,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1796096210067,
@@ -663,9 +663,9 @@
         "name": "credito-solicitacao",
         "slug": "credito-solicitacao",
         "status": "ACTIVE",
-        "updated_at": 1797444660105,
+        "updated_at": 1798402857639,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1787416826942,
@@ -675,9 +675,9 @@
         "name": "decidir-regime",
         "slug": "decidir-regime",
         "status": "ACTIVE",
-        "updated_at": 1798200900804,
+        "updated_at": 1798402859171,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -687,21 +687,21 @@
         "name": "detectar-anomalias-financeiras",
         "slug": "detectar-anomalias-financeiras",
         "status": "ACTIVE",
-        "updated_at": 1796105418944,
+        "updated_at": 1798402896225,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/digest-silenciamentos-erro/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/digest-silenciamentos-erro/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "digest-silenciamentos-erro",
         "slug": "digest-silenciamentos-erro",
         "status": "ACTIVE",
-        "updated_at": 1797212170781,
+        "updated_at": 1798402897727,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -723,33 +723,33 @@
         "name": "enviar-bitrix24-tributario",
         "slug": "enviar-bitrix24-tributario",
         "status": "ACTIVE",
-        "updated_at": 1798200902430,
+        "updated_at": 1798402899210,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/enviar-convite-organizacao/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-convite-organizacao/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "enviar-convite-organizacao",
         "slug": "enviar-convite-organizacao",
         "status": "ACTIVE",
-        "updated_at": 1797212188300,
+        "updated_at": 1798402900655,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/enviar-digest-conformidade/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/enviar-digest-conformidade/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "enviar-digest-conformidade",
         "slug": "enviar-digest-conformidade",
         "status": "ACTIVE",
-        "updated_at": 1797212195930,
+        "updated_at": 1798402902149,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -771,9 +771,9 @@
         "name": "enviar-sms-cobranca",
         "slug": "enviar-sms-cobranca",
         "status": "ACTIVE",
-        "updated_at": 1797444666511,
+        "updated_at": 1798402903653,
         "verify_jwt": false,
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1796950145796,
@@ -795,9 +795,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798200907839,
+        "updated_at": 1798402860966,
         "verify_jwt": false,
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1787655368587,
@@ -813,15 +813,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/executar-fechamento-tributario/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/executar-fechamento-tributario/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "executar-fechamento-tributario",
         "slug": "executar-fechamento-tributario",
         "status": "ACTIVE",
-        "updated_at": 1797212210615,
+        "updated_at": 1798402905156,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787410714411,
@@ -831,9 +831,9 @@
         "name": "executar-regua-cobranca",
         "slug": "executar-regua-cobranca",
         "status": "ACTIVE",
-        "updated_at": 1797444669303,
+        "updated_at": 1798402906666,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -843,9 +843,9 @@
         "name": "executar-relatorios",
         "slug": "executar-relatorios",
         "status": "ACTIVE",
-        "updated_at": 1797444670876,
+        "updated_at": 1798402908207,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -867,9 +867,9 @@
         "name": "exportar-sped-contribuicoes",
         "slug": "exportar-sped-contribuicoes",
         "status": "ACTIVE",
-        "updated_at": 1798200912644,
+        "updated_at": 1798402909667,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1785267975129,
@@ -891,21 +891,21 @@
         "name": "gerar-acoes-recomendadas",
         "slug": "gerar-acoes-recomendadas",
         "status": "ACTIVE",
-        "updated_at": 1798200915964,
+        "updated_at": 1798402911229,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-alertas/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-alertas/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "gerar-alertas",
         "slug": "gerar-alertas",
         "status": "ACTIVE",
-        "updated_at": 1797212239778,
+        "updated_at": 1798402913087,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -915,9 +915,9 @@
         "name": "gerar-alertas-dispatcher",
         "slug": "gerar-alertas-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797444677897,
+        "updated_at": 1798402914647,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -939,9 +939,9 @@
         "name": "gerar-dre-tributaria",
         "slug": "gerar-dre-tributaria",
         "status": "ACTIVE",
-        "updated_at": 1797444680615,
+        "updated_at": 1798402916116,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1785349108621,
@@ -951,9 +951,9 @@
         "name": "gerar-heatmap-tributario",
         "slug": "gerar-heatmap-tributario",
         "status": "ACTIVE",
-        "updated_at": 1798200917347,
+        "updated_at": 1798402917601,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -963,9 +963,9 @@
         "name": "gerar-pacote-evidencias",
         "slug": "gerar-pacote-evidencias",
         "status": "ACTIVE",
-        "updated_at": 1797444682174,
+        "updated_at": 1798402919246,
         "verify_jwt": true,
-        "version": 173
+        "version": 174
       },
       {
         "created_at": 1787655368587,
@@ -975,21 +975,21 @@
         "name": "gerar-pdf-tributario",
         "slug": "gerar-pdf-tributario",
         "status": "ACTIVE",
-        "updated_at": 1798200920215,
+        "updated_at": 1798402863854,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-relatorio-anual/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-relatorio-anual/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "gerar-relatorio-anual",
         "slug": "gerar-relatorio-anual",
         "status": "ACTIVE",
-        "updated_at": 1797212270407,
+        "updated_at": 1798402920847,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -999,9 +999,9 @@
         "name": "gerar-resumo-executivo-semanal",
         "slug": "gerar-resumo-executivo-semanal",
         "status": "ACTIVE",
-        "updated_at": 1798200921647,
+        "updated_at": 1798402922405,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1017,15 +1017,15 @@
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/gerar-snapshots-conformidade/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-snapshots-conformidade/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "gerar-snapshots-conformidade",
         "slug": "gerar-snapshots-conformidade",
         "status": "ACTIVE",
-        "updated_at": 1797212281909,
+        "updated_at": 1798402923949,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1035,9 +1035,9 @@
         "name": "gerar-sped-ecd",
         "slug": "gerar-sped-ecd",
         "status": "ACTIVE",
-        "updated_at": 1798200923849,
+        "updated_at": 1798402925425,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1047,9 +1047,9 @@
         "name": "gerar-sped-ecf",
         "slug": "gerar-sped-ecf",
         "status": "ACTIVE",
-        "updated_at": 1798200925299,
+        "updated_at": 1798402926928,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1083,9 +1083,9 @@
         "name": "guardar-xml-nfe-autorizada",
         "slug": "guardar-xml-nfe-autorizada",
         "status": "ACTIVE",
-        "updated_at": 1798200926760,
+        "updated_at": 1798402865469,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1787655368587,
@@ -1107,9 +1107,9 @@
         "name": "insights-relatorio",
         "slug": "insights-relatorio",
         "status": "ACTIVE",
-        "updated_at": 1798200928251,
+        "updated_at": 1798402928409,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -1119,9 +1119,9 @@
         "name": "log-sped-bitrix24",
         "slug": "log-sped-bitrix24",
         "status": "ACTIVE",
-        "updated_at": 1798200929654,
+        "updated_at": 1798402929994,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1131,9 +1131,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1798200931126,
+        "updated_at": 1798402866991,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1796815515081,
@@ -1167,9 +1167,9 @@
         "name": "monitorar-erros-frontend",
         "slug": "monitorar-erros-frontend",
         "status": "ACTIVE",
-        "updated_at": 1797444692362,
+        "updated_at": 1798402931487,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1203,9 +1203,9 @@
         "name": "nfe-upload-certificado",
         "slug": "nfe-upload-certificado",
         "status": "ACTIVE",
-        "updated_at": 1797444697131,
+        "updated_at": 1798402933108,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1215,9 +1215,9 @@
         "name": "nfe-vinculo-proxy",
         "slug": "nfe-vinculo-proxy",
         "status": "ACTIVE",
-        "updated_at": 1797444698639,
+        "updated_at": 1798402934594,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1239,9 +1239,9 @@
         "name": "notify-saved-filter",
         "slug": "notify-saved-filter",
         "status": "ACTIVE",
-        "updated_at": 1797444701635,
+        "updated_at": 1798402936134,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1796813552857,
@@ -1263,9 +1263,9 @@
         "name": "open-finance",
         "slug": "open-finance",
         "status": "ACTIVE",
-        "updated_at": 1796105529088,
+        "updated_at": 1798402937708,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -1275,9 +1275,9 @@
         "name": "overlay-rejeicoes-auditoria",
         "slug": "overlay-rejeicoes-auditoria",
         "status": "ACTIVE",
-        "updated_at": 1798309913143,
+        "updated_at": 1798402868453,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1798302576182,
@@ -1293,15 +1293,15 @@
       },
       {
         "created_at": 1785348804189,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/prever-carga-tributaria/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/prever-carga-tributaria/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "prever-carga-tributaria",
         "slug": "prever-carga-tributaria",
         "status": "ACTIVE",
-        "updated_at": 1797212328337,
+        "updated_at": 1798402939235,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1323,9 +1323,9 @@
         "name": "processar-nf-ocr",
         "slug": "processar-nf-ocr",
         "status": "ACTIVE",
-        "updated_at": 1798200937171,
+        "updated_at": 1798402940857,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655426108,
@@ -1335,9 +1335,9 @@
         "name": "processar-solicitacao-lgpd",
         "slug": "processar-solicitacao-lgpd",
         "status": "ACTIVE",
-        "updated_at": 1798200938781,
+        "updated_at": 1798402942399,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1347,9 +1347,9 @@
         "name": "projecao-reforma",
         "slug": "projecao-reforma",
         "status": "ACTIVE",
-        "updated_at": 1797444709627,
+        "updated_at": 1798402943891,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1796993754275,
@@ -1359,9 +1359,9 @@
         "name": "receber-venda-aprovada",
         "slug": "receber-venda-aprovada",
         "status": "ACTIVE",
-        "updated_at": 1796993754275,
+        "updated_at": 1798402869976,
         "verify_jwt": false,
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1787655368587,
@@ -1371,9 +1371,9 @@
         "name": "relatorio-diario-anomalias",
         "slug": "relatorio-diario-anomalias",
         "status": "ACTIVE",
-        "updated_at": 1798200940210,
+        "updated_at": 1798402945420,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1795611059706,
@@ -1383,9 +1383,9 @@
         "name": "reprocessar-creditos-ibscbs",
         "slug": "reprocessar-creditos-ibscbs",
         "status": "ACTIVE",
-        "updated_at": 1796105548017,
+        "updated_at": 1798402946872,
         "verify_jwt": false,
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1787655368587,
@@ -1419,9 +1419,9 @@
         "name": "sefaz-dfe-puxar",
         "slug": "sefaz-dfe-puxar",
         "status": "ACTIVE",
-        "updated_at": 1798200941639,
+        "updated_at": 1798402948431,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1431,9 +1431,9 @@
         "name": "sefaz-manifestar",
         "slug": "sefaz-manifestar",
         "status": "ACTIVE",
-        "updated_at": 1798200943436,
+        "updated_at": 1798402950066,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1443,9 +1443,9 @@
         "name": "send-device-alert",
         "slug": "send-device-alert",
         "status": "ACTIVE",
-        "updated_at": 1797444714506,
+        "updated_at": 1798402951686,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1455,9 +1455,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1797444716100,
+        "updated_at": 1798402953281,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1503,9 +1503,9 @@
         "name": "sincronizar-anomalia-bitrix24",
         "slug": "sincronizar-anomalia-bitrix24",
         "status": "ACTIVE",
-        "updated_at": 1798200944934,
+        "updated_at": 1798402954821,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1797027257665,
@@ -1539,9 +1539,9 @@
         "name": "sso-generate-metadata",
         "slug": "sso-generate-metadata",
         "status": "ACTIVE",
-        "updated_at": 1797444723952,
+        "updated_at": 1798402956233,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1551,9 +1551,9 @@
         "name": "sso-initiate",
         "slug": "sso-initiate",
         "status": "ACTIVE",
-        "updated_at": 1797444725437,
+        "updated_at": 1798402957657,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1569,15 +1569,15 @@
       },
       {
         "created_at": 1787418259817,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sso-test-login/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sso-test-login/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sso-test-login",
         "slug": "sso-test-login",
         "status": "ACTIVE",
-        "updated_at": 1797212417728,
+        "updated_at": 1798402959318,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1587,9 +1587,9 @@
         "name": "sso-validate-config",
         "slug": "sso-validate-config",
         "status": "ACTIVE",
-        "updated_at": 1797444728351,
+        "updated_at": 1798402960881,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1796095446834,
@@ -1599,9 +1599,9 @@
         "name": "sync-aliquota-referencia",
         "slug": "sync-aliquota-referencia",
         "status": "ACTIVE",
-        "updated_at": 1797444729784,
+        "updated_at": 1798402962331,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1795611011397,
@@ -1611,9 +1611,9 @@
         "name": "sync-catalogo-cclasstrib",
         "slug": "sync-catalogo-cclasstrib",
         "status": "ACTIVE",
-        "updated_at": 1797444731222,
+        "updated_at": 1798402963851,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1796095452029,
@@ -1623,9 +1623,9 @@
         "name": "sync-catalogo-ncm-nbs",
         "slug": "sync-catalogo-ncm-nbs",
         "status": "ACTIVE",
-        "updated_at": 1797444732725,
+        "updated_at": 1798402965416,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1796095454795,
@@ -1635,21 +1635,21 @@
         "name": "sync-fundamentacao-legal",
         "slug": "sync-fundamentacao-legal",
         "status": "ACTIVE",
-        "updated_at": 1797444734235,
+        "updated_at": 1798402966863,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1787655368587,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Promo_Finance_V2/docaud/supabase/functions/sync-profile-to-bitrix/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-profile-to-bitrix/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sync-profile-to-bitrix",
         "slug": "sync-profile-to-bitrix",
         "status": "ACTIVE",
-        "updated_at": 1797212424398,
+        "updated_at": 1798402968327,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1798200946203,
@@ -1659,9 +1659,9 @@
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798200946203,
+        "updated_at": 1798402871414,
         "verify_jwt": false,
-        "version": 3
+        "version": 4
       },
       {
         "created_at": 1798200947704,
@@ -1671,9 +1671,9 @@
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798200947704,
+        "updated_at": 1798402873083,
         "verify_jwt": false,
-        "version": 3
+        "version": 4
       },
       {
         "created_at": 1791907976432,
@@ -1695,9 +1695,9 @@
         "name": "validar-token-contador",
         "slug": "validar-token-contador",
         "status": "ACTIVE",
-        "updated_at": 1798200949156,
+        "updated_at": 1798402970189,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1719,9 +1719,9 @@
         "name": "verificar-conformidade-fiscal",
         "slug": "verificar-conformidade-fiscal",
         "status": "ACTIVE",
-        "updated_at": 1796105609180,
+        "updated_at": 1798402971653,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1796815519089,
@@ -1755,9 +1755,9 @@
         "name": "webhook-replay",
         "slug": "webhook-replay",
         "status": "ACTIVE",
-        "updated_at": 1797444739119,
+        "updated_at": 1798402973266,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1779,9 +1779,9 @@
         "name": "webhook-simulator",
         "slug": "webhook-simulator",
         "status": "ACTIVE",
-        "updated_at": 1796105618136,
+        "updated_at": 1798402974782,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1791,9 +1791,9 @@
         "name": "whatsapp-ai-analyzer",
         "slug": "whatsapp-ai-analyzer",
         "status": "ACTIVE",
-        "updated_at": 1798200950608,
+        "updated_at": 1798402976358,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1803,9 +1803,9 @@
         "name": "whatsapp-ia-proativo",
         "slug": "whatsapp-ia-proativo",
         "status": "ACTIVE",
-        "updated_at": 1798200952075,
+        "updated_at": 1798402977882,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -87959,7 +87959,7 @@
           "code": [
             {
               "file": "scripts/integrity/16_isolamento_empresa.sql",
-              "hits": 6
+              "hits": 7
             },
             {
               "file": "scripts/security/test-privilege-baseline.sql",
@@ -88078,7 +88078,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 122,
+          "code_total_files": 123,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -90885,9 +90885,13 @@
             {
               "file": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "67:gerar-alertas-pendencia-conciliacao-diario"
           ],
@@ -92625,7 +92629,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 64,
+          "code_total_files": 66,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",
@@ -92820,7 +92824,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 235,
+          "code_total_files": 237,
           "cron": [],
           "db": [
             "private.vincular_criador_empresa",
@@ -92881,6 +92885,7 @@
             "public.snapshot_table_bloat",
             "public.solicitacao_aprovacao_visivel",
             "public.toggle_cron_job",
+            "public.user_role_in_empresa",
             "public.webhook_replay"
           ],
           "triggers": [],
@@ -94910,9 +94915,13 @@
             {
               "file": "supabase/migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -95906,9 +95915,13 @@
             {
               "file": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.trigger_log_receber_status_change"
@@ -95922,7 +95935,7 @@
         ],
         "definition": null,
         "definition_sha": "43e44cc215b3336d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -95975,9 +95988,13 @@
             {
               "file": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.trigger_log_receber_status_change"
@@ -101519,7 +101536,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "0d4f42a939d9af56",
+        "definition_sha": "97e87e129bca3cd8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -103377,7 +103394,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "asaas_transfers"
         },
@@ -129527,6 +129544,18 @@
         "statements": 2,
         "statements_sha": "8abef9b32b1051be",
         "version": "20261229110200"
+      },
+      {
+        "name": "escopo_de_empresa_nas_regras",
+        "statements": 36,
+        "statements_sha": "9a42f18def2801f7",
+        "version": "20261229160000"
+      },
+      {
+        "name": "papeis_so_de_leitura",
+        "statements": 10,
+        "statements_sha": "e591c18cadfaf44d",
+        "version": "20261229160050"
       }
     ],
     "policies": [
@@ -129627,6 +129656,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acoes_recomendadas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acoes_recomendadas",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acoes_recomendadas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -129649,6 +129714,42 @@
         "table": "acordos_parcelamento",
         "using": "((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))",
         "with_check": "((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acordos_parcelamento",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acordos_parcelamento",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acordos_parcelamento",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -129783,6 +129884,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_preditivos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_preditivos",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_preditivos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -129792,6 +129929,42 @@
         "schema": "public",
         "table": "alertas_tributarios",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_tributarios",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_tributarios",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas_tributarios",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -130071,6 +130244,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "anexos_financeiros",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "anexos_financeiros",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "anexos_financeiros",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "anomalia_runs_owner_or_admin_select",
         "permissive": "PERMISSIVE",
@@ -130179,6 +130388,18 @@
         "with_check": "(auth.uid() = user_id)"
       },
       {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))"
+      },
+      {
         "cmd": "INSERT",
         "name": "Users can insert their own comments",
         "permissive": "PERMISSIVE",
@@ -130201,6 +130422,18 @@
         "table": "aprovacao_comentarios",
         "using": "((solicitacao_id IN ( SELECT solicitacoes_aprovacao.id\n   FROM solicitacoes_aprovacao\n  WHERE ((solicitacoes_aprovacao.solicitado_por = ( SELECT auth.uid() AS uid)) OR (solicitacoes_aprovacao.aprovado_por = ( SELECT auth.uid() AS uid))))) OR (user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "aprovacao_comentarios",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))"
       },
       {
         "cmd": "DELETE",
@@ -130380,7 +130613,7 @@
         "schema": "public",
         "table": "asaas_config",
         "using": null,
-        "with_check": "(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))"
+        "with_check": "(empresa_acessivel(empresa_id) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
       },
       {
         "cmd": "SELECT",
@@ -130391,7 +130624,7 @@
         ],
         "schema": "public",
         "table": "asaas_config",
-        "using": "(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))",
+        "using": "(empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]))",
         "with_check": null
       },
       {
@@ -130415,8 +130648,8 @@
         ],
         "schema": "public",
         "table": "asaas_config",
-        "using": "(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.role = 'admin'::app_role)))))",
-        "with_check": "(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))"
+        "using": "(empresa_acessivel(empresa_id) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "with_check": "(empresa_acessivel(empresa_id) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
       },
       {
         "cmd": "SELECT",
@@ -131163,6 +131396,54 @@
         "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(company_id))"
       },
       {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "budgets",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "budgets",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "budgets",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "budgets",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "catalogo_aliquota_referencia_select_authenticated",
         "permissive": "PERMISSIVE",
@@ -131319,6 +131600,42 @@
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "categorias",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "categorias",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "categorias",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "centros_custo_empresa_select",
         "permissive": "PERMISSIVE",
@@ -131449,6 +131766,42 @@
         "table": "clientes",
         "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clientes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clientes",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clientes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -131607,6 +131960,42 @@
         "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "configuracoes_duplicidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "configuracoes_duplicidade",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "configuracoes_duplicidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "conformidade_snapshots_empresa_insert",
         "permissive": "PERMISSIVE",
@@ -131653,6 +132042,42 @@
         "table": "conformidade_snapshots",
         "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "conformidade_snapshots",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "conformidade_snapshots",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "conformidade_snapshots",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -131736,6 +132161,42 @@
         "schema": "public",
         "table": "contratos",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contratos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contratos",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contratos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -131847,6 +132308,42 @@
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_definitions",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_definitions",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_definitions",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Custom field values scoped by definition empresa",
         "permissive": "PERMISSIVE",
@@ -131857,6 +132354,42 @@
         "table": "custom_field_values",
         "using": "(EXISTS ( SELECT 1\n   FROM custom_field_definitions d\n  WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(d.empresa_id)))))",
         "with_check": "(EXISTS ( SELECT 1\n   FROM custom_field_definitions d\n  WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(d.empresa_id)))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_values",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_values",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_values",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -132003,6 +132536,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "divergencias_conciliacao",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "divergencias_conciliacao",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "divergencias_conciliacao",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "edge_function_logs_admin_select",
         "permissive": "PERMISSIVE",
@@ -132025,6 +132594,42 @@
         "table": "elisao_alertas",
         "using": "empresa_acessivel(empresa_id)",
         "with_check": "empresa_acessivel(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_alertas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_alertas",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_alertas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "UPDATE",
@@ -132075,6 +132680,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_creditos_auditoria",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_creditos_auditoria",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_creditos_auditoria",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "elisao_regras_creditos_admin",
         "permissive": "PERMISSIVE",
@@ -132083,7 +132724,7 @@
         ],
         "schema": "public",
         "table": "elisao_regras_creditos",
-        "using": "((( SELECT auth.uid() AS uid) IS NOT NULL) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
@@ -132135,6 +132776,42 @@
         "with_check": "empresa_acessivel(empresa_id)"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_simulacoes_regime",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_simulacoes_regime",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_simulacoes_regime",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Users can manage company action tasks",
         "permissive": "PERMISSIVE",
@@ -132144,6 +132821,42 @@
         "schema": "public",
         "table": "elisao_tarefas_acionaveis",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -132325,6 +133038,42 @@
         "table": "entregas_obrigacoes",
         "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entregas_obrigacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entregas_obrigacoes",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entregas_obrigacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -132519,6 +133268,42 @@
         "with_check": "(EXISTS ( SELECT 1\n   FROM verificacoes_conformidade vc\n  WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(vc.empresa_id)))))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "evidencias_pacotes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "evidencias_pacotes",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "evidencias_pacotes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Owner manage execucoes",
         "permissive": "PERMISSIVE",
@@ -132543,6 +133328,42 @@
         "with_check": "empresa_acessivel(empresa_id)"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "execucoes_cobranca",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "execucoes_cobranca",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "execucoes_cobranca",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "execucoes_regua_select",
         "permissive": "PERMISSIVE",
@@ -132565,6 +133386,18 @@
         "table": "expert_conversations",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "expert_conversations",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "INSERT",
@@ -132613,6 +133446,18 @@
         "table": "extrato_bancario",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "extrato_bancario",
+        "using": "((conta_bancaria_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_bancarias x\n  WHERE (x.id = extrato_bancario.conta_bancaria_id))))",
+        "with_check": "((conta_bancaria_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_bancarias x\n  WHERE (x.id = extrato_bancario.conta_bancaria_id))))"
       },
       {
         "cmd": "SELECT",
@@ -132819,6 +133664,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fluxos_aprovacao_niveis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fluxos_aprovacao_niveis",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fluxos_aprovacao_niveis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "folha_pagamento_insert_financeiro",
         "permissive": "PERMISSIVE",
@@ -132888,6 +133769,42 @@
         "schema": "public",
         "table": "formas_pagamento",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "formas_pagamento",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "formas_pagamento",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "formas_pagamento",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -133323,6 +134240,42 @@
         "with_check": "empresa_acessivel(empresa_id)"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -133332,6 +134285,42 @@
         "schema": "public",
         "table": "historico_cobranca_whatsapp",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca_whatsapp",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca_whatsapp",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobranca_whatsapp",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -133357,6 +134346,18 @@
         "table": "historico_cobrancas_boletos",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "historico_cobrancas_boletos",
+        "using": "(((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_receber x\n  WHERE (x.id = historico_cobrancas_boletos.conta_receber_id)))) AND ((boleto_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM boletos x\n  WHERE (x.id = historico_cobrancas_boletos.boleto_id)))))",
+        "with_check": "(((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_receber x\n  WHERE (x.id = historico_cobrancas_boletos.conta_receber_id)))) AND ((boleto_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM boletos x\n  WHERE (x.id = historico_cobrancas_boletos.boleto_id)))))"
       },
       {
         "cmd": "INSERT",
@@ -133649,6 +134650,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "kpis_operacionais",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
         "name": "Lancamentos scoped by empresa",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -133658,6 +134671,42 @@
         "table": "lancamentos_contabeis",
         "using": "(empresa_acessivel(empresa_id) AND ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true))))))",
         "with_check": "(empresa_acessivel(empresa_id) AND ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true))))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lancamentos_contabeis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lancamentos_contabeis",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lancamentos_contabeis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -133721,6 +134770,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "logs_baixa_automatica",
+        "using": "((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_receber x\n  WHERE (x.id = logs_baixa_automatica.conta_receber_id))))",
+        "with_check": "((conta_receber_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_receber x\n  WHERE (x.id = logs_baixa_automatica.conta_receber_id))))"
+      },
+      {
+        "cmd": "ALL",
         "name": "logs_retro_owner_all",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -133741,6 +134802,42 @@
         "schema": "public",
         "table": "metas_financeiras",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "metas_financeiras",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "metas_financeiras",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "metas_financeiras",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -133972,6 +135069,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nfe_recebidas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nfe_recebidas",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nfe_recebidas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Operacional+ can manage notas_fiscais",
         "permissive": "PERMISSIVE",
@@ -134126,6 +135259,42 @@
         "table": "operacoes_icms",
         "using": "empresa_acessivel(empresa_id)",
         "with_check": "empresa_acessivel(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "operacoes_icms",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "operacoes_icms",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "operacoes_icms",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -134560,6 +135729,42 @@
         "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partidas_contabeis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partidas_contabeis",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partidas_contabeis",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Admins and managers can view reset requests",
         "permissive": "PERMISSIVE",
@@ -134824,6 +136029,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "plano_contas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "plano_contas",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "plano_contas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "planos_acao_owner",
         "permissive": "PERMISSIVE",
@@ -135026,6 +136267,42 @@
         "table": "projecoes_reforma",
         "using": "empresa_acessivel(empresa_id)",
         "with_check": "empresa_acessivel(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "projecoes_reforma",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "projecoes_reforma",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "projecoes_reforma",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -135328,6 +136605,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_simulados",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_simulados",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_simulados",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -135337,6 +136650,42 @@
         "schema": "public",
         "table": "regimes_tributarios",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_tributarios",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_tributarios",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regimes_tributarios",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -135364,6 +136713,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_conciliacao",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_conciliacao",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_conciliacao",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "regras_contab_select",
         "permissive": "PERMISSIVE",
@@ -135388,6 +136773,42 @@
         "with_check": "(empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'contador'::app_role)))"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_contabilizacao_automatica",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_contabilizacao_automatica",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_contabilizacao_automatica",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -135400,6 +136821,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_duplicidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_duplicidade",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_duplicidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
@@ -135409,6 +136866,42 @@
         "schema": "public",
         "table": "regras_roteamento_financeiro",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_roteamento_financeiro",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_roteamento_financeiro",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regras_roteamento_financeiro",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -135493,6 +136986,42 @@
         "schema": "public",
         "table": "regua_cobranca_status",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regua_cobranca_status",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regua_cobranca_status",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "regua_cobranca_status",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -135601,6 +137130,42 @@
         "schema": "public",
         "table": "resumos_executivos_semanais",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "resumos_executivos_semanais",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "resumos_executivos_semanais",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "resumos_executivos_semanais",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -135845,6 +137410,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "saved_filter_subscriptions",
+        "using": "(EXISTS ( SELECT 1\n   FROM saved_filters x\n  WHERE (x.id = saved_filter_subscriptions.saved_filter_id)))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM saved_filters x\n  WHERE (x.id = saved_filter_subscriptions.saved_filter_id)))"
+      },
+      {
+        "cmd": "ALL",
         "name": "saved_filters_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -135852,8 +137429,8 @@
         ],
         "schema": "public",
         "table": "saved_filters",
-        "using": "(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
-        "with_check": "(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "ALL",
@@ -135878,6 +137455,18 @@
         "table": "saved_filters",
         "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (is_shared AND (empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1\n   FROM user_roles ur\n  WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (saved_filters.shared_with_roles)))))))",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "saved_filters",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "SELECT",
@@ -136024,6 +137613,42 @@
         "with_check": "empresa_acessivel(empresa_id)"
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacao_tributos_detalhados",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacao_tributos_detalhados",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacao_tributos_detalhados",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "simulacoes_acesso",
         "permissive": "PERMISSIVE",
@@ -136034,6 +137659,42 @@
         "table": "simulacoes",
         "using": "empresa_acessivel(empresa_id)",
         "with_check": "empresa_acessivel(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacoes",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -136058,6 +137719,18 @@
         "table": "slow_query_alerts",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_aprovacao",
+        "using": "((conta_pagar_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_pagar x\n  WHERE (x.id = solicitacoes_aprovacao.conta_pagar_id))))",
+        "with_check": "((conta_pagar_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM contas_pagar x\n  WHERE (x.id = solicitacoes_aprovacao.conta_pagar_id))))"
       },
       {
         "cmd": "DELETE",
@@ -136109,6 +137782,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_lgpd",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
+      },
+      {
+        "cmd": "ALL",
         "name": "solicitacoes_lgpd_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -136116,8 +137801,8 @@
         ],
         "schema": "public",
         "table": "solicitacoes_lgpd",
-        "using": "(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
-        "with_check": "(empresa_acessivel(empresa_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "INSERT",
@@ -136141,6 +137826,42 @@
         "schema": "public",
         "table": "solicitacoes_lgpd",
         "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sped_contabil_arquivos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sped_contabil_arquivos",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sped_contabil_arquivos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -136237,6 +137958,42 @@
         "schema": "public",
         "table": "split_payment_transacoes",
         "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "split_payment_transacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "split_payment_transacoes",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "split_payment_transacoes",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -136720,6 +138477,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "transferencias",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "transferencias",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "transferencias",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "admin_all",
         "permissive": "PERMISSIVE",
@@ -136946,6 +138739,18 @@
         "table": "user_filter_presets",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_filter_presets",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "INSERT",
@@ -137188,6 +138993,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "vendedores",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "vendedores",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "vendedores",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Access by empresa_id",
         "permissive": "PERMISSIVE",
@@ -137197,6 +139038,42 @@
         "schema": "public",
         "table": "verificacoes_conformidade",
         "using": "empresa_acessivel(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "verificacoes_conformidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "verificacoes_conformidade",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "verificacoes_conformidade",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
       {
@@ -137440,6 +139317,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_conversas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_conversas",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_conversas",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Admin/financeiro visualiza tax reports",
         "permissive": "PERMISSIVE",
@@ -137534,6 +139447,42 @@
         "table": "objects",
         "using": null,
         "with_check": "(bucket_id <> 'financeiro'::text)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "comprovante_pix_so_servidor_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "(bucket_id <> 'comprovantes-financeiro'::text)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "comprovante_pix_so_servidor_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "(bucket_id <> 'comprovantes-financeiro'::text)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "comprovante_pix_so_servidor_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "(bucket_id <> 'comprovantes-financeiro'::text)",
+        "with_check": "(bucket_id <> 'comprovantes-financeiro'::text)"
       },
       {
         "cmd": "DELETE",

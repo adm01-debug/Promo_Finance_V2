@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa45a84cc7bb3f749021e2c92524e3048ef6503b",
+  "sha": "1f56842ed2ed6fd7e8bf4066aee06c59902ca1ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 19:35 UTC",
-  "files_total": 5560,
-  "code_files": 5002,
-  "code_lines": 726174
+  "generated_at": "2026-12-27 21:08 UTC",
+  "files_total": 5575,
+  "code_files": 5016,
+  "code_lines": 727585
  },
  "version": "1.3.2",
- "facts_hash": "acdf874e1fe81508",
+ "facts_hash": "d131c93358ff6e04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1917,
-   ".tsx": 1532,
-   ".sql": 1399,
+   ".ts": 1922,
+   ".tsx": 1537,
+   ".sql": 1403,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -3951,10 +3951,10 @@
      },
      {
       "name": "empresa_id",
-      "type": "string | null",
-      "fk": "",
+      "type": "uuid REFERENCES public.empresas(id)",
+      "fk": "empresas.id",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
      },
      {
       "name": "last_message_at",
@@ -34373,6 +34373,134 @@
     "comment": "",
     "origin": "migration"
    },
+   "_m": {
+    "columns": [
+     {
+      "name": "emp",
+      "type": "char(1)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "empresa",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "dono",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "cli",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "cr",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "cp",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "banco",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "sol",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "filtro",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "def",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "prov",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     },
+     {
+      "name": "chave",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_t": {
+    "columns": [
+     {
+      "name": "tabela",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "colunas",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "valores",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "coluna",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_k": {
     "columns": [
      {
@@ -38692,9 +38820,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(SELECT auth.uid()) IS NOT NULL OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "regras_creditos_admin",
@@ -40332,9 +40460,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "saved_filters_owner_all",
@@ -40452,9 +40580,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "solicitacoes_lgpd_user_insert",
@@ -42042,9 +42170,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro', 'contador') )",
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
     "check": "",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_insert_admin",
@@ -42053,8 +42181,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "check": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_update_admin",
@@ -42062,9 +42190,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "check": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_delete_admin",
@@ -43265,6 +43393,166 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "src": "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "expert_conversations",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "kpis_operacionais",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "user_filter_presets",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "extrato_bancario",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)",
+    "check": "conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "historico_cobrancas_boletos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND (boleto_id IS NULL OR EXISTS (SELECT 1 FROM public.boletos x WHERE x.id = boleto_id))",
+    "check": "(conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND (boleto_id IS NULL OR EXISTS (SELECT 1 FROM public.boletos x WHERE x.id = boleto_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "logs_baixa_automatica",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)",
+    "check": "conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)",
+    "check": "conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "saved_filter_subscriptions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)",
+    "check": "EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "budgets",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessivel(company_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessivel(company_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "saved_filters",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "solicitacoes_lgpd",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "aprovacao_comentarios",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "aprovacao_assinaturas",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_insere",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "bucket_id <> 'comprovantes-financeiro'",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_muda",
+    "table": "storage.objects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "bucket_id <> 'comprovantes-financeiro'",
+    "check": "bucket_id <> 'comprovantes-financeiro'",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_apaga",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "bucket_id <> 'comprovantes-financeiro'",
+    "check": "",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -47110,12 +47398,12 @@
    },
    "user_role_in_empresa": {
     "args": "_user_id uuid, _empresa_id uuid",
-    "returns": "public.app_role",
+    "returns": "app_role",
     "lang": "sql",
-    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true LIMIT 1;",
+    "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true AND ((SELECT auth.role()) = 'service_role' OR _user_id = (SELECT auth.uid()) OR (public.has_role((SELECT auth.uid()), 'admin'::public.app_role))) LIMIT 1;",
     "raises": [],
     "tables": [
      "user_empresas"
@@ -53845,10 +54133,10 @@
     "args": "p_quem text, p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_uid text := CASE p_quem WHEN 'servico' THEN '' ELSE (SELECT to_jsonb(f) ->> p_quem FROM _fx f) END; v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END; v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true), set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true); EXECUTE format('SET LOCAL ROLE %I', v_role); EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true) …",
+    "body": "DECLARE v_uid text := (SELECT to_jsonb(f) ->> p_quem FROM _fx f); v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); RETURN 'ok ' || v_n; EXCEPTION WHEN OTHERS THEN RETURN CASE WHEN SQLSTATE = '42501' THEN 'recusado' ELSE SQLSTATE || ' ' || SQLERRM END; END",
     "raises": [],
     "tables": [
      "_fx"
@@ -53997,6 +54285,50 @@
     "raises": [],
     "tables": []
    },
+   "linha": {
+    "args": "p_tabela text, p_emp text, p_quem text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v text; m _m%ROWTYPE; BEGIN SELECT * INTO m FROM _m WHERE emp = p_emp; SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, valores) INTO v FROM _t WHERE tabela = p_tabela; v := replace(replace(v, '{E}', quote_literal(m.empresa) || '::uuid'), '{U}', quote_literal((SELECT to_jsonb(f) ->> p_quem FROM _fx f)) || '::uuid'); RETURN replace(replace(replace(replace(replace(replace(v, '{def}', quote_literal(m.def) || '::uuid'), '{banco}', quote_literal(m.banco) || '::uuid'), '{cr}', quote_literal(m.cr) || '::uuid'), '{sol}', quote_literal(m.sol) || '::uuid'), '{filtro}', quote_literal(m.filtro) || '::uuid'), '{cli}', quote_literal(m.cli) || '::uuid') || '' ; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_m",
+     "_t",
+     "m",
+     "public",
+     "v"
+    ]
+   },
+   "grava": {
+    "args": "p_tabela text, p_emp text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, replace(pg_temp.linha(p_tabela, p_emp, p_quem), '{prov}', quote_literal((SELECT prov FROM _m WHERE emp = p_emp)) || '::uuid'))",
+    "raises": [],
+    "tables": [
+     "_m"
+    ]
+   },
+   "da_b": {
+    "args": "p_tabela text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN p_tabela = 'budgets' THEN 'company_id = ' || quote_literal(empresa) WHEN p_tabela = 'custom_field_values' THEN 'definition_id = ' || quote_literal(def) WHEN p_tabela = 'extrato_bancario' THEN 'conta_bancaria_id = ' || quote_literal(banco) WHEN p_tabela IN ('historico_cobrancas_boletos', 'logs_baixa_automatica') THEN 'conta_receber_id = ' || quote_literal(cr) WHEN p_tabela = 'aprovacao_comentarios' THEN 'solicitacao_id = ' || quote_literal(sol) WHEN p_tabela = 'saved_filter_subscriptions' THEN 'saved_filter_id = ' || quote_literal(filtro) WHEN p_tabela LIKE 'portal_cliente%' THEN 'cliente_id = ' || quote_literal(cli) WHEN p_tabela = 'sso_sandbox_runs' THEN 'provider_id = ' || …",
+    "raises": [],
+    "tables": [
+     "_m"
+    ]
+   },
    "outro": {
     "args": "p_empresa uuid, p_venc date, p_com_forn boolean, p_chave text",
     "returns": "text",
@@ -54138,6 +54470,33 @@
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
     "raises": [],
     "tables": []
+   },
+   "insere": {
+    "args": "p text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, replace(replace(valores, '{E}', quote_literal(e) || '::uuid'), '{U}', quote_literal(to_jsonb(f) ->> p_quem) || '::uuid')) FROM _t, _fx f WHERE tabela = p",
+    "raises": [],
+    "tables": [
+     "_t",
+     "public"
+    ]
+   },
+   "onde": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE p WHEN 'budgets' THEN 'company_id' ELSE 'empresa_id' END || ' = ' || quote_literal(e) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
    },
    "como_usuario": {
     "args": "p_uid uuid",
@@ -62422,6 +62781,14 @@
     "src": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql"
    },
    {
+    "name": "idx_expert_conversations_empresa_id",
+    "table": "expert_conversations",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -64572,6 +64939,8 @@
    "supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql",
    "supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql",
    "supabase/migrations/20261229110200_codigo_de_barras_na_conta_a_pagar.sql",
+   "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+   "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -64586,6 +64955,7 @@
    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
+   "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
    "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
@@ -64602,6 +64972,7 @@
    "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
    "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+   "supabase/tests/sql/papeis_so_de_leitura.test.sql",
    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -64927,7 +65298,8 @@
    "devolucoes_sinal_historico": "enabled",
    "tarefa_ferias": "enabled",
    "chave_mestra_registro": "enabled",
-   "chave_mestra_alvo": "enabled"
+   "chave_mestra_alvo": "enabled",
+   "storage.objects": "enabled"
   },
   "grants": [
    {
@@ -79301,6 +79673,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "asaas_transfers",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -83290,6 +83686,59 @@
     "tabelas": []
    },
    {
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
+    "tabelas": [
+     "acoes_recomendadas",
+     "acordos_parcelamento",
+     "alertas_preditivos",
+     "alertas_tributarios",
+     "anexos_financeiros",
+     "budgets",
+     "categorias",
+     "clientes",
+     "configuracoes_duplicidade",
+     "conformidade_snapshots",
+     "contratos",
+     "custom_field_definitions",
+     "custom_field_values",
+     "divergencias_conciliacao",
+     "elisao_alertas",
+     "elisao_creditos_auditoria",
+     "elisao_simulacoes_regime",
+     "elisao_tarefas_acionaveis",
+     "entregas_obrigacoes",
+     "evidencias_pacotes",
+     "execucoes_cobranca",
+     "fluxos_aprovacao_niveis",
+     "formas_pagamento",
+     "historico_cobranca",
+     "historico_cobranca_whatsapp",
+     "lancamentos_contabeis",
+     "metas_financeiras",
+     "nfe_recebidas",
+     "operacoes_icms",
+     "partidas_contabeis",
+     "plano_contas",
+     "projecoes_reforma",
+     "regimes_simulados",
+     "regimes_tributarios",
+     "regras_conciliacao",
+     "regras_contabilizacao_automatica",
+     "regras_duplicidade",
+     "regras_roteamento_financeiro",
+     "regua_cobranca_status",
+     "resumos_executivos_semanais",
+     "simulacao_tributos_detalhados",
+     "simulacoes",
+     "sped_contabil_arquivos",
+     "split_payment_transacoes",
+     "transferencias",
+     "vendedores",
+     "verificacoes_conformidade",
+     "whatsapp_conversas"
+    ]
+   },
+   {
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "tabelas": []
    }
@@ -83531,7 +83980,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -83667,7 +84116,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 180
+    "deps_count": 181
    },
    {
     "path": "",
@@ -83851,7 +84300,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -83936,6 +84385,8 @@
      "itens_lista_iss",
      "metas_financeiras",
      "ncms",
+     "papeis_alcada_pagamento",
+     "profiles",
      "protocolos_st_ncms",
      "protocolos_st_ufs",
      "recomendacoes_metas_ia",
@@ -83963,7 +84414,7 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 137
+    "deps_count": 140
    },
    {
     "path": "/admin/edge-health",
@@ -84058,7 +84509,7 @@
      "registrar_auditoria_config",
      "resolve_integrity_alert"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "/alertas",
@@ -84078,7 +84529,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "/aprovacoes",
@@ -84101,7 +84552,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "/asaas",
@@ -84139,7 +84590,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/audit-logs",
@@ -84304,7 +84755,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "/centro-custos",
@@ -84351,7 +84802,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "/cobrancas",
@@ -84400,7 +84851,7 @@
      "registrar_auditoria_config",
      "registrar_evento_cobranca"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "/compras",
@@ -84460,7 +84911,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 185
+    "deps_count": 187
    },
    {
     "path": "/configuracoes",
@@ -84513,7 +84964,7 @@
      "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "/configuracoes/privacidade",
@@ -84580,7 +85031,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 268
+    "deps_count": 269
    },
    {
     "path": "/contador/:token",
@@ -84623,7 +85074,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 87
+    "deps_count": 89
    },
    {
     "path": "/contas-pagar",
@@ -84678,7 +85129,7 @@
      "registrar_pagamento_titulo",
      "situacao_aprovacao_conta"
     ],
-    "deps_count": 177
+    "deps_count": 179
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -84744,7 +85195,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 193
+    "deps_count": 195
    },
    {
     "path": "/contratos",
@@ -84782,7 +85233,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "/dashboard-receber",
@@ -84809,7 +85260,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "/demonstrativos",
@@ -84904,7 +85355,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "/financeiro",
@@ -84993,7 +85444,7 @@
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "/integracoes",
@@ -85093,7 +85544,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "/orcamento-evento",
@@ -85111,7 +85562,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/orcamentos",
@@ -85130,7 +85581,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/pagamentos-recorrentes",
@@ -85187,7 +85638,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "/portal/:token",
@@ -85324,7 +85775,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "/status",
@@ -85375,13 +85826,15 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "movimentacoes",
+     "plano_contas",
      "transferencias",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 51
+    "deps_count": 54
    },
    {
     "path": "/theme-diagnostics",
@@ -85413,7 +85866,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "/vendedores",
@@ -85601,13 +86054,13 @@
      "clientes",
      "contas_receber",
      "edge_function_logs",
+     "empresas",
      "integration_secrets",
      "pagamento_solicitado_parcelas",
      "user_empresas",
      "user_roles"
     ],
     "env": [
-     "ASAAS_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -85622,8 +86075,9 @@
     "errors": [
      "ASAAS error ${response.status}: ${JSON.stringify(data)}",
      "ASAAS retornou erro ${response.status}: resposta inesperada",
-     "Integração ASAAS indisponível",
-     "Pagamento sem ID Asaas"
+     "Chamada ao Asaas sem escolher a conta da empresa",
+     "Pagamento sem ID Asaas",
+     "empresas: ${erroEmpresa.message}"
     ],
     "side_effects": [
      "asaas",
@@ -90900,7 +91354,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1298,
+  "components_count": 1303,
   "hooks": [
    {
     "name": "useContacts",
@@ -91025,6 +91479,10 @@
    {
     "name": "useSorting",
     "file": "src/components/ui/sortable-header.hooks.ts"
+   },
+   {
+    "name": "useDevolveFoco",
+    "file": "src/components/ui/use-devolve-foco.ts"
    },
    {
     "name": "useCelebrations",
@@ -94431,7 +94889,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57228,
+   "lines": 57229,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -94741,8 +95199,8 @@
   },
   {
    "module": "src/components",
-   "files": 1295,
-   "lines": 213234,
+   "files": 1300,
+   "lines": 213496,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -94823,6 +95281,7 @@
     "AnomaliasReviewQueue.tsx: AnomaliasReviewQueue",
     "AuditoriaTributariaTab.tsx: AuditoriaTributariaTab",
     "AutomacoesTab.tsx: AutomacoesTab",
+    "AvisoFaixaSemAprovador.tsx: faixaSemAprovador, AvisoFaixaSemAprovador",
     "BackfillEmpresaSection.tsx: BackfillEmpresaSection",
     "BloatTrendCard.tsx: BloatTrendCard",
     "CronJobsStatus.tsx: CronJobsStatus",
@@ -94845,8 +95304,7 @@
     "WebhookSimulator.tsx: WebhookSimulator",
     "anomaliaPreferencePresets.ts: AnomaliaPreferencePreset, ANOMALIA_PREFERENCE_PRESETS, presetMatches",
     "useAnomaliasPanelDerivations.ts: UseAnomaliasPanelDerivationsInput, useAnomaliasPanelDerivations",
-    "AcoesSection.tsx: AcoesSection",
-    "DuracaoSection.tsx: DuracaoSection"
+    "AcoesSection.tsx: AcoesSection"
    ],
    "docs": [
     "GeoBlocksSection.test.tsx: Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
@@ -94914,6 +95372,7 @@
     "src/components/admin/AnomaliasReviewQueue.tsx",
     "src/components/admin/AuditoriaTributariaTab.tsx",
     "src/components/admin/AutomacoesTab.tsx",
+    "src/components/admin/AvisoFaixaSemAprovador.tsx",
     "src/components/admin/BackfillEmpresaSection.tsx",
     "src/components/admin/BloatTrendCard.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -94936,6 +95395,7 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
     "src/components/admin/__tests__/BloatTrendCard.test.tsx",
     "src/components/admin/__tests__/DbGatesPanel.test.tsx",
     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
@@ -94970,9 +95430,7 @@
     "src/components/admin/barramento/RotasBarramento.tsx",
     "src/components/admin/barramento/barramentoUi.ts",
     "src/components/admin/sso/CopyField.tsx",
-    "src/components/admin/sso/IdpPresets.ts",
-    "src/components/admin/sso/SSOConsistencyPanel.tsx",
-    "src/components/admin/sso/SSODocumentacao.tsx"
+    "src/components/admin/sso/IdpPresets.ts"
    ]
   },
   {
@@ -95003,7 +95461,7 @@
   {
    "module": "src/contexts",
    "files": 8,
-   "lines": 1214,
+   "lines": 1213,
    "tables": [],
    "exports": [
     "EmpresaScopeContext.tsx: EmpresaScopeProvider",
@@ -95040,8 +95498,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 503,
-   "lines": 71772,
+   "files": 504,
+   "lines": 71842,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -95646,8 +96104,8 @@
   },
   {
    "module": "src/pages",
-   "files": 335,
-   "lines": 55146,
+   "files": 336,
+   "lines": 55469,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -96032,8 +96490,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 530,
-   "lines": 88452,
+   "files": 533,
+   "lines": 88821,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -96180,6 +96638,7 @@
     "alertas-integracao.ts: FonteConexao, DestinoAlerta, DadosAlerta, resolverDestinoAlerta, resolverDestinoAlertaBling, criarAlerta",
     "app-url.ts: getAppBaseUrl",
     "asaas-config.ts: ConfiguracoesAsaas, lerConfigAsaas, resolverEncargo, pareceIdClienteAsaas, achatarInstrumentosBoleto",
+    "asaas-conta.ts: segredoAsaasDaEmpresa, chaveAsaasDaEmpresa, MENSAGEM_SEM_CONTA_ASAAS, MENSAGEM_EMPRESA_INATIVA",
     "auth-guard.ts: corsHeadersComSegredoPara, corsHeadersComSegredo, segredosIguais, UsuarioAutenticado, ResultadoGuard, exigirUsuario",
     "bitrix-estagios.ts: LinhaMapeamentoEtapa, resolverEstagioParaStatus",
     "bitrix-ip.ts: mascararCnpj, semQuebraDeLinha",
@@ -96215,16 +96674,15 @@
     "sentry.ts: captureException",
     "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada",
     "string-utils.ts: timingSafeEqual",
-    "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
-    "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema"
+    "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
     "asaas-config.ts: Leitura das configurações do Asaas. A tela de configuração (src/hooks/useAsaas.ts) grava tudo dentro da coluna JSONB `asaas_config.configuracoes` — a tabela não tem colunas planas para esses parâmetros. As edge functions, porém, liam `config?.retry_limit`, `config?.alert_email_address` e companhia d …",
+    "asaas-conta.ts: Conta Asaas de cada empresa. Cada empresa recebe na própria conta, com a própria chave, guardada como segredo do servidor: `ASAAS_API_KEY_<ID_DA_EMPRESA>`, com o id em maiúsculas e `_` no lugar de `-`. A chave antiga, `ASAAS_API_KEY`, só vale para a empresa declarada em `ASAAS_EMPRESA_ID`. Sem conta …",
     "bitrix-estagios.ts: Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …",
     "bitrix-ip.ts: Dado pessoal fora do Bitrix: só identificador e nome. FIN-18 da auditoria de saída de informação: o CRM e as tasks recebiam texto livre com CNPJ, URL assinada de PDF, parecer de anomalia e descrição crua de entidade. Aqui o texto é montado com campos fixos, sem `[B]...[/B]` (que não existe na timeli …",
-    "carga-tributaria.ts: Helpers de carga tributária compartilhados entre o benchmark setorial e o detector de anomalias. Estão aqui, e não dentro de cada `index.ts`, porque os dois arquivos chamam `serve` no topo e não podem ser importados por teste.",
-    "compat-harness.ts: E-174: harness dos testes de retrocompatibilidade v1 → v2 (só testes). Roda o handler real com um PostgREST falso no `fetch` e registra toda chamada ao banco (tabela/RPC, método, filtros e corpo). O `compat_test.ts` de cada função versionada executa a fixture congelada v1 e a v2 equivalente e exige …"
+    "carga-tributaria.ts: Helpers de carga tributária compartilhados entre o benchmark setorial e o detector de anomalias. Estão aqui, e não dentro de cada `index.ts`, porque os dois arquivos chamam `serve` no topo e não podem ser importados por teste."
    ],
    "deps": [
     "https:",
@@ -96246,6 +96704,8 @@
     "supabase/functions/_shared/app-url.ts",
     "supabase/functions/_shared/asaas-config.ts",
     "supabase/functions/_shared/asaas-config_test.ts",
+    "supabase/functions/_shared/asaas-conta.ts",
+    "supabase/functions/_shared/asaas-conta_test.ts",
     "supabase/functions/_shared/auth-guard.ts",
     "supabase/functions/_shared/auth-guard_test.ts",
     "supabase/functions/_shared/bitrix-estagios.ts",
@@ -96317,15 +96777,13 @@
     "supabase/functions/_shared/versioned-contract_test.ts",
     "supabase/functions/_shared/webauthn-challenges.ts",
     "supabase/functions/_shared/webauthn-regras.ts",
-    "supabase/functions/_shared/webauthn-regras_test.ts",
-    "supabase/functions/_shared/webhook-auth.ts",
-    "supabase/functions/_shared/webhook-auth_test.ts"
+    "supabase/functions/_shared/webauthn-regras_test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1286,
-   "lines": 122571,
+   "files": 1288,
+   "lines": 122753,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -96448,8 +96906,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 32,
-   "lines": 7203,
+   "files": 34,
+   "lines": 7408,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -96472,6 +96930,7 @@
     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
     "supabase/tests/sql/decisao_do_pedido.test.sql",
     "supabase/tests/sql/devolucao_sinal.test.sql",
+    "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
     "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
@@ -96488,6 +96947,7 @@
     "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
     "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+    "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
@@ -97601,6 +98061,7 @@
      "src/pages/admin/ScimAudit.tsx",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
      "src/pages/bloqueios-duplicidade/useBloqueiosData.ts",
+     "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/asaas-webhook/index.ts",
      "supabase/functions/calcular-health-score-operacional/index.ts",
      "supabase/functions/comparar-benchmark-setorial/index.ts",
@@ -101047,7 +101508,8 @@
    "transferencias": [
     "data_transferencia",
     "empresa_id",
-    "id"
+    "id",
+    "status"
    ],
    "ufs": [
     "aliquota_fcp",
@@ -101233,9 +101695,6 @@
    "APP_PUBLIC_URL": [
     "supabase/functions/_shared/app-url.ts",
     "supabase/functions/send-push-notification/index.ts"
-   ],
-   "ASAAS_API_KEY": [
-    "supabase/functions/asaas-proxy/index.ts"
    ],
    "ASAAS_WEBHOOK_TOKEN": [
     "supabase/functions/webhook-simulator/index.ts"
@@ -102749,8 +103208,10 @@
    "_f",
    "_fx",
    "_k",
+   "_m",
    "_r",
    "_rep",
+   "_t",
    "acesso_auditoria",
    "acesso_delegacao",
    "acesso_papeis",
@@ -107756,6 +108217,10 @@
     "msg": "Falha: ${e instanceof Error ? e.message : "
    },
    {
+    "file": "src/components/admin/AvisoFaixaSemAprovador.tsx",
+    "msg": ";\nimport { useAuth } from "
+   },
+   {
     "file": "src/components/admin/GerenciadorPermissoes.tsx",
     "msg": "Erro ao carregar permissões"
    },
@@ -111941,11 +112406,15 @@
    },
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
-    "msg": "Integração ASAAS indisponível"
+    "msg": "Chamada ao Asaas sem escolher a conta da empresa"
    },
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
     "msg": "Pagamento sem ID Asaas"
+   },
+   {
+    "file": "supabase/functions/asaas-proxy/index.ts",
+    "msg": "empresas: ${erroEmpresa.message}"
    },
    {
     "file": "supabase/functions/asaas-webhook/index.ts",
@@ -113494,14 +113963,6 @@
    {
     "file": "src/components/ui/advanced-filters.tsx",
     "text": "Período de Vencimento */}"
-   },
-   {
-    "file": "src/components/ui/confirm-dialog.tsx",
-    "text": "Radix ou gerenciador ausente) não pode fechar os de baixo junto."
-   },
-   {
-    "file": "src/components/ui/confirmation-dialog.tsx",
-    "text": "Radix ou gerenciador ausente) não pode fechar os de baixo junto."
    },
    {
     "file": "src/components/ui/input.tsx",
@@ -119252,6 +119713,11 @@
     "table": "expert_conversations",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "expert_conversations",
+    "column": "empresa_id",
+    "rule": "FK → empresas.id"
    },
    {
     "table": "expert_messages",
@@ -133694,6 +134160,51 @@
     "rule": "PK"
    },
    {
+    "table": "_m",
+    "column": "cli",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "cr",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "cp",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "banco",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "sol",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "filtro",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "def",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_m",
+    "column": "prov",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_t",
+    "column": "tabela",
+    "rule": "PK"
+   },
+   {
     "table": "_contas",
     "column": "rotulo",
     "rule": "PK"
@@ -142635,6 +143146,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/pix-hub/PixDashboardRealtime.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "filtra"
+   },
+   {
     "file": "src/components/pix-hub/PixRecebimento.tsx",
     "field": "tipo",
     "value": "pix",
@@ -143298,6 +143815,18 @@
     "file": "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
     "field": "status",
     "value": "vencido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tesouraria/FluxoInterEmpresas.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tesouraria/FluxoInterEmpresas.tsx",
+    "field": "status",
+    "value": "cancelado",
     "kind": "compara"
    },
    {
@@ -145627,6 +146156,12 @@
     "field": "tipo",
     "value": "ambos",
     "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useFinancialOperations.ts",
+    "field": "status",
+    "value": "concluido",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useFluxoCaixa.ts",
@@ -160607,6 +161142,38 @@
     "name": "não expõe token de rota sensível"
    },
    {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "faixaSemAprovador"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "sem ninguém, ou só com usuário de teste: nada é aprovado"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "só o analista: acima de R$ 5.000 ninguém aprova"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "com a Diretora, as duas faixas têm quem aprove"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "AvisoFaixaSemAprovador"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "avisa o administrador e leva à tela da alçada"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "quem não é administrador não vê nem consulta"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+    "name": "enquanto carrega ou se a consulta falha, não afirma nada"
+   },
+   {
     "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
     "name": "BloatTrendCard"
    },
@@ -162881,6 +163448,18 @@
    {
     "file": "src/components/contas-bancarias/__tests__/editar-conta.test.tsx",
     "name": "abre preenchido e grava só os dados cadastrais, nunca saldo ou empresa"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+    "name": "PagarViaPixDialog — recusa do servidor"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+    "name": "duplicidade no dia pede confirmação"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+    "name": "empresa sem conta Asaas não vira aviso de duplicidade"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
@@ -166167,6 +166746,14 @@
     "name": "exporta a proposta da instituicao escolhida"
    },
    {
+    "file": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "name": "FluxoInterEmpresas: cancelar transferência"
+   },
+   {
+    "file": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "name": "só oferece cancelar a que está ativa e pede confirmação antes"
+   },
+   {
     "file": "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx",
     "name": "ProjectedCashFlowChart"
    },
@@ -167116,19 +167703,27 @@
    },
    {
     "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
-    "name": "Tab no último controle volta para o primeiro (não escapa do diálogo)"
-   },
-   {
-    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
-    "name": "Shift+Tab no primeiro controle vai para o último"
-   },
-   {
-    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
-    "name": "com outro modal aberto por cima, não rouba o Tab"
+    "name": "Tab não escapa do diálogo"
    },
    {
     "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
     "name": "ao fechar, o foco volta para quem abriu"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "%s por cima de outro diálogo"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "recebe o clique e não fecha o de baixo"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "Esc fecha só a confirmação e o foco volta"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "enquanto processa, Esc não fecha"
    },
    {
     "file": "src/components/ui/__tests__/dialog.sticky.test.tsx",
@@ -168069,6 +168664,26 @@
    {
     "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
     "name": "sucesso limpa o erro e devolve as sessões"
+   },
+   {
+    "file": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+    "name": "ordenarEmpresas"
+   },
+   {
+    "file": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+    "name": "a empresa real abre antes da de teste, mesmo com a de teste como padrão"
+   },
+   {
+    "file": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+    "name": "entre reais, vale a padrão e depois o nome"
+   },
+   {
+    "file": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+    "name": "empresa desativada fica por último"
+   },
+   {
+    "file": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+    "name": "só a de teste: continua sendo ela"
    },
    {
     "file": "src/hooks/__tests__/periodos-e-escopo.test.tsx",
@@ -188039,6 +188654,34 @@
     "name": "user_id can be set"
    },
    {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "assinatura"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "so sai depois de confirmar, com nome e CNPJ; Voltar nao cria e guarda o preenchido"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "clique duplo no Sim cria uma so"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "trocar de empresa no meio limpa e a lista de clientes e a da outra"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "troca com a confirmacao aberta: nada sai"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "perde o vinculo com a confirmacao aberta: nada sai pela outra"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+    "name": "uma empresa só: sem confirmação, e clique duplo cria uma"
+   },
+   {
     "file": "src/pages/__tests__/Asaas.empresa.test.tsx",
     "name": "Asaas — empresa das cobranças"
    },
@@ -190808,6 +191451,10 @@
    },
    {
     "file": "supabase/functions/asaas-webhook/index.test.ts",
+    "name": "Asaas Webhook: empresa sem conta Asaas volta à fila em vez de anunciar sem confirmar"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.test.ts",
     "name": "Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento"
    },
    {
@@ -193383,6 +194030,10 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/functions/_shared/asaas-conta_test.ts",
+    "call": "asaas"
+   },
+   {
     "file": "supabase/functions/_shared/compat-harness.ts",
     "call": "asaas"
    },
@@ -194116,6 +194767,14 @@
    },
    {
     "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
     "call": "asaas"
    }
   ],
@@ -198116,9 +198775,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(SELECT auth.uid()) IS NOT NULL OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "regras_creditos_admin",
@@ -199756,9 +200415,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "saved_filters_owner_all",
@@ -199876,9 +200535,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "check": "public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql"
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "solicitacoes_lgpd_user_insert",
@@ -201466,9 +202125,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro', 'contador') )",
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
     "check": "",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_insert_admin",
@@ -201477,8 +202136,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "check": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_update_admin",
@@ -201486,9 +202145,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "check": "empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND ue.empresa_id = asaas_config.empresa_id AND ue.ativo = true AND ue.role IN ('admin', 'financeiro') )",
-    "src": "supabase/migrations/20260903000300_fix_asaas_config_rls_role_check.sql"
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
    },
    {
     "name": "asaas_config_delete_admin",
@@ -202689,6 +203348,166 @@
     "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
     "src": "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "expert_conversations",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "kpis_operacionais",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "user_filter_presets",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)",
+    "check": "empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "extrato_bancario",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)",
+    "check": "conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "historico_cobrancas_boletos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND (boleto_id IS NULL OR EXISTS (SELECT 1 FROM public.boletos x WHERE x.id = boleto_id))",
+    "check": "(conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND (boleto_id IS NULL OR EXISTS (SELECT 1 FROM public.boletos x WHERE x.id = boleto_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "logs_baixa_automatica",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)",
+    "check": "conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)",
+    "check": "conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "saved_filter_subscriptions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)",
+    "check": "EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "budgets",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessivel(company_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessivel(company_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "saved_filters",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "solicitacoes_lgpd",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "aprovacao_comentarios",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "so_empresa_acessivel",
+    "table": "aprovacao_assinaturas",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao x WHERE x.id = solicitacao_id))",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_insere",
+    "table": "storage.objects",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "bucket_id <> 'comprovantes-financeiro'",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_muda",
+    "table": "storage.objects",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "bucket_id <> 'comprovantes-financeiro'",
+    "check": "bucket_id <> 'comprovantes-financeiro'",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "name": "comprovante_pix_so_servidor_apaga",
+    "table": "storage.objects",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "bucket_id <> 'comprovantes-financeiro'",
+    "check": "",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -206534,12 +207353,12 @@
    },
    "user_role_in_empresa": {
     "args": "_user_id uuid, _empresa_id uuid",
-    "returns": "public.app_role",
+    "returns": "app_role",
     "lang": "sql",
-    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true LIMIT 1;",
+    "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true AND ((SELECT auth.role()) = 'service_role' OR _user_id = (SELECT auth.uid()) OR (public.has_role((SELECT auth.uid()), 'admin'::public.app_role))) LIMIT 1;",
     "raises": [],
     "tables": [
      "user_empresas"
@@ -213269,10 +214088,10 @@
     "args": "p_quem text, p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_uid text := CASE p_quem WHEN 'servico' THEN '' ELSE (SELECT to_jsonb(f) ->> p_quem FROM _fx f) END; v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END; v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true), set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true); EXECUTE format('SET LOCAL ROLE %I', v_role); EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true) …",
+    "body": "DECLARE v_uid text := (SELECT to_jsonb(f) ->> p_quem FROM _fx f); v_n int; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql; GET DIAGNOSTICS v_n = ROW_COUNT; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); RETURN 'ok ' || v_n; EXCEPTION WHEN OTHERS THEN RETURN CASE WHEN SQLSTATE = '42501' THEN 'recusado' ELSE SQLSTATE || ' ' || SQLERRM END; END",
     "raises": [],
     "tables": [
      "_fx"
@@ -213421,6 +214240,50 @@
     "raises": [],
     "tables": []
    },
+   "linha": {
+    "args": "p_tabela text, p_emp text, p_quem text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v text; m _m%ROWTYPE; BEGIN SELECT * INTO m FROM _m WHERE emp = p_emp; SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, valores) INTO v FROM _t WHERE tabela = p_tabela; v := replace(replace(v, '{E}', quote_literal(m.empresa) || '::uuid'), '{U}', quote_literal((SELECT to_jsonb(f) ->> p_quem FROM _fx f)) || '::uuid'); RETURN replace(replace(replace(replace(replace(replace(v, '{def}', quote_literal(m.def) || '::uuid'), '{banco}', quote_literal(m.banco) || '::uuid'), '{cr}', quote_literal(m.cr) || '::uuid'), '{sol}', quote_literal(m.sol) || '::uuid'), '{filtro}', quote_literal(m.filtro) || '::uuid'), '{cli}', quote_literal(m.cli) || '::uuid') || '' ; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_m",
+     "_t",
+     "m",
+     "public",
+     "v"
+    ]
+   },
+   "grava": {
+    "args": "p_tabela text, p_emp text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, replace(pg_temp.linha(p_tabela, p_emp, p_quem), '{prov}', quote_literal((SELECT prov FROM _m WHERE emp = p_emp)) || '::uuid'))",
+    "raises": [],
+    "tables": [
+     "_m"
+    ]
+   },
+   "da_b": {
+    "args": "p_tabela text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN p_tabela = 'budgets' THEN 'company_id = ' || quote_literal(empresa) WHEN p_tabela = 'custom_field_values' THEN 'definition_id = ' || quote_literal(def) WHEN p_tabela = 'extrato_bancario' THEN 'conta_bancaria_id = ' || quote_literal(banco) WHEN p_tabela IN ('historico_cobrancas_boletos', 'logs_baixa_automatica') THEN 'conta_receber_id = ' || quote_literal(cr) WHEN p_tabela = 'aprovacao_comentarios' THEN 'solicitacao_id = ' || quote_literal(sol) WHEN p_tabela = 'saved_filter_subscriptions' THEN 'saved_filter_id = ' || quote_literal(filtro) WHEN p_tabela LIKE 'portal_cliente%' THEN 'cliente_id = ' || quote_literal(cli) WHEN p_tabela = 'sso_sandbox_runs' THEN 'provider_id = ' || …",
+    "raises": [],
+    "tables": [
+     "_m"
+    ]
+   },
    "outro": {
     "args": "p_empresa uuid, p_venc date, p_com_forn boolean, p_chave text",
     "returns": "text",
@@ -213562,6 +214425,33 @@
     "body": "SELECT jsonb_build_object('parcela', p_n, 'idempotency_key', p_oc::text || ':' || p_n, 'pagamento_id', gen_random_uuid(), 'numero', 'PAG-' || p_n, 'percentual', p_pct, 'valor', p_valor, 'gatilho', p_gatilho, 'vencimento', CURRENT_DATE + 30)",
     "raises": [],
     "tables": []
+   },
+   "insere": {
+    "args": "p text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, replace(replace(valores, '{E}', quote_literal(e) || '::uuid'), '{U}', quote_literal(to_jsonb(f) ->> p_quem) || '::uuid')) FROM _t, _fx f WHERE tabela = p",
+    "raises": [],
+    "tables": [
+     "_t",
+     "public"
+    ]
+   },
+   "onde": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE p WHEN 'budgets' THEN 'company_id' ELSE 'empresa_id' END || ' = ' || quote_literal(e) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
    },
    "como_usuario": {
     "args": "p_uid uuid",
@@ -219073,7 +219963,8 @@
       "compara:src/components/cobranca/ReguaStatusPanel.tsx",
       "compara:src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
       "compara:src/components/dashboard/PlanosAcaoPanel.tsx",
-      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx"
+      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx",
+      "filtra:src/hooks/useFinancialOperations.ts"
      ],
      "enviado": [
       "compara:src/components/cobranca/FilaCobrancasPanel.tsx",
@@ -219099,6 +219990,7 @@
       "compara:src/components/contas-receber/row/VencimentoCell.tsx",
       "compara:src/components/contratos/GestaoContratos.tsx",
       "compara:src/components/dashboard/DashboardExecutivo.tsx",
+      "compara:src/components/tesouraria/FluxoInterEmpresas.tsx",
       "compara:src/hooks/useAcordosParcelamento.ts",
       "compara:src/hooks/useContasPagarLogic.calculos.ts",
       "compara:src/hooks/useContasReceberLogic.calculos.ts",
@@ -219127,6 +220019,7 @@
       "escreve:src/hooks/usePerDcomp.ts",
       "filtra:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "filtra:src/components/contas-receber/VincularManualmenteDialog.tsx",
+      "filtra:src/components/pix-hub/PixDashboardRealtime.tsx",
       "filtra:src/lib/contabilidade/fontes-contabeis.ts",
       "filtra:supabase/functions/asaas-webhook/index.ts",
       "filtra:supabase/functions/gerar-sped-ecd/index.ts",
@@ -221331,6 +222224,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "_m": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "_r": {
     "rls": "não encontrado",
     "SELECT": [],
@@ -221339,6 +222239,13 @@
     "DELETE": []
    },
    "_rep": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_t": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -221726,27 +222633,39 @@
    "aprovacao_assinaturas": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: auth.uid() = user_id OR auth.uid() = (SELECT user_id FROM public.solicitacoes_aprovacao WHERE id = solicitacao_id) OR public. …"
+     "authenticated: auth.uid() = user_id OR auth.uid() = (SELECT user_id FROM public.solicitacoes_aprovacao WHERE id = solicitacao_id) OR public. …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_ap …"
     ],
     "INSERT": [
-     "authenticated: auth.uid() = user_id"
+     "authenticated: auth.uid() = user_id",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_ap …"
     ],
-    "UPDATE": [],
-    "DELETE": []
+    "UPDATE": [
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_ap …"
+    ],
+    "DELETE": [
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (EXISTS (SELECT 1 FROM public.solicitacoes_ap …"
+    ]
    },
    "aprovacao_comentarios": {
     "rls": "enabled",
     "SELECT": [
      "public: true",
      "public: auth.role() = 'authenticated'",
-     "authenticated: ((solicitacao_id IN ( SELECT solicitacoes_aprovacao.id FROM solicitacoes_aprovacao WHERE ((solicitacoes_aprovacao.solicitado_ …"
+     "authenticated: ((solicitacao_id IN ( SELECT solicitacoes_aprovacao.id FROM solicitacoes_aprovacao WHERE ((solicitacoes_aprovacao.solicitado_ …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 F …"
     ],
     "INSERT": [
      "public: auth.uid() = usuario_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 F …"
     ],
-    "UPDATE": [],
-    "DELETE": []
+    "UPDATE": [
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 F …"
+    ],
+    "DELETE": [
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (solicitacao_id IS NULL OR EXISTS (SELECT 1 F …"
+    ]
    },
    "apuracoes_irpj_csll": {
     "rls": "enabled",
@@ -221798,15 +222717,15 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
+     "authenticated: public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_ro …"
     ],
     "INSERT": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
+     "authenticated: public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "UPDATE": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
+     "authenticated: public.empresa_acessivel(empresa_id) AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ],
     "DELETE": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
@@ -222252,22 +223171,26 @@
     "SELECT": [
      "public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = budgets.company_id ) OR user_id = auth.uid()",
      "public: company_id IN (SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid())",
-     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …"
+     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessiv …"
     ],
     "INSERT": [
      "public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = budgets.company_id ) OR user_id = auth.uid()",
      "public: company_id IN (SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid())",
-     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …"
+     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessiv …"
     ],
     "UPDATE": [
      "public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = budgets.company_id ) OR user_id = auth.uid()",
      "public: company_id IN (SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid())",
-     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …"
+     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessiv …"
     ],
     "DELETE": [
      "public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = budgets.company_id ) OR user_id = auth.uid()",
      "public: company_id IN (SELECT empresa_id FROM public.user_empresas WHERE user_id = auth.uid())",
-     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …"
+     "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR public.empresa_acessi …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (company_id IS NULL OR public.empresa_acessiv …"
     ]
    },
    "catalogo_aliquota_referencia": {
@@ -222933,7 +223856,7 @@
     "SELECT": [
      "public: true",
      "authenticated: true",
-     "authenticated: (SELECT auth.uid()) IS NOT NULL OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ],
     "INSERT": [
@@ -222941,11 +223864,11 @@
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ],
     "UPDATE": [
-     "authenticated: (SELECT auth.uid()) IS NOT NULL OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ],
     "DELETE": [
-     "authenticated: (SELECT auth.uid()) IS NOT NULL OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ]
    },
@@ -223255,22 +224178,26 @@
     "SELECT": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ]
    },
    "expert_messages": {
@@ -223299,22 +224226,26 @@
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro','operacional']::app_role[]) AND empresa_acessivel(empresa_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)"
     ],
     "INSERT": [
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)"
     ],
     "UPDATE": [
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)"
     ],
     "DELETE": [
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id)"
     ]
    },
    "faixas_simples_nacional": {
@@ -223753,16 +224684,20 @@
     "SELECT": [
      "public: EXISTS (SELECT 1 FROM public.boletos b JOIN public.empresas e ON b.empresa_id = e.id WHERE b.id = boleto_id)",
      "authenticated: (conta_receber_id IN ( SELECT contas_receber.id FROM contas_receber WHERE public.empresa_acessivel(contas_receber.empresa_id) …",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: (conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND …"
     ],
     "INSERT": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: (conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND …"
     ],
     "UPDATE": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: (conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND …"
     ],
     "DELETE": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: (conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)) AND …"
     ]
    },
    "historico_conciliacao_ia": {
@@ -223907,19 +224842,23 @@
     "rls": "enabled",
     "SELECT": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: (user_id = auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: (user_id = auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: (user_id = auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: (user_id = auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id)"
     ]
    },
    "lancamentos_contabeis": {
@@ -223959,17 +224898,21 @@
     "SELECT": [
      "public: true",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)"
+     "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
+     "authenticated [RESTRICTIVE]: conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)"
     ],
     "INSERT": [
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)"
+     "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
+     "authenticated [RESTRICTIVE]: conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)"
     ],
     "UPDATE": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)"
     ],
     "DELETE": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: ((SELECT auth.uid()) = user_id)",
+     "authenticated [RESTRICTIVE]: conta_receber_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_receber x WHERE x.id = conta_receber_id)"
     ]
    },
    "logs_conciliacao_retroativa": {
@@ -225156,46 +226099,54 @@
     "rls": "enabled",
     "SELECT": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)"
     ],
     "INSERT": [
      "public: auth.uid() = user_id AND public.can_access_saved_filter(saved_filter_id, auth.uid())",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)"
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: EXISTS (SELECT 1 FROM public.saved_filters x WHERE x.id = saved_filter_id)"
     ]
    },
    "saved_filters": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: (user_id = (SELECT auth.uid()))",
      "authenticated: (user_id = (SELECT auth.uid()))",
-     "authenticated: ((user_id = (SELECT auth.uid())) OR (is_shared AND (empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND (EXISTS ( S …"
+     "authenticated: ((user_id = (SELECT auth.uid())) OR (is_shared AND (empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND (EXISTS ( S …",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "INSERT": [
      "public: auth.uid() = user_id AND (created_by IS NULL OR created_by = auth.uid()) AND ( is_shared = false OR ( empresa_id IS NOT NULL AND EXI …",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: (user_id = (SELECT auth.uid()))",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "UPDATE": [
      "public: auth.uid() = COALESCE(created_by, user_id)",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: (user_id = (SELECT auth.uid()))",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "DELETE": [
      "public: auth.uid() = COALESCE(created_by, user_id)",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
      "authenticated: (user_id = (SELECT auth.uid()))",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ]
    },
    "scim_operations_log": {
@@ -225382,39 +226333,47 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: solicitado_por = auth.uid() OR public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role] …",
-     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)"
+     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+     "authenticated [RESTRICTIVE]: conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)"
     ],
     "INSERT": [
      "public: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role])",
-     "authenticated: user_id = auth.uid()"
+     "authenticated: user_id = auth.uid()",
+     "authenticated [RESTRICTIVE]: conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)"
     ],
     "UPDATE": [
      "public: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role])",
-     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)"
+     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+     "authenticated [RESTRICTIVE]: conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)"
     ],
     "DELETE": [
-     "authenticated: user_id = auth.uid() AND status = 'pendente'"
+     "authenticated: user_id = auth.uid() AND status = 'pendente'",
+     "authenticated [RESTRICTIVE]: conta_pagar_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_pagar x WHERE x.id = conta_pagar_id)"
     ]
    },
    "solicitacoes_lgpd": {
     "rls": "enabled",
     "SELECT": [
      "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) OR (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empr …",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "INSERT": [
      "authenticated: user_id = auth.uid()",
      "authenticated: ((user_id = ( SELECT auth.uid() AS uid)) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
-     "authenticated: (user_id = (SELECT auth.uid()))"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated: (user_id = (SELECT auth.uid()))",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "UPDATE": [
      "authenticated: (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membr …",
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ],
     "DELETE": [
-     "authenticated: public.empresa_acessivel(empresa_id) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+     "authenticated [RESTRICTIVE]: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR (empresa_id IS NULL OR public.empresa_acessiv …"
     ]
    },
    "sped_contabil_arquivos": {
@@ -225953,22 +226912,26 @@
     "SELECT": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: user_id = (SELECT auth.uid())"
+     "authenticated: user_id = (SELECT auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: user_id = (SELECT auth.uid())"
+     "authenticated: user_id = (SELECT auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)"
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: user_id = (SELECT auth.uid())"
+     "authenticated: user_id = (SELECT auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: user_id = (SELECT auth.uid())"
+     "authenticated: user_id = (SELECT auth.uid())",
+     "authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid)"
     ]
    },
    "user_onboarding_progress": {
@@ -226361,6 +227324,7 @@
    "supabase/functions/analise-fluxo-ia/index.ts",
    "supabase/functions/analise-preditiva/index.ts",
    "supabase/functions/analyze-document/index.ts",
+   "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
    "supabase/functions/asaas-proxy/index.test.ts",
    "supabase/functions/asaas-proxy/index.ts",
    "supabase/functions/benchmarking-setorial/index.ts",
@@ -226773,6 +227737,7 @@
    "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
    "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
    "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
+   "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -226790,6 +227755,7 @@
    "supabase/tests/sql/kit_0230_adocao.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
+   "supabase/tests/sql/papeis_so_de_leitura.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
@@ -241614,6 +242580,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "asaas_transfers",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -246379,6 +247369,8 @@
    "_f": [],
    "_fx": [],
    "_r": [],
+   "_m": [],
+   "_t": [],
    "_k": [],
    "_contas": [],
    "frontend_error_logs_2026_01": [
@@ -247501,6 +248493,11 @@
     "numeric(15,2)"
    ],
    [
+    "_t",
+    "valores",
+    "text"
+   ],
+   [
     "_contas",
     "valor",
     "numeric"
@@ -248605,7 +249602,7 @@
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "317/340 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "319/342 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -250316,7 +251313,7 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "path": "scripts/generate-env-manifest.mjs",
-   "lines": 377,
+   "lines": 375,
    "errors": [
     "ALERTS_EMAIL_FROM"
    ],
@@ -250326,6 +251323,7 @@
    ],
    "doc": "!/usr/bin/env node",
    "side_effects": [
+    "asaas",
     "notify"
    ],
    "uses_service_role": true
@@ -253322,7 +254320,7 @@
   },
   "scripts/integrity/16_isolamento_empresa.sql": {
    "path": "scripts/integrity/16_isolamento_empresa.sql",
-   "lines": 85,
+   "lines": 88,
    "role_checks": [
     "admin"
    ],
@@ -255580,6 +256578,17 @@
     "invoke("
    ]
   },
+  "src/components/admin/AvisoFaixaSemAprovador.tsx": {
+   "path": "src/components/admin/AvisoFaixaSemAprovador.tsx",
+   "lines": 48,
+   "exports": [
+    "function faixaSemAprovador",
+    "function AvisoFaixaSemAprovador"
+   ],
+   "errors": [
+    ";\nimport { useAuth } from "
+   ]
+  },
   "src/components/admin/BackfillEmpresaSection.tsx": {
    "path": "src/components/admin/BackfillEmpresaSection.tsx",
    "lines": 154,
@@ -256026,6 +257035,21 @@
    "doc": "Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4).",
    "hooks": [
     "useAnomaliasPanelDerivations"
+   ]
+  },
+  "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx": {
+   "path": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "faixaSemAprovador",
+    "sem ninguém, ou só com usuário de teste: nada é aprovado",
+    "só o analista: acima de R$ 5.000 ninguém aprova",
+    "com a Diretora, as duas faixas têm quem aprove",
+    "AvisoFaixaSemAprovador",
+    "avisa o administrador e leva à tela da alçada",
+    "quem não é administrador não vê nem consulta",
+    "enquanto carrega ou se a consulta falha, não afirma nada"
    ]
   },
   "src/components/admin/__tests__/BloatTrendCard.test.tsx": {
@@ -264116,7 +265140,7 @@
   },
   "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx": {
    "path": "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx",
-   "lines": 195,
+   "lines": 202,
    "is_test": true,
    "doc": "N-124/N-125/N-129/N-130 - importação de lançamentos por CSV: - preview e lote gravando marcam trabalho não salvo; - Voltar do browser no preview pede confirmação e, confirmado, volta ao upload sem fechar o dialog; - Escape/overlay no preview pede confirmação antes de descartar; - lote interrompido m …",
    "tests": [
@@ -266113,7 +267137,7 @@
   },
   "src/components/contas-pagar/PagarViaPixDialog.tsx": {
    "path": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-   "lines": 166,
+   "lines": 170,
    "exports": [
     "function PagarViaPixDialog"
    ],
@@ -266229,6 +267253,19 @@
    "lines": 127,
    "exports": [
     "function SolicitarAprovacaoDialog"
+   ]
+  },
+  "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx": {
+   "path": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "PagarViaPixDialog — recusa do servidor",
+    "duplicidade no dia pede confirmação",
+    "empresa sem conta Asaas não vira aviso de duplicidade"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx": {
@@ -272801,7 +273838,7 @@
   },
   "src/components/pix-hub/PixDashboardRealtime.tsx": {
    "path": "src/components/pix-hub/PixDashboardRealtime.tsx",
-   "lines": 297,
+   "lines": 298,
    "exports": [
     "function PixDashboardRealtime"
    ],
@@ -272817,7 +273854,8 @@
    ],
    "table_cols": {
     "transferencias": [
-     "data_transferencia"
+     "data_transferencia",
+     "status"
     ],
     "asaas_payments": [
      "data_vencimento"
@@ -272838,6 +273876,11 @@
      "field": "tipo",
      "value": "pix",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "filtra"
     }
    ],
    "side_effects": [
@@ -275476,7 +276519,7 @@
   },
   "src/components/tesouraria/FluxoInterEmpresas.tsx": {
    "path": "src/components/tesouraria/FluxoInterEmpresas.tsx",
-   "lines": 214,
+   "lines": 257,
    "exports": [
     "function FluxoInterEmpresas"
    ],
@@ -275484,6 +276527,18 @@
     {
      "table": "transferencias",
      "op": "select"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
     }
    ],
    "percents": [
@@ -275522,6 +276577,15 @@
      "name": "SALDO_MINIMO_ALERTA",
      "value": "1000"
     }
+   ]
+  },
+  "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx": {
+   "path": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "FluxoInterEmpresas: cancelar transferência",
+    "só oferece cancelar a que está ativa e pede confirmação antes"
    ]
   },
   "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx": {
@@ -277468,15 +278532,12 @@
   },
   "src/components/ui/confirm-dialog.tsx": {
    "path": "src/components/ui/confirm-dialog.tsx",
-   "lines": 333,
+   "lines": 277,
    "exports": [
     "function ConfirmDialog",
     "function DeleteConfirmDialog",
     "function BulkDeleteConfirmDialog",
     "function LogoutConfirmDialog"
-   ],
-   "rule_comments": [
-    "Radix ou gerenciador ausente) não pode fechar os de baixo junto."
    ]
   },
   "src/components/ui/confirmation-dialog.hooks.tsx": {
@@ -277493,7 +278554,7 @@
   },
   "src/components/ui/confirmation-dialog.tsx": {
    "path": "src/components/ui/confirmation-dialog.tsx",
-   "lines": 249,
+   "lines": 223,
    "exports": [
     "type ConfirmationType",
     "function ConfirmationDialog",
@@ -277504,9 +278565,6 @@
      "name": "ConfirmationType",
      "values": "danger | warning | success | info | question"
     }
-   ],
-   "rule_comments": [
-    "Radix ou gerenciador ausente) não pode fechar os de baixo junto."
    ]
   },
   "src/components/ui/context-menu.tsx": {
@@ -278235,6 +279293,16 @@
     }
    ]
   },
+  "src/components/ui/use-devolve-foco.ts": {
+   "path": "src/components/ui/use-devolve-foco.ts",
+   "lines": 23,
+   "exports": [
+    "function useDevolveFoco"
+   ],
+   "hooks": [
+    "useDevolveFoco"
+   ]
+  },
   "src/components/ui/ux-validator.tsx": {
    "path": "src/components/ui/ux-validator.tsx",
    "lines": 340,
@@ -278485,15 +279553,17 @@
   },
   "src/components/ui/__tests__/confirm-dialog.foco.test.tsx": {
    "path": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
-   "lines": 70,
+   "lines": 112,
    "is_test": true,
    "tests": [
     "ConfirmDialog — gestão de foco",
     "ao abrir, o foco vai para Cancelar",
-    "Tab no último controle volta para o primeiro (não escapa do diálogo)",
-    "Shift+Tab no primeiro controle vai para o último",
-    "com outro modal aberto por cima, não rouba o Tab",
-    "ao fechar, o foco volta para quem abriu"
+    "Tab não escapa do diálogo",
+    "ao fechar, o foco volta para quem abriu",
+    "%s por cima de outro diálogo",
+    "recebe o clique e não fecha o de baixo",
+    "Esc fecha só a confirmação e o foco volta",
+    "enquanto processa, Esc não fecha"
    ]
   },
   "src/components/ui/__tests__/dialog.sticky.test.tsx": {
@@ -278888,7 +279958,7 @@
   },
   "src/contexts/EmpresaScopeContext.tsx": {
    "path": "src/contexts/EmpresaScopeContext.tsx",
-   "lines": 259,
+   "lines": 258,
    "exports": [
     "function EmpresaScopeProvider"
    ],
@@ -281020,7 +282090,7 @@
   },
   "src/hooks/useAsaas.ts": {
    "path": "src/hooks/useAsaas.ts",
-   "lines": 399,
+   "lines": 404,
    "exports": [
     "function useAsaas"
    ],
@@ -285926,7 +286996,7 @@
   },
   "src/hooks/useFinancialOperations.ts": {
    "path": "src/hooks/useFinancialOperations.ts",
-   "lines": 215,
+   "lines": 222,
    "exports": [
     "interface Movimentacao",
     "const MOVIMENTACOES_SAFETY_CAP",
@@ -285954,7 +287024,7 @@
     },
     {
      "table": "transferencias",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "plano_contas",
@@ -285967,7 +287037,8 @@
     ],
     "transferencias": [
      "empresa_id",
-     "id"
+     "id",
+     "status"
     ],
     "plano_contas": [
      "ativo"
@@ -286007,6 +287078,11 @@
      "field": "tipo",
      "value": "ambos",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "concluido",
+     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -293114,9 +294190,10 @@
   },
   "src/hooks/useUserEmpresas.ts": {
    "path": "src/hooks/useUserEmpresas.ts",
-   "lines": 267,
+   "lines": 283,
    "exports": [
     "interface UserEmpresaLink",
+    "function ordenarEmpresas",
     "function useUserEmpresas",
     "function useTemVinculoAtivo",
     "function getCurrentEmpresaId",
@@ -293913,6 +294990,18 @@
     "erro do servidor não vira ",
     "exceção também expõe o erro",
     "sucesso limpa o erro e devolve as sessões"
+   ]
+  },
+  "src/hooks/__tests__/ordenarEmpresas.test.ts": {
+   "path": "src/hooks/__tests__/ordenarEmpresas.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "ordenarEmpresas",
+    "a empresa real abre antes da de teste, mesmo com a de teste como padrão",
+    "entre reais, vale a padrão e depois o nome",
+    "empresa desativada fica por último",
+    "só a de teste: continua sendo ela"
    ]
   },
   "src/hooks/__tests__/periodos-e-escopo.test.tsx": {
@@ -317120,7 +318209,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 8,
+   "lines": 14,
    "exports": [
     "default Index"
    ]
@@ -317907,6 +318996,24 @@
     "user_id can be set"
    ]
   },
+  "src/pages/__tests__/Asaas.assinatura.test.tsx": {
+   "path": "src/pages/__tests__/Asaas.assinatura.test.tsx",
+   "lines": 314,
+   "is_test": true,
+   "doc": "Assinatura no Asaas com mais de uma empresa: a tela inteira, da escolha da empresa ao envio. Escrito na conferência da #1437.",
+   "tests": [
+    "assinatura",
+    "so sai depois de confirmar, com nome e CNPJ; Voltar nao cria e guarda o preenchido",
+    "clique duplo no Sim cria uma so",
+    "trocar de empresa no meio limpa e a lista de clientes e a da outra",
+    "troca com a confirmacao aberta: nada sai",
+    "perde o vinculo com a confirmacao aberta: nada sai pela outra",
+    "uma empresa só: sem confirmação, e clique duplo cria uma"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "src/pages/__tests__/Asaas.empresa.test.tsx": {
    "path": "src/pages/__tests__/Asaas.empresa.test.tsx",
    "lines": 40,
@@ -318437,7 +319544,7 @@
   },
   "src/pages/admin/AlcadaPagamentoAdmin.tsx": {
    "path": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-   "lines": 224,
+   "lines": 227,
    "exports": [
     "function AlcadaPagamentoAdmin"
    ]
@@ -323512,6 +324619,24 @@
     "asaas"
    ]
   },
+  "supabase/functions/_shared/asaas-conta.ts": {
+   "path": "supabase/functions/_shared/asaas-conta.ts",
+   "lines": 31,
+   "exports": [
+    "const segredoAsaasDaEmpresa",
+    "function chaveAsaasDaEmpresa",
+    "const MENSAGEM_SEM_CONTA_ASAAS",
+    "const MENSAGEM_EMPRESA_INATIVA"
+   ],
+   "doc": "Conta Asaas de cada empresa. Cada empresa recebe na própria conta, com a própria chave, guardada como segredo do servidor: `ASAAS_API_KEY_<ID_DA_EMPRESA>`, com o id em maiúsculas e `_` no lugar de `-`. A chave antiga, `ASAAS_API_KEY`, só vale para a empresa declarada em `ASAAS_EMPRESA_ID`. Sem conta …"
+  },
+  "supabase/functions/_shared/asaas-conta_test.ts": {
+   "path": "supabase/functions/_shared/asaas-conta_test.ts",
+   "lines": 33,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/functions/_shared/auth-guard.ts": {
    "path": "supabase/functions/_shared/auth-guard.ts",
    "lines": 620,
@@ -323734,7 +324859,7 @@
   },
   "supabase/functions/_shared/comprovante-transferencia.ts": {
    "path": "supabase/functions/_shared/comprovante-transferencia.ts",
-   "lines": 216,
+   "lines": 222,
    "exports": [
     "const BUCKET_COMPROVANTES",
     "const VALIDADE_LINK_SEGUNDOS",
@@ -328749,6 +329874,16 @@
     }
    ]
   },
+  "supabase/functions/asaas-proxy/conta-por-empresa.test.ts": {
+   "path": "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
+   "lines": 186,
+   "is_test": true,
+   "doc": "Cada empresa opera na própria conta Asaas. Duas empresas, A com conta e B sem, e uma pessoa que acessa as duas: nada de B pode sair pela conta de A.",
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/asaas-proxy/credit-risk.test.ts": {
    "path": "supabase/functions/asaas-proxy/credit-risk.test.ts",
    "lines": 23,
@@ -328770,7 +329905,7 @@
   },
   "supabase/functions/asaas-proxy/index.test.ts": {
    "path": "supabase/functions/asaas-proxy/index.test.ts",
-   "lines": 536,
+   "lines": 546,
    "is_test": true,
    "errors": [
     "Not found"
@@ -328785,7 +329920,7 @@
   },
   "supabase/functions/asaas-proxy/index.ts": {
    "path": "supabase/functions/asaas-proxy/index.ts",
-   "lines": 1552,
+   "lines": 1615,
    "exports": [
     "const handler"
    ],
@@ -328808,6 +329943,10 @@
     },
     {
      "table": "asaas_payment_links",
+     "op": "select"
+    },
+    {
+     "table": "empresas",
      "op": "select"
     },
     {
@@ -329002,6 +330141,10 @@
      "asaas_link_id",
      "empresa_id"
     ],
+    "empresas": [
+     "ativo",
+     "id"
+    ],
     "asaas_config": [
      "configuracoes",
      "empresa_id"
@@ -329042,7 +330185,6 @@
     "whatsapp-ia-proativo"
    ],
    "env": [
-    "ASAAS_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -329050,8 +330192,9 @@
    "errors": [
     "ASAAS error ${response.status}: ${JSON.stringify(data)}",
     "ASAAS retornou erro ${response.status}: resposta inesperada",
-    "Integração ASAAS indisponível",
-    "Pagamento sem ID Asaas"
+    "Chamada ao Asaas sem escolher a conta da empresa",
+    "Pagamento sem ID Asaas",
+    "empresas: ${erroEmpresa.message}"
    ],
    "params": [
     {
@@ -329222,7 +330365,7 @@
   },
   "supabase/functions/asaas-webhook/index.test.ts": {
    "path": "supabase/functions/asaas-webhook/index.test.ts",
-   "lines": 328,
+   "lines": 364,
    "is_test": true,
    "rule_comments": [
     "E-171: rate limit roda antes do parse; nada além dele toca o banco."
@@ -329234,6 +330377,7 @@
     "Asaas Webhook: E-169 chave extra do payload real não vira 422",
     "Asaas Webhook: TRANSFER_DONE baixa o comprovante e publica pagamento.efetuado",
     "Asaas Webhook: comprovante indisponível reagenda o webhook e o reenvio conclui",
+    "Asaas Webhook: empresa sem conta Asaas volta à fila em vez de anunciar sem confirmar",
     "Asaas Webhook: TRANSFER_FAILED não baixa comprovante nem publica evento",
     "Asaas Webhook: COB-06 pagamento sem título local é registrado como órfão, não descartado",
     "Asaas Webhook: COB-06 evento que não é baixa não cria pagamento órfão",
@@ -329247,7 +330391,7 @@
   },
   "supabase/functions/asaas-webhook/index.ts": {
    "path": "supabase/functions/asaas-webhook/index.ts",
-   "lines": 419,
+   "lines": 423,
    "exports": [
     "function createHandler",
     "const handler"
@@ -329321,6 +330465,7 @@
     ],
     "asaas_transfers": [
      "asaas_id",
+     "empresa_id",
      "id",
      "status"
     ]
@@ -348632,6 +349777,21 @@
    "path": "supabase/migrations/20261229110200_codigo_de_barras_na_conta_a_pagar.sql",
    "lines": 5
   },
+  "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql": {
+   "path": "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+   "lines": 124,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229160050_papeis_so_de_leitura.sql": {
+   "path": "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
+   "lines": 58,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -348797,6 +349957,14 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql": {
+   "path": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+   "lines": 119,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql": {
    "path": "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
    "lines": 159,
@@ -348931,6 +350099,15 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/sql/papeis_so_de_leitura.test.sql": {
+   "path": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+   "lines": 86,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql": {
    "path": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
    "lines": 171,
@@ -348985,10 +350162,81 @@
   }
  },
  "git": {
-  "sha": "aa45a84cc7bb3f749021e2c92524e3048ef6503b",
+  "sha": "1f56842ed2ed6fd7e8bf4066aee06c59902ca1ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1f56842",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)",
+    "files": [
+     "scripts/integrity/16_isolamento_empresa.sql",
+     "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
+     "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
+     "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
+     "supabase/tests/sql/alcada_pela_api.test.sql",
+     "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+     "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+    ]
+   },
+   {
+    "sha": "ab13161",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)",
+    "files": [
+     "src/components/admin/AvisoFaixaSemAprovador.tsx",
+     "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
+     "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx",
+     "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+     "src/components/ui/confirm-dialog.tsx",
+     "src/components/ui/confirmation-dialog.tsx",
+     "src/components/ui/use-devolve-foco.ts",
+     "src/pages/Index.tsx",
+     "src/pages/admin/AlcadaPagamentoAdmin.tsx"
+    ]
+   },
+   {
+    "sha": "d9c2f35",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(asaas): cada empresa usa a própria conta (#1443)",
+    "files": [
+     ".env.example",
+     "docs/contratos/conta-asaas-por-empresa.md",
+     "env.manifest.json",
+     "scripts/generate-env-manifest.mjs",
+     "src/components/contas-pagar/PagarViaPixDialog.tsx",
+     "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+     "src/contexts/EmpresaScopeContext.tsx",
+     "src/hooks/__tests__/ordenarEmpresas.test.ts",
+     "src/hooks/useAsaas.ts",
+     "src/hooks/useUserEmpresas.ts",
+     "src/pages/__tests__/Asaas.assinatura.test.tsx",
+     "supabase/functions/_shared/asaas-conta.ts",
+     "supabase/functions/_shared/asaas-conta_test.ts",
+     "supabase/functions/_shared/comprovante-transferencia.ts",
+     "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
+     "supabase/functions/asaas-proxy/index.test.ts",
+     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/asaas-webhook/index.test.ts",
+     "supabase/functions/asaas-webhook/index.ts"
+    ]
+   },
+   {
+    "sha": "3396f47",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat: liga o cancelamento de transferência entre contas (#1421)",
+    "files": [
+     "src/components/pix-hub/PixDashboardRealtime.tsx",
+     "src/components/tesouraria/FluxoInterEmpresas.tsx",
+     "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+     "src/hooks/useFinancialOperations.ts"
+    ]
+   },
    {
     "sha": "aa45a84",
     "date": "2026-12-27",
@@ -349640,65 +350888,27 @@
      "src/components/contratos/__tests__/GestaoContratos.editar.test.tsx",
      "src/hooks/useContratos.ts"
     ]
-   },
-   {
-    "sha": "6a70fd6",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(ferramentas): auxiliar de busca aponta para programa que existe (#1413)",
-    "files": [
-     ".claude/settings.json"
-    ]
-   },
-   {
-    "sha": "acc0e0a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: auditoria de overlays envia codigo_rejeicao no insert (#1412)",
-    "files": [
-     "src/lib/__tests__/overlay-auditoria-insert.test.ts",
-     "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
-    ]
-   },
-   {
-    "sha": "0a5f575",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: isenta acesso_auditoria do expurgo e destrava o Gate #35 (#1411)",
-    "files": [
-     "supabase/migrations/20261228110000_g35_isencao_acesso_auditoria.sql"
-    ]
-   },
-   {
-    "sha": "a2affa4",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(plano200): Onda 1 - apuracao, SPED, barreira de rota, docs e API fantasma (#1388)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/FUNCIONALIDADES_SISTEMA.md",
-     "src/App.tsx",
-     "src/components/api/DocumentacaoAPI.tsx",
-     "src/components/contas-receber/__tests__/acoes-api-destino.test.tsx",
-     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-     "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
-     "src/pages/Configuracoes.tsx",
-     "src/pages/Integracoes.tsx",
-     "src/pages/__tests__/Integracoes.cards-link.test.tsx",
-     "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
-     "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
-     "src/pages/__tests__/botoes-acao-inertes.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/tests/sql/alcada_pela_api.test.sql",
     2
    ],
    [
-    "src/App.tsx",
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    2
+   ],
+   [
+    "env.manifest.json",
+    2
+   ],
+   [
+    "src/hooks/useUserEmpresas.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -349711,14 +350921,6 @@
    ],
    [
     "supabase/functions/gerar-pdf-tributario/index.ts",
-    2
-   ],
-   [
-    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    2
-   ],
-   [
-    "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
     2
    ],
    [
@@ -349738,39 +350940,35 @@
     2
    ],
    [
-    "src/pages/__tests__/botoes-acao-inertes.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
-    2
-   ],
-   [
-    "src/hooks/financial/useContasPagar.ts",
+    "scripts/integrity/16_isolamento_empresa.sql",
     1
    ],
    [
-    "src/lib/__tests__/contaDuplicada.test.ts",
+    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
     1
    ],
    [
-    "src/lib/contaDuplicada.ts",
+    "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
     1
    ],
    [
-    "supabase/functions/guardar-xml-nfe-autorizada/__tests__/guardar_test.ts",
+    "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
     1
    ],
    [
-    "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
+    "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
     1
    ],
    [
-    "supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql",
+    "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     1
    ],
    [
-    "supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql",
+    "src/components/admin/AvisoFaixaSemAprovador.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
     1
    ]
   ]

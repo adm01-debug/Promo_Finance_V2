@@ -80,7 +80,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.asaas_reconciliation_suggestions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.asaas_sync_queue | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.asaas_sync_queue | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.asaas_transfers | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.asaas_transfers | authenticated | SELECT |
 | public.asaas_transfers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | authenticated | INSERT, SELECT |
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
