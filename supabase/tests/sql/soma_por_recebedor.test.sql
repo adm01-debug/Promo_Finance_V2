@@ -7,7 +7,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(32);
+SELECT plan(36);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS compras, gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto,
   gen_random_uuid() AS empresa, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -31,9 +31,9 @@ BEGIN
 EXCEPTION WHEN OTHERS THEN r := SQLERRM;
 END $$;
 CREATE TEMP TABLE _f (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
-INSERT INTO _f (nome) VALUES ('grafica'), ('filial'), ('outra'), ('mesmo_pix'), ('fabrica');
+INSERT INTO _f (nome) VALUES ('grafica'), ('filial'), ('outra'), ('mesmo_pix'), ('fabrica'), ('atrasado');
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
-SELECT f.id, '_t ' || f.nome, CASE f.nome WHEN 'grafica' THEN '20000001000199' WHEN 'filial' THEN '20000001000270' WHEN 'outra' THEN '20000003000199' WHEN 'mesmo_pix' THEN '20000004000199' ELSE '20000005000199' END, empresa FROM _f f, _fx;
+SELECT f.id, '_t ' || f.nome, CASE f.nome WHEN 'grafica' THEN '20000001000199' WHEN 'filial' THEN '20000001000270' WHEN 'outra' THEN '20000003000199' WHEN 'mesmo_pix' THEN '20000004000199' WHEN 'atrasado' THEN '20000006000199' ELSE '20000005000199' END, empresa FROM _f f, _fx;
 CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
 CREATE FUNCTION pg_temp.id(p text) RETURNS uuid LANGUAGE sql AS $$ SELECT id FROM _c WHERE nome = p $$;
 CREATE FUNCTION pg_temp.conta(p text, p_valor numeric, p_forn text, p_vence int) RETURNS text LANGUAGE plpgsql AS $$
@@ -97,6 +97,13 @@ SELECT is(pg_temp.conta('m3', 3000, 'outra', 200) || ' ' || pg_temp.conta('m4', 
 INSERT INTO public.fornecedor_chaves_pix (fornecedor_id, empresa_id, tipo_chave, chave_pix, titular_documento, status, cadastrada_por)
 SELECT f.id, empresa, 'EMAIL', CASE f.nome WHEN 'outra' THEN 'Paga@x.com' ELSE 'paga@x.com ' END, CASE f.nome WHEN 'outra' THEN '20000003000199' ELSE '20000004000199' END, 'pendente', compras FROM _f f, _fx WHERE f.nome IN ('outra', 'mesmo_pix');
 SELECT is(pg_temp.na_alcada('m4'), 6000.00, 'com a mesma chave PIX, somam');
+UPDATE public.fornecedor_chaves_pix SET status = 'revogada', revogada_em = now() WHERE fornecedor_id = (SELECT id FROM _f WHERE nome = 'mesmo_pix');
+SELECT is(pg_temp.na_alcada('m4'), 6000.00, 'chave revogada continua dizendo quem recebia por ela');
+-- Registro atrasado: valem a semana de hoje e a semana da data, não tudo o que há entre elas.
+SELECT is(pg_temp.conta('r1', 2000, 'atrasado', 400) || pg_temp.conta('r2', 2000, 'atrasado', 420) || pg_temp.conta('r3', 2000, 'atrasado', 440), 'pendentependentependente', 'fornecedor de todo mês');
+SELECT is(pg_temp.aprova('r1', 'ana') || ' ' || pg_temp.paga('r1') || ' ' || pg_temp.aprova('r3', 'dora'), 'aprovado pago aprovado', 'um mês pago');
+SELECT pg_temp.passam_dias('r1', 30);
+SELECT is(pg_temp.aprova('r2', 'ana') || ' ' || pg_temp.paga('r2', -60, 'o boleto antigo não tinha sido lançado'), 'aprovado pago', 'pagamento de 60 dias atrás não soma com o do mês passado');
 
 -- 4. Compra com pedido não é divisão --------------------------------------------------------------------------------
 SELECT is(pg_temp.conta('c1', 3000, 'outra', 300) || ' ' || pg_temp.conta('c2', 3000, 'outra', 303) || ' ' || pg_temp.na_alcada('c2'), 'pendente pendente 6000.00', 'sem pedido de compra, somam');
