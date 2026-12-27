@@ -13,6 +13,10 @@ declare
   v_dep    text;
   v_cargo  text;
   v_chefe  uuid;
+  -- Só o cargo.alterado traz o anterior; nos outros não há como saber se mudou.
+  v_mudou_dep boolean := p_tipo = 'colaborador.cargo.alterado'
+    and (nullif(p_dados->>'departamento_id', '') is distinct from nullif(p_dados->>'departamento_id_anterior', '')
+         or lower(btrim(coalesce(p_dados->>'departamento', ''))) <> lower(btrim(coalesce(p_dados->>'departamento_anterior', ''))));
 begin
   if v_id is null then
     raise exception 'colaborador_sem_id' using errcode = '22023';
@@ -29,7 +33,7 @@ begin
    order by (d.dp_departamento = lower(btrim(coalesce(p_dados->>'departamento', '')))), d.dp_departamento
    limit 1;
   v_dep := coalesce(v_time,
-                    case when v_achou then u.departamento_id end,
+                    case when v_achou and not v_mudou_dep then u.departamento_id end,
                     nullif(p_dados->>'departamento_id', ''), nullif(p_dados->>'dp_departamento_id', ''));
   v_cargo := case when p_dados ? 'cargo_id' or p_dados ? 'dp_cargo_id'
                   then coalesce(nullif(p_dados->>'cargo_id', ''), nullif(p_dados->>'dp_cargo_id', ''))
@@ -40,13 +44,13 @@ begin
     v_chefe := u.chefe_id;
   end if;
 
-  insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email, ativo, departamento_id, chefe_id,
+  insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email, ativo, departamento_id, time_id, chefe_id,
                                      cargo_id, situacao, dp_atualizado_em, atualizado_em)
   values (v_id, v_id,
           coalesce(nullif(p_dados->>'email_corporativo', ''), u.email, ''),
           case when p_tipo = 'colaborador.desligado' then false
                else coalesce((p_dados->>'ativo')::boolean, u.ativo, true) end,
-          v_dep, v_chefe, v_cargo,
+          v_dep, coalesce(v_time, case when not v_mudou_dep then u.time_id end), v_chefe, v_cargo,
           case when p_tipo = 'colaborador.desligado' then 'desligado'
                else coalesce(nullif(p_dados->>'status', ''), u.situacao) end,
           coalesce(v_em, u.dp_atualizado_em), now())
@@ -55,6 +59,7 @@ begin
     -- `colaborador_id`; o evento do DP nao pode apagar o que o outro lado gravou.
     dp_colaborador_id = coalesce(excluded.dp_colaborador_id, acesso_usuario.dp_colaborador_id),
     email = excluded.email, ativo = excluded.ativo, departamento_id = excluded.departamento_id,
+    time_id = excluded.time_id,
     chefe_id = excluded.chefe_id, cargo_id = excluded.cargo_id, situacao = excluded.situacao,
     dp_atualizado_em = excluded.dp_atualizado_em, atualizado_em = now();
   return jsonb_strip_nulls(jsonb_build_object('colaborador_id', v_id, 'aplicado', true,

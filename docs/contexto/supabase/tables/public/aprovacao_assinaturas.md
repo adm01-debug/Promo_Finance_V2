@@ -22,6 +22,8 @@
 | 2 | `solicitacao_id` | `uuid` | não |  |  | Dicionário estrutural da coluna solicitacao_id em public.aprovacao_assinaturas. Papel funcional indicado pelo identificador: solicitacao_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes_aprovacao(id) ON DELETE CASCADE; UNIQUE (solicitacao_id, user_id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 3 | `user_id` | `uuid` | não |  |  | Dicionário estrutural da coluna user_id em public.aprovacao_assinaturas. Papel funcional indicado pelo identificador: user_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: UNIQUE (solicitacao_id, user_id); FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 4 | `assinado_em` | `timestamp with time zone` | não | `now()` |  | Dicionário estrutural da coluna assinado_em em public.aprovacao_assinaturas. Papel funcional indicado pelo identificador: assinado_em; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
+| 5 | `valor_assinado` | `numeric(15,2)` | sim |  |  | Valor da conta no momento da assinatura, gravado pelo banco. Conta que passa deste valor exige nova aprovação. |
+| 6 | `fornecedor_assinado` | `uuid` | sim |  |  | Fornecedor da conta no momento da assinatura. Troca de fornecedor exige nova aprovação. |
 
 
 ## Constraints
@@ -72,6 +74,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_assinatura_devolucao_na_alcada | BEFORE | INSERT | ROW | enabled | private.assinatura_devolucao_na_alcada |
+| trg_assinatura_grava_valor_visto | BEFORE | INSERT | ROW | enabled | private.assinatura_grava_valor_visto |
 
 
 ## Grants

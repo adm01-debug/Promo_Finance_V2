@@ -37,15 +37,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | acesso_usuario_auth_user_id_key | UNIQUE | `UNIQUE (auth_user_id)` |  |  | sim |
-| acesso_usuario_chefe_fk | FOREIGN KEY | `FOREIGN KEY (chefe_id) REFERENCES acesso_usuario(colaborador_id) NOT VALID` | NO ACTION | NO ACTION | não |
 | acesso_usuario_pkey | PRIMARY KEY | `PRIMARY KEY (colaborador_id)` |  |  | sim |
-
-
-## Referenciada por (FKs de outras tabelas)
-
-| tabela | constraint | colunas | on delete |
-|---|---|---|---|
-| public.acesso_usuario | acesso_usuario_chefe_fk | chefe_id | NO ACTION |
 
 
 ## Índices
@@ -94,7 +86,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((time_id IS NOT NULL) AND (time_id = ( SELECT x.time_id    FROM acesso_usuario x   WHERE ((x.user_id = auth.uid()) OR (x.auth_user_id = auth.uid()))  LIMIT 1)))` |
+| USING | `((time_id IS NOT NULL) AND (time_id = acesso_meu_time_id()))` |
 | WITH CHECK |  |
 
 

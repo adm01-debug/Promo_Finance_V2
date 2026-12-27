@@ -106,7 +106,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_solicitacao_registro_da_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | private.solicitacao_registro_da_alcada |
 
 
 ## Grants

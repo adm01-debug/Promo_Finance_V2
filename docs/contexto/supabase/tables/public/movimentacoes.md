@@ -133,6 +133,7 @@
 |---|---|---|---|---|---|
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_contabilizar_movimentacao | AFTER | INSERT | ROW | enabled | public.contabilizar_movimentacao |
+| trg_movimentacao_de_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_de_pagamento |
 | trg_movimentacao_origem_guard | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_movimentacao_origem_guard |
 | trg_pagamento_manual_exige_comprovante | BEFORE | INSERT OR UPDATE | ROW | enabled | private.pagamento_manual_exige_comprovante |
 | trg_saldo_movimentacao | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_saldo_movimentacao |

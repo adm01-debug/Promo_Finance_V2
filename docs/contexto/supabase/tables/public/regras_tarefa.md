@@ -40,6 +40,10 @@
 | 22 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 23 | `atualizado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 24 | `chave_regra` | `text` | sim |  |  |  |
+| 25 | `prazo_dias_uteis` | `integer` | sim |  |  |  |
+| 26 | `prazo_horas_corridas` | `numeric` | sim |  |  |  |
+| 27 | `para_cada` | `text` | sim |  |  |  |
+| 28 | `condicao_conclusao` | `jsonb` | não | `'[]'::jsonb` |  |  |
 
 
 ## Constraints
@@ -51,8 +55,12 @@
 | regras_tarefa_checklist_modelo_check | CHECK | `CHECK (jsonb_typeof(checklist_modelo) = 'array'::text)` |  |  | sim |
 | regras_tarefa_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
 | regras_tarefa_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
+| regras_tarefa_condicao_conclusao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao_conclusao)) NOT VALID` |  |  | não |
 | regras_tarefa_condicao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao)) NOT VALID` |  |  | não |
+| regras_tarefa_para_cada_check | CHECK | `CHECK (para_cada IS NULL OR length(btrim(para_cada)) > 0 AND chave_negocio IS NOT NULL)` |  |  | sim |
 | regras_tarefa_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| regras_tarefa_prazo_dias_uteis_check | CHECK | `CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)` |  |  | sim |
+| regras_tarefa_prazo_horas_corridas_check | CHECK | `CHECK (prazo_horas_corridas IS NULL OR prazo_horas_corridas > 0::numeric)` |  |  | sim |
 | regras_tarefa_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
 | regras_tarefa_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
 | regras_tarefa_responsavel_valido | CHECK | `CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID` |  |  | não |

@@ -12,7 +12,7 @@ AS $function$
         WHERE p.user_id = p_user_id
           AND p.ativo
           AND (
-                p.papel = 'coordenador_financeiro'
+                p.papel = 'diretora_financeira'
              OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista())
           )
      )

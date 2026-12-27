@@ -47,7 +47,6 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| fornecedores_cnpj_key | UNIQUE | `UNIQUE (cnpj)` |  |  | sim |
 | fornecedores_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | fornecedores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedores_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
@@ -71,7 +70,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| fornecedores_cnpj_key | btree | cnpj | sim | sim |  | `CREATE UNIQUE INDEX fornecedores_cnpj_key ON public.fornecedores USING btree (cnpj)` |
+| fornecedores_empresa_cnpj_key | btree | cnpj | sim | sim |  | `CREATE UNIQUE INDEX fornecedores_empresa_cnpj_key ON public.fornecedores USING btree (COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid), cnpj)` |
 | fornecedores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX fornecedores_pkey ON public.fornecedores USING btree (id)` |
 | idx_fornecedores_ativo | btree | ativo | não | sim |  | `CREATE INDEX idx_fornecedores_ativo ON public.fornecedores USING btree (ativo)` |
 | idx_fornecedores_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_fornecedores_ativos ON public.fornecedores USING btree (empresa_id) WHERE (deleted_at IS NULL)` |

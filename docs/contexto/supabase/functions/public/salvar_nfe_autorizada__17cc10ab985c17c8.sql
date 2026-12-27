@@ -55,9 +55,8 @@ BEGIN
 
     IF FOUND THEN
       UPDATE public.notas_fiscais
-         SET xml_nfe = COALESCE(p_nota->>'xml_nfe', xml_nfe),
-             status = COALESCE((p_nota->>'status')::public.status_nfe, status),
-             protocolo = COALESCE(p_nota->>'protocolo', protocolo),
+         SET xml_url = COALESCE(p_nota->>'xml_url', xml_url),
+             status = COALESCE(p_nota->>'status', status),
              updated_at = now()
        WHERE id = v_nota.id
        RETURNING * INTO v_nota;

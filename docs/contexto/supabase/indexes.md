@@ -393,6 +393,7 @@ Uso e tamanho em `stats.md`.
 | public.estrategias_elisao_catalogo | estrategias_elisao_catalogo_codigo_key | btree | codigo | sim | sim |  |
 | public.estrategias_elisao_catalogo | estrategias_elisao_catalogo_pkey | btree | id | sim | sim |  |
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
 | public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
@@ -458,7 +459,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedor_creditos | fornecedor_creditos_empresa_idx | btree | empresa_id | não | sim |  |
 | public.fornecedor_creditos | fornecedor_creditos_pkey | btree | id | sim | sim |  |
 | public.fornecedor_creditos | fornecedor_creditos_referencia_key | btree | referencia | sim | sim |  |
-| public.fornecedores | fornecedores_cnpj_key | btree | cnpj | sim | sim |  |
+| public.fornecedores | fornecedores_empresa_cnpj_key | btree | cnpj | sim | sim |  |
 | public.fornecedores | fornecedores_pkey | btree | id | sim | sim |  |
 | public.fornecedores | idx_fornecedores_ativo | btree | ativo | não | sim |  |
 | public.fornecedores | idx_fornecedores_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |
@@ -869,6 +870,8 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
 | public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
 | public.tarefa_feriados | tarefa_feriados_sem_id_uk | btree | data | sim | sim | `(dp_feriado_id IS NULL)` |
+| public.tarefa_ferias | tarefa_ferias_colaborador_idx | btree | colaborador_id, inicio, fim | não | sim | `(situacao = 'marcada'::text)` |
+| public.tarefa_ferias | tarefa_ferias_pkey | btree | dp_ferias_id | sim | sim |  |
 | public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |

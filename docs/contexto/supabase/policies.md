@@ -10,7 +10,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = acesso_meu_colaborador_id())` |  |
 | public.acesso_usuario | acesso_usuario_atualizar_proprio | UPDATE | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |
 | public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |  |
-| public.acesso_usuario | acesso_usuario_ler_time | SELECT | PERMISSIVE | authenticated | `((time_id IS NOT NULL) AND (time_id = ( SELECT x.time_id    FROM acesso_usuario x   WHERE ((x.user_id = auth.uid()) OR (x.auth_user_id = auth.uid()))  LIMIT 1)))` |  |
+| public.acesso_usuario | acesso_usuario_ler_time | SELECT | PERMISSIVE | authenticated | `((time_id IS NOT NULL) AND (time_id = acesso_meu_time_id()))` |  |
 | public.acessos_suspeitos | acessos_suspeitos_tenant_select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |  |
 | public.acoes_recomendadas | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
 | public.acordos_parcelamento | Empresa-based access | ALL | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |

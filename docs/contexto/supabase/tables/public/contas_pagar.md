@@ -57,6 +57,7 @@
 | 36 | `data_emissao` | `date` | sim |  |  | Dicionário estrutural da coluna data_emissao em public.contas_pagar. Papel funcional indicado pelo identificador: data_emissao; o catálogo não especifica significado adicional. Tipo: date. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Data de emissão do documento, quando informada. |
 | 37 | `valor_ajuste_conciliacao` | `numeric` | sim |  |  | Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual. |
 | 38 | `idempotency_key` | `text` | sim |  |  | Chave de idempotência da criação do título (etapa 139). Unicidade por empresa via idx_contas_pagar_idempotency. |
+| 39 | `codigo_barras` | `text` | sim |  |  | Código de barras ou linha digitável do boleto a pagar. |
 
 
 ## Constraints
@@ -157,8 +158,11 @@
 | trg_audit_contas_pagar | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
 | trg_conta_paga_resolve_nao_realizado | AFTER | UPDATE | ROW | enabled | private.conta_paga_resolve_nao_realizado |
 | trg_contas_pagar_alcada_aprovacao | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_alcada_aprovacao |
+| trg_contas_pagar_campos_do_banco | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_campos_do_banco |
 | trg_contas_pagar_parcela_liberada | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_exige_parcela_liberada |
 | trg_contas_pagar_protege_devolucao | BEFORE | DELETE OR UPDATE | ROW | enabled | private.contas_pagar_protege_devolucao |
+| trg_contas_pagar_reabre_alcada | AFTER | UPDATE | ROW | enabled | private.contas_pagar_reabre_alcada |
+| trg_contas_pagar_registro_da_alcada | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.contas_pagar_registro_da_alcada |
 | trg_contas_pagar_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_transicao_status |
 | trg_devolucao_acompanha_pagamento | AFTER | UPDATE | ROW | enabled | private.devolucao_acompanha_pagamento |
 | trg_registrar_bloqueio_duplicidade_pagar | BEFORE | INSERT | ROW | enabled | public.registrar_bloqueio_duplicidade_pagar |

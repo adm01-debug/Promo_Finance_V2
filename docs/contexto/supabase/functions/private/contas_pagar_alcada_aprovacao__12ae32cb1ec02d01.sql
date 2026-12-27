@@ -6,19 +6,25 @@ CREATE OR REPLACE FUNCTION private.contas_pagar_alcada_aprovacao()
 AS $function$
 DECLARE
   v_uid uuid := auth.uid();
-  v_pagamento boolean;
+  v_caixa numeric;          -- o que já saiu pelo caixa para esta conta
+  v_dia_caixa date;
+  v_conciliada boolean;
+  v_saida numeric;          -- o que terá sido pago com esta gravação
+  v_dia date;
+  v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
+  v_montante numeric;       -- o valor que precisa estar aprovado
+  v_pix numeric;
   v_limite numeric;
   v_quorum integer;
   v_solicitacao_id uuid;
   v_solicitacao_status text;
   v_assinaturas integer;
 BEGIN
-  IF v_uid IS NULL THEN
+  IF NOT private.sessao_da_api() THEN
     RETURN NEW;
   END IF;
 
-  -- Autoaprovação: só a RPC de aprovação grava aprovado_por, e com o próprio
-  -- aprovador. Limpar ou trocar o aprovador também é bloqueado.
+  -- Só a RPC de aprovação grava aprovado_por, e com o próprio aprovador.
   IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por
      AND NOT (
        current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on'
@@ -29,46 +35,87 @@ BEGIN
             HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).';
   END IF;
 
-  v_pagamento :=
-       (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago')
-    OR (NEW.status = 'parcial'
-        AND OLD.status IS DISTINCT FROM 'parcial'
-        AND OLD.status IS DISTINCT FROM 'pago')
-    OR COALESCE(NEW.valor_pago, 0) > COALESCE(OLD.valor_pago, 0);
-
-  IF NOT v_pagamento THEN
+  IF NOT ((NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago')
+          OR (NEW.status = 'parcial' AND OLD.status IS DISTINCT FROM 'parcial'
+              AND OLD.status IS DISTINCT FROM 'pago')
+          OR COALESCE(NEW.valor_pago, 0) > COALESCE(OLD.valor_pago, 0)) THEN
     RETURN NEW;
   END IF;
 
+  IF NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id THEN
+    RAISE EXCEPTION 'O fornecedor muda antes do pagamento, com nova aprovação'
+      USING ERRCODE = '42501';
+  END IF;
+  IF NEW.fornecedor_id IS NOT NULL THEN
+    PERFORM private.trava_fornecedor(NEW.fornecedor_id);
+  END IF;
+
+  SELECT COALESCE(sum(m.valor), 0),
+         (array_agg(m.data_movimentacao::date ORDER BY m.created_at DESC, m.id DESC))[1],
+         COALESCE(bool_or(m.origem = 'conciliacao'), false)
+    INTO v_caixa, v_dia_caixa, v_conciliada
+    FROM public.movimentacoes m
+   WHERE m.conta_pagar_id = NEW.id AND m.tipo = 'saida' AND m.deleted_at IS NULL;
+
+  -- Com lançamento no caixa, a compensação da conciliação não é dinheiro que saiu.
+  v_saida := GREATEST(v_caixa, COALESCE(NEW.valor_pago, 0)
+    - CASE WHEN v_caixa > 0 THEN abs(COALESCE(NEW.valor_ajuste_conciliacao, 0)) ELSE 0 END);
+
+  -- Juros e multa entram pela conciliação com o extrato; fora dela, só até o saldo.
+  IF NOT v_conciliada AND v_saida > NEW.valor + 0.01 THEN
+    RAISE EXCEPTION 'Pagamento maior que o saldo da conta'
+      USING ERRCODE = '42501',
+            DETAIL = format('conta_pagar %s: valor %s, pagamento %s', NEW.id, NEW.valor, v_saida);
+  END IF;
+
+  v_dia := COALESCE(v_dia_caixa,
+                    CASE WHEN NEW.data_pagamento IS DISTINCT FROM OLD.data_pagamento THEN NEW.data_pagamento END,
+                    v_hoje);
+  IF v_dia > v_hoje THEN
+    RAISE EXCEPTION 'A data do pagamento não pode ser futura' USING ERRCODE = '42501';
+  END IF;
+  NEW.data_pagamento := COALESCE(NEW.data_pagamento, v_dia);
+  v_montante := GREATEST(OLD.valor, NEW.valor, v_saida);
+
+  -- PIX reservado já passou pela alçada em reservar_pix_fornecedor. A baixa que o
+  -- servidor registra depois vale até o valor enviado.
+  IF v_uid IS NULL THEN
+    SELECT COALESCE(sum(t.valor), 0) INTO v_pix
+      FROM public.asaas_transfers t
+     WHERE t.conta_pagar_id = NEW.id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED');
+    IF v_pix > 0
+       AND v_pix + 0.01 >= (CASE WHEN NEW.status = 'pago' THEN GREATEST(NEW.valor, v_saida) ELSE v_saida END) THEN
+      RETURN NEW;
+    END IF;
+  END IF;
+
   IF NEW.fornecedor_id IS NOT NULL
-     AND NOT private.pagamento_fornecedor_aprovado(NEW.id, GREATEST(OLD.valor, NEW.valor)) THEN
+     AND NOT private.pagamento_na_alcada(NEW.id, v_montante, v_dia) THEN
     RAISE EXCEPTION 'Pagamento a fornecedor exige aprovação na alçada'
       USING ERRCODE = '42501',
             DETAIL = format(
-              'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só o coordenador financeiro',
-              NEW.id, GREATEST(OLD.valor, NEW.valor), private.alcada_limite_analista()
-            );
+              'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só a Diretora Financeira (contam a ordem de compra e a soma do dia)',
+              NEW.id, v_montante, private.alcada_limite_analista()),
+            HINT = 'Peça nova aprovação: o valor, o fornecedor ou a soma do dia mudou. Com juros ou multa, corrija antes o valor da conta.';
   END IF;
 
   -- Mesma faixa da RPC: a mais alta cujo piso <= valor (empresa antes da
   -- global). O limite abaixo e o piso da faixa aplicavel: conta sem faixa
   -- ativa nao exige solicitacao de aprovacao.
   SELECT COALESCE(cf.valor_minimo_aprovacao, 0),
-         private.quorum_aprovacao(NEW.empresa_id, GREATEST(OLD.valor, NEW.valor))
+         private.quorum_aprovacao(NEW.empresa_id, v_montante)
     INTO v_limite, v_quorum
   FROM public.configuracoes_aprovacao cf
   WHERE cf.ativo IS TRUE
     AND (cf.empresa_id IS NULL OR cf.empresa_id = NEW.empresa_id)
   ORDER BY COALESCE(cf.empresa_id = NEW.empresa_id, false) DESC,
-           (cf.valor_minimo_aprovacao IS NULL
-            OR cf.valor_minimo_aprovacao <= GREATEST(OLD.valor, NEW.valor)) DESC,
-           CASE WHEN cf.valor_minimo_aprovacao IS NULL
-                     OR cf.valor_minimo_aprovacao <= GREATEST(OLD.valor, NEW.valor)
+           (cf.valor_minimo_aprovacao IS NULL OR cf.valor_minimo_aprovacao <= v_montante) DESC,
+           CASE WHEN cf.valor_minimo_aprovacao IS NULL OR cf.valor_minimo_aprovacao <= v_montante
                 THEN cf.valor_minimo_aprovacao END DESC NULLS LAST,
            cf.valor_minimo_aprovacao ASC NULLS LAST
   LIMIT 1;
 
-  IF NOT FOUND OR GREATEST(OLD.valor, NEW.valor) < v_limite THEN
+  IF NOT FOUND OR v_montante < v_limite THEN
     RETURN NEW;
   END IF;
 
@@ -82,10 +129,16 @@ BEGIN
   LIMIT 1;
 
   IF v_solicitacao_status = 'aprovado' THEN
+    -- Vale a assinatura de quem não pediu nem lançou, e até o valor que a pessoa viu.
     SELECT count(DISTINCT a.user_id)::int
       INTO v_assinaturas
     FROM public.aprovacao_assinaturas a
-    WHERE a.solicitacao_id = v_solicitacao_id;
+    JOIN public.solicitacoes_aprovacao s ON s.id = a.solicitacao_id
+    WHERE a.solicitacao_id = v_solicitacao_id
+      AND a.user_id IS DISTINCT FROM s.user_id
+      AND a.user_id IS DISTINCT FROM s.solicitado_por
+      AND a.user_id IS DISTINCT FROM NEW.user_id
+      AND v_montante <= COALESCE(a.valor_assinado, 0) + 0.01;
 
     IF v_assinaturas >= v_quorum THEN
       RETURN NEW;
@@ -96,7 +149,7 @@ BEGIN
     USING ERRCODE = '42501',
           DETAIL = format(
             'conta_pagar %s: valor %s >= alçada %s; solicitação mais recente: %s',
-            NEW.id, GREATEST(OLD.valor, NEW.valor), v_limite,
+            NEW.id, v_montante, v_limite,
             COALESCE(v_solicitacao_status, 'nenhuma')
           );
 END

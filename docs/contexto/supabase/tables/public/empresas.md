@@ -220,6 +220,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_empresas_unica_padrao | BEFORE | INSERT OR UPDATE | ROW | enabled | public.empresas_unica_padrao |
+| trg_empresas_vincula_criador | AFTER | INSERT | ROW | enabled | private.vincular_criador_empresa |
 
 
 ## Grants

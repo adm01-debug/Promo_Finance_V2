@@ -10,6 +10,8 @@ DECLARE
   v_solicitante_id uuid;
   v_fornecedor_id uuid;
   v_valor numeric;
+  v_lancador_id uuid;
+  v_valor_alcada numeric;
   v_fornecedor text;
   v_linhas integer;
   v_assinaturas integer;
@@ -20,8 +22,8 @@ BEGIN
   END IF;
 
   -- FOR UPDATE serializa aprovações concorrentes da mesma solicitação.
-  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor
-    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor
+  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor, cp.user_id
+    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor, v_lancador_id
   FROM public.solicitacoes_aprovacao s
   LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id
   WHERE s.id = p_solicitacao_id
@@ -36,18 +38,20 @@ BEGIN
     RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023';
   END IF;
 
-  -- Segregação de função: quem solicitou nunca aprova a própria solicitação.
-  IF v_uid = v_solicitante_id THEN
+  -- Segregação de função: quem solicitou ou lançou a conta nunca a aprova.
+  IF v_uid = v_solicitante_id OR v_uid = v_lancador_id THEN
     RAISE EXCEPTION 'autoaprovacao_nao_permitida' USING ERRCODE = '42501';
   END IF;
 
-  -- Alçada por papel (A9): pagamento a fornecedor até o limite aprova o
-  -- analista financeiro; acima, só o coordenador financeiro. Sem teto.
-  IF v_fornecedor_id IS NOT NULL AND NOT private.aprovador_na_alcada(v_uid, v_valor) THEN
+  -- Alçada por papel (A9 / DD-43): até o limite aprova o analista financeiro;
+  -- acima, só a Diretora Financeira, sem teto. O valor que conta é o maior entre
+  -- a conta, o total da ordem de compra e a soma do dia para o fornecedor.
+  v_valor_alcada := private.valor_para_alcada(v_conta_pagar_id, v_valor);
+  IF v_fornecedor_id IS NOT NULL AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
     RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
       DETAIL = format(
-        'Pagamento a fornecedor de R$ %s: até R$ %s aprova o analista financeiro; acima, só o coordenador financeiro.',
-        v_valor, private.alcada_limite_analista()
+        'Pagamento a fornecedor de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
+        v_valor, v_valor_alcada, private.alcada_limite_analista()
       );
   END IF;
 

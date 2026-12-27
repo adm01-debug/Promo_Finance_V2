@@ -3,7 +3,6 @@
 
 | de | colunas | para | colunas | on delete | on update |
 |---|---|---|---|---|---|
-| public.acesso_usuario | chefe_id | public.acesso_usuario | colaborador_id | NO ACTION | NO ACTION |
 | public.acoes_recomendadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | created_by | auth.users | id | NO ACTION | NO ACTION |

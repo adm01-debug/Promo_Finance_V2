@@ -1281,3 +1281,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261228090000 | [decisao_do_pedido_sinal_e_modo_fiscal](migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql) | 25 |
 | 20261228100000 | [devolucao_integral_do_sinal](migrations/20261228100000_devolucao_integral_do_sinal.sql) | 36 |
 | 20261228110000 | [g35_isencao_acesso_auditoria](migrations/20261228110000_g35_isencao_acesso_auditoria.sql) | 0 |
+| 20261228143000 | [vincula_criador_da_empresa](migrations/20261228143000_vincula_criador_da_empresa.sql) | 4 |
+| 20261228160200 | [scim_tokens_papel_revogado_nao_autoriza](migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql) | 2 |
+| 20261228160300 | [vincula_criador_da_empresa](migrations/20261228160300_vincula_criador_da_empresa.sql) | 4 |
+| 20261228160400 | [alcada_diretora_financeira_e_soma_do_dia](migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql) | 54 |
+| 20261228160500 | [empresa_pagadora_do_supply](migrations/20261228160500_empresa_pagadora_do_supply.sql) | 7 |
+| 20261228170000 | [kit_0230_barramento_e_tarefas](migrations/20261228170000_kit_0230_barramento_e_tarefas.sql) | 594 |
+| 20261229110000 | [nota_credito_e_meta_com_data_de_alteracao](migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql) | 4 |
+| 20261229110100 | [duplicidade_diz_qual_conta](migrations/20261229110100_duplicidade_diz_qual_conta.sql) | 4 |
+| 20261229110200 | [codigo_de_barras_na_conta_a_pagar](migrations/20261229110200_codigo_de_barras_na_conta_a_pagar.sql) | 2 |

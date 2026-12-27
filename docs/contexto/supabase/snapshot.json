@@ -281,6 +281,14 @@
     },
     "branches": [
       {
+        "git_branch": "claude/fix-conta-asaas-por-empresa-261227-1155",
+        "id": "7f8c75a4-6bc4-40c7-bb55-ee0c16f3cb3f",
+        "is_default": false,
+        "name": "claude/fix-conta-asaas-por-empresa-261227-1155",
+        "persistent": false,
+        "status": "MIGRATIONS_FAILED"
+      },
+      {
         "git_branch": "claude/fix-entrada-contada-no-servidor-261227-0951",
         "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
         "is_default": false,
@@ -6887,6 +6895,32 @@
         "schema": "public",
         "table": "aprovacao_assinaturas",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Valor da conta no momento da assinatura, gravado pelo banco. Conta que passa deste valor exige nova aprovação.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_assinado",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "type": "numeric(15,2)"
+      },
+      {
+        "comment": "Fornecedor da conta no momento da assinatura. Troca de fornecedor exige nova aprovação.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_assinado",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "type": "uuid"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.aprovacao_comentarios. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -17094,6 +17128,19 @@
         "type": "text"
       },
       {
+        "comment": "Código de barras ou linha digitável do boleto a pagar.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_barras",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "contas_pagar",
+        "type": "text"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.contas_receber. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: uuid_generate_v4(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador UUID da conta a receber.",
         "default": "uuid_generate_v4()",
         "generated": null,
@@ -18652,6 +18699,19 @@
         "schema": "public",
         "table": "creditos_tributarios",
         "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 27,
+        "schema": "public",
+        "table": "creditos_tributarios",
+        "type": "timestamp with time zone"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.cron_job_logs. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -23846,6 +23906,19 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "evento_id",
         "nullable": false,
         "position": 1,
@@ -23929,6 +24002,71 @@
         "position": 7,
         "schema": "public",
         "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_recente",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
         "type": "timestamp with time zone"
       },
       {
@@ -33136,6 +33274,19 @@
         "type": "boolean"
       },
       {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "metas_financeiras",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.mfa_sessions. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -35276,6 +35427,19 @@
         "name": "deleted_at",
         "nullable": true,
         "position": 23,
+        "schema": "public",
+        "table": "notas_fiscais",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 24,
         "schema": "public",
         "table": "notas_fiscais",
         "type": "timestamp with time zone"
@@ -45031,6 +45195,58 @@
         "type": "text"
       },
       {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_dias_uteis",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_horas_corridas",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "para_cada",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "condicao_conclusao",
+        "nullable": false,
+        "position": 28,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "jsonb"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.regua_cobranca. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -52550,6 +52766,97 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "dp_ferias_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inicio",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fim",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "evento_id",
         "nullable": false,
         "position": 1,
@@ -52634,6 +52941,71 @@
         "schema": "public",
         "table": "tarefa_inbox",
         "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_recente",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -61593,25 +61965,6 @@
       },
       {
         "columns": [
-          "chefe_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (chefe_id) REFERENCES acesso_usuario(colaborador_id) NOT VALID",
-        "name": "acesso_usuario_chefe_fk",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "colaborador_id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "acesso_usuario",
-        "schema": "public",
-        "table": "acesso_usuario",
-        "type": "FOREIGN KEY",
-        "validated": false
-      },
-      {
-        "columns": [
           "colaborador_id"
         ],
         "deferrable": false,
@@ -70047,23 +70400,6 @@
       },
       {
         "columns": [
-          "cnpj"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (cnpj)",
-        "name": "fornecedores_cnpj_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "fornecedores",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
           "empresa_id"
         ],
         "deferrable": false,
@@ -74135,7 +74471,7 @@
           "papel"
         ],
         "deferrable": false,
-        "definition": "CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'coordenador_financeiro'::text]))",
+        "definition": "CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text]))",
         "name": "papeis_alcada_pagamento_papel_check",
         "on_delete": null,
         "on_update": null,
@@ -76347,6 +76683,23 @@
       },
       {
         "columns": [
+          "condicao_conclusao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tarefas_condicao_valida(condicao_conclusao)) NOT VALID",
+        "name": "regras_tarefa_condicao_conclusao_valida",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "condicao"
         ],
         "deferrable": false,
@@ -76364,6 +76717,24 @@
       },
       {
         "columns": [
+          "para_cada",
+          "chave_negocio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (para_cada IS NULL OR length(btrim(para_cada)) > 0 AND chave_negocio IS NOT NULL)",
+        "name": "regras_tarefa_para_cada_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -76377,6 +76748,40 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_dias_uteis"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)",
+        "name": "regras_tarefa_prazo_dias_uteis_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_horas_corridas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_horas_corridas IS NULL OR prazo_horas_corridas > 0::numeric)",
+        "name": "regras_tarefa_prazo_horas_corridas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -78911,6 +79316,58 @@
         "schema": "public",
         "table": "tarefa_feriados",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fim",
+          "inicio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fim >= inicio)",
+        "name": "tarefa_ferias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dp_ferias_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (dp_ferias_id)",
+        "name": "tarefa_ferias_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao = ANY (ARRAY['marcada'::text, 'encerrada'::text, 'cancelada'::text]))",
+        "name": "tarefa_ferias_situacao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -82231,15 +82688,24 @@
             {
               "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
             "private.contas_pagar_alcada_aprovacao",
             "public.aprovar_solicitacao_pagamento",
-            "public.reservar_pix_fornecedor"
+            "public.reservar_pix_fornecedor",
+            "public.situacao_aprovacao_conta"
           ],
           "triggers": [],
           "views": []
@@ -82390,13 +82856,17 @@
             {
               "file": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
-            "private.pagamento_fornecedor_aprovado",
+            "private.pagamento_na_alcada",
             "public.aprovar_solicitacao_pagamento"
           ],
           "triggers": [],
@@ -82407,7 +82877,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "2a157860d84b47df",
+        "definition_sha": "c4d77ccac8c58a42",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -82444,7 +82914,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "4b6d845f1e92f4b7",
+        "definition_sha": "068ca0db0ea44420",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -82452,6 +82922,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "assinatura_devolucao_na_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.aprovacao_assinaturas.trg_assinatura_grava_valor_visto"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8e5461cc98d8077d",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assinatura_grava_valor_visto",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "private",
@@ -82559,7 +83066,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "5443ef843c15a765",
+        "definition_sha": "bc3ab4ecdf17837d",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -82571,6 +83078,43 @@
         "returns": "trigger",
         "schema": "private",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_contas_pagar_campos_do_banco"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1d6cc8d532f01ce2",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contas_pagar_campos_do_banco",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -82653,6 +83197,80 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_contas_pagar_reabre_alcada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7b82f565b6bdef28",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contas_pagar_reabre_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_contas_pagar_registro_da_alcada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c8d8268d3c29f757",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contas_pagar_registro_da_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261211091000_maquinas_estado_titulos.sql",
               "hits": 1
             }
@@ -82721,6 +83339,39 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_empresa_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.registrar_bloqueio_duplicidade_pagar",
+            "public.validar_duplicidade_financeira"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b9779ae17e071df0",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "descreve_conta_pagar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -83050,6 +83701,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.movimentacoes.trg_movimentacao_de_pagamento"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "bb5b58c146bca65e",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "movimentacao_de_pagamento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_chave text, p_tipo text",
         "callers": {
           "code": [
@@ -83060,9 +83748,13 @@
             {
               "file": "supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.reservar_pix_fornecedor"
@@ -83192,12 +83884,15 @@
             {
               "file": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
-            "private.contas_pagar_alcada_aprovacao",
             "private.contas_pagar_protege_devolucao",
             "public.reservar_pix_fornecedor"
           ],
@@ -83209,7 +83904,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "00695e11092e88ca",
+        "definition_sha": "05711189940dd6cd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -83254,6 +83949,82 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "pagamento_manual_exige_comprovante",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_pagar_alcada_aprovacao",
+            "private.pagamento_fornecedor_aprovado",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d36396757778d79c",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pagamento_na_alcada",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.papeis_alcada_pagamento.trg_papel_alcada_vincula_empresas"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7b3e8aca17437039",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "papel_alcada_vincula_empresas",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "private",
@@ -83354,9 +84125,13 @@
             {
               "file": "supabase/migrations/20261221120000_quorum_aprovacao_por_faixa_de_valor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -83382,6 +84157,45 @@
         "returns": "integer",
         "schema": "private",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_pagar_alcada_aprovacao",
+            "private.contas_pagar_registro_da_alcada",
+            "private.solicitacao_registro_da_alcada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "355a873bcdf53a8c",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "sessao_da_api",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -83462,6 +84276,43 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.solicitacoes_aprovacao.trg_solicitacao_registro_da_alcada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b54d7d993819720d",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "solicitacao_registro_da_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_ids jsonb, p_dados jsonb",
         "callers": {
           "code": [
@@ -83528,6 +84379,161 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "transferencia_falha_abre_nao_realizado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.asaas_transfers.trg_transferencia_so_pelo_servidor"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "61da4d0530003662",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "transferencia_so_pelo_servidor",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_fornecedor_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_pagar_alcada_aprovacao",
+            "public.reservar_pix_fornecedor"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3812f8ba79464f7d",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "trava_fornecedor",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.pagamento_na_alcada",
+            "public.aprovar_solicitacao_pagamento",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Maior entre o valor da conta, o total da ordem de compra e a soma do dia para o fornecedor (DD-43).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "970254f9db5bc261",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "valor_para_alcada",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.empresas.trg_empresas_vincula_criador"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7ad8645e166efc71",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "vincular_criador_empresa",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "private",
@@ -83630,6 +84636,36 @@
         "name": "acesso_meu_colaborador_id",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "90e14157115a2190",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_meu_time_id",
+        "owner": "postgres",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -84075,7 +85111,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "926607b15eebc3fd",
+        "definition_sha": "5fb84eb15ec8b68b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86994,9 +88030,10 @@
               "hits": 1
             }
           ],
-          "code_total_files": 117,
+          "code_total_files": 120,
           "cron": [],
           "db": [
+            "private.descreve_conta_pagar",
             "public.anular_devolucao_sinal",
             "public.arquivar_competencia_financeira",
             "public.cadastrar_chave_pix_fornecedor",
@@ -87028,6 +88065,7 @@
             "public.resolver_pagamento_nao_realizado",
             "public.saldo_aberto_titulo",
             "public.salvar_nfe_autorizada",
+            "public.situacao_aprovacao_conta",
             "public.solicitacao_aprovacao_visivel",
             "public.validar_chave_pix_fornecedor"
           ],
@@ -87515,7 +88553,8 @@
             "private.processar_evento_recebido",
             "public.evento_inbox_ao_receber",
             "public.eventos_receber",
-            "public.eventos_reprocessar_entrada"
+            "public.eventos_reprocessar_entrada",
+            "public.eventos_reprocessar_sem_tratador"
           ],
           "triggers": [],
           "views": []
@@ -87525,7 +88564,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2b020871d879914e",
+        "definition_sha": "5d47d7b583369e87",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88181,6 +89220,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_tipo text, p_desde timestamp with time zone, p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "312f76a5a126cb83",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_sem_tratador",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tipo text, p_limite integer",
         "callers": {
           "code": [
@@ -88342,7 +89411,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "cfd33d43f9b46c2c",
+        "definition_sha": "8ce2f936b8176e90",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -91323,6 +92392,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/convidar-contador/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251214170739_b7e0e8b0-39a4-42c5-844e-0a57a5e3916d.sql",
               "hits": 11
             },
@@ -91437,13 +92510,9 @@
             {
               "file": "supabase/migrations/20260825230000_initplan_rls_e67.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260902190000_fix_rls_cross_tenant_leak_grupo_a.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 63,
+          "code_total_files": 64,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",
@@ -91638,9 +92707,10 @@
               "hits": 4
             }
           ],
-          "code_total_files": 232,
+          "code_total_files": 235,
           "cron": [],
           "db": [
+            "private.vincular_criador_empresa",
             "public.admin_backfill_empresa_id",
             "public.admin_drop_old_partitions",
             "public.admin_preview_drop_old_partitions",
@@ -94384,7 +95454,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "f1cb6fe90240cc03",
+        "definition_sha": "3f6b1a444cd8cbf0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -95093,7 +96163,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "c7b0b2f9fbde4960",
+        "definition_sha": "161d89fec3053fc7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -95622,7 +96692,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "71822e22b87ea817",
+        "definition_sha": "776e944b4384c577",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -96259,6 +97329,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_conta_pagar_id uuid, p_dia date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useSituacaoAprovacaoConta.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e1f18ae7e0487c67",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "situacao_aprovacao_conta",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -96800,7 +97905,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "f1494efccc4256ba",
+        "definition_sha": "0fe29fc622be9af4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -96808,6 +97913,38 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "tarefas_aplicar_colaborador",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b00e97547f26ab34",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_aplicar_ferias",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -97182,6 +98319,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_para_cada text, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "af6ae45c9fe2c628",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_dados_por_item",
+        "owner": "postgres",
+        "returns": "SETOF jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_data date, p_feriados date[]",
         "callers": {
           "code": [
@@ -97293,7 +98462,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "391cf6b65514adc9",
+        "definition_sha": "ea91669a7121a52e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -97407,7 +98576,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_prazo_da_regra"
+          ],
           "triggers": [],
           "views": []
         },
@@ -98026,6 +99197,38 @@
         "volatility": "stable"
       },
       {
+        "args": "p_regra regras_tarefa, p_dados jsonb, p_agora timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c1f517872c431ca3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_prazo_da_regra",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_inicio timestamp with time zone, p_horas numeric",
         "callers": {
           "code": [
@@ -98043,6 +99246,7 @@
           "db": [
             "public.tarefas_abrir_papel_vago",
             "public.tarefas_condicao_data",
+            "public.tarefas_prazo_da_regra",
             "public.tarefas_processar_evento",
             "public.tarefas_robo_acao",
             "public.tarefas_robo_executar"
@@ -98144,7 +99348,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "96971a42f0fb8192",
+        "definition_sha": "f02acb39c80cb7f8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -98175,7 +99379,8 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
-            "public.tarefas_ajustar_para_janela"
+            "public.tarefas_ajustar_para_janela",
+            "public.tarefas_prazo_da_regra"
           ],
           "triggers": [],
           "views": []
@@ -98327,7 +99532,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "21a6dfecdea12780",
+        "definition_sha": "0370eccae94ede43",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -98341,6 +99546,98 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text, p_chaves text[], p_ligar boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9f16204b47345bad",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regras_ligar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "68e6470f7839d36f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regras_semear",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.tarefas_regras_semear"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c9affe924425584b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tarefas_regras_semente",
+        "owner": "postgres",
+        "returns": "SETOF jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_resp jsonb, p_dados jsonb, p_time_id text, p_quadro_id uuid, p_base uuid",
@@ -98947,7 +100244,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_prazo_da_regra"
+          ],
           "triggers": [],
           "views": []
         },
@@ -99069,6 +100368,38 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_tipo text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "08e96637ca196b61",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_trata_tipo",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_data date, p_feriados date[]",
         "callers": {
           "code": [],
@@ -99115,6 +100446,8 @@
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha",
+            "public.tarefas_dados_por_item",
+            "public.tarefas_prazo_da_regra",
             "public.tarefas_preencher_modelo",
             "public.tarefas_processar_evento",
             "public.tarefas_resolver_responsavel"
@@ -99963,7 +101296,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "c847a2e0b2fc8df8",
+        "definition_sha": "77d8cee27e17a93e",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": true,
@@ -102625,6 +103958,12 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "evento_inbox_sem_tratador"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "evento_publicacao_falha"
         },
         {
@@ -104617,7 +105956,19 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "tarefa_ferias"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "tarefa_inbox"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_inbox_sem_tratador"
         },
         {
           "grantee": "authenticated",
@@ -110994,6 +112345,22 @@
       },
       {
         "columns": [
+          "motivo",
+          "tipo",
+          "recebido_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_motivo_idx",
+        "predicate": "(motivo IS NOT NULL)",
+        "schema": "public",
+        "table": "evento_inbox"
+      },
+      {
+        "columns": [
           "evento_id"
         ],
         "definition": "CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)",
@@ -111921,12 +113288,12 @@
         "columns": [
           "cnpj"
         ],
-        "definition": "CREATE UNIQUE INDEX fornecedores_cnpj_key ON public.fornecedores USING btree (cnpj)",
+        "definition": "CREATE UNIQUE INDEX fornecedores_empresa_cnpj_key ON public.fornecedores USING btree (COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid), cnpj)",
         "is_primary": false,
         "is_unique": true,
         "is_valid": true,
         "method": "btree",
-        "name": "fornecedores_cnpj_key",
+        "name": "fornecedores_empresa_cnpj_key",
         "predicate": null,
         "schema": "public",
         "table": "fornecedores"
@@ -117755,6 +119122,36 @@
       },
       {
         "columns": [
+          "colaborador_id",
+          "inicio",
+          "fim"
+        ],
+        "definition": "CREATE INDEX tarefa_ferias_colaborador_idx ON public.tarefa_ferias USING btree (colaborador_id, inicio, fim) WHERE (situacao = 'marcada'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_ferias_colaborador_idx",
+        "predicate": "(situacao = 'marcada'::text)",
+        "schema": "public",
+        "table": "tarefa_ferias"
+      },
+      {
+        "columns": [
+          "dp_ferias_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_ferias_pkey ON public.tarefa_ferias USING btree (dp_ferias_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_ferias_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_ferias"
+      },
+      {
+        "columns": [
           "evento_id"
         ],
         "definition": "CREATE UNIQUE INDEX tarefa_inbox_pkey ON public.tarefa_inbox USING btree (evento_id)",
@@ -119487,6 +120884,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.tarefa_ferias",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.tarefa_inbox",
         "severity": "MÉDIA"
       },
@@ -119548,12 +120951,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.acesso_usuario.acesso_usuario_ler_proprio",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.acesso_usuario.acesso_usuario_ler_time",
         "severity": "BAIXA"
       },
       {
@@ -127695,6 +129092,60 @@
         "name": "g35_isencao_acesso_auditoria",
         "statements": null,
         "version": "20261228110000"
+      },
+      {
+        "name": "vincula_criador_da_empresa",
+        "statements": 4,
+        "statements_sha": "ecf4eedcfb1a57c9",
+        "version": "20261228143000"
+      },
+      {
+        "name": "scim_tokens_papel_revogado_nao_autoriza",
+        "statements": 2,
+        "statements_sha": "5057489e8d6c2bdb",
+        "version": "20261228160200"
+      },
+      {
+        "name": "vincula_criador_da_empresa",
+        "statements": 4,
+        "statements_sha": "ecf4eedcfb1a57c9",
+        "version": "20261228160300"
+      },
+      {
+        "name": "alcada_diretora_financeira_e_soma_do_dia",
+        "statements": 54,
+        "statements_sha": "37b0ac04b440bd0a",
+        "version": "20261228160400"
+      },
+      {
+        "name": "empresa_pagadora_do_supply",
+        "statements": 7,
+        "statements_sha": "b9528b8ba9a7d334",
+        "version": "20261228160500"
+      },
+      {
+        "name": "kit_0230_barramento_e_tarefas",
+        "statements": 594,
+        "statements_sha": "24b4459db28ffc51",
+        "version": "20261228170000"
+      },
+      {
+        "name": "nota_credito_e_meta_com_data_de_alteracao",
+        "statements": 4,
+        "statements_sha": "595f89eedf71bfbe",
+        "version": "20261229110000"
+      },
+      {
+        "name": "duplicidade_diz_qual_conta",
+        "statements": 4,
+        "statements_sha": "851a2c5debf47360",
+        "version": "20261229110100"
+      },
+      {
+        "name": "codigo_de_barras_na_conta_a_pagar",
+        "statements": 2,
+        "statements_sha": "8abef9b32b1051be",
+        "version": "20261229110200"
       }
     ],
     "policies": [
@@ -127767,7 +129218,7 @@
         ],
         "schema": "public",
         "table": "acesso_usuario",
-        "using": "((time_id IS NOT NULL) AND (time_id = ( SELECT x.time_id\n   FROM acesso_usuario x\n  WHERE ((x.user_id = auth.uid()) OR (x.auth_user_id = auth.uid()))\n LIMIT 1)))",
+        "using": "((time_id IS NOT NULL) AND (time_id = acesso_meu_time_id()))",
         "with_check": null
       },
       {
@@ -139393,7 +140844,7 @@
         "schema": "public"
       },
       {
-        "comment": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de private.alcada_limite_analista()) e coordenador_financeiro (qualquer valor).",
+        "comment": "Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até private.alcada_limite_analista()) e diretora_financeira (qualquer valor).",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -140612,6 +142063,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "tarefa_ferias",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "tarefa_inbox",
         "owner": "postgres",
         "parent": null,
@@ -141515,6 +142981,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_assinatura_grava_valor_visto BEFORE INSERT ON aprovacao_assinaturas FOR EACH ROW EXECUTE FUNCTION private.assinatura_grava_valor_visto()",
+        "events": "INSERT",
+        "function": "private.assinatura_grava_valor_visto",
+        "level": "ROW",
+        "name": "trg_assinatura_grava_valor_visto",
+        "schema": "public",
+        "status": "enabled",
+        "table": "aprovacao_assinaturas",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_414e25aed7d9071a4748 BEFORE UPDATE ON apuracoes_tributarias FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -141612,6 +143089,17 @@
         "status": "enabled",
         "table": "asaas_transfers",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_transferencia_so_pelo_servidor BEFORE INSERT OR DELETE OR UPDATE ON asaas_transfers FOR EACH ROW EXECUTE FUNCTION private.transferencia_so_pelo_servidor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "private.transferencia_so_pelo_servidor",
+        "level": "ROW",
+        "name": "trg_transferencia_so_pelo_servidor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "asaas_transfers",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER sanitize_auth_log_metadata_trigger BEFORE INSERT ON auth_logs FOR EACH ROW EXECUTE FUNCTION sanitize_auth_log_metadata()",
@@ -141900,6 +143388,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_contas_pagar_campos_do_banco BEFORE UPDATE ON contas_pagar FOR EACH ROW EXECUTE FUNCTION private.contas_pagar_campos_do_banco()",
+        "events": "UPDATE",
+        "function": "private.contas_pagar_campos_do_banco",
+        "level": "ROW",
+        "name": "trg_contas_pagar_campos_do_banco",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_contas_pagar_parcela_liberada BEFORE UPDATE OF status, valor_pago ON contas_pagar FOR EACH ROW WHEN (old.status::text IS DISTINCT FROM new.status::text OR old.valor_pago IS DISTINCT FROM new.valor_pago) EXECUTE FUNCTION private.contas_pagar_exige_parcela_liberada()",
         "events": "UPDATE",
         "function": "private.contas_pagar_exige_parcela_liberada",
@@ -141916,6 +143415,28 @@
         "function": "private.contas_pagar_protege_devolucao",
         "level": "ROW",
         "name": "trg_contas_pagar_protege_devolucao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_contas_pagar_reabre_alcada AFTER UPDATE ON contas_pagar FOR EACH ROW WHEN ((old.status::text = ANY (ARRAY['pendente'::character varying, 'vencido'::character varying, 'parcial'::character varying]::text[])) AND (new.valor > old.valor OR new.fornecedor_id IS DISTINCT FROM old.fornecedor_id)) EXECUTE FUNCTION private.contas_pagar_reabre_alcada()",
+        "events": "UPDATE",
+        "function": "private.contas_pagar_reabre_alcada",
+        "level": "ROW",
+        "name": "trg_contas_pagar_reabre_alcada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_contas_pagar_registro_da_alcada BEFORE INSERT OR DELETE OR UPDATE ON contas_pagar FOR EACH ROW EXECUTE FUNCTION private.contas_pagar_registro_da_alcada()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "private.contas_pagar_registro_da_alcada",
+        "level": "ROW",
+        "name": "trg_contas_pagar_registro_da_alcada",
         "schema": "public",
         "status": "enabled",
         "table": "contas_pagar",
@@ -142140,6 +143661,17 @@
         "status": "enabled",
         "table": "empresas",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_empresas_vincula_criador AFTER INSERT ON empresas FOR EACH ROW EXECUTE FUNCTION private.vincular_criador_empresa()",
+        "events": "INSERT",
+        "function": "private.vincular_criador_empresa",
+        "level": "ROW",
+        "name": "trg_empresas_vincula_criador",
+        "schema": "public",
+        "status": "enabled",
+        "table": "empresas",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_emp_cert_updated BEFORE UPDATE ON empresas_certificados FOR EACH ROW EXECUTE FUNCTION tg_touch_updated_at()",
@@ -142571,6 +144103,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_movimentacao_de_pagamento BEFORE INSERT OR DELETE OR UPDATE ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.movimentacao_de_pagamento()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "private.movimentacao_de_pagamento",
+        "level": "ROW",
+        "name": "trg_movimentacao_de_pagamento",
+        "schema": "public",
+        "status": "enabled",
+        "table": "movimentacoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_movimentacao_origem_guard BEFORE INSERT OR UPDATE OF origem, transferencia_id ON movimentacoes FOR EACH ROW EXECUTE FUNCTION fn_movimentacao_origem_guard()",
         "events": "INSERT OR UPDATE",
         "function": "public.fn_movimentacao_origem_guard",
@@ -142778,6 +144321,17 @@
         "status": "enabled",
         "table": "pagamentos_recorrentes",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_papel_alcada_vincula_empresas AFTER INSERT OR UPDATE OF ativo ON papeis_alcada_pagamento FOR EACH ROW WHEN (new.ativo) EXECUTE FUNCTION private.papel_alcada_vincula_empresas()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.papel_alcada_vincula_empresas",
+        "level": "ROW",
+        "name": "trg_papel_alcada_vincula_empresas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "papeis_alcada_pagamento",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_normalizar_tipo_partida BEFORE INSERT OR UPDATE ON partidas_contabeis FOR EACH ROW EXECUTE FUNCTION normalizar_tipo_partida()",
@@ -143294,6 +144848,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "simulacoes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_solicitacao_registro_da_alcada BEFORE INSERT OR UPDATE ON solicitacoes_aprovacao FOR EACH ROW EXECUTE FUNCTION private.solicitacao_registro_da_alcada()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.solicitacao_registro_da_alcada",
+        "level": "ROW",
+        "name": "trg_solicitacao_registro_da_alcada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes_aprovacao",
         "timing": "BEFORE"
       },
       {
@@ -144285,8 +145850,9 @@
     "views": [
       {
         "comment": null,
-        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL;",
+        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL\n HAVING count(*) > 0\nUNION ALL\n SELECT 'sem_tratador'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(i.recebido_em) AS mais_antiga\n   FROM evento_inbox i\n  WHERE i.processado_em IS NULL AND i.motivo = 'sem_tratador'::text\n HAVING count(*) > 0;",
         "depends_on": [
+          "public.evento_inbox",
           "public.evento_inbox_erros",
           "public.evento_publicacao_falha",
           "public.outbox_entregas"
@@ -144312,6 +145878,23 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT tipo,\n    origem,\n    count(*) AS quantidade,\n    min(recebido_em) AS mais_antigo,\n    max(recebido_em) AS mais_recente\n   FROM evento_inbox i\n  WHERE processado_em IS NULL AND (motivo = 'sem_tratador'::text OR (EXISTS ( SELECT 1\n           FROM evento_inbox_erros x\n          WHERE x.evento_id = i.evento_id AND x.resolvido_em IS NULL AND x.erro ~~ 'tipo_nao_tratado%'::text)))\n  GROUP BY tipo, origem;",
+        "depends_on": [
+          "public.evento_inbox",
+          "public.evento_inbox_erros"
+        ],
+        "kind": "view",
+        "name": "evento_inbox_sem_tratador",
         "options": [
           "security_invoker=true"
         ],
@@ -144383,6 +145966,22 @@
         "populated": true,
         "schema": "public",
         "security_invoker": false
+      },
+      {
+        "comment": null,
+        "definition": " SELECT tipo,\n    origem,\n    count(*) AS quantidade,\n    min(recebido_em) AS mais_antigo,\n    max(recebido_em) AS mais_recente\n   FROM tarefa_inbox i\n  WHERE processado_em IS NULL AND (resultado ->> 'sem_tratador'::text) = 'true'::text\n  GROUP BY tipo, origem;",
+        "depends_on": [
+          "public.tarefa_inbox"
+        ],
+        "kind": "view",
+        "name": "tarefa_inbox_sem_tratador",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
       },
       {
         "comment": null,

@@ -13,7 +13,7 @@ BEGIN
    WHERE s.id = NEW.solicitacao_id;
   IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN
     RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
-      DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só o coordenador financeiro.';
+      DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.';
   END IF;
   RETURN NEW;
 END

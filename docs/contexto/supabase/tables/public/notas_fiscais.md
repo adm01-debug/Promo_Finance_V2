@@ -41,6 +41,7 @@
 | 21 | `v_cbs` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_cbs em public.notas_fiscais. Papel funcional indicado pelo identificador: v_cbs; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 22 | `v_is` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_is em public.notas_fiscais. Papel funcional indicado pelo identificador: v_is; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 23 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico fiscal. |
+| 24 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 
 
 ## Constraints

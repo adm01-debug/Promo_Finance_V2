@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -19,6 +19,14 @@
     "walg_enabled": true
   },
   "branches": [
+    {
+      "git_branch": "claude/fix-conta-asaas-por-empresa-261227-1155",
+      "id": "7f8c75a4-6bc4-40c7-bb55-ee0c16f3cb3f",
+      "is_default": false,
+      "name": "claude/fix-conta-asaas-por-empresa-261227-1155",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
     {
       "git_branch": "claude/fix-entrada-contada-no-servidor-261227-0951",
       "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",

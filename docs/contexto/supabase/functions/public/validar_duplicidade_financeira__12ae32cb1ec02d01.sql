@@ -17,10 +17,11 @@ BEGIN
           AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid)
         LIMIT 1;
         IF v_conflito_id IS NOT NULL THEN
-            v_motivo := 'Chave de idempotência duplicada (Reenvio de API)';
-            INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id)
-            VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo,
-                    jsonb_build_object('idempotency_key', NEW.idempotency_key), auth.uid());
+            v_motivo := 'Este lançamento já foi enviado antes. ' || private.descreve_conta_pagar(v_conflito_id, NEW.empresa_id);
+            PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
+                NEW.empresa_id, to_jsonb(NEW), v_motivo,
+                jsonb_build_object('conta_existente_id', v_conflito_id, 'origem', 'reenvio'),
+                NEW.valor, NEW.numero_documento, NEW.fornecedor_id, NEW.data_vencimento);
             RAISE EXCEPTION 'DUPLICIDADE_DETECTADA: %', v_motivo;
         END IF;
     END IF;
@@ -35,13 +36,11 @@ BEGIN
       AND status != 'cancelado'
     LIMIT 1;
     IF v_conflito_id IS NOT NULL THEN
-        v_motivo := 'Pagamento idêntico detectado para o mesmo fornecedor/CNPJ, valor e documento no mês.';
-        INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id)
-        VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo,
-                jsonb_build_object('fornecedor', NEW.fornecedor_id::text, 'valor', NEW.valor, 'documento', NEW.numero_documento),
-                auth.uid());
-        INSERT INTO public.alertas_tributarios (empresa_id, titulo, descricao, prioridade, categoria)
-        VALUES (NEW.empresa_id, 'Bloqueio de Duplicidade', v_motivo || ' Documento: ' || NEW.numero_documento, 'alta', 'financeiro');
+        v_motivo := 'Mesmo fornecedor, valor e documento no mês. ' || private.descreve_conta_pagar(v_conflito_id, NEW.empresa_id);
+        PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
+            NEW.empresa_id, to_jsonb(NEW), v_motivo,
+            jsonb_build_object('conta_existente_id', v_conflito_id, 'origem', 'mes'),
+            NEW.valor, NEW.numero_documento, NEW.fornecedor_id, NEW.data_vencimento);
         RAISE EXCEPTION 'DUPLICIDADE_DETECTADA: %', v_motivo;
     END IF;
     IF TG_OP = 'INSERT' THEN
@@ -63,9 +62,10 @@ BEGIN
             IF v_liberacao IS NOT NULL THEN
                 UPDATE public.bloqueios_duplicidade SET status = 'utilizado' WHERE id = v_liberacao;
             ELSE
-                v_motivo := format('Regra de duplicidade acionada (campos: %s; janela: %s).',
+                v_motivo := format('Regra de duplicidade acionada (campos: %s; janela: %s). ',
                     array_to_string(v_regra.o_campos, ', '),
-                    COALESCE(v_regra.o_tempo_minutos::text || ' min', 'sem limite'));
+                    COALESCE(v_regra.o_tempo_minutos::text || ' min', 'sem limite'))
+                    || private.descreve_conta_pagar(v_regra.o_conflito_id, NEW.empresa_id);
                 PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
                     NEW.empresa_id, v_novo, v_motivo,
                     jsonb_build_object('conta_existente_id', v_regra.o_conflito_id,

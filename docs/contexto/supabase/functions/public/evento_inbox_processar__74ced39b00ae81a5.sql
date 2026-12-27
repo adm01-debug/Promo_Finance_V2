@@ -21,11 +21,10 @@ begin
   -- o evento fica na inbox para o tratador futuro. Nao e erro do emissor.
   -- O tratador do kit tem 4 argumentos (id, tipo, origem, dados), todos ja
   -- lidos da linha em `i`; a assinatura de 1 argumento nunca existiu.
-  if v_fn = 'public.tarefas_processar_evento' then
-    if to_regprocedure(v_fn || '(uuid,text,text,jsonb)') is null then
-      return null;
-    end if;
-  elsif to_regprocedure(v_fn || '(uuid)') is null then
+  if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento'
+                                  then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
     return null;
   end if;
   begin
@@ -44,11 +43,18 @@ begin
           tentativas = public.evento_inbox_erros.tentativas + 1,
           ultimo_em = now(),
           resolvido_em = null;
+    -- Agora ha quem trate, e falhou: o motivo passa a ser o erro.
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     return null;
   end;
-  update public.evento_inbox set processado_em = now() where evento_id = p_evento_id;
   update public.evento_inbox_erros set resolvido_em = now()
    where evento_id = p_evento_id and resolvido_em is null;
+  if jsonb_typeof(v_ret) = 'object' and v_ret->>'sem_tratador' = 'true' then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
+    return v_ret;
+  end if;
+  update public.evento_inbox set processado_em = now(), motivo = null where evento_id = p_evento_id;
   return v_ret;
 end;
 $function$

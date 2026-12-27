@@ -43,21 +43,12 @@ begin
   v_ret := public.tarefas_processar_evento(
     e.evento_id, e.tipo, e.origem, coalesce(e.ids, '{}'::jsonb) || coalesce(e.dados, '{}'::jsonb));
 
-  -- Regra do Finance (20261215120000), mantida: tipo que ninguem trata nao some.
-  -- O modulo de tarefas devolve so {repetido, criadas, concluidas} vazios quando
-  -- nenhuma regra, robo ou espelho usou o evento. Fora das familias que o modulo
-  -- espelha sem devolver nada (feriado do DP, colaborador, acesso, carteira do
-  -- Singu, tarefa pedida por outro sistema), isso e "tipo sem tratamento": a
-  -- excecao faz o kit registrar o erro ABERTO e deixar processado_em nulo, para o
-  -- evento ser reprocessado quando a regra existir.
-  if not coalesce((v_ret->>'repetido')::boolean, false)
-     and (v_ret - 'repetido' - 'criadas' - 'concluidas') = '{}'::jsonb
-     and coalesce(jsonb_array_length(v_ret->'criadas'), 0) = 0
-     and coalesce(jsonb_array_length(v_ret->'concluidas'), 0) = 0
-     and e.tipo not like 'calendario.feriado.%'
-     and e.tipo not like 'colaborador.%'
-     and e.tipo not like 'acesso.%'
-     and e.tipo not in ('singu.carteira.transferida', 'tarefa.solicitada') then
+  -- Regra do Finance (20261215120000), mantida: tipo que ninguem trata nao some, vira
+  -- erro ABERTO e o evento espera para ser reprocessado. Quem diz se o tipo tem
+  -- tratamento passa a ser o kit (`sem_tratador`, 0.23.0). Antes a conta era feita
+  -- aqui pelo resultado vazio, e um tipo com regra ligada cuja condicao nao bateu
+  -- (nada a fazer, corretamente) seria gravado como erro.
+  if v_ret->>'sem_tratador' = 'true' then
     raise exception 'tipo_nao_tratado: %', e.tipo;
   end if;
   return v_ret;

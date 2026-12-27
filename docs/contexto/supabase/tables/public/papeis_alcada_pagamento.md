@@ -1,6 +1,6 @@
 # public.papeis_alcada_pagamento
 
-> Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de private.alcada_limite_analista()) e coordenador_financeiro (qualquer valor).
+> Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até private.alcada_limite_analista()) e diretora_financeira (qualquer valor).
 
 | propriedade | valor |
 |---|---|
@@ -31,7 +31,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| papeis_alcada_pagamento_papel_check | CHECK | `CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'coordenador_financeiro'::text]))` |  |  | sim |
+| papeis_alcada_pagamento_papel_check | CHECK | `CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text]))` |  |  | sim |
 | papeis_alcada_pagamento_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | papeis_alcada_pagamento_unico | UNIQUE | `UNIQUE (user_id, papel)` |  |  | sim |
 | papeis_alcada_pagamento_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -90,7 +90,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_papel_alcada_vincula_empresas | AFTER | INSERT OR UPDATE | ROW | enabled | private.papel_alcada_vincula_empresas |
 
 
 ## Grants
