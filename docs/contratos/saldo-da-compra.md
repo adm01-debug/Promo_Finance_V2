@@ -1,0 +1,90 @@
+# Contrato do saldo da compra (Supply e Estoki para Finance)
+
+- **Consumidor:** Promo Finance V2
+- **Versão:** 1 (proposta de 27/12/2026)
+- **Entrega:** kit de eventos do ecossistema, mesmo envelope e assinatura do `pagamento.solicitado`
+
+## Regra
+
+O Finance só libera a parcela do saldo quando a compra está completa:
+
+1. o último aviso é inteiro: `triagem.ok` com `liberacao = total`, ou `recebimento.conferido` com `com_divergencia = false`;
+2. a soma das peças dos avisos cobre a quantidade comprada.
+
+Compra que fecha com menos peças é encerrada por Compras, no Supply. O Finance paga as peças aceitas e mostra a diferença à Diretora Financeira. Sem isso, a parcela fica retida, com o motivo.
+
+Vale para os gatilhos `triagem_aprovada` e `recebimento_conferido`. Entrada e `coleta_liberada` não mudam.
+
+## 1. `pagamento.solicitado`: campo novo
+
+| Campo | Tipo | Obrigatório | Significado |
+|---|---|---|---|
+| `dados.compra.quantidade_total` | número maior que 0 | sim, para compra com saldo | total de peças da compra, na mesma unidade do Estoki |
+
+O contrato atual já aceita campo a mais em `compra`: não precisa de versão nova.
+
+## 2. `compra.encerrada`: evento novo
+
+Dono: Supply. Nasce quando Compras encerra a compra com menos peças. Um por compra. Precisa entrar no kit antes do primeiro envio.
+
+```json
+{
+  "tipo": "compra.encerrada",
+  "versao": 1,
+  "origem": "supply",
+  "ids": { "supply_pedido_compra_id": "5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10" },
+  "dados": {
+    "quantidade_total": 100,
+    "quantidade_final": 98,
+    "motivo": "Fornecedor sem estoque para repor",
+    "preco_unitario": 10,
+    "compra_numero": "OC-2026-0001"
+  }
+}
+```
+
+| Campo | Obrigatório | Significado |
+|---|---|---|
+| `quantidade_total` | sim | peças compradas |
+| `quantidade_final` | sim | peças aceitas, de 0 até o total |
+| `motivo` | sim | por que fechou com menos |
+| `preco_unitario` | se todas as peças têm o mesmo preço | preço de uma peça |
+| `itens` | se há preços diferentes | lista com `quantidade_comprada`, `quantidade_aceita` e `preco_unitario`; as somas fecham com o total e o final |
+| `compra_numero` | não | número da compra |
+
+Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
+
+### O que o Finance faz
+
+- **A pagar** = total da compra menos o preço das peças que faltaram. Sem frete nem desconto, é o preço unitário vezes as aceitas.
+- O ajuste sai das parcelas do saldo ainda não pagas. Parcela que fica em zero é cancelada.
+- O que já foi pago além das peças aceitas fica em `valor_a_recuperar`.
+- O saldo só é liberado quando chegam avisos que somam a quantidade final.
+- A ordem dos eventos não importa.
+
+### O que é recusado, com erro visível
+
+- origem diferente do Supply;
+- sem motivo, ou quantidade final maior que a comprada;
+- itens que não fecham com as quantidades;
+- segundo encerramento da mesma compra com outros números.
+
+## 3. O que já existe e passa a contar
+
+| Evento | Campo usado | Mesmo aviso reenviado |
+|---|---|---|
+| `triagem.ok` | `liberacao`, `quantidade_aprovada`, `quantidade_liberada` | reconhecido por `estoki_triagem_id`, ou lote e hora |
+| `recebimento.conferido` | `com_divergencia`, `quantidade_recebida` | reconhecido por `estoki_recebimento_id` |
+
+`quantidade_recebida` é opcional no contrato atual do Estoki. Sem ela, o recebimento conta como zero peças e o saldo fica retido.
+
+## 4. Motivos de retenção
+
+Ficam em `pagamento_solicitado_parcelas.pendencias`:
+
+| Código | O que falta |
+|---|---|
+| `triagem_parcial` | a última triagem não é total |
+| `recebimento_com_divergencia` | o último recebimento tem divergência |
+| `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
+| `compra_incompleta` | as peças ainda não cobrem a compra |

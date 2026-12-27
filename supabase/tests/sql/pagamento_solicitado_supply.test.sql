@@ -211,7 +211,7 @@ SELECT matches((SELECT erro FROM public.evento_inbox_erros, _fx WHERE evento_id 
 
 -- Corrigido o cadastro, reprocessa; o recebimento conferido que chegou ANTES
 -- já libera a parcela do liso na criação.
-SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3)), 'promo_supply'),
+SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3), 'com_divergencia', false, 'quantidade_recebida', 100), 'promo_supply'),
   'recebimento.conferido chega antes da conta existir') FROM _fx;
 INSERT INTO auth.users (id, email)
 SELECT dono2, dono2::text || '@teste.invalid' FROM _fx ON CONFLICT (id) DO NOTHING;
