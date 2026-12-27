@@ -110,7 +110,7 @@ SELECT is(pg_temp.api('ver', format('SELECT 1 WHERE public.get_user_role(%L) = '
 SELECT is(pg_temp.api('fin', format('UPDATE public.contas_receber SET descricao = ''_t2'', status = ''vencido'' WHERE id = %L', (SELECT cr FROM _m WHERE emp = 'A'))), 'ok 1', 'o título da própria empresa continua mudando');
 SELECT ok(NOT has_function_privilege('authenticated', f, 'EXECUTE') AND NOT has_function_privilege('anon', f, 'EXECUTE'), f || ': só o servidor chama')
   FROM unnest(ARRAY['public.processar_regua_cobranca(uuid)', 'public.gerar_alertas_pendencias_conciliacao()', 'public.registrar_evento_receber(uuid,text,jsonb)']) f;
-SELECT is(pg_temp.api('adm', format('SELECT 1 FROM public.budgets WHERE company_id = %L', b)), 'ok 1', 'o alcance do administrador não mudou aqui') FROM _fx;
+SELECT is(pg_temp.api('adm', format('SELECT 1 FROM public.budgets WHERE company_id = %L', b)), 'ok 0', 'o administrador segue o vínculo (20261229160100)') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;
