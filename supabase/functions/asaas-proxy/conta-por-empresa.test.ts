@@ -14,7 +14,8 @@ const CLIENTES: Record<string, string> = { cus_A: A, cus_B: B };
 async function chamar(
   action: string,
   data: Record<string, unknown>,
-  segredos: Record<string, string> = { ASAAS_API_KEY: 'chave-de-a', ASAAS_EMPRESA_ID: A }
+  segredos: Record<string, string> = { ASAAS_API_KEY: 'chave-de-a', ASAAS_EMPRESA_ID: A },
+  desligadas: string[] = []
 ) {
   const asaas: { caminho: string; chave: string | null }[] = [];
   const json = (corpo: unknown, status = 200) =>
@@ -42,6 +43,10 @@ async function chamar(
     const filtro = new URL(url).searchParams;
     if (url.includes('/auth/v1/user')) return Promise.resolve(json({ id: 'pessoa' }));
     if (url.includes('/user_roles')) return Promise.resolve(json([{ role: 'financeiro' }]));
+    if (url.includes('/rest/v1/empresas'))
+      return Promise.resolve(
+        json([{ ativo: !desligadas.includes((filtro.get('id') ?? '').replace('eq.', '')) }])
+      );
     if (url.includes('/user_empresas'))
       return Promise.resolve(json([{ empresa_id: A }, { empresa_id: B }]));
     if (url.includes('/asaas_customers')) {
@@ -159,5 +164,22 @@ Deno.test({
   async fn() {
     const r = await chamar('consultar_saldo', {});
     assertEquals([r.status, r.asaas], [400, []]);
+  },
+});
+
+Deno.test({
+  name: 'empresa desligada no cadastro não cobra, não paga e não consulta, mesmo com chave',
+  ...opcoes,
+  fn: async () => {
+    const segredos = { ASAAS_API_KEY: 'chave-de-a', ASAAS_EMPRESA_ID: A };
+    for (const [acao, dados] of [
+      ['criar_cliente', { nome: 'X', cpf_cnpj: '1', empresa_id: A }],
+      ['consultar_saldo', { empresa_id: A }],
+    ] as [string, Record<string, unknown>][]) {
+      const r = await chamar(acao, dados, segredos, [A]);
+      assertEquals([r.status, r.corpo.motivo, r.asaas], [409, 'empresa_inativa', []]);
+    }
+    const ligada = await chamar('consultar_saldo', { empresa_id: A }, segredos);
+    assertEquals([ligada.status, ligada.asaas.length > 0], [200, true]);
   },
 });

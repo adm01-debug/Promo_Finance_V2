@@ -25,7 +25,11 @@ import {
   pareceIdClienteAsaas,
   resolverEncargo,
 } from '../_shared/asaas-config.ts';
-import { chaveAsaasDaEmpresa, MENSAGEM_EMPRESA_INATIVA, MENSAGEM_SEM_CONTA_ASAAS } from '../_shared/asaas-conta.ts';
+import {
+  chaveAsaasDaEmpresa,
+  MENSAGEM_EMPRESA_INATIVA,
+  MENSAGEM_SEM_CONTA_ASAAS,
+} from '../_shared/asaas-conta.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
@@ -275,7 +279,9 @@ export const handler = async (req: Request) => {
       const vinculo = await exigirVinculoEmpresa(user.id, empresaId, req);
       if (!vinculo.ok) return vinculo.resposta;
       if (!checaSwitch) return null;
-      return respostaIntegracaoDesativada('asaas', corsHeaders) ?? (await usarContaDaEmpresa(empresaId));
+      return (
+        respostaIntegracaoDesativada('asaas', corsHeaders) ?? (await usarContaDaEmpresa(empresaId))
+      );
     };
 
     let result: any;
