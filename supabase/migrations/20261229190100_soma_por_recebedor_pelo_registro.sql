@@ -787,8 +787,3 @@ BEGIN
        WHERE a.solicitacao_id = v_solicitacao), '[]'::jsonb));
 END
 $function$;
-
--- 6. Conta de teste não aprova pagamento de verdade ---------------------------------------------------------------
--- Fica cadastrada, com o papel desligado. `.invalid` é domínio reservado: nenhuma pessoa tem e-mail nele.
-UPDATE public.papeis_alcada_pagamento p SET ativo = false
-  FROM auth.users u WHERE u.id = p.user_id AND p.ativo AND u.email ILIKE '%.invalid';
