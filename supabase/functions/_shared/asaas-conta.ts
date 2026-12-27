@@ -25,3 +25,6 @@ export function chaveAsaasDaEmpresa(
 
 export const MENSAGEM_SEM_CONTA_ASAAS =
   'Esta empresa ainda não tem conta Asaas configurada. Nada foi enviado. Peça ao administrador para configurar a conta dela.';
+
+export const MENSAGEM_EMPRESA_INATIVA =
+  'Esta empresa está desligada no cadastro. Nada foi enviado ao Asaas.';

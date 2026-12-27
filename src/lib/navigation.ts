@@ -61,6 +61,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/orcamento-evento': { label: 'Orçamento vs Realizado' },
   '/contratos': { label: 'Contratos' },
   '/compras': { label: 'Gestão de Compras' },
+  '/tarefas': { label: 'Tarefas' },
   '/vendedores': { label: 'Vendedores' },
   '/pix-hub': { label: 'Hub PIX' },
   '/comprovante-ocr': { label: 'OCR de Comprovantes' },
@@ -224,7 +225,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/bling': { label: 'Bling', parent: '/integracoes', requiredRoles: ['admin', 'financeiro'] },
   '/integracoes': { label: 'Integrações', requiredRoles: ['admin'] },
-  '/status': { label: 'Status do Sistema' },
+  '/status': { label: 'Status do Sistema', requiredRoles: ['admin'] },
   '/style-guide': { label: 'Guia de Estilo' },
 };
 
