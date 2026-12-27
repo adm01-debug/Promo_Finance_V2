@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
-  toast: { success: vi.fn(), error: vi.fn() },
+  toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -15,6 +15,7 @@ vi.mock('./ConvitesContadorLista', () => ({
   ConvitesContadorLista: ({ empresaId }: { empresaId: string }) => <p>lista {empresaId}</p>,
 }));
 
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { StepConvidarContador } from './StepConvidarContador';
 
 function renderStep() {
@@ -53,5 +54,34 @@ describe('StepConvidarContador', () => {
     fireEvent.click(screen.getByRole('button', { name: /Enviar convite/ }));
     await waitFor(() => expect(mocks.toast.error).toHaveBeenCalledWith('nope'));
     expect(invalidar).not.toHaveBeenCalled();
+  });
+
+  it('com o e-mail não enviado, mostra o link em vez de "Convite enviado"', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: { success: true, email_sent: false, link: 'https://app.test/contador/tok' },
+      error: null,
+    });
+    renderStep();
+    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'c@x.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar convite/ }));
+    expect(await screen.findByLabelText('Link do convite')).toHaveValue(
+      'https://app.test/contador/tok'
+    );
+    expect(screen.queryByText('Convite enviado')).not.toBeInTheDocument();
+  });
+
+  it('erro HTTP mostra a mensagem devolvida pela função', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: null,
+      error: new FunctionsHttpError(
+        new Response(JSON.stringify({ error: 'Sem permissão para convidar' }), { status: 403 })
+      ),
+    });
+    renderStep();
+    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'c@x.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar convite/ }));
+    await waitFor(() =>
+      expect(mocks.toast.error).toHaveBeenCalledWith('Sem permissão para convidar')
+    );
   });
 });
