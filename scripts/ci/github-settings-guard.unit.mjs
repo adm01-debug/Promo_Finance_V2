@@ -18,8 +18,8 @@ const TITULO = '[settings-guard] perimeter regression detected';
 
 const CONTEXTS_OK =
   "['Supabase DB Linter','Quality Gate & Tests','E2E Critical Gate','Integration tests (edge functions live)','E2E Financeiro (offline)','E2E Destructive Logout','Varredura de segredos (gitleaks)','Unit tests (offline, deterministic)','Dependency Review','Contratos da automação local','Analyze TypeScript','Lint GitHub Actions workflows']";
-const PROT_OK = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
-const PROT_REGRESSAO = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
+const PROT_OK = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
+const PROT_REGRESSAO = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
 const REPO_OK =
   "send({ allow_auto_merge: true, allow_squash_merge: true, allow_merge_commit: true, allow_rebase_merge: true, delete_branch_on_merge: true, squash_merge_commit_message: 'COMMIT_MESSAGES', squash_merge_commit_title: 'COMMIT_OR_PR_TITLE', security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } } })";
 const ACTIONS_OK = "send({ enabled: true, allowed_actions: 'all', sha_pinning_required: false })";
@@ -34,7 +34,7 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
 /**
  * Stub de `fetch` no mesmo formato do baseline real. `modo` escolhe a resposta:
  *   ok         — tudo conforme o baseline
- *   regressao  — strict=false (a regressão que o guard existe para pegar)
+ *   regressao  — strict=true (diferente do baseline)
  *   semChecks  — `required_status_checks: null` (os 6 checks obrigatorios apagados;
  *                e assim que a API DESLIGA os checks — achado do Codex na PR #1920)
  *   semEscopo  — a branch protection responde 403
@@ -49,7 +49,6 @@ const SEM_ESCOPO = "send({ message: 'Resource not accessible by integration' }, 
  *   idadeMs        — idade desse comentario
  *   comentarioDepois — um comentario alheio (humano/outro bot) DEPOIS do marcador
  *   autorMarcador  — quem escreveu o comentario com o marcador (default: o proprio guard)
- *   patchStatus    — status HTTP devolvido a qualquer PATCH (403 = restauracao falha)
  *   selected       — resposta de /actions/permissions/selected-actions, só usada se o baseline pedir 'selected' (default: SELECTED_409)
  */
 const GUARD = 'github-actions[bot]';
@@ -61,7 +60,6 @@ function stub(
     idadeMs = 0,
     comentarioDepois = false,
     autorMarcador = GUARD,
-    patchStatus = 200,
     selected = SELECTED_409,
   } = {},
 ) {
@@ -141,7 +139,7 @@ function stub(
     "  if (p.indexOf('/environments') !== -1) return " + envs + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
-    `  if (method === 'PATCH') return send({ message: 'patch' }, ${Number(patchStatus)});`,
+    "  if (method === 'PATCH') return send({ message: 'patch' });",
     "  if (method === 'POST' && p.indexOf('/comments') !== -1) return send({ id: 7 });",
     "  if (method === 'POST' && p.indexOf('/issues') !== -1) return send({ number: '999\\n::error::forged2' });",
     '  return send({});',
@@ -173,8 +171,8 @@ const CEGOS_TOKEN_REAL = [
   { nome: 'workflow permissions', campos: ['403'] },
 ];
 const MARCADOR_TOKEN_REAL = `<!-- causa:${assinaturaDe([], CEGOS_TOKEN_REAL)} -->`;
-// Assinatura do caso `regressao`: strict=false lido, nada cego.
-const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: false }], [])} -->`;
+// Assinatura do caso `regressao`: strict=true lido, nada cego.
+const MARCADOR_REGRESSAO = `<!-- causa:${assinaturaDe([{ campo: 'branch_protection_main.strict', encontrado: true }], [])} -->`;
 
 describe('settings-guard: perimetro conforme o baseline', () => {
   it('perimetro OK: nao acusa divergencia e sai 0', () => {
@@ -210,14 +208,14 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.equal(res.status, 0, `esperava exit 0, veio ${res.status}:\n${res.stdout}${res.stderr}`);
   });
 
-  it('strict=false e detectado como divergencia (a regressao que o guard existe para pegar)', () => {
+  it('strict diferente do baseline e detectado, e o guard so acusa', () => {
     const r = rodarGuard('regressao');
     assert.equal(r.code, 1, `esperava exit 1, veio ${r.code}:\n${r.out}`);
     assert.ok(
       r.out.includes('branch_protection_main.strict'),
       `nao apontou o campo divergente:\n${r.out}`,
     );
-    assert.ok(r.out.includes('Restaurado'), `nao tentou restaurar o que sabe restaurar:\n${r.out}`);
+    assert.ok(!r.out.includes('Restaurado'), `o guard nunca escreve em configuracao:\n${r.out}`);
   });
 
   it('required_status_checks: null e regressao (checks apagados), nunca ponto cego', () => {
@@ -228,8 +226,6 @@ describe('settings-guard: perimetro conforme o baseline', () => {
     assert.ok(r.out.includes('required_status_checks desligado'), `nao nomeou a causa:\n${r.out}`);
     assert.ok(r.out.includes('branch_protection_main.required_status_checks'), `nao acusou os contexts ausentes:\n${r.out}`);
     assert.ok(!r.out.includes('NAO VERIFICAVEL'), `tratou checks apagados como ponto cego:\n${r.out}`);
-    // Sem o bloco de checks o PATCH do sub-recurso nao tem o que atualizar: nao tenta.
-    assert.ok(!r.out.includes('Restaurado'), `tentou restaurar sem o bloco de checks:\n${r.out}`);
   });
 });
 
@@ -344,25 +340,14 @@ describe('settings-guard: ponto cego (E95, W04, W05)', () => {
     assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `causa nova sem comentario:\n${r.out}`);
   });
 
-  it('W05: divergencia real com restauracao EFETIVA sempre comenta (mesmo com dedupe)', () => {
-    const r = rodarGuard('regressao', { issue: true, ultimoMarcador: MARCADOR_REGRESSAO, idadeMs: 60_000 });
-    assert.equal(r.code, 1, r.out);
-    assert.ok(r.out.includes('Restaurado:'), `a restauracao precisa ter acontecido:\n${r.out}`);
-    assert.ok(r.out.includes('Issue #42 atualizada com novo comentario'), `restauracao sem registro:\n${r.out}`);
-  });
-
-  it('W05: restauracao que FALHOU nao forca comentario — o dedupe de 6 h vale', () => {
-    // Um PATCH 403 recorrente (token sem escopo) comentaria a cada 6 h se a tentativa
-    // falha contasse como "restaurei" (Devin, PR #1920).
+  it('W05: divergencia real com a MESMA causa ha menos de 6 h nao comenta de novo', () => {
     const r = rodarGuard('regressao', {
       issue: true,
       ultimoMarcador: MARCADOR_REGRESSAO,
       idadeMs: 60_000,
-      patchStatus: 403,
     });
     assert.equal(r.code, 1, r.out);
-    assert.ok(!r.out.includes('Restaurado:'), `declarou restaurado um PATCH que falhou:\n${r.out}`);
-    assert.ok(r.out.includes('Dedupe'), `tentativa falha forcou comentario repetido:\n${r.out}`);
+    assert.ok(r.out.includes('Dedupe'), `comentario repetido:\n${r.out}`);
   });
 });
 
@@ -479,7 +464,7 @@ const CHECKS_BASELINE = BASELINE.branch_protection_main.required_status_checks;
 
 const json = (body, status = 200) => ({ status, json: body });
 const protOk = (extra = {}) => ({
-  required_status_checks: { strict: true, contexts: [...CHECKS_BASELINE] },
+  required_status_checks: { strict: false, contexts: [...CHECKS_BASELINE] },
   enforce_admins: { enabled: true },
   required_linear_history: { enabled: false },
   allow_force_pushes: { enabled: false },
@@ -492,11 +477,13 @@ const repoOk = () => ({
 });
 // A trava de banco como a API devolve no detalhe da regra, conforme o baseline.
 function travaOk(extra = {}) {
-  const [exigida] = BASELINE.rulesets_obrigatorios;
+  const [exigida] = BASELINE.rulesets;
   return {
     id: 7,
     name: exigida.nome,
+    target: 'branch',
     enforcement: 'active',
+    bypass_actors: [],
     conditions: { ref_name: { include: exigida.ramos, exclude: [] } },
     rules: [{ type: 'required_status_checks', parameters: { required_status_checks: exigida.verificacoes.map((context) => ({ context })) } }],
     ...extra,
@@ -518,6 +505,7 @@ function roteador(over = {}) {
       if (method === 'GET' && caminho.endsWith('/actions/permissions')) return 'actions';
       if (method === 'GET' && caminho.endsWith('/rulesets')) return 'rulesets';
       if (method === 'GET' && caminho.endsWith('/rulesets/7')) return 'trava';
+      if (method === 'GET' && /\/rulesets\/\d+$/.test(caminho)) return `trava${caminho.split('/').at(-1)}`;
       if (method === 'GET' && caminho.endsWith('/environments')) return 'environments';
       if (method === 'GET' && caminho === '/repos/o/r/issues') return 'issues';
       if (method === 'GET' && caminho.endsWith('/issues/42/comments')) return 'comments';
@@ -537,6 +525,7 @@ function roteador(over = {}) {
       case 'selected': return json({ message: 'All actions and workflows are allowed' }, 409);
       case 'rulesets': return json([travaOk()]);
       case 'trava': return json(travaOk());
+      case 'trava1': return json(travaOk({ id: 1, name: 'x' }));
       case 'environments': return json(envsOk());
       case 'issues': return json([]);
       case 'comments': return json([]);
@@ -637,26 +626,41 @@ describe('settings-guard (HTTP local): falso OK em protecao removida e respostas
   it('rulesets: um ruleset inesperado e divergencia', async () => {
     const r = await rodarReal(roteador({ rulesets: json([travaOk(), { id: 1 }]) }));
     assert.equal(r.code, 1, r.out);
-    assert.ok(r.out.includes('rulesets.count'), r.out);
+    assert.ok(r.out.includes('divergencia: rulesets.x '), r.out);
   });
 
-  it('trava de banco: acusa quando some, e desligada, troca de ramo ou perde a verificacao', async () => {
-    const casos = [
-      ['apagada', { rulesets: json([{ id: 1, name: 'outra' }]) }, ']'],
-      ['desligada', { trava: json(travaOk({ enforcement: 'disabled' })) }, '].situacao'],
-      ['outro ramo', { trava: json(travaOk({ conditions: { ref_name: { include: ['refs/heads/x'] } } })) }, '].ramos'],
-      ['sem a verificacao', { trava: json(travaOk({ rules: [] })) }, '].verificacoes'],
-    ];
-    for (const [nome, over, fim] of casos) {
+  it('trava de banco: acusa cada jeito de afrouxar a regra', async () => {
+    const APP = [{ type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Liberacao de banco', integration_id: 15368 }] } }];
+    const casos = {
+      'desligada': { enforcement: 'disabled' },
+      'outro ramo': { conditions: { ref_name: { include: ['refs/heads/x'] } } },
+      'exclui a main': { conditions: { ref_name: { include: ['~DEFAULT_BRANCH'], exclude: ['refs/heads/main'] } } },
+      'vale para etiqueta, nao para ramo': { target: 'tag' },
+      'alguem pode pular': { bypass_actors: [{ actor_type: 'RepositoryRole', actor_id: 5 }] },
+      'sem a verificacao': { rules: [] },
+      'verificacao presa a um app': { rules: APP },
+    };
+    const acusa = async (nome, over) => {
       const r = await rodarReal(roteador(over));
       assert.equal(r.code, 1, `${nome}\n${r.out}`);
-      assert.ok(r.out.includes(`rulesets["${travaOk().name}"${fim}`), `${nome}\n${r.out}`);
-    }
+      assert.ok(r.out.includes(`divergencia: rulesets.${travaOk().name} `), `${nome}\n${r.out}`);
+    };
+    for (const [nome, extra] of Object.entries(casos)) await acusa(nome, { trava: json(travaOk(extra)) });
+    await acusa('apagada', { rulesets: json([]) });
+    await acusa('duas regras com o mesmo nome', { rulesets: json([travaOk(), travaOk({ id: 8 })]), trava8: json(travaOk({ id: 8, enforcement: 'disabled' })) });
+  });
+
+  it('trava de banco: sem ver quem pode pular, avisa ponto cego', async () => {
+    const semCampo = travaOk();
+    delete semCampo.bypass_actors;
+    const r = await rodarReal(roteador({ trava: json(semCampo) }));
+    assert.ok(r.out.includes('rulesets: PARCIALMENTE VERIFICAVEL'), r.out);
+    assert.ok(!r.out.includes('divergencia:'), r.out);
   });
 
   it('trava de banco: detalhe ilegivel nao conta como conferida', async () => {
     const r = await rodarReal(roteador({ trava: json({}) }));
-    assert.ok(r.out.includes('rulesets: NAO VERIFICAVEL'), r.out);
+    assert.ok(!r.out.includes('rulesets: OK'), r.out);
   });
 
   it('GET /repos com campo de merge explicitamente false diverge; ausente continua ponto cego', async () => {
@@ -706,7 +710,7 @@ describe('settings-guard (HTTP local): falso OK em protecao removida e respostas
 
   it('contexts: ordem diferente nao e divergencia; caixa/espaco/duplicata/extra e', async () => {
     const embaralhado = [...CHECKS_BASELINE].reverse();
-    const ok = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: true, contexts: embaralhado } })) }));
+    const ok = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: false, contexts: embaralhado } })) }));
     assert.equal(ok.code, 0, ok.out);
     const variantes = [
       [...CHECKS_BASELINE.slice(1), CHECKS_BASELINE[0].toLowerCase()],
@@ -716,14 +720,14 @@ describe('settings-guard (HTTP local): falso OK em protecao removida e respostas
       CHECKS_BASELINE.slice(1),
     ];
     for (const contexts of variantes) {
-      const r = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: true, contexts } })) }));
+      const r = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: false, contexts } })) }));
       assert.equal(r.code, 1, `contexts=${JSON.stringify(contexts)} passou:\n${r.out}`);
       assert.ok(r.out.includes('branch_protection_main.required_status_checks'), r.out);
     }
   });
 
   it('contexts que nao e lista e ponto cego (nao TypeError, nao OK)', async () => {
-    const r = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: true, contexts: 'texto' } })) }));
+    const r = await rodarReal(roteador({ protection: json(protOk({ required_status_checks: { strict: false, contexts: 'texto' } })) }));
     assert.ok(!r.out.includes('Perimetro OK'), r.out);
     assert.ok(r.out.includes('branch protection: NAO VERIFICAVEL'), r.out);
   });
@@ -821,37 +825,21 @@ describe('settings-guard (HTTP local): erros de API, retry, timeout e paginacao'
   });
 });
 
-describe('settings-guard (HTTP local): restauracao nao pode causar dano', () => {
-  const protStrictFalse = (contexts) => json(protOk({ required_status_checks: { strict: false, contexts } }));
-
-  it('NAO faz PATCH com contexts vazios (apagaria os checks obrigatorios)', async () => {
-    const r = await rodarReal(roteador({ protection: protStrictFalse([]) }));
-    assert.equal(r.code, 1, r.out);
-    assert.equal(postadas(r, 'patchChecks').length, 0, `PATCH indevido: ${JSON.stringify(postadas(r, 'patchChecks'))}`);
-    assert.ok(r.out.includes('divergencia: branch_protection_main.strict'), r.out);
-  });
-
-  it('restaura strict com a lista viva de contexts, lendo a protecao com o token ADMIN quando existe', async () => {
+describe('settings-guard (HTTP local): nunca escreve em configuracao', () => {
+  it('strict, checks e allow_auto_merge divergentes: acusa e so escreve em issue', async () => {
     const r = await rodarReal(
       roteador({
-        protection: (req) => (req.auth === 'Bearer admin' ? protStrictFalse([...CHECKS_BASELINE]) : json({ message: 'Resource not accessible by integration' }, 403)),
+        protection: json(protOk({ required_status_checks: { strict: true, contexts: [] } })),
+        repo: json({ ...repoOk(), allow_auto_merge: false }),
       }),
       { env: { ADMIN_READ_TOKEN: 'admin' } },
     );
     assert.equal(r.code, 1, r.out);
-    const patches = postadas(r, 'patchChecks');
-    assert.equal(patches.length, 1, r.out);
-    assert.equal(patches[0].auth, 'Bearer x', 'escrita segue com o GITHUB_TOKEN');
-    assert.deepEqual(JSON.parse(patches[0].corpo), { strict: true, contexts: CHECKS_BASELINE });
-    assert.ok(r.out.includes('Restaurado: branch_protection_main.strict'), r.out);
-  });
-
-  it('allow_auto_merge desligado e restaurado com o valor do baseline', async () => {
-    const r = await rodarReal(roteador({ repo: json({ ...repoOk(), allow_auto_merge: false }) }));
-    assert.equal(r.code, 1, r.out);
-    const patches = postadas(r, 'patchRepo');
-    assert.equal(patches.length, 1);
-    assert.deepEqual(JSON.parse(patches[0].corpo), { allow_auto_merge: true });
+    for (const campo of ['branch_protection_main.strict', 'branch_protection_main.required_status_checks', 'merge.allow_auto_merge']) {
+      assert.ok(r.out.includes(`divergencia: ${campo}`), r.out);
+    }
+    assert.equal(postadas(r, 'patchChecks').length + postadas(r, 'patchRepo').length, 0, 'escreveu em configuracao');
+    assert.equal(postadas(r, 'novaIssue').length, 1, r.out);
   });
 });
 
@@ -862,7 +850,7 @@ describe('settings-guard (HTTP local): issue, log e saida', () => {
     const novas = postadas(r, 'novaIssue');
     assert.equal(novas.length, 1);
     assert.deepEqual(JSON.parse(novas[0].corpo).labels, ['settings-guard']);
-    assert.ok(JSON.parse(novas[0].corpo).body.includes('rulesets.count'));
+    assert.ok(JSON.parse(novas[0].corpo).body.includes('rulesets.x'));
   });
 
   it('OK com issue aberta fecha a issue; ponto cego NAO fecha', async () => {
@@ -894,7 +882,7 @@ describe('settings-guard (HTTP local): issue, log e saida', () => {
     const dir = mkdtempSync(join(tmpdir(), 'guard snap '));
     try {
       const alvo = join(dir, 'snap.json');
-      const r = await rodarReal(roteador({ rulesets: json([{ id: 1 }]) }), { env: { PERIMETER_SNAPSHOT_PATH: alvo } });
+      const r = await rodarReal(roteador({ rulesets: json([travaOk(), { id: 1 }]) }), { env: { PERIMETER_SNAPSHOT_PATH: alvo } });
       assert.equal(r.code, 1, r.out);
       const snap = JSON.parse(readFileSync(alvo, 'utf8'));
       assert.equal(snap.divergencias.length, 1);
@@ -1017,7 +1005,8 @@ describe('settings-guard: validarBaseline', () => {
       'merge so comentario': (() => { const b = clone(); b.merge = { _x: 1 }; return b; })(),
       'actions ausente': (() => { const b = clone(); delete b.actions; return b; })(),
       'workflow_permissions lista': (() => { const b = clone(); b.workflow_permissions = []; return b; })(),
-      'rulesets_count string': (() => { const b = clone(); b.rulesets_count = '0'; return b; })(),
+      'rulesets sem verificacoes': (() => { const b = clone(); b.rulesets[0].verificacoes = []; return b; })(),
+      'rulesets ausente': (() => { const b = clone(); delete b.rulesets; return b; })(),
       'environments ausente': (() => { const b = clone(); delete b.environments; return b; })(),
       'environments com numero': (() => { const b = clone(); b.environments = ['a', 3]; return b; })(),
       'campo desconhecido em branch_protection_main': (() => { const b = clone(); b.branch_protection_main.dismiss_stale_reviews = true; return b; })(),

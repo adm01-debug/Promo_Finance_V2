@@ -6,9 +6,9 @@
     "O github-settings-guard.mjs confere a realidade contra este arquivo; divergencia = regressao.",
     "Toda mudanca nestes campos atualiza ESTE arquivo no mesmo PR."
   ],
-  "medido_em": "2026-11-08",
+  "medido_em": "2026-12-27",
   "branch_protection_main": {
-    "strict": true,
+    "strict": false,
     "enforce_admins": true,
     "required_approving_review_count": 0,
     "required_linear_history": false,
@@ -26,7 +26,8 @@
       "Contratos da automação local",
       "Analyze TypeScript",
       "Lint GitHub Actions workflows"
-    ]
+    ],
+    "_comentario_strict": "strict=false (ramo em dia nao e exigido) por decisao da coordenacao em 27/12/2026, com a fila cheia: cada entrada obrigava a refazer as outras. Revisar em 15/01/2027."
   },
   "merge": {
     "allow_squash_merge": true,
@@ -52,8 +53,7 @@
     "secret_scanning": "enabled",
     "secret_scanning_push_protection": "enabled"
   },
-  "rulesets_count": 1,
-  "rulesets_obrigatorios": [
+  "rulesets": [
     {
       "nome": "NAO DESLIGAR - ordem do dono 27-12 - trava de banco - pedir rotulo ao joaquim-x na Promo_Ecossistema 200",
       "situacao": "active",
@@ -73,7 +73,10 @@
   ],
   "environments_vercel_managed": {
     "_comentario": "Environments criados automaticamente pela Vercel (deploy em main). A presenca deles nao e regressao — classificados como 'gerenciados pela Vercel' no settings-guard (aviso, nao erro).",
-    "prefixos": ["Preview – ", "Production – "]
+    "prefixos": [
+      "Preview – ",
+      "Production – "
+    ]
   },
   "nao_verificavel_automaticamente": {
     "_comentario": [
