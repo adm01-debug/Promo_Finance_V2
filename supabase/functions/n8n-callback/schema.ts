@@ -27,7 +27,7 @@ function exigirCamposDaAcao(valor: z.infer<typeof corpo>, ctx: z.RefinementCtx):
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['payload', 'empresa_id'],
-      message: 'Obrigatorio em create_alert e deve ser um uuid.',
+      message: 'Obrigatório em create_alert e deve ser um uuid.',
     });
   }
 }

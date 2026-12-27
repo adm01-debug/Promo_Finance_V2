@@ -218,7 +218,6 @@ const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'sync-profile-to-bitrix/index.ts': 6,
   'validar-token-contador/index.ts': 7,
   'whatsapp-ia-proativo/index.ts': 12,
-
 };
 
 Deno.test('o regex de corpo `{ error }` pega as formas conhecidas e ignora as inocentes', () => {

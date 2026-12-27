@@ -70,6 +70,8 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'simular-presumido',
   'simular-real',
   'simular-simples',
+  'eventos-despachante',
+  'eventos-inbox',
   'sincronizar-anomalia-bitrix24',
   'sso-callback',
   'sso-generate-metadata',
