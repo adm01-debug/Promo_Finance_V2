@@ -13,7 +13,8 @@ import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { withTimeout } from '../_shared/resilience.ts';
-import { enviarRecadoZapp, type ResultadoRecado } from '../_shared/zapp-notify.ts';
+import { avisarNoZapp, type AvisoZapp } from '../_shared/zapp-aviso.ts';
+import type { ResultadoRecado } from '../_shared/zapp-notify.ts';
 import { alertShape, schema } from './schema.ts';
 
 // Mesmo fornecedor (Resend) de monitor-health: guarda de tempo na mesma ordem.
@@ -43,7 +44,7 @@ export interface HandlerDeps {
   }) => Promise<void>;
   nowIso: () => string;
   /** Segundo canal: só é usado quando nenhum outro confirmou. Sem ela, fica como antes. */
-  enviarZapp?: (texto: string) => Promise<ResultadoRecado>;
+  enviarZapp?: (aviso: AvisoZapp) => Promise<ResultadoRecado>;
   /**
    * Diz se o mesmo alerta (source + alert_key), com severidade igual ou maior,
    * já teve aviso entregue na janela de reaviso. Opcional: sem ela, todo
@@ -192,9 +193,11 @@ export function createHandler(deps: HandlerDeps) {
 
     // Só título e resumo: o trecho da consulta pode ter dado de pessoa.
     if (!confirmou() && deps.enviarZapp) {
-      const resultado = await deps.enviarZapp(
-        `${title}\n${summary}\nVeja em /admin/telemetria. O e-mail de aviso não saiu.`
-      );
+      const resultado = await deps.enviarZapp({
+        titulo: `Finance: ${summary}`,
+        texto: `Gravidade: ${alert.severity === 'critical' ? 'crítica' : 'atenção'}. Veja em Administração, Telemetria, no Finance. O e-mail de aviso não saiu.`,
+        problema: `${alert.source ?? 'finance'}:${alert.alert_key ?? alert.id ?? 'sem-chave'}:${alert.severity}`,
+      });
       results.zapp = { ok: resultado === 'enviado', resultado };
     }
 
@@ -240,7 +243,7 @@ function defaultDeps(): HandlerDeps {
     guardInternal: (req, secretKey) => exigirChamadaInterna(req, secretKey),
     readJson: (req) => req.json(),
     fetch: globalThis.fetch,
-    enviarZapp: (texto) => enviarRecadoZapp({ texto }),
+    enviarZapp: avisarNoZapp,
     registrarEntrega: async ({ alertId, canais, entregueEm }) => {
       if (!admin || !alertId) return;
       // A trilha vive na linha do alerta (colunas `notified_at` e

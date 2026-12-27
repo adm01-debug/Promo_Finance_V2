@@ -156,16 +156,23 @@ export function useCancelTransferencia() {
 
   return useMutation({
     mutationFn: async (id: string) => {
+      // O gatilho só estorna a partir destes status; .single() transforma
+      // "nenhuma linha" (RLS ou já cancelada) em erro, não em falso sucesso.
       const { error } = await supabase
         .from('transferencias')
         .update({ status: 'cancelado', cancelado_em: new Date().toISOString() })
-        .eq('id', id);
+        .eq('id', id)
+        .in('status', ['concluido', 'realizado'])
+        .select('id')
+        .single();
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['transferencias'] });
       queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
       queryClient.invalidateQueries({ queryKey: ['views'] });
+      queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['promo-finance', 'dashboard'] });
       toast.success('Transferência cancelada!');
     },
     onError: (error: Error) => {
