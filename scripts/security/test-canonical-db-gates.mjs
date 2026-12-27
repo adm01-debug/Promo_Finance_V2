@@ -246,24 +246,6 @@ export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
     'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
   ),
   allowInlineTenant(
-    'asaas_config',
-    'asaas_config_insert_admin',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
-    'asaas_config',
-    'asaas_config_select_financeiro',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
-    'asaas_config',
-    'asaas_config_update_admin',
-    ['user_empresas'],
-    'https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)'
-  ),
-  allowInlineTenant(
     'lancamentos_contabeis',
     'Lancamentos scoped by empresa',
     ['user_empresas'],
