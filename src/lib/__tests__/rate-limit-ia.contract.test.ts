@@ -19,16 +19,9 @@ import { join } from 'node:path';
  * chamador único e confiável).
  */
 const DIR = join(process.cwd(), 'supabase/functions');
-<<<<<<< HEAD
 // DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
   /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
-=======
-const ENDPOINT_IA =
-  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com/;
-// Nome do provider no `_shared/ia.ts` (URL importada, n?o literal na edge).
-const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL/;
->>>>>>> 26949cc7c (feat(bitrix24): fase 4 - remove as telas e os canais que so existiam para o Bitrix24)
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
