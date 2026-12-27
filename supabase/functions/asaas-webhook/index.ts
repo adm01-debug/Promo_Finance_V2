@@ -1,3 +1,4 @@
+import { chaveAsaasDaEmpresa } from '../_shared/asaas-conta.ts';
 import {
   createErrorResponse,
   AsaasWebhookSchema,
@@ -295,7 +296,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         if (transfer) {
           const { data: localTransfer, error: selErr } = await supabase
             .from('asaas_transfers')
-            .select('id, status, asaas_id')
+            .select('id, status, asaas_id, empresa_id')
             .eq('asaas_id', transfer.id)
             .maybeSingle();
           if (selErr) throw new RetryableError(`select asaas_transfers: ${selErr.message}`);
@@ -337,7 +338,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
               const comprovante = await confirmarComprovantePix(
                 supabase,
                 { id: localTransfer.id },
-                { apiKey: deps.env('ASAAS_API_KEY') }
+                { apiKey: chaveAsaasDaEmpresa(localTransfer.empresa_id, deps.env) ?? undefined }
               );
               if (!comprovante.ok) {
                 const msg = `comprovante do pagamento ${localTransfer.id}: ${comprovante.motivo}`;
