@@ -93,5 +93,5 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 
 ## A quantidade muda no Supply depois do pedido
 
-Valor e parcelas seguem o pedido que as criou, e a quantidade também. O reenvio não muda nenhum dos três: as parcelas ganham o aviso `quantidade_mudou_no_supply` e o saldo continua retido até chegar a quantidade original. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento.
+Valor e parcelas seguem o pedido que as criou, e a quantidade também. Se aquele pedido não informou a quantidade, vale a maior que o Supply já tiver dito, em qualquer ordem de chegada. O reenvio não muda nenhum dos três: as parcelas ganham o aviso `quantidade_mudou_no_supply` e o saldo continua retido até chegar a quantidade original. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento.
 

@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(68);
+SELECT plan(71);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -213,6 +213,18 @@ SELECT is(pg_temp.saldo('R3') || ' ' || pg_temp.valor('R3'), 'liberada 480.00 pe
 SELECT pg_temp.pedido('R4', 100), pg_temp.triagem('R4', 'r4', 98, 'parcial'), pg_temp.encerra('R4', 100, 98), pg_temp.pedido('R4', 98), pg_temp.triagem('R4', 'r4', 98, 'parcial', 2);
 SELECT is(pg_temp.saldo('R4') || ' ' || pg_temp.valor('R4'), 'liberada 480.00 pendente', 'encerrada e aplicada: o pedido reenviado não prende o saldo');
 SELECT matches(pg_temp.encerra('R4', 100, 90), 'compra já encerrada com 98', 'depois de aplicado, outro encerramento continua recusado');
+-- O pedido que criou as parcelas veio sem quantidade: vale a maior já informada, em qualquer ordem.
+SELECT pg_temp.pedido('R5', NULL), pg_temp.pedido('R5', 100), pg_temp.triagem('R5', 'r5', 60, 'total');
+SELECT pg_temp.receber('pagamento.solicitado', o, (SELECT i.dados || jsonb_build_object('compra', (i.dados -> 'compra') || '{"quantidade_total": 60}') FROM public.evento_inbox i
+  WHERE i.tipo = 'pagamento.solicitado' AND i.ids ->> 'supply_pedido_compra_id' = o::text LIMIT 1), now() + interval '1 min') FROM pg_temp.oc('R5') o;
+SELECT pg_temp.triagem('R5', 'r5', 60, 'total', 2);
+SELECT is(pg_temp.saldo('R5'), 'aguardando_gatilho compra_incompleta', 'original sem quantidade, depois 100, depois 60: continua valendo 100');
+SELECT pg_temp.receber('pagamento.solicitado', o, (SELECT i.dados || jsonb_build_object('compra', (i.dados -> 'compra') || '{"quantidade_total": 50}') FROM public.evento_inbox i
+  WHERE i.tipo = 'pagamento.solicitado' AND i.ids ->> 'supply_pedido_compra_id' = o::text LIMIT 1), now() - interval '30 min') FROM pg_temp.oc('R5') o;
+SELECT pg_temp.triagem('R5', 'r5', 60, 'total', 2);
+SELECT is(pg_temp.saldo('R5'), 'aguardando_gatilho compra_incompleta', 'aviso atrasado, com data antiga e quantidade menor, não solta o saldo');
+SELECT pg_temp.triagem('R5', 'r5b', 40, 'total', 3);
+SELECT is(pg_temp.saldo('R5'), 'liberada', 'e libera quando chegam as 40 que faltavam');
 SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ UPDATE public.compras_encerradas SET valor_a_recuperar = 0 $$, '42501', NULL, 'ninguém altera o encerramento pela API');
 RESET ROLE;
