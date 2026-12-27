@@ -1,8 +1,8 @@
 import { ReactNode, useEffect, useId, useRef, useState } from 'react';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { AlertTriangle, Info, CheckCircle, XCircle, Loader2, X } from 'lucide-react';
 import { Button } from './button';
 import { cn } from '@/lib/utils';
-import { isTopOpenDialog, registerOwnedEscapeHandler } from '@/lib/unsaved-guard';
 
 interface ConfirmDialogProps {
   // Support both naming conventions
@@ -97,153 +97,98 @@ export function ConfirmDialog({
     await onConfirm();
   };
 
-  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
-
-  // Foco: ao abrir vai para Cancelar (ação menos destrutiva, padrão WAI-ARIA
-  // de confirmação), Tab fica contido no diálogo e, ao fechar, volta para o
-  // elemento que abriu. Sem isso o foco ficava no botão atrás do overlay e
-  // Tab seguia percorrendo a página com o modal aberto.
-  useEffect(() => {
-    if (!isOpen) return;
-    const anterior = document.activeElement as HTMLElement | null;
-    cancelRef.current?.focus();
-    const el = dialogRef.current;
-    const onTab = (e: KeyboardEvent) => {
-      // Só o diálogo do topo contém o Tab: com outro modal aberto por cima
-      // (ex.: paleta via Ctrl+K), a navegação é dele, não desta confirmação.
-      if (e.key !== 'Tab' || !el || !isTopOpenDialog(el)) return;
-      const focaveis = Array.from(
-        el.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      );
-      if (focaveis.length === 0) return;
-      const primeiro = focaveis[0];
-      const ultimo = focaveis[focaveis.length - 1];
-      const ativo = document.activeElement;
-      if (e.shiftKey && (ativo === primeiro || !el.contains(ativo))) {
-        e.preventDefault();
-        ultimo.focus();
-      } else if (!e.shiftKey && (ativo === ultimo || !el.contains(ativo))) {
-        e.preventDefault();
-        primeiro.focus();
-      }
-    };
-    document.addEventListener('keydown', onTab);
-    return () => {
-      document.removeEventListener('keydown', onTab);
-      if (anterior && document.contains(anterior)) anterior.focus();
-    };
-  }, [isOpen]);
-
-  // Escape roteado pelo ModalHistoryManager chama este handler direto
-  // (registrado para o elemento) (só ele fecha, nunca um dialog de baixo); o listener no
-  // documento cobre o caso do gerenciador ausente (ex.: testes).
-  useEffect(() => {
-    if (!isOpen) return;
-    const el = dialogRef.current;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || isLoading) return;
-      // Só o dialog do topo fecha: um Escape chegando ao documento (topo
-      // Radix ou gerenciador ausente) não pode fechar os de baixo junto.
-      // A ordem de abertura decide — o DOM mente com o portal Radix.
-      if (!el || !isTopOpenDialog(el)) return;
-      handleClose();
-    };
-    const offOwned = el ? registerOwnedEscapeHandler(el, onKeyDown) : undefined;
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      offOwned?.();
-      document.removeEventListener('keydown', onKeyDown);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, isLoading]);
 
   if (!isOpen) return null;
 
+  // Diálogo do Radix, e não um elemento solto: a confirmação costuma abrir por cima de outro
+  // diálogo, e só quem está na mesma pilha recebe clique, foco e Esc.
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
-      {/* Só ponteiro: pelo teclado o diálogo fecha com Esc. */}
-      <div className="absolute inset-0 bg-black/50" aria-hidden="true" onClick={handleClose} />
-
-      {/* Dialog */}
-      <div
-        ref={dialogRef}
-        role="dialog"
-        data-state="open"
-        data-escape-owned
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className="relative bg-card rounded-lg shadow-xl w-full max-w-md mx-4 animate-in fade-in-0 zoom-in-95"
-      >
-        {/* Close button */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Fechar"
-          className="absolute top-4 right-4 p-1 text-muted-foreground hover:text-foreground"
+    <DialogPrimitive.Root open onOpenChange={(aberto) => !aberto && handleClose()}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
+        <DialogPrimitive.Content
+          {...(description ? {} : { 'aria-describedby': undefined })}
+          onEscapeKeyDown={(e) => isLoading && e.preventDefault()}
+          onInteractOutside={(e) => isLoading && e.preventDefault()}
+          // Foco na ação menos destrutiva, padrão WAI-ARIA de confirmação.
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            cancelRef.current?.focus();
+          }}
+          className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-card shadow-xl animate-in fade-in-0 zoom-in-95"
         >
-          <X className="w-5 h-5" />
-        </button>
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Fechar"
+            className="absolute top-4 right-4 p-1 text-muted-foreground hover:text-foreground"
+          >
+            <X className="w-5 h-5" />
+          </button>
 
-        {/* Content */}
-        <div className="p-6">
-          <div className="flex items-start gap-4">
-            {/* Icon */}
-            <div className={cn('p-3 rounded-full', config.iconBg)}>{icon || config.icon}</div>
+          {/* Content */}
+          <div className="p-6">
+            <div className="flex items-start gap-4">
+              {/* Icon */}
+              <div className={cn('p-3 rounded-full', config.iconBg)}>{icon || config.icon}</div>
 
-            {/* Text */}
-            <div className="flex-1 pt-1">
-              <h3 id={titleId} className="text-lg font-semibold text-foreground">
-                {title}
-              </h3>
-              {description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
-              {children && <div className="mt-4">{children}</div>}
-              {confirmationText !== undefined && (
-                <div className="mt-4 space-y-1">
-                  <label htmlFor={inputId} className="text-sm text-foreground">
-                    Digite <strong className="font-mono">{confirmationText}</strong> para confirmar
-                  </label>
-                  <input
-                    id={inputId}
-                    value={digitado}
-                    onChange={(e) => setDigitado(e.target.value)}
-                    autoComplete="off"
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono"
-                  />
-                </div>
-              )}
+              {/* Text */}
+              <div className="flex-1 pt-1">
+                <DialogPrimitive.Title asChild>
+                  <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+                </DialogPrimitive.Title>
+                {description && (
+                  <DialogPrimitive.Description className="mt-2 text-sm text-muted-foreground">
+                    {description}
+                  </DialogPrimitive.Description>
+                )}
+                {children && <div className="mt-4">{children}</div>}
+                {confirmationText !== undefined && (
+                  <div className="mt-4 space-y-1">
+                    <label htmlFor={inputId} className="text-sm text-foreground">
+                      Digite <strong className="font-mono">{confirmationText}</strong> para
+                      confirmar
+                    </label>
+                    <input
+                      id={inputId}
+                      value={digitado}
+                      onChange={(e) => setDigitado(e.target.value)}
+                      autoComplete="off"
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Actions */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 bg-muted/50 rounded-b-lg">
-          <Button ref={cancelRef} variant="outline" onClick={handleClose} disabled={isLoading}>
-            {resolvedCancelText}
-          </Button>
-          <Button
-            variant={
-              variant === 'danger'
-                ? 'destructive'
-                : variant === 'warning'
-                  ? 'warning'
-                  : variant === 'success'
-                    ? 'success'
-                    : 'default'
-            }
-            onClick={handleConfirm}
-            disabled={isLoading || aguardandoDigitacao}
-          >
-            {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            {resolvedConfirmText}
-          </Button>
-        </div>
-      </div>
-    </div>
+          {/* Actions */}
+          <div className="flex items-center justify-end gap-3 px-6 py-4 bg-muted/50 rounded-b-lg">
+            <Button ref={cancelRef} variant="outline" onClick={handleClose} disabled={isLoading}>
+              {resolvedCancelText}
+            </Button>
+            <Button
+              variant={
+                variant === 'danger'
+                  ? 'destructive'
+                  : variant === 'warning'
+                    ? 'warning'
+                    : variant === 'success'
+                      ? 'success'
+                      : 'default'
+              }
+              onClick={handleConfirm}
+              disabled={isLoading || aguardandoDigitacao}
+            >
+              {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              {resolvedConfirmText}
+            </Button>
+          </div>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   );
 }
 
